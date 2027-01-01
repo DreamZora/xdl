@@ -1,6 +1,7 @@
 //! Decode saved maps without letting a later member overwrite an earlier one.
 use serde::de::{Deserialize, Error as _};
 use serde_json::{map::Entry, value::RawValue, Error, Map, Result, Value};
+use std::collections::BTreeMap;
 
 /// A saved RTL or netlist map awaiting comparison with a fresh build.
 /// A JSON array in the input can never impersonate a packed row.
@@ -26,20 +27,59 @@ impl SavedMap {
         comments: bool,
         simulation: bool,
     ) -> crate::Result<()> {
-        if self.direct() {
-            // The CLI checks this before formatting command-line diagnostics.
-            // Library callers must get the same refusal independently.
-            if simulation {
-                let top = &build.root().design;
-                let mut err =
-                    crate::Error::new(top.at, "E_TARGET", "--sim-rtl does not apply to netmap");
-                err.source = Some(top.source.clone());
-                return Err(err);
-            }
-            build.verify_owned_netmap(self.0, comments)
-        } else {
-            build.verify_rtl_map(&self.0, comments, simulation)
+        self.verify_with_outputs(build, comments, simulation, &[])
+            .map(drop)
+    }
+
+    /// A successful check can also return the exact text used to build the
+    /// map. Only gather files which the caller actually intends to compare.
+    pub fn verify_with_outputs(
+        self,
+        build: &crate::project::Build,
+        comments: bool,
+        simulation: bool,
+        targets: &[&str],
+    ) -> crate::Result<BTreeMap<String, String>> {
+        let direct = self.direct();
+        let error = |code, message| {
+            let d = &build.root().design;
+            let mut err = crate::Error::new(d.at, code, message);
+            err.source = Some(d.source.clone());
+            err
+        };
+        if direct && simulation {
+            return Err(error("E_TARGET", "--sim-rtl does not apply to netmap"));
         }
+        let mut texts = BTreeMap::new();
+        for &target in targets {
+            if !(matches!(target, "sv" | "v") || direct && matches!(target, "rtlil" | "gates")) {
+                return Err(error(
+                    "E_STALE_MAP",
+                    "requested file is not covered by this map",
+                ));
+            }
+            texts.insert(target.to_owned(), String::new());
+        }
+        if direct {
+            build.verify_owned_netmap(self.0, comments, &mut texts)?;
+        } else {
+            build.verify_rtl_outputs(&self.0, comments, simulation, &mut texts)?;
+        }
+        Ok(texts)
+    }
+
+    /// Compare against a trusted, unmodified netmap just generated from
+    /// this build, not a second external document. See verify() when no
+    /// such map is available. Never expand all saved gate rows into JSON.
+    pub fn verify_generated_netmap(
+        self,
+        build: &crate::project::Build,
+        current: &Value,
+    ) -> crate::Result<()> {
+        if self.direct() && same_region(&self.0, current, Region::Root) {
+            return Ok(());
+        }
+        build.map_mismatch(&self.0, current)
     }
 }
 
@@ -66,6 +106,29 @@ impl Region {
             _ => Self::Other,
         }
     }
+}
+
+// Compare the compact rows of the strict decoder with ordinary generated
+// objects. Outside the exact netlist path, use normal JSON equality.
+fn same_region(saved: &Value, current: &Value, region: Region) -> bool {
+    if matches!(region, Region::Other) {
+        return saved == current;
+    }
+    let (Some(a), Some(b)) = (saved.as_object(), current.as_object()) else {
+        return false;
+    };
+    a.len() == b.len()
+        && b.iter().all(|(name, value)| {
+            let Some(previous) = a.get(name) else {
+                return false;
+            };
+            match region {
+                Region::Rows(table) => {
+                    pack(value.clone(), table).is_some_and(|row| row == *previous)
+                }
+                _ => same_region(previous, value, region.member(name)),
+            }
+        })
 }
 
 // Only the keys are implicit. Keep the original six JSON field values,

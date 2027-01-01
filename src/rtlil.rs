@@ -379,7 +379,7 @@ fn site(name: &str, line: usize) -> Value {
 }
 
 // Preflight before allocation. RTLIL stores widths and offsets as signed ints.
-fn check(d: &Design, gates: bool) -> Result<()> {
+pub(crate) fn check(d: &Design, gates: bool) -> Result<()> {
     if let Some(domain) = d.domains.values().find(|d| d.edge == Edge::Both) {
         return Err(Error::new(
             domain.at,
@@ -474,6 +474,8 @@ pub(crate) fn render(
 ) -> Result<String> {
     let gates = target == "gates";
     check(d, gates)?;
+    #[cfg(test)]
+    crate::rtl::tests::rendered(target);
     let mut writer = Writer {
         text: String::new(),
         serial: 0,

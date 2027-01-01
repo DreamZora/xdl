@@ -1,5 +1,5 @@
 //! Emit a checked physical leaf at the original definition site. No parsing
-//! of RTL, inference from comments or mutation of the logical render cache.
+//! of RTL or inference from comments. Physical replacements are never cached.
 use super::{emit_definition, ident, Rtl};
 use crate::project::Build;
 use crate::{Error, Result};
@@ -64,12 +64,15 @@ impl Build {
             let d = &*self.output_design(symbol);
             let path = self.comment_path(d, comments);
             let Some(binding) = cells.get(symbol) else {
-                let chunk = emit_definition(d, symbol, target, path, false)?;
+                let start = offset + 1;
+                self.with_rendered(symbol, target, comments, false, false, |chunk| {
+                    offset += chunk.text.lines().count();
+                    result.text.push_str(&chunk.text);
+                })?;
+                // Call user code only after releasing the render lock.
                 if !d.instances.is_empty() {
-                    caller(symbol, offset + 1);
+                    caller(symbol, start);
                 }
-                offset += chunk.lines().count();
-                result.text.push_str(&chunk);
                 continue;
             };
             if !d.instances.is_empty() || self.definitions.contains_key(&binding.cell) {
@@ -203,6 +206,18 @@ impl Build {
         };
         let mut text = String::new();
         for symbol in self.order.iter().filter(|s| original.contains(*s)) {
+            if symbol != &binding.cell
+                && !self.definitions[symbol]
+                    .design
+                    .instances
+                    .iter()
+                    .any(|c| c.definition == binding.cell)
+            {
+                self.with_rendered(symbol, target, comments, false, false, |chunk| {
+                    text.push_str(&chunk.text)
+                })?;
+                continue;
+            }
             let d = ordinary(symbol);
             let name = if symbol == &binding.cell {
                 &retained

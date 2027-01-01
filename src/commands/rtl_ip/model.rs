@@ -115,7 +115,7 @@ impl Model {
             files.build(&mut Project::default(), &design.params, std::iter::empty())?;
         let instance = args.instance.clone().unwrap_or_else(|| build.top.clone());
         let mapping = build
-            .rtl_map(true, false)
+            .cached_rtl_map(true, false)
             .map_err(|e| files.diagnostic(e))?;
         let paths = mapping["paths"]
             .as_object()

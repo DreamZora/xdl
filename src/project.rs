@@ -20,7 +20,7 @@ use std::sync::{Arc, Mutex, OnceLock};
 use std::time::{Duration, Instant};
 
 type Params = BTreeMap<String, BigUint>;
-type Renders = Arc<Mutex<BTreeMap<(String, bool, bool), String>>>;
+type Renders = Arc<Mutex<BTreeMap<(String, bool, bool), rtl::Chunk>>>;
 
 #[derive(Debug)]
 struct Source {
@@ -265,27 +265,42 @@ impl Build {
     pub fn rtl(&self, target: &str, comments: bool, simulation: bool) -> Result<String> {
         let mut result = String::new();
         let target = if target == "rtl" { "sv" } else { target };
-        let key = (target.to_owned(), comments, simulation);
         for symbol in &self.order {
-            let mut cache = self.rendered[symbol].lock().expect("render cache");
-            let text = match cache.entry(key.clone()) {
-                std::collections::btree_map::Entry::Occupied(old) => old.into_mut(),
-                std::collections::btree_map::Entry::Vacant(new) => {
-                    let d = &*self.output_design(symbol);
-                    new.insert(
-                        rtl::emit_definition(
-                            d,
-                            symbol,
-                            target,
-                            self.comment_path(d, comments),
-                            simulation,
-                        )
-                        .map_err(|e| locate(e, &d.source))?,
-                    )
-                }
-            };
-            result.push_str(text);
+            self.with_rendered(symbol, target, comments, simulation, false, |chunk| {
+                result.push_str(&chunk.text);
+            })?;
         }
+        Ok(result)
+    }
+
+    // A text-only hit cannot supply locations. Upgrade that one entry on
+    // demand, never invalidating a successful render if the upgrade fails.
+    pub(crate) fn with_rendered<T>(
+        &self,
+        symbol: &str,
+        target: &str,
+        comments: bool,
+        simulation: bool,
+        trace: bool,
+        consume: impl FnOnce(&rtl::Chunk) -> T,
+    ) -> Result<T> {
+        let mut cache = self.rendered[symbol].lock().expect("render cache");
+        let key = (target.to_owned(), comments, simulation);
+        if let Some(hit) = cache.get(&key).filter(|c| !trace || c.traced()) {
+            return Ok(consume(hit));
+        }
+        let d = &*self.output_design(symbol);
+        let chunk = rtl::render(
+            d,
+            symbol,
+            target,
+            self.comment_path(d, comments),
+            simulation,
+            trace,
+        )
+        .map_err(|e| locate(e, &d.source))?;
+        let result = consume(&chunk);
+        cache.insert(key, chunk);
         Ok(result)
     }
 

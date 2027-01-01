@@ -196,3 +196,96 @@ fn initialized_rom_is_self_contained_and_escapes_keywords() {
         assert!(!rtl.contains("always") && !rtl.contains("$readmem"));
     }
 }
+
+// Count real backend entries rather than inferring reuse from equal output.
+// Thread-local because unrelated Rust tests render in parallel.
+thread_local! {
+    static RENDERS: std::cell::Cell<[usize; 4]> = const { std::cell::Cell::new([0; 4]) };
+}
+
+pub(crate) fn rendered(target: &str) {
+    let mut counts = RENDERS.get();
+    counts[match target {
+        "sv" => 0,
+        "v" => 1,
+        "rtlil" => 2,
+        "gates" => 3,
+        _ => unreachable!(),
+    }] += 1;
+    RENDERS.set(counts);
+}
+
+#[test]
+fn mapped_delivery_counts_real_renders_and_rebases_cached_locations() {
+    use crate::project::Project;
+    use serde_json::Value;
+    use std::collections::BTreeMap;
+    let mut sources = BTreeMap::from([
+        (
+            "a.xum".into(),
+            "module A(in d:bit,out q:bit) { drive q=d }".into(),
+        ),
+        (
+            "b.xum".into(),
+            "module B(in d:bit,out q:bit) { drive q=!d }".into(),
+        ),
+        (
+            "top.xum".into(),
+            "module Top(in d:bit,out q:bit) { inst a=A(d=d) inst b=B(d=a.q) drive q=b.q }".into(),
+        ),
+    ]);
+    let mut project = Project::default();
+    let build = project
+        .build(&sources, "top.xum", &Default::default())
+        .unwrap();
+    assert_eq!(build.order, ["A", "B", "Top"]);
+    RENDERS.set([0; 4]);
+    let (text, dual) = build.rtl_with_dual_map("v", true, false).unwrap();
+    assert_eq!(RENDERS.take(), [3, 3, 0, 0]);
+    let (single, sidecar) = build.rtl_with_map("v", true, false).unwrap();
+    assert_eq!(RENDERS.take(), [0, 3, 0, 0]);
+    assert_eq!(single, text);
+    assert_eq!(sidecar["outputs"]["v"], dual["outputs"]["v"]);
+    let want = ["v", "map", "netmap", "gates", "rtlil", "sv"].map(String::from);
+    let result = build.mapped_artifacts(true, &want).unwrap();
+    assert_eq!(RENDERS.take(), [3; 4]);
+    assert_eq!(result.texts["v"], text);
+    assert_eq!(result.map.unwrap().get(), dual.to_string());
+    let raw = result.netmap.unwrap();
+    let saved = crate::SavedMap::parse(raw.get()).unwrap();
+    let all = saved
+        .verify_with_outputs(&build, true, false, &["sv", "v", "gates", "rtlil"])
+        .unwrap();
+    assert_eq!(RENDERS.take(), [3; 4]);
+    assert_eq!(all, result.texts);
+    let pair = ["sv", "v", "map"].map(String::from);
+    let hot = build.mapped_artifacts(true, &pair).unwrap();
+    assert_eq!(RENDERS.take(), [0; 4]);
+    assert_eq!(hot.map.unwrap().get(), dual.to_string());
+    assert_eq!(build.rtl("v", true, false).unwrap(), text);
+    assert_eq!(RENDERS.take(), [0; 4]);
+
+    // B stays reusable but moves down the file when A gains a declaration.
+    sources.insert(
+        "a.xum".into(),
+        "module A(in d:bit,out q:bit) { let tmp=d drive q=tmp }".into(),
+    );
+    let edited = project
+        .build(&sources, "top.xum", &Default::default())
+        .unwrap();
+    assert_eq!(edited.reused, ["B"]);
+    let next = edited.mapped_artifacts(true, &pair).unwrap();
+    assert_eq!(RENDERS.take(), [2, 2, 0, 0]);
+    let actual: Value = serde_json::from_str(next.map.unwrap().get()).unwrap();
+    assert_ne!(
+        actual["definitions"]["B"]["v"]["line"],
+        dual["definitions"]["B"]["v"]["line"]
+    );
+    let clean = Project::default()
+        .build(&sources, "top.xum", &Default::default())
+        .unwrap();
+    assert_eq!(actual, clean.rtl_map(true, false).unwrap());
+    for target in ["sv", "v"] {
+        assert_eq!(next.texts[target], clean.rtl(target, true, false).unwrap());
+    }
+}

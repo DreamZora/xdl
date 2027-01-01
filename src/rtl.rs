@@ -3,6 +3,7 @@ mod cells;
 pub use cells::{CellInstance, CellRtl, InstanceRtl};
 mod clocks;
 mod mapping;
+pub use mapping::MappedArtifacts;
 mod memory;
 mod names;
 #[cfg(all(feature = "named-data", feature = "static-generate"))]
@@ -107,6 +108,31 @@ pub(crate) fn emit_definition(
     path: Option<&str>,
     simulation: bool,
 ) -> Result<String> {
+    Ok(render(d, symbol, target, path, simulation, false)?.text)
+}
+
+/// Only the final text and module-relative marks can survive across edits.
+/// In particular, never retain the Verilog emitter's temporary alias array.
+#[derive(Debug)]
+pub(crate) struct Chunk {
+    pub(crate) text: String,
+    sites: Option<Vec<(usize, usize, Site)>>,
+}
+
+impl Chunk {
+    pub(crate) fn traced(&self) -> bool {
+        self.sites.is_some()
+    }
+}
+
+pub(crate) fn render(
+    d: &Design,
+    symbol: &str,
+    target: &str,
+    path: Option<&str>,
+    simulation: bool,
+    trace: bool,
+) -> Result<Chunk> {
     if matches!(target, "rtlil" | "gates") {
         if simulation {
             return Err(Error::new(
@@ -115,7 +141,7 @@ pub(crate) fn emit_definition(
                 "--sim-rtl does not apply to direct netlists",
             ));
         }
-        return crate::rtlil::render(
+        let text = crate::rtlil::render(
             d,
             symbol,
             target,
@@ -123,19 +149,9 @@ pub(crate) fn emit_definition(
             None,
             0,
             crate::rtlil::Rows::Json(None),
-        );
+        )?;
+        return Ok(Chunk { text, sites: None });
     }
-    Ok(render(d, symbol, target, path, simulation, false)?.text)
-}
-
-fn render(
-    d: &Design,
-    symbol: &str,
-    target: &str,
-    path: Option<&str>,
-    simulation: bool,
-    trace: bool,
-) -> Result<Rtl> {
     if !matches!(target, "sv" | "v") {
         return Err(Error::new(
             d.at,
@@ -153,6 +169,8 @@ fn render(
         }
     }
     memory::check(d)?;
+    #[cfg(test)]
+    tests::rendered(target);
     let mut rtl = Rtl {
         text: String::new(),
         sites: trace.then(Vec::new),
@@ -190,7 +208,10 @@ fn render(
         rtl.registers(d);
     }
     rtl.text.push_str("endmodule\n");
-    Ok(rtl)
+    Ok(Chunk {
+        text: rtl.text,
+        sites: rtl.sites,
+    })
 }
 
 struct Rtl {
@@ -480,4 +501,4 @@ impl Rtl {
 }
 
 #[cfg(test)]
-mod tests;
+pub(crate) mod tests;

@@ -412,12 +412,32 @@ impl<'a> Snapshot<'a> {
         let mut plan_reused = false;
         let mut edit = None;
         let result = (|| {
+            let mapped = req.emit.iter().any(|t| t == "map" || t == "netmap");
+            let net = mapped && req.emit.iter().any(|t| t == "netmap");
             for target in &req.emit {
-                if !req.extensions.is_empty() && artifacts.contains_key(target) {
+                if (mapped || !req.extensions.is_empty()) && artifacts.contains_key(target) {
                     continue;
                 }
                 let artifact = match target.as_str() {
-                    "netmap" => Artifact::Netmap(build.netmap_json(!req.no_source_comments)?),
+                    "map" | "netmap" | "sv" | "v" if mapped => {
+                        let batch = build.mapped_artifacts(!req.no_source_comments, &req.emit)?;
+                        if let Some(map) = batch.map {
+                            artifacts.insert("map".into(), Artifact::Encoded(map));
+                        }
+                        if let Some(map) = batch.netmap {
+                            artifacts.insert("netmap".into(), Artifact::Encoded(map));
+                        }
+                        for (key, text) in batch.texts {
+                            artifacts.insert(key, Artifact::Data(Value::String(text)));
+                        }
+                        continue;
+                    }
+                    // Preserve the first error if a netlist precedes its map.
+                    // The text itself will be collected by the mapped pass.
+                    "rtlil" | "gates" if net => {
+                        build.check_netlist(target)?;
+                        continue;
+                    }
                     "sources" | "source-graph" => {
                         Artifact::Data(self.selection.inventory(&self.sources, target)?)
                     }
@@ -519,7 +539,7 @@ impl<'a> Snapshot<'a> {
 #[serde(untagged)]
 enum Artifact {
     Data(Value),
-    Netmap(Box<serde_json::value::RawValue>),
+    Encoded(Box<serde_json::value::RawValue>),
 }
 
 // Keep the V1 wire order without turning the borrowed snapshot into a second

@@ -57,13 +57,9 @@ fn package(top: String, language: &str, options: Options) -> Result<(Products, V
         files.insert("params.json".into(), pretty(&contract));
         (rtl, map)
     } else {
-        let rtl = build
-            .rtl(language, true, false)
-            .map_err(|e| sources.diagnostic(e))?;
-        let map = build
-            .rtl_map(true, false)
-            .map_err(|e| sources.diagnostic(e))?;
-        (rtl, map)
+        build
+            .rtl_with_dual_map(language, true, false)
+            .map_err(|e| sources.diagnostic(e))?
     };
     let (verification, observers) = checks::render(&build, &options.required)?;
     files.insert(design.clone(), rtl.into_bytes());

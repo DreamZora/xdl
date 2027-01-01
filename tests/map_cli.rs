@@ -271,3 +271,22 @@ fn netlist_verification_requires_the_extended_map_and_exact_file() {
     failure(run(&args), "E_STALE_MAP");
     fs::remove_dir_all(dir).unwrap();
 }
+
+#[test]
+fn combined_requests_are_order_independent_without_merging_the_maps() {
+    let input = ["--session-v1"];
+    let expected = ["map", "netmap", "sv", "v", "gates", "rtlil"];
+    let mut singles = json!({});
+    for target in expected {
+        let reply = session(&input, json!({"version":1,"top":ADDER,"emit":[target]}));
+        singles[target] = reply["artifacts"][target].clone();
+    }
+    for emit in [
+        expected,
+        ["gates", "sv", "map", "rtlil", "netmap", "v"],
+        ["netmap", "map", "v", "sv", "gates", "rtlil"],
+    ] {
+        let reply = session(&input, json!({"version":1,"top":ADDER,"emit":emit}));
+        assert_eq!(reply["artifacts"], singles);
+    }
+}

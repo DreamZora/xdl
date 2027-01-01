@@ -226,7 +226,7 @@ impl Files {
             .as_ref()
             .ok_or("E_EXTENSION: missing packages")?;
         let mapping = build
-            .rtl_map(comments, false)
+            .cached_rtl_map(comments, false)
             .map_err(|e| self.diagnostic(e))?;
         let plan = registry.plan(members, &build.dump(), &mapping, device, selected)?;
         Ok((plan, mapping))

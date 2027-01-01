@@ -1,15 +1,16 @@
 //! Sidecar for the two RTL renderings. Offsets come from the emitter, never
 //! from parsing generated comments. All graph indices stay local to this pass.
-use super::render;
 use crate::dump::{domains, hex, memories};
 use crate::ir::{Design, Id, Op, ResetMode, Role, Signal, Type};
 use crate::project::Build;
 use crate::syntax::Binding;
 use crate::{Error, Result, Span};
+use serde_json::value::RawValue;
 use serde_json::{json, Map, Value};
 use sha2::{Digest, Sha256};
 use std::collections::BTreeMap;
 
+#[derive(Debug)]
 pub(super) enum Site {
     Module,
     Memory(String),
@@ -79,6 +80,20 @@ fn signal(d: &Design, s: &Signal) -> Value {
         });
     }
     item
+}
+
+type Texts = BTreeMap<String, String>;
+
+/// Joint V1 delivery. Encoded maps retain the existing sorted wire format;
+/// the two-dialect map is finalized before netlist coordinates are added.
+pub struct MappedArtifacts {
+    pub texts: Texts,
+    pub map: Option<Box<RawValue>>,
+    pub netmap: Option<Box<RawValue>>,
+}
+
+fn encoded(data: &Value, at: Span) -> Result<Box<RawValue>> {
+    serde_json::value::to_raw_value(data).map_err(|e| Error::new(at, "E_TARGET", e.to_string()))
 }
 
 type Targets = BTreeMap<&'static str, crate::rtlil::Tables>;
@@ -271,6 +286,75 @@ impl Build {
     /// Generate one deterministic sidecar for both complete files, including
     /// the exact source snapshot and the default constraint scenario.
     pub fn rtl_map(&self, comments: bool, simulation: bool) -> Result<Value> {
+        self.map_outputs(comments, simulation, None, &mut Texts::new(), false)
+    }
+
+    /// Keep reusable definition-local RTL and marks for subsequent logical
+    /// or physical delivery. The sidecar itself is always snapshot-specific.
+    pub fn cached_rtl_map(&self, comments: bool, simulation: bool) -> Result<Value> {
+        self.map_outputs(comments, simulation, None, &mut Texts::new(), true)
+    }
+
+    /// Render a single dialect and its explicitly single-target sidecar.
+    pub fn rtl_with_map(
+        &self,
+        target: &str,
+        comments: bool,
+        simulation: bool,
+    ) -> Result<(String, Value)> {
+        self.pair(target, comments, simulation, true)
+    }
+
+    /// Fixed exports have always included the *two*-dialect map, even
+    /// though only one of its renderings is shipped.
+    pub fn rtl_with_dual_map(
+        &self,
+        target: &str,
+        comments: bool,
+        simulation: bool,
+    ) -> Result<(String, Value)> {
+        self.pair(target, comments, simulation, false)
+    }
+
+    fn pair(
+        &self,
+        target: &str,
+        comments: bool,
+        simulation: bool,
+        single: bool,
+    ) -> Result<(String, Value)> {
+        let target = match target {
+            "sv" | "rtl" => "sv",
+            "v" => "v",
+            _ => {
+                return Err(Error::new(
+                    self.root().design.at,
+                    "E_TARGET",
+                    "an RTL sidecar requires sv or v",
+                ))
+            }
+        };
+        let mut texts = Texts::from([(target.to_owned(), String::new())]);
+        let map = self.map_outputs(
+            comments,
+            simulation,
+            single.then_some(target),
+            &mut texts,
+            false,
+        )?;
+        Ok((texts.remove(target).unwrap(), map))
+    }
+
+    // Retain only requested output bytes, never a second copy of a whole
+    // project just to compute its map. Offset adjustment is per build.
+    fn map_outputs(
+        &self,
+        comments: bool,
+        simulation: bool,
+        only: Option<&str>,
+        texts: &mut Texts,
+        cache: bool,
+    ) -> Result<Value> {
         let mut definitions: Map<_, _> = self
             .order
             .iter()
@@ -278,24 +362,38 @@ impl Build {
             .collect();
         let mut outputs = Map::new();
         for target in ["sv", "v"] {
+            if only.is_some_and(|chosen| chosen != target) {
+                continue;
+            }
             let mut hash = Sha256::new();
             let mut lines = 0;
+            let mut text = texts.get_mut(target);
             for symbol in &self.order {
                 let d = &*self.output_design(symbol);
-                let rtl = render(
-                    d,
-                    symbol,
-                    target,
-                    self.comment_path(d, comments),
-                    simulation,
-                    true,
-                )
-                .map_err(|mut e| {
-                    e.source = Some(d.source.clone());
-                    e
-                })?;
-                hash.update(rtl.text.as_bytes());
-                lines += rtl.record(d, &mut definitions[symbol], target, lines);
+                let mut consume = |rtl: &super::Chunk| {
+                    hash.update(rtl.text.as_bytes());
+                    lines += rtl.record(d, &mut definitions[symbol], target, lines);
+                    if let Some(output) = text.as_mut() {
+                        output.push_str(&rtl.text);
+                    }
+                };
+                if cache {
+                    self.with_rendered(symbol, target, comments, simulation, true, consume)?;
+                } else {
+                    let rtl = super::render(
+                        d,
+                        symbol,
+                        target,
+                        self.comment_path(d, comments),
+                        simulation,
+                        true,
+                    )
+                    .map_err(|mut e| {
+                        e.source = Some(d.source.clone());
+                        e
+                    })?;
+                    consume(&rtl);
+                }
             }
             outputs.insert(
                 target.into(),
@@ -316,6 +414,10 @@ impl Build {
             "options":{"source_comments":comments,"sim_rtl":simulation},
             "sources":sources, "paths":self.paths()
         });
+        if let Some(target) = only {
+            map["format"] = json!("xumi-rtl-target-map-v1");
+            map["target"] = json!(target);
+        }
         map["timing_files"] = Value::Array(timing_files);
         map["timing"] = self.timing_json();
         map["outputs"] = Value::Object(outputs);
@@ -339,14 +441,35 @@ impl Build {
     /// Extend the original two-dialect map only when requested. Direct
     /// netlists have no behavioral dual-edge mode.
     pub fn netmap(&self, comments: bool) -> Result<Value> {
-        self.netmap_inner(comments, Trace::Json)
+        self.netmap_inner(comments, Trace::Json, &mut Texts::new())
+    }
+
+    /// Collect requested texts during the ordinary four-format rendering.
+    pub fn netmap_with_outputs(&self, comments: bool, targets: &[&str]) -> Result<(Value, Texts)> {
+        let mut texts = Texts::new();
+        for &target in targets {
+            if !matches!(target, "sv" | "v" | "rtlil" | "gates") {
+                return Err(Error::new(
+                    self.root().design.at,
+                    "E_TARGET",
+                    format!("unsupported netmap target {target}"),
+                ));
+            }
+            texts.insert(target.to_owned(), String::new());
+        }
+        let map = self.netmap_inner(comments, Trace::Json, &mut texts)?;
+        Ok((map, texts))
     }
 
     /// Render in memory before the CLI opens its destination. Trace rows
     /// are sorted once and serialized directly, never expanded to Value.
     pub fn netmap_text(&self, comments: bool) -> Result<String> {
-        let mut output =
-            self.encode_netmap(comments, |fields| serde_json::to_string_pretty(fields))?;
+        let mut output = self.encode_netmap(
+            comments,
+            self.rtl_map(comments, false)?,
+            &mut Texts::new(),
+            |fields| serde_json::to_string_pretty(fields),
+        )?;
         output.push('\n');
         Ok(output)
     }
@@ -354,16 +477,73 @@ impl Build {
     /// Encode directly into a JSON response without allocating a Value per
     /// gate and wire. The result is one JSON object, without a line break.
     pub fn netmap_json(&self, comments: bool) -> Result<Box<serde_json::value::RawValue>> {
-        self.encode_netmap(comments, |fields| serde_json::value::to_raw_value(fields))
+        self.encode_netmap(
+            comments,
+            self.rtl_map(comments, false)?,
+            &mut Texts::new(),
+            |fields| serde_json::value::to_raw_value(fields),
+        )
+    }
+
+    /// Run the same per-definition preflight as direct output, without
+    /// allocating or rendering the netlist before a later mapping request.
+    pub fn check_netlist(&self, target: &str) -> Result<()> {
+        if !matches!(target, "rtlil" | "gates") {
+            return Err(Error::new(
+                self.root().design.at,
+                "E_TARGET",
+                "expected rtlil or gates",
+            ));
+        }
+        for symbol in &self.order {
+            let d = self.output_design(symbol);
+            crate::rtlil::check(&d, target == "gates").map_err(|mut e| {
+                e.source = Some(d.source.clone());
+                e
+            })?;
+        }
+        Ok(())
+    }
+
+    /// Called only for map-bearing sessions. The request is already
+    /// validated for duplicate and unknown targets by the V1 decoder.
+    pub fn mapped_artifacts(&self, comments: bool, emit: &[String]) -> Result<MappedArtifacts> {
+        let net = emit.iter().any(|t| t == "netmap");
+        let dual = emit.iter().any(|t| t == "map");
+        let mut texts = Texts::new();
+        for target in emit {
+            match target.as_str() {
+                "sv" | "v" => (),
+                "rtlil" | "gates" if net => (),
+                _ => continue,
+            }
+            texts.insert(target.clone(), String::new());
+        }
+        let rtl = self.map_outputs(comments, false, None, &mut texts, true)?;
+        let map = if dual {
+            Some(encoded(&rtl, self.root().design.at)?)
+        } else {
+            None
+        };
+        let netmap = if net {
+            Some(self.encode_netmap(comments, rtl, &mut texts, |fields| {
+                serde_json::value::to_raw_value(fields)
+            })?)
+        } else {
+            None
+        };
+        Ok(MappedArtifacts { texts, map, netmap })
     }
 
     fn encode_netmap<T>(
         &self,
         comments: bool,
+        rtl: Value,
+        texts: &mut Texts,
         encode: impl FnOnce(&Section<'_, Definitions<'_>>) -> serde_json::Result<T>,
     ) -> Result<T> {
         let mut tables = Tables::new();
-        let map = self.netmap_inner(comments, Trace::Compact(&mut tables))?;
+        let map = self.extend_netmap(rtl, comments, Trace::Compact(&mut tables), texts)?;
         let invalid = || {
             Error::new(
                 self.root().design.at,
@@ -392,14 +572,28 @@ impl Build {
             .map_err(|err| Error::new(self.root().design.at, "E_TARGET", err.to_string()))
     }
 
-    // Consume only the private copy produced by the strict decoder.
-    pub(crate) fn verify_owned_netmap(&self, mut saved: Value, comments: bool) -> Result<()> {
-        let current = self.netmap_inner(comments, Trace::Verify(&mut saved))?;
+    pub(crate) fn verify_owned_netmap(
+        &self,
+        mut saved: Value,
+        comments: bool,
+        texts: &mut Texts,
+    ) -> Result<()> {
+        let current = self.netmap_inner(comments, Trace::Verify(&mut saved), texts)?;
         self.compare_map(&saved, current)
     }
 
-    fn netmap_inner(&self, comments: bool, mut trace: Trace<'_>) -> Result<Value> {
-        let mut map = self.rtl_map(comments, false)?;
+    fn netmap_inner(&self, comments: bool, trace: Trace<'_>, texts: &mut Texts) -> Result<Value> {
+        let rtl = self.map_outputs(comments, false, None, texts, false)?;
+        self.extend_netmap(rtl, comments, trace, texts)
+    }
+
+    fn extend_netmap(
+        &self,
+        mut map: Value,
+        comments: bool,
+        mut trace: Trace<'_>,
+        texts: &mut Texts,
+    ) -> Result<Value> {
         map["format"] = json!("xumi-netmap-v1");
         for target in ["rtlil", "gates"] {
             let mut hash = Sha256::new();
@@ -421,6 +615,9 @@ impl Build {
                 })?;
                 hash.update(text.as_bytes());
                 lines += text.lines().count();
+                if let Some(output) = texts.get_mut(target) {
+                    output.push_str(&text);
+                }
             }
             map["outputs"][target] = json!({"lines":lines, "sha256":hex(hash.finalize())});
         }
@@ -434,13 +631,44 @@ impl Build {
     /// A match requires the entire record, not just a digest copied from a
     /// previously valid output. No old locations are trusted for diagnostics.
     pub fn verify_rtl_map(&self, saved: &Value, comments: bool, simulation: bool) -> Result<()> {
-        self.compare_map(saved, self.rtl_map(comments, simulation)?)
+        self.verify_rtl_outputs(saved, comments, simulation, &mut Texts::new())
+    }
+
+    pub(crate) fn verify_rtl_outputs(
+        &self,
+        saved: &Value,
+        comments: bool,
+        simulation: bool,
+        texts: &mut Texts,
+    ) -> Result<()> {
+        let only = if saved["format"] == "xumi-rtl-target-map-v1" {
+            match saved["target"].as_str() {
+                Some(t @ ("sv" | "v")) if texts.keys().all(|key| key == t) => Some(t),
+                _ => {
+                    return Err(Error::new(
+                        self.root().design.at,
+                        "E_STALE_MAP",
+                        "wrong single RTL map target",
+                    ))
+                }
+            }
+        } else {
+            None
+        };
+        self.compare_map(
+            saved,
+            self.map_outputs(comments, simulation, only, texts, false)?,
+        )
     }
 
     fn compare_map(&self, saved: &Value, current: Value) -> Result<()> {
         if current == *saved {
             return Ok(());
         }
+        self.map_mismatch(saved, &current)
+    }
+
+    pub(crate) fn map_mismatch(&self, saved: &Value, current: &Value) -> Result<()> {
         let d = &self.root().design;
         let stale = |at, message: String| {
             let mut error = Error::new(at, "E_STALE_MAP", message);
@@ -537,9 +765,9 @@ impl Build {
     }
 }
 
-impl super::Rtl {
+impl super::Chunk {
     pub(super) fn record(
-        self,
+        &self,
         d: &Design,
         def: &mut Value,
         target: &str,
@@ -550,7 +778,7 @@ impl super::Rtl {
         let mut line_start = 0;
         let mut last = 0;
         // All marked spans are single-line and in output order.
-        for (start, end, site) in self.sites.unwrap() {
+        for &(start, end, ref site) in self.sites.as_ref().expect("traced rendering") {
             for (offset, _) in self.text[last..start].match_indices('\n') {
                 line_start = last + offset + 1;
                 line += 1;
@@ -565,7 +793,7 @@ impl super::Rtl {
                 Site::Module => &mut *def,
                 Site::Memory(name) => &mut def["memories"][name],
                 Site::MemoryPin(name, pin) => {
-                    let (port, field) = match pin {
+                    let (port, field) = match *pin {
                         "ra" => ("read", "address"),
                         "re" => ("read", "enable"),
                         "wa" => ("write", "address"),
@@ -582,13 +810,13 @@ impl super::Rtl {
                 Site::Generated(at, width, role) => {
                     let item = &mut def["generated"][&self.text[start..end]];
                     if item.is_null() {
-                        *item = json!({"source":at,"role":role,"lsb":0,"msb":width-1});
+                        *item = json!({"source":at,"role":role,"lsb":0,"msb":*width-1});
                     }
                     item
                 }
                 Site::Driver(name, id) => {
                     let kind = match signals[name.as_str()].role {
-                        Role::Reg { reset: Some(r), .. } if r == id => "reset",
+                        Role::Reg { reset: Some(r), .. } if r == *id => "reset",
                         Role::Reg { .. } => "next",
                         Role::Let { .. } => "bind",
                         Role::Output { .. } if d.latch.is_some() => "follow",
@@ -596,7 +824,7 @@ impl super::Rtl {
                     };
                     let item = &mut def["signals"][name]["drivers"][kind];
                     if item.is_null() {
-                        *item = json!({"source":d.nodes[id].at,"references":references(d,id)});
+                        *item = json!({"source":d.nodes[*id].at,"references":references(d,*id)});
                     }
                     item
                 }
