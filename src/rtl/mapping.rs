@@ -84,16 +84,60 @@ fn signal(d: &Design, s: &Signal) -> Value {
 
 type Texts = BTreeMap<String, String>;
 
-/// Joint V1 delivery. Encoded maps retain the existing sorted wire format;
-/// the two-dialect map is finalized before netlist coordinates are added.
-pub struct MappedArtifacts {
-    pub texts: Texts,
-    pub map: Option<Box<RawValue>>,
-    pub netmap: Option<Box<RawValue>>,
+/// A fresh netmap and its associated texts. Only the generator may supply
+/// the reference for checking an external map, never another input file.
+pub struct GeneratedNetmap<'a> {
+    build: &'a Build,
+    map: Value,
+    texts: Texts,
 }
 
-fn encoded(data: &Value, at: Span) -> Result<Box<RawValue>> {
-    serde_json::value::to_raw_value(data).map_err(|e| Error::new(at, "E_TARGET", e.to_string()))
+impl GeneratedNetmap<'_> {
+    pub fn map(&self) -> &Value {
+        &self.map
+    }
+
+    pub fn texts(&self) -> &Texts {
+        &self.texts
+    }
+
+    pub fn verify(&self, saved: crate::SavedMap) -> Result<()> {
+        saved.verify_generated_netmap(self.build, &self.map)
+    }
+
+    pub fn into_parts(self) -> (Value, Texts) {
+        (self.map, self.texts)
+    }
+}
+
+/// A completed RTL pass. Delay the netlist extension until its position
+/// in the request, so earlier diagnostics still belong to earlier targets.
+pub struct MappedRtl<'a> {
+    build: &'a Build,
+    comments: bool,
+    texts: Texts,
+    map: Value,
+}
+
+impl MappedRtl<'_> {
+    pub fn into_parts(self) -> (Value, Texts) {
+        (self.map, self.texts)
+    }
+
+    /// Only freeze a separate copy when both maps are requested.
+    pub fn encoded_map(&self) -> Result<Box<RawValue>> {
+        serde_json::value::to_raw_value(&self.map)
+            .map_err(|e| Error::new(self.build.root().design.at, "E_TARGET", e.to_string()))
+    }
+
+    pub fn into_netmap(mut self) -> Result<(Box<RawValue>, Texts)> {
+        let netmap =
+            self.build
+                .encode_netmap(self.comments, self.map, &mut self.texts, |fields| {
+                    serde_json::value::to_raw_value(fields)
+                })?;
+        Ok((netmap, self.texts))
+    }
 }
 
 type Targets = BTreeMap<&'static str, crate::rtlil::Tables>;
@@ -445,7 +489,11 @@ impl Build {
     }
 
     /// Collect requested texts during the ordinary four-format rendering.
-    pub fn netmap_with_outputs(&self, comments: bool, targets: &[&str]) -> Result<(Value, Texts)> {
+    pub fn netmap_with_outputs(
+        &self,
+        comments: bool,
+        targets: &[&str],
+    ) -> Result<GeneratedNetmap<'_>> {
         let mut texts = Texts::new();
         for &target in targets {
             if !matches!(target, "sv" | "v" | "rtlil" | "gates") {
@@ -458,7 +506,11 @@ impl Build {
             texts.insert(target.to_owned(), String::new());
         }
         let map = self.netmap_inner(comments, Trace::Json, &mut texts)?;
-        Ok((map, texts))
+        Ok(GeneratedNetmap {
+            build: self,
+            map,
+            texts,
+        })
     }
 
     /// Render in memory before the CLI opens its destination. Trace rows
@@ -507,9 +559,8 @@ impl Build {
 
     /// Called only for map-bearing sessions. The request is already
     /// validated for duplicate and unknown targets by the V1 decoder.
-    pub fn mapped_artifacts(&self, comments: bool, emit: &[String]) -> Result<MappedArtifacts> {
+    pub fn mapped_rtl(&self, comments: bool, emit: &[String]) -> Result<MappedRtl<'_>> {
         let net = emit.iter().any(|t| t == "netmap");
-        let dual = emit.iter().any(|t| t == "map");
         let mut texts = Texts::new();
         for target in emit {
             match target.as_str() {
@@ -519,20 +570,13 @@ impl Build {
             }
             texts.insert(target.clone(), String::new());
         }
-        let rtl = self.map_outputs(comments, false, None, &mut texts, true)?;
-        let map = if dual {
-            Some(encoded(&rtl, self.root().design.at)?)
-        } else {
-            None
-        };
-        let netmap = if net {
-            Some(self.encode_netmap(comments, rtl, &mut texts, |fields| {
-                serde_json::value::to_raw_value(fields)
-            })?)
-        } else {
-            None
-        };
-        Ok(MappedArtifacts { texts, map, netmap })
+        let map = self.map_outputs(comments, false, None, &mut texts, true)?;
+        Ok(MappedRtl {
+            build: self,
+            comments,
+            texts,
+            map,
+        })
     }
 
     fn encode_netmap<T>(
@@ -631,7 +675,7 @@ impl Build {
     /// A match requires the entire record, not just a digest copied from a
     /// previously valid output. No old locations are trusted for diagnostics.
     pub fn verify_rtl_map(&self, saved: &Value, comments: bool, simulation: bool) -> Result<()> {
-        self.verify_rtl_outputs(saved, comments, simulation, &mut Texts::new())
+        self.compare_map(saved, self.rtl_map(comments, simulation)?)
     }
 
     pub(crate) fn verify_rtl_outputs(
@@ -665,10 +709,15 @@ impl Build {
         if current == *saved {
             return Ok(());
         }
-        self.map_mismatch(saved, &current)
+        self.map_mismatch(saved, &current, |key| current[key] == saved[key])
     }
 
-    pub(crate) fn map_mismatch(&self, saved: &Value, current: &Value) -> Result<()> {
+    pub(crate) fn map_mismatch(
+        &self,
+        saved: &Value,
+        current: &Value,
+        same_field: impl Fn(&str) -> bool,
+    ) -> Result<()> {
         let d = &self.root().design;
         let stale = |at, message: String| {
             let mut error = Error::new(at, "E_STALE_MAP", message);
@@ -742,7 +791,7 @@ impl Build {
             "outputs",
         ]
         .into_iter()
-        .find(|&key| current[key] != saved[key])
+        .find(|&key| !same_field(key))
         .unwrap_or("fields");
         let changed_file = match field {
             "sources" => self

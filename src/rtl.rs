@@ -3,7 +3,7 @@ mod cells;
 pub use cells::{CellInstance, CellRtl, InstanceRtl};
 mod clocks;
 mod mapping;
-pub use mapping::MappedArtifacts;
+pub use mapping::{GeneratedNetmap, MappedRtl};
 mod memory;
 mod names;
 #[cfg(all(feature = "named-data", feature = "static-generate"))]

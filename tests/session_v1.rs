@@ -79,6 +79,40 @@ fn trace(args: &[&str]) -> Value {
 }
 
 #[test]
+fn a_later_netmap_cannot_move_the_first_target_error() {
+    // Gates charge output bits at the declaration, word RTLIL charges
+    // the expanded constant at its use. Both are over the same budget.
+    let source = "module Wide(in x:bit, out q:uint[1048577]) { drive q=0 }";
+    let file = std::path::absolute(BLINK).unwrap();
+    let request = |emit: &[&str]| {
+        json!({
+            "version":1,"top":BLINK,"emit":emit,"overlays":{(file.to_str().unwrap()):source}
+        })
+        .to_string()
+    };
+    let replies = exchange(
+        &[
+            &request(&["gates"]),
+            &request(&["rtlil"]),
+            &request(&["sv", "gates", "netmap"]),
+            &request(&["map", "gates", "rtlil", "netmap"]),
+            &request(&["netmap", "gates", "sv"]),
+            &request(&["sv"]),
+        ],
+        1,
+    );
+    let gates = &replies[0]["diagnostic"];
+    let words = &replies[1]["diagnostic"];
+    assert_eq!(gates["code"], "E_TARGET");
+    assert_eq!(words["code"], "E_TARGET");
+    assert_ne!(gates["primary"], words["primary"]);
+    assert_eq!(replies[2]["diagnostic"], *gates);
+    assert_eq!(replies[3]["diagnostic"], *gates);
+    assert_eq!(replies[4]["diagnostic"], *words);
+    assert_eq!(replies[5]["ok"], true);
+}
+
+#[test]
 fn session_has_no_implicit_files_or_cli_overrides() {
     for args in [
         &["--session-v1", BLINK][..],

@@ -175,9 +175,7 @@ impl DiffOptions {
             let generated = build
                 .netmap_with_outputs(true, targets.as_deref().unwrap_or_default())
                 .map_err(diagnostic)?;
-            saved
-                .verify_generated_netmap(build, &generated.0)
-                .map_err(diagnostic)?;
+            generated.verify(saved).map_err(diagnostic)?;
             Some(generated)
         } else {
             None
@@ -203,7 +201,8 @@ impl DiffOptions {
                     .build
                     .netmap_with_outputs(true, &targets)
                     .map_err(diagnostic)?,
-            };
+            }
+            .into_parts();
             let (report, map) = input.inventory(&compiler, &targets, map)?;
             reports.push((report, map, texts));
         }

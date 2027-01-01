@@ -27,6 +27,33 @@ fn rejected(build: &Build, map: &Value) {
     assert_eq!(borrowed.message, owned.message);
     assert_eq!(borrowed.source, owned.source);
     assert_eq!(borrowed.at, owned.at);
+    let generated = build.netmap_with_outputs(true, &[]).unwrap();
+    let checked = generated
+        .verify(SavedMap::parse(&map.to_string()).unwrap())
+        .unwrap_err();
+    assert_eq!(checked.code, borrowed.code);
+    assert_eq!(checked.message, borrowed.message);
+    assert_eq!(checked.at, borrowed.at);
+}
+
+#[test]
+fn one_dialect_never_satisfies_a_dual_map_contract() {
+    let project = build(XOR);
+    let (_, mut single) = project.rtl_with_map("v", true, false).unwrap();
+    assert_eq!(
+        project
+            .verify_rtl_map(&single, true, false)
+            .unwrap_err()
+            .code,
+        "E_STALE_MAP"
+    );
+    single["format"] = "xumi-rtl-map-v1".into();
+    single.as_object_mut().unwrap().remove("target");
+    let saved = SavedMap::parse(&single.to_string()).unwrap();
+    assert_eq!(
+        saved.verify(&project, true, false).unwrap_err().code,
+        "E_STALE_MAP"
+    );
 }
 
 #[test]

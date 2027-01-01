@@ -131,6 +131,13 @@ fn verify_all_gate_rows_before_synthesis_options_even_without_yosys() {
         );
     }
 
+    let mut wrong_output = map.clone();
+    wrong_output["outputs"]["sv"]["sha256"] = json!("stale");
+    files.put("map.json", wrong_output.to_string());
+    let error = command(&args);
+    assert_eq!(error.status.code(), Some(1));
+    assert!(String::from_utf8_lossy(&error.stderr).contains("mismatch in outputs"));
+
     // Neither the four RTL digests nor the logical counts detect a changed
     // gate coordinate. An invalid synthesis request must not mask it either.
     let row = &mut map["definitions"]["Adder"]["netlists"]["gates"]["cells"]["$xumi$c0"];

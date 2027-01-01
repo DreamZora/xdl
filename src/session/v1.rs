@@ -412,22 +412,37 @@ impl<'a> Snapshot<'a> {
         let mut plan_reused = false;
         let mut edit = None;
         let result = (|| {
-            let mapped = req.emit.iter().any(|t| t == "map" || t == "netmap");
-            let net = mapped && req.emit.iter().any(|t| t == "netmap");
+            let dual = req.emit.iter().any(|t| t == "map");
+            let net = req.emit.iter().any(|t| t == "netmap");
+            let mapped = dual || net;
+            let mut pending = None;
             for target in &req.emit {
                 if (mapped || !req.extensions.is_empty()) && artifacts.contains_key(target) {
                     continue;
                 }
                 let artifact = match target.as_str() {
                     "map" | "netmap" | "sv" | "v" if mapped => {
-                        let batch = build.mapped_artifacts(!req.no_source_comments, &req.emit)?;
-                        if let Some(map) = batch.map {
-                            artifacts.insert("map".into(), Artifact::Encoded(map));
+                        if pending.is_none() {
+                            pending = Some(build.mapped_rtl(!req.no_source_comments, &req.emit)?);
                         }
-                        if let Some(map) = batch.netmap {
+                        if net && target != "netmap" {
+                            continue;
+                        }
+                        let batch = pending.take().unwrap();
+                        let texts = if net {
+                            if dual {
+                                artifacts
+                                    .insert("map".into(), Artifact::Encoded(batch.encoded_map()?));
+                            }
+                            let (map, texts) = batch.into_netmap()?;
                             artifacts.insert("netmap".into(), Artifact::Encoded(map));
-                        }
-                        for (key, text) in batch.texts {
+                            texts
+                        } else {
+                            let (map, texts) = batch.into_parts();
+                            artifacts.insert("map".into(), Artifact::Data(map));
+                            texts
+                        };
+                        for (key, text) in texts {
                             artifacts.insert(key, Artifact::Data(Value::String(text)));
                         }
                         continue;

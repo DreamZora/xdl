@@ -218,7 +218,6 @@ pub(crate) fn rendered(target: &str) {
 #[test]
 fn mapped_delivery_counts_real_renders_and_rebases_cached_locations() {
     use crate::project::Project;
-    use serde_json::Value;
     use std::collections::BTreeMap;
     let mut sources = BTreeMap::from([
         (
@@ -247,21 +246,21 @@ fn mapped_delivery_counts_real_renders_and_rebases_cached_locations() {
     assert_eq!(single, text);
     assert_eq!(sidecar["outputs"]["v"], dual["outputs"]["v"]);
     let want = ["v", "map", "netmap", "gates", "rtlil", "sv"].map(String::from);
-    let result = build.mapped_artifacts(true, &want).unwrap();
+    let batch = build.mapped_rtl(true, &want).unwrap();
+    assert_eq!(batch.encoded_map().unwrap().get(), dual.to_string());
+    let (raw, texts) = batch.into_netmap().unwrap();
     assert_eq!(RENDERS.take(), [3; 4]);
-    assert_eq!(result.texts["v"], text);
-    assert_eq!(result.map.unwrap().get(), dual.to_string());
-    let raw = result.netmap.unwrap();
+    assert_eq!(texts["v"], text);
     let saved = crate::SavedMap::parse(raw.get()).unwrap();
     let all = saved
         .verify_with_outputs(&build, true, false, &["sv", "v", "gates", "rtlil"])
         .unwrap();
     assert_eq!(RENDERS.take(), [3; 4]);
-    assert_eq!(all, result.texts);
+    assert_eq!(all, texts);
     let pair = ["sv", "v", "map"].map(String::from);
-    let hot = build.mapped_artifacts(true, &pair).unwrap();
+    let hot = build.mapped_rtl(true, &pair).unwrap().into_parts();
     assert_eq!(RENDERS.take(), [0; 4]);
-    assert_eq!(hot.map.unwrap().get(), dual.to_string());
+    assert_eq!(hot.0, dual);
     assert_eq!(build.rtl("v", true, false).unwrap(), text);
     assert_eq!(RENDERS.take(), [0; 4]);
 
@@ -274,9 +273,8 @@ fn mapped_delivery_counts_real_renders_and_rebases_cached_locations() {
         .build(&sources, "top.xum", &Default::default())
         .unwrap();
     assert_eq!(edited.reused, ["B"]);
-    let next = edited.mapped_artifacts(true, &pair).unwrap();
+    let (actual, next) = edited.mapped_rtl(true, &pair).unwrap().into_parts();
     assert_eq!(RENDERS.take(), [2, 2, 0, 0]);
-    let actual: Value = serde_json::from_str(next.map.unwrap().get()).unwrap();
     assert_ne!(
         actual["definitions"]["B"]["v"]["line"],
         dual["definitions"]["B"]["v"]["line"]
@@ -286,6 +284,6 @@ fn mapped_delivery_counts_real_renders_and_rebases_cached_locations() {
         .unwrap();
     assert_eq!(actual, clean.rtl_map(true, false).unwrap());
     for target in ["sv", "v"] {
-        assert_eq!(next.texts[target], clean.rtl(target, true, false).unwrap());
+        assert_eq!(next[target], clean.rtl(target, true, false).unwrap());
     }
 }

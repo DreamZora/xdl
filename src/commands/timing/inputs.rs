@@ -169,9 +169,10 @@ impl Options {
         let artifact = |kind| {
             Files::artifact(false, &build, kind, true, false).map_err(|e| files.diagnostic(e))
         };
-        let (meta, outputs) = build
+        let generated = build
             .netmap_with_outputs(true, &["rtlil"])
             .map_err(|e| files.diagnostic(e))?;
+        let meta = generated.map();
         let graph = artifact("ir")?;
         let timing = artifact("timing")?;
         ensure!(
@@ -186,10 +187,10 @@ impl Options {
             );
             crate::commands::project::check_boundaries(manifest, &graph)?;
         }
-        for (name, data) in [("netmap", &meta), ("ir", &graph), ("timing", &timing)] {
+        for (name, data) in [("netmap", meta), ("ir", &graph), ("timing", &timing)] {
             fs::write(work.join(format!("design.{name}")), data.to_string()).map_err(io)?;
         }
-        let rtlil = &outputs["rtlil"];
+        let rtlil = &generated.texts()["rtlil"];
         let path = work.join("design.rtlil");
         fs::write(&path, rtlil).map_err(io)?;
 
@@ -203,11 +204,9 @@ impl Options {
             saved.direct(),
             "{map}: E_STALE_MAP: direct netlists require --emit netmap"
         );
-        saved
-            .verify_generated_netmap(&build, &meta)
-            .map_err(|e| files.diagnostic(e))?;
+        generated.verify(saved).map_err(|e| files.diagnostic(e))?;
         crate::verify_rtl("rtlil", &path.to_string_lossy(), rtlil.as_bytes())?;
-        Ok((meta, graph))
+        Ok((generated.into_parts().0, graph))
     }
 }
 

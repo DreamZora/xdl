@@ -71,7 +71,7 @@ impl SavedMap {
     /// Compare against a trusted, unmodified netmap just generated from
     /// this build, not a second external document. See verify() when no
     /// such map is available. Never expand all saved gate rows into JSON.
-    pub fn verify_generated_netmap(
+    pub(crate) fn verify_generated_netmap(
         self,
         build: &crate::project::Build,
         current: &Value,
@@ -79,7 +79,9 @@ impl SavedMap {
         if self.direct() && same_region(&self.0, current, Region::Root) {
             return Ok(());
         }
-        build.map_mismatch(&self.0, current)
+        build.map_mismatch(&self.0, current, |key| {
+            same_region(&self.0[key], &current[key], Region::Root.member(key))
+        })
     }
 }
 
