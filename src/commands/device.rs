@@ -119,8 +119,7 @@ pub(super) fn load(dir: &Path) -> Result<(Description, Value, String), String> {
         Input::Legacy => {
             let metadata = read(dir, "device.json")?;
             let switches = read(dir, "switches.bin")?;
-            let (device, graph) = Device::read(&metadata, &switches)?;
-            let id = digest(&metadata);
+            let (device, graph, id) = Device::read_package(metadata, &switches)?;
             let data = json!({"device.json":id, "switches.bin":device.switches_sha256});
             let desc = Description {
                 device,
