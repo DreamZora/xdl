@@ -1,0 +1,791 @@
+{
+  "revision": "6bb38f0ab357b16343cbfc6bd1e2ac40543ffa20425e9b567e4e36943ae0fc1f",
+  "implementation": "native",
+  "signoff": false,
+  "timing": "not_verified",
+  "board": "not_run",
+  "cases": {
+    "hx1k/counter": {
+      "seeds": {
+        "1": {
+          "audit": {
+            "resources": {
+              "clock": 1,
+              "input": 2,
+              "output": 3,
+              "dff": 3,
+              "lut": 4
+            },
+            "occupied": 13,
+            "paths": {
+              "wires": 69,
+              "switches": 59,
+              "records": 319904,
+              "sinks": 22,
+              "other_active_inputs": 0,
+              "switches_without_delay": 0
+            },
+            "bits": 256768,
+            "explicit_bits": 407,
+            "image_bytes": 32216,
+            "image_sha256": "c717f6b3146a6e7bdbc59f710e720ce4d3bb7649cf1f0450e69d23548368a76c",
+            "crc": "checked",
+            "readback_sites": "checked"
+          },
+          "behavior": {
+            "status": "checked",
+            "pin_samples": 95,
+            "measured": [
+              "PASS samples=95"
+            ]
+          },
+          "pins": 6,
+          "lut_sites": 7,
+          "dff": 3,
+          "ram": null,
+          "dsp": null
+        },
+        "7": {
+          "audit": {
+            "resources": {
+              "clock": 1,
+              "input": 2,
+              "output": 3,
+              "dff": 3,
+              "lut": 4
+            },
+            "occupied": 13,
+            "paths": {
+              "wires": 69,
+              "switches": 59,
+              "records": 319904,
+              "sinks": 22,
+              "other_active_inputs": 0,
+              "switches_without_delay": 0
+            },
+            "bits": 256768,
+            "explicit_bits": 405,
+            "image_bytes": 32216,
+            "image_sha256": "d495b73825e00ebd2ec14b9f185d3cfe3ffddc70ed939b212db854a6f191161e",
+            "crc": "checked",
+            "readback_sites": "checked"
+          },
+          "behavior": {
+            "status": "checked",
+            "pin_samples": 95,
+            "measured": [
+              "PASS samples=95"
+            ]
+          },
+          "pins": 6,
+          "lut_sites": 7,
+          "dff": 3,
+          "ram": null,
+          "dsp": null
+        },
+        "41": {
+          "audit": {
+            "resources": {
+              "clock": 1,
+              "input": 2,
+              "output": 3,
+              "dff": 3,
+              "lut": 4
+            },
+            "occupied": 13,
+            "paths": {
+              "wires": 68,
+              "switches": 58,
+              "records": 319904,
+              "sinks": 22,
+              "other_active_inputs": 0,
+              "switches_without_delay": 0
+            },
+            "bits": 256768,
+            "explicit_bits": 401,
+            "image_bytes": 32216,
+            "image_sha256": "8bc493d7cf93ab74f563bc8df47b4508bc8cd7649dd0692d384f2d6c826ed132",
+            "crc": "checked",
+            "readback_sites": "checked"
+          },
+          "behavior": {
+            "status": "checked",
+            "pin_samples": 95,
+            "measured": [
+              "PASS samples=95"
+            ]
+          },
+          "pins": 6,
+          "lut_sites": 7,
+          "dff": 3,
+          "ram": null,
+          "dsp": null
+        }
+      },
+      "faults": {},
+      "failures": [
+        "faults: Traceback (most recent call last):\n  File \"/home/runner/work/xumi/xumi/experiments/stage175/native/check.py\", line 235, in run_case\n    outcome = faults(folder, case, part, pins, produce, data)\n  File \"/home/runner/work/xumi/xumi/experiments/stage175/native/check.py\", line 131, in faults\n    require(\"package\" in wrong.lower() or \"target\" in wrong.lower(), wrong)\n    ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/runner/work/xumi/xumi/experiments/stage175/native/verify.py\", line 19, in require\n    raise ValueError(detail)\nValueError: E_DEVICE_DATA: pins require hx1k-wrong, data describes hx1k-tq144\n"
+      ]
+    },
+    "hx8k/counter": {
+      "seeds": {
+        "1": {
+          "audit": {
+            "resources": {
+              "clock": 1,
+              "input": 2,
+              "output": 3,
+              "dff": 3,
+              "lut": 4
+            },
+            "occupied": 13,
+            "paths": {
+              "wires": 84,
+              "switches": 74,
+              "records": 1652480,
+              "sinks": 22,
+              "other_active_inputs": 0,
+              "switches_without_delay": 0
+            },
+            "bits": 1079808,
+            "explicit_bits": 439,
+            "image_bytes": 135096,
+            "image_sha256": "0a831f267b6107a7754186e16bc9411a7f223506fab13be69788c717ff5e6126",
+            "crc": "checked",
+            "readback_sites": "checked"
+          },
+          "behavior": {
+            "status": "checked",
+            "pin_samples": 95,
+            "measured": [
+              "PASS samples=95"
+            ]
+          },
+          "pins": 6,
+          "lut_sites": 7,
+          "dff": 3,
+          "ram": null,
+          "dsp": null
+        },
+        "7": {
+          "audit": {
+            "resources": {
+              "clock": 1,
+              "input": 2,
+              "output": 3,
+              "dff": 3,
+              "lut": 4
+            },
+            "occupied": 13,
+            "paths": {
+              "wires": 84,
+              "switches": 74,
+              "records": 1652480,
+              "sinks": 22,
+              "other_active_inputs": 0,
+              "switches_without_delay": 0
+            },
+            "bits": 1079808,
+            "explicit_bits": 436,
+            "image_bytes": 135096,
+            "image_sha256": "15bc6f2fb319aa8ed489049e1761161a3290c43c793ab6b905742953a8da9a25",
+            "crc": "checked",
+            "readback_sites": "checked"
+          },
+          "behavior": {
+            "status": "checked",
+            "pin_samples": 95,
+            "measured": [
+              "PASS samples=95"
+            ]
+          },
+          "pins": 6,
+          "lut_sites": 7,
+          "dff": 3,
+          "ram": null,
+          "dsp": null
+        },
+        "41": {
+          "audit": {
+            "resources": {
+              "clock": 1,
+              "input": 2,
+              "output": 3,
+              "dff": 3,
+              "lut": 4
+            },
+            "occupied": 13,
+            "paths": {
+              "wires": 78,
+              "switches": 68,
+              "records": 1652480,
+              "sinks": 22,
+              "other_active_inputs": 0,
+              "switches_without_delay": 0
+            },
+            "bits": 1079808,
+            "explicit_bits": 430,
+            "image_bytes": 135096,
+            "image_sha256": "47971de1f6eb05143155d68cad4fb0b8dc35b37c7f97e7d65cdc728b3f77ac6a",
+            "crc": "checked",
+            "readback_sites": "checked"
+          },
+          "behavior": {
+            "status": "checked",
+            "pin_samples": 95,
+            "measured": [
+              "PASS samples=95"
+            ]
+          },
+          "pins": 6,
+          "lut_sites": 7,
+          "dff": 3,
+          "ram": null,
+          "dsp": null
+        }
+      },
+      "faults": {},
+      "failures": [
+        "faults: Traceback (most recent call last):\n  File \"/home/runner/work/xumi/xumi/experiments/stage175/native/check.py\", line 235, in run_case\n    outcome = faults(folder, case, part, pins, produce, data)\n  File \"/home/runner/work/xumi/xumi/experiments/stage175/native/check.py\", line 131, in faults\n    require(\"package\" in wrong.lower() or \"target\" in wrong.lower(), wrong)\n    ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/runner/work/xumi/xumi/experiments/stage175/native/verify.py\", line 19, in require\n    raise ValueError(detail)\nValueError: E_DEVICE_DATA: pins require hx8k-wrong, data describes hx8k-ct256\n"
+      ]
+    },
+    "up5k/counter": {
+      "seeds": {
+        "1": {
+          "audit": {
+            "resources": {
+              "clock": 1,
+              "input": 2,
+              "output": 3,
+              "dff": 3,
+              "lut": 4
+            },
+            "occupied": 13,
+            "paths": {
+              "wires": 96,
+              "switches": 86,
+              "records": 1219104,
+              "sinks": 22,
+              "other_active_inputs": 0,
+              "switches_without_delay": 0
+            },
+            "bits": 831488,
+            "explicit_bits": 476,
+            "image_bytes": 104086,
+            "image_sha256": "3dad804d36734a96d5867a60e5ea9b934de047b0a33396e4026ef805f0fd02c9",
+            "crc": "checked",
+            "readback_sites": "checked"
+          },
+          "behavior": {
+            "status": "checked",
+            "pin_samples": 95,
+            "measured": [
+              "PASS samples=95"
+            ]
+          },
+          "pins": 6,
+          "lut_sites": 7,
+          "dff": 3,
+          "ram": null,
+          "dsp": null
+        },
+        "7": {
+          "audit": {
+            "resources": {
+              "clock": 1,
+              "input": 2,
+              "output": 3,
+              "dff": 3,
+              "lut": 4
+            },
+            "occupied": 13,
+            "paths": {
+              "wires": 91,
+              "switches": 81,
+              "records": 1219104,
+              "sinks": 22,
+              "other_active_inputs": 0,
+              "switches_without_delay": 0
+            },
+            "bits": 831488,
+            "explicit_bits": 463,
+            "image_bytes": 104086,
+            "image_sha256": "e21c7455359c67e157ead5592431b6a106d1a5f9eecf1973bbd1b5fcb2fdfe43",
+            "crc": "checked",
+            "readback_sites": "checked"
+          },
+          "behavior": {
+            "status": "checked",
+            "pin_samples": 95,
+            "measured": [
+              "PASS samples=95"
+            ]
+          },
+          "pins": 6,
+          "lut_sites": 7,
+          "dff": 3,
+          "ram": null,
+          "dsp": null
+        },
+        "41": {
+          "audit": {
+            "resources": {
+              "clock": 1,
+              "input": 2,
+              "output": 3,
+              "dff": 3,
+              "lut": 4
+            },
+            "occupied": 13,
+            "paths": {
+              "wires": 91,
+              "switches": 81,
+              "records": 1219104,
+              "sinks": 22,
+              "other_active_inputs": 0,
+              "switches_without_delay": 0
+            },
+            "bits": 831488,
+            "explicit_bits": 462,
+            "image_bytes": 104086,
+            "image_sha256": "bab74b7af217efa736566d38fe57795495fb9c39f50606544a173186719503a2",
+            "crc": "checked",
+            "readback_sites": "checked"
+          },
+          "behavior": {
+            "status": "checked",
+            "pin_samples": 95,
+            "measured": [
+              "PASS samples=95"
+            ]
+          },
+          "pins": 6,
+          "lut_sites": 7,
+          "dff": 3,
+          "ram": null,
+          "dsp": null
+        }
+      },
+      "faults": {},
+      "failures": [
+        "faults: Traceback (most recent call last):\n  File \"/home/runner/work/xumi/xumi/experiments/stage175/native/check.py\", line 235, in run_case\n    outcome = faults(folder, case, part, pins, produce, data)\n  File \"/home/runner/work/xumi/xumi/experiments/stage175/native/check.py\", line 131, in faults\n    require(\"package\" in wrong.lower() or \"target\" in wrong.lower(), wrong)\n    ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/runner/work/xumi/xumi/experiments/stage175/native/verify.py\", line 19, in require\n    raise ValueError(detail)\nValueError: E_DEVICE_DATA: pins require up5k-wrong, data describes up5k-sg48\n"
+      ]
+    },
+    "hx1k/workload": {
+      "seeds": {
+        "1": {
+          "audit": {
+            "resources": {
+              "clock": 1,
+              "input": 51,
+              "dff": 49,
+              "ram_old_256x16": 1,
+              "output": 32,
+              "lut": 109
+            },
+            "occupied": 244,
+            "paths": {
+              "wires": 1784,
+              "switches": 1558,
+              "records": 319904,
+              "sinks": 533,
+              "other_active_inputs": 0,
+              "switches_without_delay": 0
+            },
+            "bits": 256768,
+            "explicit_bits": 13590,
+            "image_bytes": 32216,
+            "image_sha256": "390a7adb348dcf3ea6b59cc66b7350f74dff4029bbbf7757db682b285275aa5b",
+            "crc": "checked",
+            "readback_sites": "checked"
+          },
+          "behavior": {
+            "status": "checked",
+            "pin_samples": 3079,
+            "measured": [
+              "RAM edges=1540 writes=736 bits=5952 reads=1280 holds=257",
+              "PASS samples=3079"
+            ]
+          },
+          "pins": 84,
+          "lut_sites": 158,
+          "dff": 49,
+          "ram": "X3Y7/ram",
+          "dsp": null
+        },
+        "7": {
+          "audit": {
+            "resources": {
+              "clock": 1,
+              "input": 51,
+              "dff": 49,
+              "ram_old_256x16": 1,
+              "output": 32,
+              "lut": 109
+            },
+            "occupied": 244,
+            "paths": {
+              "wires": 1794,
+              "switches": 1568,
+              "records": 319904,
+              "sinks": 533,
+              "other_active_inputs": 0,
+              "switches_without_delay": 0
+            },
+            "bits": 256768,
+            "explicit_bits": 13636,
+            "image_bytes": 32216,
+            "image_sha256": "97466723f6fdcdffe6f96fcf0363826a635f329be2e7f60d19dda5ca65796172",
+            "crc": "checked",
+            "readback_sites": "checked"
+          },
+          "behavior": {
+            "status": "checked",
+            "pin_samples": 3079,
+            "measured": [
+              "RAM edges=1540 writes=736 bits=5952 reads=1280 holds=257",
+              "PASS samples=3079"
+            ]
+          },
+          "pins": 84,
+          "lut_sites": 158,
+          "dff": 49,
+          "ram": "X3Y7/ram",
+          "dsp": null
+        },
+        "41": {
+          "audit": {
+            "resources": {
+              "clock": 1,
+              "input": 51,
+              "dff": 49,
+              "ram_old_256x16": 1,
+              "output": 32,
+              "lut": 109
+            },
+            "occupied": 244,
+            "paths": {
+              "wires": 1809,
+              "switches": 1583,
+              "records": 319904,
+              "sinks": 533,
+              "other_active_inputs": 0,
+              "switches_without_delay": 0
+            },
+            "bits": 256768,
+            "explicit_bits": 13656,
+            "image_bytes": 32216,
+            "image_sha256": "98b125db663fe4a33e770be68cb9dcbc70eb311df487fdfeec14dafc3b53c893",
+            "crc": "checked",
+            "readback_sites": "checked"
+          },
+          "behavior": {
+            "status": "checked",
+            "pin_samples": 3079,
+            "measured": [
+              "RAM edges=1540 writes=736 bits=5952 reads=1280 holds=257",
+              "PASS samples=3079"
+            ]
+          },
+          "pins": 84,
+          "lut_sites": 158,
+          "dff": 49,
+          "ram": "X3Y7/ram",
+          "dsp": null
+        }
+      },
+      "faults": {
+        "mask": {
+          "rejected": "FATAL: ram_probe.v:105: edge=258 WADDR/MASK/WDATA expected=00/ffff/a56e got=00/fffe/a56e"
+        },
+        "ram": {
+          "rejected": "FATAL: ram_probe.v:58: edge=0 RAM[173] expected=45bc got=4dbc"
+        },
+        "recovered": {
+          "status": "checked",
+          "pin_samples": 3079,
+          "measured": [
+            "RAM edges=1540 writes=736 bits=5952 reads=1280 holds=257",
+            "PASS samples=3079"
+          ]
+        }
+      },
+      "failures": []
+    },
+    "hx8k/workload": {
+      "seeds": {
+        "1": {
+          "audit": {
+            "resources": {
+              "clock": 1,
+              "input": 17,
+              "output": 32,
+              "dff": 16,
+              "lut": 52
+            },
+            "occupied": 118,
+            "paths": {
+              "wires": 840,
+              "switches": 754,
+              "records": 1652480,
+              "sinks": 228,
+              "other_active_inputs": 0,
+              "switches_without_delay": 0
+            },
+            "bits": 1079808,
+            "explicit_bits": 4366,
+            "image_bytes": 135096,
+            "image_sha256": "5823b28bb656ad138059275132c0c6fbcc393da7c4367ccc074a71ea0bf31c97",
+            "crc": "checked",
+            "readback_sites": "checked"
+          },
+          "behavior": {
+            "status": "checked",
+            "pin_samples": 1043,
+            "measured": [
+              "PASS samples=1043"
+            ]
+          },
+          "pins": 50,
+          "lut_sites": 68,
+          "dff": 16,
+          "ram": null,
+          "dsp": null
+        },
+        "7": {
+          "audit": {
+            "resources": {
+              "clock": 1,
+              "input": 17,
+              "output": 32,
+              "dff": 16,
+              "lut": 52
+            },
+            "occupied": 118,
+            "paths": {
+              "wires": 865,
+              "switches": 779,
+              "records": 1652480,
+              "sinks": 228,
+              "other_active_inputs": 0,
+              "switches_without_delay": 0
+            },
+            "bits": 1079808,
+            "explicit_bits": 4440,
+            "image_bytes": 135096,
+            "image_sha256": "eb8904300f1003fd690682b1895d8fa469e37ffa5a04adc34fdb60fa77fa6d90",
+            "crc": "checked",
+            "readback_sites": "checked"
+          },
+          "behavior": {
+            "status": "checked",
+            "pin_samples": 1043,
+            "measured": [
+              "PASS samples=1043"
+            ]
+          },
+          "pins": 50,
+          "lut_sites": 68,
+          "dff": 16,
+          "ram": null,
+          "dsp": null
+        },
+        "41": {
+          "audit": {
+            "resources": {
+              "clock": 1,
+              "input": 17,
+              "output": 32,
+              "dff": 16,
+              "lut": 52
+            },
+            "occupied": 118,
+            "paths": {
+              "wires": 861,
+              "switches": 775,
+              "records": 1652480,
+              "sinks": 228,
+              "other_active_inputs": 0,
+              "switches_without_delay": 0
+            },
+            "bits": 1079808,
+            "explicit_bits": 4421,
+            "image_bytes": 135096,
+            "image_sha256": "35263f87e1f5b35b0af824235c9a51c08e8012c375e454c169d40c0133c9df74",
+            "crc": "checked",
+            "readback_sites": "checked"
+          },
+          "behavior": {
+            "status": "checked",
+            "pin_samples": 1043,
+            "measured": [
+              "PASS samples=1043"
+            ]
+          },
+          "pins": 50,
+          "lut_sites": 68,
+          "dff": 16,
+          "ram": null,
+          "dsp": null
+        }
+      },
+      "faults": {
+        "shared": {
+          "rejected": "FATAL: bench.v:18: cycle=1 clk=1 expected=12/2d got=12/2b copies=12/2b"
+        },
+        "recovered": {
+          "status": "checked",
+          "pin_samples": 1043,
+          "measured": [
+            "PASS samples=1043"
+          ]
+        }
+      },
+      "failures": []
+    },
+    "up5k/workload": {
+      "seeds": {
+        "1": {
+          "audit": {
+            "resources": {
+              "clock": 2,
+              "input": 12,
+              "umul_8x8": 1,
+              "dff": 29,
+              "ram_old_256x16": 1,
+              "output": 17,
+              "lut": 53
+            },
+            "occupied": 119,
+            "paths": {
+              "wires": 977,
+              "switches": 849,
+              "records": 1219104,
+              "sinks": 271,
+              "other_active_inputs": 0,
+              "switches_without_delay": 0
+            },
+            "bits": 831488,
+            "explicit_bits": 9052,
+            "image_bytes": 104086,
+            "image_sha256": "d442985e395de776f99499e59a2c0dd175c7c5ab0786f4ad09be71a1d3dd6f96",
+            "crc": "checked",
+            "readback_sites": "checked"
+          },
+          "behavior": {
+            "status": "checked",
+            "pin_samples": 2399,
+            "measured": [
+              "RAM edges=800 writes=121 bits=1936 reads=756 holds=42",
+              "PASS samples=2399 writes=121"
+            ]
+          },
+          "pins": 31,
+          "lut_sites": 82,
+          "dff": 29,
+          "ram": "X19Y11/ram",
+          "dsp": "X25Y15/mac0"
+        },
+        "7": {
+          "audit": {
+            "resources": {
+              "clock": 2,
+              "input": 12,
+              "umul_8x8": 1,
+              "dff": 29,
+              "ram_old_256x16": 1,
+              "output": 17,
+              "lut": 53
+            },
+            "occupied": 119,
+            "paths": {
+              "wires": 975,
+              "switches": 847,
+              "records": 1219104,
+              "sinks": 271,
+              "other_active_inputs": 0,
+              "switches_without_delay": 0
+            },
+            "bits": 831488,
+            "explicit_bits": 9043,
+            "image_bytes": 104086,
+            "image_sha256": "34e155b22f47a5f08d7fd150b84f2447aa98cb73c95918090426715aedf4f6b9",
+            "crc": "checked",
+            "readback_sites": "checked"
+          },
+          "behavior": {
+            "status": "checked",
+            "pin_samples": 2399,
+            "measured": [
+              "RAM edges=800 writes=121 bits=1936 reads=756 holds=42",
+              "PASS samples=2399 writes=121"
+            ]
+          },
+          "pins": 31,
+          "lut_sites": 82,
+          "dff": 29,
+          "ram": "X19Y11/ram",
+          "dsp": "X25Y15/mac0"
+        },
+        "41": {
+          "audit": {
+            "resources": {
+              "clock": 2,
+              "input": 12,
+              "umul_8x8": 1,
+              "dff": 29,
+              "ram_old_256x16": 1,
+              "output": 17,
+              "lut": 53
+            },
+            "occupied": 119,
+            "paths": {
+              "wires": 972,
+              "switches": 844,
+              "records": 1219104,
+              "sinks": 271,
+              "other_active_inputs": 0,
+              "switches_without_delay": 0
+            },
+            "bits": 831488,
+            "explicit_bits": 9044,
+            "image_bytes": 104086,
+            "image_sha256": "fd77af60fede3bb7ac8b807a396ae39cbba996cf76784d08ffadc6ad84023636",
+            "crc": "checked",
+            "readback_sites": "checked"
+          },
+          "behavior": {
+            "status": "checked",
+            "pin_samples": 2399,
+            "measured": [
+              "RAM edges=800 writes=121 bits=1936 reads=756 holds=42",
+              "PASS samples=2399 writes=121"
+            ]
+          },
+          "pins": 31,
+          "lut_sites": 82,
+          "dff": 29,
+          "ram": "X19Y11/ram",
+          "dsp": "X25Y15/mac0"
+        }
+      },
+      "faults": {
+        "changed_dsp_mode": "unsupported MAC16 configuration: MODE_8x8=1",
+        "recovered": {
+          "status": "checked",
+          "pin_samples": 2399,
+          "measured": [
+            "RAM edges=800 writes=121 bits=1936 reads=756 holds=42",
+            "PASS samples=2399 writes=121"
+          ]
+        }
+      },
+      "failures": []
+    }
+  },
+  "failed": [
+    "hx1k/counter",
+    "hx8k/counter",
+    "up5k/counter"
+  ]
+}
