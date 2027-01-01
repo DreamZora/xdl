@@ -83,9 +83,16 @@ trace = true
 period = 2
 high = 1
 first = 1
+[driver.cancel_all]
+rst = 1
+offer = 0
+token = 0
+grant = 0
+[driver.reply]
+grant = "prev.busy"
 [[phase]]
 ticks = 2
-drive = {rst=1, offer=0, token=0, grant=0}
+use = ["cancel_all"]
 [[phase]]
 ticks = 2
 drive = {rst=0, offer=1, token=91, grant=0}
@@ -94,7 +101,8 @@ ticks = 2
 drive = {rst=0, offer=0, token=9, grant=0}
 [[phase]]
 ticks = 2
-drive = {rst=0, offer=0, token=3, grant="prev.busy"}
+drive = {rst=0, offer=0, token=3}
+use = ["reply"]
 on = "rising(clk)"
 expect = {"before.code"=91, "after.busy"=0}
 [[phase]]
@@ -102,7 +110,7 @@ ticks = 2
 drive = {rst=0, offer=1, token=14, grant=0}
 [[phase]]
 ticks = 2
-drive = {rst=1, offer=0, token=0, grant=0}
+use = ["cancel_all"]
 [[score]]
 name = "orders"
 accept = {"in.offer"=1, "before.ready"=1}
@@ -114,6 +122,12 @@ actual = ["before.code"]
 order = "fifo"
 timeout = 4
 cancel = {"in.rst"=1}
+[[cross]]
+name = "response"
+on = "rising(clk)"
+axes = ["before.busy", "in.grant"]
+bins = [[0,0], [1,0], [1,1]]
+when = {"in.rst"=0}
 """
 
 
@@ -132,6 +146,10 @@ def feedback(report, box, folder, files, engine):
     if (deadline["inputs"]["grant"] != 1 or deadline["before"]["code"] != 91
             or deadline["after"]["busy"] != 0):
         raise hardware.Rejected("feedback.xumb: expected delivery of 91 at tick 7")
+    report["response"] = observed["crosses"]["response"]
+    counts = [(row["first"], row["hits"]) for row in report["response"]]
+    if counts != [(4, 2), (6, 1), (8, 1)]:
+        raise hardware.Rejected("feedback.xumb: expected idle, blocked and served transactions")
     expected = dict(accepted=2, delivered=1, cancelled=1, pending=0)
     if observed["status"] != "sampled" or any(report["orders"][k] != v for k, v in expected.items()):
         raise hardware.Rejected("feedback.xumb: expected two accepted, one delivered and one cancelled")

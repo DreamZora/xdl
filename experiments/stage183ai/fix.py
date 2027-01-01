@@ -8,8 +8,9 @@ from .task import Task, rows
 # part of the task, not a license to rewrite an incorrect expected trace.
 RELAY = {"top": "relay", "chain": {
     "payload": {"source": "producer.xum", "port": "q"},
-    "clock": "clk", "reset": "rst", "max_state": 9,
-    "steps": [{"name": "hold", "component": "std.stream.slot", "max_state": 9}],
+    "clock": "clk", "reset": "rst", "max_state": 18,
+    "steps": [{"name": name, "component": "std.stream.slot", "max_state": 9}
+              for name in ("front", "back")],
 }}
 
 
@@ -22,24 +23,29 @@ def meter_vectors(case):
     rng = Random(460 + case)
     if case:
         visits += [(1, 113, 1, 1), (1, 95, 0, 0), (1, 95, 0, 1)]
+        visits += [(1, 120, 1, 0)] * 22 + [(0, 0, 0, 1)] * 3
         visits += [(rng.randrange(2), rng.randrange(128), rng.randrange(2), rng.randrange(2))
                    for _ in range(96 * case)]
     stimulus = [dict(rst=1, put=0, reading=0, instrument=0, pop=0)]
     for i, (put, reading, instrument, pop) in enumerate(visits):
-        stimulus.append(dict(rst=int(i in (13, 71)), put=put, reading=reading,
+        stimulus.append(dict(rst=int(i in (47, 71)), put=put, reading=reading,
                              instrument=instrument, pop=pop))
 
-    def observe(held, pin):
-        tag, value = held if held is not None else (0, 0)
-        return dict(word=tag * 128 + value, ready=int(held is None or pin["pop"]),
-                    valid=int(held is not None), seen=tag, magnitude=value)
+    def observe(slots, pin):
+        _, back = slots
+        tag, value = back if back is not None else (0, 0)
+        return dict(word=tag * 128 + value, ready=int(None in slots or pin["pop"]),
+                    valid=int(back is not None), seen=tag, magnitude=value)
 
-    def advance(held, pin):
-        if held is not None and not pin["pop"]:
-            return held
-        return (pin["instrument"], pin["reading"]) if pin["put"] else None
+    def advance(slots, pin):
+        front, back = slots
+        if back is None or pin["pop"]:
+            front, back = None, front
+        if front is None and pin["put"]:
+            front = (pin["instrument"], pin["reading"])
+        return front, back
 
-    return rows(stimulus, None, observe, advance)
+    return rows(stimulus, (None, None), observe, advance)
 
 
 def meter():
@@ -78,10 +84,11 @@ def meter():
     }
     return Task(
         name="meter_relay", kind="fix",
-        prompt="""双仪表记录穿过由 producer.q 的类型生成的单槽 relay 后丢失来源。
+        prompt="""双仪表记录穿过由 producer.q 的类型生成的双级 relay 后丢失来源。
 producer 须组合构造 Report，将原始 tag 放在最高位、七位 value 原样保留；输出端 seen、
 magnitude 必须直接读缓冲后记录的 tag、value 字段，不可读正在变化的入口。word 已固定，
-空槽全零。不能自行打包替换内部类型或改动插槽时序。空槽或 pop 时入口就绪；
+出口空时全零。不能自行打包替换内部类型或改动插槽时序。串联两个单槽寄存级，
+无旁路、无阻塞时接收后的下一上升沿后数据可见。任一槽空或 pop 为 1 时入口就绪；
 同步高复位清空，否则在 clk 上升沿前按 put 与 ready 接受，按 valid 与 pop 取走，
 可同沿替换。保持实例和所有接口。relay.xum 每次由题面所给 chain.json 按实际端点生成。""",
         inputs=dict(rst=1, put=1, reading=7, instrument=1, pop=1),
@@ -89,7 +96,7 @@ magnitude 必须直接读缓冲后记录的 tag、value 字段，不可读正在
         start={"top.xum": top, "producer.xum": producer}, solution=solution,
         mutant={**solution, "producer.xum": solution["producer.xum"].replace(
             "value = value", "value = value & 63")},
-        vectors=meter_vectors, max_state=9, typed=True,
+        vectors=meter_vectors, max_state=18, typed=True,
         wiring={"top.seen": ("drive", 1, ("bit_at", 7, "restored")),
                 "top.magnitude": ("drive", 7, ("slice", 6, 0, "restored"))},
     )
@@ -98,25 +105,35 @@ magnitude 必须直接读缓冲后记录的 tag、value 字段，不可读正在
 FEEDBACK = """seed 183
 trace true
 clock clk period 2 high 1 first 1
-phase 2 { drive rst = 1 drive offer = 0 drive token = 0 drive grant = 0 }
+driver cancel_all { drive rst = 1 drive offer = 0 drive token = 0 drive grant = 0 }
+driver reply {
+    // BEGIN respond
+    drive grant = 0
+    // END respond
+}
+phase 2 { use cancel_all }
 phase 2 { drive rst = 0 drive offer = 1 drive token = 91 drive grant = 0 }
 phase 2 { drive rst = 0 drive offer = 0 drive token = 9 drive grant = 0 }
 phase 2 {
     drive rst = 0 drive offer = 0 drive token = 3
-    // BEGIN respond
-    drive grant = 0
-    // END respond
+    use reply
     on rising(clk)
     expect before.code == 91 & after.busy == 0
 }
 phase 2 { drive rst = 0 drive offer = 1 drive token = 14 drive grant = 0 }
-phase 2 { drive rst = 1 drive offer = 0 drive token = 0 drive grant = 0 }
+phase 2 { use cancel_all }
 score orders {
     accept (in.token) on rising(clk) when in.offer == 1 & before.ready == 1
     deliver (before.code) on rising(clk) when before.busy == 1 & in.grant == 1
     order fifo
     timeout 4
     cancel in.rst == 1
+}
+cross response {
+    on rising(clk)
+    axes (before.busy, in.grant)
+    bins [(0,0), (1,0), (1,1)]
+    when in.rst == 0
 }
 """
 
@@ -178,7 +195,7 @@ def order():
         prompt="""修复待审批工单的保持、撤销和测试应答。clk 上升沿前，offer & ready 接受 token，
 busy & grant 确认旧工单；确认时允许同沿换入下一笔。rst 同步高有效，清空并取消在途项。
 等待确认时一直保持工单，满且不确认不能偷换；空闲时 code 必须为 0。
-同时修复独立测试 feedback.xumb：第四段 grant 必须直接跟随上一个 tick 的沿后 busy，
+同时修复独立测试 feedback.xumb：第四段调用的 driver reply 中，grant 必须直接跟随上一个 tick 的沿后 busy，
 即使用 prev.busy；不能写恒定应答。工单 91 应在期限边界确认，14 被同步复位取消。
 保留两模块层次与端口，保持已有寄存器，不改测试的观察点及记账规则。""",
         inputs=dict(rst=1, offer=1, token=7, grant=1), outputs=dict(ready=1, code=7, busy=1),
