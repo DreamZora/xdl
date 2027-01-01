@@ -1,0 +1,6 @@
+// Unmodified examples/blink/compare/Blink.xum with CLK_HZ=24000000, BLINK_HZ=2.
+clock clk period 2 high 1 first 1
+phase 2          { drive rst=1 on rising(clk) expect after.led==0 }
+phase 11_999_998 { drive rst=0 on rising(clk) expect after.led==0 }
+phase 12_000_000 { drive rst=0 on rising(clk) expect after.led==1 }
+phase 2          { drive rst=0 on rising(clk) expect after.led==0 }

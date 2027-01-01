@@ -1,0 +1,13 @@
+// Both button presses start with clk stopped or between active edges.
+clock clk period 2 high 1 first 1
+phase 2          { drive key_n=0 expect after.led==0 }
+phase 4          { drive key_n=1 on rising(clk) expect after.led==0 }
+phase 11_999_998 { drive key_n=1 on rising(clk) expect after.led==0 }
+phase 2          { drive key_n=1 on rising(clk) expect after.led==1 }
+
+// Stop high while lit. Assertion must clear the LED even without a clock.
+phase 1          { stop clk drive key_n=0 expect after.led==0 }
+phase 4          { drive key_n=1 on rising(clk) expect after.led==0 }
+phase 11_999_998 { drive key_n=1 on rising(clk) expect after.led==0 }
+phase 12_000_000 { drive key_n=1 on rising(clk) expect after.led==1 }
+phase 2          { drive key_n=1 on rising(clk) expect after.led==0 }

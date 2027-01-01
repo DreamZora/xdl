@@ -1,0 +1,47 @@
+// Independent 8N1 wire levels, 625 rising edges per symbol. Tick 0 is low.
+clock clk period 2 high 1 first 1
+driver run { drive key_n=1 drive rx=1 }
+phase 2      { drive key_n=0 drive rx=1 expect after.tx==1 }
+phase 4      { use run on rising(clk) expect after.tx==1 }
+phase 48_000 { use run on rising(clk) expect after.tx==1 }
+
+// Work cycles 24,001..36,500: 00 00. Start = 0, stop = 1.
+phase 11_250 { use run on rising(clk) expect after.tx==0 }
+phase 1_250  { use run on rising(clk) expect after.tx==1 }
+phase 11_250 { use run on rising(clk) expect after.tx==0 }
+phase 1_250  { use run on rising(clk) expect after.tx==1 }
+
+// A low input on edge 47,998 arrives just in time for report 1.
+phase 22_994 { use run on rising(clk) expect after.tx==1 }
+phase 2      { drive key_n=1 drive rx=0 on rising(clk) expect after.tx==1 }
+phase 4      { use run on rising(clk) expect after.tx==1 }
+
+// 01 E1, including a full final stop bit.
+phase 1_250  { use run on rising(clk) expect after.tx==0 }
+phase 1_250  { use run on rising(clk) expect after.tx==1 }
+phase 8_750  { use run on rising(clk) expect after.tx==0 }
+phase 1_250  { use run on rising(clk) expect after.tx==1 }
+phase 1_250  { use run on rising(clk) expect after.tx==0 }
+phase 1_250  { use run on rising(clk) expect after.tx==1 }
+phase 5_000  { use run on rising(clk) expect after.tx==0 }
+phase 5_000  { use run on rising(clk) expect after.tx==1 }
+
+// 02 00: no stale error from the preceding window.
+phase 23_000 { use run on rising(clk) expect after.tx==1 }
+phase 2_500  { use run on rising(clk) expect after.tx==0 }
+phase 1_250  { use run on rising(clk) expect after.tx==1 }
+phase 7_500  { use run on rising(clk) expect after.tx==0 }
+phase 1_250  { use run on rising(clk) expect after.tx==1 }
+phase 11_250 { use run on rising(clk) expect after.tx==0 }
+phase 1_250  { use run on rising(clk) expect after.tx==1 }
+
+// Abort packet 3 in the start bit. Restart at 00 00 with a fresh idle gap.
+phase 23_000 { use run on rising(clk) expect after.tx==1 }
+phase 2      { use run on rising(clk) expect after.tx==0 }
+phase 1      { stop clk drive key_n=0 drive rx=1 expect after.tx==1 }
+phase 4      { use run on rising(clk) expect after.tx==1 }
+phase 48_000 { use run on rising(clk) expect after.tx==1 }
+phase 11_250 { use run on rising(clk) expect after.tx==0 }
+phase 1_250  { use run on rising(clk) expect after.tx==1 }
+phase 11_250 { use run on rising(clk) expect after.tx==0 }
+phase 1_250  { use run on rising(clk) expect after.tx==1 }
