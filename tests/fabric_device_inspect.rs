@@ -1,0 +1,262 @@
+//! Public inspection checks use hand-derived facts from the stage 184 diagram
+//! and the stage 185 nine-lane timing table, not expectations from a report.
+use serde_json::{json, Value};
+use std::{
+    fs,
+    path::{Path, PathBuf},
+    process::{Command, Output},
+};
+
+const DEVICE: &str = include_str!("../experiments/stage184/description/device.toml");
+const LANES: &str = include_str!("../experiments/stage185/hardware/lanes/lanes.xum");
+
+fn directory(name: &str) -> PathBuf {
+    let root = std::env::temp_dir().join(format!("xumi-inspect-{name}-{}", std::process::id()));
+    fs::create_dir(&root).unwrap();
+    fs::create_dir(root.join("part")).unwrap();
+    root
+}
+
+fn run(root: &Path, args: &[&str]) -> Output {
+    Command::new(env!("CARGO_BIN_EXE_xumi"))
+        .env_clear()
+        .current_dir(root)
+        .args(args)
+        .output()
+        .unwrap()
+}
+
+fn cli(root: &Path, args: &[&str]) -> Value {
+    let out = run(root, args);
+    assert!(
+        out.status.success(),
+        "{args:?}: {}",
+        String::from_utf8_lossy(&out.stderr)
+    );
+    serde_json::from_slice(&out.stdout).unwrap()
+}
+
+fn reject(root: &Path, args: &[&str], reason: &str) {
+    let out = run(root, args);
+    let error = String::from_utf8_lossy(&out.stderr);
+    assert_eq!(out.status.code(), Some(1), "{error}");
+    assert!(error.contains(reason), "{error}");
+    assert!(out.stdout.is_empty());
+}
+
+#[test]
+fn named_queries_follow_addressing_and_parallel_switches_after_reordering() {
+    let root = directory("queries");
+    let device = root.join("part/device.toml");
+    fs::write(&device, DEVICE).unwrap();
+    let summary = cli(&root, &["device", "inspect", "part"]);
+    assert_eq!(summary["modes"]["lookup"]["role"], "logic");
+    let query = |dir: &str| {
+        cli(
+            &root,
+            &[
+                "device", "inspect", dir, "--site", "cell", "--bit", "1", "--switch", "a", "--bit",
+                "4", "--bit", "0",
+            ],
+        )
+    };
+    let first = query("part");
+    let rows = &first["matches"];
+    assert_eq!(
+        rows[0]["ports"]["I0"],
+        json!({"pin":"low","wire":"south","wire_id":2})
+    );
+    assert_eq!(
+        rows[0]["function"]["nodes"][0]["address"],
+        json!(["high", "low"])
+    );
+    assert_eq!(rows[0]["resources"], json!(["core"]));
+    assert_eq!(rows[0]["mode_line"], summary["modes"]["lookup"]["line"]);
+    assert_eq!(rows[1]["owners"][0]["site"], "cell");
+    assert_eq!(rows[1]["owners"][0]["line"], rows[0]["line"]);
+    assert!(rows[0]["line"].as_u64().unwrap() > 1);
+    assert_eq!(rows[1]["owners"][0]["parameter"], 1);
+    assert_eq!(rows[1]["owners"][0]["value_if_one"], true);
+    assert_eq!(rows[2]["from"], "east");
+    assert_eq!(rows[2]["to"], "south");
+    assert_eq!(rows[2]["delay_ps"], 7);
+    assert_eq!(rows[3]["owners"][0]["switch"], "a");
+    assert_eq!(rows[4]["default"], true);
+    cli(&root, &["device", "compile", "part", "--out", "packed"]);
+    fs::remove_file(&device).unwrap();
+    assert_eq!(query("packed")["matches"], first["matches"]);
+
+    let other = r#"[[switches]]
+name="reverse"
+from="east"
+to="south"
+invert=true
+delay_ps=33
+writes=[{bit=7,value=false}]
+"#;
+    let swapped = DEVICE.replace(r#"["high", "low"]"#, r#"["low", "high"]"#);
+    for (text, original_index) in [
+        (format!("{swapped}\n{other}"), 0),
+        (
+            swapped.replacen("[[switches]]", &format!("{other}[[switches]]"), 1),
+            1,
+        ),
+    ] {
+        fs::write(&device, text).unwrap();
+        let result = cli(
+            &root,
+            &[
+                "device", "inspect", "part", "--switch", "reverse", "--switch", "a", "--bit", "1",
+            ],
+        );
+        let rows = &result["matches"];
+        assert_eq!(rows[0]["delay_ps"], 33);
+        assert_eq!(rows[0]["invert"], true);
+        assert_eq!(rows[0]["writes"], json!([{"bit":7,"value":false}]));
+        assert_eq!(rows[1]["index"], original_index);
+        assert_eq!(rows[1]["invert"], false);
+        assert_eq!(rows[1]["delay_ps"], 7);
+        assert_eq!(rows[2]["owners"][0]["parameter"], 2);
+    }
+    for (flag, value, msg) in [
+        ("--site", "absent", "unknown site"),
+        ("--switch", "absent", "unknown switch"),
+        ("--bit", "8", "bit 8 outside"),
+    ] {
+        reject(&root, &["device", "inspect", "part", flag, value], msg);
+    }
+    fs::write(&device, DEVICE.replace("0, 2, 1, 3", "0, 2, 1")).unwrap();
+    reject(
+        &root,
+        &["device", "inspect", "part", "--switch", "a"],
+        "4 offsets",
+    );
+    fs::write(&device, DEVICE).unwrap();
+    assert_eq!(query("part"), first);
+    fs::remove_dir_all(root).unwrap();
+}
+
+#[test]
+fn saved_reports_distinguish_hard_failures_from_a_runner_up_or_witness() {
+    let root = directory("reports");
+    let input = Path::new("experiments/stage185/hardware/lanes");
+    fs::copy(input.join("device.toml"), root.join("part/device.toml")).unwrap();
+    fs::copy(input.join("pins.json"), root.join("pins.json")).unwrap();
+    let implement = |period: u32, out: &str| {
+        fs::write(
+            root.join("lanes.xum"),
+            LANES.replace("1000ps", &format!("{period}ps")),
+        )
+        .unwrap();
+        run(
+            &root,
+            &[
+                "implement",
+                "lanes.xum",
+                "--device-data",
+                "part",
+                "--pins",
+                "pins.json",
+                "--opt",
+                "area-3",
+                "--out",
+                out,
+            ],
+        )
+    };
+    for (period, dir) in [(1000, "regular"), (900, "tight")] {
+        let out = implement(period, dir);
+        assert!(
+            out.status.success(),
+            "{}",
+            String::from_utf8_lossy(&out.stderr)
+        );
+        fs::rename(
+            root.join(dir).join("report.json"),
+            root.join(format!("{dir}.json")),
+        )
+        .unwrap();
+        fs::remove_dir_all(root.join(dir)).unwrap();
+    }
+    let failure = implement(339, "rejected");
+    assert!(!failure.status.success());
+    assert!(!root.join("rejected").exists());
+    fs::write(root.join("failure.log"), failure.stderr).unwrap();
+    fs::write(root.join("lanes.xum"), LANES).unwrap();
+    let plain = cli(
+        &root,
+        &[
+            "implement",
+            "lanes.xum",
+            "--device-data",
+            "part",
+            "--pins",
+            "pins.json",
+            "--out",
+            "plain",
+        ],
+    );
+    assert_eq!(plain["timing"], "not_verified");
+    fs::remove_dir_all(root.join("part")).unwrap();
+    fs::remove_file(root.join("lanes.xum")).unwrap();
+    fs::remove_file(root.join("pins.json")).unwrap();
+
+    let inspect = |file: &str| cli(&root, &["device", "inspect", "--report", file]);
+    let report = inspect("regular.json");
+    let selection = &report["selection"];
+    assert_eq!(selection["source"], "cli");
+    assert_eq!(selection["criteria"], json!(["area", "timing"]));
+    assert_eq!(selection["decided_by"], "score");
+    assert_eq!(selection["counts"]["candidates"], 9);
+    assert_eq!(selection["winner"]["occupied"]["tracks"], 15);
+    assert_eq!(selection["winner"]["score"], json!(["3/20", "99/100"]));
+    assert!(selection["winner"]["sites"]
+        .as_array()
+        .unwrap()
+        .contains(&json!("lane1")));
+    assert!(selection["winner"]["routes"]
+        .as_array()
+        .unwrap()
+        .iter()
+        .any(|pair| pair[1].as_array().unwrap().contains(&json!("q1"))));
+    assert_eq!(selection["runner_up"]["occupied"]["tracks"], 17);
+    assert_eq!(
+        selection["winner_minus_runner_up"]["occupied"]["tracks"],
+        -2
+    );
+    let tight = inspect("tight.json");
+    assert_eq!(tight["selection"]["winner"]["occupied"]["tracks"], 17);
+    assert_eq!(tight["selection"]["counts"]["rejected"], 1);
+    assert!(tight["selection"]["rejections"]
+        .as_array()
+        .unwrap()
+        .iter()
+        .any(|item| item["reason"].as_str().unwrap().contains("-90 ps")));
+    let failed = inspect("failure.log");
+    assert_eq!(failed["status"], "no_eligible_candidate");
+    assert!(failed["selection"]["winner"].is_null());
+    assert_eq!(failed["selection"]["witness"]["worst_slack_ps"], "-1");
+    let unranked = inspect("plain/report.json");
+    assert!(unranked["selection"].is_null());
+    assert_eq!(unranked["timing"], "not_verified");
+    let raw = fs::read_to_string(root.join("regular.json")).unwrap();
+    let mut bad: Value = serde_json::from_str(&raw).unwrap();
+    bad["optimization"]["winner"] = json!("absent");
+    for (text, reason) in [
+        (bad.to_string(), "winner not found"),
+        (
+            raw.replacen('{', r#"{"schema":1,"#, 1),
+            "duplicate JSON key",
+        ),
+        (raw[..raw.len() - 1].to_owned(), "E_DEVICE_REPORT"),
+    ] {
+        fs::write(root.join("bad.json"), text).unwrap();
+        reject(
+            &root,
+            &["device", "inspect", "--report", "bad.json"],
+            reason,
+        );
+    }
+    assert_eq!(inspect("regular.json"), report);
+    fs::remove_dir_all(root).unwrap();
+}
