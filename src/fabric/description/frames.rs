@@ -52,14 +52,14 @@ impl Spec {
         })
     }
 
-    pub(super) fn compile(
-        self,
+    pub(super) fn take_recipe(
+        &mut self,
         bits: u32,
         line: impl Fn(usize) -> usize,
     ) -> Result<Recipe, String> {
         let mut frames = Vec::with_capacity(self.frames.len());
         let mut budget = 64 * 1024 * 1024;
-        for (i, item) in self.frames.into_iter().enumerate() {
+        for (i, item) in std::mem::take(&mut self.frames).into_iter().enumerate() {
             let at = item.span().start;
             let Declaration { frame, repeat } = item.into_inner();
             if let Some(span) = repeat {
@@ -75,7 +75,7 @@ impl Spec {
             order: self.order,
             crc: self.crc,
             block_length: self.block_length,
-            header: self.header,
+            header: std::mem::take(&mut self.header),
             frames,
         })
     }

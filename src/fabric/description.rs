@@ -207,7 +207,7 @@ impl Source {
 
         // An all-set bank activates every condition and exercises the largest
         // payload in each frame. Do not defer malformed ranges to a design.
-        let recipe = self.recipe.compile(self.bits, line)?;
+        let recipe = self.recipe.take_recipe(self.bits, line)?;
         encode::encode(&vec![1; self.bits as usize], &recipe)
             .map_err(|e| format!("recipe: {e}"))?;
         let mut bindings = json!({

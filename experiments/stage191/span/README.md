@@ -29,3 +29,5 @@ od -An -tx1 -j 312233 -N1 target/span-run/image.bit
 ```
 
 该字节应为 `6e`。普通的 `device check` 和 `implement` 可直接读[三条声明](device.toml)，编制包仅用于独立交接。全部命令均不需要输入生成器或外部 EDA。
+
+[首轮 53210515707](https://github.com/DreamZora/xumi/actions/runs/53210515707/job/164778065305) 在 `f7a316ff` 因提前移走配方导致后续通道检查不能再借用完整器件（E0382）。只转移已消费的帧表和头字段，保留原来的通道检查、错误次序和对照修订。另在[实际会话中](../../../tests/fabric_incremental.rs)只交编制包，在没有原 TOML 的新入口用同一份设计改一行真值，再与重新启动的交付字节比较。
