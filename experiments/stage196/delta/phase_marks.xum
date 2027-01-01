@@ -1,0 +1,13 @@
+module phase_marks[EARLY: bool = false](
+    in a: bit, in b: bit, in x: bit, in y: bit, out mark: bit, out skew: bit
+) {
+    let moved = a ^ x
+    let aligned = !(a ^ b)
+    if EARLY {
+        let stable = !(b ^ y) | b
+    } else {
+        let stable = !(b ^ y)
+    }
+    drive mark = moved & stable & aligned
+    drive skew = moved & !aligned
+}

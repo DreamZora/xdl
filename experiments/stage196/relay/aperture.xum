@@ -1,0 +1,3 @@
+module aperture(in near: bit, in far: bit, in blind: bit, out valid: bit) {
+    drive valid = (near ^ far) & !blind
+}

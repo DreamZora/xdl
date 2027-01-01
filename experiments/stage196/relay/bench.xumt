@@ -1,0 +1,11 @@
+timing for beam_relay {
+    clock clk = 1ns
+    input rst relative rising(clk) min 0.01ns max 0.02ns
+    input near relative rising(clk) min 0.01ns max 0.02ns
+    input far relative rising(clk) min 0.01ns max 0.02ns
+    input blind relative rising(clk) min 0.01ns max 0.02ns
+    input trim relative rising(clk) min 0.01ns max 0.02ns
+    input permit relative rising(clk) min 0.01ns max 0.02ns
+    output shutter relative rising(clk) min -0.002ns max 0.02ns
+    output chirp relative rising(clk) min -0.002ns max 0.02ns
+}

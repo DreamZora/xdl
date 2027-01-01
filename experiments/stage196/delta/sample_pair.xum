@@ -1,0 +1,10 @@
+module sample_pair(in clk: clock, in rst: bit, in a: bit, in b: bit, out x: bit, out y: bit) {
+    sync rising(clk) reset high(rst) {
+        reg past_a: bit = 0
+        reg past_b: bit = 0
+        next past_a = a
+        next past_b = b
+        drive x = past_a
+        drive y = past_b
+    }
+}

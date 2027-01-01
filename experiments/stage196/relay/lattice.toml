@@ -1,0 +1,22 @@
+part = "bramble"
+package = "cellar9"
+codes = ["mica","cinder","ivy","silver","kite"]
+positions = [[0,0],[-2,0],[2,0],[-2,1],[2,1]]
+lut_start = [0,8,16,24,28]
+lut_enable = [32,33,34,35,36]
+lut_input = [["r2","r0","r1"],["r1","r2","r0"],["r0","r1","r2"],["west","r4"],["r3","east"]]
+regs = ["r0","r1","r2","r3","r4","r5","r6"]
+in_pad = ["g2","m7","a8","i6","f4"]
+out_pad = ["s3","p9"]
+reg_input = ["g2","m7","a8","i6","f4","silver","kite"]
+clock = "z5"
+reset = "d1"
+# [source, endpoint, switch bit, active level, delay column]
+switches = [["mica","west",37,0,0],["cinder","west",37,1,1],["mica","east",38,0,0],["ivy","east",38,1,1]]
+# [span, short], ps, applies to actual selected switch
+[grades]
+lark = [900,40]
+moth = [830,350]
+swift = [890,710]
+finch = [780,710]
+tern = [600,570]
