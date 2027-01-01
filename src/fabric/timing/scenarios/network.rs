@@ -1,12 +1,15 @@
 //! Physical clock resources. Device rules identify the switches and their
 //! built-in feedback taps; the board supplies references and control history.
 //! No configuration choice is made or modified during this check.
-use super::model::{Bindings, ClockPlan};
+mod source;
+use super::model::{Bindings, ClockPlan, Site};
 use super::{is_clock, Device, Layout, TimingIr, Wiring};
+use crate::fabric::{Circuit, Graph};
 use num_bigint::BigInt;
 use num_rational::BigRational as Ratio;
 use serde::{Deserialize, Serialize};
 use serde_json::{json, Value};
+use source::{Input, Reservations};
 use std::collections::{BTreeMap, BTreeSet};
 
 #[derive(Clone, Debug, Default, Deserialize, Serialize)]
@@ -44,6 +47,8 @@ struct Track {
 #[serde(deny_unknown_fields)]
 struct Controller {
     sources: Vec<String>,
+    #[serde(default, skip_serializing_if = "BTreeMap::is_empty")]
+    inputs: BTreeMap<String, Input>,
     outputs: BTreeMap<String, Output>,
     dynamic: bool,
     same_bank: bool,
@@ -294,6 +299,7 @@ impl Network {
         device: &Device,
         bindings: &Bindings,
         switches: &BTreeSet<&str>,
+        raw: &Value,
     ) -> Result<(), String> {
         let eligible: BTreeSet<_> = device
             .sites
@@ -341,12 +347,55 @@ impl Network {
                 }
             }
         }
+        let mut terminals = BTreeSet::new();
+        for (name, control) in &self.controllers {
+            for (pad, input) in &control.inputs {
+                if !control.sources.contains(pad) || !terminals.insert(&input.terminal) {
+                    return Err(format!(
+                        "{name}: unknown source {pad} or duplicate controller terminal {}",
+                        input.terminal
+                    ));
+                }
+                if input.switches.iter().any(|id| outputs.contains(id)) {
+                    return Err(format!(
+                        "{name}: a controller output cannot feed an alternate source"
+                    ));
+                }
+                input.resolve(pad, device, bindings, raw)?;
+            }
+        }
+        Ok(())
+    }
+}
+
+impl Track {
+    fn check(&self, name: &str, site: &Site, bank: Option<&String>) -> Result<(), String> {
+        if !self.regions.is_empty()
+            && !site
+                .region
+                .as_ref()
+                .is_some_and(|r| self.regions.contains(r))
+        {
+            return Err(format!(
+                "{name}: unreachable clock region {:?}",
+                site.region
+            ));
+        }
+        if !self.sinks.is_empty() && !self.sinks.contains(&site.mode) {
+            return Err(format!("{name}: clock cannot feed mode {}", site.mode));
+        }
+        if !self.banks.is_empty() && !bank.is_some_and(|b| self.banks.contains(b)) {
+            return Err(format!("{name}: clock source in wrong bank"));
+        }
         Ok(())
     }
 }
 
 pub(super) struct Routes<'a> {
     pub bindings: &'a Bindings,
+    pub raw: &'a Value,
+    pub graph: &'a Graph,
+    pub circuit: &'a Circuit,
     pub wiring: &'a Wiring<'a>,
     pub paths: &'a [Vec<(&'a str, bool)>],
     pub device: &'a Device,
@@ -354,8 +403,23 @@ pub(super) struct Routes<'a> {
     pub ir: &'a TimingIr,
 }
 
+pub(super) struct Backup<'a> {
+    pub mode: &'a str,
+    pub output: &'a str,
+    pub switches: Vec<(&'a str, bool)>,
+}
+
+pub(super) struct Verified<'a> {
+    pub report: Value,
+    pub alternatives: BTreeMap<usize, Vec<Backup<'a>>>,
+}
+
 impl Network {
-    pub(super) fn analyze(&self, inputs: Routes<'_>, plan: &ClockPlan) -> Result<Value, String> {
+    pub(super) fn analyze<'a>(
+        &'a self,
+        inputs: Routes<'a>,
+        plan: &ClockPlan,
+    ) -> Result<Verified<'a>, String> {
         let mut occupancy = BTreeMap::<_, BTreeSet<_>>::new();
         let mut controllers = BTreeMap::<_, BTreeMap<_, _>>::new();
         let mut primary = BTreeMap::new();
@@ -374,27 +438,7 @@ impl Network {
                     if !is_clock(route.to_pin) {
                         return Err(format!("{name}: clock track used for data"));
                     }
-                    if !track.regions.is_empty()
-                        && !site
-                            .region
-                            .as_ref()
-                            .is_some_and(|r| track.regions.contains(r))
-                    {
-                        return Err(format!(
-                            "{name}: unreachable clock region {:?}",
-                            site.region
-                        ));
-                    }
-                    if !track.sinks.is_empty() && !track.sinks.contains(&site.mode) {
-                        return Err(format!("{name}: clock cannot feed mode {}", site.mode));
-                    }
-                    if !track.banks.is_empty()
-                        && !pad
-                            .and_then(|p| self.banks.get(p))
-                            .is_some_and(|b| track.banks.contains(b))
-                    {
-                        return Err(format!("{name}: clock source in wrong bank"));
-                    }
+                    track.check(name, site, pad.and_then(|p| self.banks.get(p)))?;
                     let nets = occupancy.entry(name).or_default();
                     nets.insert(route.net);
                     if nets.len() > track.capacity {
@@ -439,11 +483,7 @@ impl Network {
             }
         }
         let mut result = json!({"tracks":{},"controllers":{}});
-        for (name, nets) in occupancy {
-            let track = &self.tracks[name];
-            result["tracks"][name] =
-                json!({"scope":track.scope,"nets":nets,"capacity":track.capacity});
-        }
+        let mut reservations = Reservations::default();
         if plan
             .events
             .keys()
@@ -482,12 +522,24 @@ impl Network {
                         "{name}: alternate reference {reference} already occupied"
                     ));
                 }
+                let mut source = c
+                    .frequencies(hz, &outputs, inputs.ir)
+                    .map_err(|e| format!("{name}: {e}"))?;
+                if reference != pad {
+                    let input = c.inputs.get(reference).ok_or_else(|| {
+                        format!("{name}: no physical input for alternate reference {reference}")
+                    })?;
+                    source["connection"] = reservations.connect(
+                        input,
+                        reference,
+                        &outputs,
+                        &inputs,
+                        self,
+                        &mut occupancy,
+                    )?;
+                }
                 references.insert(reference);
-                sources.insert(
-                    reference,
-                    c.frequencies(hz, &outputs, inputs.ir)
-                        .map_err(|e| format!("{name}: {e}"))?,
-                );
+                sources.insert(reference, source);
             }
             result["controllers"][name] =
                 json!({"initial_source":pad,"sources":sources,"events":log});
@@ -499,6 +551,15 @@ impl Network {
         {
             return Err("reference frequency supplied for an unused clock source".into());
         }
-        Ok(result)
+        for (name, nets) in occupancy {
+            let track = &self.tracks[name];
+            result["tracks"][name] =
+                json!({"scope":track.scope,"nets":nets,"capacity":track.capacity});
+        }
+        reservations.verify(&inputs, &mut result)?;
+        Ok(Verified {
+            report: result,
+            alternatives: reservations.alternatives,
+        })
     }
 }

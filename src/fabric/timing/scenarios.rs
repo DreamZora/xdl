@@ -58,14 +58,15 @@ thread_local! {
 
 /// Prepared once for one immutable graph and board plan. Placements, route
 /// delays, clock selections and propagated results remain per candidate.
-pub(in crate::fabric) struct Prepared {
+pub(in crate::fabric) struct Prepared<'a> {
+    raw: &'a Value,
     bound: Bindings,
     names: BTreeMap<(super::Wire, usize), usize>,
     validated: std::cell::OnceCell<Result<(), String>>,
 }
 
-impl Prepared {
-    pub(in crate::fabric) fn read(bindings: &Value) -> Result<Self, String> {
+impl<'a> Prepared<'a> {
+    pub(in crate::fabric) fn read(bindings: &'a Value) -> Result<Self, String> {
         if bindings["schema"] != 2 {
             return Err("unknown timing binding schema".into());
         }
@@ -83,6 +84,7 @@ impl Prepared {
             BTreeMap::new()
         };
         Ok(Self {
+            raw: bindings,
             bound,
             names,
             validated: std::cell::OnceCell::new(),
@@ -167,7 +169,7 @@ impl Prepared {
             }
         }
         self.validated
-            .get_or_init(|| model.check(device, bound))
+            .get_or_init(|| model.check(device, bound, self.raw))
             .as_ref()
             .map_err(Clone::clone)?;
         let mut routes = Vec::new();
@@ -190,6 +192,9 @@ impl Prepared {
         let network = if let Some(network) = &model.network {
             let inputs = network::Routes {
                 bindings: bound,
+                raw: self.raw,
+                graph,
+                circuit,
                 wiring: &wiring,
                 paths: &routes,
                 device,
@@ -231,7 +236,7 @@ impl Prepared {
                 routes: Vec::new(),
                 clocks: BTreeMap::new(),
             };
-            view.bind_routes(&wiring, &routes, corner, &bits);
+            view.bind_routes(&wiring, &routes, corner, &bits, network.as_ref());
             if let Some(cache) = reuse.as_deref_mut().filter(|cache| !cache.rerouted) {
                 let old = &cache.report()["scenarios"]["corners"][name];
                 if view.same_clock_paths(old) {
@@ -246,7 +251,7 @@ impl Prepared {
         }
         let mut checks = summary.finish();
         if let Some(network) = network {
-            checks["network"] = network;
+            checks["network"] = network.report;
         }
         checks["source"] = json!(model.source);
         checks["routes"] = json!(routes
@@ -312,6 +317,7 @@ impl View<'_> {
         paths: &[Vec<(&str, bool)>],
         corner: &Corner,
         bits: &BTreeMap<u32, bool>,
+        network: Option<&network::Verified<'_>>,
     ) {
         let mut selected = BTreeMap::new();
         for edge in &corner.clock_edges {
@@ -321,9 +327,9 @@ impl View<'_> {
         }
         for (id, route) in wiring.routes.iter().enumerate() {
             let clock = is_clock(route.to_pin);
-            let delay = |mut rising| {
+            let delay = |path: &[(&str, bool)], mut rising| {
                 let mut ps = Some([0, 0]);
-                for &(name, invert) in &paths[id] {
+                for &(name, invert) in path {
                     rising ^= invert;
                     let value = if clock {
                         selected.get(&(name, rising))
@@ -335,19 +341,36 @@ impl View<'_> {
                 }
                 ps
             };
-            let rise = delay(true);
+            let rise = delay(&paths[id], true);
             self.routes.push(rise);
             if clock {
                 let pad = self
                     .comb(route.from, "PAD", route.from_pin)
                     .map(|r| r.map(i64::from));
-                self.clocks.insert(
-                    id,
-                    ClockPath {
-                        rise: sum(pad, rise),
-                        fall: sum(pad, delay(false)),
-                    },
-                );
+                let mut clock = ClockPath {
+                    rise: sum(pad, rise),
+                    fall: sum(pad, delay(&paths[id], false)),
+                };
+                // All sources used by the board must meet the same logical
+                // waveform. A missing spare arc must survive this envelope.
+                if let Some(inputs) = network.and_then(|n| n.alternatives.get(&id)) {
+                    for alt in inputs {
+                        let pad = corner
+                            .cells
+                            .get(alt.mode)
+                            .and_then(|t| t.comb.get("PAD")?.get(alt.output))
+                            .map(|r| r.map(i64::from));
+                        let merge = |current: Window, rising| {
+                            let added = sum(pad, delay(&alt.switches, rising));
+                            current
+                                .zip(added)
+                                .map(|([a, b], [c, d])| [a.min(c), b.max(d)])
+                        };
+                        clock.rise = merge(clock.rise, true);
+                        clock.fall = merge(clock.fall, false);
+                    }
+                }
+                self.clocks.insert(id, clock);
             }
         }
     }

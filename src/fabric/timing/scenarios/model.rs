@@ -229,10 +229,15 @@ impl Scenarios {
     /// Validate names and units at device preparation. Missing measurements
     /// remain representable and are reported at the loads that require them.
     pub fn validate(&self, device: &Device, bindings: &Value) -> Result<(), String> {
-        self.check(device, &Bindings::read(bindings)?)
+        self.check(device, &Bindings::read(bindings)?, bindings)
     }
 
-    pub(super) fn check(&self, device: &Device, bindings: &Bindings) -> Result<(), String> {
+    pub(super) fn check(
+        &self,
+        device: &Device,
+        bindings: &Bindings,
+        raw: &Value,
+    ) -> Result<(), String> {
         if self.source.trim().is_empty() || self.corners.is_empty() {
             return Err("timing scenarios require a source and at least one corner".into());
         }
@@ -241,7 +246,7 @@ impl Scenarios {
         }
         let names: BTreeSet<_> = bindings.switches.iter().map(|s| s.name.as_str()).collect();
         if let Some(network) = &self.network {
-            network.validate(device, bindings, &names)?;
+            network.validate(device, bindings, &names, raw)?;
         }
         for (name, corner) in &self.corners {
             if name.trim().is_empty() {

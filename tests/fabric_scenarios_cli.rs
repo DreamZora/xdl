@@ -188,3 +188,104 @@ fn one_byte_implementation_and_failures_are_checked_without_ideal_clock_fallback
     inspect(&dir, "retry", run(&dir, Some("timing-2"), "retry"));
     fs::remove_dir_all(dir).unwrap();
 }
+
+#[test]
+fn alternate_clock_must_reach_a_separate_mux_input_in_the_published_image() {
+    let dir = std::env::temp_dir().join(format!("xumi-clock-spare-{}", std::process::id()));
+    fs::create_dir(&dir).unwrap();
+    fs::create_dir(dir.join("fabric")).unwrap();
+    let device = dir.join("fabric/device.toml");
+    fs::write(dir.join("one.xum"), DESIGN).unwrap();
+    let mut board: Value = serde_json::from_str(PINS).unwrap();
+    board["clock_plan"]["references_hz"]["4"] = serde_json::json!(100000000);
+    board["clock_plan"]["events"]["unit"]
+        .as_array_mut()
+        .unwrap()
+        .push(serde_json::json!({
+            "at_ps":20000,"source":"4","present":true,"enable":true,"reset":false,
+            "acquired":true,"expect_locked":true,"expect_valid":true
+        }));
+    fs::write(dir.join("pins.json"), board.to_string()).unwrap();
+    let mut data = DEVICE
+        .replace(r#""stored"]"#, r#""stored","spare","mux_b"]"#)
+        .replace(r#""output", "state"]"#, r#""output", "state","spare_pad"]"#)
+        .replace("bits = 8", "bits = 8\npools = {selector = 2}")
+        .replace(
+            "writes = [{bit = 0, value = true}]",
+            "writes = [{bit = 0, value = true}, {bit = 4, value = true}]\nclaims = {selector = 1}",
+        )
+        .replace(
+            r#"banks = {"1" = "west"}"#,
+            r#"banks = {"1" = "west", "4" = "west"}"#,
+        )
+        .replace(r#"sources = ["1"]"#, r#"sources = ["1","4"]"#)
+        .replace("dynamic = false", "dynamic = true")
+        .replace("switches = {tree =", "switches = {backup = [1, 2], tree =");
+    data.push_str(
+        r#"
+[scenarios.network.controllers.unit.inputs."4"]
+site = "auxiliary"
+terminal = "mux_b"
+switches = ["backup"]
+
+[[sites]]
+name = "auxiliary"
+mode = "reference"
+x = 0
+y = 2
+resources = ["spare_pad"]
+pad = "4"
+pins = {pulse = "spare"}
+
+[[switches]]
+name = "backup"
+from = "spare"
+to = "mux_b"
+writes = [{bit = 4, value = true}]
+claims = {selector = 1}
+"#,
+    );
+    for (bad, why) in [
+        (
+            data.replace(", {bit = 4, value = true}", ""),
+            "not present in the image",
+        ),
+        (
+            data.replace("selector = 2", "selector = 1"),
+            "exceeds capacity",
+        ),
+        (
+            data.replace(r#"terminal = "mux_b""#, r#"terminal = "stored""#),
+            "missing alternate connection",
+        ),
+    ] {
+        fs::write(&device, bad).unwrap();
+        let failure = run(&dir, None, "retry");
+        let diagnostic = String::from_utf8_lossy(&failure.stderr);
+        assert!(
+            !failure.status.success() && diagnostic.contains(why),
+            "{diagnostic}"
+        );
+        assert!(!dir.join("retry").exists());
+    }
+    fs::write(device, data).unwrap();
+    let result = run(&dir, Some("timing-2"), "retry");
+    assert!(
+        result.status.success(),
+        "{}",
+        String::from_utf8_lossy(&result.stderr)
+    );
+    assert_eq!(fs::read(dir.join("retry/image.bit")).unwrap(), [0x1f]);
+    let report: Value =
+        serde_json::from_slice(&fs::read(dir.join("retry/report.json")).unwrap()).unwrap();
+    let scenarios = &report["timing_analysis"]["scenarios"];
+    assert_eq!(scenarios["network"]["occupied"]["selector"], 2);
+    assert_eq!(scenarios["network"]["backup_roots"], serde_json::json!([6]));
+    let checks = scenarios["corners"]["slow"]["checks"].as_array().unwrap();
+    let output = checks
+        .iter()
+        .find(|r| r["endpoint"] == "q" && r["check"] == "setup")
+        .unwrap();
+    assert_eq!(output["slack_ps"], "4836");
+    fs::remove_dir_all(dir).unwrap();
+}

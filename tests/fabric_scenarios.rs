@@ -618,6 +618,135 @@ fn pll_checks_every_physical_output_pfd_vco_and_feedback() {
         .contains("not on an active branch"));
 }
 
+// Physical connection from the alternate pad to an independent mux input.
+// The primary placement must already program the pad and branch enables.
+fn connect_spare(design: &mut Fixture) {
+    design.device.sites[2].writes.push(3);
+    design.device.sites[4].writes.push(5);
+    design.device.sites[5].writes.push(3);
+    design.graph.writes.push(5);
+    design.bindings["wires"] = json!((0..16).map(|i| format!("w{i}")).collect::<Vec<_>>());
+    for (binding, site) in design.bindings["sites"]
+        .as_array_mut()
+        .unwrap()
+        .iter_mut()
+        .zip(&design.device.sites)
+    {
+        binding["name"] = json!(site.name);
+    }
+    design.bindings["pools"] = json!({"ports":2});
+    design.bindings["sites"][5]["claims"] = json!({"ports":1});
+    design.bindings["switches"][0]["claims"] = json!({"ports":1});
+    for (name, from, to, count) in [("entry", 12, 10, 1), ("contact", 10, 11, 0)] {
+        design.graph.edges[from].push(Edge {
+            to,
+            start: 0,
+            count,
+            delay_ps: 1,
+            invert: false,
+        });
+        design.bindings["switches"]
+            .as_array_mut()
+            .unwrap()
+            .push(json!({
+                "name":name,"from":from,"to":to,"index":0
+            }));
+        design.bindings["scenarios"]["corners"]["slow"]["switches"][name] = json!([1, 1]);
+    }
+    let network = &mut design.bindings["scenarios"]["network"];
+    network["tracks"]["horizontal"]["capacity"] = json!(2);
+    network["tracks"]["horizontal"]["switches"] = json!(["launch", "capture", "entry"]);
+    network["controllers"]["unit"]["inputs"] = json!({
+        "alt":{"site":"alternative","terminal":"w11","switches":["entry","contact"]}
+    });
+}
+
+#[test]
+fn alternate_needs_a_complete_live_path_and_joint_capacity() {
+    let (mut design, ir) = controller();
+    let primary = design.run(&ir).unwrap();
+    assert!(primary["scenarios"]["network"]
+        .get("backup_roots")
+        .is_none());
+    design.bindings["clock_plan"]["references_hz"]["alt"] = json!(100000000);
+    design.bindings["clock_plan"]["events"] = json!({"unit":[
+        {"at_ps":0,"source":"clk","present":true,"enable":true,"reset":true,"acquired":false,"expect_locked":false,"expect_valid":false},
+        {"at_ps":1,"source":"alt","present":true,"enable":true,"reset":true,"acquired":false,"expect_locked":false,"expect_valid":false},
+        {"at_ps":10000,"source":"alt","present":true,"enable":true,"reset":false,"acquired":true,"expect_locked":true,"expect_valid":true},
+        {"at_ps":10001,"source":"alt","present":true,"enable":true,"reset":false,"acquired":false,"expect_locked":true,"expect_valid":true}
+    ]});
+    assert!(design.run(&ir).unwrap_err().contains("no physical input"));
+    connect_spare(&mut design);
+    let good = design.run(&ir).unwrap();
+    let network = &good["scenarios"]["network"];
+    assert_eq!(network["backup_roots"], json!([12]));
+    assert_eq!(network["occupied"], json!({"ports":2}));
+    assert_eq!(network["tracks"]["horizontal"]["nets"], json!([0, 5]));
+    assert_eq!(
+        network["controllers"]["unit"]["sources"]["alt"]["connection"]["terminal"],
+        "w11"
+    );
+    assert_eq!(row(&good, "slow", "end", "hold")["slack_ps"], "0");
+    let bound = design.bindings.clone();
+    for (path, value, reason) in [
+        (
+            "/scenarios/network/controllers/unit/inputs/alt/switches",
+            json!(["contact"]),
+            "disconnected",
+        ),
+        (
+            "/scenarios/network/controllers/unit/inputs/alt/terminal",
+            json!("w10"),
+            "missing alternate connection",
+        ),
+        (
+            "/scenarios/network/controllers/unit/inputs/alt/terminal",
+            json!("unknown"),
+            "unknown controller terminal",
+        ),
+        (
+            "/scenarios/network/controllers/unit/inputs/alt/site",
+            json!("site0"),
+            "matching clock pad",
+        ),
+        (
+            "/scenarios/network/tracks/horizontal/capacity",
+            json!(1),
+            "capacity 1 exceeded",
+        ),
+        ("/pools/ports", json!(1), "pool ports exceeds capacity"),
+    ] {
+        *design.bindings.pointer_mut(path).unwrap() = value;
+        let problem = design.run(&ir).unwrap_err();
+        assert!(problem.contains(reason), "{problem}");
+        design.bindings = bound.clone();
+    }
+    design.bindings["scenarios"]["corners"]["slow"]["switches"]
+        .as_object_mut()
+        .unwrap()
+        .remove("contact");
+    assert_eq!(
+        design.run(&ir).unwrap()["scenarios"]["status"],
+        "incomplete"
+    );
+    design.bindings = bound;
+    design.graph.edges[10][0].invert = true;
+    assert!(design.run(&ir).unwrap_err().contains("inverted alternate"));
+    design.graph.edges[10][0].invert = false;
+    design.device.sites[5].resources[0] = 2;
+    assert!(design.run(&ir).unwrap_err().contains("already occupied"));
+    design.device.sites[5].resources[0] = 9;
+    for (site, write) in [(2, 3), (4, 5)] {
+        design.device.sites[site].writes.clear();
+        assert!(design
+            .run(&ir)
+            .unwrap_err()
+            .contains("not present in the image"));
+        design.device.sites[site].writes.push(write);
+    }
+    assert_eq!(design.run(&ir).unwrap(), good);
+}
+
 #[test]
 fn stop_switch_gate_and_reset_use_independent_time() {
     let duplicate = r#"{"references_hz":{"A":100000000,"A":200000000}}"#;
@@ -633,6 +762,7 @@ fn stop_switch_gate_and_reset_use_independent_time() {
         {"at_ps":11000,"source":"alt","present":true,"enable":false,"reset":false,"acquired":true,"expect_locked":true,"expect_valid":false},
         {"at_ps":12000,"source":"alt","present":true,"enable":true,"reset":false,"acquired":false,"expect_locked":true,"expect_valid":true}
     ]});
+    connect_spare(&mut design);
     let active = design.run(&ir).unwrap();
     let events = &active["scenarios"]["network"]["controllers"]["unit"]["events"];
     assert_eq!(events[1]["locked"], false);

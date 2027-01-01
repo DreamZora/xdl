@@ -272,7 +272,7 @@ type Checked<'a> = (Configuration<'a>, Value, BTreeMap<String, u64>);
 struct Checks<'a> {
     bindings: &'a Value,
     rules: Option<Decisions<'a>>,
-    timing: std::cell::OnceCell<Result<timing::Prepared, String>>,
+    timing: std::cell::OnceCell<Result<timing::Prepared<'a>, String>>,
 }
 
 impl<'a> Checks<'a> {
