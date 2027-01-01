@@ -103,6 +103,7 @@ fn spare_fast_input_is_used_only_when_characterized_and_reachable() {
     for (case, data) in [
         ("other", two),
         ("gap", DEVICE.replace("gate.comb.west.result = [5,80]", "")),
+        ("partial", DEVICE.replace("[5,80]", "{max=80}")),
         ("closed", blocked),
         (
             "equal",

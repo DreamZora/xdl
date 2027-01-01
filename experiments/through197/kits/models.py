@@ -131,6 +131,22 @@ def clock(exe):
     vco = implement(exe, bad, "one.xum", design, pins, error="VCO")
     gap = fixture.replace(b"store.hold.CLK = 7", b"")
     missing = implement(exe, gap, "one.xum", design, pins, *opt, error="missing hold")
+    # Only the early arrival through entry is unknown. The setup margin
+    # must survive both direct delivery and package transfer.
+    partial = fixture.replace(b"entry = [6, 17]", b"entry = {max = 17}")
+    _, package = invoke(exe, {"data/device.toml": partial}, "device", "compile",
+                        "data", "--out", "out")
+    observed = invoke(exe, {f"data/{PACK}": package[PACK]}, "device", "inspect", "data",
+                      "--switch", "entry")
+    require(observed["matches"][0]["corners"]["slow"]["delay_ps"] == {"max": 17}, observed)
+    partial_image, partial_report = implement(exe, partial, "one.xum", design, pins)
+    image, received = implement(exe, package[PACK], "one.xum", design, pins)
+    bounds = received["timing_analysis"]["scenarios"]
+    require(image == partial_image == original and bounds == partial_report["timing_analysis"]["scenarios"]
+            and bounds["status"] == "incomplete" and bounds["checks"] == 12
+            and bounds["missing"] == 1, bounds)
+    partial_error = implement(exe, package[PACK], "one.xum", design, pins, *opt,
+                              error="missing delay on route")
     restored, report = implement(exe, fixture, "one.xum", design, pins, *opt)
     require(restored == original == b"\x0f" and report["optimization"]["opt"] == opt[1], report)
     samples = replay(restored[0])
@@ -154,8 +170,15 @@ def clock(exe):
         actual = {f"{r['endpoint']}.{r['check']}": int(r["slack_ps"]) for r in rows}
         require(len(rows) == 6 and actual == dict(zip(endpoints, expected)), (corner, rows))
         margins[corner] = actual
+    slow = bounds["corners"]["slow"]
+    require(bounds["corners"]["fast"] == corners["corners"]["fast"] and
+            [None, 17] in slow["routes_ps"], bounds)
+    partial_margins = {f"{r['endpoint']}.{r['check']}": r["slack_ps"] for r in slow["checks"]}
+    require(partial_margins == dict(zip(endpoints, ("9869", None, "4838", "4997", "4982", "4952"))),
+            partial_margins)
     return dict(samples=samples, image=restored.hex(), margins_ps=margins, loss=loss,
-                rejected=dict(vco=vco, missing_hold=missing))
+                max_only=partial_margins,
+                rejected=dict(vco=vco, missing_hold=missing, missing_min=partial_error))
 
 
 def main():

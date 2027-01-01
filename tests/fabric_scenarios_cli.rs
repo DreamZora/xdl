@@ -276,6 +276,30 @@ wires = ["spare", "mux_b"]
         );
         assert!(!dir.join("retry").exists());
     }
+    let partial = data.replace("backup = [1, 2]", "backup = {max = 2}");
+    fs::write(&device, partial).unwrap();
+    let receipt = run(&dir, None, "partial");
+    assert!(
+        receipt.status.success(),
+        "{}",
+        String::from_utf8_lossy(&receipt.stderr)
+    );
+    let output: Value = serde_json::from_slice(&receipt.stdout).unwrap();
+    let corner = &output["timing_analysis"]["scenarios"]["corners"]["slow"];
+    assert_eq!(corner["missing"], 4);
+    for row in corner["checks"].as_array().unwrap() {
+        let expected = match (
+            row["endpoint"].as_str().unwrap(),
+            row["check"].as_str().unwrap(),
+        ) {
+            ("q", "setup") => Some("4836"),
+            ("sampled", "hold") => Some("36"),
+            _ => None,
+        };
+        assert_eq!(row["slack_ps"].as_str(), expected, "{row}");
+    }
+    assert!(!run(&dir, Some("timing-2"), "retry").status.success());
+    assert!(!dir.join("retry").exists());
     fs::write(device, data).unwrap();
     let result = run(&dir, Some("timing-2"), "retry");
     assert!(
@@ -305,4 +329,47 @@ wires = ["spare", "mux_b"]
         .unwrap();
     assert_eq!(output["slack_ps"], "4836");
     fs::remove_dir_all(dir).unwrap();
+}
+
+#[test]
+fn incomplete_measurements_reselect_a_lane_without_inventing_a_bound() {
+    use xumi::fabric::{description, pir::Synthesis, profile::Profile};
+    let source = include_str!("../experiments/stage185/hardware/lanes/lanes.xum");
+    let part = include_str!("../experiments/stage185/hardware/lanes/device.toml");
+    let pins: Value = serde_json::from_str(include_str!(
+        "../experiments/stage185/hardware/lanes/pins.json"
+    ))
+    .unwrap();
+    let pins = serde_json::from_value(pins["pins"].clone()).unwrap();
+    let top = xumi::compile_with_timing("lanes.xum", source, &Default::default(), &[]).unwrap();
+    let view = Synthesis {
+        design: &top.design,
+        timing: &top.timing,
+    };
+    let input = |field: &str| {
+        description::compile(&part.replace("q4 = [5, 240]", &format!("q4 = {field}")))
+    };
+    for bad in [
+        "[240]",
+        "{}",
+        "{min=5,max=240}",
+        "{max=0}",
+        "{min=0}",
+        "{max=8,extra=1}",
+        "[10,9]",
+    ] {
+        assert!(input(bad).is_err(), "{bad}");
+    }
+    for (field, lane) in [
+        ("[5, 240]", 4),
+        ("{max=240}", 7),
+        ("{min=5}", 7),
+        ("[5, 240]", 4),
+    ] {
+        let desc = input(field).unwrap();
+        let result = view.run(&desc, &pins, 1, Some(Profile::Timing3)).unwrap();
+        let mut image = [0; 9];
+        image[lane] = 0x6e;
+        assert_eq!(result.image, image, "{field}");
+    }
 }

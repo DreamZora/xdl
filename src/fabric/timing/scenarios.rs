@@ -12,6 +12,7 @@ use super::{
 };
 use crate::fabric::site_writes;
 use model::{Bindings, Corner, Delays, Mode, Range};
+use serde::{Serialize, Serializer};
 use serde_json::{json, Value};
 use std::collections::BTreeMap;
 
@@ -263,10 +264,65 @@ impl<'a> Prepared<'a> {
     }
 }
 
-type Window = Option<[i64; 2]>;
+/// Each side requires evidence on every segment and every active source.
+/// The zero-length path is distinct from a missing measurement.
+#[derive(Clone, Copy, Default)]
+struct Window {
+    min: Option<i64>,
+    max: Option<i64>,
+}
 
-fn sum(left: Window, right: Window) -> Window {
-    left.zip(right).map(|([a, b], [c, d])| [a + c, b + d])
+impl Window {
+    const DIRECT: Self = Self {
+        min: Some(0),
+        max: Some(0),
+    };
+
+    fn measured(range: Option<&Range>) -> Self {
+        let (min, max) = match range.copied() {
+            Some(Range::Both([a, b])) => (Some(a), Some(b)),
+            Some(Range::Early { min }) => (Some(min), None),
+            Some(Range::Late { max }) => (None, Some(max)),
+            None => return Self::default(),
+        };
+        Self {
+            min: min.map(i64::from),
+            max: max.map(i64::from),
+        }
+    }
+
+    fn bound(self, early: bool) -> Option<i64> {
+        if early {
+            self.min
+        } else {
+            self.max
+        }
+    }
+
+    fn series(self, next: Self) -> Self {
+        Self {
+            min: self.min.zip(next.min).map(|(a, b)| a + b),
+            max: self.max.zip(next.max).map(|(a, b)| a + b),
+        }
+    }
+
+    fn envelope(self, other: Self) -> Self {
+        Self {
+            min: self.min.zip(other.min).map(|(a, b)| a.min(b)),
+            max: self.max.zip(other.max).map(|(a, b)| a.max(b)),
+        }
+    }
+}
+
+impl Serialize for Window {
+    fn serialize<S: Serializer>(&self, serializer: S) -> Result<S::Ok, S::Error> {
+        if self.min.is_none() && self.max.is_none() {
+            // Preserve the original null for a wholly unknown path.
+            serializer.serialize_none()
+        } else {
+            [self.min, self.max].serialize(serializer)
+        }
+    }
 }
 
 struct ClockPath {
@@ -328,7 +384,7 @@ impl View<'_> {
         for (id, route) in wiring.routes.iter().enumerate() {
             let clock = is_clock(route.to_pin);
             let delay = |path: &[(&str, bool)], mut rising| {
-                let mut ps = Some([0, 0]);
+                let mut ps = Window::DIRECT;
                 for &(name, invert) in path {
                     rising ^= invert;
                     let value = if clock {
@@ -337,19 +393,17 @@ impl View<'_> {
                         None
                     };
                     let range = value.or_else(|| corner.switches.get(name));
-                    ps = sum(ps, range.map(|d| d.map(i64::from)));
+                    ps = ps.series(Window::measured(range));
                 }
                 ps
             };
             let rise = delay(&paths[id], true);
             self.routes.push(rise);
             if clock {
-                let pad = self
-                    .comb(route.from, "PAD", route.from_pin)
-                    .map(|r| r.map(i64::from));
+                let pad = self.comb(route.from, "PAD", route.from_pin);
                 let mut clock = ClockPath {
-                    rise: sum(pad, rise),
-                    fall: sum(pad, delay(&paths[id], false)),
+                    rise: pad.series(rise),
+                    fall: pad.series(delay(&paths[id], false)),
                 };
                 // All sources used by the board must meet the same logical
                 // waveform. A missing spare arc must survive this envelope.
@@ -358,16 +412,11 @@ impl View<'_> {
                         let pad = corner
                             .cells
                             .get(alt.mode)
-                            .and_then(|t| t.comb.get("PAD")?.get(alt.output))
-                            .map(|r| r.map(i64::from));
-                        let merge = |current: Window, rising| {
-                            let added = sum(pad, delay(&alt.switches, rising));
-                            current
-                                .zip(added)
-                                .map(|([a, b], [c, d])| [a.min(c), b.max(d)])
-                        };
-                        clock.rise = merge(clock.rise, true);
-                        clock.fall = merge(clock.fall, false);
+                            .and_then(|t| t.comb.get("PAD")?.get(alt.output));
+                        let branch =
+                            |rising| Window::measured(pad).series(delay(&alt.switches, rising));
+                        clock.rise = clock.rise.envelope(branch(true));
+                        clock.fall = clock.fall.envelope(branch(false));
                     }
                 }
                 self.clocks.insert(id, clock);
@@ -375,13 +424,11 @@ impl View<'_> {
         }
     }
 
-    fn comb(&self, cell: usize, from: &str, to: &str) -> Option<Range> {
+    fn comb(&self, cell: usize, from: &str, to: &str) -> Window {
         let (mode, table) = self.cells[cell];
-        table?
-            .comb
-            .get(mode.physical(from))?
-            .get(mode.physical(to))
-            .copied()
+        Window::measured(
+            table.and_then(|t| t.comb.get(mode.physical(from))?.get(mode.physical(to))),
+        )
     }
 
     pub(super) fn arc(
@@ -394,24 +441,23 @@ impl View<'_> {
     ) -> Option<i64> {
         let (mode, table) = self.cells[cell];
         let table = table?;
-        let side = usize::from(!early);
         match kind {
             "recovery" if early => Some(-i64::from(*table.removal.get(mode.physical(from))?)),
             "recovery" => Some(i64::from(*table.recovery.get(mode.physical(from))?)),
             "setup" if early => Some(-i64::from(*table.hold.get(mode.physical(from))?)),
             "setup" => Some(i64::from(*table.setup.get(mode.physical(from))?)),
-            "tcq" => Some(i64::from(table.tcq.get(mode.physical(to))?[side])),
-            _ => Some(i64::from(self.comb(cell, from, to)?[side])),
+            "tcq" => Window::measured(table.tcq.get(mode.physical(to))).bound(early),
+            _ => self.comb(cell, from, to).bound(early),
         }
     }
 
     pub(super) fn insertion(&self, route: usize, rising: bool, early: bool) -> Option<i64> {
         let clock = self.clocks.get(&route)?;
         let transition = if rising { clock.rise } else { clock.fall };
-        transition.map(|r| r[usize::from(!early)])
+        transition.bound(early)
     }
 
     pub(super) fn route(&self, id: usize, early: bool) -> Option<i64> {
-        self.routes[id].map(|r| r[usize::from(!early)])
+        self.routes[id].bound(early)
     }
 }

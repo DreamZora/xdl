@@ -6,7 +6,19 @@ use serde::{Deserialize, Serialize};
 use serde_json::Value;
 use std::collections::{BTreeMap, BTreeSet};
 
-pub(super) type Range = [u32; 2];
+/// Retain the existing pair on the wire. One-sided measurements must name
+/// the observed bound: a single positional value cannot tell us which one.
+#[derive(Debug, Clone, Copy, Deserialize, Serialize)]
+#[serde(
+    untagged,
+    deny_unknown_fields,
+    expecting = "a [min, max] delay pair or one named min or max in ps"
+)]
+pub(super) enum Range {
+    Both([u32; 2]),
+    Early { min: u32 },
+    Late { max: u32 },
+}
 
 /// Explicit board constraints; device tables may not decide project timing.
 #[derive(Debug, Clone, Default, Serialize, Deserialize)]
@@ -129,12 +141,15 @@ impl Mode {
 }
 
 fn propagation(at: &str, delay: Range) -> Result<(), String> {
-    if delay[0] == 0 || delay[0] > delay[1] {
-        return Err(format!(
-            "{at}: expected 0 < min <= max in ps, got {delay:?}"
-        ));
+    match delay {
+        Range::Both(pair) if pair[0] == 0 || pair[0] > pair[1] => {
+            Err(format!("{at}: expected 0 < min <= max in ps, got {pair:?}"))
+        }
+        Range::Early { min: 0 } | Range::Late { max: 0 } => {
+            Err(format!("{at}: expected a positive propagation delay in ps"))
+        }
+        _ => Ok(()),
     }
-    Ok(())
 }
 
 impl Delays {

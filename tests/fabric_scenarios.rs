@@ -962,3 +962,88 @@ fn dual_port_storage_uses_distinct_clock_branches_and_actual_write_edges() {
         }
     }
 }
+
+#[test]
+fn missing_bound_preserves_checks_and_only_withholds_affected_margins() {
+    let mut design = Fixture::sequential();
+    let original = design.report();
+    let targets = objectives(&original).unwrap().required;
+    for (arc, min, max) in [
+        ("/switches/first", 4, 15),
+        ("/cells/invert/comb/x/y", 7, 50),
+        ("/cells/register/tcq/out", 5, 25),
+    ] {
+        for (data, known, margin, gap) in [
+            (json!({"max":max}), "setup", "84", "hold"),
+            (json!({"min":min}), "hold", "2", "setup"),
+        ] {
+            *design.bindings["scenarios"]["corners"]["slow"]
+                .pointer_mut(arc)
+                .unwrap() = data;
+            let report = design.report();
+            assert_eq!(row(&report, "slow", "end", known)["slack_ps"], margin);
+            let unknown = row(&report, "slow", "end", gap);
+            assert!(unknown["slack_ps"].is_null() && unknown["missing"].is_string());
+            assert_eq!(report["scenarios"]["status"], "incomplete");
+            let analysis = objectives(&report).unwrap();
+            assert_eq!(analysis.required, targets);
+            assert_eq!(analysis.missing.len(), 1);
+            assert_eq!(analysis.slacks.len(), 5);
+        }
+        *design.bindings["scenarios"]["corners"]["slow"]
+            .pointer_mut(arc)
+            .unwrap() = json!([min, max]);
+        assert_eq!(design.report(), original);
+    }
+
+    // A missing hold cannot make the remaining setup violation disappear.
+    let corners = &mut design.bindings["scenarios"]["corners"];
+    corners["fast"] = corners["slow"].clone();
+    corners["fast"]["cells"]["invert"]["comb"]["x"]["y"] = json!([4, 30]);
+    corners["slow"]["switches"]["first"] = json!({"max":100});
+    let report = design.report();
+    assert_eq!(report["scenarios"]["status"], "incomplete");
+    assert_eq!(report["scenarios"]["negative_slack"], 2);
+    assert_eq!(row(&report, "slow", "end", "setup")["slack_ps"], "-1");
+    assert_eq!(row(&report, "fast", "end", "hold")["slack_ps"], "-1");
+}
+
+#[test]
+fn launch_and_capture_use_opposite_clock_bounds() {
+    let mut design = Fixture::sequential();
+    for (name, partial, known, margin, gap) in [
+        ("launch", json!({"max":6}), "setup", "84", "hold"),
+        ("capture", json!({"max":10}), "hold", "2", "setup"),
+        ("launch", json!({"min":2}), "hold", "2", "setup"),
+        ("capture", json!({"min":6}), "setup", "84", "hold"),
+    ] {
+        let switches = &mut design.bindings["scenarios"]["corners"]["slow"]["switches"];
+        let original = switches[name].take();
+        switches[name] = partial;
+        let report = design.report();
+        assert_eq!(row(&report, "slow", "end", known)["slack_ps"], margin);
+        assert!(row(&report, "slow", "end", gap)["slack_ps"].is_null());
+        assert_eq!(report["scenarios"]["missing"], 3);
+        design.bindings["scenarios"]["corners"]["slow"]["switches"][name] = original;
+    }
+    design.bindings["scenarios"]["corners"]["slow"]["clock_edges"] = json!([{
+        "switch":"launch","bit":0,"value":true,"rising":false,"delay_ps":{"max":16}
+    }]);
+    let report = design.report();
+    assert_eq!(report["scenarios"]["missing"], 1);
+    let high = row(&report, "slow", "start", "pulse_high");
+    assert_eq!(high["path"]["fall_ps"], json!([null, 28]));
+    assert_eq!(high["path"]["rise_ps"], json!([10, 18]));
+    assert!(high["slack_ps"].is_null());
+    assert_eq!(row(&report, "slow", "start", "pulse_low")["slack_ps"], "72");
+    design.device.ones.clear();
+    let restored = design.report();
+    assert_eq!(
+        row(&restored, "slow", "start", "pulse_high")["slack_ps"],
+        "52"
+    );
+    assert_eq!(
+        row(&restored, "slow", "start", "pulse_low")["slack_ps"],
+        "82"
+    );
+}

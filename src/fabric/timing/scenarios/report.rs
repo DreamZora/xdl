@@ -305,7 +305,7 @@ impl Context<'_> {
                 if duration.is_none() {
                     missing.insert("unconstrained clock".into());
                 }
-                if start.is_none() || end.is_none() {
+                if start.max.is_none() || end.min.is_none() {
                     missing.insert(format!("missing clock edge on route {id}"));
                 }
                 if limit.is_none() {
@@ -322,13 +322,9 @@ impl Context<'_> {
                     Some(integer(self.model.pulse_scale_ps))
                 };
                 let slack =
-                    duration
-                        .zip(start)
-                        .zip(end)
-                        .zip(limit)
-                        .map(|(((width, a), b), min)| {
-                            width + integer(b[0]) - integer(a[1]) - integer(min)
-                        });
+                    duration.zip(start.max).zip(end.min).zip(limit).map(
+                        |(((width, a), b), min)| width + integer(b) - integer(a) - integer(min),
+                    );
                 evidence.add(Check {
                     corner: self.name,
                     clock,
@@ -402,8 +398,13 @@ impl Context<'_> {
             interval.clone()
         };
         for &id in &path.routes {
-            if self.view.routes[id].is_none() {
-                missing.insert(format!("missing delay on route {id}"));
+            if self.view.route(id, early).is_none() {
+                let side = match (self.view.route(id, !early), early) {
+                    (None, _) => "",
+                    (_, true) => " (min)",
+                    (_, false) => " (max)",
+                };
+                missing.insert(format!("missing delay on route {id}{side}"));
             }
         }
         let mut segments = Vec::new();

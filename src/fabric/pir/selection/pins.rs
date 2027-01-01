@@ -31,8 +31,12 @@ fn orders(bindings: &Value) -> BTreeMap<usize, PinOrder> {
         let arc = |i: usize| {
             let pin = ports[format!("I{i}")].as_str()?;
             corners.values().try_fold(0u64, |worst, corner| {
+                // Single-bound objects cannot participate in pin ordering.
                 let pair = &corner["cells"][name]["comb"][pin][output];
-                Some(worst.max(pair[1].as_u64()?))
+                let [_, late] = pair.as_array()?.as_slice() else {
+                    return None;
+                };
+                Some(worst.max(late.as_u64()?))
             })
         };
         let Some(delays) = (0..inputs).map(arc).collect::<Option<Vec<_>>>() else {

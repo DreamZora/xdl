@@ -390,3 +390,24 @@ fn an_edit_that_disables_the_alternate_clock_must_not_reuse_the_old_report() {
     let (recovered, _) = case.run(Some(&prior));
     assert_eq!(original, recovered);
 }
+
+#[test]
+fn one_sided_clock_measurements_follow_the_active_condition_in_a_session() {
+    let mut case = condition_fixture(false);
+    case.part.bindings["scenarios"]["corners"]["slow"]["clock_edges"][0]["delay_ps"] =
+        json!({"min":12});
+    let (partial, _) = case.run(None);
+    assert_eq!(partial["scenarios"]["missing"], 1);
+    let mut cache = case.capture(&partial);
+    for (bit, expected) in [(0, "met"), (1, "incomplete")] {
+        case.circuit.cells[4].params[0] = bit;
+        let (report, work) = case.run(Some(&cache));
+        assert_eq!(work["reused_corners"], json!(["fast"]));
+        assert_eq!(work["recomputed_corners"], json!(["slow"]));
+        assert_eq!(report["scenarios"]["status"], expected);
+        if bit == 1 {
+            assert_eq!(report, partial);
+        }
+        cache = case.capture(&report);
+    }
+}

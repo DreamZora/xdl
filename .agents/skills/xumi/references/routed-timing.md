@@ -16,6 +16,8 @@ timing {
 - `incomplete`：按 `missing` 补约束或该器件、该模式、该角的时延；不要把缺项改成零或切掉路径。路径全是常量才可能为 `not_applicable`。
 - `met` 只表示所给模型下的检查达标。另行解码镜像并回放实际电路；`signoff=not_verified` 不是板级签核。
 
+如果器件只给出一侧传播延迟，在 `device.toml` 对应角的 `switches`、`comb`、`tcq` 或条件弧 `delay_ps` 写 `{max=17}` 或 `{min=6}`，单位 ps。完整数据写 `[6,17]`；不要写 `[17]`。用 `xumi device inspect DIR --switch entry` 查原值。把[示例](../../../../experiments/stage189/sample/device.toml)慢角的 `entry` 改成 `{max=17}`，不选档时输入建立仍余 9869 ps，输入保持未知；显式选档时没有其他合格方案，应拒绝。补回完整数据后十二项应全部恢复。
+
 若器件声明 PLL，板级 `pins.json` 的 `clock_plan.references_hz` 按物理脚给参考频率，例如 `{"1":100000000}`。逻辑主钟仍写设计要求的频率。出现 VCO、反馈、时钟轨或 bank 错误时，先核对真实接线、允许的输出模式和接收区域。参考钟中断后，即使锁定位保持，也不能继续认定时钟有效。
 
 动态切换参考时，备用脚既要在板级 `clock_plan.references_hz` 中给频率，也要有器件侧的物理连接。查 `scenarios.network.controllers.<控制器>.inputs.<脚号>` 的 `site`、`terminal`、`switches`；例如 `site="auxiliary"` 经 `switches=["backup"]` 到独立输入 `terminal="mux_b"`。确认站点与开关已由同一镜像使能。空闲脚不代表接得通。用报告中相应的 `sources.<脚号>.connection` 查路径，`network.occupied` 查两路合占，核对切换后最差裕量。
