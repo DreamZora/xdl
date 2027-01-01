@@ -51,10 +51,23 @@ xumi implement "$sample/one.xum" --device-data "$sample" --pins "$sample/pins.js
 
 ## 从镜像独立复算两角
 
-[OpenSTA 对照](../experiments/stage189/sta/README.md)在原生生产完成后从实际字节恢复时钟、数据与寄存器连接，另用手写早晚库和传播时钟计算建立、保持与脉宽，再逐项比对原生结果。只将输出最大外部延迟从 100 改为 4950 ps，慢角输出建立应为 −12 ps，快角仍有 24 ps。另删快角输入保持弧，必须检出该项未测。读不到路径与裕量为负的处理不同。此对照只验证该单寄存器模型，不是器件全库或 PLL 的实测。
+**同一镜像 `0f` 能产生达标、违例和缺项三种结果。** [Actions 53175711569](https://github.com/DreamZora/xumi/actions/runs/53175711569) 在 [Xumi a84bf3c4](https://github.com/DreamZora/xumi/tree/a84bf3c427f1fe512565ce5ab7a563bcdc8211f808b6efceff894fe8c35f15ca) 上以种子 1 隔离生产。独立读取器从镜像低四位恢复时钟、输入、输出开关和寄存器，逐位翻转均检出失效。OpenSTA 2.0.17 使用[手写早晚库与传播时钟](../experiments/stage189/sta/README.md)，不读取生产布局、到达时间或端点清单来生成预期。
+
+正常的 `timing-2` 交付中，[两角 12 项裕量](../experiments/stage189/sta/evidence/53175711569/comparison.json)与 OpenSTA 及预登记手算值一致，单位 ps。快角的时钟早到延迟在 OpenSTA 逐段相加为 4.999 ps，Xumi 为 5 ps，相差 0.001 ps，低于预设 0.02 ps 容差。
+
+| 角 | 上升沿插入，早 / 晚 | 输入建立 / 保持 | 输出建立 / 保持 | 高 / 低脉宽裕量 |
+| --- | --- | --- | --- | --- |
+| slow | 10 / 18 | 9869 / 38 | 4838 / 4997 | 4982 / 4952 |
+| fast | 5 / 8 | 9885 / 41 | 4874 / 4985 | 4977 / 4967 |
+
+- **半周期违例。** 只将输出最大外部延迟从 100 改为 4950 ps。两边都测得慢角输出建立 **−12 ps**，快角仍为 **24 ps**，其余十项不变。
+- **缺保持弧。** 只删除快角 `sampled.D` 的保持弧。OpenSTA 在 `ff/D` 查不到最小延迟路径，Xumi 保留该检查并标为缺项，其余十一项不变。
+- **恢复。** 两次故障均被 `timing-2` 拒绝。故障镜像由不指定档位的入口单独生成，分别标为 `violated`、`incomplete`。恢复数据后在原拒绝位置重新交付，镜像和原生报告与首份逐字节一致，OpenSTA 两角结果也全部恢复。
+
+[完整原件](../experiments/stage189/sta/evidence/53175711569/sta189.tar.gz)中，`base`、`half`、`gap`、`restored` 各有两角的 `decoded.v`、Liberty、Tcl 和 `sta.log`。两个故障目录另含拒绝诊断；恢复交付在 `retry/bundle`。
 
 ## 证据边界
 
 参阅[原始预期与恢复步骤](../experiments/stage189/README.md)、[逐端点测试](../tests/fabric_scenarios.rs)及[独立镜像回放](../tests/fabric_scenarios_cli.rs)。样例检查静态时序与声明的数字控制关系；不测模拟毛刺、锁定时延、抖动、硅上偏斜或板级电气行为。动态控制历史来自板级输入，未从设计内部的门控电路或运行时引脚波形重建。当前一个逻辑网的各支路必须共同满足同一个主钟约束；不同主钟之间不能仅凭频率相同推断相位关系。级联控制器和任意外部反馈路径未覆盖。
 
-[旧器件时序逐项记录](../experiments/fabric/timing.md)仍有效。iCE40 主钟入口、存储负沿建立，GateMate IOES 路径，以及两者的保持和传播时钟模型都不能用本样例补齐。独立 STA、实际器件时序数据、跨领域及保留工程未齐备前，本阶段不能结项。
+旧包的[最大时延记录](../experiments/fabric/timing.md)和[实际器件早晚覆盖](stage-189-coverage.md)分别查阅。单寄存器对照不能补齐 iCE40 的 `gio2CtrlBuf` 与 RAM 负沿写入检查、GateMate 的 IOES 和 RAM 时钟抽头延迟，也不能代替跨领域及保留工程验收。

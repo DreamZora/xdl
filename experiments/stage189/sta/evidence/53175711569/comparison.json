@@ -1,0 +1,286 @@
+{
+  "revision": "a84bf3c427f1fe512565ce5ab7a563bcdc8211f808b6efceff894fe8c35f15ca",
+  "sta_version": "2.0.17",
+  "cases": {
+    "base": {
+      "image": "0f",
+      "status": "met",
+      "results": {
+        "slow": {
+          "expected_ps": {
+            "input.max": 9869,
+            "input.min": 38,
+            "output.max": 4838,
+            "output.min": 4997,
+            "pulse.high": 4982,
+            "pulse.low": 4952
+          },
+          "opensta_ps": {
+            "input.max": 9869.0,
+            "output.max": 4838.0,
+            "input.min": 38.0,
+            "output.min": 4997.0,
+            "pulse.low": 4952.0,
+            "pulse.high": 4982.0
+          },
+          "native_ps": {
+            "input.max": "9869",
+            "input.min": "38",
+            "output.max": "4838",
+            "output.min": "4997",
+            "pulse.high": "4982",
+            "pulse.low": "4952"
+          },
+          "clock_insertion_ps": {
+            "input.max": 10.0,
+            "output.max": 18.0,
+            "input.min": 18.0,
+            "output.min": 10.0
+          }
+        },
+        "fast": {
+          "expected_ps": {
+            "input.max": 9885,
+            "input.min": 41,
+            "output.max": 4874,
+            "output.min": 4985,
+            "pulse.high": 4977,
+            "pulse.low": 4967
+          },
+          "opensta_ps": {
+            "input.max": 9885.0,
+            "output.max": 4874.0,
+            "input.min": 41.0,
+            "output.min": 4985.0,
+            "pulse.low": 4967.0,
+            "pulse.high": 4977.0
+          },
+          "native_ps": {
+            "input.max": "9885",
+            "input.min": "41",
+            "output.max": "4874",
+            "output.min": "4985",
+            "pulse.high": "4977",
+            "pulse.low": "4967"
+          },
+          "clock_insertion_ps": {
+            "input.max": 4.999,
+            "output.max": 8.0,
+            "input.min": 8.0,
+            "output.min": 4.999
+          }
+        }
+      }
+    },
+    "half": {
+      "image": "0f",
+      "status": "violated",
+      "results": {
+        "slow": {
+          "expected_ps": {
+            "input.max": 9869,
+            "input.min": 38,
+            "output.max": -12,
+            "output.min": 4997,
+            "pulse.high": 4982,
+            "pulse.low": 4952
+          },
+          "opensta_ps": {
+            "input.max": 9869.0,
+            "output.max": -12.0,
+            "input.min": 38.0,
+            "output.min": 4997.0,
+            "pulse.low": 4952.0,
+            "pulse.high": 4982.0
+          },
+          "native_ps": {
+            "input.max": "9869",
+            "input.min": "38",
+            "output.max": "-12",
+            "output.min": "4997",
+            "pulse.high": "4982",
+            "pulse.low": "4952"
+          },
+          "clock_insertion_ps": {
+            "input.max": 10.0,
+            "output.max": 18.0,
+            "input.min": 18.0,
+            "output.min": 10.0
+          }
+        },
+        "fast": {
+          "expected_ps": {
+            "input.max": 9885,
+            "input.min": 41,
+            "output.max": 24,
+            "output.min": 4985,
+            "pulse.high": 4977,
+            "pulse.low": 4967
+          },
+          "opensta_ps": {
+            "input.max": 9885.0,
+            "output.max": 24.0,
+            "input.min": 41.0,
+            "output.min": 4985.0,
+            "pulse.low": 4967.0,
+            "pulse.high": 4977.0
+          },
+          "native_ps": {
+            "input.max": "9885",
+            "input.min": "41",
+            "output.max": "24",
+            "output.min": "4985",
+            "pulse.high": "4977",
+            "pulse.low": "4967"
+          },
+          "clock_insertion_ps": {
+            "input.max": 4.999,
+            "output.max": 8.0,
+            "input.min": 8.0,
+            "output.min": 4.999
+          }
+        }
+      }
+    },
+    "gap": {
+      "image": "0f",
+      "status": "incomplete",
+      "results": {
+        "slow": {
+          "expected_ps": {
+            "input.max": 9869,
+            "input.min": 38,
+            "output.max": 4838,
+            "output.min": 4997,
+            "pulse.high": 4982,
+            "pulse.low": 4952
+          },
+          "opensta_ps": {
+            "input.max": 9869.0,
+            "output.max": 4838.0,
+            "input.min": 38.0,
+            "output.min": 4997.0,
+            "pulse.low": 4952.0,
+            "pulse.high": 4982.0
+          },
+          "native_ps": {
+            "input.max": "9869",
+            "input.min": "38",
+            "output.max": "4838",
+            "output.min": "4997",
+            "pulse.high": "4982",
+            "pulse.low": "4952"
+          },
+          "clock_insertion_ps": {
+            "input.max": 10.0,
+            "output.max": 18.0,
+            "input.min": 18.0,
+            "output.min": 10.0
+          }
+        },
+        "fast": {
+          "expected_ps": {
+            "input.max": 9885,
+            "input.min": null,
+            "output.max": 4874,
+            "output.min": 4985,
+            "pulse.high": 4977,
+            "pulse.low": 4967
+          },
+          "opensta_ps": {
+            "input.max": 9885.0,
+            "output.max": 4874.0,
+            "input.min": null,
+            "output.min": 4985.0,
+            "pulse.low": 4967.0,
+            "pulse.high": 4977.0
+          },
+          "native_ps": {
+            "input.max": "9885",
+            "input.min": null,
+            "output.max": "4874",
+            "output.min": "4985",
+            "pulse.high": "4977",
+            "pulse.low": "4967"
+          },
+          "clock_insertion_ps": {
+            "input.max": 4.999,
+            "output.max": 8.0,
+            "input.min": null,
+            "output.min": 4.999
+          }
+        }
+      }
+    },
+    "restored": {
+      "image": "0f",
+      "status": "met",
+      "results": {
+        "slow": {
+          "expected_ps": {
+            "input.max": 9869,
+            "input.min": 38,
+            "output.max": 4838,
+            "output.min": 4997,
+            "pulse.high": 4982,
+            "pulse.low": 4952
+          },
+          "opensta_ps": {
+            "input.max": 9869.0,
+            "output.max": 4838.0,
+            "input.min": 38.0,
+            "output.min": 4997.0,
+            "pulse.low": 4952.0,
+            "pulse.high": 4982.0
+          },
+          "native_ps": {
+            "input.max": "9869",
+            "input.min": "38",
+            "output.max": "4838",
+            "output.min": "4997",
+            "pulse.high": "4982",
+            "pulse.low": "4952"
+          },
+          "clock_insertion_ps": {
+            "input.max": 10.0,
+            "output.max": 18.0,
+            "input.min": 18.0,
+            "output.min": 10.0
+          }
+        },
+        "fast": {
+          "expected_ps": {
+            "input.max": 9885,
+            "input.min": 41,
+            "output.max": 4874,
+            "output.min": 4985,
+            "pulse.high": 4977,
+            "pulse.low": 4967
+          },
+          "opensta_ps": {
+            "input.max": 9885.0,
+            "output.max": 4874.0,
+            "input.min": 41.0,
+            "output.min": 4985.0,
+            "pulse.low": 4967.0,
+            "pulse.high": 4977.0
+          },
+          "native_ps": {
+            "input.max": "9885",
+            "input.min": "41",
+            "output.max": "4874",
+            "output.min": "4985",
+            "pulse.high": "4977",
+            "pulse.low": "4967"
+          },
+          "clock_insertion_ps": {
+            "input.max": 4.999,
+            "output.max": 8.0,
+            "input.min": 8.0,
+            "output.min": 4.999
+          }
+        }
+      }
+    }
+  }
+}
