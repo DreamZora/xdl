@@ -1,0 +1,3 @@
+module permit(in ticket: bit, in blocked: bit, out allow_open: bit) {
+    drive allow_open = ticket & !blocked
+}

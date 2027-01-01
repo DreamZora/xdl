@@ -1,0 +1,5 @@
+version = 1
+top = "turnstile"
+source = "turnstile.xum"
+libs = ["permit.xum", "discrepancy.xum"]
+tests = { passage = "passage.jsonl" }

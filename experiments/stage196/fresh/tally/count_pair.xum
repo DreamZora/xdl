@@ -1,0 +1,16 @@
+module count_pair(
+    in x: bit, in y: bit, in clk: clock,
+    out ones: bit, out twos: bit
+) {
+    timing {
+        clock clk = period(2000ps)
+        input x relative rising(clk) min 0ps max 0ps
+        input y relative rising(clk) min 0ps max 0ps
+        output ones relative rising(clk) min 0ps max 0ps
+        output twos relative rising(clk) min 0ps max 0ps
+    }
+    inst units = odd_vote(x = x, y = y)
+    inst pairs = both_votes(x = x, y = y)
+    drive ones = units.parity
+    drive twos = pairs.unanimous
+}

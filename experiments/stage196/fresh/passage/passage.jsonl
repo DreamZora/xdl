@@ -1,0 +1,8 @@
+{"inputs":{"ticket":0,"blocked":0,"beam":0},"expect":{"unlock":0,"alarm":0}}
+{"inputs":{"ticket":0,"blocked":0,"beam":1},"expect":{"unlock":0,"alarm":1}}
+{"inputs":{"ticket":0,"blocked":1,"beam":0},"expect":{"unlock":0,"alarm":0}}
+{"inputs":{"ticket":0,"blocked":1,"beam":1},"expect":{"unlock":0,"alarm":1}}
+{"inputs":{"ticket":1,"blocked":0,"beam":0},"expect":{"unlock":1,"alarm":1}}
+{"inputs":{"ticket":1,"blocked":0,"beam":1},"expect":{"unlock":1,"alarm":0}}
+{"inputs":{"ticket":1,"blocked":1,"beam":0},"expect":{"unlock":0,"alarm":1}}
+{"inputs":{"ticket":1,"blocked":1,"beam":1},"expect":{"unlock":0,"alarm":0}}

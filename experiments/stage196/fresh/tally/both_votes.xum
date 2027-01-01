@@ -1,0 +1,3 @@
+module both_votes(in x: bit, in y: bit, out unanimous: bit) {
+    drive unanimous = x & y
+}

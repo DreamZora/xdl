@@ -1,0 +1,9 @@
+module turnstile(
+    in ticket: bit, in blocked: bit, in beam: bit,
+    out unlock: bit, out alarm: bit
+) {
+    inst door = permit(ticket = ticket, blocked = blocked)
+    inst watch = discrepancy(ticket = ticket, beam = beam)
+    drive unlock = door.allow_open
+    drive alarm = watch.alert
+}
