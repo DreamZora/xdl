@@ -77,3 +77,9 @@ bash experiments/through197/kits/images.sh gatemate
 
 1. 在 HX8K 和 CCGM1A1 上，两种解包程序各自取种子 1 的 `repin` 输入。旧包没有早晚场景；逐一指定三方向、三级偏好，必须以 `no eligible candidate` 拒绝，每次报告实际请求的档位、无胜者、无可数值排序的最小违例见证和缺场景原因。不得退回未选档模式、取消原约束或留下半份交付。
 2. 撤回 `--opt`，其余输入不动，向同一目录交付。四个文件必须与刚才独立读回的换脚稿逐字节相同。这样能区分旧工程被错误地强制选档和必要的拒绝。全量换回原脚后的恢复仍由原来的 `restored` 验收。
+
+## 单侧延迟与两套交付 · 53189897422
+
+[Actions 53189897422](https://github.com/DreamZora/xumi/actions/runs/53189897422/job/164712613568) 在 [a11470cf](evidence/53189897422/revision.txt) 运行。当慢角入口只声明 `{max = 17}` 时，[普通版](evidence/53189897422/physical/models/default/report.json)与[静态 ORC 版](evidence/53189897422/physical/models/static-orc/report.json)在 12 项中均只缺 `sampled.hold`。建立余量仍为 9869 ps；不能把 17 ps 同时当作最小延迟。选档拒绝，恢复原始双界后保持余量为 38 ps，镜像回到 `0f`。直接读声明与编制包交接的结果一致。
+
+每套另通过九组实际交付，独立读回 [iCE40 30 份](evidence/53189897422/physical/ice40/paired.json)和 [GateMate 18 份](evidence/53189897422/physical/gatemate/paired.json)。[两套原件](evidence/53189897422/physical.tar.xz)与技能的[解释器](evidence/53189897422/skill-default.log)、[静态 ORC](evidence/53189897422/skill-static-orc.log)结果分别留存。受测修订还没有上述换脚后换档的新增检查。

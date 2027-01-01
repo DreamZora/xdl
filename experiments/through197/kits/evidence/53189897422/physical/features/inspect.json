@@ -1,0 +1,316 @@
+{
+  "default": {
+    "bit": {
+      "line": 56,
+      "mode": "lookup",
+      "parameter": 1,
+      "site": "cell",
+      "value_if_one": true
+    },
+    "invalid_bit": "E_DEVICE_INSPECT: bit 8 outside 0..8",
+    "invalid_winner": "E_DEVICE_REPORT: receipt: winner not found in candidates",
+    "winner": {
+      "area": "3/20",
+      "limiting_endpoint": "[\"bench\",\"clk\",\"q\",\"I\",\"setup\",true,true]",
+      "limiting_pool": "tracks",
+      "limiting_slack_ps": "10",
+      "mapping": "compact",
+      "occupied": {
+        "tracks": 15
+      },
+      "peak": "3/20",
+      "rejected": [],
+      "routes": [
+        [
+          0,
+          [
+            "a1"
+          ]
+        ],
+        [
+          1,
+          [
+            "b1"
+          ]
+        ],
+        [
+          2,
+          []
+        ],
+        [
+          3,
+          [
+            "q1"
+          ]
+        ]
+      ],
+      "score": [
+        "3/20",
+        "99/100"
+      ],
+      "sites": [
+        "pad_a",
+        "pad_b",
+        "pad_clk",
+        "pad_q",
+        "lane1"
+      ],
+      "timing": "99/100",
+      "worst_slack_ps": "10"
+    },
+    "runner_up": {
+      "area": "17/100",
+      "limiting_endpoint": "[\"bench\",\"clk\",\"q\",\"I\",\"setup\",true,true]",
+      "limiting_pool": "tracks",
+      "limiting_slack_ps": "120",
+      "mapping": "compact",
+      "occupied": {
+        "tracks": 17
+      },
+      "peak": "17/100",
+      "rejected": [],
+      "routes": [
+        [
+          0,
+          [
+            "a8"
+          ]
+        ],
+        [
+          1,
+          [
+            "b8"
+          ]
+        ],
+        [
+          2,
+          []
+        ],
+        [
+          3,
+          [
+            "q8"
+          ]
+        ]
+      ],
+      "score": [
+        "17/100",
+        "22/25"
+      ],
+      "sites": [
+        "pad_a",
+        "pad_b",
+        "pad_clk",
+        "pad_q",
+        "lane8"
+      ],
+      "timing": "22/25",
+      "worst_slack_ps": "35"
+    },
+    "witness": {
+      "area": "99/100",
+      "limiting_endpoint": "[\"bench\",\"clk\",\"q\",\"I\",\"setup\",true,true]",
+      "limiting_pool": "tracks",
+      "limiting_slack_ps": "-1",
+      "mapping": "compact",
+      "occupied": {
+        "tracks": 99
+      },
+      "peak": "99/100",
+      "rejected": [
+        "endpoint [\"bench\",\"clk\",\"q\",\"I\",\"setup\",true,true]: negative slack -1 ps"
+      ],
+      "routes": [
+        [
+          0,
+          [
+            "a4"
+          ]
+        ],
+        [
+          1,
+          [
+            "b4"
+          ]
+        ],
+        [
+          2,
+          []
+        ],
+        [
+          3,
+          [
+            "q4"
+          ]
+        ]
+      ],
+      "score": null,
+      "sites": [
+        "pad_a",
+        "pad_b",
+        "pad_clk",
+        "pad_q",
+        "lane4"
+      ],
+      "timing": "340/339",
+      "worst_slack_ps": "-1"
+    }
+  },
+  "static-orc": {
+    "bit": {
+      "line": 56,
+      "mode": "lookup",
+      "parameter": 1,
+      "site": "cell",
+      "value_if_one": true
+    },
+    "invalid_bit": "E_DEVICE_INSPECT: bit 8 outside 0..8",
+    "invalid_winner": "E_DEVICE_REPORT: receipt: winner not found in candidates",
+    "winner": {
+      "area": "3/20",
+      "limiting_endpoint": "[\"bench\",\"clk\",\"q\",\"I\",\"setup\",true,true]",
+      "limiting_pool": "tracks",
+      "limiting_slack_ps": "10",
+      "mapping": "compact",
+      "occupied": {
+        "tracks": 15
+      },
+      "peak": "3/20",
+      "rejected": [],
+      "routes": [
+        [
+          0,
+          [
+            "a1"
+          ]
+        ],
+        [
+          1,
+          [
+            "b1"
+          ]
+        ],
+        [
+          2,
+          []
+        ],
+        [
+          3,
+          [
+            "q1"
+          ]
+        ]
+      ],
+      "score": [
+        "3/20",
+        "99/100"
+      ],
+      "sites": [
+        "pad_a",
+        "pad_b",
+        "pad_clk",
+        "pad_q",
+        "lane1"
+      ],
+      "timing": "99/100",
+      "worst_slack_ps": "10"
+    },
+    "runner_up": {
+      "area": "17/100",
+      "limiting_endpoint": "[\"bench\",\"clk\",\"q\",\"I\",\"setup\",true,true]",
+      "limiting_pool": "tracks",
+      "limiting_slack_ps": "120",
+      "mapping": "compact",
+      "occupied": {
+        "tracks": 17
+      },
+      "peak": "17/100",
+      "rejected": [],
+      "routes": [
+        [
+          0,
+          [
+            "a8"
+          ]
+        ],
+        [
+          1,
+          [
+            "b8"
+          ]
+        ],
+        [
+          2,
+          []
+        ],
+        [
+          3,
+          [
+            "q8"
+          ]
+        ]
+      ],
+      "score": [
+        "17/100",
+        "22/25"
+      ],
+      "sites": [
+        "pad_a",
+        "pad_b",
+        "pad_clk",
+        "pad_q",
+        "lane8"
+      ],
+      "timing": "22/25",
+      "worst_slack_ps": "35"
+    },
+    "witness": {
+      "area": "99/100",
+      "limiting_endpoint": "[\"bench\",\"clk\",\"q\",\"I\",\"setup\",true,true]",
+      "limiting_pool": "tracks",
+      "limiting_slack_ps": "-1",
+      "mapping": "compact",
+      "occupied": {
+        "tracks": 99
+      },
+      "peak": "99/100",
+      "rejected": [
+        "endpoint [\"bench\",\"clk\",\"q\",\"I\",\"setup\",true,true]: negative slack -1 ps"
+      ],
+      "routes": [
+        [
+          0,
+          [
+            "a4"
+          ]
+        ],
+        [
+          1,
+          [
+            "b4"
+          ]
+        ],
+        [
+          2,
+          []
+        ],
+        [
+          3,
+          [
+            "q4"
+          ]
+        ]
+      ],
+      "score": null,
+      "sites": [
+        "pad_a",
+        "pad_b",
+        "pad_clk",
+        "pad_q",
+        "lane4"
+      ],
+      "timing": "340/339",
+      "worst_slack_ps": "-1"
+    }
+  }
+}

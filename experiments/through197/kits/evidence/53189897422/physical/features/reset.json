@@ -1,0 +1,18 @@
+{
+  "default": {
+    "images": [
+      "e556",
+      "e576",
+      "e556"
+    ],
+    "rejected": "E_IMPLEMENT: toggle: no adff_low_1 mode for xumi$sys$release[0]"
+  },
+  "static-orc": {
+    "images": [
+      "e556",
+      "e576",
+      "e556"
+    ],
+    "rejected": "E_IMPLEMENT: toggle: no adff_low_1 mode for xumi$sys$release[0]"
+  }
+}
