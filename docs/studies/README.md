@@ -1,5 +1,7 @@
 # 从相近项目到 Xumi 的设计取舍
 
+**2027-01-01 · 原生 FPGA 后端**　[三家器件的资源共享与硬核反例](fabric-vendors.md) · [开源器件格式和配置规则](fabric-formats.md) · [综合、布局布线与编码加速](fabric-speed.md)。分别检查硬件能做什么、描述能否表达、优化是否保留硬件质量。
+
 **2027-01-01 · [Xumi 的定位：从一次电路修改到可核验的硬件交付](xumi-direction-2027-01-01.md)**。从 108 个独立会话复算正确交付时间，结合工程源码，评估单文件原生仿真、验证、波形调试和跨厂商位流扩展的投入顺序。
 
 ## 早期调研与专题索引
@@ -25,7 +27,7 @@
 | 如何接入原语而不改核心 | [AMD、Altera、Lattice 样例](primitives-vendors.md) · [OpenTitan、FuseSoC、Amaranth 与 Yosys 实现](primitives-tools.md) | [自定义原语包](../primitives.md)区分接口、实现、任务视图、引脚和证据 |
 | 怎样从波形或 RTL 找回代码 | [Chisel 与 CIRCT](chisel-rtl.md) · [SpinalHDL](spinal-rtl.md) | [源码位置注释和局部命名已接入](../rtl-readability.md)，物理引脚映射待实现 |
 
-本地独立复现了[假路径掩盖违例](../../experiments/sta_probe/README.md)、[同一网表更换三套 Liberty](../../experiments/sta_probe/ihp/README.md)和[直接绑定使能导致复位失效](../../experiments/primitive_probe/README.md)。Rust 已接入[单模块主钟约束](../stage-6c.md)和[层次绑定与接口预算](../stage-7b.md)。器件扩展、物理时序分析和原语包尚未集成。
+本地独立复现了[假路径掩盖违例](../../experiments/sta_probe/README.md)、[同一网表更换三套 Liberty](../../experiments/sta_probe/ihp/README.md)和[直接绑定使能导致复位失效](../../experiments/primitive_probe/README.md)。现有实现已接入[时序约束](../timing.md)、[原语包](../primitives.md)和[原生器件实现](../architecture.md#原生器件实现)。可估算的路径和缺弧见[布线时序复算](../../experiments/fabric/timing.md)。
 
 ## 哪些项目回答了哪些问题
 
