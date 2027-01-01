@@ -97,3 +97,40 @@
 [HX1K RAM](../experiments/stage193/evidence/53177624680/ice40/ram-edits/summary.json) 首个重组帧为 7，除负载外还有一帧只因校验依赖变化而重组。[GateMate RAM](../experiments/stage193/evidence/53177624680/gatemate/ram-edits/summary.json) 只需重组第 109 帧（均从 0 计）。修改与撤回的帧计数相同，分别保留 1,677 和 1,429 条开关。两族修改版都与同稿的干净重建和跨进程恢复逐字节一致；各族五份交付的时序分析相同，跨进程恢复重新计算了全部 428 / 92 条路径。
 
 单表仍是网表真值和交付物对照。RAM 则由独立镜像解码，三份会话原件每稿分别通过 3,079 和 4,125 个观察点。[HX1K 旧预期](../experiments/stage193/evidence/53177624680/ice40/ram-edits/edited/trace.log)在第一个有效沿前检出地址 173 的错位，[GateMate 旧预期](../experiments/stage193/evidence/53177624680/gatemate/ram-edits/old-reference/replay.log)在样本 0 检出不同的存储字。复用路径数包括缺延迟和未约束的记录；[HX1K](../experiments/stage193/evidence/53177624680/ice40/ram-edits/session/edited/report.json) 仍只有 49 / 90 条同域路径可估计，[GateMate](../experiments/stage193/evidence/53177624680/gatemate/ram-edits/session/edited/report.json) 为 11 / 11，但 49 条输入路径缺延迟。两族均未进行时序签核或上板。
+
+## 第三轮：紧凑配置下的常驻交付与重启恢复
+
+2027-01-01 · [Actions 53216339480](https://github.com/DreamZora/xumi/actions/runs/53216339480) · [受测源码 1be9b520](https://github.com/DreamZora/xumi/tree/1be9b520b06217aa9139716c774ce9fdb3f6404a82eccce8db91db3093f4abe2) · [复跑条件](../experiments/stage193/README.md#actions两族热改稿计时)
+
+**连续改真值仍应保留进程。** 常驻交付完整镜像的等待中位数，HX8K 为 1.172～1.174 ms，GateMate 为 3.555～3.581 ms。换进程后即使移入检查点，12 次中仍有 11 次比直接重建同一稿慢。
+
+这次使用[紧凑位值](stage-191.md)的 Xumi 0.1.0-alpha.1，Rust 1.99.0 release。每窗 102 对，每族 648 份回执、432 个进程，均成功。窗口 0、1 各固定逻辑核 0、3；[iCE40](../experiments/stage193/evidence/53216339480/ice40/edits/environment.json) 和 [GateMate](../experiments/stage193/evidence/53216339480/gatemate/edits/environment.json) 分属不同运行器。箭头两侧为**同一修订**的新进程与常驻改稿，包含交付与回执。没有在这组实验中切换位值表示，不能把与第二轮的耗时差归因于压缩。
+
+| 目标 · 窗口 | P50，ms | P95，ms | 配对节省 | 同版波动 | 节省的 95% 区间 |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| [HX8K](../experiments/stage193/evidence/53216339480/ice40/edits/summary.json) · 0 | 159.268 → 1.174 | 172.887 → 1.220 | 99.265% | 1.631% | 99.257%～99.272% |
+| HX8K · 1 | 160.954 → 1.172 | 173.379 → 1.210 | 99.271% | 1.915% | 99.265%～99.279% |
+| [CCGM1A1](../experiments/stage193/evidence/53216339480/gatemate/edits/summary.json) · 0 | 996.790 → 3.555 | 1,006.521 → 3.911 | 99.642% | 0.411% | 99.640%～99.645% |
+| CCGM1A1 · 1 | 996.212 → 3.581 | 1,010.701 → 3.819 | 99.640% | 0.506% | 99.638%～99.643% |
+
+### 重启省下布线，省不下加载和复查
+
+单位 ms，各列取三种子中位数。前四列交付异或，最后两列比较改为与门后**重新启动**的两种方式：新进程直接全量交付第一个与门，或移入异或检查点再交付与门。两者都要建器件索引。后者重用全部开关，但重新求时序。
+
+| 目标 · 窗口 | 全量首次 | 常驻首次 | 原样重发 | 原样保存 | 直接重建与门 | 移入后改与门 |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| [HX8K](../experiments/stage193/evidence/53216339480/ice40/edits/rows.jsonl) · 0 | 160.410 | 143.308 | 0.668 | 10.150 | 167.928 | 174.187 |
+| HX8K · 1 | 165.104 | 144.961 | 0.646 | 10.043 | 159.846 | 177.212 |
+| [CCGM1A1](../experiments/stage193/evidence/53216339480/gatemate/edits/rows.jsonl) · 0 | 995.045 | 912.531 | 3.234 | 54.415 | 979.388 | 1,026.698 |
+| CCGM1A1 · 1 | 996.165 | 922.171 | 3.119 | 54.433 | 986.664 | 1,023.930 |
+
+计入原样保存检查点的额外请求，10 批在改稿前已回本，另两批（各族窗口 0、种子 41）在首次修改后回本。常驻组首次仍固定最后启动。常驻整批 37 次请求的 CPU 秒数及峰值内存中位数：[HX8K](../experiments/stage193/evidence/53216339480/ice40/edits/processes.jsonl) 两窗为 0.20 / 0.19 秒、147.88 / 147.83 MiB；[CCGM1A1](../experiments/stage193/evidence/53216339480/gatemate/edits/processes.jsonl) 为 1.17 / 1.18 秒、543.66 / 543.52 MiB。逐稿重启的单次改稿峰值分别为 150.42 / 150.40 MiB 和 546.19 / 546.17 MiB。
+
+### 镜像与旧预期
+
+408 次热改稿都保留了全部开关和两条时序记录。HX8K 每次重组两帧共 29,660 字节，GateMate 重组一帧 24 或 44 字节。单表核对网表真值和交付一致性；另用两族 RAM 独立解码并回放初始、修改、撤回三稿。修改版与直接重建、检查点恢复版的电路、布局和镜像逐字节一致，时序报告相同。RAM 未计时。
+
+- [HX1K RAM](../experiments/stage193/evidence/53216339480/ice40/ram-edits/summary.json)：保留 1,677 条开关、428 条时序记录，重组 1,037 字节。[旧预期](../experiments/stage193/evidence/53216339480/ice40/ram-edits/edited/trace.log)在首个有效沿前报地址 173 应为 `45bc`、实际 `4dbc`；对应预期每稿通过 3,079 次采样。[同域估计](../experiments/stage193/evidence/53216339480/ice40/ram-edits/session/edited/report.json)仍覆盖 49 / 90 条。
+- [GateMate RAM](../experiments/stage193/evidence/53216339480/gatemate/ram-edits/summary.json)：保留 1,429 条开关、92 条时序记录，重组 5,127 字节。[旧预期](../experiments/stage193/evidence/53216339480/gatemate/ram-edits/old-reference/replay.log)在样本 0 拒绝修改稿；对应预期每稿通过 4,125 次采样。[同域估计](../experiments/stage193/evidence/53216339480/gatemate/ram-edits/session/edited/report.json)覆盖 11 / 11 条，仍有 49 条输入路径缺延迟。
+
+[iCE40 交付原件](../experiments/stage193/evidence/53216339480/ice40/deliveries.tar.xz)和 [GateMate 交付原件](../experiments/stage193/evidence/53216339480/gatemate/deliveries.tar.xz)含单表各种子的首份产品、检查点和 RAM 五次交付。保留的时序记录包含未知和无约束路径，不能当成时序签核。

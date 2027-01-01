@@ -1,0 +1,9 @@
+{
+  "part": "ccgm1a1",
+  "package": "fbga324",
+  "pins": {
+    "a": "IO_EB_B0",
+    "b": "IO_NB_A0",
+    "q": "IO_EB_B1"
+  }
+}
