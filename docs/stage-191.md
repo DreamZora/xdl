@@ -77,6 +77,27 @@ frames = [
 
 [独立读取器](../experiments/stage191/transport.py)从镜像逐位复算，检查长度、命令、尾部、两级校验与四种输入。用两级校验均正确的与门镜像作为异或错稿。该夹具只检验传输层；真实器件还需独立的资源、路由和配置位映射。
 
+### 等长块也要逐块计长
+
+在 [1,259 帧的合成传输样例](../experiments/stage191/span/README.md)中，首帧与前导命令共用 CRC；其他 1,258 帧各自重新开始。三条声明可写为：
+
+```toml
+[recipe]
+order = "msb"
+crc = "umts"
+block_length = 2
+frames = [
+    {data=[0xec,0xf0,4,235]},
+    {source=[0,488], checksum=true, zero_pad=4},
+    {source=[3904,488], repeat={count=1258}, reset=true, checksum=true, zero_pad=4},
+]
+```
+
+- `repeat` 只用于具名描述的普通 `source` 帧。第 i 帧的起始**位**为 `source[0] + i × stride_bits`，i 从 0 到 `count−1`。`count`、`stride_bits`、每帧来源字节数均须为正；步长省略时为每帧来源字节数乘 8。不要求字节对齐。步长留下的间隙仍须由其他帧覆盖。
+- 只移动来源。每帧各自执行固定字段、长度、条件、裁零、重置和校验。条件位 `when` 的起点不动，关闭时整组都不发。原有 `zero_reset`、非零位不得遗漏和总扫描预算仍有效。不与 `bank` 合用；一个 `bank` 只有一个外部块长。
+- [编制时展开](../src/fabric/description/frames.rs)为原来的独立帧。每份追加副本计 256 个描述预算单位及实际复制的静态字节数，合计上限 64 Mi，另按原规则核对所有来源、填充和长度。普通声明没有新增预算。原始 JSON 不增加字段；包内保存原 TOML 和展开结果。[缓存](stage-193-frames.md)按展开后的帧序号和实际来源比较。
+- 这里只借用[公开传输几何](stage-197-frames.md)，没有映射实际器件。本例每个数据块由 488 字节、两个校验字节和四个零组成，外层位长为 3,952。计入两字节长度和独立的六字节前导块，三条声明交付 624,470 字节。
+
 ### 从 RAM 初值发出一个独立传输块
 
 [直连样例](../experiments/stage191/initialization/device.toml)用 `init.repeat` 控制组内位序，`order` 控制字节内位序。使用 512 行、每行一个 18 位十六进制字的文件：

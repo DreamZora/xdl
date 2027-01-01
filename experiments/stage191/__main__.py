@@ -9,7 +9,7 @@ import subprocess
 from tempfile import TemporaryDirectory
 
 from experiments.stage133bind.sandbox import isolate
-from experiments.stage191 import initialization
+from experiments.stage191 import initialization, span
 from experiments.stage191.transport import exercise
 
 
@@ -144,7 +144,8 @@ members = [{site="first",bit=8,value=false}]
     require(recovered == reference, "restore differs")
     return {"bytes": len(reference), "profiles": profiles, "image_controls": detected,
             "device_controls": list(faults), "restored": True,
-            "blocks": exercise(deliver, ORIGINAL), "initialization": initialization.exercise(deliver)}
+            "blocks": exercise(deliver, ORIGINAL), "initialization": initialization.exercise(deliver),
+            "span": span.exercise(deliver, ORIGINAL)}
 
 
 def main():

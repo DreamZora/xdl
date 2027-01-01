@@ -16,3 +16,16 @@
 3. 异或改成 `a & !b` 仅在输入 `a=0,b=1` 由 1 变 0，镜像逻辑字节由 `6e` 变 `4e`。除该帧校验外全文件不变，撤回后逐字节恢复。常驻编码应只重算第 630 项（含前导命令，从零计），复用其余 1,259 项，并与干净重建相同。中间全零帧丢失、错误位长、首帧不带命令校验、破坏末帧校验、尾零非零及合法校验的错误逻辑均应检出。
 4. 另用 50 位、单字节源、步长 17 位交错取数，验证非字节对齐、间隙必须由其他来源完整覆盖；改一位只应影响实际取到它的帧。条件按原绝对区间判断；跨块延续 CRC 时不许因复用跳过重算。缺源、零次数或步长、越界、算术溢出、重复体积超限、单帧长度溢出或未覆盖位一律在交付前失败；恢复后在原拒绝的位置重新交付。受测普通帧的原规范序列化与旧失败优先级仍适用。
 5. GitHub Actions 手动 `validation=pir` 复验编制、缓存、镜像及失败恢复，`physical-kits` 另用普通与静态 ORC 两套解包程序。生产不挂载仓库或解释器。仅对合成配置字节作传输结论，不作 EG4 上板、整片映射或厂家性能结论。
+
+## 从仓库根复跑
+
+使用已有的 `xumi`，指定两个空闲输出位置。手动 GitHub Actions 选 `validation=pir`，检查 `fabric_frame_cache` 与 `profile-replay/frames.json` 的 `span`；`physical-kits` 检查两个 `models/*/report.json` 的 `frames.span`。原始来源与各个反例见[独立读回](./__init__.py)。
+
+```sh
+d=experiments/stage184/description/examples
+xumi device compile experiments/stage191/span --out target/span-pack
+xumi implement "$d/demo.xum" --pins "$d/pins.json" --device-data target/span-pack --out target/span-run
+od -An -tx1 -j 312233 -N1 target/span-run/image.bit
+```
+
+该字节应为 `6e`。普通的 `device check` 和 `implement` 可直接读[三条声明](device.toml)，编制包仅用于独立交接。全部命令均不需要输入生成器或外部 EDA。

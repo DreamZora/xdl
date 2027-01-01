@@ -38,3 +38,17 @@ xumi implement "$d/demo.xum" --pins "$d/pins.json" --device-data experiments/sta
 ```
 
 按[字节预期](../../../../docs/stage-191.md#区分负载长度外部块长与文件头校验)核对 `blocks/image.bit`：共 1,260 字节，四块分别为 16、56、32、9,296 位。第一处局部校验跨块覆盖 `53 13 6e`。示例是数字夹具，不用于烧写。
+
+## 等长数据需要分别写长度和校验
+
+在 `[[recipe.frames]]` 里给 `source` 配 `repeat`。例如以下三帧各取两字节，起始位为 4、24、44。未被这三段覆盖的位仍需其他来源。
+
+```toml
+[[recipe.frames]]
+source = [4, 2]
+repeat = {count=3, stride_bits=20}
+reset = true
+checksum = true
+```
+
+`count` 包括第一帧。连续取数时省略 `stride_bits`。只移动来源，`when` 的位址固定；`reset` 在每次实际发送前生效。首帧须续算命令时把首帧单列。[长帧示例](../../../../experiments/stage191/span/README.md)用三条声明输出一个命令和 1,259 个数据块，合成镜像第 312,233 字节（零起）为 `6e`。独立封装每帧用 `repeat`，整组只写一次长度则用 `bank`。
