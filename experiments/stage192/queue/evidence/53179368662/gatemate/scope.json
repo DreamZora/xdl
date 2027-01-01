@@ -1,0 +1,12 @@
+{
+  "family": "gatemate",
+  "scope": "queue",
+  "revision": "802f3a8ce79de08f3d1635bd4e27432a2c98e33c99f09882bd01cf935d3d4020",
+  "reference_flow": "external_only",
+  "verification": "native_readback",
+  "board": {
+    "programming": "not_run",
+    "power_on": "not_run",
+    "electrical": "not_run"
+  }
+}

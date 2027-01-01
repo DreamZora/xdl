@@ -1,0 +1,54 @@
+{
+  "programs": {
+    "A": {
+      "source": "802f3a8ce79de08f3d1635bd4e27432a2c98e33c99f09882bd01cf935d3d4020",
+      "search": "7719ed931b453e9d2beccb9a683c404fd8a7df31e9726f6f5baa3cd39e61e807",
+      "version": "xumi 0.1.0-alpha.1",
+      "executable_bytes": 22562136,
+      "probe_bytes": 1777904
+    },
+    "R": {
+      "source": "802f3a8ce79de08f3d1635bd4e27432a2c98e33c99f09882bd01cf935d3d4020",
+      "search": "7719ed931b453e9d2beccb9a683c404fd8a7df31e9726f6f5baa3cd39e61e807",
+      "version": "xumi 0.1.0-alpha.1",
+      "executable_bytes": 22562136,
+      "probe_bytes": 1777904
+    },
+    "B": {
+      "source": "802f3a8ce79de08f3d1635bd4e27432a2c98e33c99f09882bd01cf935d3d4020",
+      "search": "802f3a8ce79de08f3d1635bd4e27432a2c98e33c99f09882bd01cf935d3d4020",
+      "version": "xumi 0.1.0-alpha.1",
+      "executable_bytes": 22563872,
+      "probe_bytes": 1783768
+    }
+  },
+  "family": "gatemate",
+  "cpu": "INTEL(R) XEON(R) PLATINUM 8573C",
+  "windows": [
+    0,
+    3
+  ],
+  "uname": [
+    "Linux",
+    "runnervmtxfie",
+    "7.0.0-1024-azure",
+    "#25-Ubuntu SMP PREEMPT Wed Dec  2 14:21:04 UTC 2026",
+    "x86_64",
+    ""
+  ],
+  "rustc": "rustc 1.99.0 (b940084d7 2026-09-28)\nbinary: rustc\ncommit-hash: b940084d7eb6a299eb4bfeb8e34901bc051e7ac4\ncommit-date: 2026-09-28\nhost: x86_64-unknown-linux-gnu\nrelease: 1.99.0\nLLVM version: 23.1.1",
+  "cargo": "cargo 1.99.0 (5f94df478 2026-08-27)",
+  "python": "3.14.4",
+  "time": "time (GNU Time) UNKNOWN",
+  "bwrap": "bubblewrap 0.11.1",
+  "data_sources": "https://github.com/YosysHQ/prjpeppercorn/tree/c9fbd13c7d671a41285d2cc176842a601611ea3e\nConverter tree: dab7441281b3adc4e5ebc7054dab28dea0ad2cf6cc74bddbadcf8d4f447530e8\n",
+  "seeds": [
+    1,
+    7,
+    41
+  ],
+  "rounds": 9,
+  "branch_cli_rounds": 3,
+  "board": "not_run",
+  "resident": "not_run"
+}
