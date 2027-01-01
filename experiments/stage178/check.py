@@ -63,6 +63,23 @@ def exercise(work, exe, engine):
     require(elastic["trace"][7]["before"]["data_out"] == 42
             and elastic["trace"][7]["after"]["valid_out"] == 0, "lost final transfer")
 
+    # Exercise exactly the test bodies a skill reader copies, not a
+    # parallel fixture. Both spellings must lower to the same inputs.
+    skill = ROOT / ".agents/skills/xumi"
+    text = (skill / "references/bench.md").read_text()
+    for fmt in ("xumb", "toml"):
+        body = text.split(f"```{fmt}\n", 1)[1].split("\n```", 1)[0]
+        (work / f"clear.{fmt}").write_text(body)
+    copyfile(skill / "assets/pair/fault/counter.xum", work / "counter.xum")
+    counter = run("counter.xum", "clear.xumb", 1, "--shrink")
+    require(counter["first"] == dict(kind="expect", tick=5, step=6, phase=3,
+                                      expected=0, actual=1, source_step=6, pin="after.q"), counter)
+    (work / "counter.json").write_text(json.dumps(counter))
+    run("counter.xum", "clear.toml", 0, "--replay", "counter.json")
+    copyfile(skill / "assets/pair/counter.xum", work / "counter.xum")
+    fixed = run("counter.xum", "clear.xumb")
+    require(fixed["checks"] == [1, 1, 1] and fixed == run("counter.xum", "clear.toml"), fixed)
+
     plan = (work / "dispatch.toml").read_text()
     (work / "fifo.toml").write_text(plan.replace('"id"', '"fifo"'))
     fault = run("dispatcher.xum", "fifo.toml", 1, "--shrink")
@@ -86,6 +103,7 @@ def exercise(work, exe, engine):
     require([row["tick"] for row in good["trace"]
              if row["inputs"]["clk"] and row["before"]["retired"]] == [15, 19], good)
     print(json.dumps(dict(stage=178, case="feedback", engine=engine, status="passed",
+                          skill_error=counter["first"], skill_checks=fixed["checks"],
                           elastic=elastic["scores"], dispatch=good["scores"],
                           first=fault["first"], reduced_steps=small["steps"])))
 
