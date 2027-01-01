@@ -32,7 +32,7 @@ outputs = ["mapped.json", "mapped.v"]
 
 [[tasks.route.steps]]
 tool = "iverilog"
-args = ["-g2012", "-s", "bench", "-o", "mapped.vvp",
+args = ["-g2012", "-DMAPPED", "-s", "bench", "-o", "mapped.vvp",
         "mapped.v", "${input.model}", "${input.bench}"]
 outputs = ["mapped.vvp"]
 

@@ -2,6 +2,7 @@
 from collections import Counter
 from pathlib import Path
 import json
+import re
 import shutil
 import subprocess
 import sys
@@ -119,6 +120,43 @@ def rtl(cmd, work, name, samples):
             run(cmd[:-1], "/usr/bin/vvp", "-N", "rtl.vvp", reject=reject)
 
 
+def timing_pins(route, report, event, sdf):
+    """Account for all variable FF and 2048x10 TDP RAM timing pins."""
+    require(event == "posedge $iopadmap$clk", event)
+    expected = set()
+    arcs = {}
+    for fragment in sdf.replace("\\", "").split("  (CELL\n")[1:]:
+        name = re.search(r"\(INSTANCE ([^)]+)\)", fragment)
+        if name:
+            arcs[name[1]] = fragment
+    for name, cell in route["cells"].items():
+        if cell["type"] == "CPE_FF":
+            inputs, outputs, clock = ["DIN"], ["DOUT"], "CLK"
+        elif cell["type"] == "RAM":
+            p = cell["parameters"]
+            half, = [i for i in (0, 1) if int(p.get(f"RAM_cfg_input_config_a{i}", "0"), 2)]
+            require(p[f"RAM_cfg_output_config_a{half}"] == p[f"RAM_cfg_input_config_a{half}"] == "100"
+                    and p[f"RAM_cfg_a{half}_writemode"] == "0" and p["RAM_cfg_ecc_enable"] == "00", name)
+            clock, = [key for key in cell["connections"] if key.startswith("CLOCK")]
+            inputs = [f"ADDRA{half}[{i}]" for i in (4, 5, *range(7, 16))]
+            inputs += [f"{bus}[{20*half+i}]" for bus in ("DIA", "WEA") for i in range(10)]
+            inputs += [f"{signal}[{2*half}]" for signal in ("ENA", "GLWEA")]
+            outputs = [f"DOA[{20*half+i}]" for i in range(10)]
+        else:
+            continue
+        for pin in inputs:
+            expected.add((name, pin))
+            for edge in ("posedge", "negedge"):
+                require(f"(SETUPHOLD ({edge} {pin}) (posedge {clock}) " in arcs[name],
+                        ("missing timing check", name, pin, edge))
+        for pin in outputs:
+            require(f"(IOPATH {clock} {pin} " in arcs[name], ("missing clock to Q", name, pin))
+    encountered = {(end["cell"], end["port"]) for net in report["detailed_net_timings"]
+                   for end in net["endpoints"] if end["event"] == event}
+    require(encountered == expected, ("endpoint mismatch", encountered ^ expected))
+    return len(expected)
+
+
 def check_delivery(out, name, seed, samples, result):
     task = read(out / "task.json")
     selected = result["selected"]
@@ -160,7 +198,9 @@ def check_delivery(out, name, seed, samples, result):
     delay = sum(item["delay"] for item in path["path"])
     require(freq["achieved"] >= freq["constraint"] == 10 and abs(1000 / freq["achieved"] - delay) < .01,
             (name, freq, delay))
+    coverage = timing_pins(route, report, event, (out / "route.sdf").read_text())
     return dict(seed=seed, tool_seed=settings["seed"], pins=len(restored["pins"]),
+                setup_endpoints=coverage, physical_writes=13 if ram else 0, written_bits=30 if ram else 0,
                 mapped=mapped, placed=placed, samples_per_view=samples, fmax=report["fmax"],
                 critical_ns=delay, hold="not_checked", external_io="not_checked", signoff=False,
                 image_bytes=len(image), configuration_fields=restored["decoded_fields"],
@@ -213,7 +253,7 @@ def wrong_bit(cmd, work, helper, out):
 
 def exercise(xumi, work, helper, name, archive):
     cmd, args = sandbox(xumi, work, helper)
-    for suffix in (".xum", ".toml"):
+    for suffix in (".xum", ".toml", ".xumt"):
         shutil.copyfile(HERE / (name + suffix), work / (name + suffix))
     for suffix, target in (("_tb.v", "bench.v"), (".ccf", "pins.ccf")):
         shutil.copyfile(HERE / (name + suffix), work / target)

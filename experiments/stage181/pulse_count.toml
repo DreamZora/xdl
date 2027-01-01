@@ -1,3 +1,4 @@
 version = 1
 top = "pulse_count"
 source = "pulse_count.xum"
+timing = ["pulse_count.xumt"]
