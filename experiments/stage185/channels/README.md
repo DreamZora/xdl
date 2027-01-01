@@ -25,3 +25,9 @@ xumi device check "$d"
 xumi implement "$d/bypass.xum" --device-data "$d" --pins "$d/pins.json" \
   --opt balanced-2 --out channels-out
 ```
+
+## 备用时钟也要计入占用
+
+[双源切换](../../stage189/README.md)选中备用时钟时，实际镜像 `1f` 必须同时启用主路和备用入口。
+主路、备用各占 `selector` 一份，池容量 2。备用入口 `spare` 和 `mux_b` 两线单列为一条局部通道；
+候选中要见 `occupied.selector=2`、该通道用量 2、峰值 1。撤去备用使能时不可单算主路通过。
