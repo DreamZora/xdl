@@ -33,7 +33,7 @@
 
 `fed49e08` 的 `sparse` 在综合和布线后均报告单块 9 Kbit，`bitgen` 因缺少 47 个 I/O 的位置约束以 `BIT-8123` 拒绝。自动分配还把 addr[4] 接到 P8，并为多组引脚选了 LVCMOS25。根据 [DS301 v2.7.8 印刷页 12–14](https://anlogic.oss-cn-shanghai.aliyuncs.com/web_doc/工具与资料下载/技术文档/EG4/数据手册/DS301_EG4S20_Datasheet.pdf#page=16)，改为**仅用于离线器件对照**的完整引脚表，全为 LVCMOS33，避开 DONE、JTAG、配置和模式管脚。六个样本保持此表不变。该表不对应实际板级连接，不能下载到 YADAN。
 
-## 单块位号标签复验 · 预登记
+## 单块位号标签复验预登记
 
 `7c5e0367` 的第一组输出中四份带初值镜像均有一个 ED 数据块，全零也未省略。无初值不发 ED，缺文件在 `SYN-8142` 拒绝。整字高位先传与稀疏、稠密稿分别有 4 字、512 字不同；每字先低 9 位、组内高位在前这项假设两份均无差异。按同一硬件设置，另以新数据验证全部 9,216 个位置，而不是把稠密稿中值相同的位视为已经区分。
 
@@ -41,3 +41,24 @@
 2. 先核对同一硬件：所有样本门级和布线后仍分别是一块 9 Kbit、两侧 18 位、`PDPW8K`，48 个引脚位置、方向和电平不变，主帧相同。ED 只有一块，必须在 15 字节间隔后、F7 前，块长字 `2450`、块前缀 `ed 00 00 04`、1,152 字节负载、从 ED 到负载末端的 CRC-16、四字节零。两种 CRC-32 与[原对照](../../../docs/stage-197-frames.md)相同范围。块号 4 仅限本次位置，不推断任意块号。
 3. 在 14 份 ED 原始负载的相同串行位上重建一个 14 位标签，独立检查零、越界、重复和缺号。序号 p 从首字节 MSB 计起；预期标签为 `9 × floor(p/9) + 9 − (p mod 9)`。排除在等值位间交换、丢弃、全零补齐。对网表中的 INIT/INITP 也独立按公开分组恢复数据，不能拿网表替 ED。
 4. 副本中把位置 8 改为标签 0、重复另一个号、写入 9,217、交换两个合法号。分别定位零、重复及缺失、越界和次序错误。不能用标签个数相等代替次序正确；恢复后首尾和总数都应相同。结论限于该型号、TD 构建、模式、绑定及本次位置，不承诺其他布局、上电状态或硬件行为。
+
+## 在获准的 TD 对照机上复跑
+
+见[实测和边界](../../../docs/stage-197-init.md)。依照[TD 对照运行要求](../../../docs/stage-197-td.md#一次只收一个样本)准备编译器根 `td`、授权目录 `license_dir` 和可用的单一逻辑核 `cpu`。本机使用 Linux x86-64、Python 3.14.4、TD 2026.2_SP1、bubblewrap、GNU time、timeout 和 taskset。只在已获准的私有环境运行，不把任何这些目录交给 CI。根目录使用新的私有父目录：
+
+```sh
+umask 077
+mkdir -p .archives/through197/tdinit
+run=$(mktemp -d .archives/through197/tdinit/ram.XXXXXXXX)
+collect() {
+  taskset -c "$cpu" python3 -B -m experiments.stage197.tdinit \
+    --td-root "$td" --license-dir "$license_dir" "$@"
+}
+collect --out "$run/samples"
+collect --labels --out "$run/planes"
+taskset -c "$cpu" python3 -B -m experiments.stage197.tdinit.readback \
+  --samples "$run/samples" --planes "$run/planes" --out "$run/replay"
+```
+
+- [六种对照和十四组标签](__main__.py)按种子 1 分别启动新的 TD。每次最多 180 秒，按[固定流程](flow.tcl)从本题 [RTL](sample.v) 生成网表和镜像；没有上传、下载到板或外部仿真。退出码 1 只在 `missing` 的特定缺文件诊断下可接受，不能靠采集器的总返回码下结论。
+- [读取器](readback.py)另建隔离空间，只读本题原件，不挂载 TD 或许可。查看 `replay/report.json` 的 `samples`、`unique_labels`、`range`、`rejected`、`recovered`。失败时先查 `replay/diagnostics.log` 和相应样本的 `sample.json`、`td.log`。所有变体共用固定绑定、模式和这次实测块号；换器件或版次不能静默跳过检查。
