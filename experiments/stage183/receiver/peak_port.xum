@@ -1,0 +1,17 @@
+module peak_port[W: pos = 8](
+    in clk: clock, in rst: bit, in valid: bit, in ready: bit, in last: bit,
+    in amount: uint[W], out q: uint[W], out pulse: bit
+) @verified(W == 5) @verified(W == 8) {
+    sync rising(clk) reset high(rst) {
+        reg closed: bit = 0
+        let received = valid & ready
+        inst batch = peak_fold[W = W](
+            clk = clk, rst = rst, received = received, last = last, amount = amount)
+        next closed = received & last
+        drive q = batch.q
+        drive pulse = closed
+    }
+    verify rising(clk) before reset high(rst) {
+        assert transfer: pulse == (past(valid, 1) & past(ready, 1) & past(last, 1))
+    }
+}

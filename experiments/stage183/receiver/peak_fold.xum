@@ -1,0 +1,14 @@
+// Only accepted words enter the open batch. The last one participates in its peak.
+module peak_fold[W: pos = 8](
+    in clk: clock, in rst: bit, in received: bit, in last: bit,
+    in amount: uint[W], out q: uint[W]
+) {
+    sync rising(clk) reset high(rst) {
+        reg partial: uint[W] = 0
+        reg published: uint[W] = 0
+        let peak = amount > partial ? amount : partial
+        next partial = received ? (last ? 0 : peak) : partial
+        next published = (received & last) ? peak : published
+        drive q = published
+    }
+}
