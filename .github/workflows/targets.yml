@@ -99,8 +99,8 @@ jobs:
             XUMI_FABRIC_DATA="$dir" cargo test --release --locked --test fabric_index_tables -- --ignored --nocapture \
               | tee "$RUNNER_TEMP/evidence/$(basename "$dir").table.log"
           done
-      - name: Isolate the cost of explicit configuration markers
-        if: inputs.scope == '186' && matrix.family == 'gatemate'
+      - name: Isolate wire occupancy and explicit configuration markers
+        if: inputs.scope == '186'
         run: bash experiments/stage186/recheck/run.sh "$RUNNER_TEMP/pir186"
       - name: Compare placement against a full scan with the same mapper
         if: inputs.scope == '192'
