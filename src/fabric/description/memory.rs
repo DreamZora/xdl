@@ -118,12 +118,104 @@ struct Fields {
     /// Local offsets repeated over consecutive groups of logical bits.
     #[serde(skip_serializing_if = "Option::is_none")]
     repeat: Option<Vec<u32>>,
+    #[serde(skip_serializing_if = "Option::is_none")]
+    axes: Option<Vec<Axis>>,
     #[serde(default)]
     invert: bool,
 }
 
+/// Fastest coordinate first. Displacements are in bits, not word indices.
+#[derive(Deserialize, Serialize)]
+#[serde(untagged, deny_unknown_fields)]
+enum Axis {
+    Table { offsets: Vec<u32> },
+    Linear { count: usize, stride: u32 },
+}
+
+impl Axis {
+    fn len(&self) -> usize {
+        match self {
+            Self::Table { offsets } => offsets.len(),
+            Self::Linear { count, .. } => *count,
+        }
+    }
+
+    fn offset(&self, index: usize) -> Result<u32, String> {
+        match self {
+            Self::Table { offsets } => Ok(offsets[index]),
+            Self::Linear { stride, .. } => stride
+                .checked_mul(index as u32)
+                .ok_or_else(|| "init.axes: stride overflow".into()),
+        }
+    }
+}
+
 impl Fields {
+    fn grid(&self, axes: &[Axis], count: usize) -> Result<Vec<Field>, String> {
+        let Some(start) = self
+            .start
+            .filter(|_| self.repeat.is_none() && self.offsets.is_none())
+        else {
+            return Err("init.axes requires start without offsets or repeat".into());
+        };
+        let mut size = 1usize;
+        for axis in axes {
+            if axis.len() < 2 {
+                return Err("init.axes: each axis needs at least two coordinates".into());
+            }
+            size = size
+                .checked_mul(axis.len())
+                .filter(|&n| n <= count)
+                .ok_or_else(|| format!("init.axes: too many coordinates for {count} bits"))?;
+        }
+        if axes.is_empty() || size != count {
+            return Err(format!("init.axes: expected a grid covering {count} bits"));
+        }
+        // Expand by full slabs of the previous axes. Each intermediate
+        // product is at least twice its predecessor; total work is linear.
+        let mut fields = Vec::with_capacity(count);
+        fields.push(Field {
+            offset: start,
+            invert: self.invert,
+        });
+        for axis in axes {
+            let slab = fields.len();
+            // Translate the original slab last: coordinate zero may have
+            // a nonzero offset too, which must not leak into its siblings.
+            for i in 1..axis.len() {
+                let displacement = axis.offset(i)?;
+                for j in 0..slab {
+                    let offset = fields[j]
+                        .offset
+                        .checked_add(displacement)
+                        .ok_or("init.axes: offset overflow")?;
+                    fields.push(Field {
+                        offset,
+                        invert: self.invert,
+                    });
+                }
+            }
+            let first = axis.offset(0)?;
+            for field in &mut fields[..slab] {
+                field.offset = field
+                    .offset
+                    .checked_add(first)
+                    .ok_or("init.axes: offset overflow")?;
+            }
+        }
+        let mut used = HashSet::with_capacity(count);
+        for field in &fields {
+            if !used.insert(field.offset) {
+                return Err(format!("init.axes: duplicate offset {}", field.offset));
+            }
+        }
+        Ok(fields)
+    }
+
     fn fields(&self, count: usize) -> Result<Vec<Field>, String> {
+        if let Some(axes) = &self.axes {
+            return self.grid(axes, count);
+        }
         let field = |offset| Field {
             offset,
             invert: self.invert,

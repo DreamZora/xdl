@@ -67,6 +67,12 @@ def exercise(deliver):
             raise ValueError(f"missed ED corruption in byte {i}")
     wrong = send("linear", sparse, part=card.replace(PATTERN, "start=0"))
     check(decode(wrong) != sparse, "valid CRC with wrong initial contents escaped replay")
+    axes = "start=0, axes=[{offsets=[2,1,0]},{offsets=[6,3,0]},{count=1024,stride=9}]"
+    projected = send("grid", dense, part=card.replace(PATTERN, axes))
+    check(decode(projected) == dense and projected[-6:-4].hex() == "b981", "init.axes projection")
+    swapped = axes.replace("[6,3,0]", "[0,3,6]").replace("[2,1,0]", "[0,1,2]")
+    bad = send("wrong-grid", dense, part=card.replace(PATTERN, swapped))
+    check(decode(bad) != dense, "logical lane order not checked")
     rejected = {
         "group size 0": "start=0, repeat=[]",
         "duplicate offset 1": "start=0, repeat=[1,1]",
@@ -74,6 +80,7 @@ def exercise(deliver):
         "group size 5": "start=0, repeat=[0,1,2,3,4]",
         "requires start": "offsets=[0], repeat=[0]",
         "offset overflow": "start=4294967295, repeat=[0]",
+        "init.axes: duplicate offset": axes.replace("stride=9", "stride=8"),
     }
     for reason, declaration in rejected.items():
         send("restore", sparse, part=card.replace(PATTERN, declaration), error=reason)
@@ -81,4 +88,5 @@ def exercise(deliver):
             pins=pins, device=card, error="uninitialized bits")
     check(verify("restore", sparse, "af32") == reference, "different ED block on restore")
     return dict(labels=len(tags), bytes=len(reference), crc=crc_words, rejected=list(rejected),
+                axes=dict(crc=projected[-6:-4].hex(), words=len(dense), wrong_order="detected"),
                 missing_initial="rejected", valid_but_wrong="detected", restored=True)

@@ -33,6 +33,11 @@ d=experiments/stage190/storage
 逻辑位 0…5 分别落到站点基址加 2、0、1、5、3、4。每组偏移必须是完整排列，组长须整除总位数。
 不规则映射改用完整 `offsets`，不能与 `repeat` 混用。再按[实际传输](fabric-encoding.md)核对每字节的位序。
 
+若组间空出几位，或组序、行号、帧号都要换算，用 [`init.axes`](../../../../experiments/stage191/initialization/axes.md)。
+例如 4×2 位的存储写 `init = {start=1, axes=[{offsets=[2,0]},{count=4,stride=8}]}`，
+八个逻辑位应落到基址加 3、1、11、9、19、17、27、25。首轴变化最快，单位是位。
+轴长乘积必须等于全部初值位数；不要与根 `offsets`、`repeat` 或未知上电混用。
+
 ## 两个端口不能保证同址读值
 
 在器件包声明 `behavior = "collision_undefined"`，设计里仍用 `read_old` 或 `read_new`。
