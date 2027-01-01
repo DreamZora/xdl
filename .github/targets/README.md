@@ -65,6 +65,7 @@ echo "$out"
 `data`、`native`、`183` 按同一[离线制包入口](data.sh)生成或恢复数据。iCE40 锁定 Ubuntu 的 `fpga-icestorm-chipdb=0~20250207git7fbf8c0+dfsg1-1build1`，GateMate 锁定上表的 Peppercorn 修订。缓存键含转换器源码树和制包脚本版本。[独立检查器](check_data.py)对新制和缓存数据执行相同检查，按器件导出 `devices.jsonl`；制包与传输只需一次，使用方不需要 Python。
 
 ```sh
+run_id=53147965801
 out=$(mktemp -d)
 gh run download "$run_id" --pattern 'device-data-*' --dir "$out"
 for dir in "$out"/device-data-*; do
