@@ -50,7 +50,7 @@ impl Definition {
             port_templates: self.port_templates.clone(),
             eval_cost: self.eval_cost,
             expansion_cost: self.expansion_cost,
-            expanded: self.expanded.clone(),
+            expanded_pins: self.expanded_pins.clone(),
             graph,
             constants: self.constants.clone(),
             verification: self.verification.clone(),

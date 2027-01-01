@@ -3,7 +3,7 @@
 use crate::dump::{domains, hex, memories};
 use crate::ir::{Design, Id, Op, ResetMode, Role, Signal, Type};
 use crate::project::Build;
-use crate::syntax::Binding;
+use crate::syntax::{Binding, Name};
 use crate::{Error, Result, Span};
 use serde_json::value::RawValue;
 use serde_json::{json, Map, Value};
@@ -215,20 +215,22 @@ impl Build {
             .iter()
             .map(|s| (s.name.clone(), signal(d, s)))
             .collect();
-        let calls: BTreeMap<_, _> = self
-            .module(symbol)
-            .blocks
-            .iter()
-            .flat_map(|b| &b.bindings)
-            .filter_map(|binding| match binding {
-                Binding::Instance(call) => Some((call.name.text.as_str(), call)),
-                _ => None,
-            })
-            .collect();
+        let expanded = self.definitions[symbol].expanded_pins.as_deref();
+        let calls = expanded.is_none().then(|| {
+            self.module(symbol)
+                .blocks
+                .iter()
+                .flat_map(|b| &b.bindings)
+                .filter_map(|binding| match binding {
+                    Binding::Instance(call) => Some((call.name.text.as_str(), call)),
+                    _ => None,
+                })
+                .collect::<BTreeMap<_, _>>()
+        });
         let mut instances = Map::new();
         for call in &d.instances {
             let mut pins = Map::new();
-            for (port, expr) in &calls[call.name.as_str()].inputs {
+            let mut add_input = |port: &Name, actual: Span| {
                 #[cfg(feature = "interfaces")]
                 let name = &port.text.replace('.', "_");
                 #[cfg(not(feature = "interfaces"))]
@@ -240,10 +242,19 @@ impl Build {
                 pins.insert(
                     name.clone(),
                     json!({
-                        "source":port.at,"actual":expr.at,
+                        "source":port.at,"actual":actual,
                         "direction":"input", "references":refs
                     }),
                 );
+            };
+            if let Some(expanded) = expanded {
+                for (port, actual) in &expanded[&call.name] {
+                    add_input(port, *actual);
+                }
+            } else {
+                for (port, expr) in &calls.as_ref().unwrap()[call.name.as_str()].inputs {
+                    add_input(port, expr.at);
+                }
             }
             for (port, wire) in &call.controls {
                 if !pins.contains_key(port) {

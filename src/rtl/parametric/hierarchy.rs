@@ -42,7 +42,7 @@ impl Emitter {
             let target = children.get(instance.name.text.as_str()).ok_or_else(|| {
                 unsupported(instance.name.at, "expected a fixed instance topology")
             })?;
-            let child = build.source_module(target);
+            let child = build.module(target);
             let site = self.interface_at(instance, child)?;
             sites.insert(instance.name.text.clone(), site);
         }

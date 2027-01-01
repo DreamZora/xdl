@@ -349,7 +349,7 @@ fn design_names(build: &Build) -> BTreeSet<&str> {
 /// Emit one definition per reachable module. A receiver may instantiate it
 /// at many parameter values, including ones absent from the default build.
 pub fn emit(build: &Build) -> Result<(String, Value, Value)> {
-    let root = build.source_module(&build.top);
+    let root = build.module(&build.top);
     if root.params.is_empty() {
         return Err(unsupported(root.name.at, "no public value parameters"));
     }
@@ -361,7 +361,7 @@ pub fn emit(build: &Build) -> Result<(String, Value, Value)> {
     let names = design_names(build);
     let mut variable_edges = BTreeSet::new();
     for symbol in &build.order {
-        let module = build.source_module(symbol);
+        let module = build.module(symbol);
         let name = &module.name.text;
         if modules.contains_key(name) {
             continue;
@@ -448,7 +448,7 @@ pub struct Package {
 
 pub fn package(build: &Build, required: &BTreeSet<String>) -> Result<Package> {
     let (rtl, contract, map) = emit(build)?;
-    let module = build.source_module(&build.top);
+    let module = build.module(&build.top);
     if !required.is_empty() && module.verification.is_empty() {
         return Err(unsupported(
             module.name.at,

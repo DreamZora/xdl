@@ -89,6 +89,31 @@ impl std::ops::Deref for Definition {
     }
 }
 
+// Expansion changes binding bodies only. The checked IR already holds all
+// drivers; mapping additionally needs the original formal and actual sites.
+// Consume the temporary syntax tree, retaining neither argument subtrees
+// nor generated lets once their checked drivers exist.
+pub(crate) type PinOrigins = BTreeMap<String, Box<[(Name, Span)]>>;
+
+fn expanded_pins(module: Module) -> PinOrigins {
+    module
+        .blocks
+        .into_iter()
+        .flat_map(|block| block.bindings)
+        .filter_map(|binding| {
+            let Binding::Instance(call) = binding else {
+                return None;
+            };
+            let pins = call
+                .inputs
+                .into_iter()
+                .map(|(port, expr)| (port, expr.at))
+                .collect();
+            Some((call.name.text, pins))
+        })
+        .collect()
+}
+
 /// Checked hardware is shared regardless of board and instance constraints.
 #[derive(Debug)]
 pub struct Definition {
@@ -101,7 +126,7 @@ pub struct Definition {
     eval_cost: constant::Cost,
     #[cfg(feature = "static-generate")]
     expansion_cost: Option<Budget>,
-    expanded: Option<Box<Module>>,
+    pub(crate) expanded_pins: Option<Arc<PinOrigins>>,
     pub(crate) graph: Arc<DefinitionIr>,
     pub(crate) constants: Params,
     pub(crate) verification: Vec<crate::verification::Block>,
@@ -254,16 +279,9 @@ impl Build {
         })
     }
 
+    // Timing, declarations and verification coverage use the original
+    // checked template. Concrete instance inputs use the saved pin sites.
     pub(crate) fn module(&self, symbol: &str) -> &Module {
-        if let Some(expanded) = &self.definitions[symbol].expanded {
-            return expanded;
-        }
-        self.source_module(symbol)
-    }
-
-    // The checked but unexpanded AST retains public parameter expressions,
-    // inactive branches and the lexical identity of imported modules.
-    pub(crate) fn source_module(&self, symbol: &str) -> &Module {
         self.sources[&self.definitions[symbol].design.module]
             .parse()
             .expect("checked source")
@@ -1219,6 +1237,8 @@ impl Walk<'_> {
                 .release_domains
                 .contains(key)
         });
+        #[cfg(feature = "interfaces")]
+        let expanded = connected.or(expanded);
         self.next.definitions.insert(
             frame.symbol.clone(),
             Arc::new(Definition {
@@ -1231,10 +1251,7 @@ impl Walk<'_> {
                 eval_cost,
                 #[cfg(feature = "static-generate")]
                 expansion_cost,
-                #[cfg(feature = "interfaces")]
-                expanded: connected.or(expanded),
-                #[cfg(not(feature = "interfaces"))]
-                expanded,
+                expanded_pins: expanded.map(|module| Arc::new(expanded_pins(*module))),
                 graph: Arc::new(DefinitionIr { design }),
                 unverified,
                 constants,

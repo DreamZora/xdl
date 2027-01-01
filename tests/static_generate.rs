@@ -101,6 +101,71 @@ mod enabled {
     }
 
     #[test]
+    fn nested_instance_pin_spans_follow_the_edited_template_after_replay() {
+        let outer = "module wrapper[N:pos=2](in d:bit,out q:bit){
+            inst mid=Top[N=N](x=d)
+            drive q=mid.q
+        }";
+        let mut project = Project::default();
+        let compile = |p: &mut Project, text: &str, n: u32| {
+            let sources = BTreeMap::from([
+                ("wrapper.xum".into(), outer.into()),
+                ("Top.xum".into(), text.into()),
+                ("Gate.xum".into(), GATE.into()),
+            ]);
+            p.build(
+                &sources,
+                "wrapper.xum",
+                &Values::from([("N".into(), n.into())]),
+            )
+        };
+        let mut old: Option<(Build, serde_json::Value)> = None;
+        for (extra, count) in [(0, 2), (2, 3), (2, 3), (0, 2)] {
+            let text = "\n".repeat(extra) + TOP;
+            let line = text.lines().nth(5 + extra).unwrap();
+            let pin_column = line.find("d=t").unwrap() + 1;
+            let b = compile(&mut project, &text, count).unwrap();
+            b.incremental_simulation_plan(false).unwrap();
+            let cold = compile(&mut Project::default(), &text, count).unwrap();
+            for kind in ["sv", "v", "rtlil", "gates"] {
+                assert_eq!(
+                    b.rtl(kind, true, false).unwrap(),
+                    cold.rtl(kind, true, false).unwrap()
+                );
+            }
+            let map = b.netmap(true).unwrap();
+            assert_eq!(map, cold.netmap(true).unwrap());
+            let key = format!("Top$N${count}");
+            let def = &map["definitions"][&key];
+            assert_eq!(def["source"], "Top.xum");
+            let calls = def["instances"].as_object().unwrap();
+            assert_eq!(calls.len(), 2 * count as usize);
+            for row in 0..2 {
+                for i in 0..count {
+                    let pin = &calls[&format!("u$gen${row}${i}")]["pins"]["d"];
+                    assert_eq!(pin["source"]["line"], 6 + extra);
+                    assert_eq!(pin["actual"]["line"], 6 + extra);
+                    assert_eq!(pin["source"]["column"], pin_column);
+                    assert_eq!(pin["actual"]["column"], pin_column + 2);
+                    assert_eq!(
+                        pin["references"],
+                        serde_json::json!([format!("t$gen${row}${i}")])
+                    );
+                }
+            }
+            if let Some((previous, original)) = old.as_ref() {
+                assert_eq!(previous.netmap(true).unwrap(), *original);
+            }
+            old = Some((b, map));
+        }
+        let invalid = compile(&mut project, TOP, 4).unwrap_err();
+        assert_eq!(invalid.code, "E_CONSTRAINT");
+        assert!(invalid.message.contains("wrapper.mid.u$gen$0$3"));
+        let restored = compile(&mut project, TOP, 2).unwrap();
+        assert_eq!(restored.netmap(true).unwrap(), old.unwrap().1);
+    }
+
+    #[test]
     fn generated_feedback_requires_a_real_register_and_the_same_clock_edge() {
         let top = "module Top[N:pos=3](in c:clock,in r:reset,in load:bit,out q:bit) {
             sync falling(c) reset high(r) {
