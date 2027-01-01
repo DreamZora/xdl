@@ -1,6 +1,7 @@
 //! Device facts are keyed by mode and physical terminal. Logical names only
 //! occur at the boundary to the normalized circuit and route graph.
 use super::super::{register, CellDelays, Device, Wire};
+use super::network::{Event, Network};
 use serde::{Deserialize, Serialize};
 use serde_json::Value;
 use std::collections::{BTreeMap, BTreeSet};
@@ -12,6 +13,8 @@ pub(super) type Range = [u32; 2];
 #[serde(default, deny_unknown_fields)]
 pub struct ClockPlan {
     pub(super) releases: BTreeMap<String, Release>,
+    pub(super) references_hz: BTreeMap<String, u64>,
+    pub(super) events: BTreeMap<String, Vec<Event>>,
 }
 
 #[derive(Debug, Clone, Serialize, Deserialize)]
@@ -30,6 +33,7 @@ pub struct Scenarios {
     pub(super) hold_scale_ps: u32,
     pub(super) pulse_scale_ps: u32,
     pub(super) corners: BTreeMap<String, Corner>,
+    pub(super) network: Option<Network>,
 }
 
 #[derive(Debug, Clone, Default, Serialize, Deserialize)]
@@ -72,11 +76,14 @@ pub(super) struct Bindings {
     pub switches: Vec<Switch>,
     pub scenarios: Option<Scenarios>,
     pub clock_plan: Option<ClockPlan>,
+    #[serde(default)]
+    pub regions: Vec<String>,
 }
 
 #[derive(Deserialize)]
 pub(super) struct Site {
     pub mode: String,
+    pub region: Option<String>,
 }
 
 #[derive(Deserialize)]
@@ -202,6 +209,9 @@ impl Scenarios {
             return Err("hold_scale_ps and pulse_scale_ps must be positive".into());
         }
         let names: BTreeSet<_> = bindings.switches.iter().map(|s| s.name.as_str()).collect();
+        if let Some(network) = &self.network {
+            network.validate(device, bindings, &names)?;
+        }
         for (name, corner) in &self.corners {
             if name.trim().is_empty() {
                 return Err("empty timing corner name".into());

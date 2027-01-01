@@ -1,6 +1,7 @@
 //! Early and late passes over one physical design. All corners use the same
 //! endpoint contract and constraints; a missing bound is never a zero delay.
 mod model;
+mod network;
 mod report;
 pub use model::{ClockPlan, Scenarios};
 pub use report::{objectives, Objectives};
@@ -102,6 +103,21 @@ pub fn analyze_bound(
         }
         routes.push(path);
     }
+    let network = if let Some(network) = &model.network {
+        let inputs = network::Routes {
+            bindings: &bound,
+            wiring: &wiring,
+            paths: &routes,
+            device,
+            layout,
+            ir: constraints,
+        };
+        Some(network.analyze(inputs, plan)?)
+    } else if !plan.references_hz.is_empty() || !plan.events.is_empty() {
+        return Err("board clock sources require a device clock network".into());
+    } else {
+        None
+    };
     let mut bits = BTreeMap::new();
     if model.corners.values().any(|c| !c.clock_edges.is_empty()) {
         // Configuration has already passed Device::configure. Reconstruct the
@@ -137,6 +153,9 @@ pub fn analyze_bound(
         summary.add(name, corner_report);
     }
     let mut checks = summary.finish();
+    if let Some(network) = network {
+        checks["network"] = network;
+    }
     checks["source"] = json!(model.source);
     checks["routes"] = json!(routes
         .iter()

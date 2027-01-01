@@ -480,3 +480,176 @@ fn packed_table_inputs_and_tree_leaves_retain_their_own_arcs() {
     assert_eq!(arrival("I1")["delay_ps"], 61);
     assert_eq!(report["hold"], "not_run");
 }
+
+fn controller() -> (Fixture, TimingIr) {
+    let mut design = Fixture::sequential();
+    design.device.sites.push(Site {
+        name: "alternative".into(),
+        kind: "clock".into(),
+        pad: Some("alt".into()),
+        resources: vec![9],
+        pins: [("O".into(), 12)].into(),
+        ..Default::default()
+    });
+    design.bindings["sites"]
+        .as_array_mut()
+        .unwrap()
+        .push(json!({"mode":"osc"}));
+    design.bindings["regions"] = json!(["west", "east"]);
+    for index in [2, 4] {
+        design.bindings["sites"][index]["region"] = json!("east");
+    }
+    design.bindings["scenarios"]["network"] = json!({
+        "banks":{"clk":"a","alt":"a"},
+        "tracks":{"horizontal":{"switches":["launch","capture"],"scope":"regional",
+            "regions":["east"],"banks":["a"],"sinks":["register"],"capacity":1}},
+        "controllers":{"unit":{
+            "sources":["clk","alt"],"same_bank":true,"dynamic":true,"gated":true,"min_reset_ps":10000,
+            "outputs":{"launch":{"divide":10,"rise":[0,1],"fall":[1,2]},
+                "capture":{"divide":10,"rise":[0,1],"fall":[1,2]}},
+            "pll":{"input_divide":1,"multiply":10,"input_range":[1,128],"multiply_range":[1,128],
+                "divide_range":[1,128],"reference_hz":[10000000,400000000],
+                "pfd_hz":[10000000,400000000],"vco_hz":[800000000,1600000000],
+                "output_hz":[4000000,400000000],"feedback":{"tap":"capture"},"loss":"clear"}
+        }}
+    });
+    design.bindings["clock_plan"] = json!({"references_hz":{"clk":100000000}});
+    let ir = xumi::compile_with_timing(
+        "wave.xum",
+        "module wave(in clk: clock, in d: bit, out q: bit) { drive q = d }",
+        &Default::default(),
+        &[("wave.xumt", "timing for wave { clock clk = 100MHz }")],
+    )
+    .unwrap()
+    .timing;
+    (design, ir)
+}
+
+#[test]
+fn shared_clock_tracks_count_nets_and_enforce_scope() {
+    let (mut design, mut ir) = controller();
+    let report = design.run(&ir).unwrap();
+    assert_eq!(
+        report["scenarios"]["network"]["tracks"]["horizontal"]["nets"],
+        json!([0])
+    );
+    design.bindings["sites"][4]["region"] = json!("west");
+    assert!(design
+        .run(&ir)
+        .unwrap_err()
+        .contains("unreachable clock region"));
+    design.bindings["sites"][4]["region"] = json!("east");
+    design.bindings["scenarios"]["network"]["banks"]["clk"] = json!("b");
+    assert!(design.run(&ir).unwrap_err().contains("wrong bank"));
+    design.bindings["scenarios"]["network"]["banks"]["clk"] = json!("a");
+    assert_eq!(design.run(&ir).unwrap(), report);
+    // Route an independent primary through the same shared track.
+    design.bindings["scenarios"]["network"]["controllers"] = json!({});
+    design.bindings["clock_plan"] = Value::Null;
+    design.cell("osc", "other", &[], &[("O", 6, 13)]);
+    design.cell(
+        "register",
+        "remote",
+        &[("CLK", 6, 14), ("D", 4, 9)],
+        &[("Q", 7, 15)],
+    );
+    design.bindings["sites"][7]["region"] = json!("east");
+    design.route(6, 13, 14, "remote", [6, 10]);
+    let second = controller().1.clocks.remove("clk").unwrap();
+    ir.clocks.insert("other".into(), second);
+    let network = &mut design.bindings["scenarios"]["network"];
+    network["banks"]["other"] = json!("a");
+    network["tracks"]["horizontal"]["switches"] = json!(["launch", "capture", "remote"]);
+    assert!(design.run(&ir).unwrap_err().contains("capacity 1 exceeded"));
+    design.bindings["scenarios"]["network"]["tracks"]["horizontal"]["capacity"] = json!(2);
+    assert_eq!(design.run(&ir).unwrap()["scenarios"]["status"], "met");
+    design.bindings["scenarios"]["network"]["tracks"]["horizontal"]["switches"] = json!(["first"]);
+    assert!(design
+        .run(&ir)
+        .unwrap_err()
+        .contains("clock track used for data"));
+}
+
+#[test]
+fn pll_checks_every_physical_output_pfd_vco_and_feedback() {
+    let (mut design, ir) = controller();
+    let report = design.run(&ir).unwrap();
+    let source = &report["scenarios"]["network"]["controllers"]["unit"]["sources"]["clk"];
+    assert_eq!(source["vco_hz"], "1000000000");
+    assert_eq!(source["outputs"]["launch"]["hz"], "100000000");
+    assert_eq!(source["outputs"]["capture"]["hz"], "100000000");
+    let pointer = "/scenarios/network/controllers/unit";
+    design.bindings.pointer_mut(pointer).unwrap()["outputs"]["capture"]["divide"] = json!(5);
+    assert!(design
+        .run(&ir)
+        .unwrap_err()
+        .contains("supplies 200000000 Hz"));
+    let unit = design.bindings.pointer_mut(pointer).unwrap();
+    unit["outputs"]["launch"]["divide"] = json!(5);
+    unit["pll"]["multiply"] = json!(5);
+    assert!(design.run(&ir).unwrap_err().contains("VCO 500000000 Hz"));
+    design.bindings["clock_plan"]["references_hz"]["clk"] = json!(24000000);
+    design.bindings.pointer_mut(pointer).unwrap()["pll"]["input_divide"] = json!(3);
+    assert!(design.run(&ir).unwrap_err().contains("PFD 8000000 Hz"));
+    let (mut design, ir) = controller();
+    design.bindings.pointer_mut(pointer).unwrap()["pll"]["feedback"] = json!({"tap":"unused"});
+    assert!(design
+        .run(&ir)
+        .unwrap_err()
+        .contains("unknown feedback tap"));
+    design.bindings.pointer_mut(pointer).unwrap()["outputs"]["unused"] =
+        json!({"divide":10,"rise":[0,1],"fall":[1,2]});
+    design.graph.edges[0].push(Edge {
+        to: 8,
+        start: 0,
+        count: 0,
+        delay_ps: 1,
+        invert: false,
+    });
+    design.bindings["switches"]
+        .as_array_mut()
+        .unwrap()
+        .push(json!({"name":"unused","from":0,"to":8,"index":2}));
+    assert!(design
+        .run(&ir)
+        .unwrap_err()
+        .contains("not on an active branch"));
+}
+
+#[test]
+fn stop_switch_gate_and_reset_use_independent_time() {
+    let (mut design, ir) = controller();
+    design.bindings["clock_plan"]["references_hz"]["alt"] = json!(100000000);
+    design.bindings["clock_plan"]["events"] = json!({"unit":[
+        {"at_ps":0,"source":"clk","present":true,"enable":true,"reset":false,"acquired":true,"expect_locked":true,"expect_valid":true},
+        {"at_ps":10,"source":"clk","present":false,"enable":true,"reset":false,"acquired":false,"expect_locked":false,"expect_valid":false},
+        {"at_ps":20,"source":"clk","present":false,"enable":true,"reset":true,"acquired":false,"expect_locked":false,"expect_valid":false},
+        {"at_ps":30,"source":"alt","present":true,"enable":true,"reset":true,"acquired":false,"expect_locked":false,"expect_valid":false},
+        {"at_ps":10020,"source":"alt","present":true,"enable":true,"reset":false,"acquired":false,"expect_locked":false,"expect_valid":false},
+        {"at_ps":11000,"source":"alt","present":true,"enable":false,"reset":false,"acquired":true,"expect_locked":true,"expect_valid":false},
+        {"at_ps":12000,"source":"alt","present":true,"enable":true,"reset":false,"acquired":false,"expect_locked":true,"expect_valid":true}
+    ]});
+    let active = design.run(&ir).unwrap();
+    let events = &active["scenarios"]["network"]["controllers"]["unit"]["events"];
+    assert_eq!(events[1]["locked"], false);
+    assert_eq!(events[5]["valid"], false);
+    assert_eq!(events[6]["valid"], true);
+    design.bindings["scenarios"]["network"]["controllers"]["unit"]["pll"]["loss"] = json!("retain");
+    assert!(design
+        .run(&ir)
+        .unwrap_err()
+        .contains("10 ps: observed locked"));
+    design.bindings["clock_plan"]["events"]["unit"][1]["expect_locked"] = json!(true);
+    let retained = design.run(&ir).unwrap();
+    let lost = &retained["scenarios"]["network"]["controllers"]["unit"]["events"][1];
+    assert_eq!(lost["locked"], true);
+    assert_eq!(lost["valid"], false);
+    design.bindings["clock_plan"]["events"]["unit"][4]["at_ps"] = json!(10019);
+    assert!(design.run(&ir).unwrap_err().contains("reset too short"));
+    design.bindings["clock_plan"]["events"]["unit"][4]["at_ps"] = json!(10020);
+    design.bindings["scenarios"]["network"]["banks"]["alt"] = json!("b");
+    assert!(design.run(&ir).unwrap_err().contains("crosses bank"));
+    design.bindings["scenarios"]["network"]["banks"]["alt"] = json!("a");
+    design.bindings["scenarios"]["network"]["controllers"]["unit"]["dynamic"] = json!(false);
+    assert!(design.run(&ir).unwrap_err().contains("cannot switch"));
+}
