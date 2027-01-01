@@ -64,6 +64,45 @@ jobs:
           path: ${{ runner.temp }}/targets.json
           if-no-files-found: error
 
+  port-polarity:
+    if: github.event_name == 'workflow_dispatch' && inputs.validation == 'devices'
+    name: Distinguish opposite RAM write polarities
+    runs-on: ubuntu-26.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - run: |
+          sudo apt-get update -q
+          sudo apt-get install -y --no-install-recommends iverilog
+          p=experiments/stage197/tdram
+          out=$RUNNER_TEMP/polarity
+          mkdir "$out"
+          git rev-parse HEAD > "$out/revision"
+          for name in high low wrong restored; do
+            flags=()
+            case "$name" in
+              low) flags=(-DINVERT_B -DEXPECT_LOW) ;;
+              wrong) flags=(-DINVERT_B) ;;
+            esac
+            iverilog -g2012 -s sentinel "${flags[@]}" -o "$RUNNER_TEMP/sentinel" "$p/tdp.v" "$p/sentinel.sv"
+            if vvp "$RUNNER_TEMP/sentinel" > "$out/$name.log" 2>&1; then
+              test "$name" != wrong
+            else
+              test "$name" = wrong
+              grep -Fi 'A[12d] expected 3c69 got 92e7' "$out/wrong.log"
+            fi
+            cat "$out/$name.log"
+          done
+          cmp "$out/high.log" "$out/restored.log"
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        if: always()
+        with:
+          name: ram-sentinel
+          path: ${{ runner.temp }}/polarity/
+          if-no-files-found: error
+
   eg4:
     if: github.event_name == 'workflow_dispatch' && inputs.validation == 'devices'
     name: EG4 independent clock and serial checks
