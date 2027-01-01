@@ -40,6 +40,48 @@ impl SavedMap {
         simulation: bool,
         targets: &[&str],
     ) -> crate::Result<BTreeMap<String, String>> {
+        self.check_targets(build, simulation, targets)?;
+        let mut texts = targets
+            .iter()
+            .map(|target| ((*target).to_owned(), String::new()))
+            .collect();
+        if self.direct() {
+            build.verify_owned_netmap(self.0, comments, &mut texts)?;
+        } else {
+            build.verify_rtl_outputs(&self.0, comments, simulation, &mut texts)?;
+        }
+        Ok(texts)
+    }
+
+    /// Verify a map and retain its locations and one output for a reverse
+    /// lookup. The caller still needs to compare the actual file bytes.
+    /// Unlike verify_with_outputs, this materializes generated cell rows.
+    pub fn verify_for_lookup(
+        self,
+        build: &crate::project::Build,
+        comments: bool,
+        simulation: bool,
+        target: &str,
+    ) -> crate::Result<(Value, String)> {
+        self.check_targets(build, simulation, &[target])?;
+        let (map, mut texts) = if self.direct() {
+            let generated = build.netmap_with_outputs(comments, &[target])?;
+            generated.verify(self)?;
+            generated.into_parts()
+        } else {
+            let mut texts = BTreeMap::from([(target.to_owned(), String::new())]);
+            build.verify_rtl_outputs(&self.0, comments, simulation, &mut texts)?;
+            (self.0, texts)
+        };
+        Ok((map, texts.remove(target).expect("requested output")))
+    }
+
+    fn check_targets(
+        &self,
+        build: &crate::project::Build,
+        simulation: bool,
+        targets: &[&str],
+    ) -> crate::Result<()> {
         let direct = self.direct();
         let error = |code, message| {
             let d = &build.root().design;
@@ -50,7 +92,6 @@ impl SavedMap {
         if direct && simulation {
             return Err(error("E_TARGET", "--sim-rtl does not apply to netmap"));
         }
-        let mut texts = BTreeMap::new();
         for &target in targets {
             if !(matches!(target, "sv" | "v") || direct && matches!(target, "rtlil" | "gates")) {
                 return Err(error(
@@ -58,14 +99,8 @@ impl SavedMap {
                     "requested file is not covered by this map",
                 ));
             }
-            texts.insert(target.to_owned(), String::new());
         }
-        if direct {
-            build.verify_owned_netmap(self.0, comments, &mut texts)?;
-        } else {
-            build.verify_rtl_outputs(&self.0, comments, simulation, &mut texts)?;
-        }
-        Ok(texts)
+        Ok(())
     }
 
     /// Compare against a trusted, unmodified netmap just generated from
