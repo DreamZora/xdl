@@ -8,7 +8,7 @@ on:
         description: 'Select the full CI or a manual acceptance group'
         type: choice
         default: standard
-        options: [standard, kits, targets]
+        options: [standard, kits, delivery, targets]
       target_scope:
         description: 'Boardless checks when validation is targets'
         type: choice
@@ -166,7 +166,7 @@ jobs:
           if-no-files-found: error
 
   kits:
-    if: github.event_name == 'workflow_dispatch' && inputs.validation == 'kits'
+    if: github.event_name == 'workflow_dispatch' && (inputs.validation == 'kits' || inputs.validation == 'delivery')
     name: Isolated ${{ matrix.flavor }} kit
     runs-on: ubuntu-26.04
     timeout-minutes: 35
@@ -181,6 +181,17 @@ jobs:
           persist-credentials: false
       - name: Build and exercise the extracted program outside the repository
         run: bash .github/tests/accept-kit.sh "${{ matrix.flavor }}"
+      - name: Compare project checks, waveform-independent pin expectations and hardware
+        if: inputs.validation == 'delivery'
+        env:
+          FLAVOR: ${{ matrix.flavor }}
+        run: |
+          case "$FLAVOR" in
+            default) args=(--hardware) ;;
+            static-orc) args=(--static-orc) ;;
+          esac
+          python3 -B -m experiments.through183.r8 "$RUNNER_TEMP/$FLAVOR/kit/xumi" \
+            --out "$RUNNER_TEMP/evidence/r8.json" "${args[@]}"
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
         with:
           name: verified-${{ matrix.flavor }}

@@ -7,3 +7,14 @@
 - 只把第 11,386 行串口预期从 0 改为 1，之后附加格式错误。应先报该行沿后 `uart_tx` 实际为 0，不能被尾部错误覆盖；不能发布半包。删去某行预期应拒绝，换错已生成的 RTL 或映射也应拒绝。恢复后按原输入完整复核。
 - 交付的两种 RTL 用不同方言各自独立解析，字级和门级 RTLIL 由 Yosys 读取，四路均在综合前后独立跑同一个[引脚测试台](../r8/hardware/pins.py)，核对 24,001 个观察时刻、复位、串口、最后的空闲与相互一致性。它包含比工程输入更长的尾部，不能拿工程回执代替。
 - 仅在 GitHub Actions 运行。每次记录实际源码修订、运行器、工具和引擎。宿主按阶段保留执行结果，缺项时不提前确认联合交付。计时入口另见[同合同配对测量](../stage174/README.md)。
+
+## 从隔离包核对 R8
+
+手动选择 CI 的 `validation=delivery`。运行器先按[隔离流程](../stage136delivery/README.md)验证当前修订的工具包；从仓库根执行以下入口，`x` 与 `jit` 分别是两份解包后的 `kit/xumi`，`out` 为新目录。候选程序只能看到 R8 需要的输入、空输出目录与运行库。脚本在宿主对两份程序执行同样的原生核验，默认版还用 Yosys、Icarus 和 vvp 复验实际交付文件。静态版另外对直接事件入口显式选择 ORC，工程回放仍核对原解释器合同。
+
+```sh
+python3 -B -m experiments.through183.r8 "$x" --hardware --out "$out/default.json"
+python3 -B -m experiments.through183.r8 "$jit" --static-orc --out "$out/static-orc.json"
+```
+
+`GITHUB_SHA` 记录该次实际检出的提交。用 [`delivery`](../../.github/workflows/ci.yml) 作业的两个 `verified-*` 附件分别检查原生计数、尾帧反例、外部硬件观测与实际程序身份。旧合同上的吞吐与内存需要另外配对测量。
