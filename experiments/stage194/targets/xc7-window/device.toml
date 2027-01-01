@@ -4,8 +4,10 @@
 schema = 2
 part = "xc7a50t-grid-X2Y25-O6-window"
 package = "internal-no-pads"
-revision = "xray-0a0added-1"
-requires = ["logic", "routing"]
+revision = "xray-0a0added-2"
+requires = ["logic", "routing", "pools"]
+# UG474 Table 1: device-wide 35T logic limit. This window exposes only eight O6s.
+pools = { xc7a35t_lut6 = 20800 }
 bits = 1024
 resources = [
     "SLICE_X0Y25.A6LUT", "SLICE_X0Y25.B6LUT", "SLICE_X0Y25.C6LUT", "SLICE_X0Y25.D6LUT",
@@ -58,6 +60,7 @@ mode = "lut6"
 x = 0
 y = 25
 resources = ["SLICE_X0Y25.A6LUT"]
+claims = { xc7a35t_lut6 = 1 }
 base = 768
 pins = {I0 = "CLBLL_LL_A1", I1 = "CLBLL_LL_A2", I2 = "CLBLL_LL_A3", I3 = "CLBLL_LL_A4", I4 = "CLBLL_LL_A5", I5 = "CLBLL_LL_A6", O6 = "CLBLL_LL_A"}
 
@@ -67,6 +70,7 @@ mode = "lut6"
 x = 0
 y = 25
 resources = ["SLICE_X0Y25.B6LUT"]
+claims = { xc7a35t_lut6 = 1 }
 base = 784
 pins = {I0 = "CLBLL_LL_B1", I1 = "CLBLL_LL_B2", I2 = "CLBLL_LL_B3", I3 = "CLBLL_LL_B4", I4 = "CLBLL_LL_B5", I5 = "CLBLL_LL_B6", O6 = "CLBLL_LL_B"}
 
@@ -76,6 +80,7 @@ mode = "lut6"
 x = 0
 y = 25
 resources = ["SLICE_X0Y25.C6LUT"]
+claims = { xc7a35t_lut6 = 1 }
 base = 800
 pins = {I0 = "CLBLL_LL_C1", I1 = "CLBLL_LL_C2", I2 = "CLBLL_LL_C3", I3 = "CLBLL_LL_C4", I4 = "CLBLL_LL_C5", I5 = "CLBLL_LL_C6", O6 = "CLBLL_LL_C"}
 
@@ -85,6 +90,7 @@ mode = "lut6"
 x = 0
 y = 25
 resources = ["SLICE_X0Y25.D6LUT"]
+claims = { xc7a35t_lut6 = 1 }
 base = 816
 pins = {I0 = "CLBLL_LL_D1", I1 = "CLBLL_LL_D2", I2 = "CLBLL_LL_D3", I3 = "CLBLL_LL_D4", I4 = "CLBLL_LL_D5", I5 = "CLBLL_LL_D6", O6 = "CLBLL_LL_D"}
 
@@ -94,6 +100,7 @@ mode = "lut6"
 x = 1
 y = 25
 resources = ["SLICE_X1Y25.A6LUT"]
+claims = { xc7a35t_lut6 = 1 }
 base = 384
 pins = {I0 = "CLBLL_L_A1", I1 = "CLBLL_L_A2", I2 = "CLBLL_L_A3", I3 = "CLBLL_L_A4", I4 = "CLBLL_L_A5", I5 = "CLBLL_L_A6", O6 = "CLBLL_L_A"}
 
@@ -103,6 +110,7 @@ mode = "lut6"
 x = 1
 y = 25
 resources = ["SLICE_X1Y25.B6LUT"]
+claims = { xc7a35t_lut6 = 1 }
 base = 400
 pins = {I0 = "CLBLL_L_B1", I1 = "CLBLL_L_B2", I2 = "CLBLL_L_B3", I3 = "CLBLL_L_B4", I4 = "CLBLL_L_B5", I5 = "CLBLL_L_B6", O6 = "CLBLL_L_B"}
 
@@ -112,6 +120,7 @@ mode = "lut6"
 x = 1
 y = 25
 resources = ["SLICE_X1Y25.C6LUT"]
+claims = { xc7a35t_lut6 = 1 }
 base = 416
 pins = {I0 = "CLBLL_L_C1", I1 = "CLBLL_L_C2", I2 = "CLBLL_L_C3", I3 = "CLBLL_L_C4", I4 = "CLBLL_L_C5", I5 = "CLBLL_L_C6", O6 = "CLBLL_L_C"}
 
@@ -121,6 +130,7 @@ mode = "lut6"
 x = 1
 y = 25
 resources = ["SLICE_X1Y25.D6LUT"]
+claims = { xc7a35t_lut6 = 1 }
 base = 432
 pins = {I0 = "CLBLL_L_D1", I1 = "CLBLL_L_D2", I2 = "CLBLL_L_D3", I3 = "CLBLL_L_D4", I4 = "CLBLL_L_D5", I5 = "CLBLL_L_D6", O6 = "CLBLL_L_D"}
 

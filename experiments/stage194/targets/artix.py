@@ -35,15 +35,17 @@ def lut(tile, features):
     return positions[0]
 
 
-def edges(read):
+def ioi_edges(read):
     pips = json.loads(read("tile_type_LIOI3.json"))["pips"]
     fixed = dict(row.split() for row in read("ppips_lioi3.db").splitlines())
     bits = {row.split()[0] for row in read("segbits_lioi3.db").splitlines()}
+    sources = {}
     missing, no_delay = [], []
     for n, source in enumerate(("IOI_BYP3_0", "IOI_BYP4_0", "IOI_BYP4_1", "IOI_BYP3_1")):
         dest = f"IOI_IMUX_RC{n}"
         pip = pips[f"LIOI3.{source}->{dest}"]
         check(dest, (pip["src_wire"], pip["dst_wire"], pip["is_directional"]), (source, dest, "1"))
+        sources[dest] = pip["src_wire"]
         key = f"LIOI3.{dest}.{source}"
         if key not in fixed and key not in bits:
             missing.append(dest)
@@ -53,20 +55,24 @@ def edges(read):
             no_delay.append(dest)
     check("LIOI3 missing mappings", missing, ["IOI_IMUX_RC0", "IOI_IMUX_RC1"])
     check("LIOI3 missing delays", no_delay, [f"IOI_IMUX_RC{i}" for i in range(4)])
-    return dict(missing_mapping=missing, delay_null=no_delay)
+    return sources, dict(missing_mapping=missing, delay_null=no_delay)
 
 
-def inspect(audit):
-    def read(path):
-        return audit.read("xray", "artix7/" + path)
-
+def part_record(read):
     # Match only the two records in the pinned mapping format; no YAML evaluation.
     parts = read("mapping/parts.yaml").splitlines()
     start = parts.index(PART + ":") + 1
     check(PART, parts[start:start + 3], ["  device: xc7a35t", "  package: cpg236", "  speedgrade: '1'"])
     devices = read("mapping/devices.yaml").splitlines()
     check("fabric", devices[devices.index('"xc7a35t":') + 1], '  fabric: "xc7a50t"')
-    part = json.loads(read(PART + "/part.json"))
+    return json.loads(read(PART + "/part.json"))
+
+
+def inspect(audit):
+    def read(path):
+        return audit.read("xray", "artix7/" + path)
+
+    part = part_record(read)
     audit.reject("IDCODE", 56803475, part_id, json.loads(read("xc7a50tcpg236-1/part.json")))
     part_id(part)
     grid = json.loads(read("xc7a50t/tilegrid.json"))
@@ -95,5 +101,6 @@ def inspect(audit):
     writes = [address(tile, t) for t in pullups["LIOB33.IOB_Y0.PULLTYPE.PULLUP"]]
     check("Y0 pullup", writes, [(0x400026, 0, 28, 0), (0x400026, 0, 30, 1), (0x400027, 0, 29, 1)])
     slice_count = sum(kind in ("SLICEL", "SLICEM") for t in grid.values() for kind in t["sites"].values())
+    _, gaps = ioi_edges(read)
     return dict(idcode=part["idcode"], grid_slices=slice_count, pins=[pins["W5"], pins["U16"]], lut_bits=64,
-                init63=last_location, pullup=writes, lioi3=edges(read))
+                init63=last_location, pullup=writes, lioi3=gaps)

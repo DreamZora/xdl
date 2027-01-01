@@ -1,20 +1,96 @@
 """Compare an actual xumi-compiled internal window with independent public tables."""
 
 import argparse
+from collections import Counter
 import json
 from pathlib import Path
 import subprocess
 
 from experiments.evidence_output import new_report, save_report
+from . import artix
 from .common import Audit, check
 
 
 CLB = "CLBLL_L_X2Y25"
 INT = "INT_L_X2Y25"
 WITNESS = ("CLBLL_LL_A", "LOGIC_OUTS_L12", "IMUX_L0", "CLBLL_L_A3")
+POOL = "xc7a35t_lut6"
 
 
-def oracle(audit):
+def quota(audit, read, grid, package):
+    part = artix.part_record(read)
+    artix.part_id(part)
+    counts = Counter(kind for tile in grid.values() for kind in tile["sites"].values())
+    expected = {"SLICEL": 5750, "SLICEM": 2400, "DSP48E1": 120, "RAMBFIFO36E1": 75}
+    positions = {kind: counts[kind] for kind in expected}
+    check("shared grid", positions, expected)
+    check(CLB + " prohibited", grid[CLB]["prohibited_sites"], [])
+
+    # UG474 table 1 and DS180 table 4: only logic LUT6 is used in this window.
+    limits = dict(lut6=20800, flip_flops=41600, dsp48e1=90, bram36=50)
+    bindings = package["bindings"]
+    claims = {s["name"]: s["claims"] for s in bindings["sites"]}
+
+    def compare(pools, charges):
+        check("O6 quota", pools, {POOL: limits["lut6"]})
+        for site in package["device"]["sites"]:
+            name = site["name"]
+            occupied = [bindings["resources"][r] for r in site["resources"]]
+            check(name + " exclusive", occupied, [name])
+            check(name + " claims", charges[name], {POOL: 1})
+        for edge in bindings["switches"]:
+            check(edge["name"] + " claims", edge["claims"], {})
+
+    grid_budget = {POOL: 4 * (counts["SLICEL"] + counts["SLICEM"])}
+    last = "SLICE_X1Y25.D6LUT"
+    audit.reject("O6 quota", {}, compare, {}, claims)
+    audit.reject("O6 quota", grid_budget, compare, grid_budget, claims)
+    audit.reject(last + " claims", {}, compare, bindings["pools"], {**claims, last: {}})
+    compare(bindings["pools"], claims)
+    return dict(part=artix.PART, idcode=part["idcode"], grid_positions=positions,
+                part_limits=limits, window_pools=bindings["pools"], window_claims=claims)
+
+
+def clock_nodes(audit, read, grid, connections):
+    def pairs(a, b, prefix):
+        left, right = grid[a], grid[b]
+        delta = [right[k] - left[k] for k in ("grid_x", "grid_y")]
+        link, = [row for row in connections if row["tile_types"] == [left["type"], right["type"]]
+                 and row["grid_deltas"] == delta]
+        return {src: dst for src, dst in link["wire_pairs"] if src.startswith(prefix)}
+
+    upper, lower = "LIOI3_X0Y127", "LIOI3_X0Y125"
+    clock = "HCLK_IOI3_X1Y130"
+    shared = pairs(upper, lower, "IOI_IMUX_RC")
+    check("shared RC", shared, {"IOI_IMUX_RC0": "IOI_IMUX_RC2", "IOI_IMUX_RC1": "IOI_IMUX_RC3"})
+    taps = {}
+    for tile, indices in ((lower, (0, 1)), ("LIOI3_X0Y123", (2, 3))):
+        taps[tile] = pairs(clock, tile, "HCLK_IOI_RCLK_IMUX")
+        check(tile, taps[tile], {f"HCLK_IOI_RCLK_IMUX{i}": f"IOI_IMUX_RC{i}" for i in indices})
+
+    # One destination wire has aliases in two tiles. An unconditional upstream
+    # edge in each tile would connect *different* terminal rows to that wire.
+    sources, gaps = artix.ioi_edges(read)
+    known = set(sources) - set(gaps["missing_mapping"])
+    upper_pins = pairs(upper, "L_TERM_INT_X2Y133", "IOI_BYP")
+    lower_pins = pairs(lower, "L_TERM_INT_X2Y132", "IOI_BYP")
+    drivers = {}
+    for src, dst in shared.items():
+        by_alias = {src: "L_TERM_INT_X2Y133." + upper_pins[sources[src]],
+                    dst: "L_TERM_INT_X2Y132." + lower_pins[sources[dst]]}
+
+        def upstream(fixed):
+            active = {pin for alias, pin in by_alias.items() if alias in fixed}
+            check(upper + "." + src + " drivers", len(active), 1)
+            return active.pop()
+
+        audit.reject(upper + "." + src + " drivers", 2, upstream, known | {src})
+        drivers[src] = upstream(known)
+    return dict(shared_between=[upper, lower], shared=shared, known_drivers=drivers,
+                clock=clock, taps=taps, **gaps)
+
+
+def oracle(audit, package):
     def read(path):
         return audit.read("xray", "artix7/" + path)
 
@@ -26,7 +102,8 @@ def oracle(audit):
         bits = tile["bits"]["CLB_IO_CLK"]
         check(tile["type"], (bits["baseaddr"], bits["frames"], bits["offset"], bits["words"]),
               ("0x00400100", count, 51, 2))
-    pairs, = [link["wire_pairs"] for link in json.loads(read("xc7a50t/tileconn.json"))
+    connections = json.loads(read("xc7a50t/tileconn.json"))
+    pairs, = [link["wire_pairs"] for link in connections
               if link["tile_types"] == [left["type"], right["type"]] and link["grid_deltas"] == delta]
     clb = json.loads(read("tile_type_CLBLL_L.json"))
     logic = {key: bits for key, *bits in map(str.split, read("segbits_clbll_l.db").splitlines())}
@@ -83,7 +160,9 @@ def oracle(audit):
             expected[src, dst] = writes
     check("routed inputs", (len(delay), len(expected)), (48, 104))
     check("IMUX_L0", expected[WITNESS[1:3]], {1: 1, 129: 1, 193: 0, 257: 1, 321: 1})
-    return ports, tables, expected, delay
+    limits = quota(audit, read, grid, package)
+    clocks = clock_nodes(audit, read, grid, connections)
+    return ports, tables, expected, delay, limits, clocks
 
 
 def unpack(package, ports):
@@ -142,7 +221,7 @@ def main():
     if package["source"] != source.read_text(encoding="utf-8"):
         raise ValueError("compiled source differs from the checked-in XC7 window")
     audit = Audit()
-    ports, reference, paths, delay = oracle(audit)
+    ports, reference, paths, delay, limits, clocks = oracle(audit, package)
     tables, edges = unpack(package, ports)
     first = "SLICE_X0Y25.A6LUT"
     rows = tables[first].copy()
@@ -167,6 +246,8 @@ def main():
         "witness": WITNESS,
         "settings": edges[pip],
         "src_to_dst_delay_raw": delay,
+        "capacity": limits,
+        "clock_nodes": clocks,
         "native_port": "not_run",
         "image_replay": "not_run",
     }

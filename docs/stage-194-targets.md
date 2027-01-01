@@ -8,17 +8,31 @@
 
 | 报告分项 | 实测及反例 | 恢复条件 |
 | --- | --- | --- |
-| [xc7a35tcpg236-1](../experiments/stage194/evidence/actions-53167709465/targets.json#L6-L105) | 共享网格数到 8,150 个 slice；错 IDCODE、缺 INIT[63]、别名落到字 −1 均被拒绝。原表 64 位完整，末项为帧 0x00400122、字 51、位 0 | 用 35T 的可售位置清单逐站排除不可用项；RC0/1 取得实际固定或可编程证据，再逐边补全所选角的传输模型 |
+| [xc7a35tcpg236-1](../experiments/stage194/evidence/actions-53167709465/targets.json#L6-L105) | 共享网格数到 8,150 个 slice；错 IDCODE、缺 INIT[63]、别名落到字 −1 均被拒绝。原表 64 位完整，末项为帧 0x00400122、字 51、位 0 | 分开核对型号总配额、封装与位置约束；RC0/1 须逐位置确认导通条件，再补所选角的传输模型 |
 | [5CSEBA6U23I7](../experiments/stage194/evidence/actions-53167709465/targets.json#L107-L235) | 672 球；拒绝 se50b、两份旧时钟表和删掉的槽 1。新表中区域时钟码 2 恢复为 RCLK.000.018.0018 | 从有使用权限的 I7 封装模型补 V11 延迟，另用独立时钟边沿和 DSP 跨行端口样本核实位义，不能移用 U19 的 V11 |
 | [Ti60F225C4](../experiments/stage194/evidence/actions-53167709465/targets.json#L237-L265) | 拒绝 C3 冒充 C4；删 CK# 报缺 A7，原板表恢复 B7/A7，C4 模型仍缺 | 从器件资料提供方取得可用于独立核验的 C4 站点、条件开关与 CRAM 表，再以真值和穿越路由分别改动同一 XLR，验证共存与冲突 |
 
 ## Artix-7 xc7a35tcpg236-1
 
-**有完整型号，不可直接启用整个网格。** [X-Ray 料号表](https://github.com/f4pga/prjxray-db/blob/0a0addedd73e7e4139d52a6d8db4258763e0f1f3/artix7/mapping/parts.yaml)指定 CPG236、速度级 −1，[网格映射](https://github.com/f4pga/prjxray-db/blob/0a0addedd73e7e4139d52a6d8db4258763e0f1f3/artix7/mapping/devices.yaml)却把 35T 和 50T 指向同一份 `xc7a50t`。按 [DS180 表 4](https://docs.amd.com/api/khub/documents/2LByHkO~nSZXcei2D55fTg/content#page=3)，两者分别有 5,200 和 8,150 个 slice。报告的 `grid_slices` 只数网格声明。即使总量设对了，也仍需说明可售变体可用哪些位置、哪些专线能穿过。不能只换布局种子或修改总量。
+**5,200 是容量折算值，不能据此删除 2,950 个位置。** [X-Ray 料号表](https://github.com/f4pga/prjxray-db/blob/0a0addedd73e7e4139d52a6d8db4258763e0f1f3/artix7/mapping/parts.yaml)指定 CPG236、速度级 −1，[网格映射](https://github.com/f4pga/prjxray-db/blob/0a0addedd73e7e4139d52a6d8db4258763e0f1f3/artix7/mapping/devices.yaml)把 35T 和 50T 指向同一份 `xc7a50t`。原报告的 `grid_slices` 只数网格声明。此前从总量差异推断必须寻找固定禁用位置表，依据不足。
+
+按 [AMD UG474 表 1 注 2](https://docs.amd.com/r/en-US/ug474_7Series_CLB/7-Series-FPGA-CLB-Resources?contentId=tirdSQuWvngmLJiyt9ARvw)，35T 的 slice 数由可用 LUT 和触发器数折算。[AMD 的器件视图答复](https://adaptivesupport.amd.com/s/question/0D52E00006hpJtNSAU/device-view-is-not-showing-proper-for-different-parts-of-artix-7-family?language=en_US)也区分了逻辑总量限制和布局布线位置。按 [DS180 表 4](https://docs.amd.com/api/khub/documents/2LByHkO~nSZXcei2D55fTg/content#page=3)，35T 支持 90 个 DSP 和 50 个 36 Kb RAM 块。不能把共享网格中的 120、75 直接用作上限。
+
+| 检查层次 | 35T 应按什么判断 |
+| --- | --- |
+| 物理位置 | 在共享网格中按真实类型、引脚、互斥资源和专线找候选。逐项查目标封装与位置限制；不按坐标顺序截取前 5,200 个位置 |
+| 逻辑配额 | 20,800 个六输入 LUT、41,600 个触发器；分布式 RAM 上限 400 Kb、移位寄存器上限 200 Kb，不能重复占用同一物理 LUT |
+| [第二版观察窗](../experiments/stage194/targets/xc7-quota-plan.md) | 只投影 O6：八个位置各有独立的互斥资源，每次放置还申请一份 `xc7a35t_lut6`。实际容量仍由八个位置和连通关系约束。FF、DSP、存储等数值仅供对照，不在子图中提供 |
 
 - **配置。** [35T 列表与引脚](https://github.com/f4pga/prjxray-db/tree/0a0addedd73e7e4139d52a6d8db4258763e0f1f3/artix7/xc7a35tcpg236-1)给出 IDCODE 56807571、分区列长和引出的站点。[ALUT 位表](https://github.com/f4pga/prjxray-db/blob/0a0addedd73e7e4139d52a6d8db4258763e0f1f3/artix7/segbits_clbll_l.db#L13-L76)中 `INIT[8]`、`INIT[9]` 的帧顺序为 35、34，不能顺序复制。对 `CLBLL_L_X2Y25`，101 字帧中必须从字 51 开始。反例仅删第 63 项，仍要在制包前拒绝；单站别名减出负字索引也须先报错，不能写到别处。
 - **连接和时序。** [LIOI3 的四条有向边](https://github.com/f4pga/prjxray-db/blob/0a0addedd73e7e4139d52a6d8db4258763e0f1f3/artix7/tile_type_LIOI3.json#L1-L182)的正向 delay 均为 null。[固定边表](https://github.com/f4pga/prjxray-db/blob/0a0addedd73e7e4139d52a6d8db4258763e0f1f3/artix7/ppips_lioi3.db)仅列 RC2/3，RC0/1 也不见于[配置表](https://github.com/f4pga/prjxray-db/blob/0a0addedd73e7e4139d52a6d8db4258763e0f1f3/artix7/segbits_lioi3.db)。[补齐提议](https://github.com/f4pga/prjxray-db/pull/16)不能作锁定版已经具备的证据。先查传输开关的模型和适用条件，不能把空延迟直接填为 0。
-- **仍需补齐。** 核实 35T 的位置差异、用到的全部直连、−1 角和时钟/进位/IO 的模式与控制关系。以 [bitread → bit2fasm](https://github.com/f4pga/prjxray/blob/c9f02d8576042325425824647ab5555b1bc77833/utils/bit2fasm.py)作外部读回候选，另核对列边界、行填充、ECC、组级 I/O 补写、默认导通和实际逐拍行为。仅得到一份 FASM 不能证明恢复成功；不得用 ROI harness 提供外围。
+- **仍需补齐。** 核实 35T 在具体封装下的可达性、用到的全部直连、−1 角和时钟/进位/IO 的模式与控制关系。以 [bitread → bit2fasm](https://github.com/f4pga/prjxray/blob/c9f02d8576042325425824647ab5555b1bc77833/utils/bit2fasm.py)作外部读回候选，另核对列边界、行填充、ECC、组级 I/O 补写、默认导通和实际逐拍行为。仅得到一份 FASM 不能证明恢复成功；不得用 ROI harness 提供外围。
+
+### 为什么不能把 RC0 和 RC1 一律补成常通
+
+在 [X-Ray 线对表](https://github.com/f4pga/prjxray-db/blob/0a0addedd73e7e4139d52a6d8db4258763e0f1f3/artix7/xc7a50t/tileconn.json#L400767-L400783)中，`LIOI3_X0Y127` 的 RC0、RC1 分别与 `LIOI3_X0Y125` 的 RC2、RC3 共用导体。若同时按两边的 BYP 输入常通来建图，每根导体会接到来自两个不同终端位置的上游。反过来，[区域钟入口旁](https://github.com/f4pga/prjxray-db/blob/0a0addedd73e7e4139d52a6d8db4258763e0f1f3/artix7/xc7a50t/tileconn.json#L366368-L366375)的 `LIOI3_X0Y125` 的 RC0、RC1 则分别连接 `HCLK_IOI3_X1Y130` 的 IMUX0、IMUX1。
+
+这解释了为什么要查整个导体的入边，而不能只看一个瓦片的命名。[上游生成器](https://github.com/f4pga/prjxray/blob/446feafbd162bf0de1b545fa64e8555d0d5c10e3/fuzzers/071-ppips/generate.tcl#L104-L119)检查目的节点是否仅有一个上游，并以同类瓦片的一个样本生成类型表。局部共线关系不能决定钟入口的真实导通条件；[下游选择器的位表](https://github.com/f4pga/prjxray-db/blob/0a0addedd73e7e4139d52a6d8db4258763e0f1f3/artix7/segbits_hclk_ioi3.db)也不能代替上游证据。因此保留缺项，不向原生子图添加这两条边。
 
 ### 两个实际瓦片可直接交给制包入口
 
