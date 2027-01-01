@@ -369,6 +369,9 @@ fn lower_plan<'d>(
                 }
             }
             Role::Reg { next, reset } => {
+                if plan.unused_registers.contains(&s.name) {
+                    continue;
+                }
                 let clock = clocks[s.domain.as_deref().expect("checked register domain")];
                 if let Some(state) = plan.states.get(&s.name) {
                     state.emit(&s.name, clock, &wires[s.name.as_str()], &values, &mut logic);

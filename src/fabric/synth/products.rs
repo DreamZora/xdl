@@ -3,7 +3,7 @@
 use super::{bus, Cell, Circuit, Clock, Net, Network, Word};
 use crate::fabric::description::products::{Cascade, Shape};
 use crate::ir::{Bin, Design, Edge, Id, Op, ResetMode, Role, Signal};
-use std::collections::{BTreeMap, HashMap};
+use std::collections::{BTreeMap, BTreeSet, HashMap};
 
 #[derive(PartialEq)]
 enum Addend {
@@ -96,6 +96,7 @@ impl State {
 pub(super) struct Plan {
     pub bindings: BTreeMap<Id, Binding>,
     pub states: BTreeMap<String, State>,
+    pub unused_registers: BTreeSet<String>,
     pub needed: Vec<bool>,
 }
 
@@ -119,6 +120,7 @@ struct Policy {
     register: bool,
     cascade: bool,
     reverse: bool,
+    defer: Option<Id>,
 }
 
 struct Matcher<'a> {
@@ -127,6 +129,58 @@ struct Matcher<'a> {
     origin: Vec<Id>,
     zero_msb: Vec<bool>,
     roots: Vec<bool>,
+    unused_registers: BTreeSet<String>,
+}
+
+// Do not reserve a scarce chain for feedback that disappears when the
+// mapped circuit is pruned. A reached register makes both its next word
+// and its reset value necessary. Mark it before following the back edge.
+fn unused_registers(design: &Design, lets: &HashMap<&str, Id>, roots: &[bool]) -> BTreeSet<String> {
+    let mut registers: HashMap<_, _> = design
+        .signals
+        .iter()
+        .filter_map(|s| {
+            if let Role::Reg { next, reset } = s.role {
+                Some((s.name.as_str(), (next, reset)))
+            } else {
+                None
+            }
+        })
+        .collect();
+    if registers.is_empty() {
+        return BTreeSet::new();
+    }
+    let mut pending: Vec<_> = roots
+        .iter()
+        .enumerate()
+        .filter_map(|(id, &keep)| keep.then_some(id))
+        .collect();
+    // A synchronizer can name a register directly, without a Ref node.
+    for s in &design.signals {
+        if let Role::SyncLevel { source, .. } = &s.role {
+            if let Some((next, reset)) = registers.remove(source.as_str()) {
+                pending.push(next);
+                pending.extend(reset);
+            }
+        }
+    }
+    let mut seen = vec![false; roots.len()];
+    while let Some(id) = pending.pop() {
+        if std::mem::replace(&mut seen[id], true) {
+            continue;
+        }
+        let op = &design.nodes[id].op;
+        pending.extend(op.operands());
+        if let Op::Ref(name) = op {
+            if let Some(&bind) = lets.get(name.as_str()) {
+                pending.push(bind);
+            } else if let Some((next, reset)) = registers.remove(name.as_str()) {
+                pending.push(next);
+                pending.extend(reset);
+            }
+        }
+    }
+    registers.into_keys().map(str::to_owned).collect()
 }
 
 impl<'a> Matcher<'a> {
@@ -176,6 +230,7 @@ impl<'a> Matcher<'a> {
             lets,
             origin,
             zero_msb,
+            unused_registers: unused_registers(design, lets, &roots),
             roots,
         }
     }
@@ -348,6 +403,9 @@ impl<'a> Matcher<'a> {
             let Role::Reg { next, reset } = signal.role else {
                 continue;
             };
+            if self.unused_registers.contains(&signal.name) {
+                continue;
+            }
             if policy.register {
                 if let Some(state) = self.state(signal, policy, &available) {
                     state.binding.reserve(&mut available, &mut needed);
@@ -366,7 +424,9 @@ impl<'a> Matcher<'a> {
                 continue;
             }
             let selected = match node.op {
-                Op::Binary(Bin::AddWrap | Bin::UMul | Bin::SMul, _, _) => {
+                Op::Binary(Bin::AddWrap | Bin::UMul | Bin::SMul, _, _)
+                    if policy.defer != Some(id) =>
+                {
                     self.arithmetic(id, None, policy, &available)
                 }
                 _ => None,
@@ -388,6 +448,7 @@ impl<'a> Matcher<'a> {
         Plan {
             bindings,
             states,
+            unused_registers: self.unused_registers.clone(),
             needed,
         }
     }
@@ -407,6 +468,7 @@ pub(super) fn covers(
         register: modes.keys().any(|k| k.starts_with("clocked_product:")),
         cascade: modes.keys().any(|k| k.ends_with("+direct_in")),
         reverse: false,
+        defer: None,
     };
     let hard = matcher.plan(modes, full);
     if hard.empty() {
@@ -419,6 +481,24 @@ pub(super) fn covers(
         .lanes()
         .any(|b| matches!(b.addend, Some(Addend::Direct(_))));
     let clocked = !hard.states.is_empty();
+    // Offer one bounded swap when a later and earlier product can use
+    // the same scarce mode. Look at each uncovered product at most once.
+    let mut competing = BTreeSet::new();
+    for (id, node) in design.nodes.iter().enumerate() {
+        if hard.needed[id]
+            && matches!(node.op, Op::Binary(Bin::UMul | Bin::SMul, _, _))
+            && !hard.bindings.contains_key(&id)
+        {
+            if let Some(b) = matcher.product(id, None, None, None, full, modes) {
+                competing.insert(b.kind);
+            }
+        }
+    }
+    let deferred = hard
+        .bindings
+        .iter()
+        .rev()
+        .find_map(|(&id, binding)| competing.contains(&binding.kind).then_some(id));
     let mut plans = vec![("product", hard)];
     let mut push = |label: &'static str, policy: Policy| {
         let plan = matcher.plan(modes, policy);
@@ -465,6 +545,15 @@ pub(super) fn covers(
         .keys()
         .any(|k| *k == "lut" || k.starts_with("truth:") || k.starts_with("table_tree:"));
     if logic {
+        if deferred.is_some() {
+            push(
+                "alternate",
+                Policy {
+                    defer: deferred,
+                    ..full
+                },
+            );
+        }
         // Each policy changes which cones are replaced, not the semantics
         // or routing constraints. Keep alternatives for contested modes.
         let mixed = [Bin::SMul, Bin::UMul].into_iter().all(|op| {

@@ -32,3 +32,11 @@ module sum_product(in a: uint[3], in d: uint[3], in b: uint[2],
 
 两条乘法器相加时，`+direct_out` 与 `+direct_in` 表示前级全积直接送到后级加数端。
 逐位核对前级 Q 和后级 C 是否同线，普通开关不能接入。只提供普通模式时不要预期专线。
+
+## 两路乘法争用最后一个通道
+
+schema 2 按可观察的依赖分配乘法器。只写给无用寄存器的反馈不应占走有效累加链；
+经另一个寄存器、`sync_level` 或 RAM 写口传递的值仍需保留。
+若两个独立乘积争同一组合模式，且器件另有可用的逻辑表，在 `report.json` 查
+`mapping` 或 `optimization.candidates` 中以 `alternate-` 开头的备选。
+对照 `circuit.json` 里实际乘数引脚和输出去向，不能只查硬块数量。两个同型运算都要完成，不作分时复用。
