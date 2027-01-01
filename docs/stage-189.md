@@ -87,6 +87,11 @@ feedback = {counter = "tree"}
 
 公式及频率窗口出自 [Ti60 v3.7 第 47 页](https://www.efinixinc.com/docs/titanium60-ds-v3.7.pdf#page=47)和[表 62](https://www.efinixinc.com/docs/titanium60-ds-v3.7.pdf#page=74)。[预登记](../experiments/stage189/README.md#追加判据后分频和输出计数器反馈)列明乘积限制的资料矛盾。后分频和反馈是本题的固定器件关系，镜像仅配置三条通路和寄存器。本例不证明 Ti60 支持这些计数值、实际连接、速度级或位流。
 
+[Actions 53197877529](https://github.com/DreamZora/xumi/actions/runs/53197877529/job/164737999063) 在 Xumi 0.1.0-alpha.1 [`cab27a1a`](https://github.com/DreamZora/xumi/tree/cab27a1a4b8448dc18a4487313480dfc8fe42d07702b5393f436dde736146f92) 上复核：
+
+- [原生命令](../tests/fabric_scenarios_cli.rs)在无选档、`area-3`、`balanced-2`、`timing-1` 四种请求下都拒绝 2 GHz、6 GHz 的 VCO 和 4.1 GHz 的后分频输出，共 12 次，均未发布。后分频 4 GHz 上界合格。撤回到 2 GHz 后在同一位置交付 `0f`，报告与首次成功一致，独立回放依次读出 1、1、0、1。
+- [双输出](../tests/fabric_scenarios.rs)在四个反馈位置均可达到同一 4 GHz VCO。取 capture 输出反馈后，只把 launch 除数从 20 改成 10，launch 升至 200 MHz；只把 capture 除数从 20 改成 25，launch 升至 125 MHz。两次均因 launch 不再符合 100 MHz 预算被拒。引用未启用计数器也不能交付。
+
 ### 备用脚必须接到控制器的独立输入
 
 `sources` 只列允许的来源。主钟使用实际布线；对事件中会选到的其他脚，还要在器件描述中绑定从时钟站点到控制器专用输入的有向路径。例如[单字节扩展测试](../tests/fabric_scenarios_cli.rs)里的第二参考脚：
