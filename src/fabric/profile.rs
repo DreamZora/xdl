@@ -5,7 +5,7 @@ use num_rational::BigRational;
 use num_traits::{One, Signed, Zero};
 use serde::{Deserialize, Deserializer, Serialize, Serializer};
 use serde_json::{json, Value};
-use std::collections::BTreeMap;
+use std::collections::{BTreeMap, BTreeSet};
 use std::fmt;
 use std::str::FromStr;
 
@@ -102,8 +102,9 @@ impl<'de> Deserialize<'de> for Profile {
     }
 }
 
-/// Fixed before search. Pool capacities exclude fixed and reserved resources.
-/// Each endpoint key identifies the required check, domain, edge and corner.
+/// Pool capacities exclude fixed and reserved resources. Endpoint keys include
+/// the check, domain, edge and corner. With multiple physical mappings, the
+/// reference table is the union of checks under the same constraint model.
 /// An empty timing set is a positive assertion of inapplicability, not a gap.
 #[derive(Clone, Debug, Default)]
 pub struct Targets {
@@ -200,12 +201,16 @@ fn area<'a>(targets: &'a Targets, c: &Candidate, rejected: &mut Vec<String>) -> 
     }
 }
 
-fn timing<'a>(targets: &'a Targets, c: &Candidate, rejected: &mut Vec<String>) -> Metric<'a> {
-    if !check_keys("endpoint", &targets.reference_ps, &c.slack_ps, rejected) {
+fn timing<'a>(
+    required: &'a BTreeMap<String, BigRational>,
+    c: &Candidate,
+    rejected: &mut Vec<String>,
+) -> Metric<'a> {
+    if !check_keys("endpoint", required, &c.slack_ps, rejected) {
         return Metric::default();
     }
     let mut metric = Metric::default();
-    for (name, reference) in &targets.reference_ps {
+    for (name, reference) in required {
         let t = (BigRational::one() - &c.slack_ps[name] / reference).max(BigRational::zero());
         if metric.value.as_ref().is_none_or(|max| t > *max) {
             metric.value = Some(t);
@@ -255,6 +260,7 @@ struct Review<'a> {
 fn review<'a>(
     profile: Profile,
     targets: &'a Targets,
+    required: &'a BTreeMap<String, BigRational>,
     index: usize,
     candidate: &'a Candidate,
 ) -> Review<'a> {
@@ -266,7 +272,10 @@ fn review<'a>(
         ));
     }
     let area = area(targets, candidate, &mut rejected);
-    let timing = timing(targets, candidate, &mut rejected);
+    if required.is_empty() && !targets.reference_ps.is_empty() {
+        rejected.push("missing timing checks for this physical mapping".into());
+    }
+    let timing = timing(required, candidate, &mut rejected);
     // Only an otherwise legal, fully measured alternative can be the least
     // violating witness. A missing check must never improve its position.
     let violation = timing
@@ -341,8 +350,8 @@ impl Review<'_> {
     }
 }
 
-// Both alternatives passed the same pool and endpoint checks. Omit unchanged
-// measurements, but preserve the sign and exact units of each difference.
+// All alternatives use the same pools. Subtract only like-for-like endpoints:
+// a physical register absent from the other mapping has no comparison slack.
 fn difference(a: &Candidate, b: &Candidate) -> Value {
     let mut occupied = BTreeMap::new();
     for (name, &used) in &a.occupied {
@@ -353,7 +362,10 @@ fn difference(a: &Candidate, b: &Candidate) -> Value {
     }
     let mut slack = BTreeMap::new();
     for (name, ps) in &a.slack_ps {
-        let delta = ps - &b.slack_ps[name];
+        let Some(other) = b.slack_ps.get(name) else {
+            continue;
+        };
+        let delta = ps - other;
         if !delta.is_zero() {
             slack.insert(name, delta.to_string());
         }
@@ -367,6 +379,58 @@ pub fn select(
     profile: Profile,
     targets: &Targets,
     candidates: &[Candidate],
+) -> Result<Selection, String> {
+    rank(profile, targets, candidates, None)
+}
+
+/// The routed timing analyzer derives obligations from each physical circuit,
+/// not from the set of successful measurements. Its independent coverage gaps
+/// must accompany the slacks in Candidate::rejected.
+pub(super) fn select_mapped(
+    profile: Profile,
+    targets: &Targets,
+    candidates: &[Candidate],
+    required: &[BTreeMap<String, BigRational>],
+) -> Result<Selection, String> {
+    if required.len() != candidates.len() {
+        return Err(format!(
+            "expected timing requirements for {} candidates, got {}",
+            candidates.len(),
+            required.len()
+        ));
+    }
+    let mut covered = BTreeSet::new();
+    for checks in required {
+        for (endpoint, scale) in checks {
+            let expected = targets
+                .reference_ps
+                .get(endpoint)
+                .ok_or_else(|| format!("unregistered timing endpoint {endpoint}"))?;
+            if scale != expected {
+                return Err(format!(
+                    "inconsistent timing budget at {endpoint}: expected {expected} ps, got {scale} ps"
+                ));
+            }
+            covered.insert(endpoint.as_str());
+        }
+    }
+    if let Some(name) = targets
+        .reference_ps
+        .keys()
+        .find(|name| !covered.contains(name.as_str()))
+    {
+        return Err(format!("no mapping requires timing endpoint {name}"));
+    }
+    // If every subset is the full set, use exactly the common-set report.
+    let distinct = required.iter().any(|checks| checks.len() != covered.len());
+    rank(profile, targets, candidates, distinct.then_some(required))
+}
+
+fn rank(
+    profile: Profile,
+    targets: &Targets,
+    candidates: &[Candidate],
+    mapped: Option<&[BTreeMap<String, BigRational>]>,
 ) -> Result<Selection, String> {
     if targets.available.keys().any(|k| k.trim().is_empty()) {
         return Err("empty resource pool name".into());
@@ -383,9 +447,10 @@ pub fn select(
     }
     let mut reviews = BTreeMap::new();
     for (i, c) in candidates.iter().enumerate() {
+        let checks = mapped.map_or(&targets.reference_ps, |all| &all[i]);
         if c.key.trim().is_empty()
             || reviews
-                .insert(c.key.as_str(), review(profile, targets, i, c))
+                .insert(c.key.as_str(), review(profile, targets, checks, i, c))
                 .is_some()
         {
             return Err(format!(
@@ -435,7 +500,13 @@ pub fn select(
     };
     let rows: Vec<_> = reviews
         .values()
-        .map(|r| r.report(dominated.get(&r.index).copied()))
+        .map(|r| {
+            let mut row = r.report(dominated.get(&r.index).copied());
+            if let Some(all) = mapped {
+                row["required_endpoints"] = json!(all[r.index].keys().collect::<Vec<_>>());
+            }
+            row
+        })
         .collect();
     let report = json!({
         "revision": REVISION, "profile": profile,
@@ -454,3 +525,6 @@ pub fn select(
         report,
     })
 }
+
+#[cfg(test)]
+mod tests;
