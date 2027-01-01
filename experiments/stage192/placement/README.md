@@ -37,6 +37,8 @@ python3 -B -m experiments.stage192.placement --build "$RUNNER_TEMP/pir192-place"
 
 [构建脚本](build.sh)用同一份[分段探针](../../stage186/benchmark/fabric_measure.rs)编译两版独立程序，均使用共享入边索引。最后一条命令在两个窗口结束后，自动用测试构建运行 [`delivered_placement_work`](../../../src/fabric/pnr/place/tests.rs)，不把核对全扫的开销混入计时。
 
+**重建检查（`7babd6ec`）。** Cargo 的测试过滤器只筛选运行项，构建时仍要展开整个库的 `include_str!`。原来的独立源码目录只带了 91 的两个样例，缺联合分配、连续选档等测试文件。复测须用同一提交的样例，不能读原工作区，也不能略过 `--lib`。两族都要从归档构建成功，按上述原判据完成全部三种子工作量复查与两窗交付。
+
 - `environment.json` 的 `source` 是公共源码修订，`placer` 是放置器来源修订。`inputs` 是电路和约束；`products/<seed>` 保留每个种子的首份交付，其他 17 份逐一核对。
 - `rows.jsonl` 按执行顺序写入 54 条样本及首错（若有）。`indexed_route_ns` 从已建入边索引计到返回布局和路径；`pnr_ns` 另计索引构造。`wall_ns`、`cpu_ns`、`peak_kib` 只量隔离命令。墙钟从外层提交输入到退出，含沙箱和交付落盘；CPU 与峰值由沙箱内 GNU time 直接测 xumi 子进程，不取 bubblewrap 监控进程的资源值。
 - `summary.json` 的 `work` 分种子列出放置尝试次数、含重试的单元数、原扫描与实际评估数（`full`、`evaluated`）及兼容性检查数（`full_checks`、`checks`）。`windows` 的 `change` 为相对变化，负值表示减少；`search_improved` 只判搜索，`investigate` 标明跨窗超线的整程或峰值。
