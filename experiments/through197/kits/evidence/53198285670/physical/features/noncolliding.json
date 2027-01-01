@@ -1,0 +1,178 @@
+{
+  "default": {
+    "read_old": {
+      "image": "a97401",
+      "trace": [
+        1,
+        2,
+        2,
+        2,
+        0,
+        1,
+        3,
+        1,
+        1,
+        3,
+        1,
+        1,
+        3,
+        1
+      ],
+      "rejected": "E_IMPLEMENT: split.xum:18: rows (4x4): cannot exclude same-word collision: split port does not guarantee a read value",
+      "checks": 38,
+      "enables": [
+        [
+          "RE",
+          "hold"
+        ],
+        [
+          "RE",
+          "setup"
+        ],
+        [
+          "WE",
+          "hold"
+        ],
+        [
+          "WE",
+          "setup"
+        ]
+      ],
+      "output_setup_ps": [
+        "280",
+        "280"
+      ]
+    },
+    "read_new": {
+      "image": "a97401",
+      "trace": [
+        1,
+        2,
+        2,
+        2,
+        0,
+        1,
+        3,
+        1,
+        1,
+        3,
+        1,
+        1,
+        3,
+        1
+      ],
+      "rejected": "E_IMPLEMENT: split.xum:18: rows (4x4): cannot exclude same-word collision: split port does not guarantee a read value",
+      "checks": 38,
+      "enables": [
+        [
+          "RE",
+          "hold"
+        ],
+        [
+          "RE",
+          "setup"
+        ],
+        [
+          "WE",
+          "hold"
+        ],
+        [
+          "WE",
+          "setup"
+        ]
+      ],
+      "output_setup_ps": [
+        "280",
+        "280"
+      ]
+    }
+  },
+  "static-orc": {
+    "read_old": {
+      "image": "a97401",
+      "trace": [
+        1,
+        2,
+        2,
+        2,
+        0,
+        1,
+        3,
+        1,
+        1,
+        3,
+        1,
+        1,
+        3,
+        1
+      ],
+      "rejected": "E_IMPLEMENT: split.xum:18: rows (4x4): cannot exclude same-word collision: split port does not guarantee a read value",
+      "checks": 38,
+      "enables": [
+        [
+          "RE",
+          "hold"
+        ],
+        [
+          "RE",
+          "setup"
+        ],
+        [
+          "WE",
+          "hold"
+        ],
+        [
+          "WE",
+          "setup"
+        ]
+      ],
+      "output_setup_ps": [
+        "280",
+        "280"
+      ]
+    },
+    "read_new": {
+      "image": "a97401",
+      "trace": [
+        1,
+        2,
+        2,
+        2,
+        0,
+        1,
+        3,
+        1,
+        1,
+        3,
+        1,
+        1,
+        3,
+        1
+      ],
+      "rejected": "E_IMPLEMENT: split.xum:18: rows (4x4): cannot exclude same-word collision: split port does not guarantee a read value",
+      "checks": 38,
+      "enables": [
+        [
+          "RE",
+          "hold"
+        ],
+        [
+          "RE",
+          "setup"
+        ],
+        [
+          "WE",
+          "hold"
+        ],
+        [
+          "WE",
+          "setup"
+        ]
+      ],
+      "output_setup_ps": [
+        "280",
+        "280"
+      ]
+    }
+  }
+}

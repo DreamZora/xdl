@@ -118,3 +118,10 @@ bash experiments/through197/kits/images.sh gatemate
 - [HX8K](evidence/53194172077/physical/ice40/paired.json) 与 [CCGM1A1](evidence/53194172077/physical/gatemate/paired.json) 的 `repin` 稿各自逐档报告无早晚场景，没有胜者和最小违例见证；撤回后电路、布局、镜像和报告逐字节恢复。两器件、两构建共 36 次预期拒绝、4 次恢复。
 - [异宽分量选择](evidence/53194172077/physical/features/asymmetric.json)每套一块 512 × 18 写、1024 × 9 读，镜像恢复、2,060 次显式事件和 136 项合成时序检查符合预期。最后六个样本是 210、73、211、211、256、0；错误几何与不同步选择分别被拒。
 - 1,260 字节[分块传输](../../../docs/stage-191.md)在[两套程序](evidence/53194172077/physical.tar.xz)中分别检出 8 种坏镜像和 3 种错误声明。此前的 2,847 字节九档帧仍逐项核对。另见[普通版](evidence/53194172077/physical/models/default/report.json)、[静态版](evidence/53194172077/physical/models/static-orc/report.json)及[两套](evidence/53194172077/skill-default.log)[技能记录](evidence/53194172077/skill-static-orc.log)。
+
+## 后分频、冲突与 9 Kbit 初值 · 53198285670
+
+[Actions 53198285670](https://github.com/DreamZora/xumi/actions/runs/53198285670/job/164739294775) 在 [`9a40c5cf`](evidence/53198285670/revision.txt) 通过。已包含新的装载器与紧凑寻路记录。两套程序各自从 [30 份 iCE40](evidence/53198285670/physical/ice40/paired.json)和 [18 份 GateMate](evidence/53198285670/physical/gatemate/paired.json) 镜像恢复行为。两族均无板，未签核时序。
+
+- [普通版](evidence/53198285670/physical/models/default/report.json)与[静态 ORC 版](evidence/53198285670/physical/models/static-orc/report.json)交接后，100 MHz 输入和输出、4 GHz 振荡和 2 GHz 后分频均符合模型。拒绝 5 组坏声明或派生数据；恢复镜像 `0f` 和 12 项检查。另从原生单口存储报文恢复全部 9,216 个初值位标签，见[TD 同机字节对照](../../../docs/stage-197-init.md)。
+- [互斥访问](evidence/53198285670/physical/features/noncolliding.json)按读旧、读新分别拒绝可能碰撞的两口，恢复后均为 `a9 74 01`。38 项完整检查中，RE、WE 各有独立的建立与保持。双套件的[原件](evidence/53198285670/physical.tar.xz)、[解释器](evidence/53198285670/skill-default.log)与[静态版技能结果](evidence/53198285670/skill-static-orc.log)分开收录。
