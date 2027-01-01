@@ -164,6 +164,9 @@ class Image(connect.Replay):
         return ("~" if parity else "") + source
 
     def recover(self, top):
+        # Die.create_cpe links neighbours inside the core only. The first
+        # row/column get C/P inputs through separately wired edge selectors.
+        self.wiring.edge_select()
         ports = self.ports()
         self.memory()
         # trace may activate another CPE, queuing additional terminal requests.
@@ -176,7 +179,7 @@ class Image(connect.Replay):
         return "\n".join([f"module {top}({ports});", *self.lines, "endmodule", ""])
 
 
-def decode(image, pins, design, out, *, reject=None):
+def decode(image, pins, design, out, *, reject=None, sources=check.HERE.parent):
     """No production metadata, netlist, layout or device data enters this checker."""
     out.mkdir()
     gm = Path(os.environ["XUMI_GM_ROOT"]).resolve(strict=True)
@@ -189,7 +192,7 @@ def decode(image, pins, design, out, *, reject=None):
     require(view.init == payloads and view.rams.keys() == payloads.keys(), "RAM frames differ")
     source = view.recover(design)
     (out / "replay.v").write_text(source)
-    bench = (check.HERE.parent / f"{design}_tb.v").read_text()
+    bench = (sources / f"{design}_tb.v").read_text()
     flags = []
     if CASES[design]["brams"]:
         bench = bench.replace(r"dut.\cells.0.0 ", f"dut.{view.bram}")
@@ -198,9 +201,12 @@ def decode(image, pins, design, out, *, reject=None):
     check.reference(["/usr/bin/iverilog", "-g2012", *flags, "-s", "bench", "-o", "model.vvp",
                      check.MODEL, gm / "cpesim.v", "replay.v", "bench.v"], out)
     log = check.reference(["/usr/bin/vvp", "-N", "model.vvp"], out, fail=reject is not None)
+    (out / "model.vvp").unlink()
     require(reject in log if reject else log.splitlines()[0] == f"PASS samples={CASES[design]['samples']}",
             log[:500])
     require(view.clock == "clk" and view.counts["ram"] == CASES[design]["brams"]
             and view.counts["ff"] == CASES[design]["flops"], ("resource mismatch", view.counts))
+    edge = sorted(key for key in view.used if key[2].startswith(("BES.CPE_", "LES.CPE_")))
     return dict(result=log.splitlines()[0], clock=view.clock, counts=view.counts, pins=len(view.pins),
+                edge_inputs=edge,
                 terminals=len(view.requests), reached_wires=len(view.used), routing="independent")

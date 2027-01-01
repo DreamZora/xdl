@@ -24,3 +24,13 @@ bash experiments/stage197/quality/run.sh "$XUMI" "$DATA_ROOT" "$RUNNER_TEMP/evid
 - `through_replay_ns`：从交付开始至独立解码和逐拍验证完成；`decode_ns` 为后者自身耗时。完整报告的宿主核对、再次进行的探针与故障回放不计入这两个字段。
 - `probe`：原生独立复算的前端、建图和索引、映射、放置布线、配置复查、时序、打包写盘。执行顺序与原生 schema 1 一致；逐项和厂商过程的输入、输出、时序及序列化义务有差异，不是可判胜的分段比较。
 - `summary.json`：每窗每设计分臂统计，保留失败计数；`faults.json`、`rejected.json` 分列镜像故障和记录故障。查看[适用范围](../../../docs/stage-197-quality.md)后再解释各段等待。
+
+## 只复核首行 CPE 的边缘输入
+
+在已完成 GateMate `native` 的 `data.sh reference`、安装和完整历史检出的同一类 Actions 主机上，不必重建套件或原生程序：
+
+```sh
+python3 -B -m experiments.stage197.quality.edge "$RUNNER_TEMP/evidence/edge"
+```
+
+使用当前提交中[首轮归档](../evidence/53179155572)的三个外部 RAM 镜像，测试台和引脚表锁定在原始生产修订 `7ecc6964`。检查本次读取器能否从每份原件恢复 (101,1) 的底部选择器及其上游，回放 4,125 拍，再删掉实际激活的选择字段，验证拒绝和恢复。这里只验读取器，不计入两窗。
