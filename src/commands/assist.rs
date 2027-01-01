@@ -284,7 +284,7 @@ fn compiler_identity() -> Result<String, Value> {
                 .ok_or(e)
         })
         .map_err(io_error)?;
-    fs::read(executable).map(digest).map_err(io_error)
+    super::project::file_digest(&executable).map_err(io_error)
 }
 
 fn file_hashes(sources: &Value) -> BTreeMap<String, String> {

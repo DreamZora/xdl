@@ -80,12 +80,20 @@ fn hash(bytes: &[u8]) -> String {
 }
 
 fn digest(path: &Path) -> Result<String> {
-    let error = |e| Error::at("E_INPUT", path, e);
-    let mut file = fs::File::open(path).map_err(error)?;
+    file_digest(path).map_err(|e| Error::at("E_INPUT", path, e))
+}
+
+// Project and review snapshots bind the entire executable, including static
+// backends. Read it in chunks instead of retaining a second copy in memory.
+pub(super) fn file_digest(path: &Path) -> std::io::Result<String> {
+    let mut file = fs::File::open(path)?;
     let mut state = Sha256::new();
     let mut buf = vec![0; 65536];
     loop {
-        let n = file.read(&mut buf).map_err(error)?;
+        let n = match file.read(&mut buf) {
+            Err(e) if e.kind() == std::io::ErrorKind::Interrupted => continue,
+            result => result?,
+        };
         if n == 0 {
             return Ok(hex(&state.finalize()));
         }
