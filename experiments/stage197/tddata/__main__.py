@@ -17,19 +17,19 @@ def main():
     cli = argparse.ArgumentParser(description=__doc__)
     for name in ("td-root", "license-dir", "out"):
         cli.add_argument("--"+name, type=Path, required=True)
-    cli.add_argument("--flow", choices=("inventory", "routes"), default="inventory")
+    cli.add_argument("--flow", choices=("inventory", "resources", "routes"), default="inventory")
     args = cli.parse_args()
     if any(args.out.resolve().is_relative_to(p.resolve()) for p in (args.td_root, args.license_dir)):
         cli.error("keep results outside TD")
     os.umask(0o077)
     args.out.mkdir()
-    for name in (("inventory",) if args.flow == "inventory" else ("first","single","restore")):
+    for name in (("inventory",) if args.flow != "routes" else ("first","single","restore")):
         root = args.out / name
         work = root / "td"
         work.mkdir(parents=True)
         files = ["flow.tcl"]
         tcl = "import_device eagle_s20.db -package EG4S20NG88 -speed NA\n"
-        if name != "inventory":
+        if args.flow == "routes":
             tcl = (TRUTH / "flow.tcl").read_text()
             save_report(root / "probe.v", f"`define TABLE 16'h{MASKS[name]}\n" + (TRUTH / "probe.v").read_text())
             shutil.copyfile(TRUTH / "truth.adc", root / "truth.adc")
