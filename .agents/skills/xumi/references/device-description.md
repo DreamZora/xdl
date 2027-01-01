@@ -1,0 +1,20 @@
+# 给同一个设计换器件
+
+器件目录中只放一套描述：新格式用 `device.toml`（schema 2），[旧包](implement.md)用 `device.json` 加 `switches.bin`。板级约束另存 `pins.json`，必须匹配器件的 `part` 和 `package`。新格式把开关写在同一份 TOML 里，工程锁定的是原文件。
+
+从仓库根试用[具名器件](../../../../experiments/stage184/description/device.toml)，`x` 为使用的程序，输出用新目录：
+
+```sh
+d=experiments/stage184/description
+"$x" device check "$d"
+"$x" device compile "$d" --out named-part
+"$x" implement "$d/examples/demo.xum" --device-data "$d" --pins "$d/examples/pins.json" --out named-xor
+```
+
+只检查描述用 `device check`。生产镜像可以直接读原目录。例中 `image.bit` 应只有 `6e` 一字节，异或改为与应得到 `1e`。引脚次序另用 `a & !b` 检查，应得到 `4e`；仅将表的 `address` 反序应得到 `2e`。
+
+- 定义模式时用 `role` 指定行为。站点 `pins` 以物理脚名引用导体。不要从模式名、脚名或坐标推断功能、连线或时序。
+- `inputs` 和表的 `address` 各自低位在前。`base` 加表内偏移得到物理位址；站点和开关的 `writes` 则用绝对位址。表的每一行要有独立映射。
+- 先按诊断定位 `device.toml` 中的名字或行，再对照 `report.json` 的 `device_bindings`、`layout.json` 和实际镜像。错封装要改板级绑定，缺少物理弧要补器件数据。不要用空延迟当作零延迟。
+
+更多写法见[器件描述](../../../../docs/stage-184-description.md)，包括分表、固定函数、容量池和寄存器时序。
