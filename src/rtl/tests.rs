@@ -216,6 +216,36 @@ pub(crate) fn rendered(target: &str) {
 }
 
 #[test]
+fn maps_do_not_retain_unrequested_rom_initializers() {
+    use crate::project::Project;
+    use std::collections::BTreeMap;
+    let sources = BTreeMap::from([(
+        "rom.xum".into(),
+        include_str!("../../examples/storage/rom.xum").into(),
+    )]);
+    let images = BTreeMap::from([("CODE".into(), "00\nff\n2a\n".into())]);
+    let build = Project::default()
+        .build_with_images(&sources, "rom.xum", &Default::default(), &[], &images)
+        .unwrap();
+    for (target, comments) in [("map", true), ("netmap", false)] {
+        let batch = build.mapped_rtl(comments, &[target.into()]).unwrap();
+        if target == "netmap" {
+            assert!(batch.into_netmap().unwrap().1.is_empty());
+        } else {
+            assert!(batch.into_parts().1.is_empty());
+        }
+        RENDERS.set([0; 4]);
+        // Both ordinary outputs must still be cold after requesting only
+        // metadata. Counting actual renders avoids a platform-specific RSS limit.
+        for t in ["sv", "v"] {
+            let text = build.rtl(t, comments, false).unwrap();
+            assert!(text.contains("initial begin"));
+        }
+        assert_eq!(RENDERS.take(), [1, 1, 0, 0]);
+    }
+}
+
+#[test]
 fn mapped_delivery_counts_real_renders_and_rebases_cached_locations() {
     use crate::project::Project;
     use std::collections::BTreeMap;

@@ -123,6 +123,12 @@ impl Chunk {
     pub(crate) fn traced(&self) -> bool {
         self.sites.is_some()
     }
+
+    pub(crate) fn trim_sites(&mut self) {
+        if let Some(sites) = &mut self.sites {
+            sites.shrink_to_fit();
+        }
+    }
 }
 
 pub(crate) fn render(
@@ -366,7 +372,16 @@ impl Rtl {
     fn driver(&mut self, d: &Design, s: &Signal, value: Id) {
         let start = self.text.len();
         self.expression(d, value);
-        self.mark(start, || Site::Driver(s.name.clone(), value));
+        self.mark(start, || {
+            let kind = match s.role {
+                Role::Reg { reset: Some(r), .. } if r == value => "reset",
+                Role::Reg { .. } => "next",
+                Role::Let { .. } => "bind",
+                Role::Output { .. } if d.latch.is_some() => "follow",
+                _ => "drive",
+            };
+            Site::Driver(s.name.clone(), value, kind)
+        });
     }
 
     fn expression_line(&mut self, d: &Design, s: &Signal, value: Id) {

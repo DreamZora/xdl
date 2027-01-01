@@ -16,7 +16,7 @@ pub(super) enum Site {
     Memory(String),
     MemoryPin(String, &'static str),
     Signal(String),
-    Driver(String, Id),
+    Driver(String, Id, &'static str),
     Instance(String),
     Pin(String, String),
     Generated(Span, usize, &'static str),
@@ -330,13 +330,13 @@ impl Build {
     /// Generate one deterministic sidecar for both complete files, including
     /// the exact source snapshot and the default constraint scenario.
     pub fn rtl_map(&self, comments: bool, simulation: bool) -> Result<Value> {
-        self.map_outputs(comments, simulation, None, &mut Texts::new(), false)
+        self.map_outputs(comments, simulation, None, &mut Texts::new(), &[])
     }
 
-    /// Keep reusable definition-local RTL and marks for subsequent logical
-    /// or physical delivery. The sidecar itself is always snapshot-specific.
-    pub fn cached_rtl_map(&self, comments: bool, simulation: bool) -> Result<Value> {
-        self.map_outputs(comments, simulation, None, &mut Texts::new(), true)
+    /// Retain only the dialects needed by the subsequent physical render.
+    /// The map itself always covers both dialects and is snapshot-specific.
+    pub fn cached_rtl_map(&self, comments: bool, targets: &[&str]) -> Result<Value> {
+        self.map_outputs(comments, false, None, &mut Texts::new(), targets)
     }
 
     /// Render a single dialect and its explicitly single-target sidecar.
@@ -384,7 +384,7 @@ impl Build {
             simulation,
             single.then_some(target),
             &mut texts,
-            false,
+            &[],
         )?;
         Ok((texts.remove(target).unwrap(), map))
     }
@@ -397,7 +397,7 @@ impl Build {
         simulation: bool,
         only: Option<&str>,
         texts: &mut Texts,
-        cache: bool,
+        retain: &[&str],
     ) -> Result<Value> {
         let mut definitions: Map<_, _> = self
             .order
@@ -412,11 +412,13 @@ impl Build {
             let mut hash = Sha256::new();
             let mut lines = 0;
             let mut text = texts.get_mut(target);
+            let cache = retain.contains(&target);
             for symbol in &self.order {
-                let d = &*self.output_design(symbol);
+                // Reset pin augmentation does not change driver node IDs.
+                let nodes = &self.definitions[symbol].design;
                 let mut consume = |rtl: &super::Chunk| {
                     hash.update(rtl.text.as_bytes());
-                    lines += rtl.record(d, &mut definitions[symbol], target, lines);
+                    lines += rtl.record(nodes, &mut definitions[symbol], target, lines);
                     if let Some(output) = text.as_mut() {
                         output.push_str(&rtl.text);
                     }
@@ -424,6 +426,7 @@ impl Build {
                 if cache {
                     self.with_rendered(symbol, target, comments, simulation, true, consume)?;
                 } else {
+                    let d = &*self.output_design(symbol);
                     let rtl = super::render(
                         d,
                         symbol,
@@ -570,7 +573,10 @@ impl Build {
             }
             texts.insert(target.clone(), String::new());
         }
-        let map = self.map_outputs(comments, false, None, &mut texts, true)?;
+        // A map-only session must not pin either RTL file in memory. A ROM
+        // image can expand to many megabytes of initialization statements.
+        let retain: Vec<_> = emit.iter().map(String::as_str).collect();
+        let map = self.map_outputs(comments, false, None, &mut texts, &retain)?;
         Ok(MappedRtl {
             build: self,
             comments,
@@ -627,7 +633,7 @@ impl Build {
     }
 
     fn netmap_inner(&self, comments: bool, trace: Trace<'_>, texts: &mut Texts) -> Result<Value> {
-        let rtl = self.map_outputs(comments, false, None, texts, false)?;
+        let rtl = self.map_outputs(comments, false, None, texts, &[])?;
         self.extend_netmap(rtl, comments, trace, texts)
     }
 
@@ -701,7 +707,7 @@ impl Build {
         };
         self.compare_map(
             saved,
-            self.map_outputs(comments, simulation, only, texts, false)?,
+            self.map_outputs(comments, simulation, only, texts, &[])?,
         )
     }
 
@@ -822,7 +828,6 @@ impl super::Chunk {
         target: &str,
         preceding: usize,
     ) -> usize {
-        let signals: BTreeMap<_, _> = d.signals.iter().map(|s| (s.name.as_str(), s)).collect();
         let mut line = preceding + 1;
         let mut line_start = 0;
         let mut last = 0;
@@ -863,15 +868,8 @@ impl super::Chunk {
                     }
                     item
                 }
-                Site::Driver(name, id) => {
-                    let kind = match signals[name.as_str()].role {
-                        Role::Reg { reset: Some(r), .. } if r == *id => "reset",
-                        Role::Reg { .. } => "next",
-                        Role::Let { .. } => "bind",
-                        Role::Output { .. } if d.latch.is_some() => "follow",
-                        _ => "drive",
-                    };
-                    let item = &mut def["signals"][name]["drivers"][kind];
+                Site::Driver(name, id, kind) => {
+                    let item = &mut def["signals"][name]["drivers"][*kind];
                     if item.is_null() {
                         *item = json!({"source":d.nodes[*id].at,"references":references(d,*id)});
                     }
@@ -880,6 +878,8 @@ impl super::Chunk {
             };
             item[target] = loc;
         }
-        self.text.lines().count()
+        // Every module ends in "endmodule\n"; the last marked token is
+        // followed by at least that line. The prefix was counted above.
+        line - preceding - 1 + self.text[last..].lines().count()
     }
 }

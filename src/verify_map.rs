@@ -125,12 +125,40 @@ fn same_region(saved: &Value, current: &Value, region: Region) -> bool {
                 return false;
             };
             match region {
-                Region::Rows(table) => {
-                    pack(value.clone(), table).is_some_and(|row| row == *previous)
-                }
+                Region::Rows(table) => matches_row(previous, value, table),
                 _ => same_region(previous, value, region.member(name)),
             }
         })
+}
+
+fn row_keys(table: &str) -> Option<(&'static str, &'static str)> {
+    match table {
+        "cells" => Some(("type", "output")),
+        "wires" => Some(("msb", "lsb")),
+        _ => None,
+    }
+}
+
+// Borrow all fields from the generated map. Duplicating even one temporary
+// JSON object per gate would cost millions of small allocations on large maps.
+fn matches_row(saved: &Value, current: &Value, table: &str) -> bool {
+    let (Some(row), Some((first, second))) = (saved.as_array(), row_keys(table)) else {
+        return false;
+    };
+    let source = &current["source"];
+    current.as_object().is_some_and(|obj| obj.len() == 4)
+        && source.as_object().is_some_and(|obj| obj.len() == 3)
+        && row.len() == 6
+        && [
+            current.get("line"),
+            current.get(first),
+            current.get(second),
+            source.get("line"),
+            source.get("column"),
+            source.get("end_column"),
+        ]
+        .into_iter()
+        .eq(row.iter().map(Some))
 }
 
 // Only the keys are implicit. Keep the original six JSON field values,
@@ -147,11 +175,7 @@ pub(crate) fn pack(mut row: Value, table: &str) -> Option<Value> {
     if at.len() != 3 {
         return None;
     }
-    let (first, second) = match table {
-        "cells" => ("type", "output"),
-        "wires" => ("msb", "lsb"),
-        _ => return None,
-    };
+    let (first, second) = row_keys(table)?;
     Some(Value::Array(vec![
         fields.remove("line")?,
         fields.remove(first)?,

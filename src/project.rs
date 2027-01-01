@@ -290,7 +290,7 @@ impl Build {
             return Ok(consume(hit));
         }
         let d = &*self.output_design(symbol);
-        let chunk = rtl::render(
+        let mut chunk = rtl::render(
             d,
             symbol,
             target,
@@ -300,6 +300,7 @@ impl Build {
         )
         .map_err(|e| locate(e, &d.source))?;
         let result = consume(&chunk);
+        chunk.trim_sites();
         cache.insert(key, chunk);
         Ok(result)
     }

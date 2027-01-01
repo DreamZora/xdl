@@ -220,13 +220,14 @@ impl Files {
         device: &str,
         selected: &BTreeSet<String>,
         comments: bool,
+        targets: &[&str],
     ) -> Result<(Plan, Value), String> {
         let registry = self
             .extensions
             .as_ref()
             .ok_or("E_EXTENSION: missing packages")?;
         let mapping = build
-            .cached_rtl_map(comments, false)
+            .cached_rtl_map(comments, targets)
             .map_err(|e| self.diagnostic(e))?;
         let plan = registry.plan(members, &build.dump(), &mapping, device, selected)?;
         Ok((plan, mapping))
@@ -246,7 +247,8 @@ impl Files {
                 .binding_bundle(build, members, device, selected, comments)?
                 .report);
         }
-        let (plan, _) = self.select_bindings(build, members, device, selected, comments)?;
+        let (plan, _) =
+            self.select_bindings(build, members, device, selected, comments, &[target])?;
         if target == "simulate" {
             return Ok(Value::Null);
         }
@@ -267,7 +269,7 @@ impl Files {
         comments: bool,
     ) -> Result<BindingBundle, String> {
         let (mut plan, mapping) =
-            self.select_bindings(build, members, device, selected, comments)?;
+            self.select_bindings(build, members, device, selected, comments, &["sv", "v"])?;
         let registry = self.extensions.as_ref().expect("selected registry");
         let mut outputs = BTreeMap::new();
         let mut checksums = BTreeMap::new();
