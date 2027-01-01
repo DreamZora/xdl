@@ -116,6 +116,34 @@ fn changing_the_image_invalidates_the_report_not_the_declared_size() {
 }
 
 #[test]
+fn verify_all_gate_rows_before_synthesis_options_even_without_yosys() {
+    let files = Files::new("netmap");
+    let source = "examples/adder/next.xum";
+    let mut map = report(&[source, "--emit", "netmap"], 0);
+    let path = files.put("map.json", map.to_string());
+    let args = ["resources", source, "--verify-map", &path];
+    let baseline = report(&["resources", source], 0);
+    assert_eq!(report(&args, 0), baseline);
+    for target in ["sv", "v", "rtlil", "gates"] {
+        assert_eq!(
+            baseline["outputs"][target],
+            map["outputs"][target]["sha256"]
+        );
+    }
+
+    // Neither the four RTL digests nor the logical counts detect a changed
+    // gate coordinate. An invalid synthesis request must not mask it either.
+    let row = &mut map["definitions"]["Adder"]["netlists"]["gates"]["cells"]["$xumi$c0"];
+    assert!(row["line"].is_number());
+    row["line"] = json!(0);
+    files.put("map.json", map.to_string());
+    let bad = command(&[&args[..], &["--synth", "all"]].concat());
+    assert_eq!(bad.status.code(), Some(1));
+    assert!(bad.stdout.is_empty());
+    assert!(String::from_utf8_lossy(&bad.stderr).contains("E_STALE_MAP"));
+}
+
+#[test]
 fn project_inventory_runs_declared_tests_and_keeps_constraints() {
     let report = report(
         &["resources", "experiments/hierarchy_probe/rig/xumi.toml"],

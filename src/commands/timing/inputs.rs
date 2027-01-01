@@ -169,7 +169,9 @@ impl Options {
         let artifact = |kind| {
             Files::artifact(false, &build, kind, true, false).map_err(|e| files.diagnostic(e))
         };
-        let meta = artifact("netmap")?;
+        let (meta, outputs) = build
+            .netmap_with_outputs(true, &["rtlil"])
+            .map_err(|e| files.diagnostic(e))?;
         let graph = artifact("ir")?;
         let timing = artifact("timing")?;
         ensure!(
@@ -187,17 +189,24 @@ impl Options {
         for (name, data) in [("netmap", &meta), ("ir", &graph), ("timing", &timing)] {
             fs::write(work.join(format!("design.{name}")), data.to_string()).map_err(io)?;
         }
-        fs::write(work.join("design.rtlil"), string(&artifact("rtlil")?)?).map_err(io)?;
-        files.verify(
-            &build,
-            &work.join("design.netmap").to_string_lossy(),
-            &BTreeMap::from([(
-                "rtlil".into(),
-                work.join("design.rtlil").to_string_lossy().into_owned(),
-            )]),
-            true,
-            false,
-        )?;
+        let rtlil = &outputs["rtlil"];
+        let path = work.join("design.rtlil");
+        fs::write(&path, rtlil).map_err(io)?;
+
+        // Verify what the external tool will read, using the same checked
+        // snapshot and exact bytes that produced its map.
+        let map = work.join("design.netmap");
+        let map = map.to_string_lossy();
+        let saved = xumi::SavedMap::parse(&crate::read_source(&map)?)
+            .map_err(|e| format!("{map}: E_STALE_MAP: invalid JSON: {e}"))?;
+        ensure!(
+            saved.direct(),
+            "{map}: E_STALE_MAP: direct netlists require --emit netmap"
+        );
+        saved
+            .verify_generated_netmap(&build, &meta)
+            .map_err(|e| files.diagnostic(e))?;
+        crate::verify_rtl("rtlil", &path.to_string_lossy(), rtlil.as_bytes())?;
         Ok((meta, graph))
     }
 }

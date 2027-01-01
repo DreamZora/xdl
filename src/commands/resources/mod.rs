@@ -155,14 +155,34 @@ impl DiffOptions {
                 project: None,
             },
         ];
-        report["synthesis"] = self.measure(&sides, None)?;
+        report["synthesis"] = self.measure(&sides, None, None)?;
         Ok(())
     }
 
     // Both the stand-alone command and optional diff use the same recipe,
     // comparability checks and budget interpretation.
-    fn measure(&self, sides: &[Input<'_>], baseline: Option<Value>) -> Result<Value, String> {
-        let targets = self.targets()?;
+    fn measure(
+        &self,
+        sides: &[Input<'_>],
+        baseline: Option<Value>,
+        saved: Option<SavedMap>,
+    ) -> Result<Value, String> {
+        let targets = self.targets();
+        // Only the single-design command accepts a saved map. Its diagnostics
+        // precede synthesis option and budget errors, even with no valid target.
+        let mut verified = if let Some(saved) = saved {
+            let build = sides[0].build;
+            let generated = build
+                .netmap_with_outputs(true, targets.as_deref().unwrap_or_default())
+                .map_err(diagnostic)?;
+            saved
+                .verify_generated_netmap(build, &generated.0)
+                .map_err(diagnostic)?;
+            Some(generated)
+        } else {
+            None
+        };
+        let targets = targets?;
         let rules = compare::rules(self.budget.as_deref())?;
         // A logical-only run can be mounted in an environment without procfs.
         let binary = std::env::current_exe()
@@ -177,15 +197,22 @@ impl DiffOptions {
         let compiler = json!({"version":env!("CARGO_PKG_VERSION"),"sha256":file_digest(&binary)?});
         let mut reports = Vec::new();
         for input in sides {
-            let result = input.inventory(&compiler, &targets)?;
-            reports.push(result);
+            let (map, texts) = match verified.take() {
+                Some(generated) => generated,
+                None => input
+                    .build
+                    .netmap_with_outputs(true, &targets)
+                    .map_err(diagnostic)?,
+            };
+            let (report, map) = input.inventory(&compiler, &targets, map)?;
+            reports.push((report, map, texts));
         }
         if let Some(path) = &self.yosys {
             let mut synth = || -> Result<(), String> {
                 let tool = synthesis::Yosys::open(path)?;
-                for (input, (report, map)) in sides.iter().zip(&mut reports) {
+                for (report, map, texts) in &mut reports {
                     for target in &targets {
-                        let rtl = input.build.rtl(target, true, false).map_err(diagnostic)?;
+                        let rtl = texts.remove(*target).expect("requested synthesis output");
                         if report["outputs"][target] != digest(&rtl) {
                             return Err(format!("{target}: E_STALE_MAP: hardware output differs"));
                         }
@@ -201,7 +228,7 @@ impl DiffOptions {
             }
         }
         let mut snapshots = vec![];
-        for (input, (mut report, _)) in sides.iter().zip(reports) {
+        for (input, (mut report, _, _)) in sides.iter().zip(reports) {
             input.check_files(&report)?;
             report["status"] = json!("ok");
             snapshots.push(report);
@@ -250,9 +277,13 @@ struct Input<'a> {
 }
 
 impl<'a> Input<'a> {
-    fn inventory(&self, compiler: &Value, targets: &[&str]) -> Result<(Value, Value), String> {
+    fn inventory(
+        &self,
+        compiler: &Value,
+        targets: &[&str],
+        mut map: Value,
+    ) -> Result<(Value, Value), String> {
         let build = self.build;
-        let mut map = build.netmap(true).map_err(diagnostic)?;
         let ir = build.dump();
         let mut result = inventory::inventory(build, &map, &ir)?;
         let root = &map["definitions"][&build.top];
@@ -513,21 +544,23 @@ pub(crate) fn run(mut args: impl Iterator<Item = String>) -> Result<ExitCode, St
     for notice in build.notices() {
         eprintln!("{notice}");
     }
-    if let Some(path) = map {
+    let saved_map = if let Some(path) = map {
         let saved = SavedMap::parse(&read_source(&path)?)
             .map_err(|e| format!("{path}: E_STALE_MAP: {e}"))?;
         if !saved.direct() {
             return Err(format!("{path}: E_STALE_MAP: expected xumi-netmap-v1"));
         }
-        saved.verify(&build, true, false).map_err(diagnostic)?;
-    }
+        Some(saved)
+    } else {
+        None
+    };
     let input = Input {
         build: &build,
         summary: &summary,
         options: &design,
         project: project_snapshot,
     };
-    let report = opts.measure(std::slice::from_ref(&input), baseline)?;
+    let report = opts.measure(std::slice::from_ref(&input), baseline, saved_map)?;
     if let Some(prior) = input.project {
         let lockfile = Path::new(prior["design"]["lockfile"].as_str().unwrap());
         let locked = prior["design"]["dependencies"] == true
