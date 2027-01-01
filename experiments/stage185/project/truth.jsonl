@@ -1,0 +1,4 @@
+{"inputs":{"a":0,"b":0},"expect":{"q":0}}
+{"inputs":{"a":0,"b":1},"expect":{"q":1}}
+{"inputs":{"a":1,"b":0},"expect":{"q":1}}
+{"inputs":{"a":1,"b":1},"expect":{"q":0}}

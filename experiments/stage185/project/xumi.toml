@@ -1,0 +1,42 @@
+version = 1
+top = "demo"
+source = "demo.xum"
+tests = { truth = "truth.jsonl" }
+
+[implementation]
+opt = "area-2"
+
+[[config]]
+name = "fast"
+implementation = { opt = "timing-3" }
+
+[[config]]
+name = "inherit"
+
+[[config]]
+name = "share"
+implementation = { opt = "area-1" }
+
+[[config]]
+name = "compact"
+implementation = { opt = "area-3" }
+
+[[config]]
+name = "sum"
+implementation = { opt = "balanced-1" }
+
+[[config]]
+name = "square"
+implementation = { opt = "balanced-2" }
+
+[[config]]
+name = "worst"
+implementation = { opt = "balanced-3" }
+
+[[config]]
+name = "near"
+implementation = { opt = "timing-1" }
+
+[[config]]
+name = "replicate"
+implementation = { opt = "timing-2" }
