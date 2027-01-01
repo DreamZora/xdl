@@ -14,3 +14,5 @@ JSONL
 - 传 `events` 代替 `sim` 时需给齐时钟电平。切换模式可能重新链接；`engine:"orc"` 的整图机器码看 `edit.fragments.jit`。失败先查 `diagnostic.event` 和已成功的前缀；重复上一成功请求，再用独立预期核对修复。不要把缓存命中当作测试通过。
 
 Rust 调用 `Build::incremental_simulation_plan` 后，可用计划的 `input_signals()` 和 `output_signals()` 按声明顺序取得边界信号。输入索引包含时钟；隐式沿激励仍须省略时钟。探针只加入对应观察计划的输出，不改变普通计划的端口。
+
+默认缓冲回包先给结果字段再给完整轨迹，长轨迹按行分块保存在内存中。需要边执行边读取时显式设置 `stream_trace:true`，先读轨迹数组，再核对其后的成功标志和诊断；不可把已读前缀当作完整交付。

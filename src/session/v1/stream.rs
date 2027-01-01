@@ -102,12 +102,72 @@ impl<W: Write> Write for Array<W> {
     }
 }
 
+// The default V1 protocol publishes fields *before* the trace, so it
+// cannot send rows until the final outcome is known. Keep complete rows
+// in pages rather than doubling and copying a contiguous multi-MiB trace.
+#[derive(Default)]
+pub(super) struct Buffered {
+    pages: Vec<Vec<u8>>,
+    current: Vec<u8>,
+}
+
+impl Buffered {
+    const PAGE: usize = 64 * 1024;
+
+    fn chunks(&self) -> impl Iterator<Item = &[u8]> {
+        self.pages.iter().chain([&self.current]).map(Vec::as_slice)
+    }
+
+    pub fn digest(&self) -> String {
+        let mut prefix = Sha256::new();
+        for bytes in self.chunks() {
+            prefix.update(bytes);
+        }
+        super::bundle::hex(&prefix.finalize())
+    }
+
+    fn emit(mut self, writer: &mut (impl Write + ?Sized)) -> io::Result<()> {
+        if self.current.is_empty() {
+            return Ok(());
+        }
+        // Each full page ends in a newline, which must become a comma.
+        // Only the last page loses its final separator.
+        assert_eq!(self.current.pop(), Some(b'\n'));
+        for mut chunk in self.pages.into_iter().chain([self.current]) {
+            for c in &mut chunk {
+                if *c == b'\n' {
+                    *c = b',';
+                }
+            }
+            writer.write_all(&chunk)?;
+        }
+        Ok(())
+    }
+}
+
+impl Write for Buffered {
+    fn write(&mut self, bytes: &[u8]) -> io::Result<usize> {
+        if !self.current.is_empty() && self.current.len() + bytes.len() > Self::PAGE {
+            self.pages.push(std::mem::replace(
+                &mut self.current,
+                Vec::with_capacity(Self::PAGE.max(bytes.len())),
+            ));
+        }
+        self.current.extend_from_slice(bytes);
+        Ok(bytes.len())
+    }
+
+    fn flush(&mut self) -> io::Result<()> {
+        Ok(())
+    }
+}
+
 // Buffered V1 sends fields first. A trace contains only complete rows already
 // encoded by the CLI, never user-provided JSON. Capture hashes their original
 // newline framing before we join them into the final array.
 struct ReplyFormat {
     depth: usize,
-    trace: Option<Vec<u8>>,
+    trace: Option<Buffered>,
 }
 
 impl serde_json::ser::Formatter for ReplyFormat {
@@ -119,17 +179,9 @@ impl serde_json::ser::Formatter for ReplyFormat {
     fn end_object<W: ?Sized + Write>(&mut self, writer: &mut W) -> io::Result<()> {
         self.depth -= 1;
         if self.depth == 0 {
-            if let Some(mut rows) = self.trace.take() {
+            if let Some(rows) = self.trace.take() {
                 writer.write_all(b",\"trace\":[")?;
-                if !rows.is_empty() {
-                    assert_eq!(rows.pop(), Some(b'\n'));
-                    for c in &mut rows {
-                        if *c == b'\n' {
-                            *c = b',';
-                        }
-                    }
-                    writer.write_all(&rows)?;
-                }
+                rows.emit(writer)?;
                 writer.write_all(b"]")?;
             }
         }
@@ -140,7 +192,7 @@ impl serde_json::ser::Formatter for ReplyFormat {
 pub(super) fn buffered(
     out: &mut impl Write,
     fields: &impl serde::Serialize,
-    trace: Option<Vec<u8>>,
+    trace: Option<Buffered>,
 ) -> io::Result<()> {
     let mut writer = BufWriter::with_capacity(1024, out);
     let format = ReplyFormat { depth: 0, trace };
@@ -158,6 +210,32 @@ pub(super) fn buffered(
 mod tests {
     use super::*;
 
+    fn saved(bytes: &[u8]) -> Buffered {
+        let mut trace = Buffered::default();
+        trace.write_all(bytes).unwrap();
+        trace
+    }
+
+    #[test]
+    fn wide_observation_remains_one_row_across_page_boundaries() {
+        let wide = format!("{{\"x\":{}}}", "7".repeat(2 * Buffered::PAGE + 17));
+        let raw = format!("{{}}\n{wide}\n{{}}\n");
+        let mut rows = Buffered::default();
+        for line in raw.split_inclusive('\n') {
+            rows.write_all(line.as_bytes()).unwrap();
+        }
+        assert_eq!(rows.chunks().count(), 3);
+        assert_eq!(rows.digest(), super::super::bundle::digest(&raw));
+        let mut reply = Vec::new();
+        buffered(&mut reply, &serde_json::json!({"ok": false}), Some(rows)).unwrap();
+        let expected = format!("{{\"ok\":false,\"trace\":[{{}},{wide},{{}}]}}");
+        assert_eq!(reply, expected.as_bytes());
+        assert_eq!(
+            Buffered::default().digest(),
+            super::super::bundle::digest(b"")
+        );
+    }
+
     #[test]
     fn buffered_trace_follows_the_outer_object_and_preserves_encoded_rows() {
         let fields = serde_json::json!({"artifacts":{"text":"{\n}","other":[{}]},"ok":true});
@@ -165,8 +243,8 @@ mod tests {
             b"{\"after\":{\"q\":340282366920938463463374607431768211456}}\n{\"checked\":1}\n";
         for (trace, suffix) in [
             (None, ""),
-            (Some(vec![]), ",\"trace\":[]"),
-            (Some(rows.to_vec()), ",\"trace\":[{\"after\":{\"q\":340282366920938463463374607431768211456}},{\"checked\":1}]"),
+            (Some(Buffered::default()), ",\"trace\":[]"),
+            (Some(saved(rows)), ",\"trace\":[{\"after\":{\"q\":340282366920938463463374607431768211456}},{\"checked\":1}]"),
         ] {
             let mut buf = Vec::new();
             buffered(&mut buf, &fields, trace).unwrap();
@@ -175,7 +253,12 @@ mod tests {
             assert_eq!(buf, expected.as_bytes());
         }
         let mut short = [0; 12];
-        let err = buffered(&mut short.as_mut_slice(), &fields, Some(vec![])).unwrap_err();
+        let err = buffered(
+            &mut short.as_mut_slice(),
+            &fields,
+            Some(Buffered::default()),
+        )
+        .unwrap_err();
         assert_eq!(err.kind(), io::ErrorKind::WriteZero);
     }
 
@@ -185,7 +268,7 @@ mod tests {
             let mut pipe = Vec::new();
             let mut out = io::LineWriter::new(&mut pipe);
             let fields = serde_json::json!({"ok": ok});
-            buffered(&mut out, &fields, Some(b"{}\n".to_vec())).unwrap();
+            buffered(&mut out, &fields, Some(saved(b"{}\n"))).unwrap();
             assert!(out.get_ref().is_empty(), "premature write before newline");
             writeln!(out).unwrap();
             out.flush().unwrap();

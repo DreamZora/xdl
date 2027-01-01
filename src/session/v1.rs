@@ -846,7 +846,7 @@ fn request(
                 artifacts,
                 Expectations::Check,
                 Some(cache),
-                || trace.insert(Vec::with_capacity(256)),
+                || trace.insert(stream::Buffered::default()),
             )
         };
         // A failing capture takes ownership of the exact input text.
@@ -862,7 +862,7 @@ fn request(
             if req.capture {
                 let prefix = match &live {
                     Some(array) => array.prefix.as_ref().map(stream::Prefix::hex),
-                    None => trace.as_deref().map(bundle::digest),
+                    None => trace.as_ref().map(stream::Buffered::digest),
                 };
                 reply["bundle"] =
                     bundle::capture(&req, line, snapshot, &reply["diagnostic"], prefix);
