@@ -1,0 +1,8 @@
+module toggle(in clk: clock, in rst_n: reset, in en: bit @sys, out q: bit @sys) {
+    domain sys = rising(clk) reset async_sync low(rst_n)
+    sync sys {
+        reg stored: bit = 0
+        next stored = en ^ stored
+        drive q = stored
+    }
+}

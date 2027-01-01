@@ -1,0 +1,221 @@
+# Four pads, a pair of active-low set FFs, and one configurable feedback bit.
+schema = 2
+part = "shift"
+package = "four"
+revision = "r1"
+requires = ["register", "logic", "fixed", "routing"]
+bits = 16
+wires = ["c", "button", "request", "zero", "da", "db", "a", "b", "local", "d", "state"]
+resources = ["osc", "key", "switch", "led", "ground", "A", "B", "table", "FF"]
+
+[recipe]
+order = "lsb"
+crc = "x25"
+frames = [{source=[0,2]}]
+
+[modes.oscillator]
+role = "clock"
+output = "pulse"
+
+[modes.read]
+role = "input"
+output = "drive"
+
+[modes.show]
+role = "output"
+input = "sense"
+
+[modes.ground]
+role = "fixed"
+inputs = []
+output = "rail"
+truth = "0"
+
+[modes.set]
+role = "register"
+clock = "sample"
+input = "next"
+output = "state"
+edge = "rising"
+async_reset = {pin="force", active_high=false, value=true}
+
+[modes.clear]
+role = "register"
+clock = "trigger"
+input = "CLK"
+output = "ARST"
+edge = "rising"
+async_reset = {pin="Q", active_high=true, value=false}
+
+[modes.preset]
+role = "register"
+clock = "trigger"
+input = "CLK"
+output = "ARST"
+edge = "rising"
+async_reset = {pin="Q", active_high=true, value=true}
+
+[modes.direct]
+role = "register"
+clock = "trigger"
+input = "CLK"
+output = "ARST"
+edge = "rising"
+async_reset = {pin="Q", active_high=false, value=false}
+
+[modes.plain]
+role = "register"
+clock = "trigger"
+input = "CLK"
+output = "ARST"
+edge = "rising"
+
+[modes.gate]
+role = "logic"
+inputs = ["left", "right"]
+output = "result"
+nodes = [{name="f", op="table", address=["left", "right"], start=0}]
+result = "f"
+
+[[sites]]
+name = "clock"
+mode = "oscillator"
+resources = ["osc"]
+x = 0
+y = 0
+pins = {pulse="c"}
+pad = "1"
+
+[[sites]]
+name = "button"
+mode = "read"
+resources = ["key"]
+x = 0
+y = 1
+pins = {drive="button"}
+pad = "2"
+
+[[sites]]
+name = "switch"
+mode = "read"
+resources = ["switch"]
+x = 0
+y = 2
+pins = {drive="request"}
+pad = "3"
+
+[[sites]]
+name = "lamp"
+mode = "show"
+resources = ["led"]
+x = 2
+y = 2
+pins = {sense="state"}
+pad = "4"
+
+[[sites]]
+name = "low"
+mode = "ground"
+resources = ["ground"]
+x = 1
+y = 0
+pins = {rail="zero"}
+
+[[sites]]
+name = "first"
+mode = "set"
+resources = ["A"]
+x = 1
+y = 1
+pins = {sample="c", next="da", state="a", force="button"}
+writes = [{bit=6, value=true}]
+
+[[sites]]
+name = "second"
+mode = "set"
+resources = ["B"]
+x = 2
+y = 1
+pins = {sample="c", next="db", state="b", force="button"}
+writes = [{bit=7, value=true}]
+
+[[sites]]
+name = "lookup"
+mode = "gate"
+resources = ["table"]
+x = 1
+y = 2
+pins = {left="request", right="state", result="d"}
+base = 8
+
+[[sites]]
+name = "zero_on_reset"
+mode = "clear"
+resources = ["FF"]
+x = 1
+y = 2
+pins = {trigger="c", CLK="d", ARST="state", Q="local"}
+writes = [{bit=12, value=true}, {bit=13, value=false}, {bit=14, value=true}]
+
+[[sites]]
+name = "one_on_reset"
+mode = "preset"
+resources = ["FF"]
+x = 1
+y = 2
+pins = {trigger="c", CLK="d", ARST="state", Q="local"}
+writes = [{bit=12, value=true}, {bit=13, value=true}, {bit=14, value=true}]
+
+[[sites]]
+name = "raw_clear"
+mode = "direct"
+resources = ["FF"]
+x = 1
+y = 2
+pins = {trigger="c", CLK="d", ARST="state", Q="button"}
+writes = [{bit=12, value=true}, {bit=13, value=false}, {bit=14, value=false}]
+
+[[sites]]
+name = "no_reset"
+mode = "plain"
+resources = ["FF"]
+x = 1
+y = 2
+pins = {trigger="c", CLK="d", ARST="state"}
+writes = [{bit=12, value=false}]
+
+[[switches]]
+name = "zero-a"
+from = "zero"
+to = "da"
+writes = [{bit=0, value=true}]
+
+[[switches]]
+name = "zero-b"
+from = "zero"
+to = "db"
+writes = [{bit=1, value=true}]
+
+[[switches]]
+name = "a-b"
+from = "a"
+to = "db"
+writes = [{bit=2, value=true}]
+
+[[switches]]
+name = "b-a"
+from = "b"
+to = "da"
+writes = [{bit=3, value=true}]
+
+[[switches]]
+name = "a-reset"
+from = "a"
+to = "local"
+writes = [{bit=4, value=true}]
+
+[[switches]]
+name = "b-reset"
+from = "b"
+to = "local"
+writes = [{bit=5, value=true}]

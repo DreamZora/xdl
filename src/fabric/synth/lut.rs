@@ -1,7 +1,7 @@
 //! Grow truth tables bottom-up. A cut names the wires at its boundary,
 //! not the expressions that computed them. Register and RAM outputs are
 //! always leaves, so absorption cannot move logic across a clock edge.
-use super::{bus, Cell, Circuit, Net};
+use super::{async_kind, bus, AsyncReset, Cell, Circuit, Net};
 use crate::rtlil::bits::Logic;
 use std::collections::HashMap;
 use std::rc::Rc;
@@ -179,6 +179,21 @@ impl Network {
             name,
             kind: "dff".into(),
             inputs: [("CLK".into(), clk), ("D".into(), d)].into(),
+            outputs: [("Q".into(), q)].into(),
+            params: vec![],
+        });
+    }
+
+    pub fn adff(&mut self, name: String, clk: Net, d: Net, q: Net, reset: AsyncReset, value: bool) {
+        self.cells.push(Cell {
+            name,
+            kind: async_kind(reset.active_high, value).into(),
+            inputs: [
+                ("CLK".into(), clk),
+                ("D".into(), d),
+                ("ARST".into(), reset.pin),
+            ]
+            .into(),
             outputs: [("Q".into(), q)].into(),
             params: vec![],
         });

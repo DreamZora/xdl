@@ -8,7 +8,7 @@ mod memory;
 use super::{Cell, Circuit, Device, Net};
 use crate::ir::{Bin, Design, Edge, Op, ResetMode, Role, Signal, Type};
 use crate::rtlil::bits::{binary, Logic};
-use lut::{Network, LOW};
+use lut::{Network, HIGH, LOW};
 use memory::Bank;
 use std::collections::HashMap;
 
@@ -28,19 +28,67 @@ fn label(signal: &Signal, bit: usize) -> String {
     }
 }
 
+/// Canonical pin contract shared by device declarations and synthesis.
+/// The physical site must match the raw polarity and each bit's reset value.
+pub(super) fn async_kind(active_high: bool, value: bool) -> &'static str {
+    match (active_high, value) {
+        (false, false) => "adff_low_0",
+        (false, true) => "adff_low_1",
+        (true, false) => "adff_high_0",
+        (true, true) => "adff_high_1",
+    }
+}
+
+#[derive(Clone, Copy)]
+struct AsyncReset {
+    pin: Net,
+    active_high: bool,
+}
+
 #[derive(Clone, Copy)]
 struct Clock {
     pin: Net,
+    // Active-high qualification for synchronous D muxes and memory requests.
     reset: Option<Net>,
+    // Drives the real asynchronous control, never a data-path mux.
+    asynchronous: Option<AsyncReset>,
 }
 
 impl Clock {
     fn sample(self, logic: &mut Network, name: String, data: Net, q: Net, init: Net) {
-        let d = match self.reset {
-            Some(reset) => logic.choose(reset, init, data),
-            None => data,
-        };
-        logic.dff(name, self.pin, d, q);
+        if let Some(reset) = self.asynchronous {
+            logic.adff(name, self.pin, data, q, reset, init == HIGH);
+        } else {
+            let d = match self.reset {
+                Some(reset) => logic.choose(reset, init, data),
+                None => data,
+            };
+            logic.dff(name, self.pin, d, q);
+        }
+    }
+
+    // One chain per root domain in the expanded hierarchy. Both stages
+    // assert with the raw input; consumers see the old second Q on edge 2.
+    fn synchronize(&mut self, logic: &mut Network, domain: &str) {
+        let mut data = LOW;
+        for stage in 0..2 {
+            let q = logic.net();
+            self.sample(
+                logic,
+                format!("xumi${domain}$release[{stage}]"),
+                data,
+                q,
+                HIGH,
+            );
+            data = q;
+        }
+        self.asynchronous = Some(AsyncReset {
+            pin: data,
+            active_high: true,
+        });
+        // Writes coincident with external assertion must be inhibited even
+        // before the assertion has propagated through the release flops.
+        self.reset = Some(logic.or(self.reset.expect("async_sync input"), data));
     }
 }
 
@@ -75,6 +123,7 @@ pub fn alternatives(design: &Design, device: &Device) -> Result<Vec<(String, Cir
         Network::new(device.lut_inputs)
     };
     let mut wires = HashMap::new();
+    let mut releases = Vec::new();
     // Bound the actual expanded work, not the width of an individual value.
     let mut budget = 1 << 20;
     let mut charge = |count, line| -> Result<(), String> {
@@ -112,6 +161,7 @@ pub fn alternatives(design: &Design, device: &Device) -> Result<Vec<(String, Cir
             Role::Reg { .. } | Role::SyncLevel { .. } => {
                 wires.insert(s.name.as_str(), logic.word(s.ty.width()));
             }
+            Role::Released if device.schema == 2 => releases.push(s),
             Role::InstanceOutput | Role::Released => {
                 return Err(format!(
                     "{}:{}: unsupported state {}",
@@ -123,27 +173,42 @@ pub fn alternatives(design: &Design, device: &Device) -> Result<Vec<(String, Cir
     }
     let mut clocks = HashMap::new();
     for (key, domain) in &design.domains {
-        if domain.edge != Edge::Rising || domain.mode != ResetMode::Sync {
+        if domain.edge != Edge::Rising || (device.schema != 2 && domain.mode != ResetMode::Sync) {
+            let reason = if device.schema == 2 {
+                "register modes require a rising edge"
+            } else {
+                "fabric dff is rising-edge with synchronous or no reset"
+            };
             return Err(format!(
-                "{}:{}: domain {key} needs {:?} edge, {:?} reset; fabric dff is rising-edge with synchronous or no reset",
+                "{}:{}: domain {key} needs {:?} edge, {:?} reset; {reason}",
                 design.source, domain.at.line, domain.edge, domain.mode
             ));
         }
-        let reset = domain.reset.as_ref().map(|name| {
-            let pin = wires[name.as_str()][0];
-            if domain.active_high {
-                pin
-            } else {
-                logic.invert(pin)
-            }
-        });
-        clocks.insert(
-            key.as_str(),
-            Clock {
-                pin: wires[domain.clock.as_str()][0],
-                reset,
-            },
-        );
+        let raw = domain.reset.as_ref().map(|name| wires[name.as_str()][0]);
+        let mut clock = Clock {
+            pin: wires[domain.clock.as_str()][0],
+            reset: raw.map(|pin| {
+                if domain.active_high {
+                    pin
+                } else {
+                    logic.invert(pin)
+                }
+            }),
+            asynchronous: (domain.mode != ResetMode::Sync).then(|| AsyncReset {
+                pin: raw.expect("checked asynchronous domain"),
+                active_high: domain.active_high,
+            }),
+        };
+        if domain.mode == ResetMode::AsyncSync {
+            charge(2, domain.at.line)?;
+            clock.synchronize(&mut logic, key);
+        }
+        clocks.insert(key.as_str(), clock);
+    }
+    for signal in releases {
+        let clock = clocks[signal.domain.as_deref().expect("checked release domain")];
+        let local = clock.asynchronous.expect("async_sync release");
+        wires.insert(signal.name.as_str(), vec![logic.invert(local.pin)]);
     }
     let mut banks = Vec::new();
     for memory in &design.memories {

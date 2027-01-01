@@ -14,6 +14,14 @@ pub(super) struct Arc {
 }
 
 #[derive(Deserialize, Serialize)]
+#[serde(deny_unknown_fields)]
+pub(super) struct AsyncReset {
+    pin: String,
+    active_high: bool,
+    value: bool,
+}
+
+#[derive(Deserialize, Serialize)]
 #[serde(tag = "role", rename_all = "lowercase", deny_unknown_fields)]
 pub(super) enum Mode {
     Input {
@@ -36,6 +44,8 @@ pub(super) enum Mode {
         clock: String,
         output: String,
         edge: String,
+        #[serde(skip_serializing_if = "Option::is_none")]
+        async_reset: Option<AsyncReset>,
         #[serde(default)]
         arcs: Vec<Arc>,
     },
@@ -94,6 +104,7 @@ impl Mode {
                 clock,
                 output,
                 edge,
+                async_reset,
                 arcs,
             } => {
                 if edge != "rising" {
@@ -104,7 +115,13 @@ impl Mode {
                 ports.insert("CLK".into(), clock.clone());
                 ports.insert("D".into(), input.clone());
                 ports.insert("Q".into(), output.clone());
-                ("dff".into(), arcs)
+                let kind = if let Some(reset) = async_reset {
+                    ports.insert("ARST".into(), reset.pin.clone());
+                    crate::fabric::synth::async_kind(reset.active_high, reset.value)
+                } else {
+                    "dff"
+                };
+                (kind.into(), arcs)
             }
             Self::Logic {
                 inputs,
