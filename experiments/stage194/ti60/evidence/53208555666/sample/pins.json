@@ -1,0 +1,78 @@
+{
+  "part": "sample",
+  "package": "three",
+  "pins": {
+    "clk": "1",
+    "d": "2",
+    "q": "3"
+  },
+  "clock_plan": {
+    "references_hz": {
+      "1": 25000000
+    },
+    "events": {
+      "unit": [
+        {
+          "at_ps": 0,
+          "source": "1",
+          "present": true,
+          "enable": true,
+          "reset": true,
+          "acquired": false,
+          "expect_locked": false,
+          "expect_valid": false
+        },
+        {
+          "at_ps": 10000,
+          "source": "1",
+          "present": true,
+          "enable": true,
+          "reset": false,
+          "acquired": false,
+          "expect_locked": false,
+          "expect_valid": false
+        },
+        {
+          "at_ps": 12010000,
+          "source": "1",
+          "present": true,
+          "enable": true,
+          "reset": false,
+          "acquired": true,
+          "expect_locked": true,
+          "expect_valid": true
+        },
+        {
+          "at_ps": 13000000,
+          "source": "1",
+          "present": false,
+          "enable": true,
+          "reset": false,
+          "acquired": false,
+          "expect_locked": false,
+          "expect_valid": false
+        },
+        {
+          "at_ps": 13100000,
+          "source": "1",
+          "present": true,
+          "enable": true,
+          "reset": false,
+          "acquired": false,
+          "expect_locked": false,
+          "expect_valid": false
+        },
+        {
+          "at_ps": 25100000,
+          "source": "1",
+          "present": true,
+          "enable": true,
+          "reset": false,
+          "acquired": true,
+          "expect_locked": true,
+          "expect_valid": true
+        }
+      ]
+    }
+  }
+}

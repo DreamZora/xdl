@@ -1,0 +1,4 @@
+{"inputs":{"button_n":0,"pll_locked":0},"expect":{"pll_rst_n":0,"run_n":0}}
+{"inputs":{"button_n":1,"pll_locked":0},"expect":{"pll_rst_n":1,"run_n":0}}
+{"inputs":{"button_n":1,"pll_locked":1},"expect":{"pll_rst_n":1,"run_n":1}}
+{"inputs":{"button_n":0,"pll_locked":1},"expect":{"pll_rst_n":0,"run_n":0}}

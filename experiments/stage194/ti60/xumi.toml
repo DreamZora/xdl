@@ -1,0 +1,5 @@
+version = 1
+top = "yadan_blink"
+source = "../eg4/yadan_blink.xum"
+timing = ["core.xumt"]
+params = { CLK_HZ = 25000000, BLINK_HZ = 2 }

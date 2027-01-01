@@ -1,0 +1,14 @@
+// key_n is the combined release from startup.xum. Two ticks per cycle.
+clock clk period 2 high 1 first 1
+driver run { drive key_n=1 }
+phase 2          { drive key_n=0 expect after.led==0 }
+phase 4          { use run on rising(clk) expect after.led==0 }
+phase 12_499_998 { use run on rising(clk) expect after.led==0 }
+phase 2          { use run on rising(clk) expect after.led==1 }
+
+// Asynchronous reset while the clock is stopped high. Resume for a full cycle.
+phase 1          { stop clk drive key_n=0 expect after.led==0 }
+phase 4          { use run on rising(clk) expect after.led==0 }
+phase 12_499_998 { use run on rising(clk) expect after.led==0 }
+phase 12_500_000 { use run on rising(clk) expect after.led==1 }
+phase 2          { use run on rising(clk) expect after.led==0 }

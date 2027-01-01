@@ -1,0 +1,4 @@
+timing for yadan_blink {
+    clock clk = 25MHz
+    require hz(CLK_HZ) == frequency(clk)
+}

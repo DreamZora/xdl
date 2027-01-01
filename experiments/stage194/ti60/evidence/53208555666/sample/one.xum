@@ -1,0 +1,13 @@
+module one(in clk: clock, in d: bit @pipe, out q: bit @pipe) {
+    timing {
+        clock clk = 25MHz
+        input d relative rising(clk) min 50ps max 100ps
+        output q relative falling(clk) min -25ps max 100ps
+    }
+    domain pipe = rising(clk) reset none
+    sync pipe {
+        reg sampled: bit
+        next sampled = d
+        drive q = sampled
+    }
+}

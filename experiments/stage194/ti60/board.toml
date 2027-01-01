@@ -1,0 +1,28 @@
+# Board wiring for the external comparison, not a device package.
+part = "Ti60F225C4"
+package = "FBGA225"
+phase = "user"
+j9 = "5-6"
+vccio_mv = { BANK1B = 1800, BANK3B = 1200 }
+
+[reference]
+pin = "B2"
+pll = "PLL_TL0"
+source = "REFCLK0"
+hz = 25000000
+
+[pll]
+clk = "CLKOUT0"
+hz = 25000000
+pll_locked = "LOCKED"
+pll_rst_n = "RSTN"
+
+[button_n]
+pin = "K13"
+active = 0
+pull = "up"
+
+[led]
+active = 1
+D16 = "K14"
+D17 = "J14"
