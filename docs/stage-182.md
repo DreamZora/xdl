@@ -154,6 +154,8 @@ N5 实际执行 66,309 拍。末字等待 7 拍，第 66,034 拍完成最后一�
 
 [标准验收 53150152265](https://github.com/DreamZora/xumi/actions/runs/53150152265)通过。抽取本次涉及的[普通构建 49 条记录](../experiments/stage182/evidence/53150152265-1/164587291822.txt)，覆盖三层生成、形参与实参位置、接口两个方向、静态展开预算、约束、层次参数化、RTL 映射和增量仿真。[LLVM ORC 六条增量回归](../experiments/stage182/evidence/53150152265-1/164587291460.txt)另核旧计划独立状态、未知位和碰撞重试。两组均针对[同一源码修订](../experiments/stage182/evidence/53150152265-1/revision.txt)。
 
+[系统复验 53150259963](https://github.com/DreamZora/xumi/actions/runs/53150259963)在同一修订的隔离程序包中完成。[普通构建](../experiments/stage182/evidence/53150259963-1/182-default.json)与[静态 ORC](../experiments/stage182/evidence/53150259963-1/182-static.json)分别与 `0a03c1d6` 的五组系统报告逐字节一致，包含改参及映射、反馈交付、千实例、三钟遥测和 N5 最终写入、读回、故障与恢复。这里是冻结后的开发版复测，不替代独立保留题。
+
 [计时 53150255262](https://github.com/DreamZora/xumi/actions/runs/53150255262)复用原始输入、两份基线副本和完整检查。逐次样本与 P95 见[普通版](../experiments/stage182/evidence/53150255262-1/182-default.json)和[静态版](../experiments/stage182/evidence/53150255262-1/182-static-orc.json)。以下均为同机 P50，毫秒；前、后分别为两窗。普通构建和静态构建使用不同运行器。
 
 | 1,024 实例操作 | 普通版：基线 → 候选 | 静态版解释器：基线 → 候选 | 静态版 ORC：基线 → 候选 |
