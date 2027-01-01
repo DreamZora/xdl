@@ -123,13 +123,15 @@ fn match_pin<'a>(d: &'a Design, tail: &str) -> Option<(&'a Signal, usize)> {
         .filter(|pin| !matches!(pin.role, Role::InstanceOutput))
         .filter_map(|pin| {
             let generated = logical(&pin.name);
-            [spelling(d, pin), pin.name.as_str(), generated.as_ref()]
-                .into_iter()
-                .find(|name| {
-                    tail.strip_prefix(*name)
-                        .is_some_and(|s| s.is_empty() || s.starts_with(['.', '[']))
-                })
-                .map(|name| (pin, name.len()))
+            for name in [spelling(d, pin), pin.name.as_str(), generated.as_ref()] {
+                if tail
+                    .strip_prefix(name)
+                    .is_some_and(|s| s.is_empty() || s.starts_with(['.', '[']))
+                {
+                    return Some((pin, name.len()));
+                }
+            }
+            None
         })
         .max_by_key(|(_, len)| *len)
 }
