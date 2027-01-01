@@ -1,6 +1,7 @@
 //! Resolve an external diagnostic using only verified emitter coordinates.
 //! Keep objects separate from instance paths: the same file location may
 //! describe many instances of the same specialization.
+use super::select::logical;
 use crate::{read_source, verify_rtl, DesignArgs};
 use serde_json::{json, Value};
 use std::process::ExitCode;
@@ -11,6 +12,7 @@ const HELP: &str =
        --map MAP.json --target sv|v|rtlil|gates --rtl FILE --line N [--column N]
        [--instance TOP.PATH] [--no-source-comments] [--sim-rtl]
 Lines and byte columns start at one. RTLIL records only lines, not columns.
+--instance accepts source indices such as Top.u[1] or the exact mapped name.
 A successful query may be unmapped, ambiguous or require an instance path.";
 
 struct Query {
@@ -95,19 +97,34 @@ pub(super) fn run(mut args: impl Iterator<Item = String>) -> Result<ExitCode, St
 
 // Walk the authoritative hierarchy even if the optional path index exceeded
 // its budget. Never expand an unbounded instance tree just for a query.
-fn resolve<'a>(map: &'a Value, path: &str) -> Result<&'a str, String> {
+fn resolve<'a>(map: &'a Value, path: &str) -> Result<(&'a str, String), String> {
     let mut names = path.split('.');
     let mut symbol = map["top"].as_str().expect("verified map");
     let invalid = || format!("E_INSTANCE: unknown instance {path}");
     if names.next() != Some(symbol) {
         return Err(invalid());
     }
+    let mut actual = symbol.to_owned();
     for name in names {
-        symbol = map["definitions"][symbol]["instances"][name]["definition"]
-            .as_str()
-            .ok_or_else(invalid)?;
+        let calls = &map["definitions"][symbol]["instances"];
+        // Match source coordinates against actual bindings, not guesses
+        // about the number or ordering of generated instances.
+        let binding = if name.contains('[') {
+            calls
+                .as_object()
+                .expect("verified instances")
+                .keys()
+                .find(|s| logical(s) == name)
+                .ok_or_else(invalid)?
+                .as_str()
+        } else {
+            name
+        };
+        symbol = calls[binding]["definition"].as_str().ok_or_else(invalid)?;
+        actual.push('.');
+        actual.push_str(binding);
     }
-    Ok(symbol)
+    Ok((symbol, actual))
 }
 
 impl Query {
@@ -141,11 +158,11 @@ impl Query {
         if matches.is_empty() {
             return Ok(report);
         }
-        let paths = if let Some(path) = self.instance.as_deref() {
-            if selected != Some(symbol) {
+        let paths = if let Some((definition, path)) = &selected {
+            if *definition != symbol {
                 return Err(format!("E_INSTANCE: {path} does not instantiate {symbol}"));
             }
-            Some(vec![path])
+            Some(vec![path.as_str()])
         } else if map["top"] == symbol {
             Some(vec![symbol])
         } else {
