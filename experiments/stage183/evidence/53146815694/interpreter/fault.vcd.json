@@ -1,0 +1,286 @@
+{
+  "axis": {
+    "after": "2*(row-1)+1",
+    "before": "2*(row-1)",
+    "before_from": 1,
+    "unit": "logical"
+  },
+  "config": null,
+  "design": {
+    "extensions": null,
+    "images": {},
+    "libraries": {},
+    "params": {
+      "NET": true
+    },
+    "sources": {
+      "../../stdlib/std/stream.xum": "371434c7656cbd36adef29aa05c2e3708c03b0c23e2ee8c8ccd88c15ebf2e46b",
+      "../../stdlib/std/stream/arbitrate.xum": "5bbb5ae1fe6f22156a611a2ceb0d59d94d7867c00c05e267dc3a2d7d11789733",
+      "../../stdlib/std/stream/broadcast.xum": "038b88e4cb22315b43cd33c1c4535ed7b65314138f2e1993de17cc5ff94b46ab",
+      "../../stdlib/std/stream/crossing.xum": "f88fa676e09d1d8d3e5254567a9266aa3afdd7355bbb0f8d0017501dbee87d6e",
+      "../../stdlib/std/stream/cut.xum": "e0c8099a478f880b3566d61a080fca6e28ff56e7a272654fa99772f10153815f",
+      "../../stdlib/std/stream/cut_stage.xum": "763e446f19283851a422dc2dcf183077dee4c4d80e9df555d5d1cb4c5c549552",
+      "../../stdlib/std/stream/fifo.xum": "bd4938db9ee52fe3aaea5308452ebd9a338cfc0ddba96d39d22bb0a8dfd9e3d3",
+      "../../stdlib/std/stream/fifo_cell.xum": "365d58fe3a911afafb3ece39085172d032b498716b3a58e48b39a6dcce1e46b8",
+      "../../stdlib/std/stream/gather.xum": "c3a805461098469fa88108bc0ff4ec42e276fd5b55261de3e6d54724877b20be",
+      "../../stdlib/std/stream/group_arbiter.xum": "6f34a091c8bf33b1527b45fc77562829fd82dbe4aa14d80dbbd6fe97d799b1c0",
+      "../../stdlib/std/stream/join_many.xum": "f94c5e18d1eefa19d6f0e5fcb16af994431941c4810ba99e2ea7a1503c254f7c",
+      "../../stdlib/std/stream/merge.xum": "3a703f9087119a01b23669df7e1012cd270d66990cff8428d6582c18ab6b98e9",
+      "../../stdlib/std/stream/pipeline.xum": "9e5cab2633230f2093581eddd4675f7bc056440515e0d12db44292064047d710",
+      "../../stdlib/std/stream/ram_fifo.xum": "46279ecc24f111cdc7f70a6803d25da44ef6df84d364c7170d5e075dc5aef536",
+      "../../stdlib/std/stream/reorder.xum": "b9f92fdc86bcf541f9f261fc6115447a3ffdf3b2a6e82c7f2b7977172ad426df",
+      "../../stdlib/std/stream/repack.xum": "dc954126af4544440ea15d55fa6b04ee85baf244747ab2a91c7905877a5d80f1",
+      "../../stdlib/std/stream/route.xum": "e2a6d632e393f4d476b66db6f5ce2d031320fb9cc4b443641dd6bf947ead24bc",
+      "../../stdlib/std/stream/scatter.xum": "ac32e2b97e929a2337cf8b410e3b07f0d5368dc3cd47e82f7360899830d93064",
+      "../../stdlib/std/stream/slot.xum": "1116232b7d745e6727ce0c7f5cc860c93cb08e684336689836cfacdf1d5994f4",
+      "../../stdlib/std/stream/stage.xum": "e1428c549acefc31350d3d0bcd57bd74b7e33d29a2f4d63eaf175b611e010839",
+      "../stage179/lib/local/handoff.xum": "d2662bc1786bf43a5a67c377b0f15d17e93ce8eb1626a36e0c82c21afb3ab55c",
+      "../stage179/lib/local/mailbox.xum": "544ff26aa4f55b09a584187ab9c4eaa0b8b2e8228f5f0893d17067d5a52dd555",
+      "audit.xum": "fc2203c9f4d3bb0efd43507b6d47b34dbe043525278473a28ce07593655c67cb",
+      "dispatch.xum": "f4b683d51de7b51ecc70b9d0173385905d1d2a11f6ea53cef721f3795a4be1d9",
+      "hand/conveyor.xum": "8114b9fb70264deddd29c4bb0d1be470a4ebe2e5199dffe6135a393706bc5ab9",
+      "receiver/peak_fold.xum": "0088342707ad82555685d51f46c192b50bce9521f8b7b13555355d32b2688270",
+      "receiver/peak_port.xum": "605d78d3762b94f8199c1d426c8532edd760f661f08e9dea02991db471215b4d",
+      "sorter.xum": "374f13188091109e29ba7ed16f9d67fe3a489ad791b3f32c7a4c6378fe4cc7e7",
+      "weigh.xum": "13405ae8926f900e352a1d09c1a66081bb439903621cb6983cafe6720291fba6"
+    },
+    "timing": [
+      [
+        "periods.xumt",
+        "a103c7c23ca49683a030338ac98c2ffd69218f709946e11b6881d4f4a251fb8b"
+      ]
+    ],
+    "version": "0.1.0-alpha.1"
+  },
+  "engine": "interpreter",
+  "failure": {
+    "actual": 58,
+    "expected": 52,
+    "index": 12,
+    "inputs": {
+      "belt_clk": 1,
+      "belt_rst": 0,
+      "gate_clk": 1,
+      "gate_rst": 0,
+      "last": 0,
+      "mass_a": 0,
+      "mass_b": 0,
+      "tag_a": 0,
+      "tag_b": 0,
+      "take": 1,
+      "tare_a": 0,
+      "tare_b": 0,
+      "valid": 0
+    },
+    "kind": "event",
+    "phase": "after",
+    "signal": "amount"
+  },
+  "format": "xumi-wave-index-v1",
+  "mode": "events",
+  "on_failure": true,
+  "plan": null,
+  "signals": [
+    {
+      "definition": "sorter",
+      "domain": null,
+      "id": "v0",
+      "instance": "sorter",
+      "lsb": 0,
+      "msb": 0,
+      "path": "sorter.belt_clk",
+      "signal": "sorter.belt_clk",
+      "source": {
+        "column": 8,
+        "end_column": 16,
+        "file": "sorter.xum",
+        "line": 3
+      },
+      "width": 1
+    },
+    {
+      "definition": "sorter",
+      "domain": null,
+      "id": "v1",
+      "instance": "sorter",
+      "lsb": 0,
+      "msb": 0,
+      "path": "sorter.gate_clk",
+      "signal": "sorter.gate_clk",
+      "source": {
+        "column": 28,
+        "end_column": 36,
+        "file": "sorter.xum",
+        "line": 3
+      },
+      "width": 1
+    },
+    {
+      "definition": "sorter",
+      "domain": "belt",
+      "id": "v2",
+      "instance": "sorter",
+      "lsb": 0,
+      "msb": 7,
+      "path": "sorter.mass_a",
+      "signal": "sorter.mass_a",
+      "source": {
+        "column": 8,
+        "end_column": 14,
+        "file": "sorter.xum",
+        "line": 6
+      },
+      "width": 8
+    },
+    {
+      "definition": "sorter",
+      "domain": "belt",
+      "id": "v3",
+      "instance": "sorter",
+      "lsb": 0,
+      "msb": 7,
+      "path": "sorter.mass_b",
+      "signal": "sorter.mass_b",
+      "source": {
+        "column": 34,
+        "end_column": 40,
+        "file": "sorter.xum",
+        "line": 6
+      },
+      "width": 8
+    },
+    {
+      "definition": "sorter",
+      "domain": "belt",
+      "id": "v4",
+      "instance": "sorter",
+      "lsb": 0,
+      "msb": 7,
+      "path": "sorter.tare_a",
+      "signal": "sorter.tare_a",
+      "source": {
+        "column": 8,
+        "end_column": 14,
+        "file": "sorter.xum",
+        "line": 7
+      },
+      "width": 8
+    },
+    {
+      "definition": "sorter",
+      "domain": "belt",
+      "id": "v5",
+      "instance": "sorter",
+      "lsb": 0,
+      "msb": 7,
+      "path": "sorter.tare_b",
+      "signal": "sorter.tare_b",
+      "source": {
+        "column": 34,
+        "end_column": 40,
+        "file": "sorter.xum",
+        "line": 7
+      },
+      "width": 8
+    },
+    {
+      "definition": "sorter",
+      "domain": "gate",
+      "id": "v6",
+      "instance": "sorter",
+      "lsb": 0,
+      "msb": 0,
+      "path": "sorter.active",
+      "signal": "sorter.active",
+      "source": {
+        "column": 9,
+        "end_column": 15,
+        "file": "sorter.xum",
+        "line": 10
+      },
+      "width": 1
+    },
+    {
+      "definition": "sorter",
+      "domain": "gate",
+      "id": "v7",
+      "instance": "sorter",
+      "lsb": 0,
+      "msb": 3,
+      "path": "sorter.ticket",
+      "signal": "sorter.ticket",
+      "source": {
+        "column": 9,
+        "end_column": 15,
+        "file": "sorter.xum",
+        "line": 11
+      },
+      "width": 4
+    },
+    {
+      "definition": "sorter",
+      "domain": "gate",
+      "id": "v8",
+      "instance": "sorter",
+      "lsb": 0,
+      "msb": 7,
+      "path": "sorter.amount",
+      "signal": "sorter.amount",
+      "source": {
+        "column": 36,
+        "end_column": 42,
+        "file": "sorter.xum",
+        "line": 11
+      },
+      "width": 8
+    },
+    {
+      "definition": "weigh$NET$true",
+      "domain": "belt",
+      "id": "v9",
+      "instance": "sorter.decks.scale_a",
+      "lsb": 0,
+      "msb": 7,
+      "path": "sorter.decks.scale_a.parcel.charge[7:0]",
+      "signal": "sorter.decks.scale_a.parcel",
+      "source": {
+        "column": 65,
+        "end_column": 71,
+        "file": "weigh.xum",
+        "line": 3
+      },
+      "width": 8
+    },
+    {
+      "definition": "weigh$NET$true",
+      "domain": "belt",
+      "id": "v10",
+      "instance": "sorter.decks.scale_b",
+      "lsb": 0,
+      "msb": 7,
+      "path": "sorter.decks.scale_b.parcel.charge[7:0]",
+      "signal": "sorter.decks.scale_b.parcel",
+      "source": {
+        "column": 65,
+        "end_column": 71,
+        "file": "weigh.xum",
+        "line": 3
+      },
+      "width": 8
+    }
+  ],
+  "stimulus": {
+    "file": "net.jsonl",
+    "sha256": "f12a054efec8425f33294f28d568fae1b9bc1626fd7197c06cadaa347e9e2379"
+  },
+  "top": "sorter",
+  "window": {
+    "bytes": 1221,
+    "first": 1,
+    "first_tick": 0,
+    "last": 12,
+    "last_tick": 23,
+    "phases": 24,
+    "sha256": "76e371c4994ed6946b9f8d565d3ff0c1228582f29c2b8b98a7b47e13d9d20c91"
+  }
+}

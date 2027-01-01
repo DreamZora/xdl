@@ -1,0 +1,104 @@
+$comment Xumi logical phase ticks; see companion index $end
+$scope module sorter $end
+$var wire 1 v0 belt_clk $end
+$var wire 1 v1 gate_clk $end
+$var wire 8 v2 mass_a [7:0] $end
+$var wire 8 v3 mass_b [7:0] $end
+$var wire 8 v4 tare_a [7:0] $end
+$var wire 8 v5 tare_b [7:0] $end
+$var wire 1 v6 active $end
+$var wire 4 v7 ticket [3:0] $end
+$var wire 8 v8 amount [7:0] $end
+$scope module decks $end
+$scope module scale_a $end
+$var wire 8 v9 \parcel.charge[7:0] [7:0] $end
+$upscope $end
+$scope module scale_b $end
+$var wire 8 v10 \parcel.charge[7:0] [7:0] $end
+$upscope $end
+$upscope $end
+$upscope $end
+$enddefinitions $end
+#0
+0v0
+0v1
+b00000000 v2
+b00000000 v3
+b00000000 v4
+b00000000 v5
+xv6
+bxxxx v7
+bxxxxxxxx v8
+b00000000 v9
+b00000000 v10
+#1
+#2
+1v0
+1v1
+#3
+0v6
+b0000 v7
+b00000000 v8
+#4
+0v0
+0v1
+b00111101 v2
+b00000011 v3
+b00001001 v4
+b00000011 v5
+b00111010 v9
+#5
+#6
+1v0
+1v1
+#7
+#8
+0v0
+0v1
+b00000000 v2
+b00000000 v4
+b00000000 v9
+b00000011 v10
+#9
+#10
+1v0
+1v1
+#11
+#12
+0v0
+0v1
+b11111111 v2
+b01111001 v4
+b11111100 v9
+b00000000 v10
+#13
+#14
+1v0
+1v1
+#15
+#16
+0v0
+0v1
+b00000000 v2
+b00000000 v4
+b00000000 v9
+b00000011 v10
+#17
+#18
+1v0
+1v1
+#19
+#20
+0v0
+0v1
+b00000000 v3
+b00000000 v5
+b00000000 v10
+#21
+#22
+1v0
+1v1
+#23
+1v6
+b0001 v7
+b00111010 v8

@@ -1,0 +1,1451 @@
+{
+  "engine": "orc",
+  "failures": [],
+  "checks": {
+    "witness": {
+      "engine": "orc",
+      "first": {
+        "event": 12,
+        "phase": "after",
+        "signal": "amount",
+        "expected": 52,
+        "actual": 58
+      },
+      "bundle": "fault.json",
+      "sources": [
+        "../../stdlib/std/stream.xum",
+        "../../stdlib/std/stream/arbitrate.xum",
+        "../../stdlib/std/stream/broadcast.xum",
+        "../../stdlib/std/stream/crossing.xum",
+        "../../stdlib/std/stream/cut.xum",
+        "../../stdlib/std/stream/cut_stage.xum",
+        "../../stdlib/std/stream/fifo.xum",
+        "../../stdlib/std/stream/fifo_cell.xum",
+        "../../stdlib/std/stream/gather.xum",
+        "../../stdlib/std/stream/group_arbiter.xum",
+        "../../stdlib/std/stream/join_many.xum",
+        "../../stdlib/std/stream/merge.xum",
+        "../../stdlib/std/stream/pipeline.xum",
+        "../../stdlib/std/stream/ram_fifo.xum",
+        "../../stdlib/std/stream/reorder.xum",
+        "../../stdlib/std/stream/repack.xum",
+        "../../stdlib/std/stream/route.xum",
+        "../../stdlib/std/stream/scatter.xum",
+        "../../stdlib/std/stream/slot.xum",
+        "../../stdlib/std/stream/stage.xum",
+        "../stage179/lib/local/handoff.xum",
+        "../stage179/lib/local/mailbox.xum",
+        "audit.xum",
+        "dispatch.xum",
+        "hand/conveyor.xum",
+        "net.jsonl",
+        "periods.xumt",
+        "receiver/peak_fold.xum",
+        "receiver/peak_port.xum",
+        "sorter.xum",
+        "weigh.xum"
+      ],
+      "replay": [
+        "live",
+        "isolated"
+      ],
+      "recovered": 376,
+      "stale": [
+        "source",
+        "instance_index",
+        "vcd",
+        "repaired_trigger"
+      ],
+      "wave": {
+        "engine": "interpreter",
+        "probes": [
+          "sorter.belt_clk",
+          "sorter.gate_clk",
+          "sorter.mass_a",
+          "sorter.mass_b",
+          "sorter.tare_a",
+          "sorter.tare_b",
+          "sorter.active",
+          "sorter.ticket",
+          "sorter.amount",
+          "sorter.decks.scale_a.parcel.charge[7:0]",
+          "sorter.decks.scale_b.parcel.charge[7:0]"
+        ],
+        "fault": {
+          "first": 1,
+          "last": 12,
+          "phases": 24,
+          "charge_a_at_4": 58,
+          "charge_b_at_8": 3,
+          "gate_at_22_23": [
+            0,
+            58
+          ]
+        },
+        "repaired": {
+          "first": 3,
+          "last": 12,
+          "phases": 20,
+          "charge_a_at_4": 52,
+          "charge_b_at_8": 0,
+          "gate_at_22_23": [
+            0,
+            52
+          ]
+        }
+      }
+    },
+    "physical_fixture": {
+      "checked": 34,
+      "engine": "orc",
+      "samples": 34,
+      "status": "ok"
+    },
+    "receiver": {
+      "checked_before": 15,
+      "untriggered_prefix": 2,
+      "samples": 19,
+      "groups": 6,
+      "bad_after": 3,
+      "bad_before": 4,
+      "rejected_zero": [
+        "XUMI_INVALID_PARAMETER_L1_C18",
+        "XUMI_INVALID_WIDTH_L8_C14"
+      ],
+      "hardware": {
+        "5": {
+          "v": {
+            "flops": 11,
+            "combinational": 42,
+            "depth": 13
+          },
+          "sv": {
+            "flops": 11,
+            "combinational": 42,
+            "depth": 13
+          },
+          "rtlil": {
+            "flops": 11,
+            "combinational": 42,
+            "depth": 13
+          },
+          "gates": {
+            "flops": 11,
+            "combinational": 26,
+            "depth": 7
+          },
+          "symbolic": {
+            "flops": 11,
+            "combinational": 42,
+            "depth": 13
+          }
+        },
+        "8": {
+          "v": {
+            "flops": 17,
+            "combinational": 66,
+            "depth": 13
+          },
+          "sv": {
+            "flops": 17,
+            "combinational": 66,
+            "depth": 13
+          },
+          "rtlil": {
+            "flops": 17,
+            "combinational": 66,
+            "depth": 13
+          },
+          "gates": {
+            "flops": 17,
+            "combinational": 41,
+            "depth": 7
+          },
+          "symbolic": {
+            "flops": 17,
+            "combinational": 66,
+            "depth": 13
+          }
+        },
+        "11": {
+          "v": {
+            "flops": 23,
+            "combinational": 90,
+            "depth": 17
+          },
+          "sv": {
+            "flops": 23,
+            "combinational": 90,
+            "depth": 17
+          },
+          "rtlil": {
+            "flops": 23,
+            "combinational": 90,
+            "depth": 17
+          },
+          "gates": {
+            "flops": 23,
+            "combinational": 56,
+            "depth": 8
+          },
+          "symbolic": {
+            "flops": 23,
+            "combinational": 90,
+            "depth": 17
+          }
+        }
+      }
+    },
+    "extension": {
+      "original": {
+        "events": 468,
+        "delivered": [
+          [
+            1,
+            2,
+            9
+          ],
+          [
+            1,
+            2,
+            7,
+            3,
+            8,
+            9,
+            4,
+            5,
+            6,
+            10
+          ]
+        ],
+        "cancelled": [
+          3,
+          4,
+          5
+        ],
+        "occupied": 3,
+        "held_edges": 15,
+        "peaks": [
+          7,
+          140,
+          19,
+          241,
+          222,
+          220
+        ],
+        "publications": [
+          170,
+          200,
+          230,
+          308,
+          398,
+          458
+        ],
+        "receipts": [
+          176,
+          206,
+          236,
+          314,
+          404,
+          460
+        ]
+      },
+      "missing_extension": {
+        "event": 12,
+        "phase": "after",
+        "signal": "amount",
+        "expected": 52,
+        "actual": 61
+      },
+      "crossed": {
+        "event": 12,
+        "phase": "after",
+        "signal": "amount",
+        "expected": 52,
+        "actual": 58
+      },
+      "restored": {
+        "gross": {
+          "events": 468,
+          "delivered": [
+            [
+              1,
+              2,
+              9
+            ],
+            [
+              1,
+              2,
+              7,
+              3,
+              8,
+              9,
+              4,
+              5,
+              6,
+              10
+            ]
+          ],
+          "cancelled": [
+            3,
+            4,
+            5
+          ],
+          "occupied": 3,
+          "held_edges": 15,
+          "peaks": [
+            7,
+            140,
+            19,
+            241,
+            222,
+            220
+          ],
+          "publications": [
+            170,
+            200,
+            230,
+            308,
+            398,
+            458
+          ],
+          "receipts": [
+            176,
+            206,
+            236,
+            314,
+            404,
+            460
+          ]
+        },
+        "net": {
+          "events": 376,
+          "delivered": [
+            [
+              1,
+              2,
+              9
+            ],
+            [
+              1,
+              2,
+              7,
+              3,
+              8,
+              9,
+              4,
+              5,
+              6,
+              10
+            ]
+          ],
+          "cancelled": [
+            3,
+            4,
+            5
+          ],
+          "occupied": 3,
+          "held_edges": 15,
+          "peaks": [
+            3,
+            136,
+            0,
+            188,
+            211,
+            129
+          ],
+          "publications": [
+            152,
+            178,
+            202,
+            258,
+            330,
+            366
+          ],
+          "receipts": [
+            154,
+            180,
+            204,
+            260,
+            332,
+            368
+          ]
+        }
+      }
+    },
+    "context": {
+      "contexts": {
+        "gross": {
+          "snapshot": "0d6319490851104562820b05836830cfd416b0a34b0f2f4249164f578192050e",
+          "bytes": 12703,
+          "parameters": {
+            "NET": false
+          },
+          "impact": {
+            "basis": "static_memory_incomplete",
+            "instance_outputs": [],
+            "shared_outputs": [],
+            "shared_signals": [
+              "sorter.decks.scale_a.tare",
+              "sorter.decks.scale_b.tare"
+            ],
+            "signal": "sorter.decks.scale_a.tare"
+          }
+        },
+        "net": {
+          "snapshot": "7aaf5c36ee81ea7a20a92700e093390be21aba674986bb31cf67803005c6bdcd",
+          "bytes": 12703,
+          "parameters": {
+            "NET": true
+          },
+          "impact": {
+            "basis": "static_memory_incomplete",
+            "instance_outputs": [],
+            "shared_outputs": [],
+            "shared_signals": [
+              "sorter.decks.scale_a.tare",
+              "sorter.decks.scale_b.tare"
+            ],
+            "signal": "sorter.decks.scale_a.tare"
+          }
+        }
+      },
+      "first": {
+        "actual": 58,
+        "bits": "0xe",
+        "expected": 52,
+        "index": 12,
+        "inputs": {
+          "belt_clk": 1,
+          "belt_rst": 0,
+          "gate_clk": 1,
+          "gate_rst": 0,
+          "last": 0,
+          "mass_a": 0,
+          "mass_b": 0,
+          "tag_a": 0,
+          "tag_b": 0,
+          "take": 1,
+          "tare_a": 0,
+          "tare_b": 0,
+          "valid": 0
+        },
+        "kind": "event",
+        "phase": "after",
+        "signal": "amount",
+        "test": "shipments"
+      },
+      "origin": {
+        "code": "E_WIRING",
+        "message": "sorter.decks.scale_a.tare declared at /work/experiments/stage183/weigh.xum:3:46-50, expression at /work/experiments/stage183/dispatch.xum:18:79-85: expected sorter.decks.tare_a (/work/experiments/stage183/dispatch.xum:7:8-14), got sorter.decks.tare_b (/work/experiments/stage183/dispatch.xum:7:34-40)"
+      },
+      "bad_name": "E_NAME",
+      "restored": {
+        "checked": 376,
+        "mode": "events",
+        "samples": 376,
+        "source": "previews/../net.jsonl",
+        "status": "passed"
+      }
+    },
+    "incremental": {
+      "base": {
+        "events": 376,
+        "plan": "compiled",
+        "fragments": {
+          "compiled": [
+            "audit",
+            "conveyor",
+            "dispatch$NET$true",
+            "local$handoff$$mailbox$T$Beat$5564192e7a53c0be",
+            "peak_fold$W$8",
+            "peak_port$W$8",
+            "sorter",
+            "std$stream$$group_arbiter$N$2$T$Parcel$dabbc546f28a1c96",
+            "std$stream$$ram_fifo$D$2$EMPTY$1$FULL$1$T$Beat$5564192e7a53c0be",
+            "weigh$NET$true"
+          ],
+          "reused": [],
+          "instances": {
+            "audit": 1,
+            "conveyor": 1,
+            "dispatch$NET$true": 1,
+            "local$handoff$$mailbox$T$Beat$5564192e7a53c0be": 1,
+            "peak_fold$W$8": 1,
+            "peak_port$W$8": 1,
+            "sorter": 1,
+            "std$stream$$group_arbiter$N$2$T$Parcel$dabbc546f28a1c96": 1,
+            "std$stream$$ram_fifo$D$2$EMPTY$1$FULL$1$T$Beat$5564192e7a53c0be": 1,
+            "weigh$NET$true": 2
+          },
+          "linked": true,
+          "reason": "cold",
+          "jit": "compiled"
+        },
+        "last_count": 6
+      },
+      "inputs": {
+        "events": 378,
+        "plan": "current",
+        "fragments": {
+          "compiled": [],
+          "reused": [
+            "weigh$NET$true",
+            "std$stream$$group_arbiter$N$2$T$Parcel$dabbc546f28a1c96",
+            "std$stream$$ram_fifo$D$2$EMPTY$1$FULL$1$T$Beat$5564192e7a53c0be",
+            "local$handoff$$mailbox$T$Beat$5564192e7a53c0be",
+            "conveyor",
+            "dispatch$NET$true",
+            "peak_fold$W$8",
+            "peak_port$W$8",
+            "audit",
+            "sorter"
+          ],
+          "instances": {
+            "audit": 1,
+            "conveyor": 1,
+            "dispatch$NET$true": 1,
+            "local$handoff$$mailbox$T$Beat$5564192e7a53c0be": 1,
+            "peak_fold$W$8": 1,
+            "peak_port$W$8": 1,
+            "sorter": 1,
+            "std$stream$$group_arbiter$N$2$T$Parcel$dabbc546f28a1c96": 1,
+            "std$stream$$ram_fifo$D$2$EMPTY$1$FULL$1$T$Beat$5564192e7a53c0be": 1,
+            "weigh$NET$true": 2
+          },
+          "linked": false,
+          "reason": "whole_plan",
+          "jit": "reused"
+        },
+        "last_count": 6
+      },
+      "leaf": {
+        "events": 376,
+        "plan": "compiled",
+        "fragments": {
+          "compiled": [
+            "audit",
+            "sorter"
+          ],
+          "reused": [
+            "conveyor",
+            "dispatch$NET$true",
+            "local$handoff$$mailbox$T$Beat$5564192e7a53c0be",
+            "peak_fold$W$8",
+            "peak_port$W$8",
+            "std$stream$$group_arbiter$N$2$T$Parcel$dabbc546f28a1c96",
+            "std$stream$$ram_fifo$D$2$EMPTY$1$FULL$1$T$Beat$5564192e7a53c0be",
+            "weigh$NET$true"
+          ],
+          "instances": {
+            "audit": 1,
+            "conveyor": 1,
+            "dispatch$NET$true": 1,
+            "local$handoff$$mailbox$T$Beat$5564192e7a53c0be": 1,
+            "peak_fold$W$8": 1,
+            "peak_port$W$8": 1,
+            "sorter": 1,
+            "std$stream$$group_arbiter$N$2$T$Parcel$dabbc546f28a1c96": 1,
+            "std$stream$$ram_fifo$D$2$EMPTY$1$FULL$1$T$Beat$5564192e7a53c0be": 1,
+            "weigh$NET$true": 2
+          },
+          "linked": true,
+          "reason": "source",
+          "jit": "compiled"
+        },
+        "last_count": 2
+      },
+      "fault": {
+        "actual": 3,
+        "expected": 1,
+        "index": 36,
+        "inputs": {
+          "belt_clk": 1,
+          "belt_rst": 0,
+          "gate_clk": 1,
+          "gate_rst": 0,
+          "last": 0,
+          "mass_a": 0,
+          "mass_b": 0,
+          "tag_a": 0,
+          "tag_b": 0,
+          "take": 1,
+          "tare_a": 0,
+          "tare_b": 0,
+          "valid": 0
+        },
+        "kind": "event",
+        "phase": "after",
+        "signal": "count"
+      },
+      "undo": {
+        "events": 376,
+        "plan": "undo",
+        "fragments": {
+          "compiled": [],
+          "reused": [
+            "weigh$NET$true",
+            "std$stream$$group_arbiter$N$2$T$Parcel$dabbc546f28a1c96",
+            "std$stream$$ram_fifo$D$2$EMPTY$1$FULL$1$T$Beat$5564192e7a53c0be",
+            "local$handoff$$mailbox$T$Beat$5564192e7a53c0be",
+            "conveyor",
+            "dispatch$NET$true",
+            "peak_fold$W$8",
+            "peak_port$W$8",
+            "audit",
+            "sorter"
+          ],
+          "instances": {
+            "audit": 1,
+            "conveyor": 1,
+            "dispatch$NET$true": 1,
+            "local$handoff$$mailbox$T$Beat$5564192e7a53c0be": 1,
+            "peak_fold$W$8": 1,
+            "peak_port$W$8": 1,
+            "sorter": 1,
+            "std$stream$$group_arbiter$N$2$T$Parcel$dabbc546f28a1c96": 1,
+            "std$stream$$ram_fifo$D$2$EMPTY$1$FULL$1$T$Beat$5564192e7a53c0be": 1,
+            "weigh$NET$true": 2
+          },
+          "linked": false,
+          "reason": "undo",
+          "jit": "reused"
+        },
+        "last_count": 6
+      }
+    },
+    "inputs": [
+      "gross",
+      "net"
+    ],
+    "project": {
+      "gross": {
+        "summary": {
+          "after_values": 4212,
+          "checked": 468,
+          "config": "gross",
+          "engine": "interpreter",
+          "events": 468,
+          "format": "xumi-project-summary-v1",
+          "identity": "e92678f4781df5e8292a1b00153e2603217b0f90c8d4640940010d14b794c38f",
+          "status": "passed",
+          "tests": 1,
+          "top": "sorter"
+        },
+        "compiler": "062e1eaa704d889f51a94f015249716314ee1af9556dd48afe9ea1900345c59e",
+        "trace": {
+          "checked": 468,
+          "engine": "interpreter",
+          "events": 468,
+          "sha256": "af63676fa0b67f9966cbf3fe0c683b10c9d5ddd6070e2a0887f85f4cfb4a7255",
+          "status": "ok"
+        },
+        "clocks": {
+          "period_ns": {
+            "belt_clk": 20,
+            "gate_clk": 50
+          },
+          "bindings": {
+            "sorter.decks.belt_clk": "belt_clk",
+            "sorter.decks.gate_clk": "gate_clk",
+            "sorter.decks.path.belt_clk": "belt_clk",
+            "sorter.decks.path.gate_clk": "gate_clk",
+            "sorter.decks.path.choose.clk": "belt_clk",
+            "sorter.decks.path.staging.clk": "belt_clk",
+            "sorter.decks.path.cross_gate.clk_dst": "gate_clk",
+            "sorter.decks.path.cross_gate.clk_src": "belt_clk",
+            "sorter.report.clk": "gate_clk",
+            "sorter.report.batch.clk": "gate_clk",
+            "sorter.ledger.clk": "gate_clk"
+          },
+          "sta": "not_run",
+          "io": "unbudgeted"
+        },
+        "published": {
+          "calls": {
+            "scale_a": {
+              "column": 14,
+              "end_column": 21,
+              "line": 18
+            },
+            "scale_b": {
+              "column": 14,
+              "end_column": 21,
+              "line": 19
+            }
+          },
+          "shared": "weigh$NET$false",
+          "fixed": [
+            "sv",
+            "v"
+          ]
+        },
+        "late": {
+          "actual": 6,
+          "expected": 5,
+          "index": 460,
+          "inputs": {
+            "belt_clk": 1,
+            "belt_rst": 0,
+            "gate_clk": 1,
+            "gate_rst": 0,
+            "last": 0,
+            "mass_a": 0,
+            "mass_b": 0,
+            "tag_a": 0,
+            "tag_b": 0,
+            "take": 1,
+            "tare_a": 0,
+            "tare_b": 0,
+            "valid": 0
+          },
+          "kind": "event",
+          "phase": "after",
+          "signal": "count"
+        }
+      },
+      "net": {
+        "summary": {
+          "after_values": 3384,
+          "checked": 376,
+          "config": "net",
+          "engine": "interpreter",
+          "events": 376,
+          "format": "xumi-project-summary-v1",
+          "identity": "837e106fa73baf99a2c44d2196c23c27b375ce9b5e9b9860c8c3fa48c4de50b2",
+          "status": "passed",
+          "tests": 1,
+          "top": "sorter"
+        },
+        "compiler": "062e1eaa704d889f51a94f015249716314ee1af9556dd48afe9ea1900345c59e",
+        "trace": {
+          "checked": 376,
+          "engine": "interpreter",
+          "events": 376,
+          "sha256": "61774b78aa3b3bf36be8dda39c941e10f914645b87810943e3cb4c86df09a4c6",
+          "status": "ok"
+        },
+        "clocks": {
+          "period_ns": {
+            "belt_clk": 20,
+            "gate_clk": 50
+          },
+          "bindings": {
+            "sorter.decks.belt_clk": "belt_clk",
+            "sorter.decks.gate_clk": "gate_clk",
+            "sorter.decks.path.belt_clk": "belt_clk",
+            "sorter.decks.path.gate_clk": "gate_clk",
+            "sorter.decks.path.choose.clk": "belt_clk",
+            "sorter.decks.path.staging.clk": "belt_clk",
+            "sorter.decks.path.cross_gate.clk_dst": "gate_clk",
+            "sorter.decks.path.cross_gate.clk_src": "belt_clk",
+            "sorter.report.clk": "gate_clk",
+            "sorter.report.batch.clk": "gate_clk",
+            "sorter.ledger.clk": "gate_clk"
+          },
+          "sta": "not_run",
+          "io": "unbudgeted"
+        },
+        "published": {
+          "calls": {
+            "scale_a": {
+              "column": 14,
+              "end_column": 21,
+              "line": 18
+            },
+            "scale_b": {
+              "column": 14,
+              "end_column": 21,
+              "line": 19
+            }
+          },
+          "shared": "weigh$NET$true",
+          "fixed": [
+            "sv",
+            "v"
+          ]
+        },
+        "late": {
+          "actual": 6,
+          "expected": 5,
+          "index": 368,
+          "inputs": {
+            "belt_clk": 1,
+            "belt_rst": 0,
+            "gate_clk": 1,
+            "gate_rst": 0,
+            "last": 0,
+            "mass_a": 0,
+            "mass_b": 0,
+            "tag_a": 0,
+            "tag_b": 0,
+            "take": 1,
+            "tare_a": 0,
+            "tare_b": 0,
+            "valid": 0
+          },
+          "kind": "event",
+          "phase": "after",
+          "signal": "count"
+        }
+      }
+    },
+    "feedback": {
+      "engine": "orc",
+      "ticks": 110,
+      "scores": {
+        "ordered": {
+          "accepted": 5,
+          "cancelled": 1,
+          "delivered": 4,
+          "pending": 0
+        },
+        "tagged": {
+          "accepted": 5,
+          "cancelled": 1,
+          "delivered": 4,
+          "pending": 0
+        }
+      },
+      "crosses": {
+        "receipt": [
+          {
+            "first": 14,
+            "hits": 20,
+            "values": [
+              0,
+              0
+            ]
+          },
+          {
+            "first": 38,
+            "hits": 1,
+            "values": [
+              1,
+              0
+            ]
+          },
+          {
+            "first": 42,
+            "hits": 4,
+            "values": [
+              1,
+              1
+            ]
+          }
+        ]
+      },
+      "checks": [
+        1,
+        0,
+        0,
+        0,
+        8,
+        0,
+        0,
+        0,
+        7,
+        0,
+        0,
+        1,
+        1
+      ],
+      "failures": {
+        "conflict": "E_BENCH",
+        "unknown": {
+          "code": "E_UNINITIALIZED",
+          "diagnostic": "before.active",
+          "kind": "unknown",
+          "phase": 1,
+          "source_step": 2,
+          "step": 2,
+          "tick": 1
+        },
+        "uncovered": {
+          "first": null,
+          "hits": 0,
+          "values": [
+            0,
+            1
+          ]
+        },
+        "pending": {
+          "ordered": {
+            "accepted": 4,
+            "cancelled": 1,
+            "delivered": 0,
+            "pending": 3
+          },
+          "tagged": {
+            "accepted": 4,
+            "cancelled": 1,
+            "delivered": 0,
+            "pending": 3
+          }
+        },
+        "stopped": {
+          "accepted_at": 20,
+          "actual": null,
+          "expected": [
+            1,
+            201
+          ],
+          "kind": "timeout",
+          "phase": 9,
+          "score": "ordered",
+          "source_step": 80,
+          "step": 80,
+          "tick": 79,
+          "timeout": 60
+        },
+        "duplicate_id": {
+          "accepted_at": 20,
+          "actual": [
+            1,
+            17
+          ],
+          "expected": [
+            1,
+            201
+          ],
+          "kind": "duplicate_id",
+          "phase": 7,
+          "score": "tagged",
+          "source_step": 22,
+          "step": 22,
+          "tick": 21
+        },
+        "phase": {
+          "accepted_at": 20,
+          "actual": [
+            0,
+            0
+          ],
+          "expected": [
+            1,
+            201
+          ],
+          "kind": "mismatch",
+          "phase": 10,
+          "score": "ordered",
+          "source_step": 42,
+          "step": 42,
+          "tick": 41
+        },
+        "missing": {
+          "accepted_at": 48,
+          "actual": null,
+          "expected": [
+            4,
+            41
+          ],
+          "kind": "timeout",
+          "phase": 11,
+          "score": "ordered",
+          "source_step": 128,
+          "step": 108,
+          "tick": 107,
+          "timeout": 60
+        },
+        "duplicate": {
+          "accepted_at": 22,
+          "actual": [
+            1,
+            201
+          ],
+          "expected": [
+            2,
+            17
+          ],
+          "kind": "mismatch",
+          "phase": 11,
+          "score": "ordered",
+          "source_step": 82,
+          "step": 62,
+          "tick": 61
+        }
+      },
+      "witness": {
+        "first": {
+          "accepted_at": 22,
+          "actual": [
+            10,
+            17
+          ],
+          "expected": [
+            2,
+            17
+          ],
+          "kind": "mismatch",
+          "phase": 11,
+          "score": "ordered",
+          "source_step": 82,
+          "step": 62,
+          "tick": 61
+        },
+        "reduced": {
+          "accepted_at": 22,
+          "actual": [
+            10,
+            17
+          ],
+          "expected": [
+            2,
+            17
+          ],
+          "kind": "mismatch",
+          "phase": 11,
+          "score": "ordered",
+          "source_step": 82,
+          "step": 42,
+          "tick": 41
+        },
+        "cuts": [
+          [
+            3,
+            13
+          ],
+          [
+            33,
+            43
+          ],
+          [
+            15,
+            19
+          ]
+        ]
+      }
+    },
+    "refactor": {
+      "structure": {
+        "stages": [
+          [
+            "choose",
+            "tx",
+            "tx",
+            3
+          ],
+          [
+            "staging",
+            "tx",
+            "tx",
+            43
+          ],
+          [
+            "cross_gate",
+            "tx",
+            "rx",
+            33
+          ]
+        ],
+        "controls": [
+          "conveyor.choose.clk",
+          "conveyor.choose.dst.ready",
+          "conveyor.choose.last",
+          "conveyor.choose.rst",
+          "conveyor.choose.src.data",
+          "conveyor.choose.src.valid",
+          "conveyor.cross_gate.clk_dst",
+          "conveyor.cross_gate.clk_src",
+          "conveyor.cross_gate.dst.ready",
+          "conveyor.cross_gate.rst_dst",
+          "conveyor.cross_gate.rst_src",
+          "conveyor.cross_gate.src.data",
+          "conveyor.cross_gate.src.valid",
+          "conveyor.dst.data",
+          "conveyor.dst.valid",
+          "conveyor.grant",
+          "conveyor.src.ready",
+          "conveyor.staging.clk",
+          "conveyor.staging.dst.ready",
+          "conveyor.staging.rst",
+          "conveyor.staging.src.data",
+          "conveyor.staging.src.valid"
+        ],
+        "bits": 100,
+        "chain_bits": 79,
+        "synchronizers": 4
+      },
+      "accepted_before_stall": [
+        3,
+        5,
+        7
+      ],
+      "rejected": {
+        "axis": "E_TYPE",
+        "missing_slot": [
+          3,
+          5
+        ],
+        "bypass": "E_CDC",
+        "premature": {
+          "event": 12,
+          "phase": "after",
+          "signal": "at_end",
+          "expected": 0,
+          "actual": 1
+        },
+        "changed_field": {
+          "first_ticket": 17,
+          "state": {
+            "stages": [
+              [
+                "choose",
+                "tx",
+                "tx",
+                3
+              ],
+              [
+                "staging",
+                "tx",
+                "tx",
+                46
+              ],
+              [
+                "cross_gate",
+                "tx",
+                "rx",
+                35
+              ]
+            ],
+            "controls": [
+              "conveyor.choose.clk",
+              "conveyor.choose.dst.ready",
+              "conveyor.choose.last",
+              "conveyor.choose.rst",
+              "conveyor.choose.src.data",
+              "conveyor.choose.src.valid",
+              "conveyor.cross_gate.clk_dst",
+              "conveyor.cross_gate.clk_src",
+              "conveyor.cross_gate.dst.ready",
+              "conveyor.cross_gate.rst_dst",
+              "conveyor.cross_gate.rst_src",
+              "conveyor.cross_gate.src.data",
+              "conveyor.cross_gate.src.valid",
+              "conveyor.dst.data",
+              "conveyor.dst.valid",
+              "conveyor.grant",
+              "conveyor.src.ready",
+              "conveyor.staging.clk",
+              "conveyor.staging.dst.ready",
+              "conveyor.staging.rst",
+              "conveyor.staging.src.data",
+              "conveyor.staging.src.valid"
+            ],
+            "bits": 105,
+            "chain_bits": 84,
+            "synchronizers": 4
+          },
+          "events": 376
+        }
+      },
+      "restored": {
+        "gross": {
+          "events": 468,
+          "delivered": [
+            [
+              1,
+              2,
+              9
+            ],
+            [
+              1,
+              2,
+              7,
+              3,
+              8,
+              9,
+              4,
+              5,
+              6,
+              10
+            ]
+          ],
+          "cancelled": [
+            3,
+            4,
+            5
+          ],
+          "occupied": 3,
+          "held_edges": 15,
+          "peaks": [
+            7,
+            140,
+            19,
+            241,
+            222,
+            220
+          ],
+          "publications": [
+            170,
+            200,
+            230,
+            308,
+            398,
+            458
+          ],
+          "receipts": [
+            176,
+            206,
+            236,
+            314,
+            404,
+            460
+          ]
+        },
+        "net": {
+          "events": 376,
+          "delivered": [
+            [
+              1,
+              2,
+              9
+            ],
+            [
+              1,
+              2,
+              7,
+              3,
+              8,
+              9,
+              4,
+              5,
+              6,
+              10
+            ]
+          ],
+          "cancelled": [
+            3,
+            4,
+            5
+          ],
+          "occupied": 3,
+          "held_edges": 15,
+          "peaks": [
+            3,
+            136,
+            0,
+            188,
+            211,
+            129
+          ],
+          "publications": [
+            152,
+            178,
+            202,
+            258,
+            330,
+            366
+          ],
+          "receipts": [
+            154,
+            180,
+            204,
+            260,
+            332,
+            368
+          ]
+        }
+      }
+    },
+    "rtl_original": {
+      "v": {
+        "flops": 100,
+        "combinational": 191,
+        "depth": 13
+      },
+      "sv": {
+        "flops": 100,
+        "combinational": 191,
+        "depth": 13
+      },
+      "rtlil": {
+        "flops": 100,
+        "combinational": 204,
+        "depth": 13
+      },
+      "gates": {
+        "flops": 100,
+        "combinational": 203,
+        "depth": 11
+      },
+      "fixed_8": {
+        "flops": 100,
+        "combinational": 191,
+        "depth": 13
+      },
+      "symbolic": {
+        "flops": 100,
+        "combinational": 191,
+        "depth": 13
+      }
+    },
+    "rtl_swapped": {
+      "v": {
+        "flops": 100,
+        "combinational": 335,
+        "depth": 16
+      },
+      "sv": {
+        "flops": 100,
+        "combinational": 335,
+        "depth": 16
+      },
+      "rtlil": {
+        "flops": 100,
+        "combinational": 348,
+        "depth": 17
+      },
+      "gates": {
+        "flops": 100,
+        "combinational": 327,
+        "depth": 16
+      },
+      "fixed_8": {
+        "flops": 100,
+        "combinational": 335,
+        "depth": 16
+      },
+      "symbolic": {
+        "flops": 100,
+        "combinational": 335,
+        "depth": 16
+      }
+    },
+    "rtl_gross": {
+      "v": {
+        "flops": 100,
+        "combinational": 191,
+        "depth": 13
+      },
+      "sv": {
+        "flops": 100,
+        "combinational": 191,
+        "depth": 13
+      },
+      "rtlil": {
+        "flops": 100,
+        "combinational": 204,
+        "depth": 13
+      },
+      "gates": {
+        "flops": 100,
+        "combinational": 203,
+        "depth": 11
+      },
+      "fixed_8": {
+        "flops": 100,
+        "combinational": 191,
+        "depth": 13
+      },
+      "symbolic": {
+        "flops": 100,
+        "combinational": 191,
+        "depth": 13
+      }
+    },
+    "rtl_net": {
+      "v": {
+        "flops": 100,
+        "combinational": 335,
+        "depth": 16
+      },
+      "sv": {
+        "flops": 100,
+        "combinational": 335,
+        "depth": 16
+      },
+      "rtlil": {
+        "flops": 100,
+        "combinational": 348,
+        "depth": 17
+      },
+      "gates": {
+        "flops": 100,
+        "combinational": 327,
+        "depth": 16
+      },
+      "fixed_8": {
+        "flops": 100,
+        "combinational": 335,
+        "depth": 16
+      },
+      "symbolic": {
+        "flops": 100,
+        "combinational": 335,
+        "depth": 16
+      }
+    },
+    "rtl_generated_gross": {
+      "v": {
+        "flops": 100,
+        "combinational": 191,
+        "depth": 13
+      },
+      "sv": {
+        "flops": 100,
+        "combinational": 191,
+        "depth": 13
+      },
+      "rtlil": {
+        "flops": 100,
+        "combinational": 204,
+        "depth": 13
+      },
+      "gates": {
+        "flops": 100,
+        "combinational": 203,
+        "depth": 11
+      },
+      "fixed_8": {
+        "flops": 100,
+        "combinational": 191,
+        "depth": 13
+      },
+      "symbolic": {
+        "flops": 100,
+        "combinational": 191,
+        "depth": 13
+      }
+    },
+    "rtl_generated_net": {
+      "v": {
+        "flops": 100,
+        "combinational": 335,
+        "depth": 16
+      },
+      "sv": {
+        "flops": 100,
+        "combinational": 335,
+        "depth": 16
+      },
+      "rtlil": {
+        "flops": 100,
+        "combinational": 348,
+        "depth": 17
+      },
+      "gates": {
+        "flops": 100,
+        "combinational": 327,
+        "depth": 16
+      },
+      "fixed_8": {
+        "flops": 100,
+        "combinational": 335,
+        "depth": 16
+      },
+      "symbolic": {
+        "flops": 100,
+        "combinational": 335,
+        "depth": 16
+      }
+    },
+    "equivalent": [
+      "gross",
+      "net"
+    ]
+  },
+  "revision": "6a377abd04dac4ad99e9978bf84d0d518d2deef924a1a67ec3945939b0023490",
+  "icarus": "Icarus Verilog version 12.0 (stable) ()",
+  "yosys": "Yosys 0.52 (git sha1 fee39a3284c90249e1d9684cf6944ffbbcbb8f90)"
+}
