@@ -93,11 +93,17 @@ jobs:
           python3 -B -m experiments.stage196ai.replay "$XUMI" --jit "$JIT" --out "$OUT/ai196-replay.json"
           test -s "$OUT/ai196-replay.json"
 
-      - name: Check newly opened device and optimization holdouts separately
-        if: inputs.scope == 'holdout'
+      - name: Replay the two published follow-up projects without changing their inputs
+        if: "!cancelled() && inputs.scope == '196' && steps.kits.outcome == 'success'"
         run: |
           python3 -B -m experiments.stage196.fresh "$XUMI" --jit "$JIT" --out "$OUT/196-fresh"
           test -s "$OUT/196-fresh/summary.json"
+
+      - name: Check the separately sealed profile project
+        if: inputs.scope == 'holdout'
+        run: |
+          python3 -B -m experiments.stage196.reserve.policy "$XUMI" --jit "$JIT" --out "$OUT/196-policy"
+          test -s "$OUT/196-policy/summary.json"
 
       - name: Run the independently frozen project and replay its failures
         if: inputs.scope == '183'
@@ -150,6 +156,7 @@ jobs:
             ${{ runner.temp }}/evidence/physical/**/trace.log
             ${{ runner.temp }}/evidence/196/
             ${{ runner.temp }}/evidence/196-fresh/
+            ${{ runner.temp }}/evidence/196-policy/
             ${{ runner.temp }}/evidence/180/report.json
             ${{ runner.temp }}/evidence/183/summary.json
             ${{ runner.temp }}/evidence/183/*/checks.json

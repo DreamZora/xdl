@@ -1,4 +1,4 @@
-"""Run both newly opened physical holdouts against the paired Actions kits."""
+"""Replay the second pair of public regressions on current Actions kits."""
 from argparse import ArgumentParser
 from collections import Counter
 import os
@@ -22,7 +22,9 @@ def main():
     cli.add_argument("--out", type=Path, required=True)
     args = cli.parse_args()
     args.out.mkdir(parents=True)
-    record = dict(frozen=FREEZE, sealed=SEALED, revision=os.environ["GITHUB_SHA"],
+    record = dict(scope="public_regression", revision=os.environ["GITHUB_SHA"],
+                  independent_trial=dict(frozen=FREEZE, sealed=SEALED,
+                                         runs=["53191409910", "53193363625"]),
                   run=os.environ["GITHUB_RUN_ID"], attempt=os.environ["GITHUB_RUN_ATTEMPT"],
                   host=platform.platform(), python=sys.version, seeds=SEEDS, builds={})
     images = {}
@@ -53,7 +55,7 @@ def main():
     record["status"] = "passed" if passed and not different else "failed"
     emit(args.out/"summary.json", record)
     if record["status"] != "passed":
-        raise SystemExit("Physical holdout incomplete; see summary.json and per-invocation evidence")
+        raise SystemExit("Physical regression incomplete; see summary.json and per-invocation evidence")
 
 
 if __name__ == "__main__":
