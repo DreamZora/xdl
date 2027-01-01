@@ -39,3 +39,7 @@ python3 -B -m experiments.stage196 "$XUMI" --jit "$JIT" --out "$OUT/196"
 | P1 | 28 / 295 / 15 | `relay/lock` 在 `bench.xumt:3:11` 报 `E_TIMING_TARGET`。原题误用普通输入声明来约束同步复位。全部 295 次失败止于这里；既未比较九档，也无法核对锁定换档和镜像故障。 |
 
 普通版与静态 ORC 版的上述计数逐项相同。D1 的 272 个事件中，同宽错接使第 12 个事件的 `warning` 提前从 0 变成 1，第 13 个事件漏报指定脉冲。P1 的 78 个事件中，第 8 个事件错发音调。这些是源级仿真检查；两套程序从实际交付镜像完成的回放均为 0。
+
+### P1 复测：只改同步复位的约束关键字
+
+[原稿](../experiments/stage196/relay/bench.xumt)保留不动，`relay/original-reset` 重放原始建锁失败并核对 `E_TIMING_TARGET`、`beam_relay.rst` 和 `bench.xumt`。按[同步复位预算](stage-63.md)，[复测入口](../experiments/stage196/profiles.py)在工作副本把 `input rst relative` 改为 `reset rst relative`；参考仍是 clk 上升沿，最小 10 ps、最大 20 ps。复测另记一次拒绝检查；若建锁成功，三个种子的 `locked-restored` 恢复项也会分别执行。首轮未通过的结果单列。
