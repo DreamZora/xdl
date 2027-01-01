@@ -81,3 +81,7 @@
 1. **来源和权限分项。** [X-Ray DB](https://github.com/f4pga/prjxray-db/blob/0a0addedd73e7e4139d52a6d8db4258763e0f1f3/LICENSE)标示 CC0 1.0，[Mistral](https://github.com/Ravenslofty/mistral/blob/665cb3c249458018d34f9edac6fdccd43fe797c4/LICENSE)为 BSD-3-Clause，LiteX-Boards 依据上述文件头为 BSD-2-Clause。公开手册仅用作事实对照。正式制包须逐来源核对适用范围、声明与再分发条件，不能从一个目录的许可推导其他材料许可。
 2. **数据作者**提交具名模板、稳定身份和适用范围，按裸片→变体→封装→速度级显式绑定；每个例外到原始记录可追溯。物理地址须支持有符号别名位移、分区列长、非连续位序和跨瓦片占用。每个可选源要有方向、选择码、默认导通条件、模型索引及可定位的写集。找不到映射或声明无效要先拒绝，不能凭默认码推断连接。冻结的制包入口只消费数据，不移入本实验的解析代码。
 3. **独立验证方**另备原语行为与引脚预期。Yosys `890d930490ade901aa9cd5f9406ac8a476d7964f` 的 [LUT6_2](https://github.com/YosysHQ/yosys/blob/890d930490ade901aa9cd5f9406ac8a476d7964f/techlibs/xilinx/cells_sim.v)、[ALM](https://github.com/YosysHQ/yosys/blob/890d930490ade901aa9cd5f9406ac8a476d7964f/techlibs/intel_alm/common/alm_sim.v)、[EFX_LUT4 与 FF](https://github.com/YosysHQ/yosys/blob/890d930490ade901aa9cd5f9406ac8a476d7964f/techlibs/efinix/cells_sim.v)可作部分数字对照；不覆盖每种物理模式、共用资源和初始化。冻结后逐目标对三类实际电路改真值、换脚、撤回；只给读回方实际镜像与独立资料，按真实引脚重建连接、状态和每次交付。不能使用生产网表、预制外围或同一套生成表的往返代替独立证据。
+
+## 从局部逻辑推进到存储
+
+[Artix-7 地址级联和块 RAM](stage-194-xc7-storage.md)现已覆盖上邻、下邻、本地和混合接线。84 份原生交付从两段 101 字帧恢复了 18,432 个初值位和模式。将全一稿的最后一个 RAM 内容帧换成具有正确纠错字段的零帧，首个错误出现在第 1,016 行。这项验证不包含时钟及控制脚的物理扇出、封装或装载命令。
