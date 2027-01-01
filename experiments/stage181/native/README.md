@@ -16,5 +16,6 @@ bash experiments/stage181/native/check.sh "$XUMI" "$DATA_ROOT" "$OUT"
 
 1. 查看 `$OUT/<design>/<seed>/report.json`，核对实际器件、封装、资源和约束。生产程序不启动第三方工具；`timing=not_verified`。
 2. 宿主交叉验收器在独立目录 `check-<seed>/` 只接收镜像、引脚和测试台。gmunpack 核对命令 CRC，[从设置找驱动](connect.py)先查每个 GPIO、IOSEL 和全局时钟，再逆向追踪输入选择器、大小交换盒、长线使能和反相；禁止错误极性或无源路径。[恢复物理半树和触发器](cpe.py)分列逻辑 LUT、寄存器透传与桥接 LUT。[存储适配](ram.py)直接从位流恢复地址、数据、掩码、时钟和 20,480 个初值位。查看 `decoded.txt`、`replay.v`、`replay.log` 及 `observations.json`。
-3. 行为核对后，另用[独立帧读取器](frames.py)将图像还原为全局配置位，送到[物理连接审计器](../../stage175/native/layout.py)。这一步才读实现器的网表、布局和开关数据，核对占用、驱动、短接、位置和全部配置位，不能反向生成测试预期。
-4. `$OUT/<design>/summary.json` 保存变更前、变更后和还原后的复验。查看 `$OUT/result.json` 中的失败项；只有两组都正确才会返回成功。
+3. 行为核对后，另用[独立帧读取器](frames.py)将镜像还原为全局配置位，送到[物理连接审计器](../../stage175/native/layout.py)。这一步才读实现器的网表、布局和开关数据，核对占用、驱动、短接、位置和全部配置位，不能反向生成测试预期。
+4. 切换全局时钟到 `IO_SB_A7` 并复查真实驱动，交换掩码低两位后用旧引脚表定位第 2,050 号周期的第一次非空写。显式全零初值另测：gmunpack 省略全零块，仅在实际命令含完整的 5,120 字节 FRAM 载荷时接受；缺少载荷不能按默认零处理。
+5. `$OUT/<design>/summary.json` 保存变更前、变更后和还原后的复验。查看 `$OUT/result.json` 中的失败项；只有两组都正确才会返回成功。

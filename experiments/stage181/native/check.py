@@ -12,7 +12,7 @@ from tempfile import TemporaryDirectory
 from experiments.evidence_output import new_report, save_report
 from experiments.stage175.native.run import implement as isolated
 from .connect import Replay
-from .frames import config_bits
+from .frames import config_bits, unpack
 
 HERE = Path(__file__).resolve().parent
 PART, PACKAGE = "ccgm1a1", "fbga324"
@@ -77,6 +77,14 @@ def decode(image, pins, top, bench, out, *, reject=None, probe=False):
     shutil.copyfile(bench, out / "bench.v")
     reference([gm / "bin/gmunpack", "input.bit", "decoded.txt"], out)
     view = Replay((out / "decoded.txt").read_text(), signature(pins))
+    # gmunpack omits all-zero BRAM contents. Only restore such an
+    # omitted section if the raw image contains an explicit 5,120-byte FRAM.
+    _, payloads = unpack(out / "input.bit")
+    require(view.rams.keys() == payloads.keys(), "missing or extra RAM frames")
+    for loc, payload in payloads.items():
+        if loc not in view.init and not any(payload):
+            view.init[loc] = payload
+        require(view.init.get(loc) == payload, f"decoded RAM differs at {loc}")
     source = view.recover(top)
     save_report(new_report(out / "replay.v"), source)
     # In the 2048 x 10 public sample also verify write-clock edges,
@@ -196,6 +204,13 @@ def run_case(xumi, data, root, name):
             save(bad, altered)
             cases[fault] = implement(xumi, data, bad, project, 1, folder / f"invalid-{fault}", reject=True)
 
+        require("wrong" in cases["package"] and "IO_SB_B8" in cases["clock"],
+                (cases["package"], cases["clock"]))
+        moved = read(pins)
+        moved["pins"]["clk"] = "IO_SB_A7"
+        save(folder / "moved-clock.json", moved)
+        cases["moved_clock"] = replay("moved-clock", selected=folder / "moved-clock.json")
+        require((folder / "moved-clock/image.bit").read_bytes() != original, "unchanged clock pad")
         swap = read(pins)
         sites = swap["pins"]
         sites["q[1]"], sites["q[0]"] = sites["q[0]"], sites["q[1]"]
@@ -226,16 +241,30 @@ def run_case(xumi, data, root, name):
                        reject="RAM word or missing clock at 0", probe=True)
         cases["bit"]["stored_word"] = fault["log"].splitlines()[0]
 
+        program.write_text("000\n" * 2048)
+        cleared = folder / "zero.v"
+        save_report(new_report(cleared), bench.read_text().replace("i * 137 + 23;", "0;"))
+        cases["zero"] = replay("zero", tb=cleared)
+        cases["zero"]["original_oracle"] = first_difference("zero", "after 1:")
+        program.write_text(old)
+
+        mask = read(pins)
+        sites = mask["pins"]
+        sites["mask[1]"], sites["mask[0]"] = sites["mask[0]"], sites["mask[1]"]
+        save(folder / "mask.json", mask)
+        cases["mask"] = replay("mask", selected=folder / "mask.json")
+        fault = decode(folder / "mask/image.bit", pins, name, bench, folder / "reject-mask",
+                       reject="RAM write mask at 2050", probe=True)
+        cases["mask"]["original_oracle"] = fault["log"].splitlines()[0]
         bad = folder / "damaged.bit"
         corrupt = bytearray(original)
         corrupt[4] ^= 1
         with bad.open("xb") as output:
             output.write(corrupt)
-        unpack = Path(os.environ["XUMI_GM_ROOT"]) / "bin/gmunpack"
-        error = reference([unpack, bad, "damaged.txt"], folder, fail=True)
+        unpacker = Path(os.environ["XUMI_GM_ROOT"]) / "bin/gmunpack"
+        error = reference([unpacker, bad, "damaged.txt"], folder, fail=True)
         require("CRC" in error.upper(), error)
         cases["damaged"] = error.strip()
-        program.write_text(old)
 
     cases["recovered"] = replay("recovered")
     require((folder / "recovered/image.bit").read_bytes() == original, f"{name}: image did not recover")

@@ -67,14 +67,18 @@ def _rams(frames, packed):
         start = _TILES + index * 27
         packed[start:start + 27] = control
 
+    payloads = {}
     if blocks:
         frames.require(frames.command(_STATUS, 1) == b"\x20", "expected FILL_RAM")
         for index in blocks:
             frames.require(frames.ram_index() == index, "RAM initialization order")
             frames.require(frames.command(_ACLCU, 2) == bytes(2), "nonzero RAM offset")
             start = _TILES + _RAM_CONFIG + index * 5120
-            packed[start:start + 5120] = frames.command(_FRAM, 5120)
+            payload = frames.command(_FRAM, 5120)
+            packed[start:start + 5120] = payload
+            payloads[index % 4, index // 4] = payload
         frames.require(frames.command(_STATUS, 1) == bytes(1), "expected end of FILL_RAM")
+    return payloads
 
 
 def _tiles(frames, packed):
@@ -98,8 +102,8 @@ def _tiles(frames, packed):
         packed[start:start + len(data)] = data
 
 
-def config_bits(image: Path) -> bytearray:
-    """Return one byte per physical bit, LSB first within each payload byte."""
+def unpack(image: Path):
+    """Check the command sequence and preserve FRAM payloads, including all-zero frames."""
     frames = _Frames(image.read_bytes())
     packed = bytearray(_DIE + 22)
     frames.require(frames.command(_PATH, 1) == b"\x10", "expected single-die PROGRAM")
@@ -108,7 +112,7 @@ def config_bits(image: Path) -> bytearray:
     frames.require(pll[:12] == bytes(12), "unsupported PLL configuration")
     packed[_DIE:_DIE + 12] = pll[12:]  # die_cfg[96:108]: CLKIN and GLBOUT
 
-    _rams(frames, packed)
+    payloads = _rams(frames, packed)
     _tiles(frames, packed)
 
     status = frames.command(_STATUS)
@@ -120,6 +124,12 @@ def config_bits(image: Path) -> bytearray:
     frames.require(frames.pos == len(frames.raw), "trailing commands")
     packed[_DIE + 12:] = status[2:]  # die_cfg[110:120], without controller flags
 
+    return packed, payloads
+
+
+def config_bits(image: Path) -> bytearray:
+    """Return one byte per physical bit, LSB first within each payload byte."""
+    packed, _ = unpack(image)
     bits = bytearray(len(packed) * 8)
     for bit in range(8):
         lookup = bytes((value >> bit) & 1 for value in range(256))
