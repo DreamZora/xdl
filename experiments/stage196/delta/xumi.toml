@@ -1,0 +1,11 @@
+version = 1
+top = "delta_probe"
+source = "delta_probe.xum"
+libs = ["sample_pair.xum", "phase_marks.xum"]
+
+[[config]]
+name = "nominal"
+
+[[config]]
+name = "anticipate"
+params = { EARLY = true }

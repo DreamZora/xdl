@@ -1,0 +1,25 @@
+module beam_relay(
+    in clk: clock, in rst: bit, in near: bit, in far: bit, in blind: bit, in trim: bit,
+    in permit: bit, out shutter: bit, out chirp: bit
+) {
+    sync rising(clk) reset high(rst) {
+        reg n: bit = 0
+        reg f: bit = 0
+        reg z: bit = 0
+        reg t: bit = 0
+        reg p: bit = 0
+        reg open_q: bit = 0
+        reg tone_q: bit = 0
+        inst eye = aperture(near = n, far = f, blind = z)
+        inst fork = steering(token = eye.valid, trim = t, permit = p)
+        next n = near
+        next f = far
+        next z = blind
+        next t = trim
+        next p = permit
+        next open_q = fork.gate
+        next tone_q = fork.tone
+        drive shutter = open_q
+        drive chirp = tone_q
+    }
+}

@@ -1,0 +1,4 @@
+module steering(in token: bit, in trim: bit, in permit: bit, out gate: bit, out tone: bit) {
+    drive gate = token & permit
+    drive tone = token ^ trim
+}
