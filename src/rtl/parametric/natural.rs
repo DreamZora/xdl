@@ -11,17 +11,21 @@ fn literal(raw: &str, at: Span) -> Result<String> {
 }
 
 impl Emitter {
+    pub(super) fn value(&mut self, expr: &Expr, kind: ConstType) -> Result<String> {
+        match kind {
+            ConstType::Bool => self.condition(expr),
+            _ => self.natural(expr),
+        }
+    }
+
     pub(super) fn parameters(&mut self, m: &Module) -> Result<()> {
         for ((name, default), kind) in m.params.iter().zip(&m.param_kinds) {
-            let value = if *kind == ConstType::Bool {
-                self.condition(default)?
-            } else {
-                self.natural(default)?
-            };
+            let value = self.value(default, *kind)?;
             let key = ident(&name.text);
             self.header
                 .push((name.at, format!("parameter {key} = {value}")));
-            self.constants.insert(name.text.clone(), *kind);
+            self.constants
+                .insert(name.text.clone(), (*kind, key.to_string()));
             let range = match kind {
                 ConstType::Nat => format!("{key} >= 0"),
                 ConstType::Pos if matches!(default.kind, ExprKind::Number(_)) => {
@@ -42,7 +46,10 @@ impl Emitter {
                 name.at,
                 format!("localparam {} = {value}", ident(&name.text)),
             ));
-            self.constants.insert(name.text.clone(), ConstType::Nat);
+            self.constants.insert(
+                name.text.clone(),
+                (ConstType::Nat, ident(&name.text).into_owned()),
+            );
         }
         for clause in &m.constraints {
             let condition = self.condition(clause)?;
@@ -90,7 +97,7 @@ impl Emitter {
     fn boolean(&self, e: &Expr) -> bool {
         match &e.kind {
             ExprKind::Ref(name) => match self.constants.get(name) {
-                Some(kind) => *kind == ConstType::Bool,
+                Some((kind, _)) => *kind == ConstType::Bool,
                 None => matches!(name.as_str(), "true" | "false"),
             },
             ExprKind::Not(_) => true,
@@ -103,13 +110,15 @@ impl Emitter {
 
     pub(super) fn condition(&mut self, e: &Expr) -> Result<String> {
         match &e.kind {
-            ExprKind::Ref(name) if self.boolean(e) => Ok(if self.constants.contains_key(name) {
-                ident(name).into_owned()
-            } else if name == "true" {
-                "1'b1".into()
-            } else {
-                "1'b0".into()
-            }),
+            ExprKind::Ref(name) if self.boolean(e) => {
+                Ok(if let Some((_, value)) = self.constants.get(name) {
+                    value.clone()
+                } else if name == "true" {
+                    "1'b1".into()
+                } else {
+                    "1'b0".into()
+                })
+            }
             ExprKind::Not(expr) => Ok(format!("!({})", self.condition(expr)?)),
             ExprKind::Binary(op, a, b)
                 if matches!(op.as_str(), "==" | "!=" | "<" | ">" | "<=" | ">=") =>
@@ -134,7 +143,7 @@ impl Emitter {
         let expression = match &e.kind {
             ExprKind::Number(raw) => return literal(raw, at),
             ExprKind::Ref(name) if self.constants.contains_key(name) && !self.boolean(e) => {
-                return Ok(format!("$unsigned({})", ident(name)))
+                return Ok(format!("$unsigned({})", self.constants[name].1))
             }
             ExprKind::Binary(op, left, right) => {
                 let a = self.natural(left)?;

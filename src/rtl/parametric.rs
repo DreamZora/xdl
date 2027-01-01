@@ -1,9 +1,11 @@
-//! Keep value parameters symbolic for a checked subset of one source module.
+//! Keep value parameters symbolic for a checked subset of fixed module topologies.
 //! A specialized graph has already discarded dead branches and loop bounds.
 //! Use the very same input snapshot, never reverse-engineer formulas from it.
 mod family;
 mod hardware;
+mod hierarchy;
 mod natural;
+mod observers;
 
 use super::{ident, source_path};
 use crate::ir::ResetMode;
@@ -38,7 +40,8 @@ struct Emitter {
     ports: Lines,
     body: Lines,
     checks: Vec<Check>,
-    constants: BTreeMap<String, ConstType>,
+    // Static name -> kind and expression in the emitting SV module.
+    constants: BTreeMap<String, (ConstType, String)>,
     locals: BTreeMap<String, String>,
     signals: BTreeMap<String, Kind>,
     arrays: BTreeMap<String, Array>,
@@ -73,7 +76,7 @@ impl Emitter {
         name
     }
 
-    fn module(&mut self, m: &Module) -> Result<()> {
+    fn module(&mut self, m: &Module, build: &Build, symbol: &str) -> Result<()> {
         if let Some(t) = m.type_parameters().next() {
             return Err(unsupported(
                 t.at,
@@ -91,12 +94,6 @@ impl Emitter {
             return Err(unsupported(
                 f.name.at,
                 "hardware functions require specialization",
-            ));
-        }
-        if let Some(v) = m.verification.first() {
-            return Err(unsupported(
-                v.edge.at,
-                "verification monitors need the fixed pin layout",
             ));
         }
         if let Some(clause) = m.timing.first() {
@@ -169,8 +166,13 @@ impl Emitter {
             ));
             self.signals.insert(reg.name.text.clone(), kind);
         }
+        let instances = self.instances(build, symbol, block)?;
         for binding in &block.bindings {
-            self.binding(binding)?;
+            if let Binding::Instance(call) = binding {
+                self.connect_instance(call, &instances[&call.name.text])?;
+            } else {
+                self.binding(binding)?;
+            }
         }
         if let Some(family) = self.families.values().next() {
             return Err(unsupported(
@@ -238,8 +240,12 @@ impl Emitter {
         Ok(())
     }
 
-    fn finish(self, build: &Build, m: &Module) -> (String, Value, Value) {
-        let source = source_path(&build.root().design.source);
+    fn emit_module(
+        &self,
+        name: &str,
+        m: &Module,
+        source: &str,
+    ) -> (String, Vec<Value>, Vec<Value>) {
         let mut text = String::new();
         let mut lines = Vec::new();
         let mut push = |at: Span, line: &str| {
@@ -258,12 +264,13 @@ impl Emitter {
                 push(*at, &format!("    {line}{comma}"));
             }
         };
-        list(
-            m.name.at,
-            format!("module {} #(", ident(&m.name.text)),
-            &self.header,
-        );
-        list(m.name.at, ") (".into(), &self.ports);
+        let module = format!("module {}", ident(name));
+        if self.header.is_empty() {
+            list(m.name.at, format!("{module} ("), &self.ports);
+        } else {
+            list(m.name.at, format!("{module} #("), &self.header);
+            list(m.name.at, ") (".into(), &self.ports);
+        }
         push(m.name.at, ");");
         let mut requirements = Vec::new();
         let mut guards = BTreeSet::new();
@@ -285,59 +292,138 @@ impl Emitter {
             );
             requirements.push(json!({"check":condition,"diagnostic":error,"at":at}));
         }
-        for (at, line) in self.body {
-            push(at, &line);
+        for (at, line) in &self.body {
+            push(*at, line);
         }
         push(m.end, "endmodule");
-        let values = build.root().design.parameter_values();
-        let parameters = m
-            .params
-            .iter()
-            .zip(&m.param_kinds)
-            .map(|((name, e), kind)| {
-                json!({"name": name.text, "kind": kind, "default":values[&name.text],
-                "expression":e.to_string(), "at":name.at})
-            })
-            .collect::<Vec<_>>();
-        let derived = m.derived.iter().chain(&m.constants).map(|(name,expr)| {
-            json!({"name":name.text, "expression":expr.to_string(), "at":name.at})
-        }).collect::<Vec<_>>();
-        let verified = m
-            .verified
-            .iter()
-            .map(|group| {
-                group
-                    .iter()
-                    .map(|c| json!({"expression":c.to_string(),"at":c.at}))
-                    .collect::<Vec<_>>()
-            })
-            .collect::<Vec<_>>();
-        let metadata = json!({
-            "format":"xumi-parameters-v1","top":build.top,"source":source,
-            "parameters":parameters,"derived":derived,"requirements":requirements,
-            "limits":{"port_or_register_bits":i32::MAX,"packed_array_bits":1 << 20,"collected_lanes":65536},
-            "where":m.constraints.iter().map(|e| json!({"expression":e.to_string(),"at":e.at})).collect::<Vec<_>>(),
-            "verified": verified,
-            "overrides":"Supply integral SV constant expressions; avoid narrowing or overflowing the expression before passing it.",
-            "reexport":["Changed Xumi definitions, port or clock contracts", "Specialized monitors, timing and physical bindings"]
-        });
-        let map = json!({"format":"xumi-parametric-map-v1","top":build.top,"source":source,"lines":lines});
-        (text, metadata, map)
+        (text, lines, requirements)
     }
 }
 
-/// Emit one symbolic module and its parameter contract from a checked default build.
+fn contract(m: &Module, source: &str, requirements: Vec<Value>) -> Value {
+    let parameters = m.params.iter().zip(&m.param_kinds).map(|((name,e),kind)| {
+        json!({"name":name.text,"kind":kind,"expression":e.to_string(),"at":name.at})
+    }).collect::<Vec<_>>();
+    let derived = m
+        .derived
+        .iter()
+        .chain(&m.constants)
+        .map(|(name, expr)| json!({"name":name.text, "expression":expr.to_string(), "at":name.at}))
+        .collect::<Vec<_>>();
+    let verified = m
+        .verified
+        .iter()
+        .map(|group| {
+            group
+                .iter()
+                .map(|c| json!({"expression":c.to_string(),"at":c.at}))
+                .collect::<Vec<_>>()
+        })
+        .collect::<Vec<_>>();
+    json!({
+        "source":source,
+        "parameters":parameters,"derived":derived,"requirements":requirements,
+        "limits":{"port_or_register_bits":i32::MAX,"packed_array_bits":1 << 20,"collected_lanes":65536},
+        "where":m.constraints.iter().map(|e| json!({"expression":e.to_string(),"at":e.at})).collect::<Vec<_>>(),
+        "verified": verified,
+    })
+}
+
+/// Emit one definition per reachable module. A receiver may instantiate it
+/// at many parameter values, including ones absent from the default build.
 pub fn emit(build: &Build) -> Result<(String, Value, Value)> {
-    let root = &build.root().design;
-    let (_, text) = build
-        .source_files()
-        .find(|(path, _)| *path == root.source)
-        .ok_or_else(|| unsupported(root.at, "missing source snapshot"))?;
-    let module = syntax::parse_standalone(text)?;
-    if module.params.is_empty() {
-        return Err(unsupported(module.name.at, "no public value parameters"));
+    let root = build.source_module(&build.top);
+    if root.params.is_empty() {
+        return Err(unsupported(root.name.at, "no public value parameters"));
     }
-    let mut emitter = Emitter::default();
-    emitter.module(&module)?;
-    Ok(emitter.finish(build, &module))
+    let hierarchical = !build.root().design.instances.is_empty();
+    let mut text = String::new();
+    let mut lines = Vec::new();
+    let mut modules = serde_json::Map::new();
+    let mut order = Vec::new();
+    for symbol in &build.order {
+        let module = build.source_module(symbol);
+        let name = &module.name.text;
+        if modules.contains_key(name) {
+            continue;
+        }
+        let design = &build.definitions[symbol].design;
+        let source = source_path(&design.source);
+        let mut emitter = Emitter::default();
+        emitter.module(module, build, symbol).map_err(|mut error| {
+            error.source.get_or_insert_with(|| design.source.clone());
+            error
+        })?;
+        let (rtl, mut sites, checks) = emitter.emit_module(name, module, &source);
+        text.push_str(&rtl);
+        let mut info = contract(module, &source, checks);
+        if hierarchical {
+            for (index, site) in sites.iter_mut().enumerate() {
+                site["sv_line"] = json!(lines.len() + index + 1);
+                site["source"] = json!(source);
+                site["module"] = json!(name);
+            }
+            hierarchy::describe(&mut info, build, symbol, module);
+        }
+        lines.extend(sites);
+        modules.insert(name.clone(), info);
+        order.push(name);
+    }
+    let mut meta = if hierarchical {
+        modules[&build.top].clone()
+    } else {
+        modules.remove(&build.top).unwrap()
+    };
+    let values = build.root().design.parameter_values();
+    for p in meta["parameters"].as_array_mut().unwrap() {
+        let name = p["name"].as_str().unwrap();
+        let value = &values[name];
+        p["default"] = json!(value);
+    }
+    meta["format"] = json!("xumi-parameters-v1");
+    meta["top"] = json!(build.top);
+    meta["overrides"] = json!("Supply integral SV constant expressions; avoid narrowing or overflowing the expression before passing it.");
+    meta["reexport"] = json!([
+        "Changed Xumi definitions, port or clock contracts",
+        "Specialized monitors, timing and physical bindings"
+    ]);
+    let mut map =
+        json!({"format":"xumi-parametric-map-v1","top":build.top,"source":meta["source"]});
+    map["lines"] = Value::Array(lines);
+    if hierarchical {
+        map["format"] = json!("xumi-parametric-map-v2");
+        meta["format"] = json!("xumi-parameters-v2");
+        meta["definitions"] = json!(order);
+        meta["modules"] = Value::Object(modules);
+    }
+    Ok((text, meta, map))
+}
+
+/// A symbolic design and its optional passive checkers are bound to the
+/// same elaboration. Only the design belongs in the synthesis file list.
+pub struct Package {
+    pub rtl: String,
+    pub contract: Value,
+    pub map: Value,
+    pub verification: Value,
+    pub observers: String,
+}
+
+pub fn package(build: &Build, required: &BTreeSet<String>) -> Result<Package> {
+    let (rtl, contract, map) = emit(build)?;
+    let module = build.source_module(&build.top);
+    if !required.is_empty() && module.verification.is_empty() {
+        return Err(unsupported(
+            module.name.at,
+            format!("no top-level verification rules for {required:?}"),
+        ));
+    }
+    let (verification, observers) = observers::render(build, module, required)?;
+    Ok(Package {
+        rtl,
+        contract,
+        map,
+        verification,
+        observers,
+    })
 }

@@ -255,6 +255,12 @@ impl Build {
         if let Some(expanded) = &self.definitions[symbol].expanded {
             return expanded;
         }
+        self.source_module(symbol)
+    }
+
+    // The checked but unexpanded AST retains public parameter expressions,
+    // inactive branches and the lexical identity of imported modules.
+    pub(crate) fn source_module(&self, symbol: &str) -> &Module {
         self.sources[&self.definitions[symbol].design.module]
             .parse()
             .expect("checked source")
