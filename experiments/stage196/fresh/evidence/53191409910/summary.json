@@ -1,0 +1,74 @@
+{
+  "frozen": "a11470cfad45f0865d86461130346f4b20b014429b4d3a60191d437d80aaae5e",
+  "sealed": "0dcd923d36d62158a45be1c6feffb149c21cabc5adc26b2e0abab918be2fd082",
+  "revision": "48b8cf900ae594f744e49b303897ed92754934601fa1fe04fb3e3f90983eadd0",
+  "run": "53191409910",
+  "attempt": "1",
+  "host": "Linux-7.0.0-1021-aws-x86_64-with-glibc2.43",
+  "python": "3.14.4 (main, Aug 20 2026, 10:41:58) [GCC 15.2.0]",
+  "seeds": [
+    1,
+    7,
+    41
+  ],
+  "builds": {
+    "default": {
+      "F96": {
+        "status": "failed",
+        "counts": {
+          "passed": 298,
+          "failed": 18
+        },
+        "first_failure": [
+          "passage/reed/1/function-packed"
+        ],
+        "diagnostic": "ValueError: ('different image', 'passage/reed/1/function', '75ee')"
+      },
+      "F97": {
+        "status": "failed",
+        "counts": {
+          "failed": 3,
+          "not_run": 2,
+          "passed": 253
+        },
+        "first_failure": [
+          "tally/source"
+        ],
+        "diagnostic": "ValueError: (['count_pair.xum', '--sim', 'tally.jsonl', '--engine', 'interpreter', '--lib', 'odd_vote.xum', '--lib', 'both_votes.xum'], 1, 'count_pair.xum:2:30: E_TARGET: interpreter requires combinational logic or one edge with synchronous reset (end column 33)\\n')"
+      }
+    },
+    "static-orc": {
+      "F96": {
+        "status": "failed",
+        "counts": {
+          "passed": 298,
+          "failed": 18
+        },
+        "first_failure": [
+          "passage/reed/1/function-packed"
+        ],
+        "diagnostic": "ValueError: ('different image', 'passage/reed/1/function', '75ee')"
+      },
+      "F97": {
+        "status": "failed",
+        "counts": {
+          "failed": 3,
+          "not_run": 2,
+          "passed": 253
+        },
+        "first_failure": [
+          "tally/source"
+        ],
+        "diagnostic": "ValueError: (['count_pair.xum', '--sim', 'tally.jsonl', '--engine', 'orc', '--lib', 'odd_vote.xum', '--lib', 'both_votes.xum'], 1, 'count_pair.xum:2:30: E_TARGET: ORC requires combinational logic or one edge with synchronous reset (end column 33)\\n')"
+      }
+    }
+  },
+  "images": {
+    "decoded": {
+      "default": 348,
+      "static-orc": 348
+    },
+    "different": []
+  },
+  "status": "failed"
+}

@@ -1,0 +1,79 @@
+schema = 2
+part = "kelp"
+package = "bay6"
+revision = "field-1"
+requires = ["logic", "fixed", "routing", "timing"]
+timing_source = "kelp field-1 (ps)"
+bits = 16
+ones = [15]
+wires = ["scan","lock","spare","vis","east","west","spine","rn","guard","grant","tn","view","hush"]
+resources = ["pad_A1","pad_A2","pad_A3","pad_B3","pad_B1","pad_B2","blade","reef"]
+
+sites = [
+  {name="pad_A1",mode="inlet",pad="A1",x=0,y=0,resources=["pad_A1"],pins={flow="vis"}},
+  {name="pad_A2",mode="inlet",pad="A2",x=0,y=1,resources=["pad_A2"],pins={flow="lock"}},
+  {name="pad_A3",mode="inlet",pad="A3",x=0,y=2,resources=["pad_A3"],pins={flow="spare"}},
+  {name="pad_B3",mode="inlet",pad="B3",x=0,y=3,resources=["pad_B3"],pins={flow="scan"}},
+  {name="pad_B1",mode="outlet",pad="B1",x=3,y=0,resources=["pad_B1"],pins={mouth="west"}},
+  {name="pad_B2",mode="outlet",pad="B2",x=3,y=1,resources=["pad_B2"],pins={mouth="east"}},
+  {name="blade",mode="curl",x=2,y=1,resources=["blade"],pins={sun="rn",sea="guard",tip="grant"},base=0,writes=[{bit=14,value=true}]},
+  {name="frond",mode="eel",x=2,y=0,resources=["reef"],pins={fin="tn",tail="view",crest="hush"},writes=[{bit=4,value=true},{bit=5,value=false}]},
+  {name="stipe",mode="ray",x=2,y=0,resources=["reef"],pins={fin="tn",tail="view",crest="hush"},writes=[{bit=4,value=true},{bit=5,value=true}]},
+]
+
+switches = [
+  {name="stem",from="scan",to="spine",delay_ps=12,invert=true,writes=[{bit=6,value=true}]},
+  {name="shore",from="spine",to="rn",delay_ps=9,invert=true,writes=[{bit=7,value=true}]},
+  {name="deep",from="spine",to="tn",delay_ps=15,invert=true,writes=[{bit=8,value=true}]},
+  {name="bay",from="lock",to="guard",delay_ps=11,writes=[{bit=9,value=true}]},
+  {name="cape",from="spare",to="guard",delay_ps=18,writes=[{bit=10,value=true}]},
+  {name="inlet_ray",from="vis",to="view",delay_ps=16,writes=[{bit=11,value=true}]},
+  {name="dune",from="grant",to="east",delay_ps=32,writes=[{bit=12,value=true}]},
+  {name="surf",from="hush",to="west",delay_ps=26,writes=[{bit=13,value=true}]},
+]
+
+[recipe]
+order = "lsb"
+crc = "ccitt_false"
+frames = [{source=[0,2]}]
+
+[modes.inlet]
+role = "input"
+output = "flow"
+arcs = [{kind="comb",from="PAD",to="flow",delay_ps=17}]
+
+[modes.outlet]
+role = "output"
+input = "mouth"
+arcs = [{kind="comb",from="mouth",to="PAD",delay_ps=23}]
+
+[modes.curl]
+role = "logic"
+inputs = ["sun","sea"]
+output = "tip"
+result = "knot"
+nodes = [{name="knot",op="table",address=["sun","sea"],offsets=[1,3,2,0]}]
+arcs = [
+  {kind="comb",from="sun",to="tip",delay_ps=35},
+  {kind="comb",from="sea",to="tip",delay_ps=39},
+]
+
+[modes.eel]
+role = "fixed"
+inputs = ["fin","tail"]
+output = "crest"
+truth = "0110"
+arcs = [
+  {kind="comb",from="fin",to="crest",delay_ps=27},
+  {kind="comb",from="tail",to="crest",delay_ps=33},
+]
+
+[modes.ray]
+role = "fixed"
+inputs = ["fin","tail"]
+output = "crest"
+truth = "0111"
+arcs = [
+  {kind="comb",from="fin",to="crest",delay_ps=24},
+  {kind="comb",from="tail",to="crest",delay_ps=29},
+]
