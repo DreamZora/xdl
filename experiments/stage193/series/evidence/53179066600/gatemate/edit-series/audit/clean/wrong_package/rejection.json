@@ -1,0 +1,4 @@
+{
+  "status": "failed",
+  "error": "E_DEVICE_DATA: target part/package mismatch: pins require ccgm1a1-wrong, data describes ccgm1a1-fbga324\n"
+}

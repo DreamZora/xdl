@@ -1,0 +1,2 @@
+FATAL: bench.v:19: cycle=5 clk=1 want=10001 got=11000
+       Time: 575000  Scope: bench.compare

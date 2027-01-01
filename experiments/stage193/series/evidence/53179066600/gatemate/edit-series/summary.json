@@ -1,0 +1,3856 @@
+{
+  "revision": "5fa1d946442285072a2dfb5b9313f25ddd85416b3466a8d299a6ec53d83541cd",
+  "compiler": "xumi 0.1.0-alpha.1",
+  "family": "gatemate",
+  "seed": 1,
+  "board": "not_run",
+  "signoff": "not_verified",
+  "data": "https://github.com/YosysHQ/prjpeppercorn/tree/c9fbd13c7d671a41285d2cc176842a601611ea3e\nConverter tree: dab7441281b3adc4e5ebc7054dab28dea0ad2cf6cc74bddbadcf8d4f447530e8\n",
+  "failures": {},
+  "lanes": {
+    "rows": [
+      {
+        "step": "original",
+        "live_ns": 39757424,
+        "clean_ns": 6606429,
+        "layout_equal": true,
+        "image_equal": true,
+        "incremental": {
+          "action": "rebuild",
+          "checkpoint_written": false,
+          "definitions_rebuilt": [
+            "lanes"
+          ],
+          "definitions_reused": [],
+          "device_index_reused": false,
+          "from": "none",
+          "invalidated": [
+            "initial"
+          ],
+          "reused_edges": 0,
+          "reused_sites": 0,
+          "timing": {
+            "action": "recompute",
+            "reason": "rebuild",
+            "reused_corners": [],
+            "reused_paths": 0
+          },
+          "transfer": {
+            "changed_crc_frames": 0,
+            "changed_payload_frames": 0,
+            "first_rebuilt_frame": 0,
+            "frames": 1,
+            "invalidated": "cold",
+            "newly_enabled_frames": 0,
+            "rebuilt_bytes": 9,
+            "rebuilt_frames": 1,
+            "rebuilt_records": 0,
+            "replayed_crc_frames": 0,
+            "reused_bytes": 0,
+            "reused_frames": 0,
+            "reused_records": 0,
+            "skipped_frames": 0
+          }
+        },
+        "router": null,
+        "clean_router": null,
+        "modifications": 0,
+        "cumulative_extra_ns": 33150995,
+        "clean": {
+          "opt": "area-3",
+          "source": "cli",
+          "image": "006e00000000000000",
+          "drivers": {
+            "q": 1
+          },
+          "tracks": 15,
+          "runner_tracks": 17,
+          "longest_ps": 990,
+          "slacks_ps": {
+            "a->q": {
+              "setup": 10,
+              "hold": 35
+            },
+            "b->q": {
+              "setup": 12,
+              "hold": 35
+            }
+          }
+        },
+        "live": {
+          "opt": "area-3",
+          "source": "cli",
+          "image": "006e00000000000000",
+          "drivers": {
+            "q": 1
+          },
+          "tracks": 15,
+          "runner_tracks": 17,
+          "longest_ps": 990,
+          "slacks_ps": {
+            "a->q": {
+              "setup": 10,
+              "hold": 35
+            },
+            "b->q": {
+              "setup": 12,
+              "hold": 35
+            }
+          }
+        }
+      },
+      {
+        "step": "tight",
+        "live_ns": 2626206,
+        "clean_ns": 6212077,
+        "layout_equal": true,
+        "image_equal": true,
+        "incremental": {
+          "action": "rebuild",
+          "checkpoint_written": true,
+          "definitions_rebuilt": [
+            "lanes"
+          ],
+          "definitions_reused": [],
+          "device_index_reused": true,
+          "from": "session",
+          "invalidated": [
+            "timing"
+          ],
+          "reused_edges": 0,
+          "reused_sites": 0,
+          "timing": {
+            "action": "recompute",
+            "reason": "rebuild",
+            "reused_corners": [],
+            "reused_paths": 0
+          },
+          "transfer": {
+            "changed_crc_frames": 0,
+            "changed_payload_frames": 0,
+            "first_rebuilt_frame": 0,
+            "frames": 1,
+            "invalidated": "cold",
+            "newly_enabled_frames": 0,
+            "rebuilt_bytes": 9,
+            "rebuilt_frames": 1,
+            "rebuilt_records": 0,
+            "replayed_crc_frames": 0,
+            "reused_bytes": 0,
+            "reused_frames": 0,
+            "reused_records": 0,
+            "skipped_frames": 0
+          }
+        },
+        "router": null,
+        "clean_router": null,
+        "modifications": 1,
+        "cumulative_extra_ns": 29565124,
+        "clean": {
+          "opt": "area-3",
+          "source": "cli",
+          "image": "00000000000000006e",
+          "drivers": {
+            "q": 8
+          },
+          "tracks": 17,
+          "runner_tracks": 20,
+          "longest_ps": 880,
+          "slacks_ps": {
+            "a->q": {
+              "setup": 20,
+              "hold": 35
+            },
+            "b->q": {
+              "setup": 22,
+              "hold": 35
+            }
+          }
+        },
+        "live": {
+          "opt": "area-3",
+          "source": "cli",
+          "image": "00000000000000006e",
+          "drivers": {
+            "q": 8
+          },
+          "tracks": 17,
+          "runner_tracks": 20,
+          "longest_ps": 880,
+          "slacks_ps": {
+            "a->q": {
+              "setup": 20,
+              "hold": 35
+            },
+            "b->q": {
+              "setup": 22,
+              "hold": 35
+            }
+          }
+        }
+      },
+      {
+        "step": "slower",
+        "live_ns": 6592518,
+        "clean_ns": 6195860,
+        "layout_equal": true,
+        "image_equal": true,
+        "incremental": {
+          "action": "rebuild",
+          "checkpoint_written": false,
+          "definitions_rebuilt": [
+            "lanes"
+          ],
+          "definitions_reused": [],
+          "device_index_reused": false,
+          "from": "checkpoint",
+          "invalidated": [
+            "device"
+          ],
+          "reused_edges": 0,
+          "reused_sites": 0,
+          "timing": {
+            "action": "recompute",
+            "reason": "rebuild",
+            "reused_corners": [],
+            "reused_paths": 0
+          },
+          "transfer": {
+            "changed_crc_frames": 0,
+            "changed_payload_frames": 0,
+            "first_rebuilt_frame": 0,
+            "frames": 1,
+            "invalidated": "cold",
+            "newly_enabled_frames": 0,
+            "rebuilt_bytes": 9,
+            "rebuilt_frames": 1,
+            "rebuilt_records": 0,
+            "replayed_crc_frames": 0,
+            "reused_bytes": 0,
+            "reused_frames": 0,
+            "reused_records": 0,
+            "skipped_frames": 0
+          }
+        },
+        "router": null,
+        "clean_router": null,
+        "modifications": 2,
+        "cumulative_extra_ns": 29961782,
+        "clean": {
+          "opt": "area-3",
+          "source": "cli",
+          "image": "00000000006e000000",
+          "drivers": {
+            "q": 5
+          },
+          "tracks": 20,
+          "runner_tracks": 23,
+          "longest_ps": 790,
+          "slacks_ps": {
+            "a->q": {
+              "setup": 110,
+              "hold": 35
+            },
+            "b->q": {
+              "setup": 112,
+              "hold": 35
+            }
+          }
+        },
+        "live": {
+          "opt": "area-3",
+          "source": "cli",
+          "image": "00000000006e000000",
+          "drivers": {
+            "q": 5
+          },
+          "tracks": 20,
+          "runner_tracks": 23,
+          "longest_ps": 790,
+          "slacks_ps": {
+            "a->q": {
+              "setup": 110,
+              "hold": 35
+            },
+            "b->q": {
+              "setup": 112,
+              "hold": 35
+            }
+          }
+        }
+      },
+      {
+        "step": "fast",
+        "live_ns": 2323248,
+        "clean_ns": 7072214,
+        "layout_equal": true,
+        "image_equal": true,
+        "incremental": {
+          "action": "rebuild",
+          "checkpoint_written": false,
+          "definitions_rebuilt": [],
+          "definitions_reused": [
+            "lanes"
+          ],
+          "device_index_reused": true,
+          "from": "session",
+          "invalidated": [
+            "opt"
+          ],
+          "reused_edges": 0,
+          "reused_sites": 0,
+          "timing": {
+            "action": "recompute",
+            "reason": "rebuild",
+            "reused_corners": [],
+            "reused_paths": 0
+          },
+          "transfer": {
+            "changed_crc_frames": 0,
+            "changed_payload_frames": 0,
+            "first_rebuilt_frame": 0,
+            "frames": 1,
+            "invalidated": "cold",
+            "newly_enabled_frames": 0,
+            "rebuilt_bytes": 9,
+            "rebuilt_frames": 1,
+            "rebuilt_records": 0,
+            "replayed_crc_frames": 0,
+            "reused_bytes": 0,
+            "reused_frames": 0,
+            "reused_records": 0,
+            "skipped_frames": 0
+          }
+        },
+        "router": null,
+        "clean_router": null,
+        "modifications": 3,
+        "cumulative_extra_ns": 25212816,
+        "clean": {
+          "opt": "timing-3",
+          "source": "cli",
+          "image": "000000006e00000000",
+          "drivers": {
+            "q": 4
+          },
+          "tracks": 99,
+          "runner_tracks": 83,
+          "longest_ps": 340,
+          "slacks_ps": {
+            "a->q": {
+              "setup": 560,
+              "hold": 25
+            },
+            "b->q": {
+              "setup": 562,
+              "hold": 25
+            }
+          }
+        },
+        "live": {
+          "opt": "timing-3",
+          "source": "cli",
+          "image": "000000006e00000000",
+          "drivers": {
+            "q": 4
+          },
+          "tracks": 99,
+          "runner_tracks": 83,
+          "longest_ps": 340,
+          "slacks_ps": {
+            "a->q": {
+              "setup": 560,
+              "hold": 25
+            },
+            "b->q": {
+              "setup": 562,
+              "hold": 25
+            }
+          }
+        }
+      },
+      {
+        "step": "impossible",
+        "live_ns": 1962047,
+        "clean_ns": 5806171,
+        "rejected": "no eligible candidate",
+        "live_error": "E_IMPLEMENT: no eligible candidate: {\"available\":{\"tracks\":100},\"candidates\":[{\"area\":\"13/25\",\"dominated_by\":null,\"key\":\"[\\\"compact\\\",[\\\"pad_a\\\",\\\"pad_b\\\",\\\"pad_clk\\\",\\\"pad_q\\\",\\\"lane0\\\"],[[0,[\\\"a0\\\"]],[1,[\\\"b0\\\"]],[2,[]],[3,[\\\"q0\\\"]]]]\",\"limiting_endpoint\":\"[\\\"bench\\\",\\\"clk\\\",\\\"q\\\",\\\"I\\\",\\\"setup\\\",true,true]\",\"limiting_pool\":\"tracks\",\"occupied\":{\"tracks\":52},\"peak\":\"13/25\",\"rejected\":[\"endpoint [\\\"bench\\\",\\\"clk\\\",\\\"q\\\",\\\"I\\\",\\\"setup\\\",true,true]: negative slack -181 ps\"],\"score\":null,\"slack_ps\":{\"[\\\"bench\\\",\\\"clk\\\",\\\"q\\\",\\\"I\\\",\\\"hold\\\",true,true]\":\"35\",\"[\\\"bench\\\",\\\"clk\\\",\\\"q\\\",\\\"I\\\",\\\"setup\\",
+        "clean_error": "E_IMPLEMENT: no eligible candidate: {\"available\":{\"tracks\":100},\"candidates\":[{\"area\":\"13/25\",\"dominated_by\":null,\"key\":\"[\\\"compact\\\",[\\\"pad_a\\\",\\\"pad_b\\\",\\\"pad_clk\\\",\\\"pad_q\\\",\\\"lane0\\\"],[[0,[\\\"a0\\\"]],[1,[\\\"b0\\\"]],[2,[]],[3,[\\\"q0\\\"]]]]\",\"limiting_endpoint\":\"[\\\"bench\\\",\\\"clk\\\",\\\"q\\\",\\\"I\\\",\\\"setup\\\",true,true]\",\"limiting_pool\":\"tracks\",\"occupied\":{\"tracks\":52},\"peak\":\"13/25\",\"rejected\":[\"endpoint [\\\"bench\\\",\\\"clk\\\",\\\"q\\\",\\\"I\\\",\\\"setup\\\",true,true]: negative slack -181 ps\"],\"score\":null,\"slack_ps\":{\"[\\\"bench\\\",\\\"clk\\\",\\\"q\\\",\\\"I\\\",\\\"hold\\\",true,true]\":\"35\",\"[\\\"bench\\\",\\\"clk\\\",\\\"q\\\",\\\"I\\\",\\\"setup\\",
+        "modifications": 3,
+        "cumulative_extra_ns": 21368692
+      },
+      {
+        "step": "recovered",
+        "live_ns": 673301,
+        "clean_ns": 5844599,
+        "layout_equal": true,
+        "image_equal": true,
+        "incremental": {
+          "action": "reuse",
+          "changed_parameter_bits": {},
+          "checkpoint_written": true,
+          "definitions_rebuilt": [],
+          "definitions_reused": [
+            "lanes"
+          ],
+          "device_index_reused": true,
+          "from": "session",
+          "reused_edges": 3,
+          "reused_sites": 5,
+          "rewired_sinks": [],
+          "timing": {
+            "action": "reuse",
+            "reason": "unchanged",
+            "recomputed_corners": [],
+            "recomputed_paths": 0,
+            "reused_corners": [
+              "bench"
+            ],
+            "reused_paths": 2
+          },
+          "transfer": {
+            "changed_crc_frames": 0,
+            "changed_payload_frames": 0,
+            "first_rebuilt_frame": null,
+            "frames": 1,
+            "invalidated": null,
+            "newly_enabled_frames": 0,
+            "rebuilt_bytes": 0,
+            "rebuilt_frames": 0,
+            "rebuilt_records": 0,
+            "replayed_crc_frames": 0,
+            "reused_bytes": 9,
+            "reused_frames": 1,
+            "reused_records": 0,
+            "skipped_frames": 0
+          }
+        },
+        "router": null,
+        "clean_router": null,
+        "modifications": 3,
+        "cumulative_extra_ns": 16197394,
+        "clean": {
+          "opt": "timing-3",
+          "source": "cli",
+          "image": "000000006e00000000",
+          "drivers": {
+            "q": 4
+          },
+          "tracks": 99,
+          "runner_tracks": 83,
+          "longest_ps": 340,
+          "slacks_ps": {
+            "a->q": {
+              "setup": 560,
+              "hold": 25
+            },
+            "b->q": {
+              "setup": 562,
+              "hold": 25
+            }
+          }
+        },
+        "live": {
+          "opt": "timing-3",
+          "source": "cli",
+          "image": "000000006e00000000",
+          "drivers": {
+            "q": 4
+          },
+          "tracks": 99,
+          "runner_tracks": 83,
+          "longest_ps": 340,
+          "slacks_ps": {
+            "a->q": {
+              "setup": 560,
+              "hold": 25
+            },
+            "b->q": {
+              "setup": 562,
+              "hold": 25
+            }
+          }
+        }
+      },
+      {
+        "step": "original-grade",
+        "live_ns": 6087759,
+        "clean_ns": 5788530,
+        "layout_equal": true,
+        "image_equal": true,
+        "incremental": {
+          "action": "rebuild",
+          "checkpoint_written": false,
+          "definitions_rebuilt": [
+            "lanes"
+          ],
+          "definitions_reused": [],
+          "device_index_reused": false,
+          "from": "checkpoint",
+          "invalidated": [
+            "device"
+          ],
+          "reused_edges": 0,
+          "reused_sites": 0,
+          "timing": {
+            "action": "recompute",
+            "reason": "rebuild",
+            "reused_corners": [],
+            "reused_paths": 0
+          },
+          "transfer": {
+            "changed_crc_frames": 0,
+            "changed_payload_frames": 0,
+            "first_rebuilt_frame": 0,
+            "frames": 1,
+            "invalidated": "cold",
+            "newly_enabled_frames": 0,
+            "rebuilt_bytes": 9,
+            "rebuilt_frames": 1,
+            "rebuilt_records": 0,
+            "replayed_crc_frames": 0,
+            "reused_bytes": 0,
+            "reused_frames": 0,
+            "reused_records": 0,
+            "skipped_frames": 0
+          }
+        },
+        "router": null,
+        "clean_router": null,
+        "modifications": 4,
+        "cumulative_extra_ns": 16496623,
+        "clean": {
+          "opt": "timing-3",
+          "source": "cli",
+          "image": "000000006e00000000",
+          "drivers": {
+            "q": 4
+          },
+          "tracks": 99,
+          "runner_tracks": 83,
+          "longest_ps": 340,
+          "slacks_ps": {
+            "a->q": {
+              "setup": 560,
+              "hold": 25
+            },
+            "b->q": {
+              "setup": 562,
+              "hold": 25
+            }
+          }
+        },
+        "live": {
+          "opt": "timing-3",
+          "source": "cli",
+          "image": "000000006e00000000",
+          "drivers": {
+            "q": 4
+          },
+          "tracks": 99,
+          "runner_tracks": 83,
+          "longest_ps": 340,
+          "slacks_ps": {
+            "a->q": {
+              "setup": 560,
+              "hold": 25
+            },
+            "b->q": {
+              "setup": 562,
+              "hold": 25
+            }
+          }
+        }
+      },
+      {
+        "step": "restored",
+        "live_ns": 2284208,
+        "clean_ns": 6276161,
+        "layout_equal": true,
+        "image_equal": true,
+        "incremental": {
+          "action": "rebuild",
+          "checkpoint_written": false,
+          "definitions_rebuilt": [
+            "lanes"
+          ],
+          "definitions_reused": [],
+          "device_index_reused": true,
+          "from": "session",
+          "invalidated": [
+            "opt",
+            "timing"
+          ],
+          "reused_edges": 0,
+          "reused_sites": 0,
+          "timing": {
+            "action": "recompute",
+            "reason": "rebuild",
+            "reused_corners": [],
+            "reused_paths": 0
+          },
+          "transfer": {
+            "changed_crc_frames": 0,
+            "changed_payload_frames": 0,
+            "first_rebuilt_frame": 0,
+            "frames": 1,
+            "invalidated": "cold",
+            "newly_enabled_frames": 0,
+            "rebuilt_bytes": 9,
+            "rebuilt_frames": 1,
+            "rebuilt_records": 0,
+            "replayed_crc_frames": 0,
+            "reused_bytes": 0,
+            "reused_frames": 0,
+            "reused_records": 0,
+            "skipped_frames": 0
+          }
+        },
+        "router": null,
+        "clean_router": null,
+        "modifications": 5,
+        "cumulative_extra_ns": 12504670,
+        "clean": {
+          "opt": "area-3",
+          "source": "cli",
+          "image": "006e00000000000000",
+          "drivers": {
+            "q": 1
+          },
+          "tracks": 15,
+          "runner_tracks": 17,
+          "longest_ps": 990,
+          "slacks_ps": {
+            "a->q": {
+              "setup": 10,
+              "hold": 35
+            },
+            "b->q": {
+              "setup": 12,
+              "hold": 35
+            }
+          }
+        },
+        "live": {
+          "opt": "area-3",
+          "source": "cli",
+          "image": "006e00000000000000",
+          "drivers": {
+            "q": 1
+          },
+          "tracks": 15,
+          "runner_tracks": 17,
+          "longest_ps": 990,
+          "slacks_ps": {
+            "a->q": {
+              "setup": 10,
+              "hold": 35
+            },
+            "b->q": {
+              "setup": 12,
+              "hold": 35
+            }
+          }
+        }
+      },
+      {
+        "step": "area-2",
+        "live_ns": 2345923,
+        "clean_ns": 6336688,
+        "layout_equal": true,
+        "image_equal": true,
+        "incremental": {
+          "action": "rebuild",
+          "checkpoint_written": false,
+          "definitions_rebuilt": [],
+          "definitions_reused": [
+            "lanes"
+          ],
+          "device_index_reused": true,
+          "from": "session",
+          "invalidated": [
+            "opt"
+          ],
+          "reused_edges": 0,
+          "reused_sites": 0,
+          "timing": {
+            "action": "recompute",
+            "reason": "rebuild",
+            "reused_corners": [],
+            "reused_paths": 0
+          },
+          "transfer": {
+            "changed_crc_frames": 0,
+            "changed_payload_frames": 0,
+            "first_rebuilt_frame": 0,
+            "frames": 1,
+            "invalidated": "cold",
+            "newly_enabled_frames": 0,
+            "rebuilt_bytes": 9,
+            "rebuilt_frames": 1,
+            "rebuilt_records": 0,
+            "replayed_crc_frames": 0,
+            "reused_bytes": 0,
+            "reused_frames": 0,
+            "reused_records": 0,
+            "skipped_frames": 0
+          }
+        },
+        "router": null,
+        "clean_router": null,
+        "modifications": 6,
+        "cumulative_extra_ns": 8513905,
+        "clean": {
+          "opt": "area-2",
+          "source": "cli",
+          "image": "00000000000000006e",
+          "drivers": {
+            "q": 8
+          },
+          "tracks": 17,
+          "runner_tracks": 20,
+          "longest_ps": 880,
+          "slacks_ps": {
+            "a->q": {
+              "setup": 120,
+              "hold": 35
+            },
+            "b->q": {
+              "setup": 122,
+              "hold": 35
+            }
+          }
+        },
+        "live": {
+          "opt": "area-2",
+          "source": "cli",
+          "image": "00000000000000006e",
+          "drivers": {
+            "q": 8
+          },
+          "tracks": 17,
+          "runner_tracks": 20,
+          "longest_ps": 880,
+          "slacks_ps": {
+            "a->q": {
+              "setup": 120,
+              "hold": 35
+            },
+            "b->q": {
+              "setup": 122,
+              "hold": 35
+            }
+          }
+        }
+      },
+      {
+        "step": "area-1",
+        "live_ns": 2237935,
+        "clean_ns": 6084941,
+        "layout_equal": true,
+        "image_equal": true,
+        "incremental": {
+          "action": "rebuild",
+          "checkpoint_written": false,
+          "definitions_rebuilt": [],
+          "definitions_reused": [
+            "lanes"
+          ],
+          "device_index_reused": true,
+          "from": "session",
+          "invalidated": [
+            "opt"
+          ],
+          "reused_edges": 0,
+          "reused_sites": 0,
+          "timing": {
+            "action": "recompute",
+            "reason": "rebuild",
+            "reused_corners": [],
+            "reused_paths": 0
+          },
+          "transfer": {
+            "changed_crc_frames": 0,
+            "changed_payload_frames": 0,
+            "first_rebuilt_frame": 0,
+            "frames": 1,
+            "invalidated": "cold",
+            "newly_enabled_frames": 0,
+            "rebuilt_bytes": 9,
+            "rebuilt_frames": 1,
+            "rebuilt_records": 0,
+            "replayed_crc_frames": 0,
+            "reused_bytes": 0,
+            "reused_frames": 0,
+            "reused_records": 0,
+            "skipped_frames": 0
+          }
+        },
+        "router": null,
+        "clean_router": null,
+        "modifications": 7,
+        "cumulative_extra_ns": 4666899,
+        "clean": {
+          "opt": "area-1",
+          "source": "cli",
+          "image": "00000000006e000000",
+          "drivers": {
+            "q": 5
+          },
+          "tracks": 20,
+          "runner_tracks": 23,
+          "longest_ps": 790,
+          "slacks_ps": {
+            "a->q": {
+              "setup": 210,
+              "hold": 35
+            },
+            "b->q": {
+              "setup": 212,
+              "hold": 35
+            }
+          }
+        },
+        "live": {
+          "opt": "area-1",
+          "source": "cli",
+          "image": "00000000006e000000",
+          "drivers": {
+            "q": 5
+          },
+          "tracks": 20,
+          "runner_tracks": 23,
+          "longest_ps": 790,
+          "slacks_ps": {
+            "a->q": {
+              "setup": 210,
+              "hold": 35
+            },
+            "b->q": {
+              "setup": 212,
+              "hold": 35
+            }
+          }
+        }
+      },
+      {
+        "step": "balanced-1",
+        "live_ns": 2279815,
+        "clean_ns": 6253265,
+        "layout_equal": true,
+        "image_equal": true,
+        "incremental": {
+          "action": "rebuild",
+          "checkpoint_written": false,
+          "definitions_rebuilt": [],
+          "definitions_reused": [
+            "lanes"
+          ],
+          "device_index_reused": true,
+          "from": "session",
+          "invalidated": [
+            "opt"
+          ],
+          "reused_edges": 0,
+          "reused_sites": 0,
+          "timing": {
+            "action": "recompute",
+            "reason": "rebuild",
+            "reused_corners": [],
+            "reused_paths": 0
+          },
+          "transfer": {
+            "changed_crc_frames": 0,
+            "changed_payload_frames": 0,
+            "first_rebuilt_frame": 0,
+            "frames": 1,
+            "invalidated": "cold",
+            "newly_enabled_frames": 0,
+            "rebuilt_bytes": 9,
+            "rebuilt_frames": 1,
+            "rebuilt_records": 0,
+            "replayed_crc_frames": 0,
+            "reused_bytes": 0,
+            "reused_frames": 0,
+            "reused_records": 0,
+            "skipped_frames": 0
+          }
+        },
+        "router": null,
+        "clean_router": null,
+        "modifications": 8,
+        "cumulative_extra_ns": 693449,
+        "clean": {
+          "opt": "balanced-1",
+          "source": "cli",
+          "image": "0000006e0000000000",
+          "drivers": {
+            "q": 3
+          },
+          "tracks": 23,
+          "runner_tracks": 35,
+          "longest_ps": 750,
+          "slacks_ps": {
+            "a->q": {
+              "setup": 250,
+              "hold": 35
+            },
+            "b->q": {
+              "setup": 252,
+              "hold": 35
+            }
+          }
+        },
+        "live": {
+          "opt": "balanced-1",
+          "source": "cli",
+          "image": "0000006e0000000000",
+          "drivers": {
+            "q": 3
+          },
+          "tracks": 23,
+          "runner_tracks": 35,
+          "longest_ps": 750,
+          "slacks_ps": {
+            "a->q": {
+              "setup": 250,
+              "hold": 35
+            },
+            "b->q": {
+              "setup": 252,
+              "hold": 35
+            }
+          }
+        }
+      },
+      {
+        "step": "balanced-2",
+        "live_ns": 2210365,
+        "clean_ns": 5952782,
+        "layout_equal": true,
+        "image_equal": true,
+        "incremental": {
+          "action": "rebuild",
+          "checkpoint_written": false,
+          "definitions_rebuilt": [],
+          "definitions_reused": [
+            "lanes"
+          ],
+          "device_index_reused": true,
+          "from": "session",
+          "invalidated": [
+            "opt"
+          ],
+          "reused_edges": 0,
+          "reused_sites": 0,
+          "timing": {
+            "action": "recompute",
+            "reason": "rebuild",
+            "reused_corners": [],
+            "reused_paths": 0
+          },
+          "transfer": {
+            "changed_crc_frames": 0,
+            "changed_payload_frames": 0,
+            "first_rebuilt_frame": 0,
+            "frames": 1,
+            "invalidated": "cold",
+            "newly_enabled_frames": 0,
+            "rebuilt_bytes": 9,
+            "rebuilt_frames": 1,
+            "rebuilt_records": 0,
+            "replayed_crc_frames": 0,
+            "reused_bytes": 0,
+            "reused_frames": 0,
+            "reused_records": 0,
+            "skipped_frames": 0
+          }
+        },
+        "router": null,
+        "clean_router": null,
+        "modifications": 9,
+        "cumulative_extra_ns": -3048968,
+        "clean": {
+          "opt": "balanced-2",
+          "source": "cli",
+          "image": "0000000000006e0000",
+          "drivers": {
+            "q": 6
+          },
+          "tracks": 35,
+          "runner_tracks": 52,
+          "longest_ps": 640,
+          "slacks_ps": {
+            "a->q": {
+              "setup": 360,
+              "hold": 35
+            },
+            "b->q": {
+              "setup": 362,
+              "hold": 35
+            }
+          }
+        },
+        "live": {
+          "opt": "balanced-2",
+          "source": "cli",
+          "image": "0000000000006e0000",
+          "drivers": {
+            "q": 6
+          },
+          "tracks": 35,
+          "runner_tracks": 52,
+          "longest_ps": 640,
+          "slacks_ps": {
+            "a->q": {
+              "setup": 360,
+              "hold": 35
+            },
+            "b->q": {
+              "setup": 362,
+              "hold": 35
+            }
+          }
+        }
+      },
+      {
+        "step": "balanced-3",
+        "live_ns": 2274901,
+        "clean_ns": 6036870,
+        "layout_equal": true,
+        "image_equal": true,
+        "incremental": {
+          "action": "rebuild",
+          "checkpoint_written": false,
+          "definitions_rebuilt": [],
+          "definitions_reused": [
+            "lanes"
+          ],
+          "device_index_reused": true,
+          "from": "session",
+          "invalidated": [
+            "opt"
+          ],
+          "reused_edges": 0,
+          "reused_sites": 0,
+          "timing": {
+            "action": "recompute",
+            "reason": "rebuild",
+            "reused_corners": [],
+            "reused_paths": 0
+          },
+          "transfer": {
+            "changed_crc_frames": 0,
+            "changed_payload_frames": 0,
+            "first_rebuilt_frame": 0,
+            "frames": 1,
+            "invalidated": "cold",
+            "newly_enabled_frames": 0,
+            "rebuilt_bytes": 9,
+            "rebuilt_frames": 1,
+            "rebuilt_records": 0,
+            "replayed_crc_frames": 0,
+            "reused_bytes": 0,
+            "reused_frames": 0,
+            "reused_records": 0,
+            "skipped_frames": 0
+          }
+        },
+        "router": null,
+        "clean_router": null,
+        "modifications": 10,
+        "cumulative_extra_ns": -6810937,
+        "clean": {
+          "opt": "balanced-3",
+          "source": "cli",
+          "image": "6e0000000000000000",
+          "drivers": {
+            "q": 0
+          },
+          "tracks": 52,
+          "runner_tracks": 35,
+          "longest_ps": 520,
+          "slacks_ps": {
+            "a->q": {
+              "setup": 480,
+              "hold": 35
+            },
+            "b->q": {
+              "setup": 482,
+              "hold": 35
+            }
+          }
+        },
+        "live": {
+          "opt": "balanced-3",
+          "source": "cli",
+          "image": "6e0000000000000000",
+          "drivers": {
+            "q": 0
+          },
+          "tracks": 52,
+          "runner_tracks": 35,
+          "longest_ps": 520,
+          "slacks_ps": {
+            "a->q": {
+              "setup": 480,
+              "hold": 35
+            },
+            "b->q": {
+              "setup": 482,
+              "hold": 35
+            }
+          }
+        }
+      },
+      {
+        "step": "timing-1",
+        "live_ns": 2184204,
+        "clean_ns": 6087521,
+        "layout_equal": true,
+        "image_equal": true,
+        "incremental": {
+          "action": "rebuild",
+          "checkpoint_written": false,
+          "definitions_rebuilt": [],
+          "definitions_reused": [
+            "lanes"
+          ],
+          "device_index_reused": true,
+          "from": "session",
+          "invalidated": [
+            "opt"
+          ],
+          "reused_edges": 0,
+          "reused_sites": 0,
+          "timing": {
+            "action": "recompute",
+            "reason": "rebuild",
+            "reused_corners": [],
+            "reused_paths": 0
+          },
+          "transfer": {
+            "changed_crc_frames": 0,
+            "changed_payload_frames": 0,
+            "first_rebuilt_frame": 0,
+            "frames": 1,
+            "invalidated": "cold",
+            "newly_enabled_frames": 0,
+            "rebuilt_bytes": 9,
+            "rebuilt_frames": 1,
+            "rebuilt_records": 0,
+            "replayed_crc_frames": 0,
+            "reused_bytes": 0,
+            "reused_frames": 0,
+            "reused_records": 0,
+            "skipped_frames": 0
+          }
+        },
+        "router": null,
+        "clean_router": null,
+        "modifications": 11,
+        "cumulative_extra_ns": -10714254,
+        "clean": {
+          "opt": "timing-1",
+          "source": "cli",
+          "image": "00006e000000000000",
+          "drivers": {
+            "q": 2
+          },
+          "tracks": 72,
+          "runner_tracks": 83,
+          "longest_ps": 400,
+          "slacks_ps": {
+            "a->q": {
+              "setup": 600,
+              "hold": 35
+            },
+            "b->q": {
+              "setup": 602,
+              "hold": 35
+            }
+          }
+        },
+        "live": {
+          "opt": "timing-1",
+          "source": "cli",
+          "image": "00006e000000000000",
+          "drivers": {
+            "q": 2
+          },
+          "tracks": 72,
+          "runner_tracks": 83,
+          "longest_ps": 400,
+          "slacks_ps": {
+            "a->q": {
+              "setup": 600,
+              "hold": 35
+            },
+            "b->q": {
+              "setup": 602,
+              "hold": 35
+            }
+          }
+        }
+      },
+      {
+        "step": "timing-2",
+        "live_ns": 2268250,
+        "clean_ns": 5893713,
+        "layout_equal": true,
+        "image_equal": true,
+        "incremental": {
+          "action": "rebuild",
+          "checkpoint_written": false,
+          "definitions_rebuilt": [],
+          "definitions_reused": [
+            "lanes"
+          ],
+          "device_index_reused": true,
+          "from": "session",
+          "invalidated": [
+            "opt"
+          ],
+          "reused_edges": 0,
+          "reused_sites": 0,
+          "timing": {
+            "action": "recompute",
+            "reason": "rebuild",
+            "reused_corners": [],
+            "reused_paths": 0
+          },
+          "transfer": {
+            "changed_crc_frames": 0,
+            "changed_payload_frames": 0,
+            "first_rebuilt_frame": 0,
+            "frames": 1,
+            "invalidated": "cold",
+            "newly_enabled_frames": 0,
+            "rebuilt_bytes": 9,
+            "rebuilt_frames": 1,
+            "rebuilt_records": 0,
+            "replayed_crc_frames": 0,
+            "reused_bytes": 0,
+            "reused_frames": 0,
+            "reused_records": 0,
+            "skipped_frames": 0
+          }
+        },
+        "router": null,
+        "clean_router": null,
+        "modifications": 12,
+        "cumulative_extra_ns": -14339717,
+        "clean": {
+          "opt": "timing-2",
+          "source": "cli",
+          "image": "000000000000006e00",
+          "drivers": {
+            "q": 7
+          },
+          "tracks": 83,
+          "runner_tracks": 72,
+          "longest_ps": 360,
+          "slacks_ps": {
+            "a->q": {
+              "setup": 640,
+              "hold": 35
+            },
+            "b->q": {
+              "setup": 642,
+              "hold": 35
+            }
+          }
+        },
+        "live": {
+          "opt": "timing-2",
+          "source": "cli",
+          "image": "000000000000006e00",
+          "drivers": {
+            "q": 7
+          },
+          "tracks": 83,
+          "runner_tracks": 72,
+          "longest_ps": 360,
+          "slacks_ps": {
+            "a->q": {
+              "setup": 640,
+              "hold": 35
+            },
+            "b->q": {
+              "setup": 642,
+              "hold": 35
+            }
+          }
+        }
+      },
+      {
+        "step": "timing-3",
+        "live_ns": 2126871,
+        "clean_ns": 5951114,
+        "layout_equal": true,
+        "image_equal": true,
+        "incremental": {
+          "action": "rebuild",
+          "checkpoint_written": false,
+          "definitions_rebuilt": [],
+          "definitions_reused": [
+            "lanes"
+          ],
+          "device_index_reused": true,
+          "from": "session",
+          "invalidated": [
+            "opt"
+          ],
+          "reused_edges": 0,
+          "reused_sites": 0,
+          "timing": {
+            "action": "recompute",
+            "reason": "rebuild",
+            "reused_corners": [],
+            "reused_paths": 0
+          },
+          "transfer": {
+            "changed_crc_frames": 0,
+            "changed_payload_frames": 0,
+            "first_rebuilt_frame": 0,
+            "frames": 1,
+            "invalidated": "cold",
+            "newly_enabled_frames": 0,
+            "rebuilt_bytes": 9,
+            "rebuilt_frames": 1,
+            "rebuilt_records": 0,
+            "replayed_crc_frames": 0,
+            "reused_bytes": 0,
+            "reused_frames": 0,
+            "reused_records": 0,
+            "skipped_frames": 0
+          }
+        },
+        "router": null,
+        "clean_router": null,
+        "modifications": 13,
+        "cumulative_extra_ns": -18163960,
+        "clean": {
+          "opt": "timing-3",
+          "source": "cli",
+          "image": "000000006e00000000",
+          "drivers": {
+            "q": 4
+          },
+          "tracks": 99,
+          "runner_tracks": 83,
+          "longest_ps": 340,
+          "slacks_ps": {
+            "a->q": {
+              "setup": 660,
+              "hold": 25
+            },
+            "b->q": {
+              "setup": 662,
+              "hold": 25
+            }
+          }
+        },
+        "live": {
+          "opt": "timing-3",
+          "source": "cli",
+          "image": "000000006e00000000",
+          "drivers": {
+            "q": 4
+          },
+          "tracks": 99,
+          "runner_tracks": 83,
+          "longest_ps": 340,
+          "slacks_ps": {
+            "a->q": {
+              "setup": 660,
+              "hold": 25
+            },
+            "b->q": {
+              "setup": 662,
+              "hold": 25
+            }
+          }
+        }
+      },
+      {
+        "step": "undo",
+        "live_ns": 2177764,
+        "clean_ns": 5946671,
+        "layout_equal": true,
+        "image_equal": true,
+        "incremental": {
+          "action": "rebuild",
+          "checkpoint_written": false,
+          "definitions_rebuilt": [],
+          "definitions_reused": [
+            "lanes"
+          ],
+          "device_index_reused": true,
+          "from": "session",
+          "invalidated": [
+            "opt"
+          ],
+          "reused_edges": 0,
+          "reused_sites": 0,
+          "timing": {
+            "action": "recompute",
+            "reason": "rebuild",
+            "reused_corners": [],
+            "reused_paths": 0
+          },
+          "transfer": {
+            "changed_crc_frames": 0,
+            "changed_payload_frames": 0,
+            "first_rebuilt_frame": 0,
+            "frames": 1,
+            "invalidated": "cold",
+            "newly_enabled_frames": 0,
+            "rebuilt_bytes": 9,
+            "rebuilt_frames": 1,
+            "rebuilt_records": 0,
+            "replayed_crc_frames": 0,
+            "reused_bytes": 0,
+            "reused_frames": 0,
+            "reused_records": 0,
+            "skipped_frames": 0
+          }
+        },
+        "router": null,
+        "clean_router": null,
+        "modifications": 14,
+        "cumulative_extra_ns": -21932867,
+        "clean": {
+          "opt": "area-3",
+          "source": "cli",
+          "image": "006e00000000000000",
+          "drivers": {
+            "q": 1
+          },
+          "tracks": 15,
+          "runner_tracks": 17,
+          "longest_ps": 990,
+          "slacks_ps": {
+            "a->q": {
+              "setup": 10,
+              "hold": 35
+            },
+            "b->q": {
+              "setup": 12,
+              "hold": 35
+            }
+          }
+        },
+        "live": {
+          "opt": "area-3",
+          "source": "cli",
+          "image": "006e00000000000000",
+          "drivers": {
+            "q": 1
+          },
+          "tracks": 15,
+          "runner_tracks": 17,
+          "longest_ps": 990,
+          "slacks_ps": {
+            "a->q": {
+              "setup": 10,
+              "hold": 35
+            },
+            "b->q": {
+              "setup": 12,
+              "hold": 35
+            }
+          }
+        }
+      }
+    ],
+    "break_even_edits": 9
+  },
+  "audit": {
+    "rows": [
+      {
+        "step": "original",
+        "live_ns": 1400900591,
+        "clean_ns": 1334998680,
+        "layout_equal": true,
+        "image_equal": true,
+        "incremental": {
+          "action": "rebuild",
+          "checkpoint_written": true,
+          "definitions_rebuilt": [
+            "audit",
+            "receipt_meter"
+          ],
+          "definitions_reused": [],
+          "device_index_reused": false,
+          "from": "none",
+          "invalidated": [
+            "initial"
+          ],
+          "reused_edges": 0,
+          "reused_sites": 0,
+          "timing": {
+            "action": "recompute",
+            "reason": "rebuild",
+            "reused_corners": [],
+            "reused_paths": 0
+          },
+          "transfer": {
+            "changed_crc_frames": 0,
+            "changed_payload_frames": 0,
+            "first_rebuilt_frame": 0,
+            "frames": 21231,
+            "invalidated": "cold",
+            "newly_enabled_frames": 0,
+            "rebuilt_bytes": 10325,
+            "rebuilt_frames": 262,
+            "rebuilt_records": 0,
+            "replayed_crc_frames": 0,
+            "reused_bytes": 0,
+            "reused_frames": 0,
+            "reused_records": 0,
+            "skipped_frames": 20969
+          }
+        },
+        "router": null,
+        "clean_router": null,
+        "modifications": 0,
+        "cumulative_extra_ns": 65901911,
+        "clean": {
+          "observations": 67,
+          "count": 2,
+          "independent_routing": true,
+          "rejected_first": "cycle=5 clk=1 want=10011 got=10001",
+          "graph": {
+            "resources": {
+              "clock": 1,
+              "input": 4,
+              "output": 5,
+              "dff": 5,
+              "lut": 24
+            },
+            "occupied": 74,
+            "paths": {
+              "wires": 474,
+              "switches": 440,
+              "records": 7003384,
+              "sinks": 63,
+              "other_active_inputs": 0,
+              "switches_without_delay": 68
+            },
+            "bits": 6166960,
+            "explicit_bits": 1837,
+            "image_bytes": 10325,
+            "image_sha256": "aa7f6ae137ad1556c54df6e893cf60aade5dea96d4adf2c970dda790db6790d1"
+          }
+        },
+        "live": {
+          "observations": 67,
+          "count": 2,
+          "independent_routing": true,
+          "rejected_first": "cycle=5 clk=1 want=10011 got=10001",
+          "graph": {
+            "resources": {
+              "clock": 1,
+              "input": 4,
+              "output": 5,
+              "dff": 5,
+              "lut": 24
+            },
+            "occupied": 74,
+            "paths": {
+              "wires": 474,
+              "switches": 440,
+              "records": 7003384,
+              "sinks": 63,
+              "other_active_inputs": 0,
+              "switches_without_delay": 68
+            },
+            "bits": 6166960,
+            "explicit_bits": 1837,
+            "image_bytes": 10325,
+            "image_sha256": "aa7f6ae137ad1556c54df6e893cf60aade5dea96d4adf2c970dda790db6790d1"
+          }
+        }
+      },
+      {
+        "step": "triple",
+        "live_ns": 626430601,
+        "clean_ns": 1290352562,
+        "layout_equal": true,
+        "image_equal": true,
+        "incremental": {
+          "action": "rebuild",
+          "checkpoint_written": false,
+          "definitions_rebuilt": [
+            "audit",
+            "receipt_meter"
+          ],
+          "definitions_reused": [],
+          "device_index_reused": true,
+          "from": "session",
+          "invalidated": [
+            "topology"
+          ],
+          "reused_edges": 0,
+          "reused_sites": 0,
+          "timing": {
+            "action": "recompute",
+            "reason": "rebuild",
+            "reused_corners": [],
+            "reused_paths": 0
+          },
+          "transfer": {
+            "changed_crc_frames": 0,
+            "changed_payload_frames": 0,
+            "first_rebuilt_frame": 0,
+            "frames": 21231,
+            "invalidated": "cold",
+            "newly_enabled_frames": 0,
+            "rebuilt_bytes": 10325,
+            "rebuilt_frames": 262,
+            "rebuilt_records": 0,
+            "replayed_crc_frames": 0,
+            "reused_bytes": 0,
+            "reused_frames": 0,
+            "reused_records": 0,
+            "skipped_frames": 20969
+          }
+        },
+        "router": null,
+        "clean_router": null,
+        "modifications": 1,
+        "cumulative_extra_ns": -598020050,
+        "clean": {
+          "observations": 67,
+          "count": 6,
+          "independent_routing": true,
+          "rejected_first": "cycle=5 clk=1 want=10001 got=10011",
+          "graph": {
+            "resources": {
+              "clock": 1,
+              "input": 4,
+              "output": 5,
+              "dff": 5,
+              "lut": 24
+            },
+            "occupied": 74,
+            "paths": {
+              "wires": 474,
+              "switches": 440,
+              "records": 7003384,
+              "sinks": 63,
+              "other_active_inputs": 0,
+              "switches_without_delay": 68
+            },
+            "bits": 6166960,
+            "explicit_bits": 1837,
+            "image_bytes": 10325,
+            "image_sha256": "41434b39a8fc45e36b9d015b98c7a074ef18e8061ad30377332984312a1b519b"
+          }
+        },
+        "live": {
+          "observations": 67,
+          "count": 6,
+          "independent_routing": true,
+          "rejected_first": "cycle=5 clk=1 want=10001 got=10011",
+          "graph": {
+            "resources": {
+              "clock": 1,
+              "input": 4,
+              "output": 5,
+              "dff": 5,
+              "lut": 24
+            },
+            "occupied": 74,
+            "paths": {
+              "wires": 474,
+              "switches": 440,
+              "records": 7003384,
+              "sinks": 63,
+              "other_active_inputs": 0,
+              "switches_without_delay": 68
+            },
+            "bits": 6166960,
+            "explicit_bits": 1837,
+            "image_bytes": 10325,
+            "image_sha256": "41434b39a8fc45e36b9d015b98c7a074ef18e8061ad30377332984312a1b519b"
+          }
+        }
+      },
+      {
+        "step": "repin",
+        "live_ns": 635229049,
+        "clean_ns": 1294707741,
+        "layout_equal": true,
+        "image_equal": true,
+        "incremental": {
+          "action": "rebuild",
+          "checkpoint_written": false,
+          "definitions_rebuilt": [
+            "audit",
+            "receipt_meter"
+          ],
+          "definitions_reused": [],
+          "device_index_reused": true,
+          "from": "session",
+          "invalidated": [
+            "pins"
+          ],
+          "reused_edges": 0,
+          "reused_sites": 0,
+          "timing": {
+            "action": "recompute",
+            "reason": "rebuild",
+            "reused_corners": [],
+            "reused_paths": 0
+          },
+          "transfer": {
+            "changed_crc_frames": 0,
+            "changed_payload_frames": 0,
+            "first_rebuilt_frame": 0,
+            "frames": 21231,
+            "invalidated": "cold",
+            "newly_enabled_frames": 0,
+            "rebuilt_bytes": 10450,
+            "rebuilt_frames": 262,
+            "rebuilt_records": 0,
+            "replayed_crc_frames": 0,
+            "reused_bytes": 0,
+            "reused_frames": 0,
+            "reused_records": 0,
+            "skipped_frames": 20969
+          }
+        },
+        "router": null,
+        "clean_router": null,
+        "modifications": 2,
+        "cumulative_extra_ns": -1257498742,
+        "clean": {
+          "observations": 67,
+          "count": 2,
+          "independent_routing": true,
+          "rejected_first": "cycle=5 clk=1 want=10001 got=11000",
+          "graph": {
+            "resources": {
+              "clock": 1,
+              "input": 4,
+              "output": 5,
+              "dff": 5,
+              "lut": 24
+            },
+            "occupied": 74,
+            "paths": {
+              "wires": 492,
+              "switches": 458,
+              "records": 7003384,
+              "sinks": 63,
+              "other_active_inputs": 0,
+              "switches_without_delay": 68
+            },
+            "bits": 6166960,
+            "explicit_bits": 1882,
+            "image_bytes": 10450,
+            "image_sha256": "e532e108414ae597061c7eb3ee33f37f878742fce7dd1fade13a344f5f550e15"
+          }
+        },
+        "live": {
+          "observations": 67,
+          "count": 2,
+          "independent_routing": true,
+          "rejected_first": "cycle=5 clk=1 want=10001 got=11000",
+          "graph": {
+            "resources": {
+              "clock": 1,
+              "input": 4,
+              "output": 5,
+              "dff": 5,
+              "lut": 24
+            },
+            "occupied": 74,
+            "paths": {
+              "wires": 492,
+              "switches": 458,
+              "records": 7003384,
+              "sinks": 63,
+              "other_active_inputs": 0,
+              "switches_without_delay": 68
+            },
+            "bits": 6166960,
+            "explicit_bits": 1882,
+            "image_bytes": 10450,
+            "image_sha256": "e532e108414ae597061c7eb3ee33f37f878742fce7dd1fade13a344f5f550e15"
+          }
+        }
+      },
+      {
+        "step": "wrong_package",
+        "live_ns": 300124,
+        "clean_ns": 704719456,
+        "rejected": "target part/package mismatch",
+        "live_error": "E_DEVICE_DATA: target part/package mismatch: pins require ccgm1a1-wrong, data describes ccgm1a1-fbga324",
+        "clean_error": "E_DEVICE_DATA: target part/package mismatch: pins require ccgm1a1-wrong, data describes ccgm1a1-fbga324\n",
+        "modifications": 2,
+        "cumulative_extra_ns": -1961918074
+      },
+      {
+        "step": "retry",
+        "live_ns": 8842241,
+        "clean_ns": 1318769769,
+        "layout_equal": true,
+        "image_equal": true,
+        "incremental": {
+          "action": "reuse",
+          "changed_parameter_bits": {},
+          "checkpoint_written": false,
+          "definitions_rebuilt": [],
+          "definitions_reused": [
+            "audit",
+            "receipt_meter"
+          ],
+          "device_index_reused": true,
+          "from": "session",
+          "reused_edges": 458,
+          "reused_sites": 39,
+          "rewired_sinks": [],
+          "timing": {
+            "action": "reuse",
+            "reason": "unchanged",
+            "recomputed_corners": [],
+            "recomputed_paths": 0,
+            "reused_corners": [],
+            "reused_paths": 22
+          },
+          "transfer": {
+            "changed_crc_frames": 0,
+            "changed_payload_frames": 0,
+            "first_rebuilt_frame": null,
+            "frames": 21231,
+            "invalidated": null,
+            "newly_enabled_frames": 0,
+            "rebuilt_bytes": 0,
+            "rebuilt_frames": 0,
+            "rebuilt_records": 0,
+            "replayed_crc_frames": 0,
+            "reused_bytes": 10450,
+            "reused_frames": 262,
+            "reused_records": 0,
+            "skipped_frames": 20969
+          }
+        },
+        "router": null,
+        "clean_router": null,
+        "modifications": 2,
+        "cumulative_extra_ns": -3271845602,
+        "clean": {
+          "observations": 67,
+          "count": 2,
+          "independent_routing": true,
+          "graph": {
+            "resources": {
+              "clock": 1,
+              "input": 4,
+              "output": 5,
+              "dff": 5,
+              "lut": 24
+            },
+            "occupied": 74,
+            "paths": {
+              "wires": 492,
+              "switches": 458,
+              "records": 7003384,
+              "sinks": 63,
+              "other_active_inputs": 0,
+              "switches_without_delay": 68
+            },
+            "bits": 6166960,
+            "explicit_bits": 1882,
+            "image_bytes": 10450,
+            "image_sha256": "e532e108414ae597061c7eb3ee33f37f878742fce7dd1fade13a344f5f550e15"
+          }
+        },
+        "live": {
+          "observations": 67,
+          "count": 2,
+          "independent_routing": true,
+          "graph": {
+            "resources": {
+              "clock": 1,
+              "input": 4,
+              "output": 5,
+              "dff": 5,
+              "lut": 24
+            },
+            "occupied": 74,
+            "paths": {
+              "wires": 492,
+              "switches": 458,
+              "records": 7003384,
+              "sinks": 63,
+              "other_active_inputs": 0,
+              "switches_without_delay": 68
+            },
+            "bits": 6166960,
+            "explicit_bits": 1882,
+            "image_bytes": 10450,
+            "image_sha256": "e532e108414ae597061c7eb3ee33f37f878742fce7dd1fade13a344f5f550e15"
+          }
+        }
+      },
+      {
+        "step": "restored",
+        "live_ns": 622336623,
+        "clean_ns": 1314952080,
+        "layout_equal": true,
+        "image_equal": true,
+        "incremental": {
+          "action": "rebuild",
+          "checkpoint_written": false,
+          "definitions_rebuilt": [],
+          "definitions_reused": [
+            "audit",
+            "receipt_meter"
+          ],
+          "device_index_reused": true,
+          "from": "session",
+          "invalidated": [
+            "pins"
+          ],
+          "reused_edges": 0,
+          "reused_sites": 0,
+          "timing": {
+            "action": "recompute",
+            "reason": "rebuild",
+            "reused_corners": [],
+            "reused_paths": 0
+          },
+          "transfer": {
+            "changed_crc_frames": 0,
+            "changed_payload_frames": 0,
+            "first_rebuilt_frame": 0,
+            "frames": 21231,
+            "invalidated": "cold",
+            "newly_enabled_frames": 0,
+            "rebuilt_bytes": 10325,
+            "rebuilt_frames": 262,
+            "rebuilt_records": 0,
+            "replayed_crc_frames": 0,
+            "reused_bytes": 0,
+            "reused_frames": 0,
+            "reused_records": 0,
+            "skipped_frames": 20969
+          }
+        },
+        "router": null,
+        "clean_router": null,
+        "modifications": 3,
+        "cumulative_extra_ns": -3964461059,
+        "clean": {
+          "observations": 67,
+          "count": 2,
+          "independent_routing": true,
+          "graph": {
+            "resources": {
+              "clock": 1,
+              "input": 4,
+              "output": 5,
+              "dff": 5,
+              "lut": 24
+            },
+            "occupied": 74,
+            "paths": {
+              "wires": 474,
+              "switches": 440,
+              "records": 7003384,
+              "sinks": 63,
+              "other_active_inputs": 0,
+              "switches_without_delay": 68
+            },
+            "bits": 6166960,
+            "explicit_bits": 1837,
+            "image_bytes": 10325,
+            "image_sha256": "aa7f6ae137ad1556c54df6e893cf60aade5dea96d4adf2c970dda790db6790d1"
+          }
+        },
+        "live": {
+          "observations": 67,
+          "count": 2,
+          "independent_routing": true,
+          "graph": {
+            "resources": {
+              "clock": 1,
+              "input": 4,
+              "output": 5,
+              "dff": 5,
+              "lut": 24
+            },
+            "occupied": 74,
+            "paths": {
+              "wires": 474,
+              "switches": 440,
+              "records": 7003384,
+              "sinks": 63,
+              "other_active_inputs": 0,
+              "switches_without_delay": 68
+            },
+            "bits": 6166960,
+            "explicit_bits": 1837,
+            "image_bytes": 10325,
+            "image_sha256": "aa7f6ae137ad1556c54df6e893cf60aade5dea96d4adf2c970dda790db6790d1"
+          }
+        }
+      }
+    ],
+    "break_even_edits": 1,
+    "timing": {
+      "original": {
+        "live": {
+          "period_ps": 100000,
+          "coverage": {
+            "routes": 63,
+            "missing_routes": 8,
+            "arcs": 68,
+            "missing_arcs": 0,
+            "covered_steps": 94,
+            "paths": 22,
+            "missing_paths": 8,
+            "negative_slack": 0,
+            "unconstrained": 5,
+            "classes": {
+              "output": 5,
+              "clock": 5,
+              "input": 8,
+              "same_clock": 4
+            }
+          },
+          "worst_complete_same_clock_ps": 17446,
+          "minimum_same_clock_slack_ps": 82554
+        },
+        "clean": {
+          "period_ps": 100000,
+          "coverage": {
+            "routes": 63,
+            "missing_routes": 8,
+            "arcs": 68,
+            "missing_arcs": 0,
+            "covered_steps": 94,
+            "paths": 22,
+            "missing_paths": 8,
+            "negative_slack": 0,
+            "unconstrained": 5,
+            "classes": {
+              "output": 5,
+              "clock": 5,
+              "input": 8,
+              "same_clock": 4
+            }
+          },
+          "worst_complete_same_clock_ps": 17446,
+          "minimum_same_clock_slack_ps": 82554
+        }
+      },
+      "triple": {
+        "live": {
+          "period_ps": 100000,
+          "coverage": {
+            "routes": 63,
+            "missing_routes": 8,
+            "arcs": 68,
+            "missing_arcs": 0,
+            "covered_steps": 94,
+            "paths": 22,
+            "missing_paths": 8,
+            "negative_slack": 0,
+            "unconstrained": 5,
+            "classes": {
+              "output": 5,
+              "clock": 5,
+              "input": 8,
+              "same_clock": 4
+            }
+          },
+          "worst_complete_same_clock_ps": 17446,
+          "minimum_same_clock_slack_ps": 82554
+        },
+        "clean": {
+          "period_ps": 100000,
+          "coverage": {
+            "routes": 63,
+            "missing_routes": 8,
+            "arcs": 68,
+            "missing_arcs": 0,
+            "covered_steps": 94,
+            "paths": 22,
+            "missing_paths": 8,
+            "negative_slack": 0,
+            "unconstrained": 5,
+            "classes": {
+              "output": 5,
+              "clock": 5,
+              "input": 8,
+              "same_clock": 4
+            }
+          },
+          "worst_complete_same_clock_ps": 17446,
+          "minimum_same_clock_slack_ps": 82554
+        }
+      },
+      "repin": {
+        "live": {
+          "period_ps": 100000,
+          "coverage": {
+            "routes": 63,
+            "missing_routes": 8,
+            "arcs": 68,
+            "missing_arcs": 0,
+            "covered_steps": 93,
+            "paths": 22,
+            "missing_paths": 8,
+            "negative_slack": 0,
+            "unconstrained": 5,
+            "classes": {
+              "output": 5,
+              "clock": 5,
+              "input": 8,
+              "same_clock": 4
+            }
+          },
+          "worst_complete_same_clock_ps": 19689,
+          "minimum_same_clock_slack_ps": 80311
+        },
+        "clean": {
+          "period_ps": 100000,
+          "coverage": {
+            "routes": 63,
+            "missing_routes": 8,
+            "arcs": 68,
+            "missing_arcs": 0,
+            "covered_steps": 93,
+            "paths": 22,
+            "missing_paths": 8,
+            "negative_slack": 0,
+            "unconstrained": 5,
+            "classes": {
+              "output": 5,
+              "clock": 5,
+              "input": 8,
+              "same_clock": 4
+            }
+          },
+          "worst_complete_same_clock_ps": 19689,
+          "minimum_same_clock_slack_ps": 80311
+        }
+      },
+      "retry": {
+        "live": {
+          "period_ps": 100000,
+          "coverage": {
+            "routes": 63,
+            "missing_routes": 8,
+            "arcs": 68,
+            "missing_arcs": 0,
+            "covered_steps": 93,
+            "paths": 22,
+            "missing_paths": 8,
+            "negative_slack": 0,
+            "unconstrained": 5,
+            "classes": {
+              "output": 5,
+              "clock": 5,
+              "input": 8,
+              "same_clock": 4
+            }
+          },
+          "worst_complete_same_clock_ps": 19689,
+          "minimum_same_clock_slack_ps": 80311
+        },
+        "clean": {
+          "period_ps": 100000,
+          "coverage": {
+            "routes": 63,
+            "missing_routes": 8,
+            "arcs": 68,
+            "missing_arcs": 0,
+            "covered_steps": 93,
+            "paths": 22,
+            "missing_paths": 8,
+            "negative_slack": 0,
+            "unconstrained": 5,
+            "classes": {
+              "output": 5,
+              "clock": 5,
+              "input": 8,
+              "same_clock": 4
+            }
+          },
+          "worst_complete_same_clock_ps": 19689,
+          "minimum_same_clock_slack_ps": 80311
+        }
+      },
+      "restored": {
+        "live": {
+          "period_ps": 100000,
+          "coverage": {
+            "routes": 63,
+            "missing_routes": 8,
+            "arcs": 68,
+            "missing_arcs": 0,
+            "covered_steps": 94,
+            "paths": 22,
+            "missing_paths": 8,
+            "negative_slack": 0,
+            "unconstrained": 5,
+            "classes": {
+              "output": 5,
+              "clock": 5,
+              "input": 8,
+              "same_clock": 4
+            }
+          },
+          "worst_complete_same_clock_ps": 17446,
+          "minimum_same_clock_slack_ps": 82554
+        },
+        "clean": {
+          "period_ps": 100000,
+          "coverage": {
+            "routes": 63,
+            "missing_routes": 8,
+            "arcs": 68,
+            "missing_arcs": 0,
+            "covered_steps": 94,
+            "paths": 22,
+            "missing_paths": 8,
+            "negative_slack": 0,
+            "unconstrained": 5,
+            "classes": {
+              "output": 5,
+              "clock": 5,
+              "input": 8,
+              "same_clock": 4
+            }
+          },
+          "worst_complete_same_clock_ps": 17446,
+          "minimum_same_clock_slack_ps": 82554
+        }
+      }
+    }
+  },
+  "toll": {
+    "rows": [
+      {
+        "step": "original",
+        "live_ns": 1234497444,
+        "clean_ns": 1279267081,
+        "layout_equal": true,
+        "image_equal": true,
+        "incremental": {
+          "action": "rebuild",
+          "checkpoint_written": true,
+          "definitions_rebuilt": [
+            "ticket_slot",
+            "fare$HAND$false",
+            "toll"
+          ],
+          "definitions_reused": [],
+          "device_index_reused": false,
+          "from": "none",
+          "invalidated": [
+            "initial"
+          ],
+          "reused_edges": 0,
+          "reused_sites": 0,
+          "timing": {
+            "action": "recompute",
+            "reason": "rebuild",
+            "reused_corners": [],
+            "reused_paths": 0
+          },
+          "transfer": {
+            "changed_crc_frames": 0,
+            "changed_payload_frames": 0,
+            "first_rebuilt_frame": 0,
+            "frames": 21231,
+            "invalidated": "cold",
+            "newly_enabled_frames": 0,
+            "rebuilt_bytes": 10236,
+            "rebuilt_frames": 270,
+            "rebuilt_records": 0,
+            "replayed_crc_frames": 0,
+            "reused_bytes": 0,
+            "reused_frames": 0,
+            "reused_records": 0,
+            "skipped_frames": 20961
+          }
+        },
+        "router": {
+          "conflict_rounds": 1,
+          "queue_pops": 216235,
+          "retained_edges": 20,
+          "reused_edges": 0,
+          "reused_sinks": 0,
+          "searched_sinks": 59,
+          "visited_edges": 942481,
+          "whole_retries": 0
+        },
+        "clean_router": {
+          "conflict_rounds": 1,
+          "queue_pops": 216235,
+          "retained_edges": 20,
+          "reused_edges": 0,
+          "reused_sinks": 0,
+          "searched_sinks": 59,
+          "visited_edges": 942481,
+          "whole_retries": 0
+        },
+        "modifications": 0,
+        "cumulative_extra_ns": -44769637,
+        "clean": {
+          "cycles": 187,
+          "observations": 373,
+          "last_effect": {
+            "cycle": 183,
+            "pins": [
+              0,
+              0,
+              1,
+              1
+            ],
+            "before": [
+              1,
+              1,
+              0,
+              2
+            ],
+            "after": [
+              1,
+              0,
+              0,
+              3
+            ],
+            "effect": {
+              "charged": 1
+            }
+          },
+          "final": [
+            1,
+            0,
+            0,
+            3
+          ],
+          "graph": {
+            "resources": {
+              "clock": 1,
+              "input": 4,
+              "output": 5,
+              "dff": 4,
+              "lut": 22
+            },
+            "occupied": 68,
+            "paths": {
+              "wires": 436,
+              "switches": 405,
+              "records": 7003384,
+              "sinks": 57,
+              "other_active_inputs": 0,
+              "switches_without_delay": 57
+            },
+            "bits": 6166960,
+            "explicit_bits": 1720,
+            "image_bytes": 10236,
+            "image_sha256": "077b41581bc734e4ddea1adf1d7c2958757f2673333e3ee20e9d297b0ec2df25"
+          }
+        },
+        "live": {
+          "cycles": 187,
+          "observations": 373,
+          "last_effect": {
+            "cycle": 183,
+            "pins": [
+              0,
+              0,
+              1,
+              1
+            ],
+            "before": [
+              1,
+              1,
+              0,
+              2
+            ],
+            "after": [
+              1,
+              0,
+              0,
+              3
+            ],
+            "effect": {
+              "charged": 1
+            }
+          },
+          "final": [
+            1,
+            0,
+            0,
+            3
+          ],
+          "graph": {
+            "resources": {
+              "clock": 1,
+              "input": 4,
+              "output": 5,
+              "dff": 4,
+              "lut": 22
+            },
+            "occupied": 68,
+            "paths": {
+              "wires": 436,
+              "switches": 405,
+              "records": 7003384,
+              "sinks": 57,
+              "other_active_inputs": 0,
+              "switches_without_delay": 57
+            },
+            "bits": 6166960,
+            "explicit_bits": 1720,
+            "image_bytes": 10236,
+            "image_sha256": "077b41581bc734e4ddea1adf1d7c2958757f2673333e3ee20e9d297b0ec2df25"
+          }
+        }
+      },
+      {
+        "step": "price",
+        "live_ns": 469246747,
+        "clean_ns": 1135311953,
+        "layout_equal": true,
+        "image_equal": true,
+        "incremental": {
+          "action": "rebuild",
+          "checkpoint_written": false,
+          "definitions_rebuilt": [
+            "fare$HAND$false",
+            "toll"
+          ],
+          "definitions_reused": [
+            "ticket_slot"
+          ],
+          "device_index_reused": true,
+          "from": "session",
+          "invalidated": [
+            "topology"
+          ],
+          "reused_edges": 0,
+          "reused_sites": 0,
+          "timing": {
+            "action": "recompute",
+            "reason": "rebuild",
+            "reused_corners": [],
+            "reused_paths": 0
+          },
+          "transfer": {
+            "changed_crc_frames": 0,
+            "changed_payload_frames": 0,
+            "first_rebuilt_frame": 0,
+            "frames": 21231,
+            "invalidated": "cold",
+            "newly_enabled_frames": 0,
+            "rebuilt_bytes": 8964,
+            "rebuilt_frames": 236,
+            "rebuilt_records": 0,
+            "replayed_crc_frames": 0,
+            "reused_bytes": 0,
+            "reused_frames": 0,
+            "reused_records": 0,
+            "skipped_frames": 20995
+          }
+        },
+        "router": {
+          "conflict_rounds": 1,
+          "queue_pops": 126551,
+          "retained_edges": 19,
+          "reused_edges": 0,
+          "reused_sinks": 0,
+          "searched_sinks": 54,
+          "visited_edges": 542930,
+          "whole_retries": 0
+        },
+        "clean_router": {
+          "conflict_rounds": 1,
+          "queue_pops": 126551,
+          "retained_edges": 19,
+          "reused_edges": 0,
+          "reused_sinks": 0,
+          "searched_sinks": 54,
+          "visited_edges": 542930,
+          "whole_retries": 0
+        },
+        "modifications": 1,
+        "cumulative_extra_ns": -710834843,
+        "clean": {
+          "cycles": 187,
+          "observations": 373,
+          "last_effect": {
+            "cycle": 183,
+            "pins": [
+              0,
+              0,
+              1,
+              1
+            ],
+            "before": [
+              1,
+              1,
+              0,
+              3
+            ],
+            "after": [
+              1,
+              0,
+              0,
+              0
+            ],
+            "effect": {
+              "charged": 1
+            }
+          },
+          "final": [
+            1,
+            0,
+            0,
+            0
+          ],
+          "old_reference": "cycle=5 clk=1 want=11010 got=11011",
+          "graph": {
+            "resources": {
+              "clock": 1,
+              "input": 4,
+              "output": 5,
+              "dff": 4,
+              "lut": 20
+            },
+            "occupied": 64,
+            "paths": {
+              "wires": 402,
+              "switches": 373,
+              "records": 7003384,
+              "sinks": 53,
+              "other_active_inputs": 0,
+              "switches_without_delay": 53
+            },
+            "bits": 6166960,
+            "explicit_bits": 1608,
+            "image_bytes": 8964,
+            "image_sha256": "00cf8471aef0a6c136335c176aa9d57b720bc7ce400779eb059079cfe600bd21"
+          }
+        },
+        "live": {
+          "cycles": 187,
+          "observations": 373,
+          "last_effect": {
+            "cycle": 183,
+            "pins": [
+              0,
+              0,
+              1,
+              1
+            ],
+            "before": [
+              1,
+              1,
+              0,
+              3
+            ],
+            "after": [
+              1,
+              0,
+              0,
+              0
+            ],
+            "effect": {
+              "charged": 1
+            }
+          },
+          "final": [
+            1,
+            0,
+            0,
+            0
+          ],
+          "old_reference": "cycle=5 clk=1 want=11010 got=11011",
+          "graph": {
+            "resources": {
+              "clock": 1,
+              "input": 4,
+              "output": 5,
+              "dff": 4,
+              "lut": 20
+            },
+            "occupied": 64,
+            "paths": {
+              "wires": 402,
+              "switches": 373,
+              "records": 7003384,
+              "sinks": 53,
+              "other_active_inputs": 0,
+              "switches_without_delay": 53
+            },
+            "bits": 6166960,
+            "explicit_bits": 1608,
+            "image_bytes": 8964,
+            "image_sha256": "00cf8471aef0a6c136335c176aa9d57b720bc7ce400779eb059079cfe600bd21"
+          }
+        }
+      },
+      {
+        "step": "load",
+        "live_ns": 68132880,
+        "clean_ns": 1273199766,
+        "layout_equal": false,
+        "image_equal": false,
+        "incremental": {
+          "action": "repair",
+          "changed_parameter_bits": {},
+          "checkpoint_written": false,
+          "definitions_rebuilt": [
+            "toll"
+          ],
+          "definitions_reused": [
+            "ticket_slot",
+            "fare$HAND$false"
+          ],
+          "device_index_reused": true,
+          "from": "session",
+          "reused_edges": 363,
+          "reused_sites": 34,
+          "rewired_sinks": [
+            "tag.I"
+          ],
+          "timing": {
+            "action": "recompute",
+            "reason": "routes",
+            "recomputed_corners": [],
+            "recomputed_paths": 1,
+            "reused_corners": [],
+            "reused_paths": 24
+          },
+          "transfer": {
+            "changed_crc_frames": 0,
+            "changed_payload_frames": 3,
+            "first_rebuilt_frame": 9456,
+            "frames": 21231,
+            "invalidated": null,
+            "newly_enabled_frames": 2,
+            "rebuilt_bytes": 305,
+            "rebuilt_frames": 5,
+            "rebuilt_records": 0,
+            "replayed_crc_frames": 0,
+            "reused_bytes": 8465,
+            "reused_frames": 227,
+            "reused_records": 0,
+            "skipped_frames": 20999
+          }
+        },
+        "router": {
+          "conflict_rounds": 0,
+          "queue_pops": 1898,
+          "retained_edges": 0,
+          "reused_edges": 363,
+          "reused_sinks": 52,
+          "searched_sinks": 1,
+          "visited_edges": 7516,
+          "whole_retries": 0
+        },
+        "clean_router": {
+          "conflict_rounds": 1,
+          "queue_pops": 238582,
+          "retained_edges": 23,
+          "reused_edges": 0,
+          "reused_sinks": 0,
+          "searched_sinks": 54,
+          "visited_edges": 1012706,
+          "whole_retries": 0
+        },
+        "modifications": 2,
+        "cumulative_extra_ns": -1915901729,
+        "clean": {
+          "cycles": 187,
+          "observations": 373,
+          "last_effect": {
+            "cycle": 183,
+            "pins": [
+              0,
+              0,
+              1,
+              1
+            ],
+            "before": [
+              1,
+              1,
+              1,
+              3
+            ],
+            "after": [
+              1,
+              0,
+              0,
+              0
+            ],
+            "effect": {
+              "charged": 1
+            }
+          },
+          "final": [
+            1,
+            0,
+            0,
+            0
+          ],
+          "old_reference": "cycle=5 clk=1 want=11011 got=11111",
+          "graph": {
+            "resources": {
+              "clock": 1,
+              "input": 4,
+              "output": 5,
+              "dff": 4,
+              "lut": 20
+            },
+            "occupied": 64,
+            "paths": {
+              "wires": 410,
+              "switches": 381,
+              "records": 7003384,
+              "sinks": 53,
+              "other_active_inputs": 0,
+              "switches_without_delay": 43
+            },
+            "bits": 6166960,
+            "explicit_bits": 1668,
+            "image_bytes": 8529,
+            "image_sha256": "90df8b098e4ee134f277c72ca323892c8d111d32004300d945a0d9553780c1c8"
+          }
+        },
+        "live": {
+          "cycles": 187,
+          "observations": 373,
+          "last_effect": {
+            "cycle": 183,
+            "pins": [
+              0,
+              0,
+              1,
+              1
+            ],
+            "before": [
+              1,
+              1,
+              1,
+              3
+            ],
+            "after": [
+              1,
+              0,
+              0,
+              0
+            ],
+            "effect": {
+              "charged": 1
+            }
+          },
+          "final": [
+            1,
+            0,
+            0,
+            0
+          ],
+          "old_reference": "cycle=5 clk=1 want=11011 got=11111",
+          "graph": {
+            "resources": {
+              "clock": 1,
+              "input": 4,
+              "output": 5,
+              "dff": 4,
+              "lut": 20
+            },
+            "occupied": 64,
+            "paths": {
+              "wires": 399,
+              "switches": 370,
+              "records": 7003384,
+              "sinks": 53,
+              "other_active_inputs": 0,
+              "switches_without_delay": 52
+            },
+            "bits": 6166960,
+            "explicit_bits": 1599,
+            "image_bytes": 8770,
+            "image_sha256": "9d175d33dcee3befa2bb5c4e4a30eb78bfd47baed287698625dd60a8dcd5204b"
+          }
+        }
+      },
+      {
+        "step": "repin",
+        "live_ns": 576924916,
+        "clean_ns": 1215416152,
+        "layout_equal": true,
+        "image_equal": true,
+        "incremental": {
+          "action": "rebuild",
+          "checkpoint_written": false,
+          "definitions_rebuilt": [],
+          "definitions_reused": [
+            "ticket_slot",
+            "fare$HAND$false",
+            "toll"
+          ],
+          "device_index_reused": true,
+          "from": "session",
+          "invalidated": [
+            "pins"
+          ],
+          "reused_edges": 0,
+          "reused_sites": 0,
+          "timing": {
+            "action": "recompute",
+            "reason": "rebuild",
+            "reused_corners": [],
+            "reused_paths": 0
+          },
+          "transfer": {
+            "changed_crc_frames": 0,
+            "changed_payload_frames": 0,
+            "first_rebuilt_frame": 0,
+            "frames": 21231,
+            "invalidated": "cold",
+            "newly_enabled_frames": 0,
+            "rebuilt_bytes": 8435,
+            "rebuilt_frames": 232,
+            "rebuilt_records": 0,
+            "replayed_crc_frames": 0,
+            "reused_bytes": 0,
+            "reused_frames": 0,
+            "reused_records": 0,
+            "skipped_frames": 20999
+          }
+        },
+        "router": {
+          "conflict_rounds": 1,
+          "queue_pops": 185659,
+          "retained_edges": 23,
+          "reused_edges": 0,
+          "reused_sinks": 0,
+          "searched_sinks": 55,
+          "visited_edges": 813532,
+          "whole_retries": 0
+        },
+        "clean_router": {
+          "conflict_rounds": 1,
+          "queue_pops": 185659,
+          "retained_edges": 23,
+          "reused_edges": 0,
+          "reused_sinks": 0,
+          "searched_sinks": 55,
+          "visited_edges": 813532,
+          "whole_retries": 0
+        },
+        "modifications": 3,
+        "cumulative_extra_ns": -2554392965,
+        "clean": {
+          "cycles": 187,
+          "observations": 373,
+          "last_effect": {
+            "cycle": 183,
+            "pins": [
+              0,
+              0,
+              1,
+              1
+            ],
+            "before": [
+              1,
+              1,
+              1,
+              3
+            ],
+            "after": [
+              1,
+              0,
+              0,
+              0
+            ],
+            "effect": {
+              "charged": 1
+            }
+          },
+          "final": [
+            1,
+            0,
+            0,
+            0
+          ],
+          "old_reference": "cycle=2 clk=1 want=01100 got=01001",
+          "graph": {
+            "resources": {
+              "clock": 1,
+              "input": 4,
+              "output": 5,
+              "dff": 4,
+              "lut": 20
+            },
+            "occupied": 64,
+            "paths": {
+              "wires": 411,
+              "switches": 382,
+              "records": 7003384,
+              "sinks": 53,
+              "other_active_inputs": 0,
+              "switches_without_delay": 41
+            },
+            "bits": 6166960,
+            "explicit_bits": 1669,
+            "image_bytes": 8435,
+            "image_sha256": "2b76f5d91ddf3ff1edb35f84f99c9a8b8da6595ede59a93c22fd6c6c63699a5b"
+          }
+        },
+        "live": {
+          "cycles": 187,
+          "observations": 373,
+          "last_effect": {
+            "cycle": 183,
+            "pins": [
+              0,
+              0,
+              1,
+              1
+            ],
+            "before": [
+              1,
+              1,
+              1,
+              3
+            ],
+            "after": [
+              1,
+              0,
+              0,
+              0
+            ],
+            "effect": {
+              "charged": 1
+            }
+          },
+          "final": [
+            1,
+            0,
+            0,
+            0
+          ],
+          "old_reference": "cycle=2 clk=1 want=01100 got=01001",
+          "graph": {
+            "resources": {
+              "clock": 1,
+              "input": 4,
+              "output": 5,
+              "dff": 4,
+              "lut": 20
+            },
+            "occupied": 64,
+            "paths": {
+              "wires": 411,
+              "switches": 382,
+              "records": 7003384,
+              "sinks": 53,
+              "other_active_inputs": 0,
+              "switches_without_delay": 41
+            },
+            "bits": 6166960,
+            "explicit_bits": 1669,
+            "image_bytes": 8435,
+            "image_sha256": "2b76f5d91ddf3ff1edb35f84f99c9a8b8da6595ede59a93c22fd6c6c63699a5b"
+          }
+        }
+      },
+      {
+        "step": "tight",
+        "live_ns": 531001140,
+        "clean_ns": 1243926809,
+        "layout_equal": true,
+        "image_equal": true,
+        "incremental": {
+          "action": "rebuild",
+          "checkpoint_written": false,
+          "definitions_rebuilt": [],
+          "definitions_reused": [
+            "ticket_slot",
+            "fare$HAND$false",
+            "toll"
+          ],
+          "device_index_reused": true,
+          "from": "session",
+          "invalidated": [
+            "timing"
+          ],
+          "reused_edges": 0,
+          "reused_sites": 0,
+          "timing": {
+            "action": "recompute",
+            "reason": "rebuild",
+            "reused_corners": [],
+            "reused_paths": 0
+          },
+          "transfer": {
+            "changed_crc_frames": 0,
+            "changed_payload_frames": 0,
+            "first_rebuilt_frame": 0,
+            "frames": 21231,
+            "invalidated": "cold",
+            "newly_enabled_frames": 0,
+            "rebuilt_bytes": 8435,
+            "rebuilt_frames": 232,
+            "rebuilt_records": 0,
+            "replayed_crc_frames": 0,
+            "reused_bytes": 0,
+            "reused_frames": 0,
+            "reused_records": 0,
+            "skipped_frames": 20999
+          }
+        },
+        "router": {
+          "conflict_rounds": 1,
+          "queue_pops": 185659,
+          "retained_edges": 23,
+          "reused_edges": 0,
+          "reused_sinks": 0,
+          "searched_sinks": 55,
+          "visited_edges": 813532,
+          "whole_retries": 0
+        },
+        "clean_router": {
+          "conflict_rounds": 1,
+          "queue_pops": 185659,
+          "retained_edges": 23,
+          "reused_edges": 0,
+          "reused_sinks": 0,
+          "searched_sinks": 55,
+          "visited_edges": 813532,
+          "whole_retries": 0
+        },
+        "modifications": 4,
+        "cumulative_extra_ns": -3267318634,
+        "clean": {
+          "cycles": 187,
+          "observations": 373,
+          "last_effect": {
+            "cycle": 183,
+            "pins": [
+              0,
+              0,
+              1,
+              1
+            ],
+            "before": [
+              1,
+              1,
+              1,
+              3
+            ],
+            "after": [
+              1,
+              0,
+              0,
+              0
+            ],
+            "effect": {
+              "charged": 1
+            }
+          },
+          "final": [
+            1,
+            0,
+            0,
+            0
+          ],
+          "graph": {
+            "resources": {
+              "clock": 1,
+              "input": 4,
+              "output": 5,
+              "dff": 4,
+              "lut": 20
+            },
+            "occupied": 64,
+            "paths": {
+              "wires": 411,
+              "switches": 382,
+              "records": 7003384,
+              "sinks": 53,
+              "other_active_inputs": 0,
+              "switches_without_delay": 41
+            },
+            "bits": 6166960,
+            "explicit_bits": 1669,
+            "image_bytes": 8435,
+            "image_sha256": "2b76f5d91ddf3ff1edb35f84f99c9a8b8da6595ede59a93c22fd6c6c63699a5b"
+          }
+        },
+        "live": {
+          "cycles": 187,
+          "observations": 373,
+          "last_effect": {
+            "cycle": 183,
+            "pins": [
+              0,
+              0,
+              1,
+              1
+            ],
+            "before": [
+              1,
+              1,
+              1,
+              3
+            ],
+            "after": [
+              1,
+              0,
+              0,
+              0
+            ],
+            "effect": {
+              "charged": 1
+            }
+          },
+          "final": [
+            1,
+            0,
+            0,
+            0
+          ],
+          "graph": {
+            "resources": {
+              "clock": 1,
+              "input": 4,
+              "output": 5,
+              "dff": 4,
+              "lut": 20
+            },
+            "occupied": 64,
+            "paths": {
+              "wires": 411,
+              "switches": 382,
+              "records": 7003384,
+              "sinks": 53,
+              "other_active_inputs": 0,
+              "switches_without_delay": 41
+            },
+            "bits": 6166960,
+            "explicit_bits": 1669,
+            "image_bytes": 8435,
+            "image_sha256": "2b76f5d91ddf3ff1edb35f84f99c9a8b8da6595ede59a93c22fd6c6c63699a5b"
+          }
+        }
+      },
+      {
+        "step": "incomplete",
+        "live_ns": 1077065914,
+        "clean_ns": 1879482692,
+        "rejected": "no early/late timing scenarios",
+        "live_error": "E_IMPLEMENT: no eligible candidate: {\"available\":{\"core\":40992},\"candidates\":[{\"area\":\"1/854\",\"dominated_by\":null,\"key\":\"[\\\"legacy\\\",[\\\"IO_SB_A8/clk\\\",\\\"IO_EB_B0/in\\\",\\\"IO_EB_B1/in\\\",\\\"IO_EB_B2/in\\\",\\\"IO_EB_B3/in\\\",\\\"IO_EB_B4/out\\\",\\\"IO_EB_B5/out\\\",\\\"IO_EB_B7/out\\\",\\\"IO_EB_B6/out\\\",\\\"IO_EB_B8/out\\\",\\\"X110Y118/CPE_FF_U\\\",\\\"X97Y100/CPE_FF_L\\\",\\\"X99Y99/CPE_FF_U\\\",\\\"X103Y100/CPE_FF_L\\\",\\\"X113Y127/CPE_LT_U\\\",\\\"X107Y123/CPE_LT_U\\\",\\\"X108Y119/CPE_LT_L\\\",\\\"X106Y117/CPE_LT_L\\\",\\\"X106Y120/CPE_LT_U\\\",\\\"X99Y108/CPE_LT_L\\\",\\\"X99Y109/CPE_LT_U\\\",\\\"X100Y102/CPE_LT_U\\\",\\\"X97Y94/CPE_LT_L\\\",\\\"X94Y91/CPE_LT_L\\\",\\",
+        "clean_error": "E_IMPLEMENT: no eligible candidate: {\"available\":{\"core\":40992},\"candidates\":[{\"area\":\"1/854\",\"dominated_by\":null,\"key\":\"[\\\"legacy\\\",[\\\"IO_SB_A8/clk\\\",\\\"IO_EB_B0/in\\\",\\\"IO_EB_B1/in\\\",\\\"IO_EB_B2/in\\\",\\\"IO_EB_B3/in\\\",\\\"IO_EB_B4/out\\\",\\\"IO_EB_B5/out\\\",\\\"IO_EB_B7/out\\\",\\\"IO_EB_B6/out\\\",\\\"IO_EB_B8/out\\\",\\\"X110Y118/CPE_FF_U\\\",\\\"X97Y100/CPE_FF_L\\\",\\\"X99Y99/CPE_FF_U\\\",\\\"X103Y100/CPE_FF_L\\\",\\\"X113Y127/CPE_LT_U\\\",\\\"X107Y123/CPE_LT_U\\\",\\\"X108Y119/CPE_LT_L\\\",\\\"X106Y117/CPE_LT_L\\\",\\\"X106Y120/CPE_LT_U\\\",\\\"X99Y108/CPE_LT_L\\\",\\\"X99Y109/CPE_LT_U\\\",\\\"X100Y102/CPE_LT_U\\\",\\\"X97Y94/CPE_LT_L\\\",\\\"X94Y91/CPE_LT_L\\\",\\",
+        "modifications": 4,
+        "cumulative_extra_ns": -4069735412
+      },
+      {
+        "step": "recovered",
+        "live_ns": 8852656,
+        "clean_ns": 1257295301,
+        "layout_equal": true,
+        "image_equal": true,
+        "incremental": {
+          "action": "reuse",
+          "changed_parameter_bits": {},
+          "checkpoint_written": false,
+          "definitions_rebuilt": [],
+          "definitions_reused": [
+            "ticket_slot",
+            "fare$HAND$false",
+            "toll"
+          ],
+          "device_index_reused": true,
+          "from": "session",
+          "reused_edges": 382,
+          "reused_sites": 34,
+          "rewired_sinks": [],
+          "timing": {
+            "action": "reuse",
+            "reason": "unchanged",
+            "recomputed_corners": [],
+            "recomputed_paths": 0,
+            "reused_corners": [],
+            "reused_paths": 25
+          },
+          "transfer": {
+            "changed_crc_frames": 0,
+            "changed_payload_frames": 0,
+            "first_rebuilt_frame": null,
+            "frames": 21231,
+            "invalidated": null,
+            "newly_enabled_frames": 0,
+            "rebuilt_bytes": 0,
+            "rebuilt_frames": 0,
+            "rebuilt_records": 0,
+            "replayed_crc_frames": 0,
+            "reused_bytes": 8435,
+            "reused_frames": 232,
+            "reused_records": 0,
+            "skipped_frames": 20999
+          }
+        },
+        "router": null,
+        "clean_router": {
+          "conflict_rounds": 1,
+          "queue_pops": 185659,
+          "retained_edges": 23,
+          "reused_edges": 0,
+          "reused_sinks": 0,
+          "searched_sinks": 55,
+          "visited_edges": 813532,
+          "whole_retries": 0
+        },
+        "modifications": 4,
+        "cumulative_extra_ns": -5318178057,
+        "clean": {
+          "cycles": 187,
+          "observations": 373,
+          "last_effect": {
+            "cycle": 183,
+            "pins": [
+              0,
+              0,
+              1,
+              1
+            ],
+            "before": [
+              1,
+              1,
+              1,
+              3
+            ],
+            "after": [
+              1,
+              0,
+              0,
+              0
+            ],
+            "effect": {
+              "charged": 1
+            }
+          },
+          "final": [
+            1,
+            0,
+            0,
+            0
+          ],
+          "graph": {
+            "resources": {
+              "clock": 1,
+              "input": 4,
+              "output": 5,
+              "dff": 4,
+              "lut": 20
+            },
+            "occupied": 64,
+            "paths": {
+              "wires": 411,
+              "switches": 382,
+              "records": 7003384,
+              "sinks": 53,
+              "other_active_inputs": 0,
+              "switches_without_delay": 41
+            },
+            "bits": 6166960,
+            "explicit_bits": 1669,
+            "image_bytes": 8435,
+            "image_sha256": "2b76f5d91ddf3ff1edb35f84f99c9a8b8da6595ede59a93c22fd6c6c63699a5b"
+          }
+        },
+        "live": {
+          "cycles": 187,
+          "observations": 373,
+          "last_effect": {
+            "cycle": 183,
+            "pins": [
+              0,
+              0,
+              1,
+              1
+            ],
+            "before": [
+              1,
+              1,
+              1,
+              3
+            ],
+            "after": [
+              1,
+              0,
+              0,
+              0
+            ],
+            "effect": {
+              "charged": 1
+            }
+          },
+          "final": [
+            1,
+            0,
+            0,
+            0
+          ],
+          "graph": {
+            "resources": {
+              "clock": 1,
+              "input": 4,
+              "output": 5,
+              "dff": 4,
+              "lut": 20
+            },
+            "occupied": 64,
+            "paths": {
+              "wires": 411,
+              "switches": 382,
+              "records": 7003384,
+              "sinks": 53,
+              "other_active_inputs": 0,
+              "switches_without_delay": 41
+            },
+            "bits": 6166960,
+            "explicit_bits": 1669,
+            "image_bytes": 8435,
+            "image_sha256": "2b76f5d91ddf3ff1edb35f84f99c9a8b8da6595ede59a93c22fd6c6c63699a5b"
+          }
+        }
+      },
+      {
+        "step": "restored",
+        "live_ns": 521393998,
+        "clean_ns": 1278898786,
+        "layout_equal": true,
+        "image_equal": true,
+        "incremental": {
+          "action": "rebuild",
+          "checkpoint_written": false,
+          "definitions_rebuilt": [
+            "fare$HAND$false",
+            "toll"
+          ],
+          "definitions_reused": [
+            "ticket_slot"
+          ],
+          "device_index_reused": true,
+          "from": "session",
+          "invalidated": [
+            "pins",
+            "timing"
+          ],
+          "reused_edges": 0,
+          "reused_sites": 0,
+          "timing": {
+            "action": "recompute",
+            "reason": "rebuild",
+            "reused_corners": [],
+            "reused_paths": 0
+          },
+          "transfer": {
+            "changed_crc_frames": 0,
+            "changed_payload_frames": 0,
+            "first_rebuilt_frame": 0,
+            "frames": 21231,
+            "invalidated": "cold",
+            "newly_enabled_frames": 0,
+            "rebuilt_bytes": 10236,
+            "rebuilt_frames": 270,
+            "rebuilt_records": 0,
+            "replayed_crc_frames": 0,
+            "reused_bytes": 0,
+            "reused_frames": 0,
+            "reused_records": 0,
+            "skipped_frames": 20961
+          }
+        },
+        "router": {
+          "conflict_rounds": 1,
+          "queue_pops": 216235,
+          "retained_edges": 20,
+          "reused_edges": 0,
+          "reused_sinks": 0,
+          "searched_sinks": 59,
+          "visited_edges": 942481,
+          "whole_retries": 0
+        },
+        "clean_router": {
+          "conflict_rounds": 1,
+          "queue_pops": 216235,
+          "retained_edges": 20,
+          "reused_edges": 0,
+          "reused_sinks": 0,
+          "searched_sinks": 59,
+          "visited_edges": 942481,
+          "whole_retries": 0
+        },
+        "modifications": 5,
+        "cumulative_extra_ns": -6075682845,
+        "clean": {
+          "cycles": 187,
+          "observations": 373,
+          "last_effect": {
+            "cycle": 183,
+            "pins": [
+              0,
+              0,
+              1,
+              1
+            ],
+            "before": [
+              1,
+              1,
+              0,
+              2
+            ],
+            "after": [
+              1,
+              0,
+              0,
+              3
+            ],
+            "effect": {
+              "charged": 1
+            }
+          },
+          "final": [
+            1,
+            0,
+            0,
+            3
+          ],
+          "graph": {
+            "resources": {
+              "clock": 1,
+              "input": 4,
+              "output": 5,
+              "dff": 4,
+              "lut": 22
+            },
+            "occupied": 68,
+            "paths": {
+              "wires": 436,
+              "switches": 405,
+              "records": 7003384,
+              "sinks": 57,
+              "other_active_inputs": 0,
+              "switches_without_delay": 57
+            },
+            "bits": 6166960,
+            "explicit_bits": 1720,
+            "image_bytes": 10236,
+            "image_sha256": "077b41581bc734e4ddea1adf1d7c2958757f2673333e3ee20e9d297b0ec2df25"
+          }
+        },
+        "live": {
+          "cycles": 187,
+          "observations": 373,
+          "last_effect": {
+            "cycle": 183,
+            "pins": [
+              0,
+              0,
+              1,
+              1
+            ],
+            "before": [
+              1,
+              1,
+              0,
+              2
+            ],
+            "after": [
+              1,
+              0,
+              0,
+              3
+            ],
+            "effect": {
+              "charged": 1
+            }
+          },
+          "final": [
+            1,
+            0,
+            0,
+            3
+          ],
+          "graph": {
+            "resources": {
+              "clock": 1,
+              "input": 4,
+              "output": 5,
+              "dff": 4,
+              "lut": 22
+            },
+            "occupied": 68,
+            "paths": {
+              "wires": 436,
+              "switches": 405,
+              "records": 7003384,
+              "sinks": 57,
+              "other_active_inputs": 0,
+              "switches_without_delay": 57
+            },
+            "bits": 6166960,
+            "explicit_bits": 1720,
+            "image_bytes": 10236,
+            "image_sha256": "077b41581bc734e4ddea1adf1d7c2958757f2673333e3ee20e9d297b0ec2df25"
+          }
+        }
+      }
+    ],
+    "break_even_edits": 0,
+    "timing": {
+      "original": {
+        "live": {
+          "period_ps": 100000,
+          "coverage": {
+            "routes": 57,
+            "missing_routes": 9,
+            "arcs": 62,
+            "missing_arcs": 0,
+            "covered_steps": 72,
+            "paths": 25,
+            "missing_paths": 12,
+            "negative_slack": 0,
+            "unconstrained": 0,
+            "classes": {
+              "feedthrough": 1,
+              "output": 5,
+              "clock": 4,
+              "input": 11,
+              "same_clock": 4
+            }
+          },
+          "worst_complete_same_clock_ps": 18824,
+          "minimum_same_clock_slack_ps": 81176
+        },
+        "clean": {
+          "period_ps": 100000,
+          "coverage": {
+            "routes": 57,
+            "missing_routes": 9,
+            "arcs": 62,
+            "missing_arcs": 0,
+            "covered_steps": 72,
+            "paths": 25,
+            "missing_paths": 12,
+            "negative_slack": 0,
+            "unconstrained": 0,
+            "classes": {
+              "feedthrough": 1,
+              "output": 5,
+              "clock": 4,
+              "input": 11,
+              "same_clock": 4
+            }
+          },
+          "worst_complete_same_clock_ps": 18824,
+          "minimum_same_clock_slack_ps": 81176
+        }
+      },
+      "price": {
+        "live": {
+          "period_ps": 100000,
+          "coverage": {
+            "routes": 53,
+            "missing_routes": 9,
+            "arcs": 58,
+            "missing_arcs": 0,
+            "covered_steps": 65,
+            "paths": 25,
+            "missing_paths": 12,
+            "negative_slack": 0,
+            "unconstrained": 0,
+            "classes": {
+              "feedthrough": 1,
+              "output": 5,
+              "clock": 4,
+              "input": 11,
+              "same_clock": 4
+            }
+          },
+          "worst_complete_same_clock_ps": 17410,
+          "minimum_same_clock_slack_ps": 82590
+        },
+        "clean": {
+          "period_ps": 100000,
+          "coverage": {
+            "routes": 53,
+            "missing_routes": 9,
+            "arcs": 58,
+            "missing_arcs": 0,
+            "covered_steps": 65,
+            "paths": 25,
+            "missing_paths": 12,
+            "negative_slack": 0,
+            "unconstrained": 0,
+            "classes": {
+              "feedthrough": 1,
+              "output": 5,
+              "clock": 4,
+              "input": 11,
+              "same_clock": 4
+            }
+          },
+          "worst_complete_same_clock_ps": 17410,
+          "minimum_same_clock_slack_ps": 82590
+        }
+      },
+      "load": {
+        "live": {
+          "period_ps": 100000,
+          "coverage": {
+            "routes": 53,
+            "missing_routes": 9,
+            "arcs": 58,
+            "missing_arcs": 0,
+            "covered_steps": 66,
+            "paths": 25,
+            "missing_paths": 12,
+            "negative_slack": 0,
+            "unconstrained": 0,
+            "classes": {
+              "feedthrough": 1,
+              "output": 5,
+              "clock": 4,
+              "input": 11,
+              "same_clock": 4
+            }
+          },
+          "worst_complete_same_clock_ps": 17410,
+          "minimum_same_clock_slack_ps": 82590
+        },
+        "clean": {
+          "period_ps": 100000,
+          "coverage": {
+            "routes": 53,
+            "missing_routes": 10,
+            "arcs": 58,
+            "missing_arcs": 0,
+            "covered_steps": 55,
+            "paths": 25,
+            "missing_paths": 13,
+            "negative_slack": 0,
+            "unconstrained": 0,
+            "classes": {
+              "feedthrough": 1,
+              "output": 5,
+              "clock": 4,
+              "input": 11,
+              "same_clock": 4
+            }
+          },
+          "worst_complete_same_clock_ps": 17471,
+          "minimum_same_clock_slack_ps": 82529
+        }
+      },
+      "repin": {
+        "live": {
+          "period_ps": 100000,
+          "coverage": {
+            "routes": 53,
+            "missing_routes": 9,
+            "arcs": 58,
+            "missing_arcs": 0,
+            "covered_steps": 55,
+            "paths": 25,
+            "missing_paths": 12,
+            "negative_slack": 0,
+            "unconstrained": 0,
+            "classes": {
+              "feedthrough": 1,
+              "output": 5,
+              "clock": 4,
+              "input": 11,
+              "same_clock": 4
+            }
+          },
+          "worst_complete_same_clock_ps": 19896,
+          "minimum_same_clock_slack_ps": 80104
+        },
+        "clean": {
+          "period_ps": 100000,
+          "coverage": {
+            "routes": 53,
+            "missing_routes": 9,
+            "arcs": 58,
+            "missing_arcs": 0,
+            "covered_steps": 55,
+            "paths": 25,
+            "missing_paths": 12,
+            "negative_slack": 0,
+            "unconstrained": 0,
+            "classes": {
+              "feedthrough": 1,
+              "output": 5,
+              "clock": 4,
+              "input": 11,
+              "same_clock": 4
+            }
+          },
+          "worst_complete_same_clock_ps": 19896,
+          "minimum_same_clock_slack_ps": 80104
+        }
+      },
+      "tight": {
+        "live": {
+          "period_ps": 50000,
+          "coverage": {
+            "routes": 53,
+            "missing_routes": 9,
+            "arcs": 58,
+            "missing_arcs": 0,
+            "covered_steps": 55,
+            "paths": 25,
+            "missing_paths": 12,
+            "negative_slack": 0,
+            "unconstrained": 0,
+            "classes": {
+              "feedthrough": 1,
+              "output": 5,
+              "clock": 4,
+              "input": 11,
+              "same_clock": 4
+            }
+          },
+          "worst_complete_same_clock_ps": 19896,
+          "minimum_same_clock_slack_ps": 30104
+        },
+        "clean": {
+          "period_ps": 50000,
+          "coverage": {
+            "routes": 53,
+            "missing_routes": 9,
+            "arcs": 58,
+            "missing_arcs": 0,
+            "covered_steps": 55,
+            "paths": 25,
+            "missing_paths": 12,
+            "negative_slack": 0,
+            "unconstrained": 0,
+            "classes": {
+              "feedthrough": 1,
+              "output": 5,
+              "clock": 4,
+              "input": 11,
+              "same_clock": 4
+            }
+          },
+          "worst_complete_same_clock_ps": 19896,
+          "minimum_same_clock_slack_ps": 30104
+        }
+      },
+      "recovered": {
+        "live": {
+          "period_ps": 50000,
+          "coverage": {
+            "routes": 53,
+            "missing_routes": 9,
+            "arcs": 58,
+            "missing_arcs": 0,
+            "covered_steps": 55,
+            "paths": 25,
+            "missing_paths": 12,
+            "negative_slack": 0,
+            "unconstrained": 0,
+            "classes": {
+              "feedthrough": 1,
+              "output": 5,
+              "clock": 4,
+              "input": 11,
+              "same_clock": 4
+            }
+          },
+          "worst_complete_same_clock_ps": 19896,
+          "minimum_same_clock_slack_ps": 30104
+        },
+        "clean": {
+          "period_ps": 50000,
+          "coverage": {
+            "routes": 53,
+            "missing_routes": 9,
+            "arcs": 58,
+            "missing_arcs": 0,
+            "covered_steps": 55,
+            "paths": 25,
+            "missing_paths": 12,
+            "negative_slack": 0,
+            "unconstrained": 0,
+            "classes": {
+              "feedthrough": 1,
+              "output": 5,
+              "clock": 4,
+              "input": 11,
+              "same_clock": 4
+            }
+          },
+          "worst_complete_same_clock_ps": 19896,
+          "minimum_same_clock_slack_ps": 30104
+        }
+      },
+      "restored": {
+        "live": {
+          "period_ps": 100000,
+          "coverage": {
+            "routes": 57,
+            "missing_routes": 9,
+            "arcs": 62,
+            "missing_arcs": 0,
+            "covered_steps": 72,
+            "paths": 25,
+            "missing_paths": 12,
+            "negative_slack": 0,
+            "unconstrained": 0,
+            "classes": {
+              "feedthrough": 1,
+              "output": 5,
+              "clock": 4,
+              "input": 11,
+              "same_clock": 4
+            }
+          },
+          "worst_complete_same_clock_ps": 18824,
+          "minimum_same_clock_slack_ps": 81176
+        },
+        "clean": {
+          "period_ps": 100000,
+          "coverage": {
+            "routes": 57,
+            "missing_routes": 9,
+            "arcs": 62,
+            "missing_arcs": 0,
+            "covered_steps": 72,
+            "paths": 25,
+            "missing_paths": 12,
+            "negative_slack": 0,
+            "unconstrained": 0,
+            "classes": {
+              "feedthrough": 1,
+              "output": 5,
+              "clock": 4,
+              "input": 11,
+              "same_clock": 4
+            }
+          },
+          "worst_complete_same_clock_ps": 18824,
+          "minimum_same_clock_slack_ps": 81176
+        }
+      }
+    }
+  }
+}

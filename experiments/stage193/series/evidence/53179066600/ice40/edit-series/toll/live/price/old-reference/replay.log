@@ -1,0 +1,2 @@
+FATAL: bench.v:13: cycle=5 clk=1 want=11010 got=11011
+       Time: 575000  Scope: bench.check

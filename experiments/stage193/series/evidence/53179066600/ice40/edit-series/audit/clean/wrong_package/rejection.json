@@ -1,0 +1,4 @@
+{
+  "status": "failed",
+  "error": "E_DEVICE_DATA: target part/package mismatch: pins require hx8k-wrong, data describes hx8k-ct256\n"
+}
