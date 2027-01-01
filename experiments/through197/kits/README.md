@@ -149,3 +149,19 @@ bash experiments/through197/kits/images.sh gatemate
 - [四轴映射](evidence/53211732075/physical/features/frame_axes.json)将 146,347 字节的初值字段缩至 154 字节，编制后的 18,432 个位置均相同。交换组内最后两个偏移导致 4,096 处错位，首错为逻辑位 7。两种声明互相独立交付，镜像一致。只改最后一位，变化的三个字节是 63,496、63,630、63,631。
 - [同线换位](evidence/53211732075/physical/features/placement.json)重新验证两种配置规模、三档、显式求解器拒绝及撤回。普通版和静态版的[模型](evidence/53211732075/physical/models/default/report.json)[回放](evidence/53211732075/physical/models/static-orc/report.json)各自验证了 624,470 字节的独立多帧传输。
 - 每套分别核对 [iCE40 的 30 份](evidence/53211732075/physical/ice40/paired.json)和 [GateMate 的 18 份](evidence/53211732075/physical/gatemate/paired.json)，无板且未签核。详见[全部原件](evidence/53211732075/physical.tar.xz)、[解释器](evidence/53211732075/skill-default.log)与[静态 ORC](evidence/53211732075/skill-static-orc.log)技能复验。
+
+## 直接比较面积档与时序档 · 53216334886
+
+[Actions 53216334886](https://github.com/DreamZora/xumi/actions/runs/53216334886/job/164796527905) 使用 [`1be9b520`](evidence/53216334886/revision.txt)。[普通版](evidence/53216334886/kit-default.json)与[静态 ORC 版](evidence/53216334886/kit-static-orc.json)解包后，17 组结果一致。[九站点电路](../../stage195/compare/README.md)的外部引脚和资源数量没变，但换档后 LUT 和三条连线都换了位置。仅有资源总数看不出这次改动。
+
+| [`device diff` 实际读回](evidence/53216334886/physical/features/comparison.json) | 面积三级 | 时序三级 |
+| --- | --- | --- |
+| LUT 站点 | `lane1` | `lane4` |
+| 开关 | `a1 b1 q1` | `a4 b4 q4` |
+| 模型限制项与裕量 | 建立 10 ps | 保持 25 ps |
+
+两份 9 字节镜像相差 2 字节。把时序档的布局混入面积档时，两套程序均拒绝 `before/layout.json`；恢复后只凭器件描述和两个交付目录得到上表。限制项不同，不能把裕量之差当成同一路径的提速。
+
+- [四轴初值](evidence/53216334886/physical/features/frame_axes.json)在紧凑配置路径仍还原 18,432 位；错序使 4,096 位错位，首错为第 7 位（从 0 起）。[普通](evidence/53216334886/physical/models/default/report.json)和[静态](evidence/53216334886/physical/models/static-orc/report.json)程序各自交付 1,259 帧，改逻辑只变动字节 312233、312480、312481；末帧 CRC 与填充损坏分别被拒。
+- [独立片选](evidence/53216334886/physical/features/enabled.json)的两份事件回放均由解释器核对 16 个电平；[未知上电](evidence/53216334886/physical/features/power_up.json)的三个模式仍与显式全零分开。技能的[解释器](evidence/53216334886/skill-default.log)与 [ORC](evidence/53216334886/skill-static-orc.log) 各通过八组示例。
+- 每套分别从 [30 份 iCE40](evidence/53216334886/physical/ice40/paired.json)和 [18 份 GateMate](evidence/53216334886/physical/gatemate/paired.json)镜像恢复行为。对应的镜像、电路、布局和报告一致。两族均无板，未签核时序。[物理验收原件](evidence/53216334886/physical.tar.xz)含全部 17 组、模型与四包结果。

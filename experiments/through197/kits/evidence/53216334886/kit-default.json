@@ -1,0 +1,436 @@
+{
+  "archive": "xumi-local-linux-x86_64.tar.gz",
+  "catalog": {
+    "crossing_recovery": "D=3: E_CHANNEL; D=2: sint[17], tx -> rx",
+    "fifo_recovery": "D=0: E_PARAM; D=5: sint[17], used:uint[3]",
+    "group_recovery": "N=0: E_PARAM; N=5: five sint[17] inputs and five tail flags",
+    "keys": [
+      "std.bits",
+      "std.coding",
+      "std.flow",
+      "std.memory",
+      "std.numeric",
+      "std.queues",
+      "std.stream"
+    ],
+    "samples": {
+      "std.stream.arbitrate": {
+        "T": "uint[8]"
+      },
+      "std.stream.broadcast": {
+        "T": "uint[8]"
+      },
+      "std.stream.crossing": {
+        "T": "uint[8]"
+      },
+      "std.stream.cut": {
+        "T": "uint[8]"
+      },
+      "std.stream.fifo": {
+        "T": "uint[8]"
+      },
+      "std.stream.gather": {
+        "T": "uint[8]"
+      },
+      "std.stream.group_arbiter": {
+        "T": "uint[8]"
+      },
+      "std.stream.join_many": {
+        "T": "uint[8]"
+      },
+      "std.stream.merge": {
+        "T": "uint[8]"
+      },
+      "std.stream.pipeline": {
+        "T": "uint[8]"
+      },
+      "std.stream.ram_fifo": {
+        "T": "uint[8]"
+      },
+      "std.stream.reorder": {
+        "T": "uint[8]"
+      },
+      "std.stream.repack": {
+        "T": "uint[8]"
+      },
+      "std.stream.route": {
+        "T": "uint[8]"
+      },
+      "std.stream.scatter": {
+        "T": "uint[8]"
+      },
+      "std.stream.slot": {
+        "T": "uint[8]"
+      }
+    },
+    "sources": 55
+  },
+  "channel": "local-acceptance",
+  "compiler_sha256": "900c9dab6a93af4eb61e6bf1a33845e0644e40baa9ab06c7aff5873c655aaf1c",
+  "designs": {
+    "Blend": {
+      "observations_per_path": 11,
+      "ports": {
+        "changed": 1,
+        "data_out": 8,
+        "inexact": 1,
+        "merged": 8,
+        "rounded": 8,
+        "valid_out": 1
+      },
+      "raw": [
+        "gates",
+        "rtlil",
+        "sv",
+        "v"
+      ],
+      "synthesized": [
+        "gates",
+        "rtlil",
+        "sv",
+        "v"
+      ]
+    },
+    "Field": {
+      "observations_per_path": 7,
+      "ports": {
+        "valid": 1,
+        "value": 3
+      },
+      "raw": [
+        "gates",
+        "rtlil",
+        "sv",
+        "v"
+      ],
+      "synthesized": [
+        "gates",
+        "rtlil",
+        "sv",
+        "v"
+      ]
+    },
+    "LimitStage": {
+      "observations_per_path": 19,
+      "ports": {
+        "clipped": 1,
+        "data_out": 11,
+        "ready_in": 1,
+        "valid_out": 1
+      },
+      "raw": [
+        "gates",
+        "rtlil",
+        "sv",
+        "v"
+      ],
+      "synthesized": [
+        "gates",
+        "rtlil",
+        "sv",
+        "v"
+      ]
+    },
+    "alert_log": {
+      "observations_per_path": 25,
+      "ports": {
+        "count": 4,
+        "index": 3,
+        "offered": 1,
+        "readings": 16,
+        "ready_a": 1,
+        "ready_b": 1,
+        "ready_sample": 1,
+        "write_request": 1
+      },
+      "raw": [
+        "gates",
+        "rtlil",
+        "sv",
+        "v"
+      ],
+      "synthesized": [
+        "gates",
+        "rtlil",
+        "sv",
+        "v"
+      ]
+    },
+    "conveyor": {
+      "observations_per_path": 39,
+      "ports": {
+        "counts": 4,
+        "data_out": 8,
+        "hops": 3,
+        "ready_in": 1,
+        "valid_out": 1
+      },
+      "raw": [
+        "gates",
+        "rtlil",
+        "sv",
+        "v"
+      ],
+      "synthesized": [
+        "gates",
+        "rtlil",
+        "sv",
+        "v"
+      ]
+    },
+    "dispatch": {
+      "observations_per_path": 17,
+      "ports": {
+        "apply_data": 10,
+        "apply_valid": 1,
+        "audit_data": 10,
+        "audit_valid": 1,
+        "from_maintenance": 1,
+        "maintenance_ready": 1,
+        "service_ready": 1,
+        "used": 2
+      },
+      "raw": [
+        "gates",
+        "rtlil",
+        "sv",
+        "v"
+      ],
+      "synthesized": [
+        "gates",
+        "rtlil",
+        "sv",
+        "v"
+      ]
+    },
+    "group_mux": {
+      "observations_per_path": 23,
+      "ports": {
+        "accepted": 2,
+        "active": 1,
+        "data": 8,
+        "grant": 2,
+        "tail": 1
+      },
+      "raw": [
+        "gates",
+        "rtlil",
+        "sv",
+        "v"
+      ],
+      "synthesized": [
+        "gates",
+        "rtlil",
+        "sv",
+        "v"
+      ]
+    },
+    "inspection": {
+      "observations_per_path": 21,
+      "ports": {
+        "accepted": 3,
+        "complete": 1,
+        "frame": 15,
+        "miss": 1
+      },
+      "raw": [
+        "gates",
+        "rtlil",
+        "sv",
+        "v"
+      ],
+      "synthesized": [
+        "gates",
+        "rtlil",
+        "sv",
+        "v"
+      ]
+    },
+    "packetizer": {
+      "observations_per_path": 35,
+      "ports": {
+        "dst_data": 16,
+        "dst_keep": 2,
+        "dst_last": 1,
+        "dst_valid": 1,
+        "src_ready": 1,
+        "used": 2
+      },
+      "raw": [
+        "gates",
+        "rtlil",
+        "sv",
+        "v"
+      ],
+      "synthesized": [
+        "gates",
+        "rtlil",
+        "sv",
+        "v"
+      ]
+    },
+    "position_log": {
+      "observations_per_path": 19,
+      "ports": {
+        "corrected": 8,
+        "position": 8,
+        "ready": 1,
+        "valid_binary": 1,
+        "valid_gray": 1
+      },
+      "raw": [
+        "gates",
+        "rtlil",
+        "sv",
+        "v"
+      ],
+      "synthesized": [
+        "gates",
+        "rtlil",
+        "sv",
+        "v"
+      ]
+    },
+    "quota": {
+      "observations_per_path": 15,
+      "ports": {
+        "exceeded": 1,
+        "offered": 6,
+        "used": 6
+      },
+      "raw": [
+        "gates",
+        "rtlil",
+        "sv",
+        "v"
+      ],
+      "synthesized": [
+        "gates",
+        "rtlil",
+        "sv",
+        "v"
+      ]
+    },
+    "readout": {
+      "observations_per_path": 4,
+      "ports": {
+        "data_out": 2,
+        "line_valid": 1,
+        "one_hot": 3,
+        "word_valid": 1
+      },
+      "raw": [
+        "gates",
+        "rtlil",
+        "sv",
+        "v"
+      ],
+      "synthesized": [
+        "gates",
+        "rtlil",
+        "sv",
+        "v"
+      ]
+    },
+    "retirement": {
+      "observations_per_path": 25,
+      "ports": {
+        "available": 2,
+        "can_issue": 1,
+        "complete": 1,
+        "rejected": 1,
+        "result": 5,
+        "retired": 2,
+        "ticket": 2,
+        "waiting": 2
+      },
+      "raw": [
+        "gates",
+        "rtlil",
+        "sv",
+        "v"
+      ],
+      "synthesized": [
+        "gates",
+        "rtlil",
+        "sv",
+        "v"
+      ]
+    },
+    "transport": {
+      "observations_per_path": 58,
+      "ports": {
+        "dst_data": 5,
+        "dst_valid": 1,
+        "src_ready": 1
+      },
+      "raw": [
+        "gates",
+        "rtlil",
+        "sv",
+        "v"
+      ],
+      "synthesized": [
+        "gates",
+        "rtlil",
+        "sv",
+        "v"
+      ]
+    }
+  },
+  "isolated_invocations": 152,
+  "modules": [
+    "std.bits.mask_merge",
+    "std.bits.select_range",
+    "std.coding.binary_to_gray",
+    "std.coding.gray_to_binary",
+    "std.coding.mux",
+    "std.coding.one_hot_decode",
+    "std.coding.pop_count",
+    "std.coding.priority_encoder",
+    "std.flow.broadcast",
+    "std.flow.cut_ready",
+    "std.flow.join",
+    "std.flow.merge",
+    "std.flow.skid",
+    "std.flow.stored",
+    "std.memory.multi_read",
+    "std.numeric.extend",
+    "std.numeric.magnitude",
+    "std.numeric.narrow",
+    "std.numeric.round_even",
+    "std.numeric.sat_add",
+    "std.numeric.sum_tree",
+    "std.queues.delay",
+    "std.queues.fifo",
+    "std.queues.sync_fifo",
+    "std.stream.arbitrate",
+    "std.stream.broadcast",
+    "std.stream.crossing",
+    "std.stream.cut",
+    "std.stream.fifo",
+    "std.stream.gather",
+    "std.stream.group_arbiter",
+    "std.stream.join_many",
+    "std.stream.merge",
+    "std.stream.pipeline",
+    "std.stream.ram_fifo",
+    "std.stream.reorder",
+    "std.stream.repack",
+    "std.stream.route",
+    "std.stream.scatter",
+    "std.stream.slot"
+  ],
+  "version": "xumi 0.1.0-alpha.1",
+  "wide_dispatch": {
+    "engine": "interpreter",
+    "fault_bit": 511,
+    "first_error": 7,
+    "recovered": true,
+    "samples_per_width": 9,
+    "widths": [
+      129,
+      512
+    ]
+  }
+}
