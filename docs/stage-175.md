@@ -1,4 +1,38 @@
-# 第 175 阶段 · 用显式任务交叉核对物理结果
+# 第 175 阶段 · Xumi 原生生成位流与独立回读
+
+## 从工程直接生成镜像
+
+`xumi implement` 在同一进程内完成电路展开、逻辑映射、放置、布线和位流编码。除设计与约束外只需[显式器件数据](../experiments/fabric/contract.md)，不运行包脚本或外部 EDA。以下以[三位计数器](../experiments/stage175/native/counter.xum)为例。先解出 [iCE40 纯数据包](../experiments/fabric/ice/README.md)，将 `DATA_ROOT` 指向包含器件目录的根路径：
+
+```sh
+work=$(mktemp -d)
+cat > "$work/pins.json" <<'JSON'
+{"part":"hx1k","package":"tq144","pins":{
+  "clk":"21","rst":"112","enable":"113","q[0]":"74","q[1]":"75","q[2]":"76"}}
+JSON
+printf 'timing for counter { clock clk = 25MHz }\n' > "$work/board.xumt"
+xumi implement experiments/stage175/native/counter.xum --timing "$work/board.xumt" \
+    --device-data "$DATA_ROOT/hx1k-tq144" --pins "$work/pins.json" \
+    --seed 1 --out "$work/result"
+```
+
+- `image.bit` 是器件镜像。必须给出尚不存在的输出目录；错误封装、缺线或资源冲突不能发布半份交付。
+- `circuit.json` 和 `layout.json` 保留分解后的单元、站点和每条线的开关。用 `report.json` 核对输入、器件、两个数据文件、网表、布局及镜像的身份。硬件资源分列，触发器占用的逻辑位置不能再作为独立 LUT 使用。
+- [布线时序](../experiments/fabric/timing.md)看 `timing_analysis` 的路径、负裕量和缺弧。生成镜像不等于通过时序。工程改用清单时从 `xumi implement examples/mapping/xumi.toml --config split` 启动，将 HX8K-CT256 的[50 根引脚](../extensions/ice40/boardless/hx8k/pins.pcf)按上例填入 JSON，保留清单约束。
+
+### 回读必须从镜像开始
+
+[独立验收](../experiments/stage175/native/README.md)在无 Python、无仓库、无外部 EDA 的隔离环境运行生产命令，再把镜像交给另一个目录中的 IceStorm 和 Icarus。只有在从真实字节恢复了引脚、逻辑、触发器、RAM 和所用 DSP 并通过原始台架后，才能记录为独立数字回放。生产方网表和布线图只用于另一项交付一致性核对。
+
+**RAM 的读写边沿。** [Yosys 0.52 对同址冲突的说明](https://yosyshq.readthedocs.io/projects/yosys/en/v0.52/getting_started/example_synth.html#memory-blocks)指出 `SB_RAM40_4K` 在同周期同址读写时没有旧值保证。原生 `ram_fall_256x16` 在上升沿先读并锁存写事务，下降沿才写存储。复位抑制当前逻辑沿的写入，不能取消前一上升沿已经接受的写。首次时钟从低开始并在上升沿复位；停在高电平时待写状态一直保留到下降沿。写侧新增状态和半周期建立预算必须计入成本，不用正沿建立数据替代缺失的负沿弧。
+
+**UP5K 读回差异。** [IceStorm 参考解码器](https://github.com/YosysHQ/icestorm/blob/3e2956fe3bb7d216d3e796a3ad5e8e122b7ae1a7/icebox/icebox_vlog.py#L728-L741)只对 8k 把上半块反相位用于写钟。公开芯片表的 `ram/WCLK` 在 HX1K 下半块、UP5K 上半块，与 [nextpnr 0.9 的位定义](https://github.com/YosysHQ/nextpnr/blob/9715a1d56580d0652b4a90d58eb4096ba537e3ce/ice40/bitstream.cc#L634-L646)一致。[独立读回器](../experiments/stage175/native/ram.py)先查每一块的真实时钟线及 `NegClk`，再核对解包位和连接；只在确认上述反置时修正模型与两个时钟端口。保留 `raw.v` 和校正后的 `chip.v`，不改镜像、数据或连线。两家器件无板卡，烧写、上电和电气行为为 `not_run`。
+
+### 原生首轮未通过的原因
+
+[Actions 53144156271](https://github.com/DreamZora/xumi/actions/runs/53144156271) 测试修订 `6bb38f0ab357b16343cbfc6bd1e2ac40543ffa20425e9b567e4e36943ae0fc1f`。[三款器件的计数器及工程回放](../experiments/stage175/evidence/53144156271/summary.json)各运行了三个种子，但计数器故障检查在封装核对时中止：程序拒绝了错误封装并给出 `E_DEVICE_DATA: pins require hx1k-wrong, data describes hx1k-tq144`，验收要求诊断明确包含目标或封装。另两款存在相同问题，后续计数器变异没有执行。修订 `1e005f75` 补全诊断名称。该轮 RAM 使用同沿数字模型，不能证明同址读旧；新判据和原反例均见[补充登记](../experiments/stage175/native/plan.md#两个边沿与交付绑定的补充判据)。
+
+## 可选外部交叉验证
 
 想知道一个工程能用哪种外部工具核对，可以先让 Xumi 读包和工程。下面的命令不启动 EDA，也不产生文件：
 
@@ -12,13 +46,13 @@ xumi physical plan ice40.hx8k:route --extension extensions/ice40/boardless/hx8k 
 
 这一接口解决 [F88](language-feedback.md#f88-物理流程仍依赖固定工具协议) 的外部对照问题。**在独立目录运行受信的外部工具，对照电路和硬件结果。** 结果标记为 `external_only`，不作为原生综合、布局布线或位流生成的证明。旧 [`physical check` 和 `diff --target`](stage-135.md) 沿用 [ASC 适配器](../src/commands/physical/asc/mod.rs)，不要求改用新任务。
 
-## 同一工程和同一组输入
+### 同一工程和同一组输入
 
 - `--project MANIFEST [--config NAME]` 复用工程解析、依赖锁检查与顶层核对。计划记录工程身份；执行结束前再次比对工程。这里不代跑工程测试。物理包不会自动成为设计的依赖。
 - 任务中读取 `${input.source}` 的 Xumi 步骤须同时声明 `libraries = true`、`parameters = true`，接收工程的库映射、初值、约束和参数。不能再手工覆盖这些输入。独立文件则用 `--input source=FILE`，其余绑定按任务声明传入。
 - `--part`、`--package`、可重复的 `--require` 限定接受的目标和产物。它们检查包的声明，不替代实测。工程已指定时钟时，有时序目标的包还要比对时钟数及频率。本版同一任务的目标频率为一个正整数 MHz，不用它表达异频时钟例外。
 
-## 从计划到复核
+### 从计划到复核
 
 按[可执行示例](../experiments/stage175/README.md)给出 `--input`、`--param` 和 `--tool`。只读的 `plan` 接受可选的 `--locked`，未验锁会显示 `lock_status: unchecked`。计划 `ready` 后审阅每个步骤的程序、实参、环境、输出和台架预期。程序由调用方指定，不能用脚本替代原生工具或替换当前的 Xumi。
 
@@ -27,7 +61,7 @@ xumi physical plan ice40.hx8k:route --extension extensions/ice40/boardless/hx8k 
 3. 检查 `task.json` 的程序、数据和产物身份；查看 `physical.json` 的 `observed`，按项判断。若指定时序覆盖合同，另读 `coverage.json`。运行失败时没有新的成功交付。
 4. 在相同调用后加 `--check`。Xumi 按**当前锁定的包**在新目录重建，比较稳定产物和原始回执，不根据旧回执执行命令。接受时标准输出包含 `verified: true`。旧目录不被改写。合法设计变化要另选新目录保存。
 
-## 写一个外部对照包
+### 写一个外部对照包
 
 从[完整任务](../extensions/ice40/boardless/hx8k/package.toml)和[对应清单](../extensions/ice40/boardless/hx8k/physical.toml)开始。沿用 [schema 2](stage-133-packages.md)：在 `[files]` 中注册清单，在 `[tasks.route]` 中用 `physical` 指向文件键。文件与步骤一起验锁。同一步可以产出多个文件，步骤的边界由工具决定。
 
@@ -43,7 +77,7 @@ xumi physical plan ice40.hx8k:route --extension extensions/ice40/boardless/hx8k 
 
 未交付的角色是 `not_run`。保持与外部 I/O 不由这些频率判定，`signoff` 始终为 `false`。无板卡条件下，烧写、启动和电气行为均为 `not_run`。
 
-## 无板卡验收
+### 无板卡验收
 
 按[冻结判据](../experiments/stage175/plan.md)运行 [GitHub Actions 复验入口](../experiments/stage175/README.md#从新目录复验全部条件)。HX1K 验初始化和掩码写，HX8K 验层次工程与配置，UP5K 验双钟 RAM 与组合乘法。三者均测布局种子 1、7、41。两组 HX 用 `physical restore` 在原布线图上恢复 ASC 配置并回放，UP5K 仅核对位流往返。完整结果以同一修订的 `summary.json` 与各任务目录为准。第二家器件独立核对，不能用本组覆盖替代。
 
