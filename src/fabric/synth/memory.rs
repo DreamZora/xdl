@@ -6,11 +6,18 @@ use crate::ir::{Memory, ReadMode};
 use crate::rtlil::bits::Logic;
 use std::collections::HashMap;
 
+#[derive(Clone, Copy, PartialEq, Eq)]
+enum PortMode {
+    ReadOld,
+    FallingWrite,
+    SharedHold,
+}
+
 pub(super) struct Bank<'a> {
     memory: &'a Memory,
     clock: Clock,
     kind: String,
-    shared: bool,
+    mode: PortMode,
     raw: Word,
     valid: Option<Net>,
 }
@@ -33,18 +40,20 @@ impl<'a> Bank<'a> {
             return Err(error("no ROM mapping"));
         }
         let geometry = format!("{}x{}", memory.depth, memory.width);
-        let old = format!("ram_old_{geometry}");
-        let hold = format!("ram_hold_{geometry}");
-        let shared = !modes.contains_key(old.as_str());
-        let kind = if shared { hold } else { old };
-        if !modes.contains_key(kind.as_str()) {
-            return Err(error("no matching memory geometry and port mode"));
-        }
+        let (mode, kind) = [
+            (PortMode::ReadOld, "old"),
+            (PortMode::FallingWrite, "fall"),
+            (PortMode::SharedHold, "hold"),
+        ]
+        .into_iter()
+        .map(|(mode, name)| (mode, format!("ram_{name}_{geometry}")))
+        .find(|(_, kind)| modes.contains_key(kind.as_str()))
+        .ok_or_else(|| error("no matching memory geometry and port mode"))?;
         Ok(Self {
             memory,
             clock,
             kind,
-            shared,
+            mode,
             raw: logic.word(memory.width),
             valid: clock.reset.map(|_| logic.net()),
         })
@@ -65,7 +74,7 @@ impl<'a> Bank<'a> {
         let we = values[write.enable][0];
         let ra = &values[read.address];
         let wa = &values[write.address];
-        if self.shared {
+        if self.mode == PortMode::SharedHold {
             if ra != wa {
                 return Err(failure(
                     m,
@@ -109,19 +118,31 @@ impl<'a> Bank<'a> {
         };
         let pins = &mut cell.inputs;
         pins.insert("WE".into(), write_enable);
-        if self.shared {
+        if self.mode == PortMode::SharedHold {
             pins.insert("CLK".into(), clk);
             pins.insert("EN".into(), logic.or(read_enable, write_enable));
             pins.extend(bus("A", ra));
             pins.extend(bus("M", &mask));
         } else {
+            pins.extend(bus("W", wa));
+            let disable: Word = mask.into_iter().map(|n| logic.invert(n)).collect();
+            pins.extend(bus("N", &disable));
+            if self.mode == PortMode::FallingWrite {
+                // Only write pins are in the map here. Capture the whole
+                // transaction, including reset-qualified enable. A later
+                // reset or input change cannot revoke a sampled write.
+                for (pin, net) in pins.iter_mut() {
+                    if *net > HIGH {
+                        let q = logic.net();
+                        logic.dff(format!("{}$write${pin}", m.name), clk, *net, q);
+                        *net = q;
+                    }
+                }
+            }
             pins.insert("RCLK".into(), clk);
             pins.insert("WCLK".into(), clk);
             pins.insert("RE".into(), read_enable);
             pins.extend(bus("R", ra));
-            pins.extend(bus("W", wa));
-            let disable: Word = mask.into_iter().map(|n| logic.invert(n)).collect();
-            pins.extend(bus("N", &disable));
         }
         logic.cells.push(cell);
         Ok(())

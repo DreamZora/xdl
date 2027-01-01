@@ -8,6 +8,7 @@ use xumi::{
 };
 
 const OLD: &str = "ram_old_256x16";
+const FALL: &str = "ram_fall_256x16";
 const HOLD: &str = "ram_hold_2048x10";
 const COUNTER: &str = include_str!("../experiments/stage181/pulse_count.xum");
 const BANK: &str = include_str!("../experiments/stage181/masked_bank.xum");
@@ -88,6 +89,7 @@ struct Model {
     cells: Vec<Cell>,
     values: Vec<u8>,
     words: Vec<u32>,
+    falling_writes: usize,
 }
 
 impl Model {
@@ -115,9 +117,13 @@ impl Model {
                         assert_eq!(bit, c.params[i % (1 << arity)]);
                     }
                 }
-                OLD | HOLD => {
+                OLD | FALL | HOLD => {
                     assert!(words.is_empty(), "one bank expected");
-                    let (depth, width) = if c.kind == OLD { (256, 16) } else { (2048, 10) };
+                    let (depth, width) = if c.kind == HOLD {
+                        (2048, 10)
+                    } else {
+                        (256, 16)
+                    };
                     assert_eq!(c.params.len(), depth * width);
                     words = c.params.chunks_exact(width).map(value).collect();
                 }
@@ -148,6 +154,7 @@ impl Model {
             cells: ordered,
             values,
             words,
+            falling_writes: 0,
         }
     }
 
@@ -174,6 +181,10 @@ impl Model {
 
     // A clock flag denotes one rising edge; all inputs settle before sampling.
     fn tick(&mut self, pins: &[(&str, u32)]) -> BTreeMap<String, u32> {
+        self.edge(pins, false)
+    }
+
+    fn edge(&mut self, pins: &[(&str, u32)], falling: bool) -> BTreeMap<String, u32> {
         for c in &self.cells {
             if matches!(c.kind.as_str(), "input" | "clock") {
                 let (pin, i) = port(&c.name);
@@ -187,18 +198,19 @@ impl Model {
         for c in &self.cells {
             let active = |p: &str| v[c.inputs[p]] == 1;
             match c.kind.as_str() {
-                "dff" if active("CLK") => next[c.outputs["Q"]] = v[c.inputs["D"]],
-                OLD => {
-                    if active("RCLK") && active("RE") {
+                "dff" if !falling && active("CLK") => next[c.outputs["Q"]] = v[c.inputs["D"]],
+                OLD | FALL => {
+                    if !falling && active("RCLK") && active("RE") {
                         drive(&mut next, c, self.words[read(v, c, "R", 8) as usize]);
                     }
-                    if active("WCLK") && active("WE") {
+                    if (c.kind == FALL) == falling && active("WCLK") && active("WE") {
+                        self.falling_writes += usize::from(falling);
                         let a = read(v, c, "W", 8) as usize;
                         let keep = read(v, c, "N", 16);
                         self.words[a] = (self.words[a] & keep) | (read(v, c, "D", 16) & !keep);
                     }
                 }
-                HOLD if active("CLK") && active("EN") => {
+                HOLD if !falling && active("CLK") && active("EN") => {
                     let a = read(v, c, "A", 11) as usize;
                     if active("WE") {
                         let mask = read(v, c, "M", 10);
@@ -429,5 +441,87 @@ fn product_sees_the_previous_pair_and_only_probe_edges_move_the_synchronizer() {
             ("data", 0x24),
         ]);
         assert_eq!((y["product"], y["seen"]), (product, seen));
+    }
+}
+
+#[test]
+fn opposite_edge_captures_a_whole_transaction_and_returns_the_old_word() {
+    let source = "module split_edge(in clk:clock, in rst:bit, in re:bit, in we:bit,
+        in addr:uint[8], in data:uint[16], in mask:uint[16], out q:uint[16]) {
+        sync rising(clk) reset high(rst) {
+            ram cells:uint[16] depth 256 init DATA
+            port saved = read_old(cells, addr, re)
+            write cells(addr, data, we, mask)
+            drive q=saved
+        }
+    }";
+    let original = with_image(source, WORDS);
+    let direct = Model::new(&original, &device(4, &[FALL, OLD]));
+    assert_eq!(direct.count(OLD), 1);
+    let mut m = Model::new(&original, &device(4, &[FALL]));
+    assert_eq!(m.count(FALL), 1);
+    assert_eq!(m.count("dff"), direct.count("dff") + 41);
+    let whole = with_image(&source.replace("we, mask)", "we)"), WORDS);
+    let plain = Model::new(&whole, &device(4, &[FALL]));
+    assert_eq!(plain.count("dff"), direct.count("dff") + 25);
+
+    // Starting from a low clock, each nonzero clk flag denotes a single
+    // edge in the indicated direction. Zero means inputs changed only.
+    let mut expected = m.words.clone();
+    let mut captured = None;
+    assert_eq!(expected[255], 0xf35a);
+    assert_eq!(expected[0], 0x5a91);
+    // falling, clock, reset, read, write, address, data, mask, visible, write count
+    for (fall, clk, rst, re, we, addr, data, mask, q, count) in [
+        (false, 1, 1, 1, 1, 0, 0, 0xffff, 0, 0),
+        (true, 1, 0, 1, 1, 0, 0, 0xffff, 0, 0),
+        (false, 1, 0, 1, 1, 255, 1, 0x8001, 0xf35a, 0),
+        (false, 0, 1, 0, 0, 0, 0xaaaa, 0xffff, 0xf35a, 0),
+        (true, 1, 1, 0, 0, 0, 0xaaaa, 0xffff, 0xf35a, 1),
+        (true, 0, 0, 1, 1, 0, 0, 0xffff, 0xf35a, 1),
+        (false, 1, 0, 1, 0, 255, 0, 0xffff, 0x735b, 1),
+        (true, 1, 0, 1, 1, 255, 0, 0xffff, 0x735b, 1),
+        (false, 1, 0, 0, 1, 0, 0x80, 0xff, 0x735b, 1),
+        (true, 1, 0, 1, 0, 255, 0, 0, 0x735b, 2),
+        (false, 1, 1, 1, 1, 0, 0, 0xffff, 0, 2),
+        (true, 1, 0, 1, 1, 0, 0, 0xffff, 0, 2),
+        (false, 1, 0, 1, 0, 0, 0, 0, 0x5a80, 2),
+    ] {
+        let result = m.edge(
+            &[
+                ("clk", clk),
+                ("rst", rst),
+                ("re", re),
+                ("we", we),
+                ("addr", addr),
+                ("data", data),
+                ("mask", mask),
+            ],
+            fall,
+        );
+        let cell = m.cells.iter().find(|c| c.kind == FALL).unwrap();
+        let read_pin = |key| read(&m.values, cell, key, 16);
+        let enabled = m.values[cell.inputs["WE"]] != 0;
+        // Write permission lasts through the falling edge, including when
+        // reset was asserted only after acceptance at the rising edge.
+        if !fall && clk == 1 {
+            captured = (rst == 0 && we == 1).then_some((addr, data, !mask & 0xffff));
+        }
+        assert_eq!(enabled, captured.is_some());
+        if let Some(request) = captured {
+            assert_eq!(
+                (read(&m.values, cell, "W", 8), read_pin("D"), read_pin("N")),
+                request
+            );
+        }
+        assert_eq!(result["q"], q);
+        assert_eq!(m.falling_writes, count);
+        if count >= 1 {
+            expected[255] = 0x735b;
+        }
+        if count == 2 {
+            expected[0] = 0x5a80;
+        }
+        assert_eq!(m.words, expected);
     }
 }
