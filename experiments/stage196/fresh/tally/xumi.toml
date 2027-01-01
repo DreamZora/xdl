@@ -1,0 +1,19 @@
+version = 1
+top = "count_pair"
+source = "count_pair.xum"
+libs = ["odd_vote.xum", "both_votes.xum"]
+tests = { tally = "tally.jsonl" }
+
+[implementation]
+opt = "balanced-3"
+
+[[config]]
+name = "usual"
+
+[[config]]
+name = "compact"
+implementation = { opt = "area-1" }
+
+[[config]]
+name = "quick"
+implementation = { opt = "timing-2" }

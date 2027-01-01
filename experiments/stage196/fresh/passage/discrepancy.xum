@@ -1,0 +1,3 @@
+module discrepancy(in ticket: bit, in beam: bit, out alert: bit) {
+    drive alert = ticket ^ beam
+}
