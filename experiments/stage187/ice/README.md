@@ -34,3 +34,28 @@
 和[解码器](https://github.com/YosysHQ/icestorm/blob/7fbf8c0/icebox/icebox_vlog.py#L755-L823)
 分别给出出口配置与进位表达式；检验其实际解码结果，不根据综合单元名推断硬件。
 [共享方程风险](../../../docs/studies/pir-regressions.md)在本例的对应约束是寄存旁出和出口 LC 互斥。
+
+## 在 Actions 复跑
+
+从仓库根运行。先按[目标验证](../../../.github/targets/README.md)的 iCE40 原生环境
+准备旧数据根、同一修订的 Xumi 和宿主工具。需要 Ubuntu 26.04 x86-64、
+bubblewrap、IceStorm 20250207、Icarus 12 和 Yosys 0.52，三个变量为绝对路径，`OUT` 不存在。
+
+```sh
+cargo test --locked --test fabric_registered --test fabric_heterogeneous
+bash experiments/stage187/ice/check.sh "$XUMI" "$DATA_ROOT" "$OUT"
+```
+
+[check.sh](check.sh) 只在一次性目录中展开 [制包脚本](pack.py)与共用的 IceStorm 表读取器。
+隔离制包不挂载电路。新的 `$OUT/data/hx8k-ct256` 与老目录分开；
+分享时连同上级的 `NOTICE.ice40`、`SOURCES` 一起提供。生产时只挂载
+[设计](flags.xum)、[引脚](pins.json)、[时钟](board.xumt)、两份数据、单个 `xumi` 与运行库。
+示例命令见[技能参考](../../../.agents/skills/xumi/references/logic-ice.md)。
+
+[解码器](decode.py)只用实际镜像、公开器件资料、引脚与[独立台架](flags_tb.v)。
+每份镜像观察 48 次，每次同时核对四位寄存输出和组合进位。
+[交付检查](check.py)随后对照资源、站点、寄存输入时序弧和帧 CRC。
+查看 `$OUT/summary.json` 的 `seeds`、`faults` 与 `failures`，各轮实物在
+`$OUT/<seed>/{separate,packed}/{native,reference}`。在测试副本把最低输出的异或改为或，
+第 3 行正沿应得到 `1101` 而非 `1100`。把解包副本的初始进位改为 1，
+第 0 行高电平改输入为 5 时应得到进位 1 而非 0。行号从 0 起。
