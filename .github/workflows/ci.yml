@@ -4,6 +4,11 @@ on:
   pull_request:
   workflow_dispatch:
     inputs:
+      validation:
+        description: 'Select the full CI or a manual acceptance group'
+        type: choice
+        default: standard
+        options: [standard, kits]
       rtl_baseline:
         description: 'Optional full ancestor commit for a paired RTL and map benchmark'
         required: false
@@ -14,7 +19,7 @@ permissions:
   contents: read
 
 concurrency:
-  group: ci-${{ github.workflow }}-${{ github.ref }}
+  group: ci-${{ github.workflow }}-${{ github.event_name == 'workflow_dispatch' && github.run_id || github.ref }}
   cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
 env:
@@ -30,6 +35,7 @@ defaults:
 
 jobs:
   rust:
+    if: github.event_name != 'workflow_dispatch' || inputs.validation == 'standard' || inputs.validation == ''
     name: Rust and release contracts
     runs-on: ubuntu-26.04
     timeout-minutes: 35
@@ -57,6 +63,7 @@ jobs:
       - run: cargo test --locked --all-targets --no-fail-fast
 
   hardware:
+    if: github.event_name != 'workflow_dispatch' || inputs.validation == 'standard' || inputs.validation == ''
     name: Native projects, RTL and netlists
     runs-on: ubuntu-26.04
     timeout-minutes: 30
@@ -96,6 +103,7 @@ jobs:
           jq -e '.status == "ok" and (.generic | length == 4)' "$RUNNER_TEMP/resources.json"
 
   orc:
+    if: github.event_name != 'workflow_dispatch' || inputs.validation == 'standard' || inputs.validation == ''
     name: LLVM ORC
     runs-on: ubuntu-26.04
     timeout-minutes: 25
@@ -150,4 +158,26 @@ jobs:
         with:
           name: rtl-map-bench
           path: ${{ runner.temp }}/rtl-map.json
+          if-no-files-found: error
+
+  kits:
+    if: github.event_name == 'workflow_dispatch' && inputs.validation == 'kits'
+    name: Isolated ${{ matrix.flavor }} kit
+    runs-on: ubuntu-26.04
+    timeout-minutes: 35
+    strategy:
+      fail-fast: false
+      matrix:
+        flavor: [default, static-orc]
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Build and exercise the extracted program outside the repository
+        run: bash .github/tests/accept-kit.sh "${{ matrix.flavor }}"
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: verified-${{ matrix.flavor }}
+          path: ${{ runner.temp }}/evidence/
           if-no-files-found: error

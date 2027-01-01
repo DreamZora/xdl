@@ -28,3 +28,7 @@ python3 -B -m experiments.alpha addon HEAD "$out/xumi-xmake-addon.tar.gz"
 ```
 
 沙箱只挂载程序、运行库、解包后的插件和[测试目录](../../integrations/xmake/tests/)。不使用仓库中的插件副本、用户的 Xmake 注册表或 Python。检查多文件生成、同秒改动、库歧义、锁与向量失效、失败恢复、Blink 模板及事件回放。
+
+## 在 Actions 中核对两套隔离程序
+
+手动选择 CI 的 `validation=kits`。两个独立运行器分别构建默认版与静态 LLVM 21 ORC 版，用[隔离验收](../../experiments/stage136delivery/README.md)实际执行解包程序、标准库、宽字和硬件回放。每个作业归档实际修订和验收记录，不发布程序。未选专项时仍运行标准 CI；PR 与 Release 的检查不因手动入口而省略。
