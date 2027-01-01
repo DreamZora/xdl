@@ -94,7 +94,12 @@ fn editing_logic_changes_real_configuration_and_failures_never_publish() {
     let mut wrong = pins.clone();
     wrong["package"] = json!("other");
     fs::write(root.join("pins.json"), wrong.to_string()).unwrap();
-    implement(root, "demo.xum", "retry", Some("E_DEVICE_DATA"));
+    implement(
+        root,
+        "demo.xum",
+        "retry",
+        Some("E_DEVICE_DATA: target part/package mismatch"),
+    );
     fs::write(root.join("pins.json"), pins.to_string()).unwrap();
     fs::write(root.join("parts/switches.bin"), &graph[..40]).unwrap();
     implement(root, "demo.xum", "retry", Some("E_IMPLEMENT"));

@@ -141,7 +141,7 @@ impl Request {
         let (device, graph) = Device::read(&metadata, &switches)?;
         if constraints.part != device.part || constraints.package != device.package {
             return Err(format!(
-                "pins require {}-{}, data describes {}-{}",
+                "target part/package mismatch: pins require {}-{}, data describes {}-{}",
                 constraints.part, constraints.package, device.part, device.package
             ));
         }
