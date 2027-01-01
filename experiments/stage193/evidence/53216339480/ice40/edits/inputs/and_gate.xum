@@ -1,0 +1,1 @@
+module xor_gate(in a: bit, in b: bit, out q: bit) { drive q = a & b }

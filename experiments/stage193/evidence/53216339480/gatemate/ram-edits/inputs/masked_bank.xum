@@ -1,0 +1,15 @@
+module masked_bank(
+    in clk: clock, in rst: bit, in re: bit, in we: bit,
+    in addr: uint[11], in data: uint[10], in mask: uint[10],
+    out q: uint[10], out prev: uint[10]
+) {
+    sync rising(clk) reset high(rst) {
+        reg delayed: uint[10] = 0
+        ram cells: uint[10] depth 2048 init DATA
+        port word = read_old(cells, addr, re & !we)
+        write cells(addr, data, we, mask)
+        next delayed = word
+        drive q = word
+        drive prev = delayed
+    }
+}
