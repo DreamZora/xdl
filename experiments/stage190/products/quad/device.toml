@@ -1,0 +1,160 @@
+# Synthetic direct connections. Four enables at bits 0..3, one shared sign at bit 4.
+# Lane 3 exposes only the low 12 bits of its 13-bit product.
+schema = 2
+part = "segments"
+package = "direct"
+revision = "slices-1"
+requires = ["product"]
+bits = 8
+ones = [4]
+
+wires = [
+  "a0","a1","a2","a3","a4","a5","a6","a7","a8","a9","a10","a11",
+  "a12","a13","a14","a15","a16","a17","a18","b0","b1","b2","b3","b4",
+  "b5","b6","b7","b8","b9","b10","b11","b12","b13","b14","b15","b16",
+  "b17","q0","q1","q2","q3","q4","q5","q6","q7","q8","q9","q10",
+  "q11","q12","q13","q14","q15","q16","q17","q18","q19","q20","q21","q22",
+  "q23","q24","q25","q26","q27","q28","q29","q30","q31","q32","q33","q34",
+  "q35",
+]
+
+resources = [
+  "a0","a1","a2","a3","a4","a5","a6","a7","a8","a9","a10","a11",
+  "a12","a13","a14","a15","a16","a17","a18","b0","b1","b2","b3","b4",
+  "b5","b6","b7","b8","b9","b10","b11","b12","b13","b14","b15","b16",
+  "b17","q0","q1","q2","q3","q4","q5","q6","q7","q8","q9","q10",
+  "q11","q12","q13","q14","q15","q16","q17","q18","q19","q20","q21","q22",
+  "q23","q24","q25","q26","q27","q28","q29","q30","q31","q32","q33","q34",
+  "q35","lane0","lane1","lane2","lane3",
+]
+
+sites = [
+  {name="a0", mode="drive", x=0, y=0, resources=["a0"], pad="a0", pins={p="a0"}},
+  {name="a1", mode="drive", x=0, y=1, resources=["a1"], pad="a1", pins={p="a1"}},
+  {name="a2", mode="drive", x=0, y=2, resources=["a2"], pad="a2", pins={p="a2"}},
+  {name="a3", mode="drive", x=0, y=3, resources=["a3"], pad="a3", pins={p="a3"}},
+  {name="a4", mode="drive", x=0, y=4, resources=["a4"], pad="a4", pins={p="a4"}},
+  {name="a5", mode="drive", x=0, y=5, resources=["a5"], pad="a5", pins={p="a5"}},
+  {name="a6", mode="drive", x=0, y=6, resources=["a6"], pad="a6", pins={p="a6"}},
+  {name="a7", mode="drive", x=0, y=7, resources=["a7"], pad="a7", pins={p="a7"}},
+  {name="a8", mode="drive", x=0, y=8, resources=["a8"], pad="a8", pins={p="a8"}},
+  {name="a9", mode="drive", x=0, y=9, resources=["a9"], pad="a9", pins={p="a9"}},
+  {name="a10", mode="drive", x=0, y=10, resources=["a10"], pad="a10", pins={p="a10"}},
+  {name="a11", mode="drive", x=0, y=11, resources=["a11"], pad="a11", pins={p="a11"}},
+  {name="a12", mode="drive", x=0, y=12, resources=["a12"], pad="a12", pins={p="a12"}},
+  {name="a13", mode="drive", x=0, y=13, resources=["a13"], pad="a13", pins={p="a13"}},
+  {name="a14", mode="drive", x=0, y=14, resources=["a14"], pad="a14", pins={p="a14"}},
+  {name="a15", mode="drive", x=0, y=15, resources=["a15"], pad="a15", pins={p="a15"}},
+  {name="a16", mode="drive", x=0, y=16, resources=["a16"], pad="a16", pins={p="a16"}},
+  {name="a17", mode="drive", x=0, y=17, resources=["a17"], pad="a17", pins={p="a17"}},
+  {name="a18", mode="drive", x=0, y=18, resources=["a18"], pad="a18", pins={p="a18"}},
+  {name="b0", mode="drive", x=0, y=0, resources=["b0"], pad="b0", pins={p="b0"}},
+  {name="b1", mode="drive", x=0, y=1, resources=["b1"], pad="b1", pins={p="b1"}},
+  {name="b2", mode="drive", x=0, y=2, resources=["b2"], pad="b2", pins={p="b2"}},
+  {name="b3", mode="drive", x=0, y=3, resources=["b3"], pad="b3", pins={p="b3"}},
+  {name="b4", mode="drive", x=0, y=4, resources=["b4"], pad="b4", pins={p="b4"}},
+  {name="b5", mode="drive", x=0, y=5, resources=["b5"], pad="b5", pins={p="b5"}},
+  {name="b6", mode="drive", x=0, y=6, resources=["b6"], pad="b6", pins={p="b6"}},
+  {name="b7", mode="drive", x=0, y=7, resources=["b7"], pad="b7", pins={p="b7"}},
+  {name="b8", mode="drive", x=0, y=8, resources=["b8"], pad="b8", pins={p="b8"}},
+  {name="b9", mode="drive", x=0, y=9, resources=["b9"], pad="b9", pins={p="b9"}},
+  {name="b10", mode="drive", x=0, y=10, resources=["b10"], pad="b10", pins={p="b10"}},
+  {name="b11", mode="drive", x=0, y=11, resources=["b11"], pad="b11", pins={p="b11"}},
+  {name="b12", mode="drive", x=0, y=12, resources=["b12"], pad="b12", pins={p="b12"}},
+  {name="b13", mode="drive", x=0, y=13, resources=["b13"], pad="b13", pins={p="b13"}},
+  {name="b14", mode="drive", x=0, y=14, resources=["b14"], pad="b14", pins={p="b14"}},
+  {name="b15", mode="drive", x=0, y=15, resources=["b15"], pad="b15", pins={p="b15"}},
+  {name="b16", mode="drive", x=0, y=16, resources=["b16"], pad="b16", pins={p="b16"}},
+  {name="b17", mode="drive", x=0, y=17, resources=["b17"], pad="b17", pins={p="b17"}},
+  {name="q0", mode="sense", x=2, y=0, resources=["q0"], pad="q0", pins={p="q0"}},
+  {name="q1", mode="sense", x=2, y=1, resources=["q1"], pad="q1", pins={p="q1"}},
+  {name="q2", mode="sense", x=2, y=2, resources=["q2"], pad="q2", pins={p="q2"}},
+  {name="q3", mode="sense", x=2, y=3, resources=["q3"], pad="q3", pins={p="q3"}},
+  {name="q4", mode="sense", x=2, y=4, resources=["q4"], pad="q4", pins={p="q4"}},
+  {name="q5", mode="sense", x=2, y=5, resources=["q5"], pad="q5", pins={p="q5"}},
+  {name="q6", mode="sense", x=2, y=6, resources=["q6"], pad="q6", pins={p="q6"}},
+  {name="q7", mode="sense", x=2, y=7, resources=["q7"], pad="q7", pins={p="q7"}},
+  {name="q8", mode="sense", x=2, y=8, resources=["q8"], pad="q8", pins={p="q8"}},
+  {name="q9", mode="sense", x=2, y=9, resources=["q9"], pad="q9", pins={p="q9"}},
+  {name="q10", mode="sense", x=2, y=10, resources=["q10"], pad="q10", pins={p="q10"}},
+  {name="q11", mode="sense", x=2, y=11, resources=["q11"], pad="q11", pins={p="q11"}},
+  {name="q12", mode="sense", x=2, y=12, resources=["q12"], pad="q12", pins={p="q12"}},
+  {name="q13", mode="sense", x=2, y=13, resources=["q13"], pad="q13", pins={p="q13"}},
+  {name="q14", mode="sense", x=2, y=14, resources=["q14"], pad="q14", pins={p="q14"}},
+  {name="q15", mode="sense", x=2, y=15, resources=["q15"], pad="q15", pins={p="q15"}},
+  {name="q16", mode="sense", x=2, y=16, resources=["q16"], pad="q16", pins={p="q16"}},
+  {name="q17", mode="sense", x=2, y=17, resources=["q17"], pad="q17", pins={p="q17"}},
+  {name="q18", mode="sense", x=2, y=18, resources=["q18"], pad="q18", pins={p="q18"}},
+  {name="q19", mode="sense", x=2, y=19, resources=["q19"], pad="q19", pins={p="q19"}},
+  {name="q20", mode="sense", x=2, y=20, resources=["q20"], pad="q20", pins={p="q20"}},
+  {name="q21", mode="sense", x=2, y=21, resources=["q21"], pad="q21", pins={p="q21"}},
+  {name="q22", mode="sense", x=2, y=22, resources=["q22"], pad="q22", pins={p="q22"}},
+  {name="q23", mode="sense", x=2, y=23, resources=["q23"], pad="q23", pins={p="q23"}},
+  {name="q24", mode="sense", x=2, y=24, resources=["q24"], pad="q24", pins={p="q24"}},
+  {name="q25", mode="sense", x=2, y=25, resources=["q25"], pad="q25", pins={p="q25"}},
+  {name="q26", mode="sense", x=2, y=26, resources=["q26"], pad="q26", pins={p="q26"}},
+  {name="q27", mode="sense", x=2, y=27, resources=["q27"], pad="q27", pins={p="q27"}},
+  {name="q28", mode="sense", x=2, y=28, resources=["q28"], pad="q28", pins={p="q28"}},
+  {name="q29", mode="sense", x=2, y=29, resources=["q29"], pad="q29", pins={p="q29"}},
+  {name="q30", mode="sense", x=2, y=30, resources=["q30"], pad="q30", pins={p="q30"}},
+  {name="q31", mode="sense", x=2, y=31, resources=["q31"], pad="q31", pins={p="q31"}},
+  {name="q32", mode="sense", x=2, y=32, resources=["q32"], pad="q32", pins={p="q32"}},
+  {name="q33", mode="sense", x=2, y=33, resources=["q33"], pad="q33", pins={p="q33"}},
+  {name="q34", mode="sense", x=2, y=34, resources=["q34"], pad="q34", pins={p="q34"}},
+  {name="q35", mode="sense", x=2, y=35, resources=["q35"], pad="q35", pins={p="q35"}},
+  {name="u4_0", mode="u4", x=1, y=0, resources=["lane0"], writes=[{bit=0,value=true},{bit=4,value=false}], pins={x0="a0",x1="a1",x2="a2",x3="a3",y0="b0",y1="b1",y2="b2",y3="b3",z0="q0",z1="q1",z2="q2",z3="q3",z4="q4",z5="q5",z6="q6",z7="q7"}},
+  {name="s4_0", mode="s4", x=1, y=0, resources=["lane0"], writes=[{bit=0,value=true},{bit=4,value=true}], pins={x0="a0",x1="a1",x2="a2",x3="a3",y0="b0",y1="b1",y2="b2",y3="b3",z0="q0",z1="q1",z2="q2",z3="q3",z4="q4",z5="q5",z6="q6",z7="q7"}},
+  {name="u4_1", mode="u4", x=1, y=1, resources=["lane1"], writes=[{bit=1,value=true},{bit=4,value=false}], pins={x0="a4",x1="a5",x2="a6",x3="a7",y0="b4",y1="b5",y2="b6",y3="b7",z0="q8",z1="q9",z2="q10",z3="q11",z4="q12",z5="q13",z6="q14",z7="q15"}},
+  {name="s4_1", mode="s4", x=1, y=1, resources=["lane1"], writes=[{bit=1,value=true},{bit=4,value=true}], pins={x0="a4",x1="a5",x2="a6",x3="a7",y0="b4",y1="b5",y2="b6",y3="b7",z0="q8",z1="q9",z2="q10",z3="q11",z4="q12",z5="q13",z6="q14",z7="q15"}},
+  {name="u4_2", mode="u4", x=1, y=2, resources=["lane2"], writes=[{bit=2,value=true},{bit=4,value=false}], pins={x0="a8",x1="a9",x2="a10",x3="a11",y0="b8",y1="b9",y2="b10",y3="b11",z0="q16",z1="q17",z2="q18",z3="q19",z4="q20",z5="q21",z6="q22",z7="q23"}},
+  {name="s4_2", mode="s4", x=1, y=2, resources=["lane2"], writes=[{bit=2,value=true},{bit=4,value=true}], pins={x0="a8",x1="a9",x2="a10",x3="a11",y0="b8",y1="b9",y2="b10",y3="b11",z0="q16",z1="q17",z2="q18",z3="q19",z4="q20",z5="q21",z6="q22",z7="q23"}},
+  {name="u7_3", mode="u7", x=1, y=3, resources=["lane3"], writes=[{bit=3,value=true},{bit=4,value=false}], pins={x0="a12",x1="a13",x2="a14",x3="a15",x4="a16",x5="a17",x6="a18",y0="b12",y1="b13",y2="b14",y3="b15",y4="b16",y5="b17",z0="q24",z1="q25",z2="q26",z3="q27",z4="q28",z5="q29",z6="q30",z7="q31",z8="q32",z9="q33",z10="q34",z11="q35"}},
+  {name="s7_3", mode="s7", x=1, y=3, resources=["lane3"], writes=[{bit=3,value=true},{bit=4,value=true}], pins={x0="a12",x1="a13",x2="a14",x3="a15",x4="a16",x5="a17",x6="a18",y0="b12",y1="b13",y2="b14",y3="b15",y4="b16",y5="b17",z0="q24",z1="q25",z2="q26",z3="q27",z4="q28",z5="q29",z6="q30",z7="q31",z8="q32",z9="q33",z10="q34",z11="q35"}},
+]
+
+[recipe]
+order = "lsb"
+crc = "ccitt_false"
+frames = [{source = [0, 1]}]
+
+[modes.drive]
+role = "input"
+output = "p"
+
+[modes.sense]
+role = "output"
+input = "p"
+
+[modes.u4]
+role = "product"
+signed_a = false
+signed_b = false
+a = ["x0","x1","x2","x3"]
+b = ["y0","y1","y2","y3"]
+output = ["z0","z1","z2","z3","z4","z5","z6","z7"]
+
+[modes.s4]
+role = "product"
+signed_a = true
+signed_b = true
+a = ["x0","x1","x2","x3"]
+b = ["y0","y1","y2","y3"]
+output = ["z0","z1","z2","z3","z4","z5","z6","z7"]
+
+[modes.u7]
+role = "product"
+signed_a = false
+signed_b = false
+a = ["x0","x1","x2","x3","x4","x5","x6"]
+b = ["y0","y1","y2","y3","y4","y5"]
+low_bits = 12
+output = ["z0","z1","z2","z3","z4","z5","z6","z7","z8","z9","z10","z11"]
+
+[modes.s7]
+role = "product"
+signed_a = true
+signed_b = true
+a = ["x0","x1","x2","x3","x4","x5","x6"]
+b = ["y0","y1","y2","y3","y4","y5"]
+low_bits = 12
+output = ["z0","z1","z2","z3","z4","z5","z6","z7","z8","z9","z10","z11"]
