@@ -171,14 +171,15 @@ def passage(kit):
 
             def run(name, variant="base", *, design=files, board_data=board, supplied=None, **kwargs):
                 inputs = {**design, "pins.json": json.dumps(board_data),
-                          **(supplied if supplied is not None else {SOURCE: versions.get(variant, text)})}
+                          **(supplied if supplied is not None else {SOURCE: text})}
                 return kit.run(root+name, implement, kit, inputs, part, seed, variant=variant, **kwargs)
 
-            for v in versions:
-                run(v)
-                package_data = packages[v][0]
+            for v, declaration in versions.items():
+                package_data, receipt = packages[v]
+                run(v, variant=v, supplied={SOURCE: declaration}, receipt=receipt)
                 if package_data:
-                    run(v+"-packed", v, supplied={PACK: package_data}, same_as=root+v)
+                    run(v+"-packed", variant=v, supplied={PACK: package_data},
+                        receipt=receipt, same_as=root+v)
                 else:
                     kit.blocked(root+v+"-packed", key+"device/"+v+"/compile")
                 if v != "base":

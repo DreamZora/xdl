@@ -58,3 +58,7 @@
 [原工程](../experiments/stage196/fresh/tally/xumi.toml)只有组合逻辑，clk 仅定义 I/O 窗口。[四行测试](../experiments/stage196/fresh/tally/tally.jsonl)只有 x、y。两套程序分别用解释器、ORC 直接运行 `--sim` 均拒绝；原始和改档两份清单的 `project --write-lock` 也都在执行 tally 测试时由解释器拒绝。两次带锁矩阵因此记为未运行，依赖建锁的配置计划也未发起。冻结版[隐式仿真](https://github.com/DreamZora/xumi/blob/a11470cfad45f0865d86461130346f4b20b014429b4d3a60191d437d80aaae5e/src/sim.rs#L206-L214)拒绝没有对应时钟域的时钟输入；显式事件会[把时钟列入输入](https://github.com/DreamZora/xumi/blob/a11470cfad45f0865d86461130346f4b20b014429b4d3a60191d437d80aaae5e/src/sim.rs#L428-L431)并要求每行完整，不能只换参数就让原稿通过。此项是冻结程序兼容缺口，不修改测试向量。
 
 物理生产另建不带测试的锁，不能代替以上失败。两套、三种子都完成原周期九种不同的硬件选择和 1580 ps 的重选，首选、次选及两角逐路径结果符合[预登记手算表](../experiments/stage196/fresh/tally/spec.md#独立解码枚举与排名)。570 ps 仅余 S4 C4，569 ps 全拒绝。保持超限或 S4 改真值后，timing-3 均选 S3 C3；缺 C4z 弧或容量降至 60 后选 S4 C3；整个 cold 输入弧缺失、容量 60 且周期 570 ps 两案均拒绝。上述物理结果不补记为 F97 整项通过。
+
+### 仅更正 F96 的主持输入
+
+直接路径逐项显式传入源声明和读回模型。与交接包一样，对照该项 `device check` 回执中的原始声明身份，防止改名和重排再次用相同的镜像误判。原始电路、器件数据、故障和字节预期保持原稿。重跑时独立查看两套构建的 `F96`；F97 仍执行原测试与矩阵建锁，原故障会使整体命令非零退出。

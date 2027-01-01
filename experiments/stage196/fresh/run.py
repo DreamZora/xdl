@@ -166,7 +166,7 @@ def reconcile(bundle, device, report, decoded):
 
 
 def implement(dest, kit, files, part, seed, *, variant="base", config=None, opt=None, source="cli",
-              task=Task(), extra=(), reject=(), retry=None, same_as=None):
+              task=Task(), extra=(), reject=(), retry=None, same_as=None, receipt=None):
     args = ["implement", "xumi.toml", "--device-data", "data", "--pins", "pins.json", "--seed", str(seed)]
     if config:
         args += ["--config", config]
@@ -194,6 +194,11 @@ def implement(dest, kit, files, part, seed, *, variant="base", config=None, opt=
               (part, variant, raw.hex()))
     device = tomllib.loads(files[SOURCE] if SOURCE in files else json.loads(files[PACK])["source"])
     report = json.loads((bundle / "report.json").read_bytes())
+    if receipt is not None:
+        # Renaming and reordering should not change the image. Check the
+        # actual declaration identity before crediting that comparison.
+        check(report["data_sha256"]["device.toml"] == receipt["fabric_sha256"],
+              (part, variant, "different declaration from device check"))
     check(report == json.loads(response) and report["implementation"] == "native"
           and report["seed"] == seed and report["board"] == "not_run"
           and report["part"] == device["part"] == part and report["package"] == device["package"]
