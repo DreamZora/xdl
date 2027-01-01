@@ -1,6 +1,8 @@
-# iCE40 与 GateMate 的无板卡验收
+# iCE40 与 GateMate 的无板卡独立对照
 
 此检查使用 GitHub Actions 的 Ubuntu 26.04 x86-64 主机。以 `2006bbf6` 的[阶段判据](../../docs/roadmap.md#第-173-至-183-阶段的共同验收)为基线。先独立核对工具与模型，再核对本次构建的 `xumi` 调用目标包的实际结果。主机脚本只负责构建工具、组织实验与独立判定，不参与交付程序的运行。
+
+**外部工具生成的实现一律标为 `external_only`。** 按[追加判据](../../experiments/through183/README.md#原生位流追加登记)，原生生产只能由单个 `xumi` 在无 EDA、无脚本、无预生成实现的环境读取设计和器件数据。验证者可在独立步骤读取它生成的位流。两条路径的证据分别判断；外部综合、布局布线和打包得到的位流不能充当原生结果。工具环境的 `scope.json` 只标注外部对照和板级范围，不宣告任何阶段通过。
 
 ## 冻结的工具和判据
 
@@ -16,16 +18,16 @@
 
 ## 在 Actions 运行
 
-[Boardless FPGA checks](../workflows/targets.yml) 只接受手动触发和其他工作流的显式调用。选定已审阅的分支和范围：
+[Boardless FPGA cross-checks](../workflows/targets.yml) 只接受手动触发和其他工作流的显式调用。选定已审阅的分支和范围：
 
 ```sh
-gh workflow run targets.yml --ref "$branch" -f scope=all
+gh workflow run ci.yml --ref "$branch" -f validation=targets -f target_scope=all
 out=$(mktemp -d)
 gh run download "$run_id" --pattern 'boardless-*' --dir "$out"
 echo "$out"
 ```
 
-| scope | 实际执行 |
+| CI 的 `target_scope` 或独立工作流的 `scope` | 实际执行 |
 | --- | --- |
 | `tools` | 两种工具链、上述 HX / UP5K 独立回放和 GateMate 寄存器自检 |
 | `probe` | 两种工具链自检、iCE40 基线及 181 的两组独立工具探针。仅用于调试适配器 |
@@ -38,3 +40,10 @@ echo "$out"
 仅缓存由固定源修订构建的第三方程序和数据。Xumi 每次从实际 Git 修订重新构建，原始结果不复用。每个 `boardless-器件族-运行次数` 附件有 `revision`、Ubuntu 软件包版本、外部工具来源、运行依赖及本次生成的报告。失败也上传已有文件供核查；以对应步骤的退出状态为准。正式收录时按[证据归档](../../experiments/evidence_guard/README.md)写入新目录。
 
 [准备器](install.sh)只用于一次性 CI 运行器。iCE40 任务使用 `XUMI_ICE_ROOT=/usr`、显式 `XUMI_PNR`，官方工具及模型在 `/usr/bin` 和 `/usr/share/yosys/ice40`。GateMate 在 `XUMI_GM_ROOT/bin` 使用 nextpnr-himbaechel、gmpack 和 gmunpack，数据库为 `$XUMI_GM_ROOT/share/nextpnr/himbaechel/gatemate/chipdb-CCGM1A1.bin`，上游模型和许可在同前缀下的 `cpesim.v` 与 `COPYING`。不向开发机安装这些依赖。
+
+## 工具环境首次复测
+
+[运行 53139460020](https://github.com/DreamZora/xumi/actions/runs/53139460020) 在 `ed8e2b44b1d30a15225fc13279f95a603bba344b8095a6144bd35af2a81e7007` 上选择 `probe`。本轮仅校验外部工具和独立对照：
+
+- [iCE40](https://github.com/DreamZora/xumi/actions/runs/53139460020/job/164553672367)：HX1K / HX8K 三个种子和模型故障恢复均通过，错误初始化在第 175 拍沿后检出。UP5K 主域同域路径依次为 19,388、19,654、19,388 ps；种子 7 与 [154 的旧记录](../../docs/stage-154.md#真实器件数字模型) 20,197 ps 不同，两次均按当次实际报告及完整端点检查，不跨运行推断差异来源。
+- [GateMate](https://github.com/DreamZora/xumi/actions/runs/53139460020/job/164553672643)：寄存器的三次采样和三次保持均通过，缺失数据库被拒绝。种子 1 下，计数器和掩码 RAM 的外部工具位流均逐字节往返；后者映射到一块 `CC_BRAM_20K`。此处没有验证两份位流反解后的行为。

@@ -1,4 +1,4 @@
-name: Boardless FPGA checks
+name: Boardless FPGA cross-checks
 
 on:
   workflow_dispatch:
@@ -59,7 +59,7 @@ jobs:
       - name: Build the selected tools and database
         if: steps.tools.outputs.cache-hit != 'true'
         run: bash .github/targets/build.sh "$FAMILY" "$RUNNER_TEMP/eda-$FAMILY"
-      - name: Verify native router and packer dependencies
+      - name: Verify independent EDA dependencies
         run: |
           prefix="$RUNNER_TEMP/eda-$FAMILY"
           cp "$prefix/sources" "$RUNNER_TEMP/evidence/"
@@ -69,7 +69,11 @@ jobs:
           if grep -Ei 'libpython|not found' "$RUNNER_TEMP/evidence/libraries"; then exit 1; fi
           "$prefix"/bin/nextpnr-* --version
           /usr/bin/yosys -V
-          echo "Board programming, power-on and electrical tests: not_run" >> "$GITHUB_STEP_SUMMARY"
+          jq -n --arg family "$FAMILY" --arg scope "$SCOPE" --arg source "$GITHUB_SHA" \
+            '{family:$family,scope:$scope,revision:$source,reference_flow:"external_only",
+              board:{programming:"not_run",power_on:"not_run",electrical:"not_run"}}' \
+            > "$RUNNER_TEMP/evidence/scope.json"
+          echo "External EDA: external_only. Board programming, power-on and electrical tests: not_run." >> "$GITHUB_STEP_SUMMARY"
       - name: Cache only the third-party tools
         if: steps.tools.outputs.cache-hit != 'true'
         uses: actions/cache/save@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
@@ -90,13 +94,13 @@ jobs:
       - name: Probe the two GateMate designs before adapter integration
         if: "!cancelled() && matrix.family == 'gatemate' && inputs.scope == 'probe' && steps.build.outcome == 'success'"
         run: bash experiments/stage181/probe.sh "$XUMI" "$RUNNER_TEMP/evidence/stage181"
-      - name: Verify stage 175 iCE40 package
+      - name: Cross-check stage 175 iCE40 package
         if: "!cancelled() && matrix.family == 'ice40' && (inputs.scope == 'all' || inputs.scope == '175') && steps.build.outcome == 'success'"
         run: bash experiments/stage175/check.sh "$XUMI" "$RUNNER_TEMP/evidence/stage175"
-      - name: Verify stage 179 typed channels on HX8K
+      - name: Cross-check stage 179 typed channels on HX8K
         if: "!cancelled() && matrix.family == 'ice40' && (inputs.scope == 'all' || inputs.scope == '179') && steps.build.outcome == 'success'"
         run: python3 -B -m experiments.stage179.hardware "$XUMI" "$RUNNER_TEMP/evidence/stage179"
-      - name: Verify stage 181 GateMate package
+      - name: Cross-check stage 181 GateMate package
         if: "!cancelled() && matrix.family == 'gatemate' && (inputs.scope == 'all' || inputs.scope == '181') && steps.build.outcome == 'success'"
         run: bash experiments/stage181/check.sh "$XUMI" "$RUNNER_TEMP/evidence/stage181"
       - name: Test the independent multi-file system after candidate freeze
