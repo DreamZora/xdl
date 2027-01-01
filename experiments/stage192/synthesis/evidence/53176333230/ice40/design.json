@@ -1,0 +1,15 @@
+{
+  "top": "TraceTop.xum",
+  "sources": [
+    "TraceTop.xum",
+    "TraceLane.xum"
+  ],
+  "params": {
+    "RIGHT_STEP": 3
+  },
+  "timing": [
+    "board.xumt",
+    "right.xumt"
+  ],
+  "images": {}
+}

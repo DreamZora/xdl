@@ -1,0 +1,59 @@
+{
+  "programs": {
+    "A": {
+      "revision": "1656cd4bb085158bd4369aead9ca2c57ed38bbb72fad96ea8d522be1d072914c",
+      "role": "baseline",
+      "version": "xumi 0.1.0-alpha.1",
+      "executable_bytes": 22308240,
+      "probe_bytes": 3463288
+    },
+    "R": {
+      "revision": "1656cd4bb085158bd4369aead9ca2c57ed38bbb72fad96ea8d522be1d072914c",
+      "role": "baseline",
+      "version": "xumi 0.1.0-alpha.1",
+      "executable_bytes": 22308240,
+      "probe_bytes": 3463288
+    },
+    "B": {
+      "revision": "1656cd4bb085158bd4369aead9ca2c57ed38bbb72fad96ea8d522be1d072914c",
+      "role": "candidate",
+      "version": "xumi 0.1.0-alpha.1",
+      "executable_bytes": 22308136,
+      "probe_bytes": 3463288
+    }
+  },
+  "family": "ice40",
+  "cpu": "AMD EPYC 9V45 96-Core Processor",
+  "windows": [
+    0,
+    3
+  ],
+  "baseline_reverse_diff": [
+    "1858f8fb0585c917049c1a0b81d95765cfc5d3e8c119716c714949628a49cf6c",
+    "aab001129d1a0b0c10f0af9483f6cd085be34f7c0b68d808aff286ea74842cf3",
+    "src/fabric/synth.rs"
+  ],
+  "profile": "release",
+  "uname": [
+    "Linux",
+    "runnervmtxfie",
+    "7.0.0-1024-azure",
+    "#25-Ubuntu SMP PREEMPT Wed Dec  2 14:21:04 UTC 2026",
+    "x86_64",
+    ""
+  ],
+  "python": "3.14.4",
+  "rustc": "rustc 1.99.0 (b940084d7 2026-09-28)\nbinary: rustc\ncommit-hash: b940084d7eb6a299eb4bfeb8e34901bc051e7ac4\ncommit-date: 2026-09-28\nhost: x86_64-unknown-linux-gnu\nrelease: 1.99.0\nLLVM version: 23.1.1",
+  "cargo": "cargo 1.99.0 (5f94df478 2026-08-27)",
+  "bwrap": "bubblewrap 0.11.1",
+  "time": "time (GNU Time) UNKNOWN",
+  "data_sources": "Ubuntu resolute fpga-icestorm-chipdb=0~20250207git7fbf8c0+dfsg1-1build1\nConverter tree: 6d3e383636b50c17e112608afa3e27c75a9cd90d2cb75c29e25d16d1a6c8154e\n",
+  "rounds": 9,
+  "seeds": [
+    1,
+    7,
+    41
+  ],
+  "resident": "not_run",
+  "board": "not_run"
+}

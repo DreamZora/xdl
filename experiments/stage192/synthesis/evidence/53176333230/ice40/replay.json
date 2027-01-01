@@ -1,0 +1,204 @@
+{
+  "checks": [
+    {
+      "seed": 1,
+      "samples": 1043,
+      "timing": {
+        "case": "hx8k/workload",
+        "seed": 1,
+        "period_ps": 10000,
+        "coverage": {
+          "routes": 228,
+          "missing_routes": 0,
+          "arcs": 246,
+          "missing_arcs": 1,
+          "paths": 112,
+          "missing_paths": 16,
+          "negative_slack": 0,
+          "unconstrained": 80,
+          "classes": {
+            "feedthrough": 32,
+            "output": 32,
+            "clock": 16,
+            "input": 16,
+            "same_clock": 16
+          },
+          "covered_steps": 0
+        },
+        "statuses": {
+          "unconstrained": 80,
+          "clock_route": 16,
+          "estimated": 16
+        },
+        "image_sha256": "5823b28bb656ad138059275132c0c6fbcc393da7c4367ccc074a71ea0bf31c97",
+        "layout_sha256": "347efd7bf40279a95c34e4989abec599d7139ca0b0f75a437d8f077b7515a77f",
+        "switches_sha256": "c1ec1abd081cfd2bfc43b47f851e1059c4a41a921919c61b379b4f163dd00382",
+        "same_clock_estimated": 16,
+        "same_clock_missing": 0,
+        "same_clock_negative_slack": 0,
+        "missing_arcs_by_type": {
+          "clock.comb": 1
+        },
+        "worst_complete_same_clock_ps": 6340
+      },
+      "physical": {
+        "resources": {
+          "clock": 1,
+          "input": 17,
+          "output": 32,
+          "dff": 16,
+          "lut": 52
+        },
+        "occupied": 118,
+        "paths": {
+          "wires": 840,
+          "switches": 754,
+          "records": 1652480,
+          "sinks": 228,
+          "other_active_inputs": 0,
+          "switches_without_delay": 0
+        },
+        "bits": 1079808,
+        "explicit_bits": 4366,
+        "image_bytes": 135096,
+        "image_sha256": "5823b28bb656ad138059275132c0c6fbcc393da7c4367ccc074a71ea0bf31c97",
+        "crc": "checked",
+        "readback_sites": "checked"
+      }
+    },
+    {
+      "seed": 7,
+      "samples": 1043,
+      "timing": {
+        "case": "hx8k/workload",
+        "seed": 7,
+        "period_ps": 10000,
+        "coverage": {
+          "routes": 228,
+          "missing_routes": 0,
+          "arcs": 246,
+          "missing_arcs": 1,
+          "paths": 112,
+          "missing_paths": 16,
+          "negative_slack": 0,
+          "unconstrained": 80,
+          "classes": {
+            "feedthrough": 32,
+            "output": 32,
+            "clock": 16,
+            "input": 16,
+            "same_clock": 16
+          },
+          "covered_steps": 0
+        },
+        "statuses": {
+          "unconstrained": 80,
+          "clock_route": 16,
+          "estimated": 16
+        },
+        "image_sha256": "eb8904300f1003fd690682b1895d8fa469e37ffa5a04adc34fdb60fa77fa6d90",
+        "layout_sha256": "67c888f6671574a25adb941d1a24c80ffa46053ae5893262884d6d8f87bfd391",
+        "switches_sha256": "c1ec1abd081cfd2bfc43b47f851e1059c4a41a921919c61b379b4f163dd00382",
+        "same_clock_estimated": 16,
+        "same_clock_missing": 0,
+        "same_clock_negative_slack": 0,
+        "missing_arcs_by_type": {
+          "clock.comb": 1
+        },
+        "worst_complete_same_clock_ps": 6937
+      },
+      "physical": {
+        "resources": {
+          "clock": 1,
+          "input": 17,
+          "output": 32,
+          "dff": 16,
+          "lut": 52
+        },
+        "occupied": 118,
+        "paths": {
+          "wires": 865,
+          "switches": 779,
+          "records": 1652480,
+          "sinks": 228,
+          "other_active_inputs": 0,
+          "switches_without_delay": 0
+        },
+        "bits": 1079808,
+        "explicit_bits": 4440,
+        "image_bytes": 135096,
+        "image_sha256": "eb8904300f1003fd690682b1895d8fa469e37ffa5a04adc34fdb60fa77fa6d90",
+        "crc": "checked",
+        "readback_sites": "checked"
+      }
+    },
+    {
+      "seed": 41,
+      "samples": 1043,
+      "timing": {
+        "case": "hx8k/workload",
+        "seed": 41,
+        "period_ps": 10000,
+        "coverage": {
+          "routes": 228,
+          "missing_routes": 0,
+          "arcs": 246,
+          "missing_arcs": 1,
+          "paths": 112,
+          "missing_paths": 16,
+          "negative_slack": 0,
+          "unconstrained": 80,
+          "classes": {
+            "feedthrough": 32,
+            "output": 32,
+            "clock": 16,
+            "input": 16,
+            "same_clock": 16
+          },
+          "covered_steps": 0
+        },
+        "statuses": {
+          "unconstrained": 80,
+          "clock_route": 16,
+          "estimated": 16
+        },
+        "image_sha256": "35263f87e1f5b35b0af824235c9a51c08e8012c375e454c169d40c0133c9df74",
+        "layout_sha256": "2c8efe3425926df51efeb41108f8b8fb74a371c343236fec561536c543d130d3",
+        "switches_sha256": "c1ec1abd081cfd2bfc43b47f851e1059c4a41a921919c61b379b4f163dd00382",
+        "same_clock_estimated": 16,
+        "same_clock_missing": 0,
+        "same_clock_negative_slack": 0,
+        "missing_arcs_by_type": {
+          "clock.comb": 1
+        },
+        "worst_complete_same_clock_ps": 6509
+      },
+      "physical": {
+        "resources": {
+          "clock": 1,
+          "input": 17,
+          "output": 32,
+          "dff": 16,
+          "lut": 52
+        },
+        "occupied": 118,
+        "paths": {
+          "wires": 861,
+          "switches": 775,
+          "records": 1652480,
+          "sinks": 228,
+          "other_active_inputs": 0,
+          "switches_without_delay": 0
+        },
+        "bits": 1079808,
+        "explicit_bits": 4421,
+        "image_bytes": 135096,
+        "image_sha256": "35263f87e1f5b35b0af824235c9a51c08e8012c375e454c169d40c0133c9df74",
+        "crc": "checked",
+        "readback_sites": "checked"
+      }
+    }
+  ],
+  "board": "not_run",
+  "signoff": "not_verified"
+}

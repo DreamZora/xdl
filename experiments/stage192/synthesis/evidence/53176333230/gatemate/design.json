@@ -1,0 +1,13 @@
+{
+  "top": "masked_bank.xum",
+  "sources": [
+    "masked_bank.xum"
+  ],
+  "params": {},
+  "timing": [
+    "masked_bank.xumt"
+  ],
+  "images": {
+    "DATA": "table.hex"
+  }
+}
