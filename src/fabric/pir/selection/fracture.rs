@@ -101,7 +101,7 @@ impl<'a> Port<'a> {
 
 // Source address of each row after rewiring. Unconnected old pins have
 // identical halves by construction and can be read as zero.
-fn apply(cell: &mut Cell, inputs: Inputs) {
+pub(super) fn apply(cell: &mut Cell, inputs: Inputs) {
     let mask = |pin: &str| 1usize << pin[1..].parse::<usize>().unwrap();
     let new: BTreeMap<_, _> = inputs.iter().map(|(pin, &net)| (net, mask(pin))).collect();
     let bits: Vec<_> = cell

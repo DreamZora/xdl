@@ -1,5 +1,6 @@
 //! Keep speculative occupancy private. Only the validated winner is encoded.
 mod fracture;
+mod pins;
 use super::{Algorithm, Checks, Delivery, Fabric, Mapping, Negotiated, Solver, Synthesis};
 use crate::fabric::{
     joint, pnr,
@@ -148,9 +149,13 @@ pub(super) fn alternatives(
     fabric: &Fabric<'_>,
     pins: &PinMap,
     conflicts: &mut Vec<String>,
+    timing_bindings: Option<&Value>,
 ) -> Result<Vec<(String, Circuit)>, String> {
     let mut covers = synth::alternatives(view.design, fabric.device)?;
     fracture::extend(&mut covers, fabric.device, pins, conflicts);
+    if let Some(bindings) = timing_bindings {
+        pins::extend(&mut covers, bindings);
+    }
     Ok(covers)
 }
 
@@ -165,7 +170,13 @@ pub(super) fn choose(
 ) -> Result<Delivery, String> {
     let device = fabric.device;
     let mut conflicts = Vec::new();
-    let mut covers = alternatives(view, fabric, pins, &mut conflicts)?;
+    let mut covers = alternatives(
+        view,
+        fabric,
+        pins,
+        &mut conflicts,
+        profile.map(|_| bindings),
+    )?;
     let checks = Checks::new(fabric, bindings)?;
     let rules = checks.rules.as_ref();
     let mut targets = Targets::default();

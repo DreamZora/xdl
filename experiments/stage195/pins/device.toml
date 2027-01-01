@@ -1,0 +1,123 @@
+schema = 2
+part = "uneven"
+package = "four"
+revision = "pin-v1"
+requires = ["logic", "routing", "scenarios"]
+wires = ["a", "b", "c", "q", "u", "v", "w", "o"]
+resources = ["a", "b", "c", "q", "logic"]
+bits = 16
+
+[recipe]
+order = "lsb"
+crc = "ccitt_false"
+frames = [{source=[0,2]}]
+
+[modes.reference]
+role = "clock"
+output = "drive"
+
+[modes.source]
+role = "input"
+output = "drive"
+
+[modes.sink]
+role = "output"
+input = "receive"
+
+[modes.gate]
+role = "logic"
+inputs = ["south", "east", "west"]
+output = "result"
+nodes = [{name="tt", op="table", address=["south","east","west"], start=0}]
+result = "tt"
+
+[[sites]]
+name = "left"
+mode = "source"
+x = 0
+y = 0
+pad = "A"
+pins = {drive="a"}
+resources = ["a"]
+
+[[sites]]
+name = "right"
+mode = "source"
+x = 0
+y = 1
+pad = "B"
+pins = {drive="b"}
+resources = ["b"]
+
+[[sites]]
+name = "clk"
+mode = "reference"
+x = 0
+y = 2
+pad = "C"
+pins = {drive="c"}
+resources = ["c"]
+
+[[sites]]
+name = "out"
+mode = "sink"
+x = 2
+y = 1
+pad = "D"
+pins = {receive="q"}
+resources = ["q"]
+
+[[sites]]
+name = "logic"
+mode = "gate"
+x = 1
+y = 1
+base = 0
+pins = {south="u", east="v", west="w", result="o"}
+resources = ["logic"]
+
+[[switches]]
+name = "a0"
+from = "a"
+to = "u"
+writes = [{bit=8,value=true}]
+
+[[switches]]
+name = "a2"
+from = "a"
+to = "w"
+writes = [{bit=10,value=true}]
+
+[[switches]]
+name = "b1"
+from = "b"
+to = "v"
+writes = [{bit=12,value=true}]
+
+[[switches]]
+name = "b2"
+from = "b"
+to = "w"
+writes = [{bit=13,value=true}]
+
+[[switches]]
+name = "exit"
+from = "o"
+to = "q"
+writes = [{bit=14,value=true}]
+
+[scenarios]
+source = "synthetic, ps"
+hold_scale_ps = 10
+pulse_scale_ps = 10
+
+[scenarios.corners.nominal]
+switches = {a0=[10,20],a2=[10,20],b1=[10,20],b2=[10,20],exit=[10,20]}
+
+[scenarios.corners.nominal.cells]
+reference.comb.PAD.drive = [5,8]
+source.comb.PAD.drive = [10,20]
+sink.comb.receive.PAD = [10,20]
+gate.comb.south.result = [5,50]
+gate.comb.east.result = [5,400]
+gate.comb.west.result = [5,80]

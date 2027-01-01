@@ -1,0 +1,9 @@
+module mask(in a: bit, in b: bit, in clk: clock, out q: bit) {
+    timing {
+        clock clk = period(1000ps)
+        input a relative rising(clk) min 0ps max 0ps
+        input b relative rising(clk) min 0ps max 0ps
+        output q relative rising(clk) min 0ps max 0ps
+    }
+    drive q = a & !b
+}

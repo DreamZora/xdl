@@ -19,3 +19,15 @@
 | 告警，W=2 | compact | 90,578 ps | 7 LUT、4 FF | 182 拍确认第 180 拍的通知并接收正常样本，历史 2 |
 
 同跑九档与 20%、60%、85%、超限压力。与旧候选集对照，任何已通过的档位不得因新增候选而失去合格解或使该档目标变差；不得从忽略无效或失败记录的最快一例外推工程质量。性能计时和实片签核分开。
+
+## 复跑
+
+从仓库根在 Actions 中执行，使用本次构建，Linux、Python 3.11+、ldd、可用用户命名空间的 bubblewrap。第一项验证物理脚的真实名称、两角、缺弧、缺出口和恢复。第二项为[原有整机验收](../systems/README.md)，若同一作业已执行，只需在其后添加第三条命令。
+
+```sh
+cargo test --locked --test fabric_pins --test fabric_profile_cli
+python3 -B -m experiments.stage195.systems target/release/xumi model "$RUNNER_TEMP/hardware/systems195"
+python3 -B -m experiments.stage195.pins "$RUNNER_TEMP/hardware/systems195"
+```
+
+[分析器](__main__.py)读取同一轮的独立验收汇总和获选记录，逐档核对原映射数量、同请求的最优旧方案、时序端点、寄存器与目标排序。修正读回后的基线为 [Actions 53175711569](https://github.com/DreamZora/xumi/actions/runs/53175711569)（`a84bf3c4`）；宽度 10、15 的告警最差建立裕量分别为 90,678 和 90,278 ps。新结果见 `pin-gains.json`，正数表示多出建立裕量。不得把默认档与旧 `timing-3` 的差值算作新增优化。

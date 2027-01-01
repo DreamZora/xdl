@@ -144,7 +144,13 @@ impl Proposal {
         pins: &PinMap,
         repair: Option<(Algorithm, u64)>,
     ) -> Result<Option<(Delivery, Value)>, String> {
-        let candidates = selection::alternatives(view, fabric, pins, &mut Vec::new())?;
+        let candidates = selection::alternatives(
+            view,
+            fabric,
+            pins,
+            &mut Vec::new(),
+            self.mapping.contains("-arrival").then_some(bindings),
+        )?;
         let Some(circuit) = candidates.into_iter().find_map(|(name, circuit)| {
             if self.mapping == name {
                 Some(circuit)

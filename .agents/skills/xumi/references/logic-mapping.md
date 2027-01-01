@@ -16,3 +16,11 @@ schema 2 的表大小逐单元判断，不用整片的最大输入数推断。
 - 两口接同一根输入导线时只能用同一信号。报 `need 9 distinct signals` 而只有 8 根输入线时，应换可容纳的站点组合。
 - 两口的参数写到同一位时，换脚后也要逐行相容。配置写入冲突不能靠调换处理顺序解决。
 - 每个输出都要有自己的可用出口。报告的 `mapping` 含 `-paired-` 表示尝试了联合换脚，不表示可以跳过时序和实际镜像核验。
+
+对具名器件显式[选档](profile.md)时，`mapping` 含 `-arrival` 表示按输入到达顺序重排了部分表脚。检查 `circuit.json` 的输入和真值行，再查获选布局的实际路径与各角保持裕量。以[三输入表](../../../../experiments/stage195/pins/device.toml)为例，在该目录运行：
+
+```sh
+xumi implement mask.xum --device-data . --pins pins.json --opt timing-3 --out ordered
+```
+
+逻辑仍是 `a & !b`。该表中脚较慢，`b` 从中脚换到末脚，镜像应为 `0a 61`。关闭选档并换新输出目录，原始接法应为 `22 51`。缺时序数据不能据此认定某脚更快。
