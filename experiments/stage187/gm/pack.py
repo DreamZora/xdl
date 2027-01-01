@@ -92,11 +92,54 @@ def tree_timing(delays):
     return {"comb": comb}
 
 
+def sampled_sites(sites):
+    """Release the passthrough LUT rows but preserve the paired FF controls."""
+    logic = {(s["x"], s["y"]): s for s in sites if s["kind"] == "lut"}
+    for ff in sites:
+        if ff["kind"] != "dff":
+            continue
+        lut = logic.pop((ff["x"], ff["y"]))
+        pins = dict(lut["pins"])
+        if (lut["resources"] != ff["resources"] or ff["pins"]["D"] != pins["I0"]
+                or ff["pins"]["Q"] != pins.pop("O")):
+            raise ValueError(f"not the same half: {ff['name']}")
+        pins.update(CLK=ff["pins"]["CLK"], Q=ff["pins"]["Q"])
+        # LUT2 INIT is 1010 in passthrough mode. No other configuration
+        # bit may be released: in particular DIN2 must still select COMBOUT2.
+        init = {write >> 1: i % 2 for i, (write,) in enumerate(lut["params"])}
+        settings = {word >> 1: word & 1 for word in ff["writes"]}
+        if len(init) != 4 or not init.items() <= settings.items():
+            raise ValueError(f"missing identity LUT: {ff['name']}")
+        yield dict(ff, name=ff["name"].replace("/CPE_FF_", "/CPE_SAMPLE_"),
+                   kind="registered_table", params=lut["params"], pins=pins,
+                   writes=[w for w in ff["writes"] if w >> 1 not in init])
+    if logic:
+        raise ValueError("missing register half")
+
+
+def sampled_timing(delays, ff):
+    # The first LUT on either half feeds D through the same bypass as
+    # a standalone register. The second input has a distinct internal arc.
+    setup = {}
+    limit = delays["del_Setup_D_L"].rise.max
+    for i in range(2):
+        upper = delays[f"_SEQ_IN{1+i}_FF2_D"]
+        lower = delays[f"_SEQ_IN{5+i}_FF1_D"]
+        bounds = [v for arc in (upper, lower) for v in (arc.rise.max, arc.fall.max)]
+        if 123456 in bounds or min(bounds) <= 0 or limit == 123456:
+            raise ValueError(f"missing sampled LUT input delay I{i}")
+        setup[f"I{i}"] = max(bounds) + limit
+    if setup["I0"] != ff["setup"]["D"]:
+        raise ValueError("inconsistent first-input path")
+    return dict(setup=setup, tcq=ff["tcq"])
+
+
 def main():
     parser = ArgumentParser(description=__doc__)
     parser.add_argument("--database", type=Path, required=True, help="trusted Peppercorn checkout")
     parser.add_argument("--base", type=Path, required=True, help="unmodified CCGM1A1 data directory")
     parser.add_argument("--out", type=Path, required=True, help="new package directory")
+    parser.add_argument("--sampled", action="store_true", help="also expose registered LUT2 sites")
     args = parser.parse_args()
     if args.out.exists():
         parser.error("output directory already exists")
@@ -113,9 +156,18 @@ def main():
     graph = args.base / "switches.bin"
     additions = list(trees(data["sites"], graph))
     data["sites"].extend(additions)
-    data["timing"]["cells"][TREE] = tree_timing(chip.get_timings("worst_spd"))
+    timing = data["timing"]["cells"]
+    delays = chip.get_timings("worst_spd")
+    timing[TREE] = tree_timing(delays)
     data["schema"] = 2
     data["revision"] = "peppercorn-1.15-worst_spd-tree-1"
+    if args.sampled:
+        packed = list(sampled_sites(data["sites"]))
+        if len(packed) != len(additions):
+            raise ValueError("incomplete registered-table inventory")
+        data["sites"].extend(packed)
+        timing["registered_table"] = sampled_timing(delays, timing["dff"])
+        data["revision"] = "peppercorn-1.15-worst_spd-tree-sampled-1"
     with TemporaryDirectory(dir=args.out.parent) as tmp:
         package = Path(tmp) / "data"
         package.mkdir()

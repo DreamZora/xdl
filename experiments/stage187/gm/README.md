@@ -115,3 +115,22 @@ tar -xOf "$archive" stage187/7/reject-swap/replay.log
 分别复核；[反相通路](https://github.com/YosysHQ/nextpnr/issues/1615)可能改变实际方程，
 本项不引入 MX8 或借用专用进位。用 [Peppercorn 原始弧名](https://github.com/YosysHQ/prjpeppercorn/blob/c9fbd13c7d671a41285d2cc176842a601611ea3e/gatemate/chip.py#L339-L389)
 按每个地址脚求 `_SEQ_INn_FFh_D` 加 `del_Setup_D_L`，缺任一半块不能拿另一侧的值顶替。
+
+在同一 `target_scope=187` 的 GateMate 作业中完成前面的树形包制备和原例回放后，运行：
+
+```sh
+bash experiments/stage187/gm/counter.sh "$XUMI" "$DATA_ROOT" "$RUNNER_TEMP/evidence/counter-197"
+```
+
+[制包](pack.py)在原有隔离目录之外另建 `ccgm1a1-fbga324-tree-sampled`，
+每处释放原先固定为 `1010` 的第一叶，改接四个独立配置位。保留第二叶、根直通、时钟、
+使能和两个异步控制的原始设置。每半块只提供两输入寄存表，不能将整个 L2T4 视作四输入寄存表。
+上半用 IN1/2 到 FF2，下半用 IN5/6 到 FF1。两处转发最大值依次为 452/417、601/561 ps；
+各自取两半较慢者再加 53 ps，得到两个输入的建立要求 654、614 ps。时钟至 Q 上界仍为 475 ps。
+这是同包 `worst_spd` 末列口径的估计。
+
+[对照入口](counter.py)生成 `counter-197/summary.json`，每项 `positions` 为配置槽数，
+`roles` 区分透传寄存、表内寄存、组合树、简单表与桥。按同一标签查看
+`decoded/decoded.txt`、`decoded/replay.v` 和 `decoded/reference.log`，
+再看 `occupancy.json` 的配置与路线核对、汇总中的 `timing` 和 `faults.json` 的拒绝与恢复。
+若末尾的资源门槛失败，保留各项已完成的结果；未执行的项不作通过处理。

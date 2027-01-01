@@ -14,7 +14,7 @@ CLOCKS = {"CLK", "RCLK", "WCLK"}
 OLD = "ram_old_256x16"
 FALL = "ram_fall_256x16"
 HOLD = "ram_hold_2048x10"
-STATE = {"dff", OLD, FALL, HOLD}
+STATE = {"dff", "registered_table", OLD, FALL, HOLD}
 PRODUCT = "umul_8x8"
 
 

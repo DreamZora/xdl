@@ -42,7 +42,7 @@ def physical(decoded, pins):
     return list(locations.values())
 
 
-def audit(data, folder, report, locations):
+def audit(data, folder, report, locations, *, full_tree=True):
     """Only after independent replay, cross-check selected sites, routes and all image bits."""
     actual = config_bits(folder / "image.bit")
     device = read(data / "device.json")
@@ -77,8 +77,10 @@ def audit(data, folder, report, locations):
         else:
             placed.append((kind, site["x"], site["y"]))
         if kind == TREE:
-            require(cell["inputs"].keys() == {"I0", "I1", "I2", "I3"}
-                    and len(cell["params"]) == 12, cell)
+            pins = cell["inputs"].keys()
+            require(pins <= {"I0", "I1", "I2", "I3"} and len(cell["params"]) == 12, cell)
+            if full_tree:
+                require(len(pins) == 4, cell)
         for pin, net in cell["outputs"].items():
             require(net not in drivers, f"multiple drivers at {net}")
             drivers[net] = site["pins"][pin]

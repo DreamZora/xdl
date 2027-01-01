@@ -3,7 +3,10 @@
 set -euo pipefail
 root=$(realpath "${1:?data root}")
 name=ccgm1a1-fbga324
-test ! -e "$root/$name-tree"
+dest=$name-tree
+shift
+if [[ ${1:-} == --sampled ]]; then dest=$name-tree-sampled; fi
+test ! -e "$root/$dest"
 work=$(mktemp -d "$RUNNER_TEMP/tree-pack.XXXXXXXX")
 mkdir "$work/src" "$work/output"
 git archive HEAD experiments/stage187/gm/pack.py experiments/fabric/gm/{layout,switches}.py |
@@ -16,5 +19,5 @@ bwrap --die-with-parent --unshare-all --clearenv --tmpfs /tmp --dev /dev \
     --ro-bind "$RUNNER_TEMP/database" /peppercorn --ro-bind "$root/$name" /base \
     --setenv PYTHONHASHSEED 0 --setenv PYTHONUTF8 1 \
     "$python" -B -S -m experiments.stage187.gm.pack --database /peppercorn \
-    --base /base --out "/devices/$name-tree"
-mv -T "$work/output/$name-tree" "$root/$name-tree"
+    --base /base --out "/devices/$dest" "$@"
+mv -T "$work/output/$dest" "$root/$dest"
