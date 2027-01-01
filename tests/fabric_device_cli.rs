@@ -449,3 +449,37 @@ writes = [{bit=7,value=true}]
     );
     fs::remove_dir_all(root).unwrap();
 }
+
+#[test]
+fn packet_checks_are_derived_identically_from_compiled_and_direct_device_data() {
+    let root = directory("transport");
+    let source = include_str!("../experiments/stage191/blocks/device.toml");
+    fs::write(root.join("part/device.toml"), source).unwrap();
+    fs::write(root.join("demo.xum"), TOP).unwrap();
+    fs::write(root.join("pins.json"), PINS).unwrap();
+    let pack = cli(&root, COMPILE, None);
+    assert_eq!(cli(&root, &["device", "check", "packed"], None), pack);
+    let produce = |device: &str, name: &str| {
+        cli(
+            &root,
+            &[
+                "implement",
+                "demo.xum",
+                "--device-data",
+                device,
+                "--pins",
+                "pins.json",
+                "--out",
+                name,
+            ],
+            None,
+        );
+        fs::read(root.join(name).join("image.bit")).unwrap()
+    };
+    let original = produce("part", "direct");
+    fs::remove_file(root.join("part/device.toml")).unwrap();
+    assert_eq!(produce("packed", "received"), original);
+    assert_eq!(original.len(), 1260);
+    assert_eq!(&original[77..84], &[0, 16, 0x53, 0x13, 0, 56, 0x6e]);
+    fs::remove_dir_all(root).unwrap();
+}

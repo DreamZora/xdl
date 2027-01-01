@@ -9,6 +9,7 @@ import subprocess
 from tempfile import TemporaryDirectory
 
 from experiments.stage133bind.sandbox import isolate
+from experiments.stage191.transport import exercise
 
 
 HERE = Path(__file__).resolve().parent
@@ -138,7 +139,8 @@ members = [{site="first",bit=8,value=false}]
     decode(recovered, 0x376)
     require(recovered == reference, "restore differs")
     return {"bytes": len(reference), "profiles": profiles, "image_controls": detected,
-            "device_controls": list(faults), "restored": True}
+            "device_controls": list(faults), "restored": True,
+            "blocks": exercise(deliver, ORIGINAL)}
 
 
 def main():

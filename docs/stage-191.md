@@ -37,6 +37,46 @@ xumi implement "$d/timed.xum" --device-data "$d" --pins "$d/pins.json" \
 4. 设最大列号占 k 位。对值为 1 的数据位异或对应列号，结果低位在前放进 k 位校验字段，再补 1 位使全帧具有偶数个 1。每帧独立计算。示例 k=12，`at=1600`，每个 101 字帧从源取 3,219 位。首帧仅将字 0 的最低位置为 1，列号 `0x320` 有三个 1，总奇偶位为 0，所以字 50 的低 13 位应为 `0x0320`。另见[公开算法与手算](studies/fabric-formats.md#从配置特征到真实镜像还差什么)。
 5. `recipe.order` 决定每字节内物理位 0 的权重，`bank.endian` 决定每个字的低地址字节先发（`little`）或后发（`big`）。相邻区域变化处及最后一条后，补 `padding` 个全零帧，不带头。流校验按实际字节顺序包含填充。扫描预算也计入头、纠错和填充位。
 
+## 区分负载长度、外部块长与文件头校验
+
+有些传输协议把命令、数据、校验字和尾部填充视为一个块。写在块外的长度不参与局部校验。用[三脚器件数据](../experiments/stage191/blocks/device.toml)编制独立包，再用单个 `xumi` 交付：
+
+```sh
+d=experiments/stage184/description/examples
+xumi device compile experiments/stage191/blocks --out block-pack
+xumi device check block-pack
+xumi implement "$d/demo.xum" --pins "$d/pins.json" --device-data block-pack --out blocks
+```
+
+`blocks/image.bit` 应有 1,260 字节。文件头 77 字节，随后是四块。每块前的长度依次为 `00 10`、`00 38`、`00 20`、`24 50`，即 16、56、32、9,296 位。第二块写 `6e`、两字节校验和四字节零；改用与门时逻辑字节变成 `1e`，两级校验也要跟着变。
+
+```toml
+[recipe]
+order = "msb"
+crc = "umts"
+block_length = 2
+header = [
+    {text="lane:"}, {crc32_mpeg2="blocks"},
+    {text="\nwire:"}, {crc32_mpeg2="transfer"},
+    {text="\n\n"},
+]
+frames = [
+    {data=[0x53, 0x13]},
+    {source=[0, 1], checksum=true, zero_pad=4},
+    {reset=true, data=[0xd3, 0xa5], checksum=true},
+    {zero_pad=1162},
+]
+```
+
+- `frame.length` 数负载**字节**，位于前缀之后，参与局部校验。可选的 `recipe.block_length` 则用 1～8 字节大端数记录每个实发块的总**位**数，不含它自身。每个 `frames` 条目对应一个块，若含 `bank` 则整组仍只算一个块。省略的块不发长度，不影响任一校验。字段装不下就拒绝，不截断。
+- `crc="umts"` 选择 CRC-16/UMTS：多项式 `8005`，初值 0，不反射也不异或，高字节先发。`reset=true` 在该块前清零，否则从前块续算。例中第一处校验覆盖 `53 13 6e`，第二处只覆盖 `d3 a5`。原有 `header_checksum` 仍是**块内**负载之前的校验，不是文件头。
+- `zero_pad` 是 `suffix` 后追加的零字节数，计入块长和后续校验。申请内存前按位扣除[扫描预算](../experiments/fabric/encoding.md#给器件数据作者)，条件未满足或命中缓存也要检查。固定字节串仍限每帧合计 256 字节。
+- 可选的 `recipe.header` 按序输出固定文本及校验字段，总共至多 4,096 字节。文本限非空可打印 ASCII、制表符和换行符（CR、LF）。每个 `crc32_mpeg2` 写 32 个字符，**最低位在前**；多项式 `04c11db7`，初值 `ffffffff`，不反射也不异或。`blocks` 拼接实发块，`transfer` 另外计入每个外部长度；都不计文件头。这里的 `lane:` 与 `wire:` 只是示例字串。
+- [常驻缓存](stage-193-frames.md)复用块内字节，外层长度和文件头总是按本次实际输出重新计算并计入 `rebuilt_bytes`。任一传输声明变化会使旧缓存失效。没有新字段的 schema 1、2 包沿用原字节和原规范 JSON。
+- [试用 Rust 接口](../src/fabric/encode.rs)保留 `encode`、`encode_incremental` 和 `Crc: Copy`。仓外若用字段齐全的结构体字面量，需补 `Recipe { block_length: None, header: vec![], … }` 和 `Frame { zero_pad: 0, … }`，或改用 `Recipe::new(order, crc, frames)` 和 `Frame { source: Some((0, 1)), ..Frame::default() }`。穷举匹配需处理 `Crc::Umts`。
+
+[独立读取器](../experiments/stage191/transport.py)从镜像逐位复算，检查长度、命令、尾部、两级校验与四种输入。用两级校验均正确的与门镜像作为异或错稿。该夹具只检验传输层；真实器件还需独立的资源、路由和配置位映射。
+
 ## 独立回读和性能判据
 
 GitHub Actions 中执行[预登记命令](../experiments/stage191/README.md#复跑)。另在 Linux 宿主分别给普通版、静态 ORC 版运行：

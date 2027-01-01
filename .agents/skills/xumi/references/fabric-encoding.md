@@ -25,3 +25,16 @@ xumi implement "$d/timed.xum" --pins "$d/pins.json" --device-data "$d" --out fra
 ```
 
 `frames/image.bit` 应为 2,847 字节。首帧字 50 为 `0x0320`，第二帧全零但必须存在。用引脚表副本把 `a` 从 1 改为 4，换新输出目录；第三帧字 0 应由 `0x376` 变为 `0x0f6`，四种输入仍输出异或。按[帧次序和解码方法](../../../../docs/stage-191.md)核对实际字节，别把测试用引脚当实板约束。
+
+## 需要在局部校验之外写长度吗？
+
+`length` 在块内写负载的字节数；`[recipe]` 的 `block_length=2` 则在每个实发块前写两字节大端**位数**，覆盖整块但不含长度本身。`crc="umts"` 选择初值 0 的局部校验，帧用 `reset=true` 重新开始。`zero_pad=4` 在尾部加四个零字节，计入位数和扫描预算。
+
+[完整数据](../../../../experiments/stage191/blocks/device.toml)的 `header` 按顺序组合 `{text="lane:"}` 和 `{crc32_mpeg2="blocks"}` 或 `{crc32_mpeg2="transfer"}`。两种校验都输出低位在前的 32 位二进制文本，只有后者把外部长度也计入。文件头不参与校验。
+
+```sh
+d=experiments/stage184/description/examples
+xumi implement "$d/demo.xum" --pins "$d/pins.json" --device-data experiments/stage191/blocks --out blocks
+```
+
+按[字节预期](../../../../docs/stage-191.md#区分负载长度外部块长与文件头校验)核对 `blocks/image.bit`：共 1,260 字节，四块分别为 16、56、32、9,296 位。第一处局部校验跨块覆盖 `53 13 6e`。示例是数字夹具，不用于烧写。
