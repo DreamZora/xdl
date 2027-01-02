@@ -93,7 +93,7 @@ fn assign(circuit: &mut Circuit, orders: &BTreeMap<usize, PinOrder>) -> bool {
     changed
 }
 
-fn same_cover(left: &Circuit, right: &Circuit) -> bool {
+pub(super) fn same_cover(left: &Circuit, right: &Circuit) -> bool {
     left.cells.len() == right.cells.len()
         && left.cells.iter().zip(&right.cells).all(|(a, b)| {
             a.kind == b.kind

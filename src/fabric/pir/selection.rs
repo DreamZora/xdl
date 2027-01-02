@@ -2,6 +2,7 @@
 mod channels;
 mod fracture;
 mod pins;
+mod reachable;
 use super::{Algorithm, Checks, Delivery, Fabric, Mapping, Negotiated, Solver, Synthesis};
 use crate::fabric::{
     joint, pnr,
@@ -152,7 +153,14 @@ fn legacy_pool_peak(occupied: &BTreeMap<String, u64>, targets: &Targets) -> BigR
 #[derive(PartialEq, Eq)]
 pub(super) struct Covers {
     pub direct: Vec<(String, Circuit)>,
+    original: usize,
     pub conflicts: Vec<String>,
+}
+
+impl Covers {
+    pub(super) fn include_reachable(&mut self, fabric: &Fabric<'_>, pins: &PinMap) {
+        reachable::extend(&mut self.direct, fabric, pins);
+    }
 }
 
 #[cfg(test)]
@@ -174,10 +182,15 @@ pub(super) fn alternatives(
     if let Some(bindings) = timing_bindings {
         pins::extend(&mut covers, bindings);
     }
-    Ok(Covers {
+    let mut result = Covers {
+        original: covers.len(),
         direct: covers,
         conflicts,
-    })
+    };
+    if timing_bindings.is_some() {
+        result.include_reachable(fabric, pins);
+    }
+    Ok(result)
 }
 
 pub(super) fn choose(
@@ -214,6 +227,7 @@ pub(super) fn search(
     let device = fabric.device;
     let Covers {
         direct: mut covers,
+        original,
         mut conflicts,
     } = candidates;
     let initial_conflicts = conflicts.len();
@@ -243,19 +257,40 @@ pub(super) fn search(
     }
 
     // Generate copies lazily, including as recovery when no shared cover fits.
-    let direct = covers.len();
-    for cover in 0..direct * 2 {
-        if cover >= direct {
-            let (name, circuit) = &covers[cover - direct];
+    let mut direct = covers.len();
+    // Try every prior unranked proposal before paying for another graph
+    // walk. Ranked searches require the full set before comparing a cache.
+    let proposals = |range: std::ops::Range<usize>| {
+        range
+            .clone()
+            .map(|i| (i, false))
+            .chain(range.map(|i| (i, true)))
+    };
+    let mut queue = proposals(0..original);
+    let mut expanded = false;
+    loop {
+        let Some((cover, copy)) = queue.next() else {
+            if expanded {
+                break;
+            }
+            expanded = true;
+            if profile.is_none() {
+                covers.truncate(direct);
+                reachable::extend(&mut covers, fabric, pins);
+                direct = covers.len();
+            }
+            queue = proposals(original..direct);
+            continue;
+        };
+        let id = if copy {
+            let (name, circuit) = &covers[cover];
             let Some(replica) = replicate(circuit) else {
                 continue;
             };
             covers.push((format!("{name}-replicated"), replica));
-        }
-        let id = if cover < direct {
-            cover
-        } else {
             covers.len() - 1
+        } else {
+            cover
         };
         let (name, circuit) = &covers[id];
         let problem = || Mapping {
@@ -421,6 +456,7 @@ pub(super) fn search(
         conflicts.truncate(initial_conflicts);
         Covers {
             direct: covers,
+            original,
             conflicts,
         }
     });

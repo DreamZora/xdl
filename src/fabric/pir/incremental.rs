@@ -184,12 +184,12 @@ impl Proposal {
         repair: Option<(Algorithm, u64)>,
     ) -> Result<Option<(Delivery, Value)>, String> {
         let checks = Checks::new(fabric, bindings)?;
-        let mut candidates = selection::alternatives(
-            view,
-            fabric,
-            pins,
-            (self.ranked.is_some() || self.mapping.contains("-arrival")).then_some(bindings),
-        )?;
+        let timed = self.ranked.is_some() || self.mapping.contains("-arrival");
+        let mut candidates =
+            selection::alternatives(view, fabric, pins, timed.then_some(bindings))?;
+        if !timed && self.mapping.contains("-reachable") {
+            candidates.include_reachable(fabric, pins);
+        }
         if self
             .ranked
             .as_ref()

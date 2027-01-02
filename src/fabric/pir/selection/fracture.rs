@@ -101,7 +101,10 @@ impl<'a> Port<'a> {
 
 // Source address of each row after rewiring. Unconnected old pins have
 // identical halves by construction and can be read as zero.
-pub(super) fn apply(cell: &mut Cell, inputs: Inputs) {
+pub(super) fn apply(cell: &mut Cell, mut inputs: Inputs) {
+    // A sampled table has the same address semantics as a combinational
+    // table. Its clock is not an address axis.
+    let clock = cell.inputs.remove_entry("CLK");
     let mask = |pin: &str| 1usize << pin[1..].parse::<usize>().unwrap();
     let new: BTreeMap<_, _> = inputs.iter().map(|(pin, &net)| (net, mask(pin))).collect();
     let bits: Vec<_> = cell
@@ -124,6 +127,7 @@ pub(super) fn apply(cell: &mut Cell, inputs: Inputs) {
             cell.params[source]
         })
         .collect();
+    inputs.extend(clock);
     cell.inputs = inputs;
 }
 
