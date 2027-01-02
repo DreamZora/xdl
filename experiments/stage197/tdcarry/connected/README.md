@@ -6,7 +6,7 @@
 
 ## 本机复跑
 
-A 是获准的私有 through197 归档根。使用 [Actions 53313691404](https://github.com/DreamZora/xumi/actions/runs/53313691404) 的 b8f04b7f。需保留 tdcarry 下的 join-1、tieoffs-model-2、union-prepare-4、modes-model-1、modes-taps-check-1、whole-fields-1、connected-7、connected-8、helper-three-1、helper-candidate-1、join-td-1 和 tdpads/plan-2。指定新目录，不覆盖上轮。原始材料、日志和整套输出都只存本机。
+A 是获准的私有 through197 归档根。使用 [Actions 53313691404](https://github.com/DreamZora/xumi/actions/runs/53313691404) 的 b8f04b7f。需保留 tdcarry 下的 join-1、tieoffs-model-2、union-prepare-4、modes-model-1、modes-taps-check-1、whole-fields-1、whole-switches-1、edge-fx-3、transport-policies-2、connected-7、connected-8、connected-9、helper-three-1、helper-candidate-1、join-td-1 和 tdpads/plan-2。指定新目录，不覆盖上轮。原始材料、日志和整套输出都只存本机。
 
 ```bash
 taskset -c 3 python3 -B -m experiments.stage197.tdcarry.connected \
@@ -42,3 +42,9 @@ taskset -c 3 python3 -B -m experiments.stage197.tdcarry.connected \
 ## 寄存器使能检查
 
 第七组另取 whole-fields-1/extra.json，按站点名写入 CEMUX，不能把备选站点都当作已用。要求 49 个候选位置中实选 26 个，覆盖 14 组共享字段、38 位，各组不相交；任何共享选择必须同址同值。保持前述七稿、对账和反例，另查旧版 connected-8 与新交付只在这 38 个位置相差，其他位完全一致。
+
+## 同一脚位集合下的时钟、复位与未用脚
+
+第八组用 whole-switches-1 的具名开关增加 12 个时钟位与 14 个复位位，同一路两轨写相同的扩展字段，原开关设置不得删改。借表出口按 edge-fx-3 的独立校准再加 3 个选择位。未用脚用 transport-policies-2 的两个 63 位字段，只核对当前三脚占用不变、默认上拉的情况；这 126 个零必须来自明确触发的声明，不能把未写的零记入覆盖。分别查 29 个新增开关位置和 126 个未用脚位置，原 connected-9 七稿的电路、布点、开关和已有写值都应保持。另造未用脚的反向写入，检查拒绝和恢复。
+
+固定占脚由检查器同时核对声明与实选。器件内组由 LED 触发，第一项重申其原有设置，其余由专门资源持有。一个 LED 触发并不证明其他脚也占用；换引脚不能沿用该组。未用脚冲突在校验器件描述时已报 E_DEVICE_DATA，早于原常量争写的 E_IMPLEMENT。两者均须不产生交付目录，撤回后按原包完整恢复。
