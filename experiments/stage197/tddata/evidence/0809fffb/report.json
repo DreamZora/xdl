@@ -1,0 +1,71 @@
+{
+  "revision": "c029a582f0a8ba0d7c4ff12b25ca41d78895678c301a91621ab1ef458a782856",
+  "training": 5,
+  "sites": {
+    "x3y54z0": {
+      "cases": 3,
+      "td_changed_bits": 16,
+      "positions_matched": 16,
+      "mask_equal": true,
+      "matched": true
+    },
+    "x7y59z1": {
+      "cases": 8,
+      "td_changed_bits": 16,
+      "positions_matched": 16,
+      "mask_equal": true,
+      "matched": true
+    },
+    "x10y57z0": {
+      "cases": 3,
+      "td_changed_bits": 16,
+      "positions_matched": 16,
+      "mask_equal": true,
+      "matched": true
+    },
+    "x15y53z1": {
+      "cases": 3,
+      "td_changed_bits": 16,
+      "positions_matched": 0,
+      "mask_equal": false,
+      "first_difference": "changed position"
+    },
+    "x18y32z0": {
+      "cases": 3,
+      "td_changed_bits": 16,
+      "positions_matched": 16,
+      "mask_equal": true,
+      "matched": true
+    },
+    "x26y18z1": {
+      "cases": 3,
+      "td_changed_bits": 16,
+      "positions_matched": 16,
+      "mask_equal": true,
+      "matched": true
+    },
+    "x38y4z0": {
+      "cases": 3,
+      "td_changed_bits": 16,
+      "positions_matched": 0,
+      "mask_equal": false,
+      "first_difference": "changed position"
+    },
+    "x39y70z1": {
+      "cases": 3,
+      "td_changed_bits": 16,
+      "positions_matched": 16,
+      "mask_equal": true,
+      "matched": true
+    }
+  },
+  "rejected": [
+    "truth order",
+    "truth order",
+    "missing field",
+    "site prediction",
+    "truth order",
+    "column group"
+  ],
+  "passed": false
+}
