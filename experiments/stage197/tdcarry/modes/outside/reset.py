@@ -15,7 +15,7 @@ from variants import body
 def measure(tag, recipe, summary):
     plan = body(Path("/"+tag+".pnl").read_text())
     def read(raw):
-        return parse(raw, "hand_blink") if tag in ("early", "late", "local") else payload(raw)
+        return parse(raw, "hand_blink") if tag in ("early", "late", "local", "first", "middle") else payload(raw)
     base = read(Path("/"+tag+".bit").read_bytes())
     delta = {}
     stats = summary[tag] = {}
