@@ -9,6 +9,7 @@ import tomllib
 import combine
 from frames import check
 import gaps
+import learn
 from model import toml
 from tiles import split
 from trees import edges
@@ -104,6 +105,20 @@ def inspect(report):
     traces, incoming = combine.trace(text,empty,profiles)
     evidence = profiles, locate, incoming, {}, {}
     plan, first, covered = select(traces,empty,evidence)
+    if Path("/extended.json").exists():
+        previous = plan
+        old = covered
+        learn.extend(profiles)
+        quantity = len(json.loads(Path("/extended.json").read_bytes()))
+        traces, incoming = combine.trace(text,empty,profiles)
+        evidence = profiles, locate, incoming, {}, {}
+        plan, first, covered = select(traces,empty,evidence)
+        overlap = covered & old
+        check(all(plan["paths"][n] == previous["paths"][n] for n in overlap) and
+              all(plan["active"][n] == previous["active"][n] for n in
+                  plan["active"].keys() & previous["active"].keys()),"changed retained path")
+        report["review"] = dict(codes=quantity, retained=len(overlap), added=len(covered-old),
+                                withdrawn=len(old-covered))
     first.update({n:"constant" for n,t in target.items() if t[2] is None})
     check(covered | first.keys() == target.keys(), "missing branch")
     counts = Counter(origins.values())
@@ -129,7 +144,7 @@ def inspect(report):
 def select(traces, empty, evidence):
     from decode import explain
     profiles,locate,incoming,proofs,boundary = evidence
-    plan = empty.copy()
+    plan = dict(empty, active={}, paths={}, choices={})
     first = {}
     reserved = set()
     for sink,trace in traces.items():

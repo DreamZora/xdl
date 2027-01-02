@@ -23,3 +23,12 @@ serial=(taskset -c 3 python3 -B -m experiments.stage197.tdroutes.serial --archiv
 ## 扩展来源时把本次目标排除
 
 第一轮 181 个未接通端点中有 111 个首先缺来源。沿用原来 108 份训练提案，按[原候选规则](../divider/learn.py)重新核对另 71 份，显式去掉串口 timing-23，禁止使用旧 72 份合并的来源码表。两组布局与早期 54 份有不同的种子与策略组合；按原有两处、两份复现和全组一致的门槛。原址范围、未知或不唯一即拒绝、逐位读回、共享支路撤回和全部端点分母保持。先冻结扩展、再检查每个原接法与新增或退回。不能把错误待测码补入或因为新增歧义降低门槛。
+
+训练输入为原 `routing-train-1/data/candidate.json`，从[原训练流程](../divider/README.md#两批归档交叉检查与原生生成)的第一批获得。第二批只挂载另 71 份，不挂目标接线或镜像。保持首轮其余输入和故障：
+
+```bash
+"${serial[@]}" --out "$p/serial-review-1" review --candidate "$p/routing-train-1"
+"${serial[@]}" --out "$p/serial-prepare-3" prepare --review "$p/serial-review-1"
+"${serial[@]}" --out "$p/serial-native-2" produce --prepared "$p/serial-prepare-3"
+"${serial[@]}" --out "$p/serial-verify-2" verify --production "$p/serial-native-2" --review "$p/serial-review-1"
+```
