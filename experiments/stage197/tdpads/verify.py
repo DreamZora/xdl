@@ -82,7 +82,7 @@ def audit(report):
     old_addresses, old = legacy()
     check(len(levels) == 18 and len(register) == 5 and old_addresses.isdisjoint(levels), "independent fields")
     report.update(board="not_run", timing="not_verified", version=Path("/production/revision.txt").read_text().strip(),
-                  cases={}, absolute=0, comparisons=0, checked_events=0, faults=[])
+                  cases={}, absolute=0, comparisons=0, checked_events=0, faults={})
     original = Path("/plan").read_text()
     vendor = parse(Path("/original.bit").read_bytes(), "yadan_blink")
     blank = [bytes(488)]*1259
@@ -142,17 +142,17 @@ def audit(report):
     faults = report["faults"]
     broken = bytearray(first)
     broken[8] ^= 1
-    faults.append(reject("CRC 0", frames, broken))
+    faults["bad_checksum"] = reject("CRC 0", frames, broken)
     wrong = frames(Path("/production/native/inverted/delivery/image.bit").read_bytes())
     check(decode(wrong, fields, register) == {"negative_enable"}, "reversed declaration")
     vector = list(map(json.loads, Path("/production/native/c00/events.jsonl").read_text().splitlines()))
-    faults.append(reject("register event", replay, decode(wrong, fields, register), vector))
+    faults["wrong_declaration"] = reject("register event", replay, decode(wrong, fields, register), vector)
     for key in CONTROL:
         corrupt = flip(first, fields[key][0][0])
         check(decode(corrupt, fields, register) == {key}, "wrong control")
-        faults.append(reject("register event", replay, {key}, vector))
+        faults[key] = reject("register event", replay, decode(corrupt, fields, register), vector)
     drive = fields["drive4"][0][0]
-    faults.append(reject("invalid field code", decode, flip(original_lamp, drive), fields, levels))
+    faults["partial_drive"] = reject("invalid field code", decode, flip(original_lamp, drive), fields, levels)
     check(decode(frames(first), fields, register) == set(), "recovered control")
     check(decode(frames(original_lamp), fields, levels) == set(), "recovered board")
     replay(set(), vector)
