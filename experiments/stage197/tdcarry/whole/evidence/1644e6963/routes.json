@@ -1,0 +1,155 @@
+{
+  "revision": "d1bfd340b15ad125eb5839a5dc7c19a94eb9c9af30af8b0e79e520d569beb5aa",
+  "cases": {
+    "base": {
+      "before": 2287,
+      "added": {
+        "routing": 448,
+        "table": 192
+      },
+      "added_ones": 179,
+      "covered": 2927,
+      "remaining_ones": 398,
+      "writes_checked": true
+    },
+    "zero": {
+      "before": 2287,
+      "added": {
+        "routing": 448,
+        "table": 192
+      },
+      "added_ones": 179,
+      "covered": 2927,
+      "remaining_ones": 398,
+      "writes_checked": true
+    },
+    "clock": {
+      "before": 2287,
+      "added": {
+        "routing": 448,
+        "table": 192
+      },
+      "added_ones": 179,
+      "covered": 2927,
+      "remaining_ones": 398,
+      "writes_checked": true
+    },
+    "both": {
+      "before": 2287,
+      "added": {
+        "routing": 448,
+        "table": 192
+      },
+      "added_ones": 179,
+      "covered": 2927,
+      "remaining_ones": 398,
+      "writes_checked": true
+    },
+    "one": {
+      "before": 2287,
+      "added": {
+        "routing": 448,
+        "table": 192
+      },
+      "added_ones": 179,
+      "covered": 2927,
+      "remaining_ones": 398,
+      "writes_checked": true
+    },
+    "single": {
+      "before": 2287,
+      "added": {
+        "routing": 448,
+        "table": 192
+      },
+      "added_ones": 179,
+      "covered": 2927,
+      "remaining_ones": 398,
+      "writes_checked": true
+    },
+    "restore": {
+      "before": 2287,
+      "added": {
+        "routing": 448,
+        "table": 192
+      },
+      "added_ones": 179,
+      "covered": 2927,
+      "remaining_ones": 398,
+      "writes_checked": true
+    }
+  },
+  "board": "not_run",
+  "timing": "not_verified",
+  "rejected": [
+    "duplicate group",
+    "same-value claims",
+    "opposite claims",
+    "existing field reclaimed",
+    "lost previous field",
+    "wrong or missing new write",
+    "wrong reference prediction",
+    "old fields changed",
+    "missing or wrong field",
+    "unassigned data added",
+    "frame geometry"
+  ],
+  "expanded": {
+    "unknown_ones": 398,
+    "by_candidate": {
+      "outside_model": 157,
+      "word_matches": 190,
+      "unknown_driver": 16,
+      "control": 14,
+      "ambiguous_word": 13,
+      "table": 8
+    },
+    "by_net": {
+      "word_matches": {
+        "clock": 3,
+        "release": 47,
+        "other": 62,
+        "low": 66,
+        "reset": 12
+      },
+      "unknown_driver": {
+        "other": 15,
+        "release": 1
+      },
+      "ambiguous_word": {
+        "other": 11,
+        "reset": 2
+      }
+    },
+    "spare_table": {
+      "rows": 16,
+      "ones": 8,
+      "among_missing": 8
+    }
+  },
+  "combined_revision": "b8f04b7f200c143107c438f57d84cf327f44d7a753a3f26c6f08b3200cfb8757",
+  "combined_bits": 4122,
+  "combined": {
+    "unknown_ones": 100,
+    "by_candidate": {
+      "outside_model": 76,
+      "word_matches": 5,
+      "control": 14,
+      "ambiguous_word": 5
+    },
+    "by_net": {
+      "word_matches": {
+        "clock": 3,
+        "other": 2
+      },
+      "ambiguous_word": {
+        "other": 5
+      }
+    },
+    "spare_table": {
+      "rows": 16,
+      "ones": 8,
+      "among_missing": 0
+    }
+  }
+}
