@@ -58,8 +58,14 @@ def coverage(args, reader, src, out):
         for folder, cases in folders:
             for design in cases:
                 inputs.extend(["--ro-bind", (folder/design/"sample.json").resolve(), "/stats/"+design])
+                if args.trees:
+                    inputs.extend(["--ro-bind", (folder/design/"td/clocks.rpt").resolve(), "/clocks/"+design])
         reader.extend(["--ro-bind", src/"tdroutes/gaps.py", "/gaps.py"])
-        result = run([*reader, *inputs, "/usr/bin/python3", "-SB", "/gaps.py"], out/"gaps.log")
+        if args.trees:
+            reader.extend(["--ro-bind", src/"tdroutes/trees.py", "/trees.py",
+                           "--ro-bind", args.trees.resolve(), "/buffered"])
+        script = "/trees.py" if args.trees else "/gaps.py"
+        result = run([*reader, *inputs, "/usr/bin/python3", "-SB", script], out/"gaps.log")
         if result.stdout:
             save_report(out/"report.json", result.stdout)
         require(result.returncode == 0, "uncovered terminal analysis failed")
