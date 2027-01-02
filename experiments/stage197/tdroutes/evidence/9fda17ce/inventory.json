@@ -1,0 +1,22 @@
+{
+  "tiles": 40,
+  "routing_tiles": 45,
+  "tables": 80,
+  "sites": 440,
+  "wires": 2539,
+  "edges": 9440,
+  "excluded": {
+    "unresolved": 1240,
+    "special_edges": 1649
+  },
+  "shortest": {
+    "local": 1,
+    "east": 2,
+    "spine": 2,
+    "column": 2,
+    "straight": 4,
+    "turn": 4,
+    "across": 4,
+    "return": 5
+  }
+}

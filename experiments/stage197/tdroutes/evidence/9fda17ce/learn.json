@@ -1,0 +1,48 @@
+{
+  "calibration": {
+    "total": 187,
+    "matched_source": 123,
+    "bits": 1193,
+    "unknown": 64
+  },
+  "alignments": 6867,
+  "groups": {
+    "8": {
+      "count": 9,
+      "wrong_unshifted": 3,
+      "minimum_errors": 0,
+      "candidates": 1
+    },
+    "16": {
+      "count": 166,
+      "wrong_unshifted": 46,
+      "minimum_errors": 0,
+      "candidates": 1
+    },
+    "24": {
+      "count": 561,
+      "wrong_unshifted": 156,
+      "minimum_errors": 0,
+      "candidates": 1
+    },
+    "32": {
+      "count": 457,
+      "wrong_unshifted": 122,
+      "minimum_errors": 0,
+      "candidates": 1
+    },
+    "combined": {
+      "count": 1193,
+      "wrong_unshifted": 327,
+      "minimum_errors": 0,
+      "candidates": 1
+    }
+  },
+  "bounds": {
+    "overlap": 0,
+    "duplicates": 0,
+    "outside": 0
+  },
+  "adjacent_bit_errors": 334,
+  "adjacent_frame_errors": 378
+}

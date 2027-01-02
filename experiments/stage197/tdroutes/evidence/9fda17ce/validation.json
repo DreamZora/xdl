@@ -1,0 +1,56 @@
+{
+  "groups": {
+    "original": {
+      "other": {
+        "added_bits": 2637,
+        "added_matches": 273,
+        "added_unique": 273
+      }
+    },
+    "selectors": {
+      "other": {
+        "added_bits": 212,
+        "added_matches": 22,
+        "added_unique": 22
+      }
+    },
+    "boundary": {
+      "other": {
+        "added_bits": 1047,
+        "added_matches": 108,
+        "added_unique": 108
+      }
+    },
+    "new": {
+      "other": {
+        "added_bits": 862,
+        "added_matches": 90,
+        "added_unique": 90
+      }
+    },
+    "held": {
+      "other": {
+        "added_bits": 719,
+        "added_matches": 75,
+        "added_unique": 75
+      }
+    },
+    "special": {
+      "other": {
+        "added_bits": 550,
+        "added_matches": 58,
+        "added_unique": 58
+      }
+    }
+  },
+  "first": {},
+  "controls": [
+    "field value",
+    "field value"
+  ],
+  "total": {
+    "bits": 6027,
+    "wrong": 0
+  },
+  "errors": {}
+}
