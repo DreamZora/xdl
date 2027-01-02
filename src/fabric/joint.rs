@@ -5,6 +5,7 @@ mod order;
 mod search;
 #[cfg(test)]
 mod tests;
+mod witness;
 
 use super::{
     configure::{Packed, Values},

@@ -406,6 +406,9 @@ pub(super) fn search(
         }
     }
     if scores.is_empty() {
+        if let Some(rules) = rules {
+            conflicts.extend(rules.branch_witnesses(&fabric.incoming, &covers, pins));
+        }
         return Err(format!(
             "no verified implementation: {}",
             conflicts.join("; ")
