@@ -14,3 +14,5 @@
 GitHub Actions 手动选 `validation=pir`：运行 `cargo test --locked --test fabric_encode` 及 `python3 -B -m experiments.stage191 "$xumi"`。后者的 `image_only.conditional` 只提供临时器件描述与独立字节，不提供工程或报告。`physical-kits` 另查两套程序的 `frames.image_only.conditional` 和原两族裸镜像。合成输入只验读回，不推断实片开关和时序。
 
 [旧实现 53234736257](https://github.com/DreamZora/xumi/actions/runs/53234736257/job/164855906834)（`f1a48bd7`）对 4,096 项满发镜像首次调用即报 `conditional packet search budget exceeded`，原有 11 个编码测试通过。
+
+[修复后 53236032305](https://github.com/DreamZora/xumi/actions/runs/53236032305/job/164860160873)（`0869eb99`）在原预算下读完 4,096 个连续帧并验证首错与恢复。[隔离原件](evidence/53236032305/frames.json)的 `image_only.conditional`：34,816 字节，实发和省略各 4,096 包，裁去 2,048 字节；42 个观测值与是否传输相符。错误 CRC、重复坐标组和截断均被拒绝，撤回成功。
