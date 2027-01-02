@@ -51,3 +51,17 @@ def design(z, kind, lane, value):
             f"    {cell} #(\n        " + ",\n        ".join(params)
             + "\n    ) element (\n        " + ",\n        ".join(pins)
             + f"\n    );\n    assign y = result[{lane}];\nendmodule\n")
+
+
+FIVE = dict(first="A6C50962", low="A6C50D62", high="62D90D62", restore="A6C50962")
+PAIRS = ((2, 0), (2, 1), (3, 0), (3, 1))
+
+
+def func5(z, lane, value):
+    source = design(z, "F", lane, value[4:])
+    other = f".INIT_LUTG{lane}(16'h0000)"
+    pair = "e, 1'b0" if lane else "1'b0, e"
+    return (source.replace("d, output", "d, e, output")
+            .replace(other, f".INIT_LUTG{lane}(16'h{value[:4]})")
+            .replace(f'.LSFMUX{lane}("LUTF")', f'.LSFMUX{lane}("FUNC5")')
+            .replace(".e(2'b00)", ".e({" + pair + "})"))

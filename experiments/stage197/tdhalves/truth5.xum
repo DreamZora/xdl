@@ -1,0 +1,7 @@
+module truth5[T: nat = 2402](
+    in a: bit, in b: bit, in c: bit, in d: bit, in e: bit, out y: bit
+) where T < 4294967296 {
+    let mask: uint[32] = T
+    let key = cat(e, cat(cat(d, c), cat(b, a)))
+    drive y = bit_at(shr(mask, key), 0)
+}

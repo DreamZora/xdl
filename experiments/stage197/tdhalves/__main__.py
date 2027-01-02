@@ -9,7 +9,7 @@ from ...evidence_output import save_report
 from ..td.__main__ import execute
 from ..tdtruth.__main__ import HERE as TRUTH
 from ..tddata.__main__ import LABELS
-from .fixtures import CAL, TEST, FIELDS, SAMPLES, role, design
+from .fixtures import CAL, TEST, FIELDS, SAMPLES, role, design, FIVE, PAIRS, func5
 
 
 E_PIN = "set_pin_assignment {e} {LOCATION=P11; IOSTANDARD=LVCMOS33;}\n"
@@ -50,12 +50,20 @@ def main():
     cli = ArgumentParser(description=__doc__)
     for name in ("td-root", "license-dir", "out"):
         cli.add_argument("--"+name, type=Path, required=True)
-    cli.add_argument("--group", choices=("first", "labels", "test", "logic5"), required=True)
+    cli.add_argument("--group", choices=("first", "labels", "test", "logic5", "func5"), required=True)
     args = cli.parse_args()
     if any(args.out.resolve().is_relative_to(p.resolve()) for p in (args.td_root, args.license_dir)):
         cli.error("keep results outside TD")
     os.umask(0o077)
     args.out.mkdir()
+    if args.group == "func5":
+        for z, lane in PAIRS:
+            place = "set_inst_assignment {element} {location = x3y54z" + str(z) + ";}\n"
+            for name, value in FIVE.items():
+                root = args.out / f"z{z}_{lane}" / name
+                if build(args, root, func5(z, lane, value), E_PIN + place, True):
+                    return 1
+        return 0
     if args.group == "logic5":
         for value in ("A6C50962", "0962A6C5"):
             source = (TRUTH.parent/"tdhalves/logic5.v").read_text()
