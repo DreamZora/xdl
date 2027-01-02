@@ -55,3 +55,28 @@ edge=(taskset -c 3 python3 -B -m experiments.stage197.tdroutes.edge --archive "$
 - 第一处是已通过两组来源验证的短线转弯，按 108 和 72 份校准集合和相同门槛核对。另两处是同一根网络在边缘的连续转弯，一处取长线的中途出口，另一处取它之后的末端。使用手写灯 `area-3` 的既有接线，以及此前[另 233 份布局](../divider/README.md)中已由文件头及帧校验复核的负载。不挂载目标灯传输，也不使用与目标相同的面积稿。
 - 对长线中途出口，先在原地址中查是否有可判定的值。若为全零、与未使用处同码或存在多个可能来源，不能计入。可再以已校准逻辑区位置模型探测同类选择中有无遗漏的位。候选必须在所有未使用位置稳定，在同一来源所有使用中相同，至少有多个不同来源的观察，不得与原 1,042 个相对位置及表、控制冲突。缺少多个位置时另用新的普通 TD 同线实验，不能当作通过跨位置验证。
 - 用普通 TD 输入手写灯改变一根网的路线，不删除端点或新增悬空跳转。所有临时路线的实际前驱须唯一且无其它网络争线；改变中间选择、改变下游选择，分别核对变化集合是否互相干扰，保留每一稿重载失败。只按各采样位置报告确认的部分，不把固定配置当作完整的可编程选择。至少要求参考地址中改一位再修正本帧校验仍会被拒绝，恢复后再比对。所有派生输入、位置和具体码表留在授权主机。
+
+### 重放三个接续转向
+
+在获准的同一台离线主机上，使用上述两组复查的 `edge-codes-1`、`edge-check-1` 和[跨位置取样](../divider/README.md)的 `source-offsite-5`。这三处是本次私有归档名。复跑时 `ARCHIVE` 指向保留这些输入的根目录，`TD_ROOT` 与 `TD_LICENSE_DIR` 分别指向安装目录与授权目录。与前述命令一样使用全新目录。
+
+```bash
+set -eu
+umask 077
+p="$ARCHIVE/tdcarry"
+turn=(taskset -c 3 python3 -B -m experiments.stage197.tdroutes.edge.turns --archive "$ARCHIVE")
+"${turn[@]}" --out "$p/edge-sweep" scan
+for leg in inputs south tail; do
+  "${turn[@]}" --out "$p/edge-$leg" "$leg"
+  flock -x "$ARCHIVE/.td-session.lock" taskset -c 3 \
+    python3 -B -m experiments.stage197.tdroutes.reencode --mode encode \
+    --td-root "$TD_ROOT" --license-dir "$TD_LICENSE_DIR" \
+    --inputs "$p/edge-$leg/private" --out "$p/edge-td-$leg"
+done
+"${turn[@]}" --out "$p/edge-links" verify --scan "$p/edge-sweep" \
+  --first "$p/edge-td-inputs" --second "$p/edge-td-south" --third "$p/edge-td-tail"
+```
+
+`scan` 的搜索窗口截在全部 2,485 个被测坐标均有实际主帧覆盖的位置，不用零填补越界；最早直接把内部窗口延至边界时因地址越界被拒绝。`inputs` 生成原线、中段替换、从东侧进入的两稿与原稿恢复；`south` 另走两条从北侧进入的路径；`tail` 在中段两种走法不变时改走下游。替代路径生成时，一次反向回入和一次逐点图列范围不足分别在生成前被拒绝。改走无争用的路径，并把所有涉及的列纳入逐点核对。TD 实际运行的九稿均保留归档。
+
+`verify` 重新生成并核对每稿完整用户 PNL。只忽略标题中生成时间、大小写等价的数值及宏拼写和 TD 重排的 `phyID` 数字。原稿与撤回稿要求全部主帧一致，控制稿另看末端排除差分。`private/turns.json` 中的 `links` 仅含三项，各自保留物理来源、选择位置及全部观测来源的代码。与 `extra.json`、片内同码证明和其他接法合并后，仍须按逐点图、接收器到实际信号的整条路径独立核对交付。
