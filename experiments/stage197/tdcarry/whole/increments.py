@@ -53,8 +53,13 @@ def main():
     if args.combined:
         run_id, _, combined = args.combined.partition("=")
         requested = set(combined.split(","))
-        optional = {"taps","enables","leaves","fx","unused","ingress","boundary"}
+        optional = {"taps","enables","leaves","fx","unused","ingress","boundary","arcs"}
         require(run_id.isdecimal() and requested <= (sources.keys() - {"original"}) | optional, "groups")
+        if "arcs" in requested:
+            mount(shared, carry/"connected-13/data/device.toml", "prior-edges.toml")
+            for case in CASES:
+                for file in ("report.json","layout.json"):
+                    mount(shared, carry/"connected-13"/case/"delivery"/file, f"old/{case}/{file}")
         if "boundary" in requested:
             mount(shared, carry/"transport-inv-train-2/data/fields.json", "boundary.json")
             mount(shared, pads/"activation-1/data/extra.json", "activation.json")
@@ -64,6 +69,7 @@ def main():
             mount(shared, carry/"whole-fields-1/extra.json", "enables.json")
         for label, origin in (("leaves","whole-switches-1/extra.json"),
                               ("fx","edge-fx-3/private/exits.json"),
+                              ("arcs","modes-arc-fields-1/data/switches.json"),
                               ("ingress","modes-ingress-analysis-2/data/extra.json"),
                               ("unused","transport-policies-2/fields.json")):
             if label in requested:
