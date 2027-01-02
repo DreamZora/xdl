@@ -43,3 +43,14 @@ records=(--edge "$p/edge-prepare-1/private/extra.json"
 先对比 `prepare` 输出的 `report.json` 与 `verify` 的同名字段，再看 `produce` 的 `status.json` 与 `verify` 的七行 `cases`。生产只需既有 `eg4-53278589939` 的程序及动态链接库、`divider.xum`、显式器件和脚位文件，不读取校准和对照结果。读回进程重建所有候选的实际物理来源和码本，从每个接收脚反查原生和 TD 两组镜像，另从布局核对逐网逐脚绑定。每份都保留原 2,927 位；新增位只能属于完整通路。未能确认的路径必须在 `after.unresolved` 中另记；`data/pending.json` 保留每个悬而未决的接脚与原因。
 
 采集期同一主机还有 TD 工作，故功能检查可用核 6，原生生产固定核 3；没有采集性能。为保留清点未完成的原因与分母，若缺少定向训练可不传 `--targeted`，但不能将此时的端点数当作完整交付。
+
+在新的目录复跑第二批 87 个端点时，更换为下列记录，并按前述顺序分别使用 `union-prepare-2`、`union-native-2`、`union-check-2`。短转向只覆盖两个边界选择，其中一个还缺整条路上另一个独立的长线选择，故不能把两个接脚一同计入。
+
+```bash
+records=(--edge "$p/edge-prepare-1/private/extra.json"
+         --aliases "$p/alias-resolved-1/witness.json"
+         --targeted "$p/source-read-1/data/targeted.json"
+         --turns "$p/edge-long-1/private/short.json")
+```
+
+[分项结果与余项](../../../../docs/stage-194-eg4-union.md)

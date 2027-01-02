@@ -1,0 +1,12 @@
+{
+  "open": "E_IMPLEMENT",
+  "conflict": "E_IMPLEMENT",
+  "busy": "E_IMPLEMENT",
+  "base": "delivered",
+  "zero": "delivered",
+  "clock": "delivered",
+  "both": "delivered",
+  "one": "delivered",
+  "single": "delivered",
+  "restore": "delivered"
+}

@@ -1,0 +1,33 @@
+{
+  "before": {
+    "initial": {
+      "outside": 5,
+      "ambiguous_code": 4,
+      "unknown_source": 6
+    },
+    "occurrences": {
+      "outside": 8,
+      "ambiguous_code": 4,
+      "unknown_source": 9,
+      "missing_field": 5
+    },
+    "different": {
+      "outside": 8,
+      "ambiguous_code": 4,
+      "unknown_source": 9,
+      "missing_field": 5
+    },
+    "sequences": {
+      "outside": 5,
+      "ambiguous_code -> outside": 1,
+      "unknown_source -> missing_field": 3,
+      "unknown_source": 2,
+      "ambiguous_code -> unknown_source -> missing_field": 1,
+      "ambiguous_code -> outside -> outside -> missing_field": 1,
+      "unknown_source -> unknown_source": 1,
+      "ambiguous_code -> unknown_source": 1
+    },
+    "terminals": 88,
+    "complete": 73
+  }
+}
