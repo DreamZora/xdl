@@ -32,3 +32,23 @@ def source(z, mask):
     );
 endmodule
 """
+
+
+INFER = (0, 1, 2, 3, 28, 29, 30, 31, 63)
+
+
+def ordinary(mask):
+    edge = "negedge" if mask & 1 else "posedge"
+    reset = "negedge" if mask & 4 else "posedge"
+    release = f" or {reset} d" if mask & 2 else ""
+    return f"""module truth_probe(input a,b,c,d,clk,output y,yn);
+    wire global_clk;
+    EG_LOGIC_BUFG spine (.i(clk), .o(global_clk));
+    reg [1:0] value;
+    always @({edge} global_clk{release}) begin
+        if ({"!" if mask & 4 else ""}d) value <= 2'd{mask >> 4};
+        else if ({"!" if mask & 8 else ""}c) value <= {{b,a}};
+    end
+    assign {{yn,y}}=value;
+endmodule
+"""

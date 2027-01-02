@@ -8,7 +8,7 @@ from time import monotonic_ns
 from ...evidence_output import save_report
 from ..td.__main__ import execute
 from ..tdtruth.__main__ import HERE as TRUTH
-from .fixtures import TRAIN, TEST, source, fixture
+from .fixtures import TRAIN, TEST, source, fixture, INFER, ordinary
 
 
 def build(args, root, verilog, extra_adc, lslice):
@@ -21,6 +21,8 @@ def build(args, root, verilog, extra_adc, lslice):
     flow = flow.replace("read_adc ./truth.adc", "read_adc ./truth.adc\nread_sdc ./probe.sdc")
     save_report(root/"probe.sdc", """create_clock -name clk -period 41.666666 [get_ports {clk}]
 """)
+    if args.group == "behavior":
+        flow = "".join(line for line in flow.splitlines(keepends=True) if "$block" not in line and not line.startswith("set block "))
     if lslice:
         flow = flow.replace("EG_PHY_MSLICE", "EG_PHY_LSLICE")
     save_report(root/"flow.tcl", flow)
@@ -43,12 +45,18 @@ def main():
     cli = ArgumentParser(description=__doc__)
     for name in ("td-root", "license-dir", "out"):
         cli.add_argument("--"+name, type=Path, required=True)
-    cli.add_argument("--group", choices=("first", "train", "test"), required=True)
+    cli.add_argument("--group", choices=("first", "train", "test", "behavior"), required=True)
     args = cli.parse_args()
     if any(args.out.resolve().is_relative_to(p.resolve()) for p in (args.td_root, args.license_dir)):
         cli.error("keep results outside TD")
     os.umask(0o077)
     args.out.mkdir()
+    if args.group == "behavior":
+        pins = fixture("").split("set_inst_assignment")[0]
+        for mask in INFER:
+            if build(args, args.out/str(mask), ordinary(mask), pins, False):
+                return 1
+        return 0
     sites = ("x1y56",) if args.group != "test" else ("x3y54","x38y4")
     cases = TEST if args.group == "test" else (TRAIN[:1] if args.group == "first" else TRAIN[1:])
     for tile in sites:
