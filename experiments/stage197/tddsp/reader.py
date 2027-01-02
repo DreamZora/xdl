@@ -132,6 +132,10 @@ def verify():
             endpoints(cells,name)
             delays(sdf,cells,False,False,False)
         if name in pairings:
+            def route_only(text):
+                body = text.partition("Pnl Version:")[2].replace("wide_syn_2", "left_syn_2")
+                return re.sub(r"(MODE:MULT(?:9X9|18X18)C|SIGNED[AB]MUX:[01])", "CONTROL", body)
+            check(route_only(pn)==route_only(pnl), "same logical route and other attributes")
             source = Path("/prepared/native")/name/"delivery/image.bit"
             image = projection.frames(source.read_bytes())
             if name=="uu":
@@ -155,6 +159,7 @@ def verify():
             summary["faults"].append(reject("FF enable",endpoints,bad,name))
             endpoints(cells,name)
     summary["rejected_mixed"]=["su","us"]
+    summary["same_logic_routes"]=True
     summary["restore"]=True
     return summary
 
