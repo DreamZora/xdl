@@ -1,0 +1,60 @@
+{
+  "fields": 54,
+  "totals": {
+    "old_pairs": 551,
+    "added": 54,
+    "remaining_pairs": 32
+  },
+  "destinations": {
+    "b0": {
+      "old_pairs": 4,
+      "added": 3,
+      "remaining_pairs": 0
+    },
+    "c0": {
+      "old_pairs": 22,
+      "added": 6,
+      "remaining_pairs": 1
+    },
+    "local2": {
+      "old_pairs": 83,
+      "added": 6,
+      "remaining_pairs": 7
+    },
+    "d0": {
+      "old_pairs": 7,
+      "added": 3,
+      "remaining_pairs": 0
+    },
+    "a0": {
+      "old_pairs": 5,
+      "added": 4,
+      "remaining_pairs": 0
+    },
+    "s1beg3": {
+      "old_pairs": 102,
+      "added": 8,
+      "remaining_pairs": 0
+    },
+    "local3": {
+      "old_pairs": 39,
+      "added": 5,
+      "remaining_pairs": 5
+    },
+    "local1": {
+      "old_pairs": 43,
+      "added": 5,
+      "remaining_pairs": 6
+    },
+    "local0": {
+      "old_pairs": 88,
+      "added": 6,
+      "remaining_pairs": 8
+    },
+    "s1beg0": {
+      "old_pairs": 158,
+      "added": 8,
+      "remaining_pairs": 5
+    }
+  }
+}

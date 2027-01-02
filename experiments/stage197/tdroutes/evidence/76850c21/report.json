@@ -1,0 +1,119 @@
+{
+  "groups": {
+    "serial": {
+      "new_bits": 15053,
+      "old_errors": 0,
+      "old_bits": 3876,
+      "old_wrong": 0,
+      "old_fields": 370,
+      "old_unique": 312,
+      "added_bits": 21801,
+      "added_wrong": 0,
+      "added_fields": 2311,
+      "added_unique": 1866,
+      "resolved": 1501,
+      "added_ambiguous": 445,
+      "old_ambiguous": 58
+    },
+    "hand": {
+      "new_bits": 2229,
+      "old_errors": 0,
+      "added_bits": 3447,
+      "added_wrong": 0,
+      "added_fields": 362,
+      "added_unique": 329,
+      "resolved": 281,
+      "old_bits": 412,
+      "old_wrong": 0,
+      "old_fields": 39,
+      "old_unique": 33,
+      "added_ambiguous": 33,
+      "old_ambiguous": 6
+    },
+    "blink": {
+      "new_bits": 2196,
+      "old_errors": 0,
+      "added_bits": 3396,
+      "added_wrong": 0,
+      "added_fields": 360,
+      "added_unique": 337,
+      "resolved": 293,
+      "old_bits": 297,
+      "old_wrong": 0,
+      "old_fields": 27,
+      "old_unique": 25,
+      "added_ambiguous": 23,
+      "old_ambiguous": 2
+    },
+    "monitor": {
+      "new_bits": 7621,
+      "old_errors": 0,
+      "added_bits": 10940,
+      "added_wrong": 0,
+      "added_fields": 1158,
+      "added_unique": 936,
+      "resolved": 753,
+      "added_ambiguous": 222,
+      "old_bits": 1983,
+      "old_wrong": 0,
+      "old_fields": 189,
+      "old_unique": 159,
+      "old_ambiguous": 30
+    },
+    "new_hand": {
+      "new_bits": 1644,
+      "old_errors": 0,
+      "added_bits": 2414,
+      "added_wrong": 0,
+      "added_fields": 259,
+      "added_unique": 230,
+      "resolved": 215,
+      "old_bits": 280,
+      "old_wrong": 0,
+      "old_fields": 26,
+      "old_unique": 24,
+      "added_ambiguous": 29,
+      "old_ambiguous": 2
+    },
+    "new_blink": {
+      "new_bits": 1421,
+      "old_errors": 0,
+      "added_bits": 2219,
+      "added_wrong": 0,
+      "added_fields": 234,
+      "added_unique": 215,
+      "resolved": 187,
+      "old_bits": 180,
+      "old_wrong": 0,
+      "old_fields": 17,
+      "old_unique": 17,
+      "added_ambiguous": 19
+    },
+    "new_monitor": {
+      "new_bits": 4921,
+      "old_errors": 0,
+      "added_bits": 7218,
+      "added_wrong": 0,
+      "added_fields": 763,
+      "added_unique": 616,
+      "resolved": 489,
+      "old_bits": 1177,
+      "old_wrong": 0,
+      "old_fields": 113,
+      "old_unique": 95,
+      "added_ambiguous": 147,
+      "old_ambiguous": 18
+    }
+  },
+  "first": {},
+  "controls": [
+    "field value",
+    "field value",
+    "field width"
+  ],
+  "total": {
+    "bits": 59640,
+    "wrong": 0
+  },
+  "substitution": "field value"
+}

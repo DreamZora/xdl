@@ -1,0 +1,64 @@
+{
+  "serial": {
+    "outside_grid": 48,
+    "duplicates": 0,
+    "total": 2764,
+    "old": 370,
+    "added": 2311,
+    "unknown": 83,
+    "bits": 25677
+  },
+  "hand": {
+    "outside_grid": 24,
+    "duplicates": 0,
+    "total": 409,
+    "added": 362,
+    "old": 39,
+    "bits": 3859,
+    "unknown": 8
+  },
+  "blink": {
+    "outside_grid": 24,
+    "duplicates": 0,
+    "total": 392,
+    "added": 360,
+    "old": 27,
+    "bits": 3693,
+    "unknown": 5
+  },
+  "monitor": {
+    "outside_grid": 24,
+    "duplicates": 0,
+    "total": 1394,
+    "added": 1158,
+    "old": 189,
+    "bits": 12923,
+    "unknown": 47
+  },
+  "new_hand": {
+    "outside_grid": 16,
+    "duplicates": 0,
+    "total": 285,
+    "added": 259,
+    "old": 26,
+    "bits": 2694
+  },
+  "new_blink": {
+    "outside_grid": 15,
+    "duplicates": 0,
+    "total": 256,
+    "added": 234,
+    "unknown": 5,
+    "old": 17,
+    "bits": 2399
+  },
+  "new_monitor": {
+    "outside_grid": 16,
+    "duplicates": 0,
+    "total": 904,
+    "added": 763,
+    "old": 113,
+    "unknown": 28,
+    "bits": 8395
+  }
+}
