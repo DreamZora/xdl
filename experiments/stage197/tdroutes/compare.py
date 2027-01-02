@@ -89,6 +89,7 @@ def main():
     cli.add_argument("--reencoded", type=Path)
     cli.add_argument("--prepare-branches", action="store_true")
     cli.add_argument("--branches", type=Path)
+    cli.add_argument("--relocate", nargs=4, type=Path, metavar=("ADJACENT", "FAR", "BOUNDARY", "MOVES"))
     args = cli.parse_args()
     if bool(args.held) != bool(args.edit):
         cli.error("supply both --held and --edit or neither")
@@ -125,6 +126,18 @@ def main():
     for name in ("first", "ab", "cd", "both"):
         source = args.second if name == "both" else args.first
         reader.extend(["--ro-bind", (source/name).resolve(), "/controls/"+name])
+    if args.relocate:
+        if args.kit or args.prior or args.held:
+            cli.error("--relocate reads only the calibration and the four relocation groups")
+        for folder, path in zip(("adjacent", "far", "boundary", "moves"), args.relocate, strict=True):
+            reader.extend(["--ro-bind", path.resolve(), "/"+folder])
+        reader.extend(["--ro-bind", src/"tdroutes/transfer.py", "/transfer.py",
+                       "--ro-bind", src/"tddata/sites.py", "/sites.py"])
+        result = run([*reader, "/usr/bin/python3", "-SB", "/transfer.py"], args.out / "audit.log")
+        if result.returncode:
+            raise ValueError("relocation audit failed")
+        save_report(args.out / "report.json", result.stdout)
+        return
     if args.prepare_branches or args.branches:
         return branches(args, reader, src)
     if args.kit:

@@ -26,12 +26,14 @@ class Observation:
     pinned: str
 
 
-def observe(root, order, table, pads, fabric, *, pip_count=32, pair_count=45):
+def observe(root, order, table, pads, fabric, *, pip_count=32, pair_count=45, site=("1", "56", "0")):
     check(json.loads((root/"sample.json").read_bytes())["steps"][0]["exit_code"] == 0, "TD exit")
     init = truth({i for i in range(16) if (table >> i) & 1})
     folder = root / "td"
     log = (root/"td.log").read_text(errors="replace")
-    connections(log, init, pips=pip_count)
+    connections(log, init, pips=pip_count, site=site)
+    x, y, z = site
+    pos = f"x{x}y{y}"
     actual = [*order, "10"]
     hardware = []
     for stage in ("gate", "route"):
@@ -49,7 +51,7 @@ def observe(root, order, table, pads, fabric, *, pip_count=32, pair_count=45):
     pnl = (folder/"design.pnl").read_text()
     header, *nets = pnl.split("\n\tnet ")
     check(pnl.count("Pnl Version: 2.0") == 1 and "package EG4S20NG88;" in header
-          and "location x1y56_0;" in header and header.count("INIT_LUT0="+init) == 1, "physical instance")
+          and f"location {pos}_{z};" in header and header.count("INIT_LUT0="+init) == 1, "physical instance")
     attrs = re.findall(r"^\s+(?:input|output) (\w) (\w+) (\w+);$", header, re.M)
     check([pin for pin, _, _ in attrs] == list("abcdy"), "interface")
     signatures = {}
@@ -76,8 +78,8 @@ def observe(root, order, table, pads, fabric, *, pip_count=32, pair_count=45):
             graph.constant(path, rows, device)
             continue
         check(sig in signatures and name == sig+"_dup_1", "user net")
-        start = "x1y56_slice[0].f[0]" if sig == "y" else signatures[sig]+".di"
-        end = signatures[sig]+".do[0]" if sig == "y" else f"x1y56_slice[0].{sig}[0]"
+        start = f"{pos}_slice[{z}].f[0]" if sig == "y" else signatures[sig]+".di"
+        end = signatures[sig]+".do[0]" if sig == "y" else f"{pos}_slice[{z}].{sig}[0]"
         check((path[0][0],path[-1][1]) == (start,end), "path terminals")
         graph.trace(path, rows, device)
     check(len(routes) == 6 and sum(map(len, routes.values())) == pair_count, "PNL count")

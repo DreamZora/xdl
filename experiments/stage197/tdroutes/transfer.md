@@ -7,3 +7,16 @@
 - 至少一组新采集：在同一片和邻块分别更换接脚及表。每份独立查实际位置、连接、封装、时延、完整主帧和校验。区分预测次数、首差和未覆盖。换回原稿并重查旧的 `2345` 控制；向一处原本命中的位注入变化应消去对应解释。正常 TD 流程经本机断网隔离，仅归档统计结果。不能外推完整开关位表或电气行为。
 
 新采样固定 `x1y56z1`、`x2y56z0`、`x1y55z0`，分别取原四个保留排列 `2453,3524,4235,5342` 和两种互补真值。最后另行恢复原来的 `x1y56z0` 与 `2345`。三组原件为 5、8、12 处，额外采集的 12 组是三处换脚，不多计为 12 个物理位置。
+
+## 严格检查和复跑
+
+用[已登记的批处理入口](README.md#复跑投影和同路径对照)采集 `moves`，使用[原三组](../tddata/sites.md)各自的位置根。不要另行重建校准数据。按下面的命令在私有目录核对。从 `compare` 数组移除 `--held` 和 `--edit`：
+
+```bash
+python3 -B -m experiments.stage197.tdroutes moves "${td[@]}" --out "$PRIVATE/moves"
+python3 -B -m experiments.stage197.tdroutes.compare --first "$FIRST" --second "$SECOND" \
+    --graph "$GRAPH" --package "$PACKAGE" --planes "$PLANES" --train "$PRIVATE/train" \
+    --relocate "$TRAIN" "$TEST" "$BOUNDARIES" "$PRIVATE/moves" --out "$PRIVATE/positions"
+```
+
+判据要求每一个内部跳转在 TD 的逐点有向图里恰好出现一次，不能用一个源和一个宿代替两条平行开关。缺跳转和重复均保留原失败。完整路径不过关的对照不参与排除。旧的四稿路径分别仍按 32 项 PIP 和 45 对有序记录核对。
