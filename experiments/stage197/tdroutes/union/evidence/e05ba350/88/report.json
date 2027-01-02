@@ -1,0 +1,190 @@
+{
+  "before": {
+    "initial": {
+      "outside": 5,
+      "ambiguous_code": 4,
+      "unknown_source": 6
+    },
+    "occurrences": {
+      "outside": 8,
+      "ambiguous_code": 4,
+      "unknown_source": 9,
+      "missing_field": 5
+    },
+    "different": {
+      "outside": 8,
+      "ambiguous_code": 4,
+      "unknown_source": 9,
+      "missing_field": 5
+    },
+    "sequences": {
+      "outside": 5,
+      "ambiguous_code -> outside": 1,
+      "unknown_source -> missing_field": 3,
+      "unknown_source": 2,
+      "ambiguous_code -> unknown_source -> missing_field": 1,
+      "ambiguous_code -> outside -> outside -> missing_field": 1,
+      "unknown_source -> unknown_source": 1,
+      "ambiguous_code -> unknown_source": 1
+    },
+    "terminals": 88,
+    "complete": 73
+  },
+  "targeted_codes": 27,
+  "after": {
+    "complete": 88,
+    "retained": 73,
+    "added": 15,
+    "switches": 239,
+    "alternatives": 126,
+    "new_bits": 481,
+    "aliases": 4,
+    "boundary": 8,
+    "passes": 13,
+    "unresolved": 0,
+    "gaps": {}
+  },
+  "revision": "d1bfd340b15ad125eb5839a5dc7c19a94eb9c9af30af8b0e79e520d569beb5aa",
+  "status_check": true,
+  "board": "not_run",
+  "timing": "not_verified",
+  "cases": {
+    "base": {
+      "absolute": 3408,
+      "previous": 2927,
+      "added": 481,
+      "wrong": 0,
+      "changed": 0,
+      "key": 3,
+      "init": 0,
+      "clock": "base",
+      "receivers": 88,
+      "steps": 239,
+      "route_bits": 2428,
+      "states": 16777216,
+      "mapping": "adder-0-exact-direct-cut-2-control-pins",
+      "nets": 54,
+      "circuit_states": 16777216
+    },
+    "zero": {
+      "absolute": 3408,
+      "previous": 2927,
+      "added": 481,
+      "wrong": 0,
+      "changed": 2,
+      "key": 0,
+      "init": 0,
+      "clock": "base",
+      "receivers": 88,
+      "steps": 239,
+      "route_bits": 2428,
+      "states": 16777216,
+      "mapping": "adder-0-exact-direct-cut-2-control-pins",
+      "nets": 54,
+      "circuit_states": 16777216
+    },
+    "clock": {
+      "absolute": 3408,
+      "previous": 2927,
+      "added": 481,
+      "wrong": 0,
+      "changed": 49,
+      "key": 0,
+      "init": 0,
+      "clock": "all",
+      "receivers": 88,
+      "steps": 239,
+      "route_bits": 2428,
+      "states": 16777216,
+      "mapping": "adder-0-exact-direct-cut-2-control-pins",
+      "nets": 54,
+      "circuit_states": 16777216
+    },
+    "both": {
+      "absolute": 3408,
+      "previous": 2927,
+      "added": 481,
+      "wrong": 0,
+      "changed": 51,
+      "key": 0,
+      "init": 4194305,
+      "clock": "all",
+      "receivers": 88,
+      "steps": 239,
+      "route_bits": 2428,
+      "states": 16777216,
+      "mapping": "adder-0-exact-direct-cut-2-control-pins",
+      "nets": 54,
+      "circuit_states": 16777216
+    },
+    "one": {
+      "absolute": 3408,
+      "previous": 2927,
+      "added": 481,
+      "wrong": 0,
+      "changed": 51,
+      "key": 1,
+      "init": 4194305,
+      "clock": "all",
+      "receivers": 88,
+      "steps": 239,
+      "route_bits": 2428,
+      "states": 16777216,
+      "mapping": "adder-0-exact-direct-cut-2-control-pins",
+      "nets": 54,
+      "circuit_states": 16777216
+    },
+    "single": {
+      "absolute": 3408,
+      "previous": 2927,
+      "added": 481,
+      "wrong": 0,
+      "changed": 2,
+      "key": 1,
+      "init": 0,
+      "clock": "base",
+      "receivers": 88,
+      "steps": 239,
+      "route_bits": 2428,
+      "states": 16777216,
+      "mapping": "adder-0-exact-direct-cut-2-control-pins",
+      "nets": 54,
+      "circuit_states": 16777216
+    },
+    "restore": {
+      "absolute": 3408,
+      "previous": 2927,
+      "added": 481,
+      "wrong": 0,
+      "changed": 0,
+      "key": 3,
+      "init": 0,
+      "clock": "restore",
+      "receivers": 88,
+      "steps": 239,
+      "route_bits": 2428,
+      "states": 16777216,
+      "mapping": "adder-0-exact-direct-cut-2-control-pins",
+      "nets": 54,
+      "circuit_states": 16777216
+    }
+  },
+  "assignment_faults": [
+    "terminal binding",
+    "route selection"
+  ],
+  "restored": true,
+  "decoder_faults": {
+    "reversed": true,
+    "faulty_fields": 54,
+    "removed_proofs": 4,
+    "rejected": [
+      "unrecognized or duplicate selector",
+      "insufficient evidence",
+      "insufficient evidence",
+      "insufficient evidence",
+      "insufficient evidence",
+      "insufficient evidence"
+    ]
+  }
+}
