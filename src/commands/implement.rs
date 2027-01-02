@@ -387,10 +387,20 @@ impl Attempt<'_> {
             .filter(|_| req.resume.is_none())
             .map(|s| (s, req.seed));
         let strict = req.resume.is_some() && prior.design == self.design;
-        match prior
-            .proposal
-            .reconsider(&self.view, fabric, bindings, pins, repair)
+        let result = if req.resume.is_some()
+            && prior.design["sources"] == self.design["sources"]
+            && prior.design["images"] == self.design["images"]
+            && prior.design["parameters"] != self.design["parameters"]
         {
+            prior
+                .proposal
+                .resume_parameters(&self.view, fabric, bindings, pins)
+        } else {
+            prior
+                .proposal
+                .reconsider(&self.view, fabric, bindings, pins, repair)
+        };
+        match result {
             Ok(Some(result)) => Ok(result),
             Ok(None) if strict => Err("E_CHECKPOINT: stale mapping or endpoints".into()),
             Err(e) if strict => Err(format!("E_CHECKPOINT: {e}")),
