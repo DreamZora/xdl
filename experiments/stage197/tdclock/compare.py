@@ -1,0 +1,51 @@
+"""Offline comparisons, only self-authored controls and specified archives."""
+from argparse import ArgumentParser
+import json
+import os
+from pathlib import Path
+
+from ...evidence_output import save_report
+from ..tdpins.compare import run
+from ..tddata.__main__ import LABELS
+
+HERE = Path(__file__).resolve().parent
+
+
+def main():
+    parser = ArgumentParser(description=__doc__)
+    actions = parser.add_subparsers(dest="action", required=True)
+    for key, inputs in (("train", ("first","train","original","fields")),):
+        cli = actions.add_parser(key)
+        for field in ("out", *inputs):
+            cli.add_argument("--"+field, type=Path, required=True)
+    args = parser.parse_args()
+    os.umask(0o077)
+    out = args.out.resolve()
+    out.mkdir()
+    data = HERE.parent/"tddata"
+    reader = ["--ro-bind", "/usr", "/usr", "--symlink", "usr/bin", "/bin",
+              "--symlink", "usr/lib", "/lib", "--symlink", "usr/lib64", "/lib64",
+              "--bind", out, "/prepared", "--chdir", "/tmp"]
+    files = dict(sites="sites", check="check", predict="predict", projection="compare",
+                 readback="../tdtruth/readback", frames="../td/frames", workloads="workloads",
+                 native="native", reader="../tdclock/reader", fixtures="../tdclock/fixtures")
+    for name, source in files.items():
+        reader.extend(["--ro-bind", (data/(source+".py")).resolve(), "/"+name+".py"])
+    save_report(out/"tables.json", json.dumps(LABELS)+"\n")
+    reader.extend(["--ro-bind", out/"tables.json", "/tables.json"])
+    if args.action=="train":
+        original = args.original.resolve()
+        reader.extend(["--ro-bind", original/"package/inventory/td.log", "/package/td.log",
+                       "--ro-bind", original/"train-7e3453f5", "/training",
+                       "--ro-bind", args.fields.resolve(), "/tables-10.json",
+                       "--ro-bind", args.first.resolve(), "/first",
+                       "--ro-bind", args.train.resolve(), "/train"])
+        for key in ("first", *(f"plane{i}" for i in range(5))):
+            reader.extend(["--ro-bind", original/"labels"/key, "/planes/"+key])
+    p = run([*reader, "/usr/bin/python3", "-SB", "/reader.py", args.action], out/"read.log")
+    save_report(out/"report.json", p.stdout)
+    return p.returncode
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())
