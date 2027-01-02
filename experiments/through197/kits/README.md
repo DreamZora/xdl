@@ -48,6 +48,12 @@ bash experiments/through197/kits/images.sh gatemate
 
 每组必须在各自的隔离生产过程中通过；故障不得留下半包。与原验收不同的结果保留原始输入及首差，不改旧判据。此组不做任何厂商工具、实板或性能判胜。
 
+## 从目的线反查相容开关
+
+在 [`inspect` 组](features.py)查看 `physical/features/inspect.json` 的 `wires`。按[一字节判据](../../stage196/inspect/wire.md)，`south` 的三条入边中，`6e` 同时符合来自 east 的两条平行边，`66` 没有相容边，`67` 仅符合 west 的开关。`6f` 同时符合原 east 和 west 两条边；反相平行边在位 4 匹配，但位 7 要求零，实际发送一。同源、反相和首个冲突均须保留，不能从相容性推定实际占用。
+
+用 `--wire south` 与 `--wire-id 2` 混查，重复项应相同。另核对反向无条件边、无入边及未提供镜像的结果。未知名称、编号越界和截断镜像应整次拒绝；只给编制包和原始 `6e` 后恢复全部查询结果。
+
 ## 异宽存储
 
 在 [`13def4f3` 的公开题](../../stage190/storage/asymmetric/README.md)上追加 `features/asymmetric.json`。
