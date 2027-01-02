@@ -5,3 +5,15 @@
 - 只在授权的离线 TD 对照中用原 RTL、ADC、SDC、同预设、同单线程和相同种子。布线、STA、bitgen 之后，导出普通用户 SDF 和可用的详细路径。核对正式报告的极值、所有有序接线、位置、设置与 1,259 帧完整负载。若条件不同，不能把时间贴到旧图上。
 - 按实际弧和实际时钟沿检查上升及下降、最小及最大列、快慢角、时钟到达、建立保持和异步释放，明确共同路径修正与不确定度，按路径的起点、捕获端和类型分类。使用整数 ps 独立复算逐段到达、要求和最终余量，核对关键端和端点数量。不同端口不能由同一单元名称合并。SDF 若不能标明独立快慢角则只报告实际列，不自行命名。
 - 对照 [OpenROAD #11751](https://github.com/The-OpenROAD-Project/OpenROAD/issues/11751) 与 [#11791](https://github.com/The-OpenROAD-Project/OpenROAD/pull/11791)，不能以其他沿或完整支路覆盖漏弧。故意删掉一条实际时钟或数据弧、交换沿或角、篡改延时、删端点、忽略共同路径修正，应分别检出。恢复再按原输入核对。明确没有预算、无延迟、缺模型及路径偏差，不填零或用被验收的厂家路径反推模型。只公开新写的程序、聚合数字与首差，保留原件于本机私有目录。
+
+## 隔离采集
+
+需要 Bash、CPU 3、bubblewrap、GNU time、timeout、Python 3.11 以上和维护者授权的 TD 2026.2_SP1 断网环境。沿用[原 36 份归档](../../../docs/stage-197-td.md#怎样读原件)的目录结构，ARCHIVE 指向原 `20270101-066b90fb`，包含 `yadan_blink/default-1/inputs`。TD_ROOT 与 TD_LICENSE_DIR 为已配置的安装及许可目录。WORK 为新的私有目录，所有路径均使用绝对路径。
+
+```bash
+td=(taskset -c 3 python3 -B -m experiments.stage197.tdtiming.collect
+    --archive "$ARCHIVE" --td-root "$TD_ROOT" --license-dir "$TD_LICENSE_DIR")
+"${td[@]}" --step inventory --out "$WORK/inventory"
+```
+
+以 `XUMI_COMMAND` 标记分隔用户命令帮助。查询后只从成功产生的报告提取聚合指标，原始帮助、时序与位流均留在本机。采集时间不用于性能比较。
