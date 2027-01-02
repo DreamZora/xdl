@@ -1,4 +1,4 @@
-"""Observe baseline costs separately from the uninstrumented CLI."""
+"""Observe public loader or historical baseline costs separately from the uninstrumented CLI."""
 import json
 import os
 from pathlib import Path
@@ -10,7 +10,7 @@ from experiments.stage197.quality.__main__ import NATIVE
 from experiments.stage197.reference import require
 
 
-def main(program, data, report):
+def main(program, data, report, candidate=None):
     cpus = sorted(os.sched_getaffinity(0))
     with new_report(report).open("x") as log:
         for window, core in enumerate((cpus[0], cpus[-1]), 1):
@@ -19,13 +19,24 @@ def main(program, data, report):
                 for key in ("BP" if (window + trial) % 2 else "PB"):
                     part, revision = NATIVE[key]
                     inputs = [data / part / name for name in ("device.json", "switches.bin")]
-                    observed = subprocess.check_output([program, data / part], timeout=240, text=True)
-                    rows = {v["name"]: v for v in map(json.loads, observed.splitlines())}
-                    require(rows.pop("inventory") == dict(
-                        name="inventory", revision=revision, wires=1825443,
-                        edges=7003384, sites=41320 if key == "B" else 82280), "wrong package")
-                    print(json.dumps(dict(window=window, core=core, trial=trial, package=key,
-                        bytes=[f.stat().st_size for f in inputs], stages=rows)), file=log, flush=True)
+                    programs = [("baseline", program)]
+                    if candidate:
+                        programs.append(("candidate", candidate))
+                        if (window + trial) % 2:
+                            programs.reverse()
+                    for arm, executable in programs:
+                        observed = subprocess.check_output([executable, data / part], timeout=240, text=True)
+                        rows = {v["name"]: v for v in map(json.loads, observed.splitlines())}
+                        require(rows.pop("inventory") == dict(
+                            name="inventory", revision=revision, wires=1825443,
+                            edges=7003384, sites=41320 if key == "B" else 82280), "wrong package")
+                        sample = dict(window=window, core=core, trial=trial, package=key,
+                                      bytes=[f.stat().st_size for f in inputs], stages=rows)
+                        if candidate:
+                            require(set(rows) == {"read", "materialize", "incoming", "release"},
+                                    "missing loader stage")
+                            sample["arm"] = arm
+                        print(json.dumps(sample), file=log, flush=True)
 
 
 if __name__ == "__main__":
