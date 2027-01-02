@@ -17,7 +17,7 @@ def branches(text, profiles, locate, report):
     _, _, nets = endpoints(text, True)
     pairs = [(src.replace(".", "_", 1), dst.replace(".", "_", 1))
              for src, dst in edges(nets["count[0]"])]
-    drivers = dict((dst, src) for src, dst in pairs)
+    drivers = {dst:src for src, dst in pairs}
     check(len(drivers) == len(pairs), "repeated destination")
     origin = "x3y2_q1"
     check(drivers[origin] == "x3y2_slice[0].q[1]", "source pin")
@@ -140,6 +140,9 @@ def run(report):
     fields = branches(text, profiles, locate, report)
     if sys.argv[1] == "prepare":
         prepare(fields, locate, report)
+    if sys.argv[1] == "compare":
+        from compare import verify
+        verify(fields, text, profiles, locate, report)
 
 
 if __name__ == "__main__":

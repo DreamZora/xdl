@@ -28,6 +28,19 @@ def inspect(args):
     if args.action == "prepare":
         (args.out/"data").mkdir()
         cmd.extend(["--bind", args.out/"data", "/out"])
+    if args.action == "compare":
+        require((args.production/"revision.txt").read_text().strip() == args.revision, "producer revision")
+        mount(cmd, HERE/"compare.py", "compare.py")
+        mount(cmd, HERE.parent/"edit.py", "edit.py")
+        mount(cmd, root/"join-prod-1/expanded", "baseline")
+        mount(cmd, root/"select-training-2/z0-0/td/design.bit", "direct.bit")
+        mount(cmd, root/"select-training-2/z0-2/td/design.bit", "through.bit")
+        mount(cmd, args.production, "native-dut")
+        for name in CASES:
+            for file in ("check.pnl", "design.bit"):
+                mount(cmd, root/"join-td-1"/name/"td"/file, "vendor/"+name+"/"+file)
+        if args.split:
+            cmd.extend(["--setenv", "HELPER_SPLIT", "yes"])
     proc = run([*cmd, "/usr/bin/python3", "-SB", "/helper.py", args.action], args.out/"worker.log")
     if proc.stdout:
         save_report(args.out/"report.json", proc.stdout)
@@ -88,6 +101,10 @@ def main():
     steps.add_parser("survey")
     steps.add_parser("prepare")
     steps.add_parser("produce").add_argument("--prepared", type=Path, required=True)
+    compare = steps.add_parser("compare")
+    compare.add_argument("--production", required=True, type=Path)
+    compare.add_argument("--revision", default=REVISION)
+    compare.add_argument("--split", action="store_true")
     args = cli.parse_args()
     os.umask(0o077)
     args.archive = args.archive.resolve(strict=True)
