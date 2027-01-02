@@ -41,3 +41,16 @@ tool=(taskset -c 3 python3 -B -m experiments.stage197.tdcarry.transport)
 ```
 
 [准备步骤](prepare.py)只在原始器件描述上替换一段[手写协议](recipe.toml)。Xumi 编制时只挂载该声明，交付时只给一个编制包、源码、引脚和本次参数。生成不依赖 TD、Python、任何旧镜像或其他工程。[独立读回](audit.py)先验证原生片段，再比较原联合对照和厂商传输；最后的原生 `inspect` 仅凭编制包、待检文件复查。看 `checked/report.json` 及 `inspected/inspect.json`。故障副本仅对应无法装载的原生片段，保存在独立私有目录中。
+
+## 限已获许可的 TD 生成参数复核
+
+以下命令仅在 TD 获准隔离的主机执行，不属于上面协议片段的生产依赖。另备一份私有空目录 NEW；INPUTS 是[七稿用户对照](../joint.md)的 `plans/inputs`，TD 与 LICENSE_DIR 是已获许可的本机安装目录与许可目录，LOCK 为同机共用的 `.td-session.lock`。每个选项单开工作目录，只在原来的 `base.pnl`、`base.adc` 上执行批处理，不连接设备。
+
+```bash
+for group in help version pads; do
+    flock -x "$LOCK" taskset -c 3 python3 -B -m experiments.stage197.tdcarry.transport.options \
+        "$group" --td-root "$TD" --license-dir "$LICENSE_DIR" --inputs "$INPUTS" --out "$NEW/$group"
+done
+```
+
+CPU 亲和性只含核 3，且设置 `flow thread 1`；这不保证 TD 的 bitgen 只建立一个软件线程。不同稿中的错误须看 `sample.json`、`td.log`、实际选项回执和是否生成完整结果，不把退出码为 0 单独当作确认。
