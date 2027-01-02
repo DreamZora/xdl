@@ -31,3 +31,9 @@ xumi implement "$d/divider.xum" -P KEY=3 --pins "$d/divider.json" \
 ```
 
 `pir` 中[最小测试](../../../../tests/fabric_output_shadow.rs)查轨迹、异值恢复、错接、控制时序端点及存档；[完整对照](../../../../tests/fabric_shadow_divider.rs)比较实际各站点功能和逐脚驱动。`physical-kits` 用[隔离复算](check.py)的 `output_shadow(exe)` 分别检查普通和静态 ORC 构建；每套程序独立生成器件包、生成镜像并对照文本输入。首差要看 `lit`、`lit$output_shadow` 与 `lit$output_inv` 的端点及 `image.bit`，只匹配报告标签不算通过。
+
+## 四种简写必须在同一份电路成立
+
+2027-01-02 UTC · [五份旧失败](../../../../docs/stage-194-eg4-pins-only.md) · [`27f29b90d` 的首次闭环回归](https://github.com/DreamZora/xumi/actions/runs/53316120914/job/165113998160)
+
+`a_conditional_toggle_leaves_the_only_enable_for_the_output_register` 在完整接线图仍不能实现，首个全专用使能方案的两张网在垫上争同一根线。其余单项通过不能推断原始写法可组合。本项直接读取[未经修改的灯](../../../stage194/eg4/yadan_blink.xum)，不分组、无手写清零掩码、无观察口、无副本声明，条件反相仍写成保持分支。比较固定接线夹具上所有单元的物理输入驱动与输出、配置、状态数和采样沿，不能只核查选择标签。24 MHz 输入下 2 Hz 应得 `08 00`，半周期 5,996,928 拍时应得 `01 00`；恢复后回到 `08 00`。断开唯一的输出反相器后不可交付。合成夹具与受控 TD 三脚包各自验收。
