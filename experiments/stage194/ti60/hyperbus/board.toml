@@ -1,0 +1,16 @@
+# U14 on the Ti60 F225 board. Ball names are on the FPGA (U5), low bit first.
+part = "Ti60F225C4"
+package = "FBGA225"
+clock = "differential"
+standard = "1.8_V_LVCMOS"
+vccio_mv = { BANK2A = 1800, BANK2B = 1800 }
+direction = { ck = "out", ck_n = "out", cs_n = "out", reset_n = "out", dq = "inout", rwds = "inout" }
+
+[pins]
+ck = "B7"
+ck_n = "A7"
+cs_n = "A8"
+reset_n = "D5"
+dq = ["B6", "C6", "A5", "A6", "F7", "F8", "E7", "D7",
+      "B9", "A9", "F9", "E9", "C10", "D10", "A10", "B10"]
+rwds = ["B8", "C8"]
