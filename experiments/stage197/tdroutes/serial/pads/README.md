@@ -57,3 +57,15 @@ flock -x "$ARCHIVE/.td-session.lock" taskset -c 3 python3 -B -m experiments.stag
 ```
 
 沿用先前 `tdpads/training/model/fields.json` 与 `tdcarry/transport-inv-train-2/data/fields.json` 的 P34、P50 普通输入单改和占用证据。P52 的常亮特有位须在常低、直通、三态重复后才能扩充输出模式；单独核对 P54 输入。组合更改必须命中每个预测差分的完整主帧集合。报告只记录数量，私有交接为 `sites/data/selected.json`，其中 `links` 是受测选择，`pads` 按电极名唯一列出额外写入，不按复位和使能端重复计数。
+
+## 原生终端图
+
+```bash
+"${sample[@]}" package --codes "$out/sites" --out "$out/pkg"
+"${sample[@]}" produce --samples "$out/pkg" --out "$out/delivery"
+"${sample[@]}" verify --codes "$out/sites" --paths "$out/path-out" --samples "$out/delivery" --out "$out/audit"
+```
+
+使用 [Actions 53313691404](https://github.com/DreamZora/xumi/actions/runs/53313691404) 的 `eg4-53313691404`。只挂原生程序、系统库、编译后的站点与开关、[六个独立边界信号](boundary.xum)和各次引脚限制。三条输出支路从已确认的最后一段片内导体开始，三个输入直接观察其根。时钟按电极读取，未在这张小图中放置扇出树、寄存器群和板级接线。不能把接线边界读作串口行为。
+
+受测五处开关取 `timing-1`、`timing-6` 和 `default-15` 已测编码，和四个垫模式合计 58 位；预测每条折返只改变两处，同时折返应各自生效，共四处。两根使能边都切断必须拒绝，恢复默认稿要求原生交付逐字节一致。切换和核验相互隔离，核验时才读目标传输。每份成功交付核对帧、全部 58 位、实际放置和网表；负例改一根驱动、一条局部选择或焊盘码，错位后须重算帧校验再核对。

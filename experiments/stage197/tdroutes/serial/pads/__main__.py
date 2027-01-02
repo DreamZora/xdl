@@ -20,9 +20,10 @@ def main():
     cli = ArgumentParser(description=__doc__)
     for name in ("archive","out"):
         cli.add_argument("--"+name,type=Path,required=True)
-    cli.add_argument("action",choices=("codes","remove","prepare","electrical","review","switches","settings","calibrate"))
+    cli.add_argument("action",choices=("codes","remove","prepare","electrical","review","switches",
+                                       "settings","calibrate","package","produce","verify"))
     cli.add_argument("--samples",type=Path)
-    for field in ("review","absent","solid","codes"):
+    for field in ("review","absent","solid","codes","paths"):
         cli.add_argument("--"+field,type=Path)
     args = cli.parse_args()
     os.umask(0o077)
@@ -31,6 +32,9 @@ def main():
     require(out.parent == archive/"tdpads" and os.sched_getaffinity(0)=={3}, "fixed private directory")
     out.mkdir()
     (out/"data").mkdir()
+    if args.action in ("package","produce","verify"):
+        from .delivery import deliver
+        return deliver(args,archive,out)
     cmd = inspector()
     for k,folder in LAYOUTS.items():
         mount(cmd,archive/"tddata"/folder/"td/design.pnl",k+".pnl")

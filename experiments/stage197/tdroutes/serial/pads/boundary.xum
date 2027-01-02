@@ -1,0 +1,21 @@
+module boundary(
+    in d_src: bit,
+    in ce_src: bit,
+    in rst_src: bit,
+    in clock_pad: bit,
+    in key_pad: bit,
+    in rx_pad: bit,
+    out tx_data: bit,
+    out tx_enable: bit,
+    out tx_reset: bit,
+    out clock_root: bit,
+    out key_root: bit,
+    out rx_root: bit
+) {
+    drive tx_data = d_src
+    drive tx_enable = ce_src
+    drive tx_reset = rst_src
+    drive clock_root = clock_pad
+    drive key_root = key_pad
+    drive rx_root = rx_pad
+}
