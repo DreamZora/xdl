@@ -1,0 +1,26 @@
+{
+  "layouts": 72,
+  "contacts": {
+    "explicit": 65364,
+    "site": 17474,
+    "outside_grid": 2342,
+    "destinations": 45548,
+    "duplicates": 0,
+    "checked": 32298,
+    "checked_bits": 304319,
+    "no_field": 10568,
+    "other": 2682
+  },
+  "old_mismatch": 0,
+  "fault": "selector mismatch",
+  "outcomes": {
+    "absent": 99,
+    "repeated": 340,
+    "insufficient": 125
+  },
+  "previous": 564,
+  "verified": {
+    "contacts": 1515,
+    "bits": 14311
+  }
+}
