@@ -10,3 +10,22 @@
 2. 保留所有原位置，原先第一段只保留四张 L 子表和自己的资源。M 的 16 行由独立的反相单元负责，仅用 D1 寻址，D 为最高位，十六行低八位为一、高八位为零。由接收该结果的寄存器负责 F/MI 选择。原生 `count +% 1` 不支持拆开时先保留该失败，再用 `cat(slice(increment,22,1), !bit_at(count,0))` 复验，未用的第一段和位 0 禁止接任何消费者。另提供不含这个空口的数据声明，直接以最低位作首段进位输入，A、Q 各只保留两位；只有实际原生求解成功才能计作支持。
 3. 不改变[七稿](../joint.md)的改表、换轨、复位和撤回顺序。对照 Xumi 旧窗口和相应 TD 原件；每次检查原 2,927 处及所有新增选源，确认两支都来自同一根 Q，逐步由实际配置反查导体并核对布局，原 73 个终端路径全部保留。分别从物理接线及交付单元回放全部计数与亮灭状态；全主帧差集依次为 0、2、49、51、51、2、0。恢复原字节。
 4. 分别断开两支必要入口、让首段抢占 M、让同一位互相反写、把 F 选择换成 MI、将 D 脚误作其他地址脚、破坏一处选择码后重算校验。应在交付前或独立读回拒绝，并验撤回恢复。缺弧、未核实的 PIP 和整片电气行为另列；不产生可下载厂商镜像。
+
+## 生成两种接线声明
+
+在执行过[七稿联合对照](../joint.md)的许可内主机上，从仓库根运行；以 Linux、Python 3.11+ 和 bubblewrap 为前提。`ARCHIVE` 是原隔离归档目录，准备校准和物理报告的命令在[选源复跑](../../tdroutes/divider/README.md)、[寄存器输入复跑](../selector.md)；目录明细在[隔离入口](__main__.py)。`work` 以下三个输出目录必须尚不存在。生产只读仓库公开源码、Actions 程序、编制包和接脚，不挂载厂家传输。
+
+```bash
+work="$ARCHIVE/tdcarry"
+helper=(taskset -c 3 python3 -B -m experiments.stage197.tdcarry.helper --archive "$ARCHIVE")
+"${helper[@]}" --out "$work/helper-graph" prepare
+"${helper[@]}" --out "$work/helper-native" produce --prepared "$work/helper-graph"
+```
+
+从 `data/device.toml` 编制显式反相对照。只将[原稿](../divider.xum)中的一条更新改为以下方程，不增加状态：
+
+```xumi
+next count = cat(slice(increment, 22, 1), !bit_at(count, 0)) & keep
+```
+
+`data/split.toml` 另将首段改成两位，`carry_in` 接原最低位，省掉未用的和位。程序 `d1bfd340` 上，直接用原方程交付这两种数据都应失败。诊断中的预算耗尽不能当作硬件无解的证明；旧模式的输入、输出角色无法表达所需的双支路。
