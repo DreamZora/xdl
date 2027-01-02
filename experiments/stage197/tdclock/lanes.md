@@ -33,3 +33,12 @@ old=(--initial "$PRIVATE/initial" --training "$PILOT" "$OTHERS" "$RESERVE" "$FRE
 ### 无显式缓冲的正常综合
 
 为避免显式时钟原语位置被重载改变，改用同一 P34 的双寄存器行为 RTL，关闭输入吸收，不强制时钟布线。以普通工程的实际位置和时钟网判断是否已分配全局钟。若负载仍不足以进入全局网络，另看已在前轮使用全局网且没有显式缓冲的灯电路，选种子 11 的默认手写灯为基准。不得用两种电路的镜像互相作差。任何修改时钟轨号的比较仍必须先证明同一份原始接线可无损往返。
+
+`collect --group unpacked` 由普通 RTL 产生两只寄存器，关闭输入输出吸收。观察到 TD 将时钟提升为全局网络，选择第 0 路，无独立 GCLK 实例。先用 `--inputs "$PRIVATE/unpacked/pair/td/design.pnl"` 作原样重载，使用下列命令核对：
+
+```bash
+"${lanes[@]}" identity --original "$PRIVATE/unpacked" --reload "$PRIVATE/unpacked-reload" \
+    --out "$PRIVATE/round-trip"
+```
+
+两个接收端最初被放置在 x1y42z1、x1y40z2，既有校准没有到达这两个端点的另一路径。另做 `collect --group placed`：约束门级寄存器 `value_reg[0]`、`value_reg[1]` 到 x2y3z1、x2y3z2。检查实际资源位置，不能用仅返回零的流程接替未命中的约束。若成立，只在两个接收端的完整往返核对无差异后再比较轨道。

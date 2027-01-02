@@ -17,13 +17,13 @@ def clock_site(text):
     return pos
 
 
-def reload(root):
+def reload(root, n=8, extra=15):
     check(json.loads((root/"sample.json").read_bytes())["steps"][0]["exit_code"] == 0, "TD exit")
     log = (root/"td.log").read_text(errors="replace")
     check(not re.search(r"error:|warning:", log,re.I), "reload diagnostics")
-    count, = re.findall(r"Init pips completely, net num: 8, pip num: (\d+)",log)
+    count, = re.findall(rf"Init pips completely, net num: {n}, pip num: (\d+)",log)
     text = (root/"td/check.pnl").read_text()
-    check(len(edges(text)) == int(count)+15, "PIP count")
+    check(len(edges(text)) == int(count)+extra, "PIP count")
     return text,payload((root/"td/design.bit").read_bytes())
 
 
@@ -42,5 +42,25 @@ def primary():
     check(report["same_pnl"] and not report["changed_bits"], "unchanged clock reload")
 
 
+def inferred():
+    root = Path("/unpacked")
+    text = (root/"td/design.pnl").read_text()
+    log = (root/"td.log").read_text(errors="replace")
+    check(not re.search("error:|warning:",log,re.I), "placement diagnostics")
+    check("model gclk;" not in text and "clk_dup_1 will be routed on clock mesh" in log, "mesh")
+    rows,terms,_ = endpoints(text,True)
+    paths = connect(rows,terms)
+    check(len(paths)==2 and all(track(path)=="0" for path in paths.values()), "original track")
+    original = payload((root/"td/design.bit").read_bytes())
+    actual,data = reload(Path("/repeat"),7,12)
+    result = dict(same_pnl=body(text)==body(actual),changed_bits=len(pins.changes(original,data)),
+                  sinks=len(terms),links=len(rows))
+    print(json.dumps(result,indent=2))
+    check(result["same_pnl"] and not result["changed_bits"], "changed reload")
+
+
 if __name__ == "__main__":
-    primary()
+    if Path("/unpacked").exists():
+        inferred()
+    else:
+        primary()

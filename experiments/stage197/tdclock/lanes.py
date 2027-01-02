@@ -24,7 +24,10 @@ def main():
     collect = sub.add_parser("collect")
     for field in ("out","td-root","license-dir"):
         collect.add_argument("--"+field,type=Path,required=True)
-    collect.add_argument("--group", choices=("initial","more","fixed","routed","routed-more"),required=True)
+    collect.add_argument("--group", choices=("initial","more","fixed","routed","unpacked","placed"),required=True)
+    control = sub.add_parser("identity")
+    for name in ("original","reload","out"):
+        control.add_argument("--"+name,type=Path,required=True)
     for key in ("prepare","check"):
         task = sub.add_parser(key)
         task.add_argument("--out",type=Path,required=True)
@@ -41,6 +44,16 @@ def main():
     args.out.mkdir()
     if args.action == "collect":
         from .__main__ import build
+        if args.group in ("unpacked","placed"):
+            from .fixtures import ordinary
+            text = ordinary(0).replace("    wire global_clk;\n","").replace(
+                "    EG_LOGIC_BUFG spine (.i(clk), .o(global_clk));\n","").replace("posedge global_clk","posedge clk")
+            adc = fixture("").split("set_inst_assignment")[0]
+            if args.group == "placed":
+                adc += ("set_inst_assignment {value_reg[0]} {location = x2y3z1;}\n"
+                        "set_inst_assignment {value_reg[1]} {location = x2y3z2;}\n")
+                args.group = "unpacked"
+            return build(args,args.out/"pair",text,adc,False)
         for tile,z,mask in positions("more" if args.group.endswith("more") else "initial"):
             site = tile+"z"+str(z)
             extra = "set_inst_assignment {spine} {location = x15y1z0;}\n" if args.group == "fixed" else ""
@@ -61,6 +74,14 @@ def main():
                             check="tddata/check",graph="tdgraph/readback",controls="tdtruth/readback",
                             same="tdroutes/same",audit="tdroutes/audit").items():
         reader.extend(["--ro-bind",src/(path+".py"),"/"+script+".py"])
+    if args.action == "identity":
+        reader.extend(["--ro-bind", args.original.resolve()/"pair", "/unpacked",
+                       "--ro-bind", args.reload.resolve()/"design", "/repeat"])
+        result = run([*reader, "/usr/bin/python3", "-SB", "/checks.py"],args.out/"check.log")
+        if result.stdout:
+            save_report(args.out/"report.json",result.stdout)
+        require(result.returncode==0, "inferred clock audit failed")
+        return
     for directory, cases in zip(args.training,(PILOT,OTHERS,RESERVE,FRESH),strict=True):
         for design in cases:
             reader.extend(["--ro-bind",(directory/design/"td/design.pnl").resolve(),"/lessons/"+design])
