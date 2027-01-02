@@ -1,0 +1,5 @@
+{
+  "part": "xc7a35tcpg236-1-observation",
+  "package": "cpg236-and-internal-taps",
+  "pins": {"a": "K17", "b": "L17", "q": "M19"}
+}
