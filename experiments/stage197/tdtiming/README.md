@@ -33,3 +33,5 @@ verify=(taskset -c 3 python3 -B -m experiments.stage197.tdtiming.verify
 ```bash
 "${td[@]}" --step detailed --out "$WORK/detailed"
 ```
+
+`3a10a580` 的 `-ep_num 128 -path_num 128` 恰给出 128 条最大和 128 条最小路径。最大路径只有 setup、无 recovery，已知缺项。追加将两个上限都扩大至 1,024 和 2,048，核对路径多重集及最差端点，不以受检行数相等推断路径对应。单角也检查同一上限的目录。保留原来每端 1 条的端点报告。若扩大后仍达到上限，只报实际取得的路径，不声明穷尽。
