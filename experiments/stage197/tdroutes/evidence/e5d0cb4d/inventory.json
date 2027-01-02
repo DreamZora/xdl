@@ -1,0 +1,20 @@
+{
+  "tiles": 40,
+  "tables": 80,
+  "sites": 440,
+  "wires": 2300,
+  "edges": 7791,
+  "excluded": {
+    "unresolved": 980
+  },
+  "shortest": {
+    "local": 1,
+    "east": 2,
+    "spine": 2,
+    "column": 2,
+    "straight": 4,
+    "turn": 4,
+    "across": 6,
+    "return": 5
+  }
+}

@@ -1,0 +1,242 @@
+{
+  "local": {
+    "base": {
+      "steps": 111,
+      "shortest": 1,
+      "vectors": 128,
+      "fields": 1094,
+      "changed": 0
+    },
+    "first": {
+      "steps": 111,
+      "shortest": 1,
+      "vectors": 128,
+      "fields": 1094,
+      "changed": 1
+    },
+    "second": {
+      "steps": 111,
+      "shortest": 1,
+      "vectors": 128,
+      "fields": 1094,
+      "changed": 2
+    },
+    "restore": {
+      "steps": 111,
+      "shortest": 1,
+      "vectors": 128,
+      "fields": 1094,
+      "changed": 0
+    }
+  },
+  "east": {
+    "base": {
+      "steps": 185,
+      "shortest": 2,
+      "vectors": 128,
+      "fields": 1780,
+      "changed": 0
+    },
+    "first": {
+      "steps": 185,
+      "shortest": 2,
+      "vectors": 128,
+      "fields": 1780,
+      "changed": 1
+    },
+    "second": {
+      "steps": 185,
+      "shortest": 2,
+      "vectors": 128,
+      "fields": 1780,
+      "changed": 2
+    },
+    "restore": {
+      "steps": 185,
+      "shortest": 2,
+      "vectors": 128,
+      "fields": 1780,
+      "changed": 0
+    }
+  },
+  "spine": {
+    "base": {
+      "steps": 99,
+      "shortest": 2,
+      "vectors": 128,
+      "fields": 985,
+      "changed": 0
+    },
+    "first": {
+      "steps": 99,
+      "shortest": 2,
+      "vectors": 128,
+      "fields": 985,
+      "changed": 1
+    },
+    "second": {
+      "steps": 99,
+      "shortest": 2,
+      "vectors": 128,
+      "fields": 985,
+      "changed": 2
+    },
+    "restore": {
+      "steps": 99,
+      "shortest": 2,
+      "vectors": 128,
+      "fields": 985,
+      "changed": 0
+    }
+  },
+  "column": {
+    "base": {
+      "steps": 558,
+      "shortest": 2,
+      "vectors": 128,
+      "fields": 5268,
+      "changed": 0
+    },
+    "first": {
+      "steps": 558,
+      "shortest": 2,
+      "vectors": 128,
+      "fields": 5268,
+      "changed": 1
+    },
+    "second": {
+      "steps": 558,
+      "shortest": 2,
+      "vectors": 128,
+      "fields": 5268,
+      "changed": 2
+    },
+    "restore": {
+      "steps": 558,
+      "shortest": 2,
+      "vectors": 128,
+      "fields": 5268,
+      "changed": 0
+    }
+  },
+  "straight": {
+    "base": {
+      "steps": 186,
+      "shortest": 4,
+      "vectors": 128,
+      "fields": 1789,
+      "changed": 0
+    },
+    "first": {
+      "steps": 186,
+      "shortest": 4,
+      "vectors": 128,
+      "fields": 1789,
+      "changed": 1
+    },
+    "second": {
+      "steps": 186,
+      "shortest": 4,
+      "vectors": 128,
+      "fields": 1789,
+      "changed": 2
+    },
+    "restore": {
+      "steps": 186,
+      "shortest": 4,
+      "vectors": 128,
+      "fields": 1789,
+      "changed": 0
+    }
+  },
+  "turn": {
+    "base": {
+      "steps": 175,
+      "shortest": 4,
+      "vectors": 128,
+      "fields": 1691,
+      "changed": 0
+    },
+    "first": {
+      "steps": 175,
+      "shortest": 4,
+      "vectors": 128,
+      "fields": 1691,
+      "changed": 1
+    },
+    "second": {
+      "steps": 175,
+      "shortest": 4,
+      "vectors": 128,
+      "fields": 1691,
+      "changed": 2
+    },
+    "restore": {
+      "steps": 175,
+      "shortest": 4,
+      "vectors": 128,
+      "fields": 1691,
+      "changed": 0
+    }
+  },
+  "across": {
+    "base": {
+      "steps": 454,
+      "shortest": 6,
+      "vectors": 128,
+      "fields": 4299,
+      "changed": 0
+    },
+    "first": {
+      "steps": 454,
+      "shortest": 6,
+      "vectors": 128,
+      "fields": 4299,
+      "changed": 1
+    },
+    "second": {
+      "steps": 454,
+      "shortest": 6,
+      "vectors": 128,
+      "fields": 4299,
+      "changed": 2
+    },
+    "restore": {
+      "steps": 454,
+      "shortest": 6,
+      "vectors": 128,
+      "fields": 4299,
+      "changed": 0
+    }
+  },
+  "return": {
+    "base": {
+      "steps": 572,
+      "shortest": 5,
+      "vectors": 128,
+      "fields": 5399,
+      "changed": 0
+    },
+    "first": {
+      "steps": 572,
+      "shortest": 5,
+      "vectors": 128,
+      "fields": 5399,
+      "changed": 1
+    },
+    "second": {
+      "steps": 572,
+      "shortest": 5,
+      "vectors": 128,
+      "fields": 5399,
+      "changed": 2
+    },
+    "restore": {
+      "steps": 572,
+      "shortest": 5,
+      "vectors": 128,
+      "fields": 5399,
+      "changed": 0
+    }
+  }
+}
