@@ -121,7 +121,30 @@ def fit(groups, profiles, names, incoming, report):
             else:
                 pairs["same" if known[name, a] == known[name, b] else "different"] += 1
     check(sum(report["same_code_pairs"].values()) == 32, "pairs")
-    return known
+    sources_by_exit = defaultdict(set)
+    for (_, src), values in evidence.items():
+        sources_by_exit[src].update(values)
+    return known, sources_by_exit
+
+
+def at_site(x, y, name, source, exits, incoming):
+    row = incoming[f"x{x}y{y}_{name}"]
+    possible = []
+    for a, b, label in exits.get(source, ()):
+        copies = row.count(f"x{x+a}y{y+b}_{label}")
+        possible.extend([(a, b, label)] * copies)
+    return possible[0] if len(possible) == 1 else None
+
+
+def compare_site(actual, predicted, stats):
+    if actual is None:
+        stats["unknown_reference"] += 1
+    elif predicted is None:
+        stats["abstained"] += 1
+    elif actual == predicted:
+        stats["correct"] += 1
+    else:
+        stats["wrong"] += 1
 
 
 def main():
@@ -132,10 +155,13 @@ def main():
     names, incoming = inventory(groups, profiles)
     report = dict(controls=[], same_code_pairs=Counter())
     details = []
-    known = fit(groups, profiles, names, incoming, report)
+    known, exits = fit(groups, profiles, names, incoming, report)
+    by_site = report["by_site"] = {}
+    old_failures = report["old_failures"] = Counter()
     seen = 0
     for group, expected, ambiguous in (("held",4816,819), ("fresh",1412,215)):
         counters = report[group] = Counter()
+        scores = by_site[group] = Counter()
         for design in groups[group]:
             records = observations([design], profiles, names, incoming, counters, report["controls"])
             fields = json.loads((Path("/frozen")/(design.replace("/", "-")+".json")).read_bytes())
@@ -148,11 +174,14 @@ def main():
                 matches = [key for key, code in zip(profiles[name], choices, strict=True) if code == actual]
                 check(src in matches, "actual source")
                 predicted = known.get((name, src))
+                restricted = at_site(x, y, name, src, exits, incoming)
+                compare_site(observed, restricted, scores)
                 counters["compared"] += 1
                 if predicted is None or observed is None:
                     counters["unresolved"] += 1
                 elif observed != predicted:
                     counters["contradiction"] += 1
+                    compare_site(observed, restricted, old_failures)
                     def count(node):
                         a, b, label = node
                         return incoming[f"x{x}y{y}_{name}"].count(f"x{x+a}y{y+b}_{label}")
@@ -162,6 +191,13 @@ def main():
                 if len(matches) == 1:
                     continue
                 counters["ambiguous"] += 1
+                located = {at_site(x, y, name, key, exits, incoming) for key in matches}
+                if None in located or observed is None:
+                    scores["unknown_alias"] += 1
+                elif located == {observed}:
+                    scores["same_conductor"] += 1
+                else:
+                    scores["different"] += 1
                 candidates = {known.get((name, key)) for key in matches}
                 if None in candidates or observed is None:
                     counters["insufficient"] += 1
@@ -171,6 +207,14 @@ def main():
                     counters["still_distinct"] += 1
         check(counters["compared"] == expected and counters["ambiguous"] == ambiguous, "original scope")
     check(report["controls"] and seen == 84, "coverage")
+    check(len(details) == 14, "lost boundary counterexamples")
+    if "boundary" in groups:
+        scores = by_site["boundary"] = Counter()
+        check(len(groups["boundary"]) == 24, "new group")
+        examples = observations(groups["boundary"], profiles, names, incoming, Counter(), report["controls"])
+        for _, (x, y), name, source, observed in examples:
+            current = at_site(x, y, name, source, exits, incoming)
+            compare_site(observed, current, scores)
     with Path("/diagnosis/details.json").open("x") as f:
         json.dump(details, f)
     print(json.dumps(report, indent=2))

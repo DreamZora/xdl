@@ -27,6 +27,7 @@ def main():
     cli.add_argument("--challenge", type=Path, nargs=3, metavar=("LEARNED", "SERIAL", "SWITCHES"))
     cli.add_argument("--separate", type=Path, help="with --learn: fixed codebook; with --challenge: fresh designs")
     cli.add_argument("--conductors", type=Path, nargs=4, metavar=("EXTENDED", "SCORE", "SERIAL", "SWITCHES"))
+    cli.add_argument("--boundary", type=Path)
     args = cli.parse_args()
     os.umask(0o077)
     out = args.out.resolve()
@@ -55,6 +56,8 @@ def main():
     audit_modes = sum(map(bool, (args.boards, args.learn, args.challenge)))
     if args.conductors and not (args.separate and args.learn):
         cli.error("conductors requires learn and separate")
+    if args.boundary and not args.conductors:
+        cli.error("boundary requires conductors")
     if args.separate and not (args.learn or args.challenge):
         cli.error("separate requires learn or challenge")
     if audit_modes and not (audit_modes == 1 and args.turns and args.kit and args.fields and not args.choice):

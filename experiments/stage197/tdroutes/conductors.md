@@ -33,3 +33,15 @@
 起点 `5c0e7508`。原假设将所有位置绑定到同一个相对来源，忽略边界折返。保留校准时同一出口的所有相对导体；按出口相对位置与完整拼写聚合，同一出口接向不同目的时也不能改变导体身份。预测时对每个候选只看该位置真实存在的有向边，严格一条才作预测。若出现同名、方向变化、缺边、重边或多个可用源，不猜唯一。与仅在同一个网内查到的一条有向边对照。分别列出原先 14 次错判中改正、拒绝及仍错数量，保留其余所有样本，不能用少预测掩盖新错误。
 
 不改变 226 种接法、96 位窗口及原 84 份镜像。校准仍只取 54 份与 27 份原始对照。按 1,034 次旧歧义中实际已见的连接计算有几次可以确定同一导体；不得把没有其他相容项时的单一拼写算作别名合并。新增无交叉的种子 16、17，四种策略、两种灯和串口共 24 份，只验新位置及导体关系，不将其算作新位表或新增器件。仍在本机受控的 TD 环境中采集；预期控制和恢复沿用上文。
+
+沿用以上命令，首次仍只验原分母。新增组在校准规则冻结后才运行：
+
+```bash
+python3 -B -m experiments.stage197.tddata.boards --history "$HISTORY" \
+    --td-root "$TD_ROOT" --license-dir "$TD_LICENSE_DIR" --group boundary --out "$PRIVATE/boundary"
+"${check[@]}" --learn "$PILOT" "$OTHERS" "$RESERVE" "$FRESH" \
+    --separate "$PRIVATE/selectors" --conductors "$PRIVATE/extended" "$PRIVATE/extended-score" \
+    "$SERIAL" "$PRIVATE/switches" --boundary "$PRIVATE/boundary" --out "$PRIVATE/alias-check"
+```
+
+`by_site` 的 `unknown_reference` 表示同网可查到的前驱不唯一或缺失；`abstained` 只在同网有唯一前驱时计未预测。 `old_failures` 另核对原错稿。位置证据按项目分组，答卷不重新校准。`details.json` 是含坐标的本机诊断，不是公开报告。

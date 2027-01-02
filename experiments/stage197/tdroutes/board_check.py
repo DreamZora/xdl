@@ -101,6 +101,10 @@ def extend(args, reader, src, out):
         groups = dict(training=PILOT+OTHERS+RESERVE+FRESH, held=SERIAL+SWITCHES, fresh=SELECTORS)
         folders = list(zip(args.learn, (PILOT, OTHERS, RESERVE, FRESH), strict=True))
         folders += [(serial, SERIAL), (switches, SWITCHES), (args.separate, SELECTORS)]
+        if args.boundary:
+            from ..tddata.boards import BOUNDARY
+            groups["boundary"] = BOUNDARY
+            folders.append((args.boundary, BOUNDARY))
         mount(args, reader, src, out, groups, folders)
         reader.extend(["--ro-bind", extended.resolve()/"fields", "/learned",
                        "--ro-bind", score.resolve()/"predicted", "/frozen",
