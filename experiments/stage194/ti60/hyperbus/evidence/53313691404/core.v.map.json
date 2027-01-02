@@ -1,0 +1,2399 @@
+{
+  "definitions": {
+    "hyperbus": {
+      "at": {
+        "column": 8,
+        "end_column": 16,
+        "line": 3
+      },
+      "generated": {
+        "command$slice": {
+          "lsb": 0,
+          "msb": 3,
+          "role": "slice",
+          "source": {
+            "column": 67,
+            "end_column": 72,
+            "line": 61
+          },
+          "v": {
+            "column": 16,
+            "end_column": 29,
+            "line": 63,
+            "name": "command$slice"
+          }
+        },
+        "command$slice$2": {
+          "lsb": 0,
+          "msb": 7,
+          "role": "slice",
+          "source": {
+            "column": 36,
+            "end_column": 41,
+            "line": 62
+          },
+          "v": {
+            "column": 16,
+            "end_column": 31,
+            "line": 64,
+            "name": "command$slice$2"
+          }
+        },
+        "command$slice$3": {
+          "lsb": 0,
+          "msb": 7,
+          "role": "slice",
+          "source": {
+            "column": 74,
+            "end_column": 79,
+            "line": 62
+          },
+          "v": {
+            "column": 16,
+            "end_column": 31,
+            "line": 65,
+            "name": "command$slice$3"
+          }
+        },
+        "command$slice$4": {
+          "lsb": 0,
+          "msb": 2,
+          "role": "slice",
+          "source": {
+            "column": 54,
+            "end_column": 59,
+            "line": 63
+          },
+          "v": {
+            "column": 16,
+            "end_column": 31,
+            "line": 66,
+            "name": "command$slice$4"
+          }
+        },
+        "level$bit": {
+          "lsb": 0,
+          "msb": 0,
+          "role": "bit",
+          "source": {
+            "column": 32,
+            "end_column": 38,
+            "line": 70
+          },
+          "v": {
+            "column": 10,
+            "end_column": 19,
+            "line": 67,
+            "name": "level$bit"
+          }
+        },
+        "phase$add": {
+          "lsb": 0,
+          "msb": 6,
+          "role": "add",
+          "source": {
+            "column": 80,
+            "end_column": 82,
+            "line": 46
+          },
+          "v": {
+            "column": 16,
+            "end_column": 25,
+            "line": 62,
+            "name": "phase$add"
+          }
+        },
+        "recovery$sub": {
+          "lsb": 0,
+          "msb": 13,
+          "role": "sub",
+          "source": {
+            "column": 56,
+            "end_column": 58,
+            "line": 43
+          },
+          "v": {
+            "column": 17,
+            "end_column": 29,
+            "line": 61,
+            "name": "recovery$sub"
+          }
+        },
+        "strobes$slice": {
+          "lsb": 0,
+          "msb": 1,
+          "role": "slice",
+          "source": {
+            "column": 31,
+            "end_column": 36,
+            "line": 75
+          },
+          "v": {
+            "column": 16,
+            "end_column": 29,
+            "line": 70,
+            "name": "strobes$slice"
+          }
+        },
+        "strobes$slice$2": {
+          "lsb": 0,
+          "msb": 1,
+          "role": "slice",
+          "source": {
+            "column": 51,
+            "end_column": 56,
+            "line": 75
+          },
+          "v": {
+            "column": 16,
+            "end_column": 31,
+            "line": 71,
+            "name": "strobes$slice$2"
+          }
+        },
+        "word$slice": {
+          "lsb": 0,
+          "msb": 15,
+          "role": "slice",
+          "source": {
+            "column": 28,
+            "end_column": 33,
+            "line": 74
+          },
+          "v": {
+            "column": 17,
+            "end_column": 27,
+            "line": 68,
+            "name": "word$slice"
+          }
+        },
+        "word$slice$2": {
+          "lsb": 0,
+          "msb": 15,
+          "role": "slice",
+          "source": {
+            "column": 53,
+            "end_column": 58,
+            "line": 74
+          },
+          "v": {
+            "column": 17,
+            "end_column": 29,
+            "line": 69,
+            "name": "word$slice$2"
+          }
+        }
+      },
+      "instances": {},
+      "module": "hyperbus",
+      "parameters": {},
+      "signals": {
+        "active": {
+          "domain": "default",
+          "drivers": {
+            "next": {
+              "references": [],
+              "source": {
+                "column": 23,
+                "end_column": 24,
+                "line": 42
+              },
+              "v": {
+                "column": 23,
+                "end_column": 27,
+                "line": 124
+              }
+            },
+            "reset": {
+              "references": [],
+              "source": {
+                "column": 27,
+                "end_column": 28,
+                "line": 18
+              },
+              "v": {
+                "column": 23,
+                "end_column": 27,
+                "line": 111
+              }
+            }
+          },
+          "lsb": 0,
+          "msb": 0,
+          "role": "reg",
+          "source": {
+            "column": 13,
+            "end_column": 19,
+            "line": 18
+          },
+          "usage": "data",
+          "v": {
+            "column": 9,
+            "end_column": 15,
+            "line": 24,
+            "name": "active"
+          }
+        },
+        "addr": {
+          "domain": "default",
+          "lsb": 0,
+          "msb": 22,
+          "role": "input",
+          "source": {
+            "column": 35,
+            "end_column": 39,
+            "line": 5
+          },
+          "usage": "data",
+          "v": {
+            "column": 23,
+            "end_column": 27,
+            "line": 6,
+            "name": "addr"
+          }
+        },
+        "address": {
+          "domain": "default",
+          "drivers": {
+            "next": {
+              "references": [
+                "launch",
+                "addr",
+                "address"
+              ],
+              "source": {
+                "column": 31,
+                "end_column": 32,
+                "line": 48
+              },
+              "v": {
+                "column": 24,
+                "end_column": 49,
+                "line": 129
+              }
+            },
+            "reset": {
+              "references": [],
+              "source": {
+                "column": 33,
+                "end_column": 34,
+                "line": 23
+              },
+              "v": {
+                "column": 24,
+                "end_column": 29,
+                "line": 116
+              }
+            }
+          },
+          "lsb": 0,
+          "msb": 22,
+          "role": "reg",
+          "source": {
+            "column": 13,
+            "end_column": 20,
+            "line": 23
+          },
+          "usage": "data",
+          "v": {
+            "column": 16,
+            "end_column": 23,
+            "line": 29,
+            "name": "address"
+          }
+        },
+        "bad": {
+          "domain": "default",
+          "drivers": {
+            "next": {
+              "references": [
+                "launch",
+                "bad",
+                "invalid"
+              ],
+              "source": {
+                "column": 27,
+                "end_column": 28,
+                "line": 52
+              },
+              "v": {
+                "column": 20,
+                "end_column": 53,
+                "line": 133
+              }
+            },
+            "reset": {
+              "references": [],
+              "source": {
+                "column": 24,
+                "end_column": 25,
+                "line": 27
+              },
+              "v": {
+                "column": 20,
+                "end_column": 24,
+                "line": 120
+              }
+            }
+          },
+          "lsb": 0,
+          "msb": 0,
+          "role": "reg",
+          "source": {
+            "column": 13,
+            "end_column": 16,
+            "line": 27
+          },
+          "usage": "data",
+          "v": {
+            "column": 9,
+            "end_column": 12,
+            "line": 33,
+            "name": "bad"
+          }
+        },
+        "ca_failed": {
+          "domain": "default",
+          "drivers": {
+            "next": {
+              "references": [
+                "launch",
+                "ca_failed",
+                "invalid_ca"
+              ],
+              "source": {
+                "column": 33,
+                "end_column": 34,
+                "line": 51
+              },
+              "v": {
+                "column": 26,
+                "end_column": 68,
+                "line": 132
+              }
+            },
+            "reset": {
+              "references": [],
+              "source": {
+                "column": 30,
+                "end_column": 31,
+                "line": 26
+              },
+              "v": {
+                "column": 26,
+                "end_column": 30,
+                "line": 119
+              }
+            }
+          },
+          "lsb": 0,
+          "msb": 0,
+          "role": "reg",
+          "source": {
+            "column": 13,
+            "end_column": 22,
+            "line": 26
+          },
+          "usage": "data",
+          "v": {
+            "column": 9,
+            "end_column": 18,
+            "line": 32,
+            "name": "ca_failed"
+          }
+        },
+        "ck": {
+          "domain": "default",
+          "drivers": {
+            "drive": {
+              "references": [
+                "level"
+              ],
+              "source": {
+                "column": 20,
+                "end_column": 25,
+                "line": 81
+              },
+              "v": {
+                "column": 17,
+                "end_column": 22,
+                "line": 101
+              }
+            }
+          },
+          "lsb": 0,
+          "msb": 0,
+          "role": "output",
+          "source": {
+            "column": 9,
+            "end_column": 11,
+            "line": 8
+          },
+          "usage": "data",
+          "v": {
+            "column": 17,
+            "end_column": 19,
+            "line": 15,
+            "name": "ck"
+          }
+        },
+        "ck_n": {
+          "domain": "default",
+          "drivers": {
+            "drive": {
+              "references": [
+                "level"
+              ],
+              "source": {
+                "column": 22,
+                "end_column": 23,
+                "line": 82
+              },
+              "v": {
+                "column": 19,
+                "end_column": 27,
+                "line": 102
+              }
+            }
+          },
+          "lsb": 0,
+          "msb": 0,
+          "role": "output",
+          "source": {
+            "column": 22,
+            "end_column": 26,
+            "line": 8
+          },
+          "usage": "data",
+          "v": {
+            "column": 17,
+            "end_column": 21,
+            "line": 16,
+            "name": "ck_n"
+          }
+        },
+        "clk": {
+          "domain": null,
+          "lsb": 0,
+          "msb": 0,
+          "role": "input",
+          "source": {
+            "column": 8,
+            "end_column": 11,
+            "line": 4
+          },
+          "usage": "clock",
+          "v": {
+            "column": 16,
+            "end_column": 19,
+            "line": 2,
+            "name": "clk"
+          }
+        },
+        "command": {
+          "domain": "default",
+          "drivers": {
+            "bind": {
+              "references": [
+                "phase",
+                "flags",
+                "phase",
+                "pad4",
+                "address",
+                "phase",
+                "address",
+                "phase",
+                "address",
+                "phase",
+                "pad8",
+                "pad5",
+                "address"
+              ],
+              "source": {
+                "column": 34,
+                "end_column": 35,
+                "line": 61
+              },
+              "v": {
+                "column": 22,
+                "end_column": 221,
+                "line": 86
+              }
+            }
+          },
+          "lsb": 0,
+          "msb": 7,
+          "role": "let",
+          "source": {
+            "column": 13,
+            "end_column": 20,
+            "line": 61
+          },
+          "usage": "data",
+          "v": {
+            "column": 16,
+            "end_column": 23,
+            "line": 50,
+            "name": "command"
+          }
+        },
+        "config_byte": {
+          "domain": "default",
+          "drivers": {
+            "bind": {
+              "references": [
+                "phase",
+                "phase",
+                "phase",
+                "phase",
+                "phase",
+                "phase"
+              ],
+              "source": {
+                "column": 47,
+                "end_column": 48,
+                "line": 65
+              },
+              "v": {
+                "column": 26,
+                "end_column": 200,
+                "line": 87
+              }
+            }
+          },
+          "lsb": 0,
+          "msb": 7,
+          "role": "let",
+          "source": {
+            "column": 13,
+            "end_column": 24,
+            "line": 65
+          },
+          "usage": "data",
+          "v": {
+            "column": 16,
+            "end_column": 27,
+            "line": 51,
+            "name": "config_byte"
+          }
+        },
+        "config_drive": {
+          "domain": "default",
+          "drivers": {
+            "bind": {
+              "references": [
+                "configured",
+                "idle",
+                "phase"
+              ],
+              "source": {
+                "column": 48,
+                "end_column": 49,
+                "line": 67
+              },
+              "v": {
+                "column": 27,
+                "end_column": 73,
+                "line": 88
+              }
+            }
+          },
+          "lsb": 0,
+          "msb": 0,
+          "role": "let",
+          "source": {
+            "column": 13,
+            "end_column": 25,
+            "line": 67
+          },
+          "usage": "data",
+          "v": {
+            "column": 10,
+            "end_column": 22,
+            "line": 52,
+            "name": "config_drive"
+          }
+        },
+        "configured": {
+          "domain": "default",
+          "drivers": {
+            "next": {
+              "references": [
+                "configured",
+                "end_config"
+              ],
+              "source": {
+                "column": 38,
+                "end_column": 39,
+                "line": 44
+              },
+              "v": {
+                "column": 27,
+                "end_column": 52,
+                "line": 126
+              }
+            },
+            "reset": {
+              "references": [],
+              "source": {
+                "column": 31,
+                "end_column": 32,
+                "line": 20
+              },
+              "v": {
+                "column": 27,
+                "end_column": 31,
+                "line": 113
+              }
+            }
+          },
+          "lsb": 0,
+          "msb": 0,
+          "role": "reg",
+          "source": {
+            "column": 13,
+            "end_column": 23,
+            "line": 20
+          },
+          "usage": "data",
+          "v": {
+            "column": 9,
+            "end_column": 19,
+            "line": 26,
+            "name": "configured"
+          }
+        },
+        "cs_n": {
+          "domain": "default",
+          "drivers": {
+            "drive": {
+              "references": [
+                "selected"
+              ],
+              "source": {
+                "column": 22,
+                "end_column": 23,
+                "line": 83
+              },
+              "v": {
+                "column": 19,
+                "end_column": 30,
+                "line": 103
+              }
+            }
+          },
+          "lsb": 0,
+          "msb": 0,
+          "role": "output",
+          "source": {
+            "column": 37,
+            "end_column": 41,
+            "line": 8
+          },
+          "usage": "data",
+          "v": {
+            "column": 17,
+            "end_column": 21,
+            "line": 17,
+            "name": "cs_n"
+          }
+        },
+        "data_phase": {
+          "domain": "default",
+          "drivers": {
+            "bind": {
+              "references": [
+                "writing",
+                "bad",
+                "phase",
+                "phase"
+              ],
+              "source": {
+                "column": 65,
+                "end_column": 66,
+                "line": 71
+              },
+              "v": {
+                "column": 25,
+                "end_column": 84,
+                "line": 92
+              }
+            }
+          },
+          "lsb": 0,
+          "msb": 0,
+          "role": "let",
+          "source": {
+            "column": 13,
+            "end_column": 23,
+            "line": 71
+          },
+          "usage": "data",
+          "v": {
+            "column": 10,
+            "end_column": 20,
+            "line": 56,
+            "name": "data_phase"
+          }
+        },
+        "done": {
+          "domain": "default",
+          "drivers": {
+            "drive": {
+              "references": [
+                "finish"
+              ],
+              "source": {
+                "column": 22,
+                "end_column": 28,
+                "line": 78
+              },
+              "v": {
+                "column": 19,
+                "end_column": 25,
+                "line": 98
+              }
+            }
+          },
+          "lsb": 0,
+          "msb": 0,
+          "role": "output",
+          "source": {
+            "column": 25,
+            "end_column": 29,
+            "line": 7
+          },
+          "usage": "data",
+          "v": {
+            "column": 17,
+            "end_column": 21,
+            "line": 12,
+            "name": "done"
+          }
+        },
+        "dq_i": {
+          "domain": "default",
+          "lsb": 0,
+          "msb": 15,
+          "role": "input",
+          "source": {
+            "column": 8,
+            "end_column": 12,
+            "line": 6
+          },
+          "usage": "data",
+          "v": {
+            "column": 23,
+            "end_column": 27,
+            "line": 9,
+            "name": "dq_i"
+          }
+        },
+        "dq_o": {
+          "domain": "default",
+          "drivers": {
+            "drive": {
+              "references": [
+                "config_drive",
+                "pad8",
+                "config_byte",
+                "sending",
+                "pad8",
+                "command",
+                "data_phase",
+                "word"
+              ],
+              "source": {
+                "column": 35,
+                "end_column": 36,
+                "line": 86
+              },
+              "v": {
+                "column": 19,
+                "end_column": 115,
+                "line": 106
+              }
+            }
+          },
+          "lsb": 0,
+          "msb": 15,
+          "role": "output",
+          "source": {
+            "column": 25,
+            "end_column": 29,
+            "line": 9
+          },
+          "usage": "data",
+          "v": {
+            "column": 24,
+            "end_column": 28,
+            "line": 20,
+            "name": "dq_o"
+          }
+        },
+        "dq_oe": {
+          "domain": "default",
+          "drivers": {
+            "drive": {
+              "references": [
+                "config_drive",
+                "sending",
+                "data_phase"
+              ],
+              "source": {
+                "column": 46,
+                "end_column": 47,
+                "line": 85
+              },
+              "v": {
+                "column": 20,
+                "end_column": 59,
+                "line": 105
+              }
+            }
+          },
+          "lsb": 0,
+          "msb": 0,
+          "role": "output",
+          "source": {
+            "column": 9,
+            "end_column": 14,
+            "line": 9
+          },
+          "usage": "data",
+          "v": {
+            "column": 17,
+            "end_column": 22,
+            "line": 19,
+            "name": "dq_oe"
+          }
+        },
+        "enable": {
+          "domain": "default",
+          "lsb": 0,
+          "msb": 3,
+          "role": "input",
+          "source": {
+            "column": 74,
+            "end_column": 80,
+            "line": 5
+          },
+          "usage": "data",
+          "v": {
+            "column": 22,
+            "end_column": 28,
+            "line": 8,
+            "name": "enable"
+          }
+        },
+        "end_config": {
+          "domain": "default",
+          "drivers": {
+            "bind": {
+              "references": [
+                "configured",
+                "phase"
+              ],
+              "source": {
+                "column": 38,
+                "end_column": 39,
+                "line": 33
+              },
+              "v": {
+                "column": 25,
+                "end_column": 59,
+                "line": 74
+              }
+            }
+          },
+          "lsb": 0,
+          "msb": 0,
+          "role": "let",
+          "source": {
+            "column": 13,
+            "end_column": 23,
+            "line": 33
+          },
+          "usage": "data",
+          "v": {
+            "column": 10,
+            "end_column": 20,
+            "line": 38,
+            "name": "end_config"
+          }
+        },
+        "error": {
+          "domain": "default",
+          "drivers": {
+            "drive": {
+              "references": [
+                "finish",
+                "bad"
+              ],
+              "source": {
+                "column": 30,
+                "end_column": 31,
+                "line": 79
+              },
+              "v": {
+                "column": 20,
+                "end_column": 34,
+                "line": 99
+              }
+            }
+          },
+          "lsb": 0,
+          "msb": 0,
+          "role": "output",
+          "source": {
+            "column": 40,
+            "end_column": 45,
+            "line": 7
+          },
+          "usage": "data",
+          "v": {
+            "column": 17,
+            "end_column": 22,
+            "line": 13,
+            "name": "error"
+          }
+        },
+        "finish": {
+          "domain": "default",
+          "drivers": {
+            "bind": {
+              "references": [
+                "phase"
+              ],
+              "source": {
+                "column": 28,
+                "end_column": 30,
+                "line": 36
+              },
+              "v": {
+                "column": 21,
+                "end_column": 37,
+                "line": 77
+              }
+            }
+          },
+          "lsb": 0,
+          "msb": 0,
+          "role": "let",
+          "source": {
+            "column": 13,
+            "end_column": 19,
+            "line": 36
+          },
+          "usage": "data",
+          "v": {
+            "column": 10,
+            "end_column": 16,
+            "line": 41,
+            "name": "finish"
+          }
+        },
+        "first": {
+          "domain": "default",
+          "drivers": {
+            "next": {
+              "references": [
+                "sample_a",
+                "dq_i",
+                "first"
+              ],
+              "source": {
+                "column": 31,
+                "end_column": 32,
+                "line": 53
+              },
+              "v": {
+                "column": 22,
+                "end_column": 47,
+                "line": 134
+              }
+            },
+            "reset": {
+              "references": [],
+              "source": {
+                "column": 31,
+                "end_column": 32,
+                "line": 28
+              },
+              "v": {
+                "column": 22,
+                "end_column": 27,
+                "line": 121
+              }
+            }
+          },
+          "lsb": 0,
+          "msb": 15,
+          "role": "reg",
+          "source": {
+            "column": 13,
+            "end_column": 18,
+            "line": 28
+          },
+          "usage": "data",
+          "v": {
+            "column": 16,
+            "end_column": 21,
+            "line": 34,
+            "name": "first"
+          }
+        },
+        "flags": {
+          "domain": "default",
+          "drivers": {
+            "bind": {
+              "references": [
+                "writing"
+              ],
+              "source": {
+                "column": 38,
+                "end_column": 39,
+                "line": 57
+              },
+              "v": {
+                "column": 20,
+                "end_column": 46,
+                "line": 82
+              }
+            }
+          },
+          "lsb": 0,
+          "msb": 7,
+          "role": "let",
+          "source": {
+            "column": 13,
+            "end_column": 18,
+            "line": 57
+          },
+          "usage": "data",
+          "v": {
+            "column": 16,
+            "end_column": 21,
+            "line": 46,
+            "name": "flags"
+          }
+        },
+        "front": {
+          "domain": "default",
+          "drivers": {
+            "bind": {
+              "references": [
+                "phase"
+              ],
+              "source": {
+                "column": 27,
+                "end_column": 28,
+                "line": 73
+              },
+              "v": {
+                "column": 20,
+                "end_column": 35,
+                "line": 94
+              }
+            }
+          },
+          "lsb": 0,
+          "msb": 0,
+          "role": "let",
+          "source": {
+            "column": 13,
+            "end_column": 18,
+            "line": 73
+          },
+          "usage": "data",
+          "v": {
+            "column": 10,
+            "end_column": 15,
+            "line": 58,
+            "name": "front"
+          }
+        },
+        "idle": {
+          "domain": "default",
+          "drivers": {
+            "bind": {
+              "references": [
+                "phase"
+              ],
+              "source": {
+                "column": 26,
+                "end_column": 28,
+                "line": 31
+              },
+              "v": {
+                "column": 19,
+                "end_column": 34,
+                "line": 72
+              }
+            }
+          },
+          "lsb": 0,
+          "msb": 0,
+          "role": "let",
+          "source": {
+            "column": 13,
+            "end_column": 17,
+            "line": 31
+          },
+          "usage": "data",
+          "v": {
+            "column": 10,
+            "end_column": 14,
+            "line": 36,
+            "name": "idle"
+          }
+        },
+        "invalid": {
+          "domain": "default",
+          "drivers": {
+            "bind": {
+              "references": [
+                "invalid_ca",
+                "sample_a",
+                "rwds_i",
+                "sample_b",
+                "rwds_i"
+              ],
+              "source": {
+                "column": 63,
+                "end_column": 64,
+                "line": 41
+              },
+              "v": {
+                "column": 22,
+                "end_column": 100,
+                "line": 81
+              }
+            }
+          },
+          "lsb": 0,
+          "msb": 0,
+          "role": "let",
+          "source": {
+            "column": 13,
+            "end_column": 20,
+            "line": 41
+          },
+          "usage": "data",
+          "v": {
+            "column": 10,
+            "end_column": 17,
+            "line": 45,
+            "name": "invalid"
+          }
+        },
+        "invalid_ca": {
+          "domain": "default",
+          "drivers": {
+            "bind": {
+              "references": [
+                "configured",
+                "phase",
+                "rwds_i"
+              ],
+              "source": {
+                "column": 52,
+                "end_column": 53,
+                "line": 40
+              },
+              "v": {
+                "column": 25,
+                "end_column": 76,
+                "line": 80
+              }
+            }
+          },
+          "lsb": 0,
+          "msb": 0,
+          "role": "let",
+          "source": {
+            "column": 13,
+            "end_column": 23,
+            "line": 40
+          },
+          "usage": "data",
+          "v": {
+            "column": 10,
+            "end_column": 20,
+            "line": 44,
+            "name": "invalid_ca"
+          }
+        },
+        "launch": {
+          "domain": "default",
+          "drivers": {
+            "bind": {
+              "references": [
+                "configured",
+                "idle",
+                "valid"
+              ],
+              "source": {
+                "column": 40,
+                "end_column": 41,
+                "line": 34
+              },
+              "v": {
+                "column": 21,
+                "end_column": 50,
+                "line": 75
+              }
+            }
+          },
+          "lsb": 0,
+          "msb": 0,
+          "role": "let",
+          "source": {
+            "column": 13,
+            "end_column": 19,
+            "line": 34
+          },
+          "usage": "data",
+          "v": {
+            "column": 10,
+            "end_column": 16,
+            "line": 39,
+            "name": "launch"
+          }
+        },
+        "level": {
+          "domain": "default",
+          "drivers": {
+            "bind": {
+              "references": [
+                "selected",
+                "phase"
+              ],
+              "source": {
+                "column": 30,
+                "end_column": 31,
+                "line": 70
+              },
+              "v": {
+                "column": 20,
+                "end_column": 42,
+                "line": 91
+              }
+            }
+          },
+          "lsb": 0,
+          "msb": 0,
+          "role": "let",
+          "source": {
+            "column": 13,
+            "end_column": 18,
+            "line": 70
+          },
+          "usage": "data",
+          "v": {
+            "column": 10,
+            "end_column": 15,
+            "line": 55,
+            "name": "level"
+          }
+        },
+        "mask": {
+          "domain": "default",
+          "drivers": {
+            "next": {
+              "references": [
+                "launch",
+                "enable",
+                "mask"
+              ],
+              "source": {
+                "column": 28,
+                "end_column": 29,
+                "line": 50
+              },
+              "v": {
+                "column": 21,
+                "end_column": 55,
+                "line": 131
+              }
+            },
+            "reset": {
+              "references": [],
+              "source": {
+                "column": 29,
+                "end_column": 30,
+                "line": 25
+              },
+              "v": {
+                "column": 21,
+                "end_column": 25,
+                "line": 118
+              }
+            }
+          },
+          "lsb": 0,
+          "msb": 3,
+          "role": "reg",
+          "source": {
+            "column": 13,
+            "end_column": 17,
+            "line": 25
+          },
+          "usage": "data",
+          "v": {
+            "column": 15,
+            "end_column": 19,
+            "line": 31,
+            "name": "mask"
+          }
+        },
+        "memory_active": {
+          "domain": "default",
+          "drivers": {
+            "bind": {
+              "references": [
+                "phase",
+                "ca_failed",
+                "phase"
+              ],
+              "source": {
+                "column": 48,
+                "end_column": 49,
+                "line": 68
+              },
+              "v": {
+                "column": 28,
+                "end_column": 81,
+                "line": 89
+              }
+            }
+          },
+          "lsb": 0,
+          "msb": 0,
+          "role": "let",
+          "source": {
+            "column": 13,
+            "end_column": 26,
+            "line": 68
+          },
+          "usage": "data",
+          "v": {
+            "column": 10,
+            "end_column": 23,
+            "line": 53,
+            "name": "memory_active"
+          }
+        },
+        "pad4": {
+          "domain": "default",
+          "drivers": {
+            "bind": {
+              "references": [],
+              "source": {
+                "column": 29,
+                "end_column": 30,
+                "line": 58
+              },
+              "v": {
+                "column": 19,
+                "end_column": 23,
+                "line": 83
+              }
+            }
+          },
+          "lsb": 0,
+          "msb": 3,
+          "role": "let",
+          "source": {
+            "column": 13,
+            "end_column": 17,
+            "line": 58
+          },
+          "usage": "data",
+          "v": {
+            "column": 16,
+            "end_column": 20,
+            "line": 47,
+            "name": "pad4"
+          }
+        },
+        "pad5": {
+          "domain": "default",
+          "drivers": {
+            "bind": {
+              "references": [],
+              "source": {
+                "column": 29,
+                "end_column": 30,
+                "line": 59
+              },
+              "v": {
+                "column": 19,
+                "end_column": 23,
+                "line": 84
+              }
+            }
+          },
+          "lsb": 0,
+          "msb": 4,
+          "role": "let",
+          "source": {
+            "column": 13,
+            "end_column": 17,
+            "line": 59
+          },
+          "usage": "data",
+          "v": {
+            "column": 16,
+            "end_column": 20,
+            "line": 48,
+            "name": "pad5"
+          }
+        },
+        "pad8": {
+          "domain": "default",
+          "drivers": {
+            "bind": {
+              "references": [],
+              "source": {
+                "column": 29,
+                "end_column": 30,
+                "line": 60
+              },
+              "v": {
+                "column": 19,
+                "end_column": 23,
+                "line": 85
+              }
+            }
+          },
+          "lsb": 0,
+          "msb": 7,
+          "role": "let",
+          "source": {
+            "column": 13,
+            "end_column": 17,
+            "line": 60
+          },
+          "usage": "data",
+          "v": {
+            "column": 16,
+            "end_column": 20,
+            "line": 49,
+            "name": "pad8"
+          }
+        },
+        "payload": {
+          "domain": "default",
+          "drivers": {
+            "next": {
+              "references": [
+                "launch",
+                "wdata",
+                "payload"
+              ],
+              "source": {
+                "column": 31,
+                "end_column": 32,
+                "line": 49
+              },
+              "v": {
+                "column": 24,
+                "end_column": 50,
+                "line": 130
+              }
+            },
+            "reset": {
+              "references": [],
+              "source": {
+                "column": 33,
+                "end_column": 34,
+                "line": 24
+              },
+              "v": {
+                "column": 24,
+                "end_column": 29,
+                "line": 117
+              }
+            }
+          },
+          "lsb": 0,
+          "msb": 31,
+          "role": "reg",
+          "source": {
+            "column": 13,
+            "end_column": 20,
+            "line": 24
+          },
+          "usage": "data",
+          "v": {
+            "column": 16,
+            "end_column": 23,
+            "line": 30,
+            "name": "payload"
+          }
+        },
+        "phase": {
+          "domain": "default",
+          "drivers": {
+            "next": {
+              "references": [
+                "launch",
+                "start_config",
+                "idle",
+                "end_config",
+                "phase",
+                "phase"
+              ],
+              "source": {
+                "column": 46,
+                "end_column": 47,
+                "line": 45
+              },
+              "v": {
+                "column": 22,
+                "end_column": 118,
+                "line": 127
+              }
+            },
+            "reset": {
+              "references": [],
+              "source": {
+                "column": 30,
+                "end_column": 31,
+                "line": 21
+              },
+              "v": {
+                "column": 22,
+                "end_column": 26,
+                "line": 114
+              }
+            }
+          },
+          "lsb": 0,
+          "msb": 6,
+          "role": "reg",
+          "source": {
+            "column": 13,
+            "end_column": 18,
+            "line": 21
+          },
+          "usage": "data",
+          "v": {
+            "column": 15,
+            "end_column": 20,
+            "line": 27,
+            "name": "phase"
+          }
+        },
+        "preamble": {
+          "domain": "default",
+          "drivers": {
+            "bind": {
+              "references": [
+                "writing",
+                "bad",
+                "phase",
+                "phase"
+              ],
+              "source": {
+                "column": 67,
+                "end_column": 68,
+                "line": 72
+              },
+              "v": {
+                "column": 23,
+                "end_column": 82,
+                "line": 93
+              }
+            }
+          },
+          "lsb": 0,
+          "msb": 0,
+          "role": "let",
+          "source": {
+            "column": 13,
+            "end_column": 21,
+            "line": 72
+          },
+          "usage": "data",
+          "v": {
+            "column": 10,
+            "end_column": 18,
+            "line": 57,
+            "name": "preamble"
+          }
+        },
+        "rdata": {
+          "domain": "default",
+          "drivers": {
+            "drive": {
+              "references": [
+                "finish",
+                "writing",
+                "bad",
+                "received"
+              ],
+              "source": {
+                "column": 50,
+                "end_column": 51,
+                "line": 80
+              },
+              "v": {
+                "column": 20,
+                "end_column": 73,
+                "line": 100
+              }
+            }
+          },
+          "lsb": 0,
+          "msb": 31,
+          "role": "output",
+          "source": {
+            "column": 56,
+            "end_column": 61,
+            "line": 7
+          },
+          "usage": "data",
+          "v": {
+            "column": 24,
+            "end_column": 29,
+            "line": 14,
+            "name": "rdata"
+          }
+        },
+        "ready": {
+          "domain": "default",
+          "drivers": {
+            "drive": {
+              "references": [
+                "configured",
+                "idle"
+              ],
+              "source": {
+                "column": 34,
+                "end_column": 35,
+                "line": 77
+              },
+              "v": {
+                "column": 20,
+                "end_column": 39,
+                "line": 97
+              }
+            }
+          },
+          "lsb": 0,
+          "msb": 0,
+          "role": "output",
+          "source": {
+            "column": 9,
+            "end_column": 14,
+            "line": 7
+          },
+          "usage": "data",
+          "v": {
+            "column": 17,
+            "end_column": 22,
+            "line": 11,
+            "name": "ready"
+          }
+        },
+        "received": {
+          "domain": "default",
+          "drivers": {
+            "next": {
+              "references": [
+                "sample_b",
+                "first",
+                "dq_i",
+                "received"
+              ],
+              "source": {
+                "column": 34,
+                "end_column": 35,
+                "line": 54
+              },
+              "v": {
+                "column": 25,
+                "end_column": 62,
+                "line": 135
+              }
+            },
+            "reset": {
+              "references": [],
+              "source": {
+                "column": 34,
+                "end_column": 35,
+                "line": 29
+              },
+              "v": {
+                "column": 25,
+                "end_column": 30,
+                "line": 122
+              }
+            }
+          },
+          "lsb": 0,
+          "msb": 31,
+          "role": "reg",
+          "source": {
+            "column": 13,
+            "end_column": 21,
+            "line": 29
+          },
+          "usage": "data",
+          "v": {
+            "column": 16,
+            "end_column": 24,
+            "line": 35,
+            "name": "received"
+          }
+        },
+        "recovery": {
+          "domain": "default",
+          "drivers": {
+            "next": {
+              "references": [
+                "recovery",
+                "recovery"
+              ],
+              "source": {
+                "column": 41,
+                "end_column": 42,
+                "line": 43
+              },
+              "v": {
+                "column": 25,
+                "end_column": 69,
+                "line": 125
+              }
+            },
+            "reset": {
+              "references": [],
+              "source": {
+                "column": 51,
+                "end_column": 58,
+                "line": 19
+              },
+              "v": {
+                "column": 25,
+                "end_column": 34,
+                "line": 112
+              }
+            }
+          },
+          "lsb": 0,
+          "msb": 13,
+          "role": "reg",
+          "source": {
+            "column": 13,
+            "end_column": 21,
+            "line": 19
+          },
+          "usage": "data",
+          "v": {
+            "column": 16,
+            "end_column": 24,
+            "line": 25,
+            "name": "recovery"
+          }
+        },
+        "reset_n": {
+          "domain": "default",
+          "drivers": {
+            "drive": {
+              "references": [
+                "active"
+              ],
+              "source": {
+                "column": 25,
+                "end_column": 31,
+                "line": 84
+              },
+              "v": {
+                "column": 22,
+                "end_column": 28,
+                "line": 104
+              }
+            }
+          },
+          "lsb": 0,
+          "msb": 0,
+          "role": "output",
+          "source": {
+            "column": 52,
+            "end_column": 59,
+            "line": 8
+          },
+          "usage": "data",
+          "v": {
+            "column": 17,
+            "end_column": 24,
+            "line": 18,
+            "name": "reset_n"
+          }
+        },
+        "rst": {
+          "domain": null,
+          "lsb": 0,
+          "msb": 0,
+          "role": "input",
+          "source": {
+            "column": 37,
+            "end_column": 40,
+            "line": 4
+          },
+          "usage": "reset",
+          "v": {
+            "column": 16,
+            "end_column": 19,
+            "line": 3,
+            "name": "rst"
+          }
+        },
+        "rwds_i": {
+          "domain": "default",
+          "lsb": 0,
+          "msb": 1,
+          "role": "input",
+          "source": {
+            "column": 27,
+            "end_column": 33,
+            "line": 6
+          },
+          "usage": "data",
+          "v": {
+            "column": 22,
+            "end_column": 28,
+            "line": 10,
+            "name": "rwds_i"
+          }
+        },
+        "rwds_o": {
+          "domain": "default",
+          "drivers": {
+            "drive": {
+              "references": [
+                "data_phase",
+                "strobes"
+              ],
+              "source": {
+                "column": 35,
+                "end_column": 36,
+                "line": 89
+              },
+              "v": {
+                "column": 21,
+                "end_column": 50,
+                "line": 108
+              }
+            }
+          },
+          "lsb": 0,
+          "msb": 1,
+          "role": "output",
+          "source": {
+            "column": 63,
+            "end_column": 69,
+            "line": 9
+          },
+          "usage": "data",
+          "v": {
+            "column": 23,
+            "end_column": 29,
+            "line": 22,
+            "name": "rwds_o"
+          }
+        },
+        "rwds_oe": {
+          "domain": "default",
+          "drivers": {
+            "drive": {
+              "references": [
+                "data_phase",
+                "preamble"
+              ],
+              "source": {
+                "column": 36,
+                "end_column": 37,
+                "line": 88
+              },
+              "v": {
+                "column": 22,
+                "end_column": 45,
+                "line": 107
+              }
+            }
+          },
+          "lsb": 0,
+          "msb": 0,
+          "role": "output",
+          "source": {
+            "column": 45,
+            "end_column": 52,
+            "line": 9
+          },
+          "usage": "data",
+          "v": {
+            "column": 17,
+            "end_column": 24,
+            "line": 21,
+            "name": "rwds_oe"
+          }
+        },
+        "sample_a": {
+          "domain": "default",
+          "drivers": {
+            "bind": {
+              "references": [
+                "writing",
+                "phase"
+              ],
+              "source": {
+                "column": 33,
+                "end_column": 34,
+                "line": 37
+              },
+              "v": {
+                "column": 23,
+                "end_column": 54,
+                "line": 78
+              }
+            }
+          },
+          "lsb": 0,
+          "msb": 0,
+          "role": "let",
+          "source": {
+            "column": 13,
+            "end_column": 21,
+            "line": 37
+          },
+          "usage": "data",
+          "v": {
+            "column": 10,
+            "end_column": 18,
+            "line": 42,
+            "name": "sample_a"
+          }
+        },
+        "sample_b": {
+          "domain": "default",
+          "drivers": {
+            "bind": {
+              "references": [
+                "writing",
+                "phase"
+              ],
+              "source": {
+                "column": 33,
+                "end_column": 34,
+                "line": 38
+              },
+              "v": {
+                "column": 23,
+                "end_column": 54,
+                "line": 79
+              }
+            }
+          },
+          "lsb": 0,
+          "msb": 0,
+          "role": "let",
+          "source": {
+            "column": 13,
+            "end_column": 21,
+            "line": 38
+          },
+          "usage": "data",
+          "v": {
+            "column": 10,
+            "end_column": 18,
+            "line": 43,
+            "name": "sample_b"
+          }
+        },
+        "selected": {
+          "domain": "default",
+          "drivers": {
+            "bind": {
+              "references": [
+                "idle",
+                "configured",
+                "memory_active",
+                "phase"
+              ],
+              "source": {
+                "column": 30,
+                "end_column": 31,
+                "line": 69
+              },
+              "v": {
+                "column": 23,
+                "end_column": 82,
+                "line": 90
+              }
+            }
+          },
+          "lsb": 0,
+          "msb": 0,
+          "role": "let",
+          "source": {
+            "column": 13,
+            "end_column": 21,
+            "line": 69
+          },
+          "usage": "data",
+          "v": {
+            "column": 10,
+            "end_column": 18,
+            "line": 54,
+            "name": "selected"
+          }
+        },
+        "sending": {
+          "domain": "default",
+          "drivers": {
+            "bind": {
+              "references": [
+                "idle",
+                "phase"
+              ],
+              "source": {
+                "column": 29,
+                "end_column": 30,
+                "line": 35
+              },
+              "v": {
+                "column": 22,
+                "end_column": 50,
+                "line": 76
+              }
+            }
+          },
+          "lsb": 0,
+          "msb": 0,
+          "role": "let",
+          "source": {
+            "column": 13,
+            "end_column": 20,
+            "line": 35
+          },
+          "usage": "data",
+          "v": {
+            "column": 10,
+            "end_column": 17,
+            "line": 40,
+            "name": "sending"
+          }
+        },
+        "start_config": {
+          "domain": "default",
+          "drivers": {
+            "bind": {
+              "references": [
+                "configured",
+                "idle",
+                "recovery"
+              ],
+              "source": {
+                "column": 47,
+                "end_column": 48,
+                "line": 32
+              },
+              "v": {
+                "column": 27,
+                "end_column": 73,
+                "line": 73
+              }
+            }
+          },
+          "lsb": 0,
+          "msb": 0,
+          "role": "let",
+          "source": {
+            "column": 13,
+            "end_column": 25,
+            "line": 32
+          },
+          "usage": "data",
+          "v": {
+            "column": 10,
+            "end_column": 22,
+            "line": 37,
+            "name": "start_config"
+          }
+        },
+        "strobes": {
+          "domain": "default",
+          "drivers": {
+            "bind": {
+              "references": [
+                "front",
+                "mask",
+                "mask"
+              ],
+              "source": {
+                "column": 29,
+                "end_column": 30,
+                "line": 75
+              },
+              "v": {
+                "column": 22,
+                "end_column": 63,
+                "line": 96
+              }
+            }
+          },
+          "lsb": 0,
+          "msb": 1,
+          "role": "let",
+          "source": {
+            "column": 13,
+            "end_column": 20,
+            "line": 75
+          },
+          "usage": "data",
+          "v": {
+            "column": 16,
+            "end_column": 23,
+            "line": 60,
+            "name": "strobes"
+          }
+        },
+        "valid": {
+          "domain": "default",
+          "lsb": 0,
+          "msb": 0,
+          "role": "input",
+          "source": {
+            "column": 8,
+            "end_column": 13,
+            "line": 5
+          },
+          "usage": "data",
+          "v": {
+            "column": 16,
+            "end_column": 21,
+            "line": 4,
+            "name": "valid"
+          }
+        },
+        "wdata": {
+          "domain": "default",
+          "lsb": 0,
+          "msb": 31,
+          "role": "input",
+          "source": {
+            "column": 54,
+            "end_column": 59,
+            "line": 5
+          },
+          "usage": "data",
+          "v": {
+            "column": 23,
+            "end_column": 28,
+            "line": 7,
+            "name": "wdata"
+          }
+        },
+        "word": {
+          "domain": "default",
+          "drivers": {
+            "bind": {
+              "references": [
+                "front",
+                "payload",
+                "payload"
+              ],
+              "source": {
+                "column": 26,
+                "end_column": 27,
+                "line": 74
+              },
+              "v": {
+                "column": 19,
+                "end_column": 54,
+                "line": 95
+              }
+            }
+          },
+          "lsb": 0,
+          "msb": 15,
+          "role": "let",
+          "source": {
+            "column": 13,
+            "end_column": 17,
+            "line": 74
+          },
+          "usage": "data",
+          "v": {
+            "column": 17,
+            "end_column": 21,
+            "line": 59,
+            "name": "word"
+          }
+        },
+        "wr": {
+          "domain": "default",
+          "lsb": 0,
+          "msb": 0,
+          "role": "input",
+          "source": {
+            "column": 23,
+            "end_column": 25,
+            "line": 5
+          },
+          "usage": "data",
+          "v": {
+            "column": 16,
+            "end_column": 18,
+            "line": 5,
+            "name": "wr"
+          }
+        },
+        "writing": {
+          "domain": "default",
+          "drivers": {
+            "next": {
+              "references": [
+                "launch",
+                "wr",
+                "writing"
+              ],
+              "source": {
+                "column": 31,
+                "end_column": 32,
+                "line": 47
+              },
+              "v": {
+                "column": 24,
+                "end_column": 47,
+                "line": 128
+              }
+            },
+            "reset": {
+              "references": [],
+              "source": {
+                "column": 28,
+                "end_column": 29,
+                "line": 22
+              },
+              "v": {
+                "column": 24,
+                "end_column": 28,
+                "line": 115
+              }
+            }
+          },
+          "lsb": 0,
+          "msb": 0,
+          "role": "reg",
+          "source": {
+            "column": 13,
+            "end_column": 20,
+            "line": 22
+          },
+          "usage": "data",
+          "v": {
+            "column": 9,
+            "end_column": 16,
+            "line": 28,
+            "name": "writing"
+          }
+        }
+      },
+      "source": "hyperbus.xum",
+      "v": {
+        "column": 8,
+        "end_column": 16,
+        "line": 1,
+        "name": "hyperbus"
+      }
+    }
+  },
+  "format": "xumi-rtl-target-map-v1",
+  "options": {
+    "sim_rtl": false,
+    "source_comments": true
+  },
+  "outputs": {
+    "v": {
+      "lines": 138,
+      "sha256": "403289bf6659433fc41ff8bf6af27b1a3a624d52ec610d2850c98e61f6d4babd"
+    }
+  },
+  "paths": {
+    "hyperbus": "hyperbus"
+  },
+  "sources": {
+    "hyperbus.xum": "935ec8f82f5abdf81f08198f29cc48e97d670a7b1ca45cd72cad53c1e8c3ee00"
+  },
+  "target": "v",
+  "timing": {
+    "clock_bindings": [],
+    "clock_relations": "unverified",
+    "clocks": [
+      {
+        "bit": 0,
+        "declared_at": {
+          "column": 8,
+          "end_column": 11,
+          "line": 4
+        },
+        "default_waveform": true,
+        "direction": "input",
+        "fall_ns": "5",
+        "frequency_hz": "100000000",
+        "period_ns": "10",
+        "port": "clk",
+        "rise_ns": "0",
+        "sources": [
+          {
+            "column": 19,
+            "end_column": 20,
+            "file": "hyperbus.xum",
+            "kind": "attribute",
+            "line": 4
+          }
+        ]
+      }
+    ],
+    "exceptions": [],
+    "format": "xumi-timing-v1",
+    "instance": "hyperbus",
+    "io_budgets": [],
+    "level": "L0",
+    "module": "hyperbus",
+    "parameters": {},
+    "requirements": [],
+    "scenario": "default",
+    "source": "hyperbus.xum",
+    "sta": "not_run",
+    "unconstrained_clocks": [],
+    "unconstrained_io": [
+      "rst",
+      "valid",
+      "wr",
+      "addr",
+      "wdata",
+      "enable",
+      "dq_i",
+      "rwds_i",
+      "ready",
+      "done",
+      "error",
+      "rdata",
+      "ck",
+      "ck_n",
+      "cs_n",
+      "reset_n",
+      "dq_oe",
+      "dq_o",
+      "rwds_oe",
+      "rwds_o"
+    ]
+  },
+  "timing_files": [],
+  "top": "hyperbus"
+}
