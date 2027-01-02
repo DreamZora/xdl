@@ -199,12 +199,50 @@ def enable_fields(args):
     return cmd
 
 
+def review(args):
+    cmd = reader(args)
+    root = args.archive/"tdcarry"
+    for tag, name in (("ingress","modes-ingress-analysis-2/data/codes.json"),
+                      ("clock","modes-ingress-analysis-2/data/extra.json"),
+                      ("measure","modes-arc-fields-1/data/measurements.json"),
+                      ("active","modes-arc-fields-1/data/switches.json"),
+                      ("reset","modes-reset-2/data/switches.json"),
+                      ("words","modes-enable-fields-2/data/words.json"),
+                      ("sites","modes-enable-fields-2/data/sites.json"),
+                      ("outside","modes-outside-1/data/cross.json")):
+        mount(cmd, root/name,tag+".json")
+    for module in ("arc_fields","terminals"):
+        mount(cmd, HERE/(module+".py"),module+".py")
+    for group, cases in entries().items():
+        save_report(args.out/(group+".json"), json.dumps(list(cases))+"\n")
+        mount(cmd, args.out/(group+".json"), group+".json")
+        for case, folder in cases.items():
+            for ext in ("pnl","bit"):
+                mount(cmd,args.original/folder/case/"td"/("design."+ext),"history/"+case+"."+ext)
+    return cmd
+
+
+def near_misses(args):
+    cmd = omissions(args)
+    root = args.archive/"tdcarry"
+    for key in ("omissions","pin_controls"):
+        mount(cmd,HERE/(key+".py"),key+".py")
+    for step, name in (("omit","omissions"),("pin","pins")):
+        mount(cmd,root/("modes-"+step+"-plan-1/data")/name,"plans/"+name)
+        mount(cmd,root/("modes-"+step+"-runs-1")/name,"observed/"+name)
+    for key in ("training","test"):
+        for z in ("2","3"):
+            mount(cmd,root/("select-"+key+"-2")/("z"+z+"-0")/"td/design.bit",key+"-"+z+".bit")
+    return cmd
+
+
 def main():
     cli = ArgumentParser(description=__doc__)
     for key in ("archive", "out"):
         cli.add_argument("--"+key, type=Path, required=True)
     actions = dict(probes=probes, census=census, ingress=ingress, arcs=arcs, arc_fields=arc_fields,
-                   storage=storage, omissions=omissions, reset=reset, pins=omissions, enable=enable, enable_fields=enable_fields)
+                   storage=storage, omissions=omissions, reset=reset, pins=omissions, enable=enable, enable_fields=enable_fields,
+                   review=review, near_misses=near_misses)
     cli.add_argument("action", choices=actions)
     args = cli.parse_args()
     args.archive = args.archive.resolve(strict=True)
