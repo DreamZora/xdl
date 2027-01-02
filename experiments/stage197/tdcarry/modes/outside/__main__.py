@@ -117,8 +117,9 @@ def arc_fields(args):
     return cmd
 
 
-def storage(args):
-    cmd = inspector()
+def storage(args, cmd=None):
+    if cmd is None:
+        cmd = inspector()
     table = {}
     for batch in entries().values():
         table.update(batch)
@@ -131,7 +132,8 @@ def storage(args):
         tag = "z"+z
         mount(cmd, args.archive/"tdcarry/select-training-2"/(tag+"-0")/"td/check.pnl", tag+".pnl")
         mount(cmd, args.archive/"tdcarry/select-inputs-2/training"/(tag+"-0.adc"), tag+".adc")
-    mount(cmd, HERE/"probes.py", "probes.py")
+    if args.action == "storage":
+        mount(cmd, HERE/"probes.py", "probes.py")
     return cmd
 
 
@@ -148,7 +150,7 @@ def omissions(args):
 
 def reset(args):
     cmd = reader(args)
-    cmd.extend(storage(args)[len(inspector()):])
+    storage(args,cmd)
     table = {}
     for batch in entries().values():
         table.update(batch)
@@ -178,12 +180,31 @@ def enable(args):
     return cmd
 
 
+def enable_fields(args):
+    cmd = reader(args)
+    for module in ("enable", "storage", "reset", "arc_fields", "terminals"):
+        mount(cmd, HERE/(module+".py"),module+".py")
+    root = args.archive/"tdcarry"
+    for key in ("first","middle"):
+        name = key+"_base"
+        for src, ext in (("check.pnl",".pnl"), ("design.bit",".bit")):
+            mount(cmd, root/"modes-arcs-runs-1/arcs"/name/name/"td"/src, key+ext)
+    mount(cmd, root/"modes-enable-runs-1/enable", "observed")
+    mount(cmd, root/"modes-enable-plan-1/data/enable", "plans")
+    mount(cmd, root/"whole-fields-1/extra.json", "previous.json")
+    for key, path in (("ingress","modes-ingress-analysis-2/data/extra.json"),
+                      ("selection","modes-arc-fields-1/data/switches.json"),
+                      ("pad","modes-reset-2/data/switches.json")):
+        mount(cmd, root/path, key+".json")
+    return cmd
+
+
 def main():
     cli = ArgumentParser(description=__doc__)
     for key in ("archive", "out"):
         cli.add_argument("--"+key, type=Path, required=True)
     actions = dict(probes=probes, census=census, ingress=ingress, arcs=arcs, arc_fields=arc_fields,
-                   storage=storage, omissions=omissions, reset=reset, pins=omissions, enable=enable)
+                   storage=storage, omissions=omissions, reset=reset, pins=omissions, enable=enable, enable_fields=enable_fields)
     cli.add_argument("action", choices=actions)
     args = cli.parse_args()
     args.archive = args.archive.resolve(strict=True)
