@@ -1,0 +1,1 @@
+{"target": "ccgm1a1-fbga324", "revision": "peppercorn-1.15-worst_spd-composite-1", "sites": {"input": 162, "output": 162, "clock": 4, "lut": 20480, "dff": 20480, "ram_hold_2048x10": 32}, "bits": 6166960, "wires": 1825443, "switches": 7003384}
