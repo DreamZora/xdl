@@ -9,9 +9,10 @@ from ....stage133bind.sandbox import libs
 from ...td.reports import require
 from ...tdclock.mesh import inspector
 from ...tdpins.compare import run
-from ..joint import CASES, REVISION, mount
+from ..joint import CASES, mount
 
 HERE = Path(__file__).resolve().parent
+REVISION = "b8f04b7f200c143107c438f57d84cf327f44d7a753a3f26c6f08b3200cfb8757"
 
 
 def main():
@@ -24,10 +25,11 @@ def main():
     out = args.out.resolve()
     require(out.parent == carry and out.name.startswith("connected-"), "private output")
     require(os.sched_getaffinity(0) == {3}, "taskset -c 3")
-    kit = archive/"eg4-53278589939"
+    kit = archive/"eg4-53313691404"
     require((kit/"revision.txt").read_text().strip() == REVISION, "Actions revision")
     os.umask(0o077)
     out.mkdir()
+    save_report(out/"revision.txt", REVISION+"\n")
     data = out/"data"
     data.mkdir()
     reader = inspector()
@@ -39,6 +41,7 @@ def main():
     mount(prep, carry/"join-1/model/expanded/device.toml", "original.toml")
     mount(prep, carry/"tieoffs-model-2/data/device.toml", "ties.toml")
     mount(prep, carry/"union-prepare-2/data/device.toml", "union.toml")
+    mount(prep, carry/"helper-three-1/data/device.toml", "helper.toml")
     mount(prep, carry/"modes-model-1/data/extra.json", "extra.json")
     mount(prep, archive/"tdpads/plan-2/data", "pads")
     made = run([*prep, "--bind", data, "/data", "/usr/bin/python3", "-SB", "/worker.py", "merge"],
@@ -66,7 +69,7 @@ def main():
             require(result.returncode == 0 and json.loads(result.stdout)["implementation"] == "native", name)
     for name in CASES:
         mount(reader, carry/"join-td-1"/name/"td/design.bit", name+".bit")
-        mount(reader, carry/"pinless-produced-1/three"/name/"delivery", "prior/"+name)
+        mount(reader, carry/"helper-candidate-1"/name/"delivery", "prior/"+name)
     mount(reader, out, "out")
     checked = run([*reader, "/usr/bin/python3", "-SB", "/worker.py", "audit"], out/"audit.log")
     require(checked.returncode == 0, "audit")

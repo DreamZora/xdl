@@ -8,7 +8,7 @@ import tomllib
 from frames import Difference, check, parse
 from literal import declaration
 from prepare import PINS, Q
-from whole import CASES, REVISION, bitmap, index, match_bindings, positions, projection, separate
+from whole import CASES, bitmap, index, match_bindings, positions, projection, separate
 
 
 def load(path):
@@ -59,11 +59,32 @@ def reconcile(ties, modes, common):
         raise Difference("accepted wrong trigger")
 
 
+def split_low(graph, original, helper):
+    # Preserve the extra data routes and tie resources of the merged first stage.
+    before = index(original["sites"])["segment0"]
+    first = index(graph["sites"])["segment0"]
+    source = index(helper["sites"])
+    low = source["helper"]
+    short = source["segment0"]
+    check(before["resources"] == short["resources"] + low["resources"], "split resources")
+    check(dict(short["pins"], sum0=low["pins"]["f"]) == before["pins"], "split pins")
+    check(len(low["writes"]) == 16 and
+          sorted(short["writes"] + low["writes"], key=lambda w: w["bit"]) ==
+          sorted(before["writes"], key=lambda w: w["bit"]), "split table")
+    first["pins"].pop("sum0")
+    first["resources"].remove("helper")
+    first["writes"] = [w for w in first["writes"] if w not in low["writes"]]
+    graph["sites"].append(low)
+    for name in ("segment0", "helper"):
+        graph["modes"][name] = helper["modes"][name]
+
+
 def merge():
     original = load("/original.toml")
     pads = load("/pads/device.toml")
     ties = load("/ties.toml")
     union = load("/union.toml")
+    helper = load("/helper.toml")
     rows = original["modes"]["ten"]["nodes"][0]["offsets"]
     existing = positions(original["sites"] + original["switches"]) | set(rows)
     graph = deepcopy(pads)
@@ -81,12 +102,15 @@ def merge():
     check(len(modes) == 13 and sum(map(len, modes.values())) == 75, "mode owners")
     common = groups["modes"] & groups["ties"]
     reconcile(ties, modes, common)
-    groups["modes"] -= common
+    groups["ties"] -= common
+    check(helper["switches"][:count] == original["switches"], "helper base")
+    aux = helper["switches"][count:]
+    groups["low"] = positions(aux)
     sizes = {k:len(v) for k,v in groups.items()}
-    check(sizes == dict(original=2927, reset=238, output=42, ties=386, data=440, modes=57), "group sizes")
+    check(sizes == dict(original=2927, reset=238, output=42, ties=368, data=440, modes=75, low=32), "group sizes")
     separate(groups)
     check(all(edge["name"].startswith("hop_union_") for edge in hops), "data path")
-    graph["switches"].extend(extra + hops)
+    graph["switches"].extend(extra + hops + aux)
     check(original["pools"].items() <= union["pools"].items(), "resource pools")
     graph["pools"] = union["pools"]
     for base, site, shifted in zip(original["sites"], graph["sites"], union["sites"], strict=True):
@@ -96,7 +120,7 @@ def merge():
                 check(site["pins"][pin] == base["pins"][pin], "routing collision")
                 site["pins"][pin] = wire
     for field in "wires", "resources":
-        for model in ties, union:
+        for model in ties, union, helper:
             additions = [x for x in model[field] if x not in original[field]]
             check(set(additions).isdisjoint(graph[field]), "shared declaration")
             graph[field].extend(additions)
@@ -115,18 +139,21 @@ def merge():
                 check(site.get(key) == base.get(key), "site collision")
                 if key == "writes":
                     check(all(w in value for w in base[key]), "removed write")
-                    check(all(w in base[key] or w["bit"] in groups["ties"] for w in value), "owner")
+                    check(all(w in base[key] or w["bit"] in groups["ties"] | common for w in value), "owner")
                 site[key] = value
     graph["sites"] = [s for s in graph["sites"] if s.get("pad") not in Q.values()]
     graph["resources"] = [r for r in graph["resources"] if r not in Q.values()]
     check({s["name"]:s["pad"] for s in graph["sites"] if "pad" in s} == PINS, "pads")
+    split_low(graph, original, helper)
     sites = index(graph["sites"])
+    for site in sites.values():
+        if "writes" in site:
+            site["writes"] = [w for w in site["writes"] if w["bit"] not in common]
     for owner, pairs in modes.items():
         for bit, value in pairs:
             check(value in (0, 1), "mode value")
-            if bit not in common:
-                sites[owner]["writes"].append(dict(bit=bit, value=bool(value)))
-    graph["revision"] = "connected-3"
+            sites[owner]["writes"].append(dict(bit=bit, value=bool(value)))
+    graph["revision"] = "connected-4"
     store("device.toml", declaration(graph))
     for name in ("base", "all", "restore"):
         board = json.loads(Path("/pads", name+".json").read_bytes())
@@ -151,7 +178,7 @@ def actual(root, graph, key):
     layout = read(root, "layout")
     cells = read(root, "circuit")["cells"]
     selected = [graph["sites"][i] for i in layout["sites"]]
-    check(len(cells) == len(selected) == 56, "cell count")
+    check(len(cells) == len(selected) == 57, "cell count")
     drivers, sinks, settings = {}, {}, {}
 
     def set_bits(record):
@@ -194,11 +221,11 @@ def audit():
     graph = load(out/"data/device.toml")
     rows = graph["modes"]["ten"]["nodes"][0]["offsets"]
     scope = positions(graph["sites"] + graph["switches"]) | set(rows)
-    check(len(scope) == 4090, "footprint")
+    check(len(scope) == 4122, "footprint")
     expected = {s["name"] for s in graph["switches"][337:]
                 if not (s["name"].startswith("p23_") and "_1_" in s["name"])}
-    check(len(expected) == 96, "new routes")
-    report = dict(groups=read(out, "inventory"), revision=REVISION, cases={})
+    check(len(expected) == 99, "new routes")
+    report = dict(groups=read(out, "inventory"), revision=(out/"revision.txt").read_text().strip(), cases={})
     for name, (key, _, _, count) in CASES.items():
         root = out/name/"delivery"
         prior = Path("/prior", name)
@@ -210,7 +237,7 @@ def audit():
         mapping = {(s["from"], s["index"]):s["name"] for s in old["switches"]}
         routes = read(prior, "layout")["routes"]
         previous = {mapping[tuple(h)] for path in routes.values() for h in path}
-        check(used == previous | expected, "unexpected path")
+        check(len(previous & expected) == 3 and used == previous | expected, "unexpected path")
         raw = (root/"image.bit").read_bytes()
         native = projection(raw)
         check(native == bitmap(p for p,v in settings.items() if v), "active settings")
