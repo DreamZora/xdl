@@ -137,6 +137,135 @@ writes=[{bit=7,value=false}]
 }
 
 #[test]
+fn raw_image_queries_need_no_design_and_preserve_the_request_order() {
+    let root = directory("image");
+    let device = root.join("part/device.toml");
+    let image = root.join("raw.bit");
+    fs::write(&device, DEVICE).unwrap();
+    let query = |dir: &str| {
+        cli(
+            &root,
+            &[
+                "device", "inspect", dir, "--image", "raw.bit", "--site", "cell", "--bit", "1",
+                "--switch", "a", "--bit", "0", "--bit", "1",
+            ],
+        )
+    };
+    let plain = cli(&root, &["device", "inspect", "part", "--site", "cell"]);
+    assert!(plain.get("image").is_none());
+    assert!(plain["matches"][0].get("values").is_none());
+
+    fs::write(&image, [0x6e]).unwrap();
+    let first = query("part");
+    assert_eq!(
+        first["image"],
+        json!({"bytes":1,"packets":1,"skipped":0,"trimmed_bytes":0})
+    );
+    let rows = &first["matches"];
+    assert_eq!(rows[0]["values"], json!([false, true, true, false]));
+    assert_eq!(rows[0]["compatible"], true);
+    assert_eq!(rows[1]["owners"][0]["parameter"], 1);
+    assert_eq!(rows[1]["value"], true);
+    assert_eq!(rows[1]["sent"], true);
+    assert_eq!(rows[2]["compatible"], true);
+    assert_eq!(rows[3]["default"], true);
+    assert_eq!(rows[3]["value"], false);
+    assert_eq!(rows[4], rows[1]);
+
+    cli(&root, &["device", "compile", "part", "--out", "packed"]);
+    fs::remove_file(device).unwrap();
+    fs::write(&image, [0x4e]).unwrap();
+    assert_eq!(
+        query("packed")["matches"][0]["values"],
+        json!([false, true, false, false])
+    );
+    fs::write(&image, [0x66]).unwrap();
+    assert_eq!(query("packed")["matches"][2]["compatible"], false);
+
+    let args = ["device", "inspect", "packed", "--image", "raw.bit"];
+    for malformed in [&[][..], &[0x6eu8, 0]] {
+        fs::write(&image, malformed).unwrap();
+        reject(&root, &args, "E_DEVICE_INSPECT: raw.bit");
+    }
+    fs::write(&image, [0x6e]).unwrap();
+    let restored = cli(&root, &args);
+    assert_eq!(restored["image"], first["image"]);
+    assert_eq!(restored["matches"], json!([]));
+    assert_eq!(restored["modes"]["lookup"]["role"], "logic");
+    for (flag, value, reason) in [
+        ("--image", "raw.bit", "unexpected --image"),
+        ("--site", "absent", "unknown site"),
+        ("--bit", "8", "bit 8 outside"),
+    ] {
+        reject(&root, &[args.as_slice(), &[flag, value]].concat(), reason);
+    }
+    assert_eq!(query("packed")["matches"], *rows);
+    fs::remove_dir_all(root).unwrap();
+}
+
+#[test]
+fn trimmed_zero_is_distinct_from_a_transmitted_zero() {
+    let root = directory("trimmed");
+    let device = DEVICE
+        .replace("bits = 8", "bits = 16")
+        .replace("source = [0, 1]", "source = [0, 2], length=1, trim=true");
+    fs::write(
+        root.join("part/device.toml"),
+        format!("zero_reset = \"cleared by the fixture\"\n{device}"),
+    )
+    .unwrap();
+    // One-byte length, one transmitted byte, one trailing zero trimmed.
+    fs::write(root.join("raw.bit"), [1, 0x6e]).unwrap();
+    let report = cli(
+        &root,
+        &[
+            "device", "inspect", "part", "--image", "raw.bit", "--bit", "7", "--bit", "8",
+        ],
+    );
+    assert_eq!(report["image"]["trimmed_bytes"], 1);
+    let bits = &report["matches"];
+    assert_eq!(bits[0]["value"], false);
+    assert_eq!(bits[0]["sent"], true);
+    assert_eq!(bits[1]["value"], false);
+    assert_eq!(bits[1]["sent"], false);
+    fs::remove_dir_all(root).unwrap();
+}
+
+#[test]
+fn compact_image_has_complementary_fields_and_inactive_modes() {
+    let root = directory("compact-image");
+    // No switches. Row 0 is duplicated at bits 0 and 1 with opposite polarities;
+    // row 1 uses negative polarity. The site's separate enable is bit 7.
+    let metadata = json!({
+        "schema":1,"part":"compact","package":"demo","revision":"v1",
+        "wires":3,"bits":8,"ones":[],"lut_inputs":2,
+        "switches_sha256":"e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "recipe":{"order":"lsb","crc":"x25","frames":[{"source":[0,1]}]},
+        "sites":[{"name":"cell","kind":"lut","x":0,"y":0,"resources":[1],
+                  "pins":{"I0":0,"I1":1,"O":2},"writes":[15],"params":[[1,2],[4],[7],[9]]}]
+    });
+    fs::write(root.join("part/device.json"), metadata.to_string()).unwrap();
+    fs::write(root.join("part/switches.bin"), []).unwrap();
+    for (byte, compatible, row_zero) in [
+        (0x95, true, Some(true)),
+        (0x17, false, None),
+        (0x16, false, Some(false)),
+    ] {
+        fs::write(root.join("raw.bit"), [byte]).unwrap();
+        let result = cli(
+            &root,
+            &[
+                "device", "inspect", "part", "--image", "raw.bit", "--site", "cell",
+            ],
+        );
+        let site = &result["matches"][0];
+        assert_eq!(site["compatible"], compatible);
+        assert_eq!(site["values"], json!([row_zero, false, false, true]));
+    }
+    fs::remove_dir_all(root).unwrap();
+}
+
+#[test]
 fn saved_reports_distinguish_hard_failures_from_a_runner_up_or_witness() {
     let root = directory("reports");
     let input = Path::new("experiments/stage185/hardware/lanes");

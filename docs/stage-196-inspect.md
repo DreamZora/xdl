@@ -1,6 +1,6 @@
 # 第 196 阶段 · 从配置位查到站点，从报告查到选择原因
 
-`xumi device inspect` 有两种输入。手里有[器件目录](stage-184-device.md)，可以查哪个参数、开关或站点会写某一位。手里只有已保存的[实现报告](stage-185-hardware.md)，可以查实际选用的方案、次选和淘汰原因。两种查询都只向标准输出写一份 JSON。
+`xumi device inspect` 用[器件目录](stage-184-device.md)查配置位的可能来源，加 `--image FILE` 读回实际位值。只想知道选了哪种方案、次选为何落败，可直接查[实现报告](stage-185-hardware.md)。命令只向标准输出写一份 JSON。
 
 ## 器件作者：哪个端口对应这位配置？
 
@@ -17,6 +17,33 @@ xumi device inspect "$d" --site cell --bit 1 --switch a --bit 4
 4. 开关 a 导通要求位 4 为 1。站点固定写入、参数和开关都可能指向同一位；组写入还会列出 `group`、`triggers` 与 `member`。`default` 是初值，`owners` 列出潜在用途，不说明哪几项在某次实现中同时生效。
 
 源目录和编制包的行号都对应原始 `device.toml`。紧凑的 `device.json` 加 `switches.bin` 只有站点名、线号和开关序号；按位查开关用 `from_id/index` 回到该图，不能用 `--switch` 猜名字。未知对象和越界位号会使整条命令失败。查询仍要检查完整数据；例如，哪怕只查一个开关，缺一行必要的表偏移也会报错。
+
+## 只有镜像和器件目录，如何读出真值？
+
+把 `--image` 放在目录后、各查询项前。用下面的[单字节样例](stage-184-device.md#从一个字节核对接线)模拟收到的两个文件，不需要原工程、布局或报告：
+
+```sh
+d=experiments/stage184/description
+work=$(mktemp -d)
+printf '\156' > "$work/xor.bit"      # 0x6e
+printf '\116' > "$work/and-not.bit"  # 0x4e
+for file in "$work"/*.bit; do
+    xumi device inspect "$d" --image "$file" --site cell --bit 2 --switch a
+done
+```
+
+| 文件 | `cell.values`（逻辑行 0～3） | 配置位 2 的 `value` | 开关 a 的 `compatible` |
+| --- | --- | --- | --- |
+| `xor.bit` | `[false,true,true,false]` | `true` | `true` |
+| `and-not.bit` | `[false,true,false,false]` | `false` | `true` |
+
+按 `matches` 的请求顺序查看结果。位 2 对应输入 `a=0,b=1`：异或改成 `a & !b`，只有这一行从 1 变为 0。即使只查一位，也会检查**完整镜像**。省略查询项可只查器件摘要和 `image`：文件字节数 `bytes`、传输包数 `packets`、跳过的包数 `skipped` 及裁去的尾零字节数 `trimmed_bytes`。
+
+- **位**：`value` 是读回值，`sent` 表示该位是否由镜像显式传输。省去的零和实际发送的零都有 `value=false`，只有前者 `sent=false`。`default` 仍是器件初值。例如 `xor.bit` 的位 0 初值为 1，镜像写入了 0。
+- **站点**：`values` 按参数编号解读，已经处理物理行序和反相。同一参数有多份物理写入且指向不同逻辑值时，该项为 `null`。未用模式也可能读出完整参数。
+- **站点或开关**：`compatible` 仅说明固定写入要求是否全部满足。没有固定写入时也为真，不能据此认定已选中。器件格式若不含型号标识，读回成功也不能独立确认型号。
+
+连续使用同一 `when` 的包成组判断，包边界须由固定格式或长度字段确定。格式有歧义、超出搜索预算或[帧检查失败](../experiments/stage196/inspect/image.md)会报 `E_DEVICE_INSPECT`，不输出部分结果。先核对原包修订、长度和文件内容。读回依据所给的编码规则，不能代替独立的电路行为回放。
 
 ## 工程作者：为什么没选占用最少的方案？
 

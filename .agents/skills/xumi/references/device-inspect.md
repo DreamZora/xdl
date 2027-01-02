@@ -16,6 +16,18 @@ xumi device inspect experiments/stage184/description --site cell --bit 1 --switc
 
 如果所有候选都被淘汰，把以 `E_IMPLEMENT: no eligible candidate: …` 结尾的标准错误保存为 `failure.log`，执行 `xumi device inspect --report failure.log`。用 `mapping_failures` 查未能布通的映射，`search_conflicts` 查局部尝试，`rejections` 查形成候选后的硬失败。`witness` 只能用于诊断。解释报告不代替独立镜像回读或时序签核。
 
+## 从镜像读回真值
+
+只有器件目录和二进制镜像时，先检查实际位值。以下样例只用一个字节，`--image` 放在目录后：
+
+```sh
+work=$(mktemp -d)
+printf '\156' > "$work/xor.bit"
+xumi device inspect experiments/stage184/description --image "$work/xor.bit" --site cell --bit 0 --switch a
+```
+
+`matches[0].values` 应为 `[false,true,true,false]`，已按逻辑行序处理反相。若某参数的多个字段解出不同值，该项为 `null`。位 0 的 `default=true`，但 `value=false`、`sent=true`，即显式写零。开关 a 的 `compatible=true` 只表示符合固定写入要求，不证明实际选路。若镜像无法唯一读回，核对[帧格式与原器件修订](../../../../docs/stage-196-inspect.md#只有镜像和器件目录如何读出真值)，不要按默认值猜。
+
 ## 换档后哪一处动了？
 
 有同一设备、同一顶层的两份完整原生交付时，直接比较目录，无需原工程：
