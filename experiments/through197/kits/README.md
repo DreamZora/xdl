@@ -243,3 +243,9 @@ bash experiments/through197/kits/images.sh gatemate
 | 恢复原图 | 直达 | 3 | `63 80` |
 
 镜像高位先发，地址 0～3 为异或真值；4、5 分别启用中继两段，6 启用直达，7、8 接通 b 和输出。所有开关均显式写 1，未用时保持 0；反相直达未选时不导通。131,074 字节的其余部分必须全零。先从字节独立核对四行和驱动，再对照实际布局与每条网的开关，撤回后对照完整交付件。
+
+## 放置恢复后仍需检查捷径
+
+[最终双构建 53259123605](https://github.com/DreamZora/xumi/actions/runs/53259123605) · [修订 `2eb75652`](evidence/53259123605/revision.txt) · [PIR 及实物回归 53259120566](https://github.com/DreamZora/xumi/actions/runs/53259120566)。[两套结果](evidence/53259123605/physical/features/repair.json)中，直达使用 3 条开关，前缀 `63 80`。降低可用容量或反转单条边则改用 4 条开关，前缀 `6d 80`。两路皆断时拒绝，恢复后原件逐字节相同。另复核[同一 EG4 图](../../../docs/stage-194-eg4-routing.md#同一张图不预选路线为什么同块直达也要-111-跳)和[九档中的过慢捷径](../../../tests/fabric_site_order.rs)。
+
+每套均核对 30 份 [iCE40](evidence/53259123605/physical/ice40/paired.json)、18 份 [GateMate](evidence/53259123605/physical/gatemate/paired.json) 无板回放，技能的八组样例在[普通版](evidence/53259123605/skill-default.log)、[静态 ORC 版](evidence/53259123605/skill-static-orc.log)全部通过。详见[同一批原生交付](evidence/53259123605/physical.tar.xz)。
