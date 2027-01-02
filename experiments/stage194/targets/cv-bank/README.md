@@ -24,3 +24,12 @@ xumi device inspect "$out/pack" --image "$out/logic/image.bit" --bit 10626808 --
 - `crossing` 分别从两个 RCLK 出发，此时 TCLK 与来源同相，另有两条相反方向的跨区组合通路。
 
 同一 SCLK 入口不能重复充作两种物理驱动。这里把原跨区题的两个 RCLK → SCLK 入口表示为反相开关，另外四个表示为固定反相逻辑。不要把原来[专用时钟观察窗](../cv-select/README.md)的绑定照搬给本包。未使用的选择器按观察模式的默认码写入，其余未观察位置留零，不代表上电状态。
+
+独立端使用与[原观察窗](../README.md#单独编制-cyclone-v-时钟子图)相同的隔离环境和锁定资料。手动 `validation=pir` 中运行：
+
+```sh
+python3 -B -m experiments.stage194.targets.cv_bank target/release/xumi "$out/audit"
+cat "$out/audit/report.json"
+```
+
+查看 `changes.clock` 与 `changes.branch`，二者应为相同的四个物理位。`tags` 只检验顺序，不用于正式样本。三种设计的 `restore-*` 需分别与 `base-*` 的逻辑、布局和镜像逐字节相同。
