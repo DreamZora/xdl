@@ -20,7 +20,7 @@ def main():
         cli.add_argument("--"+name, type=Path, required=True)
     steps = cli.add_subparsers(dest="action", required=True)
     for name, options in (("controls", ()), ("training", ("samples",)), ("prepare", ("training",)),
-                          ("references", ("production",)), ("audit", ("samples","training","production","prior"))):
+                          ("references", ("production",)), ("audit", ("samples","training","production","prior","old"))):
         sub = steps.add_parser(name)
         for option in options:
             sub.add_argument("--"+option, type=Path, required=True)
@@ -50,7 +50,7 @@ def main():
         mount(args.samples, "samples")
         mount(archive/"tdgraph/b919edc3/td/x0y0_x40y71_dr_object.dmp", "graph")
     if action in ("training","prepare","audit"):
-        mount(archive/"tdcarry/reset-plan-1/data", "before")
+        mount(archive/"tdcarry/reset-plan-2/data", "before")
     if action=="training":
         mount(archive/"tdroutes/grid-own-99b982b4/model/inferred.json", "profiles.json")
     if action in ("prepare","audit"):
@@ -63,6 +63,8 @@ def main():
     if action=="audit":
         mount(args.production, "native")
         mount(args.prior, "prior")
+        mount(args.old, "old")
+        mount(archive/"tdcarry/reset-plan-1/data/device.toml", "earlier.toml")
         mount(HERE.parent/"tdclock/fanout_check.py","fanout.py")
         mount(HERE/"read_paths.py","read_paths.py")
     folder = out/("data" if action=="prepare" else "samples")

@@ -46,7 +46,7 @@ def graph():
     original = set(table["modes"]["ten"]["nodes"][0]["offsets"])
     original.update(w["bit"] for s in table["sites"]+table["switches"] for w in s.get("writes", []))
     added = set().union(*codes.values())
-    check(len(original) == 3139 and len(added) == 42 and original.isdisjoint(added), "new field collision")
+    check(len(original) == 3165 and len(added) == 42 and original.isdisjoint(added), "new field collision")
     for src, dst in zip(TRUNK, TRUNK[1:]):
         check(sum((s["from"],s["to"]) == (src,dst) for s in table["switches"]) == 1, "missing reset")
     pad, = [s for s in table["sites"] if s["name"] == "P23"]
