@@ -39,6 +39,8 @@ def worker(args):
             mount(cmd, args.targeted, "targeted.json")
     if args.action == "verify":
         save_report(args.out/"cases.json", json.dumps(CASES)+"\n")
+        if args.compare_prior:
+            mount(cmd, args.compare_prior, "earlier_union")
         for path, target in ((HERE/"check.py", "union_check.py"),
                              (CARRY/"edit.py", "edit.py"), (args.out/"cases.json", "cases.json"),
                              (args.production, "production"), (p/"join-td-1", "vendor"),
@@ -108,6 +110,7 @@ def main():
             step.add_argument("--"+flag, type=Path, required=flag in ("edge", "aliases"))
         if name == "verify":
             step.add_argument("--production", type=Path, required=True)
+            step.add_argument("--compare-prior", type=Path, help="first 88-pin native transfers")
     subs.add_parser("produce").add_argument("--prepared", type=Path, required=True)
     args = cli.parse_args()
     args.archive = args.archive.resolve(strict=True)

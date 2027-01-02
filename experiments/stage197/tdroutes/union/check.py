@@ -129,6 +129,32 @@ def faults(folder, receipt, pairs, plan, links, receivers):
     return errors
 
 
+def extra_bit(name, folder, table, active, raw, decode):
+    """Pin down the one newly observed bit; the earlier result must fail the new decoder."""
+    from fanout import flip
+    earlier = Path("/earlier_union", name, "delivery")
+    before = json.loads((earlier/"report.json").read_bytes())["device_bindings"]
+    original = (earlier/"image.bit").read_bytes()
+    check(positions(before) == positions(table) and
+          json.loads((earlier/"layout.json").read_bytes()) == json.loads((folder/"layout.json").read_bytes()),
+          "moved endpoint or route")
+    old = arcs(before)
+    new = arcs(table)
+    check(old.keys() == new.keys() and len(old) == 239, "different destinations")
+    missing = []
+    for dst, drivers in old.items():
+        check(drivers.keys() == new[dst].keys(), "different physical drivers")
+        for src, bits in drivers.items():
+            word = new[dst][src]
+            check(bits.items() <= word.items(), "previous code changed")
+            missing.extend(word.keys() - bits.keys())
+    p, = missing
+    check(active.get(p) == 1 and changes(frames(raw), frames(original)) == {p}, "extra bit")
+    reject("unrecognized or duplicate selector", decode, frames(original))
+    reject("unrecognized or duplicate selector", decode, flip(raw, p))
+    return p
+
+
 def verify(report, plan, profiles, locate, decode):
     """Use the union decoder (including its trained profiles) on both independent inputs."""
     production = Path("/production")
@@ -187,6 +213,7 @@ def verify(report, plan, profiles, locate, decode):
                                      receivers=len(plan["paths"]), steps=len(links), route_bits=len(data),
                                      states=2*feedback.STATES)
 
+    extension = []
     for name, (raw, links, chain, init, terminal) in recovered.items():
         folder = production/name/"delivery"
         pairs, transfer, receipt = logic.read(folder)
@@ -195,10 +222,16 @@ def verify(report, plan, profiles, locate, decode):
               "native package coverage")
         nets = routes.actual(folder, receipt, pairs, plan, links)
         logic.full(pairs, chain, init, terminal)
+        if Path("/earlier_union").exists():
+            extension.append(extra_bit(name, folder, table, values, raw, decode))
         if name == "base":
             identity = receipt["data_sha256"]
             report["assignment_faults"] = faults(folder, receipt, pairs, plan, links, receivers)
             check(routes.actual(folder, receipt, pairs, plan, links) == nets, "assignment restoration")
         check(receipt["data_sha256"] == identity, "package changed")
         report["cases"][name].update(mapping=receipt["mapping"], nets=nets, circuit_states=2*feedback.STATES)
+    if extension:
+        check(len(extension) == len(CASES) and len(set(extension)) == 1, "inconsistent new bit")
+        report["extension"] = dict(added=1, retained=len(points)-1, layouts_unchanged=len(extension),
+                                   earlier_rejected=len(extension), corrupt_rejected=len(extension))
     report["restored"] = True
