@@ -1,0 +1,76 @@
+{
+  "run": 53319933140,
+  "revision": "64575bfa923686d36ff9208bf513f73a3c89a1a4a75d59d095be433636910896",
+  "baseline": "b8f04b7f200c143107c438f57d84cf327f44d7a753a3f26c6f08b3200cfb8757",
+  "inputs": "4b2d7deda360d062b3fada65614d0b22797e47a923d65a0c4100c41ccb2f855b",
+  "connected": "eb1ccbaa2dc3b9d730458208fb257503dabde522f2772e4c7eb12eda5d263055",
+  "python": "3.14.4",
+  "frames": 1259,
+  "pins": {
+    "clk": "34",
+    "key_n": "50",
+    "led": "23"
+  },
+  "timing": "not_verified",
+  "board": "not_run",
+  "packages": {
+    "complete": {
+      "switches": 304,
+      "absolute": 4405,
+      "written": 4397,
+      "inactive": 8,
+      "missing": 0,
+      "extra": 0,
+      "faults": {
+        "inverted_ci": "carry source",
+        "origin": "pad origin",
+        "lost_ce": "pad enable",
+        "clock": "different CLK",
+        "crc_valid_bit": "wrong field value"
+      },
+      "matched_record_bytes": 624470,
+      "ones": 1180,
+      "unmodeled_zeroes": 4910731,
+      "corruptions": [
+        "unowned set bit",
+        "wrong field value",
+        "wrong field value",
+        "wrong field value",
+        "wrong field value"
+      ],
+      "cases": {
+        "original": {
+          "status": "verified",
+          "mapping": "word-match-adder-ci-4-guarded-fixed-output-shadow",
+          "shadow": true,
+          "cells": 57,
+          "registers": 27,
+          "states": 16777216,
+          "wrong": 0,
+          "changed": 0,
+          "matched_record_bytes": 624470
+        },
+        "wrong_port": {
+          "status": "rejected",
+          "code": 1,
+          "reason": "missing pad",
+          "clean": true
+        },
+        "restored": {
+          "status": "verified",
+          "mapping": "word-match-adder-ci-4-guarded-fixed-output-shadow",
+          "shadow": true,
+          "cells": 57,
+          "registers": 27,
+          "states": 16777216,
+          "wrong": 0,
+          "changed": 0,
+          "matched_record_bytes": 624470
+        }
+      },
+      "verified": 1,
+      "restored": true
+    }
+  },
+  "passed": true
+}
