@@ -85,6 +85,11 @@ def worker(args):
         mount(cmd,HERE/"integrate.py","integrate.py")
         if args.modes:
             mount(cmd,args.modes,"site-controls.json")
+        if args.functions or args.registers:
+            require(args.functions and args.registers and args.modes, "site and route controls required")
+            mount(cmd,HERE/"sites.py","serial_sites.py")
+            mount(cmd,args.functions,"functions.json")
+            mount(cmd,args.registers,"registers.json")
         for i,path in enumerate(args.extras):
             mount(cmd,path,"extras/"+str(i)+".json")
     if args.review:
@@ -176,6 +181,8 @@ def main():
         step.add_argument("--aliases", action="store_true")
         step.add_argument("--extra",type=Path,action="append",dest="extras")
         step.add_argument("--modes",type=Path)
+        step.add_argument("--functions",type=Path)
+        step.add_argument("--registers",type=Path)
     args = cli.parse_args()
     args.archive = args.archive.resolve(strict=True)
     args.out = args.out.resolve()

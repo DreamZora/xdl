@@ -228,8 +228,10 @@ def prepare(plan):
             record["modes"]["ground"] = dict(role="fixed", inputs=[], output="p", truth="0")
             site["mode"] = "ground"
             del site["pad"]
-        if key in plan.get("pads",{}):
-            site["writes"] = [dict(bit=p,value=bool(v)) for p,v in plan["pads"][key].items()]
+        writes = [dict(bit=p,value=bool(v)) for owner in ("pads","sites")
+                  for p,v in plan.get(owner,{}).get(key,{}).items()]
+        if writes:
+            site["writes"] = writes
         record["sites"].append(site)
     excluded = omitted(plan)
     for i,dst in enumerate(sorted(plan["active"])):
