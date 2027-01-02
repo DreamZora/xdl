@@ -19,8 +19,7 @@ def derive():
     profiles = defaultdict(lambda: defaultdict(dict))
     for name, delta, roles in json.loads(Path("/inferred.json").read_bytes()):
         for (dx, dy, label), value in roles:
-            if (dx,dy) == (0,0):
-                profiles[name][label][delta] = value
+            profiles[name][dx,dy,label][delta] = value
     requested = set()
     for start, end, spans in chain.WINDOWS.values():
         requested.add(start+"_f0")
@@ -46,8 +45,8 @@ def paths(start, end, spans, locate, profiles, rows):
             check(a+"_"+src not in rows[b+"_"+dst], "reverse exists")
             label = src.replace("beg","end") if a != b else src
             choices = profiles[dst]
-            check(label in choices, "unseen alias")
-            writes = choices[label]
+            check((0,0,label) in choices, "unseen alias")
+            writes = choices[0,0,label]
             check(writes and sum(candidate == writes for candidate in choices.values()) == 1,
                   "ambiguous driver")
             base = locate(b+"z0")[0]
@@ -178,6 +177,86 @@ def observed(data, fields):
           sum(pins.at(data, pos) for pos in fields), "unrelated write")
 
 
+def check_netlist(text, first, second, local):
+    check(text.count("EG_PHY_MSLICE #(") == 2 and text.count("EG_PHY_PAD #(") == 8, "physical cells")
+    for instance, ports, output, word in [
+        ("producer","abcd","h", first),
+        ("consumer","ehfg" if local else "hefg","y_dup_1", second)
+    ]:
+        cell, = [s.split(");", 1)[0] for s in text.split("EG_PHY_MSLICE #(")[1:]
+                 if "\n    "+instance+" (" in s.split(");", 1)[0]]
+        check(f".INIT_LUT0(16'b{word:016b})" in cell and ".INIT_LUT1(16'b0000000000000000)" in cell,
+              "initial values")
+        for pin, driver in zip("abcd", ports, strict=True):
+            net = driver if driver == "h" else driver+"_dup_1"
+            check(f".{pin}({{1'b0,{net}}})" in cell, "netlist pin")
+        check(re.search(r"\.f\(\{open_n\d+," + output + r"\}\)", cell), "netlist output")
+    for pin in "abcdefg":
+        check(f".ipad({pin}),\n    .di({pin}_dup_1)" in text, "pad input")
+    check(re.search(r"\.do\(\{(?:open_n\d+,){3}y_dup_1\}\),\s*\.opad\(y\)", text), "pad output")
+
+
+def vendor(root, label, route, words):
+    check(json.loads((root/"sample.json").read_bytes())["steps"][0]["exit_code"] == 0, "TD exit")
+    start, end, _ = chain.WINDOWS[label]
+    local = start == end
+    pin = "b" if local else "a"
+    log = (root/"td.log").read_text(errors="replace")
+    check("Build number = 6.2.3.218141" in log and not re.search("error:|warning:", log, re.I), "tool")
+    check("import_device eagle_s20.db -package EG4S20NG88 -speed NA" in log and
+          "set_param flow thread 1" in log and "set_param place seed 1" in log, "options")
+    check("2 mslices, 0 lslices, 8 pads, 0 brams, 0 dsps" in log, "resources")
+    count, = re.findall(r"Init pips completely, net num: 10, pip num: (\d+)", log)
+    drc = log.split('start command "report_route_status -drc -file status.rpt"')[1]
+    check(all("End Stage "+str(i)+" | Run " in drc for i in range(6,11)), "route checks")
+    td = root/"td"
+    for stage in ("gate","route"):
+        check_netlist((td/(stage+".v")).read_text(), *words, local)
+    area = (td/"route.area").read_text()
+    pad_map = re.findall(r"^\s*(\w+)\s+(INPUT|OUTPUT)\s+P(\d+)\s+LVCMOS33\s", area, re.M)
+    check(sorted(pad_map) == [(p,"OUTPUT" if p=="y" else "INPUT",n) for p,n in chain.PINS.items()],
+          "pin mapping")
+    check(re.search(r"^#reg\s+0\s", area, re.M), "unexpected state")
+    text = (td/"design.pnl").read_text()
+    head, *blocks = text.split("\n\tnet ")
+    for i, (instance, tile) in enumerate((("producer", start), ("consumer", end))):
+        cell = head.split("\n\tinstance "+instance+"\n")[1].split("\n\t}")[0]
+        check(f"location {tile}_{i};" in cell and "model mslice;" in cell and "MODE:LOGIC" in cell
+              and "ALUTYPE=NONE" in cell and "MSFXMUX:OFF" in cell
+              and f"INIT_LUT0=16'b{words[i]:016b}" in cell and "INIT_LUT1=16'b0000000000000000" in cell,
+              "placed table")
+    nets = {}
+    for block in blocks:
+        name = block.splitlines()[0].strip()
+        entries = block.split("\n\t\troute\n\t\t{\n")[1].split("\n\t\t}")[0].splitlines()
+        check(name not in nets and entries, "net declaration")
+        nets[name] = [tuple(s.strip().removesuffix(";").split(",")) for s in entries]
+    check(sum(map(len, nets.values())) == int(count)+26 and len(nets) == 10, "all ten nets")
+    for i, (tile, ports) in enumerate(((start,"abcd"), (end, "ehfg" if local else "hefg"))):
+        at = f"{tile}.slice[{i}]."
+        for p, driver in zip("abcd",ports,strict=True):
+            net = driver if driver == "h" else driver+"_dup_1"
+            check(nets[net][-1] == (f"{tile}.{p}{2*i}", at+p+"[0]"), "terminal")
+            check((f"{tile}.gnd", f"{tile}.{p}{2*i+1}") in nets["_al_n0"] and
+                  (f"{tile}.{p}{2*i+1}", at+p+"[1]") in nets["_al_n0"], "unused input")
+    check(nets["y_dup_1"][0] == (end+".slice[1].f[0]", end+".f2"), "output net")
+    expected = [(start+".slice[0].f[0]", start+".f0")]
+    for src, dst, _ in route:
+        tile, name = dst.split("_")
+        source = src.split("_")[1].replace("beg","end")
+        expected.append((tile+"."+source, tile+"."+name))
+    expected.append((end+"."+pin+"2", end+".slice[1]."+pin+"[0]"))
+    check(nets["h"] == expected, "different TD interconnect")
+    sdf = (td/"route.sdf").read_text()
+    check("(TIMESCALE 1ps)" in sdf, "SDF time unit")
+    arc, = re.findall(r"\(INTERCONNECT producer/f\[0\] consumer/"+pin+r"\[0\] \((\d+:\d+:\d+)\)\)", sdf)
+    bridges = re.findall(r"feedthroughs\s*\{([^}]+)\}", text)
+    data = pins.payload((td/"design.bit").read_bytes())
+    stripped = re.sub(r"INIT_LUT0=16'b[01]{16}","INIT_LUT0", head[head.index("Pnl Version:"):])
+    return data, (stripped, nets, bridges, arc), dict(td_pips=int(count), outside_bridges=len(bridges),
+                                                        interconnect_ps=arc)
+
+
 def compare(label, tables, routes):
     root = Path("/runs")/label
     local = label == "local"
@@ -214,6 +293,17 @@ def compare(label, tables, routes):
             check(raw == baseline[1], "rollback")
         result["cases"][case] = dict(path=active, selectors=len(fields)-32, hops=len(route),
                                       changed=len(delta), vectors=128)
+        if Path("/vendor").exists():
+            image, identity, details = vendor(Path("/vendor")/label/case,label,route,logic(first,second,local))
+            if case == "base":
+                reference_data, reference_wiring = image, identity
+            check(reference_wiring == identity, "other changes")
+            errors = pins.changes(image,data) & fields
+            wrong = pins.changes(image,reference_data) ^ delta
+            if not errors:
+                check(verify(image) == active, "vendor path")
+            result["cases"][case].update(details, wrong=len(errors), delta_errors=len(wrong),
+                                         matched=not (errors or wrong))
     return result
 
 
@@ -234,6 +324,10 @@ def main():
         else:
             report[label] = compare(label, tables, routes)
     print(json.dumps(report, indent=2))
+    if Path("/vendor").exists() and not all(
+        row["matched"] for trial in report.values() for row in trial["cases"].values()
+    ):
+        raise SystemExit(1)
 
 
 if __name__ == "__main__":

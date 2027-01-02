@@ -71,17 +71,13 @@ def prepare(args):
     elif args.step == "compare":
         reader.extend(["--ro-bind", args.native.resolve()/"runs", "/runs",
                        "--ro-bind", args.vendor.resolve(), "/vendor"])
-        if args.reencoded:
-            reader.extend(["--ro-bind", args.reencoded.resolve(), "/reencoded"])
-        else:
-            (args.out/"sources").mkdir()
-            reader.extend(["--bind", args.out/"sources", "/export"])
     else:
         reader.extend(["--ro-bind", args.native.resolve()/"runs", "/runs"])
     result = run([*reader, "/usr/bin/python3", "-SB", "/audit_chain.py"], args.out/"check.log")
+    if result.stdout:
+        save_report(args.out/"report.json", result.stdout)
     if result.returncode:
         raise ValueError("see private cascade check.log")
-    save_report(args.out/"report.json", result.stdout)
     if args.step == "prepare":
         produce(args, model)
 
@@ -129,7 +125,6 @@ def main():
             task.add_argument("--"+name, required=True, type=Path)
         if step == "compare":
             task.add_argument("--vendor", required=True, type=Path)
-            task.add_argument("--reencoded", type=Path)
     task = steps.add_parser("td")
     for name in ("td-root","license-dir","out"):
         task.add_argument("--"+name, type=Path, required=True)
