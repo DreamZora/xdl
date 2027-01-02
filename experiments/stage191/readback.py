@@ -77,8 +77,43 @@ def single(exe):
     return dict(first=first, edited=edited, rejected=["empty", "extra"], restored_from_package=True)
 
 
+def conditional(exe):
+    """Generate sparse coordinate/data pairs from wire rules, not the encoder."""
+    def packet(command, payload):
+        header = bytes([command, len(payload)])
+        body = header + crc_hqx(header, 0xffff).to_bytes(2, "big") + payload
+        return bytes([(len(body) + 2) * 8]) + body + crc_hqx(body, 0xffff).to_bytes(2, "big")
+
+    frames = []
+    image = bytearray()
+    for i in range(4096):
+        shared = f"when=[{16*i},16],reset=true,length=1,header_checksum=true,checksum=true"
+        frames.extend([f"{{{shared},prefix=[41],data=[{i//256},{i%256}]}}",
+                       f"{{{shared},prefix=[42],source=[{16*i},2],trim=true}}"])
+        if i % 2 == 0:
+            image += packet(41, i.to_bytes(2, "big")) + packet(42, b"\xa0")
+    template = (HERE.parent/"stage184/description/device.toml").read_text()
+    device = template.replace("bits = 8", 'bits = 65536\nzero_reset = "test memory reset to zero"')
+    device = device.replace("frames = [{source = [0, 1]}]", "block_length = 1\nframes = [\n"
+                            + ",\n".join(frames) + "\n]")
+    points = {i*16 + bit: (i % 2 == 0 and bit in (0, 2), i % 2 == 0 and bit < 8)
+              for i in (0, 1, 254, 255, 256, 4094, 4095) for bit in (0, 1, 2, 7, 8, 15)}
+    with TemporaryDirectory() as tmp:
+        path = Path(tmp)/"device.toml"
+        path.write_text(device)
+        expected = dict(bytes=34816, packets=4096, skipped=4096, trimmed_bytes=2048)
+        observed = bits(exe, path, image, points)
+        check(observed == expected, observed)
+        broken = {"crc": flip(image, -1), "duplicate": image[:17] + image,
+                  "partial_group": image[:-8]}
+        for invalid in broken.values():
+            inspect(exe, path, invalid, "--bit", "0", reject=True)
+        check(bits(exe, path, image, points) == expected, "conditional recovery")
+    return dict(image=observed, checked=len(points), rejected=list(broken), restored=True)
+
+
 def exercise(exe, products):
-    result = {"single": single(exe)}
+    result = {"single": single(exe), "conditional": conditional(exe)}
 
     def read(case):
         return (products/case/"image.bit").read_bytes()

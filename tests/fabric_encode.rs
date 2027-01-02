@@ -298,3 +298,46 @@ fn image_only_readback_rejects_ambiguous_packets_and_conflicting_copies() {
         .unwrap_err()
         .contains("range"));
 }
+
+#[test]
+fn dense_distinct_conditionals_keep_a_unique_readback_within_budget() {
+    use xumi::fabric::{
+        description::compile,
+        encode::{decode, Frame},
+    };
+    let mut device = compile(include_str!(
+        "../experiments/stage184/description/device.toml"
+    ))
+    .unwrap()
+    .device;
+    device.bits = 4096 * 8;
+    let mut image = Vec::new();
+    device.recipe.frames = (0..4096u16)
+        .map(|i| {
+            let prefix = i.to_be_bytes();
+            image.extend(prefix);
+            image.push(0x80);
+            let address = usize::from(i) * 8;
+            Frame {
+                prefix: prefix.to_vec(),
+                source: Some((address, 1)),
+                when: Some((address, 8)),
+                ..Frame::default()
+            }
+        })
+        .collect();
+
+    let restored = decode(&device, &image).unwrap();
+    assert_eq!((restored.packets, restored.skipped), (4096, 0));
+    for address in 0..device.bits {
+        assert!(restored.sent(address));
+        assert_eq!(restored.bit(address), Some(address % 8 == 0));
+    }
+    image[12286] ^= 1;
+    assert_eq!(
+        decode(&device, &image).unwrap_err(),
+        "invalid or truncated frame 4096 at byte 12285"
+    );
+    image[12286] ^= 1;
+    assert_eq!(decode(&device, &image).unwrap().packets, 4096);
+}
