@@ -23,11 +23,11 @@ def pads(text):
     return wires
 
 
-def parse(text, init, names):
+def parse(text, init, names, *, tile_name="x1y56", offset="0", local=True):
     check(text.count("Pnl Version: 2.0") == 1 and "package EG4S20NG88;" in text, "version")
     header, *blocks = text.split("\n\tnet ")
     check(header.count("INIT_LUT0="+init) == 1, "initial value")
-    check("location x1y56_0;" in header, "location")
+    check(f"location {tile_name}_{offset};" in header.split("\tinstance element\n")[1].split("\n\t}")[0], "location")
     assigned = re.findall(r"^\s+(?:input|output) (\w) (\w+) (\w+);$", header, re.M)
     check(len(assigned)==5, "interface")
     expected = {}
@@ -46,11 +46,14 @@ def parse(text, init, names):
         nets[name] = entries
     counts = {f"{pin}_dup_1": n for pin,n in zip("abcdy",[6,5,5,4,8],strict=True)}
     counts["_al_n0"] = 17
-    check({k:len(v) for k,v in nets.items()} == counts, "route counts")
+    check(nets.keys()==counts.keys() and all(nets.values()), "net set")
+    if local:
+        check({k:len(v) for k,v in nets.items()} == counts, "route counts")
+    site = f"{tile_name}.slice[{offset}]"
     for pin in "abcdy":
         lines = nets[pin+"_dup_1"]
-        head = "x1y56.slice[0].f[0]" if pin=="y" else expected[pin]+".di"
-        last = expected[pin]+".do[0]" if pin=="y" else f"x1y56.slice[0].{pin}[0]"
+        head = site+".f[0]" if pin=="y" else expected[pin]+".di"
+        last = expected[pin]+".do[0]" if pin=="y" else f"{site}.{pin}[0]"
         check((lines[0][0],lines[-1][1]) == (head,last), "endpoint "+pin)
     return nets, header[header.index("Pnl Version:"):].replace("INIT_LUT0="+init,"INIT_LUT0")
 

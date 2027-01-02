@@ -77,18 +77,18 @@ def netlist(text, init):
     return text[text.index("module truth_probe"):].replace(f".INIT_LUT0({init})", ".INIT_LUT0")
 
 
-def connections(log, init):
+def connections(log, init, *, site=("1", "56", "0"), pips=32):
     check("Build number = 6.2.3.218141" in log and
           'start command "import_device eagle_s20.db -package EG4S20NG88 -speed NA"' in log and
           'start command "set_param flow thread 1"' in log and
           'start command "set_param place seed 1"' in log, "tool")
     check(" ERROR:" not in log and "WARNING:" not in log and "Warning:" not in log, "diagnostics")
     check("1 mslices, 0 lslices, 5 pads, 0 brams, 0 dsps" in log and
-          "Init pips completely, net num: 6, pip num: 32" in log, "route counts")
+          re.findall(r"Init pips completely, net num: 6, pip num: (\d+)",log) == [str(pips)], "route counts")
     props = dict(re.findall(r"^(\w+)\s+\w+\s+true\s+(\S+)", log, re.M))
     check(props["INIT_LUT0"] == init and props["INIT_LUT1"] == "16'b0000000000000000"
           and props["MODE"] == "LOGIC", "read-only table")
-    check([props[key] for key in ("PLACED_COL", "PLACED_ROW", "PLACED_OFFSET")] == ["1","56","0"],
+    check(tuple(props[key] for key in ("PLACED_COL", "PLACED_ROW", "PLACED_OFFSET")) == site,
           "position")
     reports = log.partition('start command "report_cells')[2].partition('start command "write_sdf')[0]
     pins = re.findall(r"^RUN-1001 :\s+\d+\s+\|\s+(\S+)\s+\|\s+\[\s*\d+\s+\d+\]\s+\|\s+(\S+)",
@@ -108,9 +108,9 @@ def connections(log, init):
     return reports
 
 
-def hardware(root, init):
+def hardware(root, init, *, site=("1", "56", "0"), pips=32):
     log = (root / "td.log").read_text(errors="replace")
-    result = [connections(log, init)]
+    result = [connections(log, init, site=site, pips=pips)]
     for stage in ("gate", "route"):
         area = (root / "td" / (stage+".area")).read_text()
         counts = dict(re.findall(r"^#(\w+)\s+(\d+)", area, re.M))
