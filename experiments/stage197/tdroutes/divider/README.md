@@ -8,3 +8,19 @@
 - 只把原出口到接收脚之间每一步都具有逐点有向邻接、明确前驱、独立可查选源值且不会与原 936 位或其他目的相撞的通路加入原生图；不能以固定写位代替实际布线。原有未覆盖连接留在原观察边界。逐项记录候选、遗漏及原因。尽可能提供可选前驱和分叉，实际命中以原生交付为准。报告的唯一性只相对于已登记的参照。原始传输、器件资料与具体地址均留在授权主机。
 - 用同一编制包生成原稿、换时钟或初值、恢复。在独立进程里按实际镜像从目的反向解出来源与每个接收脚的驱动，不借用原生求解结果。核对同网分叉、实际出口与选择、全部已声明的路由字段、原 936 位和相对基线的全帧差分。经过另一条路径时分开计，不能将不同路的取值认作相同。复用[原两种状态回放](../../tdcarry/feedback.md)核对逻辑，分别检查全部计数和两种灯状态。
 - 负例包括删掉必要接线、另给同码的前驱、改坏一处选择但保留合法帧校验、与原逻辑位冲突。撤回后恢复原字节。仅允许既有 TD 原件的本机隔离对照，不启动 TD 或触及硬件。没有重做 DRC、速度角或电气签核，不能下载。
+
+## 在授权的 TD 对照主机复查
+
+使用 Python 3.11+、bubblewrap、Bash。输入 ARCHIVE 是本机原始归档目录。使用已有用户报告和位移训练；命令不会安装或启动 TD。复跑需要按[单表采集](../../tddata/README.md)、[原 96 位](../separation.md)、[全网字段归属](../coverage.md)、[分频灯状态控制](../../tdclock/registers.md)和[前述分频灯原件](../../tdcarry/README.md)准备对应修订。校准原件名和映射见[显式挂载表](__main__.py)。缺原件不得以其他版本替代。对应程序是 Actions `53271304150` 的 `pir-linux-x86_64`；只把它用于许可范围内的同机核对。
+
+```bash
+p="$ARCHIVE/tdcarry"
+run=(taskset -c 3 python3 -B -m experiments.stage197.tdroutes.divider --archive "$ARCHIVE")
+"${run[@]}" --out "$p/routing-model" prepare
+"${run[@]}" --out "$p/routing-native" produce --prepared "$p/routing-model"
+"${run[@]}" --out "$p/routing-audit" compare --production "$p/routing-native"
+```
+
+第一步只读取已有校准和[原始整机接线](../../tdclock/systems.md)，输出的 `data/device.toml` 是一个适用于该观察窗口的独立声明，配合原灯的 `base.json`、`all.json` 和 `restore.json`。第二步的 `xumi` 不挂载工程树、校准、TD 或 Python，编制包后对同一份 `divider.xum` 交付。第三步用原报告和校准条件重新构造独立读回范围；先从两份传输反查，再打开原生单元与布局确认实际接线。分别看 `inventory.json`、`status.json` 和 `report.json`。不发布私有输入输出。
+
+首轮路径要求 88 个接脚中的 57 处能追到出口、130 个不同的开关目标、1,307 个新增选路位。扫描初次未加载进位模式依赖的声明表，即在检查输入时拒绝，未读取目标镜像；改为仅解析 PNL 里的声明。没有跳过首段、空脚或进位抽头的检查。
