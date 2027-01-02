@@ -51,3 +51,5 @@ taskset -c 9 python3 -B -m experiments.stage197.tddsp.compare "${common[@]}" --o
 ```
 
 核对 `check/summary.json`；首轮原件在本机的 `8bd08fc7`（logic）、`386373e1`（取三项 global_*）、`b54ddd4a`（direct）、`66db4ec4`（prepared）、`held` 和 `36ac3898`。不复用 `386373e1` 的未接脚物理样本。只允许将不含原始资料的聚合数据入库；校准位址、厂商输出和所有设计对应的私有模型不得上传。
+
+[追加逻辑网复查](evidence/5bdf7000/summary.json)：`5bdf7000` 沿用以上原件，在独立的新目录执行最后一步，检查逻辑例化的五份同址稿除实例名、宽度和符号外的 PNL 全等。不能将这组与直接物理例化的全部外围混为一套。

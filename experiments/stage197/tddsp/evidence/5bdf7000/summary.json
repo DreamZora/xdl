@@ -1,0 +1,306 @@
+{
+  "logic": {
+    "uu": {
+      "width": 9,
+      "signs": [
+        "00",
+        "00"
+      ],
+      "mode": "none",
+      "dsp": 1,
+      "pads": 63,
+      "ff": 0,
+      "wiring": {
+        "links": 135,
+        "clock_net_max_ps": [],
+        "product_outputs": 36
+      },
+      "global_clock": 0,
+      "dsp_iopath": 576,
+      "local_clock_warning": false,
+      "observations": 512
+    },
+    "ss": {
+      "width": 9,
+      "signs": [
+        "11",
+        "11"
+      ],
+      "mode": "none",
+      "dsp": 1,
+      "pads": 63,
+      "ff": 0,
+      "wiring": {
+        "links": 135,
+        "clock_net_max_ps": [],
+        "product_outputs": 36
+      },
+      "global_clock": 0,
+      "dsp_iopath": 576,
+      "local_clock_warning": false,
+      "observations": 512
+    },
+    "wide_signed": {
+      "width": 18,
+      "signs": [
+        "11",
+        "11"
+      ],
+      "mode": "none",
+      "dsp": 1,
+      "pads": 63,
+      "ff": 0,
+      "wiring": {
+        "links": 135,
+        "clock_net_max_ps": [],
+        "product_outputs": 36
+      },
+      "global_clock": 0,
+      "dsp_iopath": 990,
+      "local_clock_warning": false,
+      "observations": 512
+    },
+    "wide": {
+      "width": 18,
+      "signs": [
+        "00",
+        "00"
+      ],
+      "mode": "none",
+      "dsp": 1,
+      "pads": 63,
+      "ff": 0,
+      "wiring": {
+        "links": 135,
+        "clock_net_max_ps": [],
+        "product_outputs": 36
+      },
+      "global_clock": 0,
+      "dsp_iopath": 990,
+      "local_clock_warning": false,
+      "observations": 512
+    },
+    "us": {
+      "width": 9,
+      "signs": [
+        "00",
+        "11"
+      ],
+      "mode": "none",
+      "dsp": 2,
+      "pads": 63,
+      "ff": 0,
+      "wiring": {
+        "links": 135,
+        "clock_net_max_ps": [],
+        "product_outputs": 36
+      },
+      "global_clock": 0,
+      "dsp_iopath": 504,
+      "local_clock_warning": false,
+      "observations": 512
+    },
+    "su": {
+      "width": 9,
+      "signs": [
+        "11",
+        "00"
+      ],
+      "mode": "none",
+      "dsp": 2,
+      "pads": 63,
+      "ff": 0,
+      "wiring": {
+        "links": 135,
+        "clock_net_max_ps": [],
+        "product_outputs": 36
+      },
+      "global_clock": 0,
+      "dsp_iopath": 504,
+      "local_clock_warning": false,
+      "observations": 512
+    },
+    "restore": {
+      "width": 9,
+      "signs": [
+        "00",
+        "00"
+      ],
+      "mode": "none",
+      "dsp": 1,
+      "pads": 63,
+      "ff": 0,
+      "wiring": {
+        "links": 135,
+        "clock_net_max_ps": [],
+        "product_outputs": 36
+      },
+      "global_clock": 0,
+      "dsp_iopath": 576,
+      "local_clock_warning": false,
+      "observations": 512
+    },
+    "pair": {
+      "width": 9,
+      "signs": [
+        "11",
+        "11"
+      ],
+      "mode": "both",
+      "dsp": 1,
+      "pads": 65,
+      "ff": 0,
+      "wiring": {
+        "links": 139,
+        "clock_net_max_ps": [
+          2098
+        ],
+        "product_outputs": 36
+      },
+      "global_clock": 0,
+      "dsp_iopath": 36,
+      "local_clock_warning": true,
+      "observations": 1024
+    },
+    "first": {
+      "width": 9,
+      "signs": [
+        "11",
+        "11"
+      ],
+      "mode": "first",
+      "dsp": 1,
+      "pads": 65,
+      "ff": 18,
+      "wiring": {
+        "links": 177,
+        "clock_net_max_ps": [
+          2083
+        ],
+        "product_outputs": 36
+      },
+      "global_clock": 1,
+      "dsp_iopath": 576,
+      "local_clock_warning": false,
+      "observations": 1024
+    },
+    "opposite": {
+      "width": 9,
+      "signs": [
+        "11",
+        "11"
+      ],
+      "mode": "opposite",
+      "dsp": 1,
+      "pads": 65,
+      "ff": 36,
+      "wiring": {
+        "links": 217,
+        "clock_net_max_ps": [
+          2083
+        ],
+        "product_outputs": 36
+      },
+      "global_clock": 1,
+      "dsp_iopath": 576,
+      "local_clock_warning": false,
+      "observations": 1024
+    },
+    "global_pair": {
+      "width": 9,
+      "signs": [
+        "11",
+        "11"
+      ],
+      "mode": "both",
+      "dsp": 1,
+      "pads": 65,
+      "ff": 0,
+      "wiring": {
+        "links": 140,
+        "clock_net_max_ps": [
+          1874
+        ],
+        "product_outputs": 36
+      },
+      "global_clock": 1,
+      "dsp_iopath": 36,
+      "local_clock_warning": false,
+      "observations": 1024
+    },
+    "global_first": {
+      "width": 9,
+      "signs": [
+        "11",
+        "11"
+      ],
+      "mode": "first",
+      "dsp": 1,
+      "pads": 65,
+      "ff": 18,
+      "wiring": {
+        "links": 178,
+        "clock_net_max_ps": [
+          2083
+        ],
+        "product_outputs": 36
+      },
+      "global_clock": 1,
+      "dsp_iopath": 576,
+      "local_clock_warning": false,
+      "observations": 1024
+    },
+    "global_opposite": {
+      "width": 9,
+      "signs": [
+        "11",
+        "11"
+      ],
+      "mode": "opposite",
+      "dsp": 1,
+      "pads": 65,
+      "ff": 36,
+      "wiring": {
+        "links": 216,
+        "clock_net_max_ps": [
+          2083
+        ],
+        "product_outputs": 36
+      },
+      "global_clock": 1,
+      "dsp_iopath": 576,
+      "local_clock_warning": false,
+      "observations": 1024
+    }
+  },
+  "matching": {
+    "uu": 0,
+    "ss": 2,
+    "wide_signed": 3,
+    "wide": 1,
+    "restore": 0
+  },
+  "held": {
+    "full_10": 2,
+    "full_01": 2,
+    "full_11": 3,
+    "raw_restore": 0
+  },
+  "faults": [
+    "selector",
+    "field count",
+    "output path",
+    "output path",
+    "DSP arcs",
+    "routed links",
+    "combination",
+    "CRC 1258",
+    "FF enable"
+  ],
+  "rejected_mixed": [
+    "su",
+    "us"
+  ],
+  "same_logic_routes": true,
+  "restore": true
+}
