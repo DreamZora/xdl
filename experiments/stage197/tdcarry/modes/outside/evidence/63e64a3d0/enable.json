@@ -1,0 +1,38 @@
+{
+  "changes": {
+    "first": {
+      "base": 0,
+      "z2omit": 3,
+      "z2enable": 3,
+      "z2low": 1,
+      "z2other": 2,
+      "z2add": 3,
+      "z3omit": 3,
+      "z3enable": 3,
+      "z3low": 1,
+      "z3other": 3,
+      "z3add": 3,
+      "restore": 0
+    },
+    "middle": {
+      "base": 0,
+      "z2omit": 3,
+      "z2enable": 3,
+      "z2low": 1,
+      "z2other": 3,
+      "z2add": 3,
+      "z3omit": 3,
+      "z3enable": 3,
+      "z3low": 1,
+      "z3other": 3,
+      "z3add": 3,
+      "restore": 0
+    }
+  },
+  "sites": 16,
+  "new": 4,
+  "faults": [
+    "wrong initial code",
+    "already covered"
+  ]
+}

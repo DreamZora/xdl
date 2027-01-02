@@ -1,0 +1,412 @@
+{
+  "pins": {
+    "training-2": {
+      "base": {
+        "changed": 0,
+        "diagnostics": 0,
+        "drift": false
+      },
+      "clock": {
+        "changed": 0,
+        "diagnostics": 1,
+        "drift": true
+      },
+      "q": {
+        "changed": 0,
+        "diagnostics": 0,
+        "drift": false
+      },
+      "mi": {
+        "changed": 18,
+        "diagnostics": 2,
+        "drift": true
+      },
+      "all": {
+        "changed": 18,
+        "diagnostics": 3,
+        "drift": true
+      },
+      "restore": {
+        "changed": 0,
+        "diagnostics": 0,
+        "drift": false
+      },
+      "q0": {
+        "changed": 0,
+        "diagnostics": 0,
+        "drift": false
+      },
+      "q1": {
+        "changed": 0,
+        "diagnostics": 0,
+        "drift": false
+      },
+      "mi0": {
+        "changed": 10,
+        "diagnostics": 1,
+        "drift": true
+      },
+      "mi1": {
+        "changed": 8,
+        "diagnostics": 1,
+        "drift": true
+      },
+      "ce": {
+        "changed": 6,
+        "diagnostics": 1,
+        "drift": true
+      },
+      "sr": {
+        "changed": 4,
+        "diagnostics": 1,
+        "drift": true
+      }
+    },
+    "training-3": {
+      "base": {
+        "changed": 0,
+        "diagnostics": 0,
+        "drift": false
+      },
+      "clock": {
+        "changed": 0,
+        "diagnostics": 1,
+        "drift": true
+      },
+      "q": {
+        "changed": 0,
+        "diagnostics": 0,
+        "drift": false
+      },
+      "mi": {
+        "changed": 18,
+        "diagnostics": 2,
+        "drift": true
+      },
+      "all": {
+        "changed": 18,
+        "diagnostics": 3,
+        "drift": true
+      },
+      "restore": {
+        "changed": 0,
+        "diagnostics": 0,
+        "drift": false
+      },
+      "q0": {
+        "changed": 0,
+        "diagnostics": 0,
+        "drift": false
+      },
+      "q1": {
+        "changed": 0,
+        "diagnostics": 0,
+        "drift": false
+      },
+      "mi0": {
+        "changed": 10,
+        "diagnostics": 1,
+        "drift": true
+      },
+      "mi1": {
+        "changed": 8,
+        "diagnostics": 1,
+        "drift": true
+      },
+      "ce": {
+        "changed": 6,
+        "diagnostics": 1,
+        "drift": true
+      },
+      "sr": {
+        "changed": 4,
+        "diagnostics": 1,
+        "drift": true
+      }
+    },
+    "test-2": {
+      "base": {
+        "changed": 0,
+        "diagnostics": 0,
+        "drift": false
+      },
+      "clock": {
+        "changed": 0,
+        "diagnostics": 1,
+        "drift": true
+      },
+      "q": {
+        "changed": 0,
+        "diagnostics": 0,
+        "drift": false
+      },
+      "mi": {
+        "changed": 72,
+        "diagnostics": 2,
+        "drift": true
+      },
+      "all": {
+        "changed": 72,
+        "diagnostics": 3,
+        "drift": true
+      },
+      "restore": {
+        "changed": 0,
+        "diagnostics": 0,
+        "drift": false
+      }
+    },
+    "test-3": {
+      "base": {
+        "changed": 0,
+        "diagnostics": 0,
+        "drift": false
+      },
+      "clock": {
+        "changed": 0,
+        "diagnostics": 1,
+        "drift": true
+      },
+      "q": {
+        "changed": 0,
+        "diagnostics": 0,
+        "drift": false
+      },
+      "mi": {
+        "changed": 72,
+        "diagnostics": 2,
+        "drift": true
+      },
+      "all": {
+        "changed": 72,
+        "diagnostics": 3,
+        "drift": true
+      },
+      "restore": {
+        "changed": 0,
+        "diagnostics": 0,
+        "drift": false
+      }
+    }
+  },
+  "omissions": {
+    "training-2": {
+      "base": {
+        "changed": 0,
+        "diagnostics": 0,
+        "drift": false
+      },
+      "shared": {
+        "changed": 1,
+        "diagnostics": 0,
+        "drift": false
+      },
+      "registers": {
+        "changed": 2,
+        "diagnostics": 0,
+        "drift": false
+      },
+      "both": {
+        "changed": 3,
+        "diagnostics": 0,
+        "drift": false
+      },
+      "clock": {
+        "changed": 0,
+        "diagnostics": 0,
+        "drift": false
+      },
+      "source": {
+        "changed": 0,
+        "diagnostics": 0,
+        "drift": false
+      },
+      "reset": {
+        "changed": 0,
+        "diagnostics": 0,
+        "drift": false
+      },
+      "enable": {
+        "changed": 0,
+        "diagnostics": 0,
+        "drift": false
+      },
+      "restore": {
+        "changed": 0,
+        "diagnostics": 0,
+        "drift": false
+      },
+      "REG0_REGSET": {
+        "changed": 1,
+        "diagnostics": 0,
+        "drift": false
+      },
+      "REG0_SD": {
+        "changed": 0,
+        "diagnostics": 0,
+        "drift": false
+      },
+      "REG1_REGSET": {
+        "changed": 1,
+        "diagnostics": 0,
+        "drift": false
+      },
+      "REG1_SD": {
+        "changed": 0,
+        "diagnostics": 0,
+        "drift": false
+      },
+      "SRMODE": {
+        "changed": 1,
+        "diagnostics": 0,
+        "drift": false
+      },
+      "GSR": {
+        "changed": 0,
+        "diagnostics": 0,
+        "drift": false
+      }
+    },
+    "training-3": {
+      "base": {
+        "changed": 0,
+        "diagnostics": 0,
+        "drift": false
+      },
+      "shared": {
+        "changed": 1,
+        "diagnostics": 0,
+        "drift": false
+      },
+      "registers": {
+        "changed": 2,
+        "diagnostics": 0,
+        "drift": false
+      },
+      "both": {
+        "changed": 3,
+        "diagnostics": 0,
+        "drift": false
+      },
+      "clock": {
+        "changed": 0,
+        "diagnostics": 0,
+        "drift": false
+      },
+      "source": {
+        "changed": 0,
+        "diagnostics": 0,
+        "drift": false
+      },
+      "reset": {
+        "changed": 0,
+        "diagnostics": 0,
+        "drift": false
+      },
+      "enable": {
+        "changed": 0,
+        "diagnostics": 0,
+        "drift": false
+      },
+      "restore": {
+        "changed": 0,
+        "diagnostics": 0,
+        "drift": false
+      }
+    },
+    "test-2": {
+      "base": {
+        "changed": 0,
+        "diagnostics": 0,
+        "drift": false
+      },
+      "shared": {
+        "changed": 1,
+        "diagnostics": 0,
+        "drift": false
+      },
+      "registers": {
+        "changed": 2,
+        "diagnostics": 0,
+        "drift": false
+      },
+      "both": {
+        "changed": 3,
+        "diagnostics": 0,
+        "drift": false
+      },
+      "clock": {
+        "changed": 0,
+        "diagnostics": 0,
+        "drift": false
+      },
+      "source": {
+        "changed": 0,
+        "diagnostics": 0,
+        "drift": false
+      },
+      "reset": {
+        "changed": 0,
+        "diagnostics": 0,
+        "drift": false
+      },
+      "enable": {
+        "changed": 0,
+        "diagnostics": 0,
+        "drift": false
+      },
+      "restore": {
+        "changed": 0,
+        "diagnostics": 0,
+        "drift": false
+      }
+    },
+    "test-3": {
+      "base": {
+        "changed": 0,
+        "diagnostics": 0,
+        "drift": false
+      },
+      "shared": {
+        "changed": 1,
+        "diagnostics": 0,
+        "drift": false
+      },
+      "registers": {
+        "changed": 2,
+        "diagnostics": 0,
+        "drift": false
+      },
+      "both": {
+        "changed": 3,
+        "diagnostics": 0,
+        "drift": false
+      },
+      "clock": {
+        "changed": 0,
+        "diagnostics": 0,
+        "drift": false
+      },
+      "source": {
+        "changed": 0,
+        "diagnostics": 0,
+        "drift": false
+      },
+      "reset": {
+        "changed": 0,
+        "diagnostics": 0,
+        "drift": false
+      },
+      "enable": {
+        "changed": 0,
+        "diagnostics": 0,
+        "drift": false
+      },
+      "restore": {
+        "changed": 0,
+        "diagnostics": 0,
+        "drift": false
+      }
+    }
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "revision": "b8f04b7f200c143107c438f57d84cf327f44d7a753a3f26c6f08b3200cfb8757",
+  "previous": 4205,
+  "original": 49,
+  "outside": 43,
+  "reset": 2,
+  "scope": 41,
+  "layouts": 234,
+  "patterns": 25,
+  "by_distance": {
+    "beyond_pitch_invariant": 5,
+    "near_empty": 11,
+    "near_used": 19,
+    "beyond_pitch": 1,
+    "near_empty_invariant": 5
+  }
+}
