@@ -64,3 +64,5 @@ xumi implement "$d/../toggle.xum" --device-data "$d" --pins "$d/pins.json" --see
 ```
 
 预期镜像 `06`。若 `mapping` 含 `-output-shadow`，核对 `stored$output_shadow` 与 `stored` 共用有效沿及同一条同步释放链，前者使能时采样后者旧值的反相。它多占一个寄存器和反相器，不加一拍延迟。只适用于复位先断言、单比特反馈且同一焊盘只有一个输出站点且导体由专用触发器独占的接法。
+
+若 `mapping` 含 `-toggle`，说明该状态在使能时取本位反相，另一分支保持本位。高有效使能可用异或，低有效可用同或。若更新来自另一状态，不能这样替换；去查 `circuit.json` 的两个实际输入。
