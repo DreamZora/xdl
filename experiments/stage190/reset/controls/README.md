@@ -17,3 +17,20 @@
 单位均为 ps。例如同步使能保持为 `3+5−3+16−10=11`；异步复位从上升沿发射到下降沿采样，恢复为 `400+6−(5+12+18+55)=316`，移除为 `600+3+8−6+15−10=610`。把同步使能保持要求改为 15 ps、同步复位建立改为 930 ps、异步恢复改为 335 ps，各自出现 −1 ps；缺移除弧也不能选档。故障解除后恢复相同镜像。
 
 预登记算术更正：同步复位建立要求应从 17 调到 **931 ps** 才产生 −1 ps。原先列的 930 ps 恰好使建立余量归零，须另验该边界可选，不能把零余量当成负数。计算为 `1000+6−(5+12+要求+59)=930−要求`。其他故障值不变。
+
+## 复跑
+
+从仓库根使用本次构建。第二份输入采用独立的异步撤销预算，不能把同步复位的输入预算原样传过去。输出目录须为新目录。
+
+```sh
+d=experiments/stage190/reset/controls
+out=$(mktemp -d)
+xumi implement "$d/capture.xum" --device-data "$d" --pins "$d/pins.json" \
+    --opt timing-3 --out "$out/sync"
+xumi device compile "$d" --out "$out/packed"
+xumi implement "$d/release.xum" --device-data "$out/packed" --pins "$d/release-pins.json" \
+    --opt timing-3 --out "$out/async"
+xumi device inspect "$out/packed" --image "$out/async/image.bit" --site preset --bit 5
+```
+
+`pir` 中的 [Rust 测试](../../../../tests/fabric_register_controls.rs)按实际反馈位、反相条件和别名检查映射候选，另验原来用表实现保持的方案仍可选。逻辑库中的额外模式只用于该项映射，不当作物理交付。完整验收见 [physical-kits](../../../through197/kits/README.md) 中的 `features/register_controls.json`。

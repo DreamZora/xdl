@@ -1,0 +1,16 @@
+module capture(in clk: clock, in rst: reset, in en: bit @pipe,
+               in d: bit @pipe, out q: bit @pipe) {
+    timing {
+        clock clk = period(1000ps, rise=100ps, fall=500ps)
+        input d relative rising(clk) min 20ps max 50ps
+        input en relative rising(clk) min 16ps max 40ps
+        reset rst relative rising(clk) min 22ps max 59ps
+        output q relative falling(clk) min 13ps max 35ps
+    }
+    domain pipe = rising(clk) reset sync high(rst)
+    sync pipe {
+        reg held: bit = 0
+        next held = en ? d : held
+        drive q = held
+    }
+}
