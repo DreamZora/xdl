@@ -10,7 +10,7 @@ plans=${1:?prepared control directory}
 out=${2:?new output directory}
 group=${3:?control group}
 case "$group" in
-    train|remote|chain|breaks|taps) ;;
+    train|remote|chain|breaks|taps|ingress) ;;
     *) exit 2 ;;
 esac
 mkdir "$out/$group"

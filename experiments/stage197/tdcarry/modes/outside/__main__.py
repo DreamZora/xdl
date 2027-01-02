@@ -6,6 +6,7 @@ from pathlib import Path
 
 from .....evidence_output import save_report
 from ....td.reports import require
+from ....tdclock.mesh import inspector
 from ....tdpins.compare import run
 from ....tdroutes.divider.__main__ import mounts
 from ...joint import mount, CASES
@@ -48,11 +49,21 @@ def census(args):
     return cmd
 
 
+def probes(args):
+    cmd = inspector()
+    for stem in ("x19y30-12", "x3y2-03"):
+        for mask in (0,3):
+            key = stem+"-"+str(mask)
+            mount(cmd, args.archive/"tdroutes/clk-mux-td-2"/key/"td/check.pnl", "original/"+key+".pnl")
+            mount(cmd, args.archive/"tdroutes/clk-more-inputs"/(key+".adc"), "original/"+key+".adc")
+    return cmd
+
+
 def main():
     cli = ArgumentParser(description=__doc__)
     for key in ("archive", "out"):
         cli.add_argument("--"+key, type=Path, required=True)
-    cli.add_argument("action", choices=["census"])
+    cli.add_argument("action", choices=["census", "probes"])
     args = cli.parse_args()
     args.archive = args.archive.resolve(strict=True)
     args.out = args.out.resolve()
@@ -61,7 +72,7 @@ def main():
     os.umask(0o077)
     args.out.mkdir()
     module = args.action
-    command = census(args)
+    command = probes(args) if module == "probes" else census(args)
     mount(command, HERE/(module+".py"), "main.py")
     data = args.out/"data"
     data.mkdir()
