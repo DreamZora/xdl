@@ -91,3 +91,5 @@ umask 077
 python3 -B -m experiments.stage197.tdclock.mesh --kit "$KIT" --revision "$REVISION" \
     --primary "$PRIVATE/split-load" --rest "$PRIVATE/next-load" --out "$PRIVATE/mesh"
 ```
+
+首轮 `11df2ab2` 程序已交付 15 份。独立读取器 `7085b40a` 在 `independent groups` 停止：用两次单换的交集找到了新干线，却在核对双换集合时漏掉它，预期集合只有 14 位而非登记的 20 位。按 `111` 的原定义补回新干线，保持原题和 Xumi 程序不变。首次目录没有记录生产修订文件，因此换新目录重做全部交付。以后可从已记修订的完整原件加 `--recheck "$PRIVATE/mesh"` 另存核对结果。

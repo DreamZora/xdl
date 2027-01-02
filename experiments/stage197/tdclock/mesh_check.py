@@ -103,7 +103,7 @@ def decode(data, observed):
     shared_new, shared_old = a & b, c - (a | b)
     taps = [a - b, b - a]
     check([len(v) for v in (*taps, shared_new, shared_old)] == [4, 4, 6, 6]
-          and c == shared_old | taps[0] | taps[1], "independent groups")
+          and c == shared_old | shared_new | taps[0] | taps[1], "independent groups")
 
     def read(addresses):
         states = {at(base, p) ^ at(data, p) for p in addresses}

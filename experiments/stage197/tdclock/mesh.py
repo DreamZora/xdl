@@ -14,7 +14,7 @@ HERE = Path(__file__).resolve().parent
 TILES = tuple(tile for tile, pair in pairs().values() if pair == "12")
 
 
-def reader(args, phase):
+def reader(args, phase, native=None):
     command = ["--ro-bind", "/usr", "/usr", "--symlink", "usr/bin", "/bin",
                "--symlink", "usr/lib", "/lib", "--symlink", "usr/lib64", "/lib64",
                "--chdir", "/tmp"]
@@ -36,7 +36,7 @@ def reader(args, phase):
         command.extend(["--bind", args.out/"model", "/model",
                         "--ro-bind", HERE.parent/"tddata/window.toml", "/window.toml"])
     else:
-        command.extend(["--ro-bind", args.out/"native", "/native"])
+        command.extend(["--ro-bind", native, "/native"])
     result = run([*command, "/usr/bin/python3", "-SB", "/mesh.py", phase], args.out/(phase+".log"))
     require(result.returncode == 0, phase)
     return json.loads(result.stdout)
@@ -68,16 +68,23 @@ def main():
     for option in ("out", "primary", "rest", "kit"):
         cli.add_argument("--"+option, type=Path, required=True)
     cli.add_argument("--revision", required=True)
+    cli.add_argument("--recheck", type=Path, help="reuse a complete delivery set from this kit")
     args = cli.parse_args()
     if (args.kit/"revision.txt").read_text().strip() != args.revision:
         cli.error("wrong Actions revision")
     os.umask(0o077)
     args.out = args.out.resolve()
     args.out.mkdir()
-    (args.out/"model").mkdir()
-    reader(args, "prepare")
-    produce(args.out, (args.kit/"xumi").resolve(strict=True))
-    result = reader(args, "audit")
+    if args.recheck:
+        native = (args.recheck/"native").resolve(strict=True)
+        require((args.recheck/"revision.txt").read_text().strip() == args.revision, "production revision")
+    else:
+        (args.out/"model").mkdir()
+        reader(args, "prepare")
+        produce(args.out, (args.kit/"xumi").resolve(strict=True))
+        save_report(args.out/"revision.txt", args.revision+"\n")
+        native = args.out/"native"
+    result = reader(args, "audit", native)
     require(set(result) == set(TILES), "missing observation")
     report = dict(revision=args.revision, tiles=result, design="mesh.xum", calibrated=12,
                   generated=15, frames_per_image=1259, fields_per_image=20,
