@@ -55,7 +55,8 @@ fn a_constant_is_replicated_only_across_disjoint_exits() {
         let raw = DEVICE.replace("truth=\"0\"", &format!("truth=\"{bit}\""));
         let desc = compile(&raw).unwrap();
         let fabric = Fabric::from_description(&desc).for_session();
-        let run = |f, policy| view.run_indexed(f, &desc.bindings, &pins, 1, policy, None);
+        let run =
+            |f: &Fabric<'_>, policy| view.run_indexed(f, &desc.bindings, &pins, 1, policy, None);
         for policy in [None, Some(Profile::Area3)] {
             let mut got = run(&fabric, policy).unwrap();
             assert!(got.mapping.contains("-reachable-constants"));
