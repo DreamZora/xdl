@@ -1,0 +1,13 @@
+{
+  "part": "5CSEBA6U23I7-observation",
+  "package": "U23-gpio-window",
+  "pins": {
+    "source_in": "V11",
+    "tap0": "CMUXCR.005.000:SELECT.0",
+    "tap1": "CMUXCR.005.000:SELECT.1",
+    "tap2": "CMUXCR.005.000:SELECT.2",
+    "tap3": "CMUXCR.005.000:SELECT.3",
+    "tap4": "CMUXCR.005.000:SELECT.4",
+    "tap5": "CMUXCR.005.000:SELECT.5"
+  }
+}

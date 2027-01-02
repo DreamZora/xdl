@@ -1,0 +1,4 @@
+module dual(in a: bit, in b: bit, out left: bit, out right: bit) {
+    drive left = a
+    drive right = b
+}

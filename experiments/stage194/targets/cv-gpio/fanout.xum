@@ -1,0 +1,10 @@
+// COMBOUT level to the selection node before each CLKOUT driver.
+module fanout(in source_in: bit, out tap0: bit, out tap1: bit, out tap2: bit,
+              out tap3: bit, out tap4: bit, out tap5: bit) {
+    drive tap0 = source_in
+    drive tap1 = source_in
+    drive tap2 = source_in
+    drive tap3 = source_in
+    drive tap4 = source_in
+    drive tap5 = source_in
+}
