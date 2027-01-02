@@ -1,0 +1,160 @@
+{
+  "frames": 1259,
+  "tables": 149,
+  "registers": 73,
+  "unconnected_mi": [
+    "primed"
+  ],
+  "clock_terminals": 47,
+  "receivers": 460,
+  "board": "not_run",
+  "timing": "not_checked",
+  "open": {
+    "ticks": 265013,
+    "checks": 132508,
+    "phases": [
+      2,
+      2,
+      24000,
+      5625,
+      625,
+      5625,
+      625,
+      11497,
+      1,
+      2,
+      625,
+      625,
+      4375,
+      625,
+      625,
+      625,
+      2500,
+      2500,
+      11500,
+      1250,
+      625,
+      3750,
+      625,
+      5625,
+      625,
+      11500,
+      1,
+      1,
+      2,
+      24000,
+      5625,
+      625,
+      5625,
+      625
+    ],
+    "wrong": 0,
+    "unknown": 2500,
+    "first_wrong": null,
+    "first_unknown": {
+      "tick": 109757,
+      "phase": 16,
+      "expected": 1,
+      "actual": 2
+    },
+    "words": [
+      "00",
+      "00",
+      "01",
+      "unknown",
+      "02",
+      "00",
+      "00",
+      "00"
+    ]
+  },
+  "low": {
+    "tick": 109757,
+    "phase": 16,
+    "expected": 1,
+    "actual": 0
+  },
+  "mi_confirmed_by_route": {
+    "ticks": 265013,
+    "checks": 132508,
+    "phases": [
+      2,
+      2,
+      24000,
+      5625,
+      625,
+      5625,
+      625,
+      11497,
+      1,
+      2,
+      625,
+      625,
+      4375,
+      625,
+      625,
+      625,
+      2500,
+      2500,
+      11500,
+      1250,
+      625,
+      3750,
+      625,
+      5625,
+      625,
+      11500,
+      1,
+      1,
+      2,
+      24000,
+      5625,
+      625,
+      5625,
+      625
+    ],
+    "wrong": 0,
+    "unknown": 0,
+    "first_wrong": null,
+    "first_unknown": null,
+    "words": [
+      "00",
+      "00",
+      "01",
+      "E1",
+      "02",
+      "00",
+      "00",
+      "00"
+    ]
+  },
+  "reversed_fx": [
+    {
+      "tick": 9,
+      "phase": 3,
+      "expected": 1,
+      "actual": 0
+    },
+    {
+      "tick": 9,
+      "phase": 3,
+      "expected": 1,
+      "actual": 0
+    }
+  ],
+  "faults": {
+    "baud": {
+      "tick": 59257,
+      "phase": 5,
+      "expected": 1,
+      "actual": 0
+    },
+    "rx_stuck_high": {
+      "tick": 109757,
+      "phase": 16,
+      "expected": 1,
+      "actual": 0
+    }
+  },
+  "restored": true
+}
