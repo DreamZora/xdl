@@ -30,12 +30,19 @@ def simulate(exe, work):
     shutil.copy(source, work)
     args = ["--sim", "check.jsonl"]
     edit = source.read_text()
-    check("half-word site", edit.count("cat(first, dq_i)"), 1)
-    save_report(work/"swapped.xum", edit.replace("cat(first, dq_i)", "cat(dq_i, first)"))
-    failed = invoke(*exe, "swapped.xum", *args, status=1)
-    fault = "sample 213 phase=after signal=rdata"
-    if "E_MISMATCH" not in failed.stderr or fault not in failed.stderr:
-        raise ValueError(failed.stderr)
+    rejected = {}
+    for name, before, after, sample, signal in (
+        ("single", "255 : 129", "255 : 193", 15_036, "dq_o"),
+        ("swapped", "cat(first, dq_i)", "cat(dq_i, first)", 30_295, "rdata"),
+    ):
+        check(name+" site", edit.count(before), 1)
+        save_report(work/(name+".xum"), edit.replace(before, after))
+        failed = invoke(*exe, name+".xum", *args, status=1)
+        fault = f"sample {sample} phase=after signal={signal}"
+        if "E_MISMATCH" not in failed.stderr or fault not in failed.stderr:
+            raise ValueError(failed.stderr)
+        rejected[name] = failed.stderr.strip()
+        invoke(*exe, name+".xum", "--emit", "v", "-o", name+".v")
     rows = invoke(*exe, "hyperbus.xum", *args).stdout.splitlines()
     result = json.loads(rows[-1])
     check("response count", len(rows), count+1)
@@ -48,20 +55,19 @@ def simulate(exe, work):
     verified = json.loads(invoke(*exe, "hyperbus.xum", "--verify-map", "core.v.map.json",
                                  "--verify-v", "core.v").stdout)
     check("map and RTL", verified["verified"], ["map", "v"])
-    invoke(*exe, "swapped.xum", "--emit", "v", "-o", "swapped.v")
-    return dict(trace=result, completions=36, rejected_transfers=3,
-                swapped=failed.stderr.strip(), verified=verified["verified"])
+    return dict(trace=result, reconfigurations=2, completions=36, rejected_transfers=3,
+                rejected=rejected, verified=verified["verified"])
 
 
 def wires(work, pins):
     failures = {}
-    for name, diagnostic in (("missing_ck_n", "CK# complement"), ("dq_swap", "CA byte 3"),
+    for name, diagnostic in (("missing_ck_n", "CK# complement"), ("dq_swap", "CR1 byte 3"),
                              ("rwds_swap", "RWDS byte mask"), ("contention", "RWDS owner"),
-                             ("halfwords", "read payload"), ("restored", None)):
+                             ("halfwords", "read payload"), ("single", "CR1 byte 8"), ("restored", None)):
         folder = work/name
         folder.mkdir()
         save_report(folder/"pins.vh", harness(pins, name))
-        rtl = "swapped.v" if name == "halfwords" else "core.v"
+        rtl = {"halfwords":"swapped.v", "single":"single.v"}.get(name, "core.v")
         invoke("iverilog", "-g2012", "-s", "tb", "-o", "tb", HERE/"wire.sv", work/rtl, cwd=folder)
         lines = invoke("vvp", "tb", cwd=folder, status=1 if diagnostic else 0).stdout.splitlines()
         if diagnostic:
@@ -69,8 +75,8 @@ def wires(work, pins):
                 raise ValueError((name, lines))
             failures[name] = lines[0]
         else:
-            check(name, lines, ["PASS hyperbus x16 4 transfers"])
-    return dict(transfers=4, rejected=failures, restored=True)
+            check(name, lines, ["PASS hyperbus differential + 4 transfers"])
+    return dict(reconfigurations=2, transfers=4, rejected=failures, restored=True)
 
 
 def main():

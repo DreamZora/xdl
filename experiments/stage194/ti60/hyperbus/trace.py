@@ -50,16 +50,30 @@ def transaction(address, writing, payload, lanes, *, fault=None):
         yield dict(inputs=given, expect=response)
 
 
+def boot(indication):
+    for _ in range(21):
+        yield dict(inputs=inputs(rst=1, valid=1), expect=idle(1))
+    for _ in range(15_000):
+        yield dict(inputs=inputs(valid=1), expect=idle(0) | {"ready": 0})
+    register = bytes.fromhex("600001000001ff81")
+    for n in range(1, 23):
+        response = idle(0)
+        clock = int(n <= 16 and n % 4 in (2, 3))
+        response.update(ready=int(n == 22), ck=clock, ck_n=1-clock, cs_n=int(n >= 18))
+        if n <= 16:
+            response.update(dq_oe=1, dq_o=register[(n-1)//2])
+        given = inputs(valid=1, wr=1, rwds_i=indication if n <= 12 else 0)
+        yield dict(inputs=given, expect=response)
+
+
 def vectors():
-    yield dict(inputs=inputs(rst=1), expect=idle(1))
-    yield dict(inputs=inputs(), expect=idle(0))
+    yield from boot(3)
     # Reset when both DQ and RWDS were actively driven. Never count this as a write.
     for index, row in enumerate(transaction(0x71ad35, True, 0x19374acd, 15), 1):
         yield row
         if index == 65:
             break
-    yield dict(inputs=inputs(rst=1, valid=1), expect=idle(1))
-    yield dict(inputs=inputs(), expect=idle(0))
+    yield from boot(0)
     for lanes in range(16):
         address = (0x400000 if lanes & 8 else 0) | (lanes & 7)
         data = 0x815ad327 ^ (lanes * 0x01010101)
@@ -72,7 +86,7 @@ def vectors():
 
 def cases():
     rows = list(vectors())
-    check("samples", len(rows), 2+65+2+36*74)
+    check("samples", len(rows), 2*(21+15_022)+65+36*74)
     check("completions", sum(row["expect"]["done"] for row in rows), 36)
     check("errors", sum(row["expect"]["error"] for row in rows), 3)
     return len(rows), "".join(json.dumps(row, separators=(",", ":"))+"\n" for row in rows)
