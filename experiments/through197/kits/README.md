@@ -33,6 +33,20 @@ bash experiments/through197/kits/images.sh gatemate
 - `{ice40,gatemate}/paired.json`：各 30、18 份每套。先用[既有配对入口](../../through183/images.py)核对审计稿的旧回执，再用本次的每份镜像重新解码和回放。首次错配在第 5 拍检出。独立观测与生产图对账分列。
 - 两族各自的 `{default,static-orc}/evidence/`：`native/多级路径` 下有交付和故障摘要，`timing.json` 保留旧包缺弧与未签核项。单项失败看对应步骤的首个异常与已上传材料；缺报告不能按通过处理。
 
+## 工程禁用具名开关
+
+查看 `physical/features/disabled.json`。按[禁用与恢复判据](../../stage188/disabled.md)，在[一字节异或电路](../../stage184/description/README.md)上固定一张图：`east → south` 有两条同向平行边，配置地址 4、7 分别开启 `a`、`bypass`。另有 `west → tap` 旁支 `watch`，地址 4 为零时导通。位序为高位先发，地址 0～3 是异或四行，5、6 是另一输入和输出。
+
+| `--pins` 顶层的 `disabled_switches` | 独立预期 |
+| --- | --- |
+| 省略、空列表、最后撤回 | `6e`，原边序号 0，撤回后完整交付件与原稿一致 |
+| `["a"]` | 源包和编制包均为 `67`，原边序号 1，显式整网和支路求解也应如此 |
+| `["watch","bypass"]` | `6e`，交付和 `device inspect --report` 按名称排序列出两项 |
+| `["a","bypass"]` | 同一输入的两条路都断，不能发布 |
+| `["a","watch"]` | 布局不经过旁支，但 `67` 会让它导通，不能发布 |
+
+在实际 `67` 交付报告中追加禁用 `watch`，保留镜像、布局和电路不动，`device diff` 也应拒绝。恢复报告后，比较原稿与改线稿应只有一个字节不同，站点未改，移除 `a` 并加入 `bypass`。
+
 ## 追加预登记：从实际解包程序验证后续能力
 
 基于 `d6a99eff`，在相同的 `physical-kits` 作业内从空目录分别运行普通版和静态 ORC 版。沿用[上游故障清单](../../../docs/studies/pir-regressions.md)中声明漏用、共享字段错配、缺弧误选与旧路径误用的判据。用下列公开夹具的手算字节和故障点验收实际交付，原有 Rust 测试仍负责完整输入穷举、逐沿行为与细粒度故障检查。
