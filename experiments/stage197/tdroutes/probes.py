@@ -31,6 +31,8 @@ def main():
     cli.add_argument("--coverage", type=Path, nargs=3, metavar=("MODEL", "CONTROLS", "CONSTANTS"))
     cli.add_argument("--new-designs", type=Path)
     cli.add_argument("--idle", action="store_true", help="check unoccupied tile positions on the training group")
+    cli.add_argument("--ownership", action="store_true")
+    cli.add_argument("--review", type=Path, nargs=2, metavar=("ORIGINAL", "HELD"))
     args = cli.parse_args()
     os.umask(0o077)
     out = args.out.resolve()
@@ -65,6 +67,10 @@ def main():
         cli.error("new designs require a coverage check")
     if args.idle and not (args.coverage and args.learn):
         cli.error("idle requires the coverage training group")
+    if args.ownership and not (args.coverage and args.learn and not args.idle):
+        cli.error("ownership requires the original coverage training group")
+    if args.review and not (args.new_designs and args.coverage):
+        cli.error("review requires the original coverage tests")
     if args.boundary and not (args.conductors or args.coverage):
         cli.error("boundary requires conductors")
     if args.separate and not (args.learn or args.challenge):

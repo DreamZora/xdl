@@ -19,6 +19,8 @@ def coverage(args, reader, src, out):
     if args.learn:
         if args.idle:
             reader.extend(["--ro-bind", src/"tdroutes/idle.py", "/idle.py"])
+        if args.ownership:
+            reader.extend(["--ro-bind", src/"tdroutes/idle.py", "/ownership.py"])
         groups = dict(training=PILOT+OTHERS+RESERVE+FRESH)
         inputs = mount(args, reader, src, out, groups, zip(
             args.learn, (PILOT, OTHERS, RESERVE, FRESH), strict=True))
@@ -35,6 +37,11 @@ def coverage(args, reader, src, out):
     if args.new_designs:
         groups["new"] = ROUTING
         folders.append((args.new_designs, ROUTING))
+    if args.review:
+        from ..tddata.boards import OWNERSHIP
+        original, held = args.review
+        groups["held"] = OWNERSHIP
+        folders.append((held, OWNERSHIP))
     inputs = mount(args, reader, src, out, groups, folders)
     reader.extend(["--ro-bind", candidate.resolve()/"model", "/profiles"])
     predicted, inspected = out/"predicted", out/"inspected"
@@ -43,6 +50,9 @@ def coverage(args, reader, src, out):
     prep = run([*reader, "--bind", predicted, "/predict", *cmd], out/"predict.log")
     require(prep.returncode == 0, "grid prediction failed")
     save_report(out/"plan.json", prep.stdout)
+    if args.review:
+        reader.extend(["--ro-bind", original.resolve()/"predicted", "/previous",
+                       "--ro-bind", original.resolve()/"inspected", "/received"])
     result = run([*reader, *inputs, "--ro-bind", predicted, "/predict", "--bind", inspected, "/inspect",
                   *cmd], out/"check.log")
     require(result.returncode == 0, "grid comparison failed")

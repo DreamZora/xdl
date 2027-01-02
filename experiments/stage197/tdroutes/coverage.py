@@ -120,6 +120,9 @@ def train(groups):
                 pending.append((name, offset, values))
             else:
                 stats["reserved"] += 1
+    if Path("/ownership.py").exists():
+        import ownership
+        pending, stats["unstable"] = ownership.stable_candidates(groups, pending, observations, locate)
     occupancy = Counter(b+d for _, d, _ in pending for b in anchors)
     extra = []
     for name, delta, values in pending:
@@ -187,6 +190,36 @@ def predict(groups):
     return report
 
 
+def ownership(query):
+    return {bit: (name, value) for name, _, positions, values, _, _ in query
+            for bit, value in zip(positions, values, strict=True)}
+
+
+def compare_owners(report, design, index, image, query):
+    prior = Path("/previous")/(design.replace("/", "-")+".json")
+    old = ownership(json.loads(prior.read_text()))
+    new = ownership(query)
+    original = json.loads((Path("/received")/f"{index}.json").read_text())
+    check(len(old) == len(original), "different projection")
+    counts = report.setdefault("comparison", Counter())
+    for bit, value, measured in original:
+        owner, expected = old[bit]
+        check(expected == value and pins.at(image, bit) == measured, "changed image or expected value")
+        if bit not in new:
+            status = "removed"
+        else:
+            actual_owner, current = new[bit]
+            status = "retained" if actual_owner == owner else "reassigned"
+            if status == "retained":
+                check(current == expected, "retrained old prediction")
+            counts[status+"_wrong"] += current != measured
+        counts[status] += 1
+        counts[status+"_old_wrong"] += value != measured
+    for bit in new.keys()-old.keys():
+        counts["added"] += 1
+        counts["added_wrong"] += pins.at(image, bit) != new[bit][1]
+
+
 def verify(groups):
     import transport
     diagnostics = []
@@ -201,6 +234,8 @@ def verify(groups):
             project = design.split("/")[0]
             image = parse(raw, project)
             top = "yadan_blink" if project == "hand_blink" else project
+            if Path("/previous").exists() and group != "held":
+                compare_owners(report, design, index, image, query)
             points = []
             for name, origin, pos, expected, matches, other in query:
                 actual = [pins.at(image, p) for p in pos]
@@ -239,7 +274,7 @@ def verify(groups):
                 with Path("/inspect/wrong-top.toml").open("x") as f:
                     f.write(Path("/part").read_text()+"\n"+transport.envelope(raw, template, project))
             index += 1
-    check(report["controls"] and index in (108, 132), "counterexamples")
+    check(report["controls"] and index in (108, 132, 156), "counterexamples")
     with Path("/inspect/differences.json").open("x") as f:
         json.dump(diagnostics, f)
     return report

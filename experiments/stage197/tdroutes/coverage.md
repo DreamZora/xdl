@@ -49,3 +49,19 @@ python3 -B -m experiments.stage197.tddata.boards --history "$HISTORY" \
 ### 用同样的规则重新判定全部候选
 
 优先否决闲置仍变化的位，然后再算分区内所有地址的重叠。这样原先同一位置的两个候选中，仅当所有竞争解释已被校准反例独立排除时，另一个才可复查。不得只在以前验错的八个位置上应用。仍以原 54 份资料对照全部块，旧 96 位保持原条件，保留错误位的具体去向。旧稿反查要能区分排除和预测修复：在旧 132 份中分别给出 587,078 个查询的保留、移除、改归、增加数，各自使用真实值。候选放置相同但换归属也要计算。另留全新种子 20、21，三工程四策略 24 份。仍有错误则保留原件并回到归属条件排查。相同位置的历史差异不能由新增查询抵消。
+
+### 先否决不稳定解释再检查地址冲突
+
+校准仍取原 54 份。排除 215 项不稳定解释后，冲突项剩 97，候选由 888 位变为 946 位。接法、原始布局与判定范围未变。
+
+```bash
+"${coverage[@]}" --learn "$PILOT" "$OTHERS" "$RESERVE" "$FRESH" \
+    --ownership --out "$PRIVATE/owners"
+python3 -B -m experiments.stage197.tddata.boards --history "$HISTORY" \
+    --td-root "$TD_ROOT" --license-dir "$TD_LICENSE_DIR" --group ownership --out "$PRIVATE/ownership"
+"${coverage[@]}" --challenge "$PRIVATE/owners" "$SERIAL" "$PRIVATE/switches" \
+    --separate "$PRIVATE/selectors" --boundary "$PRIVATE/boundary" --new-designs "$PRIVATE/routing" \
+    --review "$PRIVATE/grid-total" "$PRIVATE/ownership" --out "$PRIVATE/owner-score"
+```
+
+`comparison` 中的 `removed_old_wrong` 为原先错误、如今不再提出的预测，不能算作该位已预测正确。新增 24 份只出现在 `held`。

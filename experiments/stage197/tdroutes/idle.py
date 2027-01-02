@@ -7,6 +7,50 @@ from frames import check, parse
 from separate import WIDTH
 
 
+def stable_candidates(groups, pending, observed, locate):
+    """Reject unstable ownership before checking overlap between tile instances."""
+    active = defaultdict(set)
+    for name, sources in observed.items():
+        for rows in sources.values():
+            for design, xy, _ in rows:
+                active[design, xy].add(name)
+    rejected = set()
+    anchors = {(x,y): locate(f"x{x}y{y}z0")[0] for x in range(1,40) for y in range(1,71) if x%8}
+    # For each tile, pack just the requested bits. A change is allowed
+    # only at destinations actually named in that tile.
+    from separate import extract
+    from itertools import groupby
+    blocks, masks = [], {}
+    occupied = defaultdict(int)
+    shift = 0
+    for _, group in groupby(enumerate(sorted({d for _, d, _ in pending})), lambda pair: pair[1]-pair[0]):
+        section = [v for _, v in group]
+        blocks.append((section[0], len(section)))
+        for offset in reversed(section):
+            masks[offset] = 1 << shift
+            shift += 1
+    for name, offset, _ in pending:
+        occupied[name] |= masks[offset]
+    always_high = dict(occupied)
+    ever_high = defaultdict(int)
+    for design in groups["training"]:
+        raw = b"".join(parse((Path("/images")/design).read_bytes(), design.split("/")[0]))
+        for xy, anchor in anchors.items():
+            current = active.get((design, xy), ())
+            values = extract(raw, anchor, blocks)
+            for name, mask in occupied.items():
+                if name not in current:
+                    always_high[name] &= values
+                    ever_high[name] |= values & mask
+    retained = []
+    for name, offset, values in pending:
+        if (ever_high[name] ^ always_high[name]) & masks[offset]:
+            rejected.add((name,offset))
+        else:
+            retained.append((name,offset,values))
+    return retained, len(rejected)
+
+
 def measure(groups, extra, observed, locate):
     anchors = {(x,y): locate(f"x{x}y{y}z0")[0] for x in range(1,40) for y in range(1,71) if x%8}
     selected = defaultdict(set)
