@@ -21,7 +21,8 @@ def main():
     cli = ArgumentParser(description=__doc__)
     for option in ("out", "archive"):
         cli.add_argument("--"+option, type=Path, required=True)
-    cli.add_argument("action", choices=("survey", "learn"))
+    cli.add_argument("action", choices=("survey", "learn", "codes", "check"))
+    cli.add_argument("--codes", type=Path)
     args = cli.parse_args()
     os.umask(0o077)
     args.out = args.out.resolve()
@@ -32,14 +33,16 @@ def main():
     command.extend(["--ro-bind", HERE/"probe.py", "/probe.py"])
     command.extend(["--ro-bind", HERE.parent/"columns.py", "/columns.py"])
     for tag, batch in (("extra", TRAIN), ("challenge", TEST)):
-        if args.action == "learn" and tag == "challenge":
+        if args.action in ("learn","codes") and tag == "challenge" or args.action == "check" and tag == "extra":
             continue
         for folder, cases in batch:
             for case in cases:
                 top = args.original/folder/case/"td"
                 command.extend(["--ro-bind", top/"design.pnl", "/"+tag+"/"+case])
-                if args.action == "learn":
+                if args.action != "survey":
                     command.extend(["--ro-bind", top/"design.bit", "/images/"+case])
+    if args.action == "check":
+        command.extend(["--ro-bind", (args.codes/"private/fields.json").resolve(strict=True), "/candidates.json"])
     private = args.out/"private"
     private.mkdir()
     command.extend(["--bind", private, "/out"])

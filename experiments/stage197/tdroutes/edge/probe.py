@@ -66,7 +66,8 @@ def survey(report):
             current = choices[0]
         if any(row[3].startswith("outside") for row in path):
             found[terminal] = path
-    report["first_outside"] = sum(next(row[3] for row in p if row[3] != "known").startswith("outside") for p in found.values())
+    report["first_outside"] = sum(next(row[3] for row in p if row[3] != "known").startswith("outside")
+                                  for p in found.values())
     report["matches"] = len(found)
     report["paths"] = [[s[3] for s in p] for p in found.values()]
     for group in ("plans","extra","challenge"):
@@ -153,9 +154,77 @@ def learn(report):
         json.dump(detail,out)
 
 
+def codes(report):
+    from columns import eligible
+    from learn import extend
+
+    profiles, locate = gaps.install()
+    extend(profiles)
+    options = eligible(profiles)
+    review = Path("/candidates.json").exists()
+    if review:
+        frozen = json.loads(Path("/candidates.json").read_bytes())
+    else:
+        frozen = None
+    expected = report["known"] = Counter()
+    series = defaultdict(list)
+    idle = defaultdict(set)
+    positions = [x for x in range(1,40) if tile(x,1)]
+    targets = {name: sorted(next(iter(profiles[name].values()))) for name in options if options[name]}
+    for file, uses, image in records("challenge" if review else "extra", expected):
+        def value(p):
+            check(0 <= p < len(image)*8, "address bounds")
+            return image[p//8] >> (7-p%8) & 1
+        for x in positions:
+            base = locate(f"x{x}y0z0")[0]
+            for name,addrs in targets.items():
+                values = tuple(value(base+k) for k in addrs)
+                if (x,name) not in uses:
+                    idle[name].add(values)
+                    continue
+                src = uses[x,name]
+                series[name,src].append((str(file),x,values))
+                if src in options[name]:
+                    for k, v in options[name][src].items():
+                        expected["bits"] += 1
+                        expected["wrong"] += v != value(base+k)
+                        expected["off_by_one"] += v != value(base+k+1)
+                        expected["off_by_frame"] += v != value(base+k+3904)
+                    expected["matches"] += 1
+                else:
+                    expected["unknown"] += 1
+    candidates = []
+    info = []
+    counts = report["scope"] = Counter()
+    for (name,src), rows in sorted(series.items()):
+        possible = set(vals for _,_,vals in rows)
+        sites = set(x for _,x,_ in rows)
+        files = set(f for f,_,_ in rows)
+        reason = "repeat"
+        data = list(rows[0][2])
+        if len(possible)>1:
+            reason = "varies"
+        elif not any(data) or rows[0][2] in idle[name]:
+            reason = "idle"
+        elif src in profiles[name] and [profiles[name][src][p] for p in targets[name]] != data:
+            reason = "old-mismatch"
+        elif not review and (len(sites)<2 or len(files)<2):
+            reason = "few"
+        elif review and [name,list(src),data] not in frozen:
+            reason = "unseen"
+        counts[reason] += 1
+        if reason == "repeat":
+            candidates.append([name,src,data])
+        info.append([name,src,reason,data,sorted(sites),len(files),len(rows),len(idle[name])])
+    for file,data in [("fields",candidates),("detail",info)]:
+        with Path("/out",file+".json").open("x") as stream:
+            json.dump(data,stream)
+    check(expected["wrong"] == 0 and expected["off_by_one"] and expected["off_by_frame"], "edge displacement")
+
+
 if __name__ == "__main__":
     report = {}
     try:
-        {"survey":survey, "learn":learn}[sys.argv[1]](report)
+        {"survey":survey, "learn":learn, "codes":codes, "check":codes}[sys.argv[1]](report)
     finally:
         print(json.dumps(report,indent=2))
