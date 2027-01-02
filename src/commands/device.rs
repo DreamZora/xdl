@@ -133,15 +133,27 @@ fn source(dir: &Path) -> Result<(Description, String, String), String> {
     Ok((desc, digest(&text), text))
 }
 
+fn compact<T>(
+    dir: &Path,
+    decode: impl FnOnce(Vec<u8>, &[u8]) -> Result<(Device, T, String), String>,
+) -> Result<(Device, T, Value, String), String> {
+    let metadata = read(dir, "device.json")?;
+    let switches = read(dir, "switches.bin")?;
+    let (device, result, id) = decode(metadata, &switches)?;
+    let data = json!({"device.json":id, "switches.bin":device.switches_sha256});
+    Ok((device, result, data, id))
+}
+
 /// Project locks cover the original metadata, including all inline switches.
 /// A legacy device.json instead binds the bytes of its separate switches.bin.
 pub(super) fn load(dir: &Path) -> Result<(Description, Value, String), String> {
-    match input(dir)? {
+    load_input(dir, input(dir)?)
+}
+
+fn load_input(dir: &Path, kind: Input) -> Result<(Description, Value, String), String> {
+    match kind {
         Input::Legacy => {
-            let metadata = read(dir, "device.json")?;
-            let switches = read(dir, "switches.bin")?;
-            let (device, graph, id) = Device::read_package(metadata, &switches)?;
-            let data = json!({"device.json":id, "switches.bin":device.switches_sha256});
+            let (device, graph, data, id) = compact(dir, Device::read_package)?;
             let desc = Description {
                 device,
                 graph,
@@ -161,13 +173,27 @@ pub(super) fn load(dir: &Path) -> Result<(Description, Value, String), String> {
     }
 }
 
+fn check(dir: &Path) -> Result<Value, String> {
+    let kind = input(dir)?;
+    if matches!(kind, Input::Legacy) {
+        let (device, count, data, id) = compact(dir, Device::check_package)?;
+        return Ok(summary(&device, count, data, id));
+    }
+    let (desc, data, id) = load_input(dir, kind)?;
+    Ok(receipt(&desc, data, id))
+}
+
 fn receipt(desc: &Description, data: Value, id: String) -> Value {
-    let device = &desc.device;
+    let count = desc.graph.edges.iter().map(Vec::len).sum();
+    summary(&desc.device, count, data, id)
+}
+
+fn summary(device: &Device, switches: usize, data: Value, id: String) -> Value {
     json!({
         "status":"ok", "schema":device.schema, "part":device.part,
         "package":device.package, "revision":device.revision,
         "wires":device.wires, "bits":device.bits, "sites":device.sites.len(),
-        "switches":desc.graph.edges.iter().map(Vec::len).sum::<usize>(),
+        "switches":switches,
         "data_sha256":data, "fabric_sha256":id,
     })
 }
@@ -215,9 +241,7 @@ pub(super) fn run(args: impl Iterator<Item = String>) -> Result<ExitCode, String
             diff::run(tail).map_err(|e| format!("E_DEVICE_DIFF: {e}"))?
         }
         [op, dir] if op == "check" => {
-            let (desc, data, id) =
-                load(Path::new(dir)).map_err(|e| format!("E_DEVICE_DATA: {e}"))?;
-            receipt(&desc, data, id)
+            check(Path::new(dir)).map_err(|e| format!("E_DEVICE_DATA: {e}"))?
         }
         [op, dir, option, out] if op == "compile" && option == "--out" => {
             compile(Path::new(dir), Path::new(out))?

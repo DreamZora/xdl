@@ -46,7 +46,8 @@ impl Device {
     /// switches and sites so a different seed cannot expose invalid indices.
     pub fn read(metadata: &[u8], switches: &[u8]) -> Result<(Self, Graph), String> {
         let device = Self::parse(metadata)?;
-        let graph = device.checked_graph(switches)?;
+        device.check_data(switches)?;
+        let graph = device.switches(switches)?;
         Ok((device, graph))
     }
 
@@ -56,23 +57,39 @@ impl Device {
         metadata: Vec<u8>,
         switches: &[u8],
     ) -> Result<(Self, Graph, String), String> {
+        let (device, id) = Self::package(metadata, switches)?;
+        let graph = device.switches(switches)?;
+        Ok((device, graph, id))
+    }
+
+    /// Validate exactly the same records as `read_package`, but return
+    /// their count without materializing a graph for an unused solver.
+    pub fn check_package(
+        metadata: Vec<u8>,
+        switches: &[u8],
+    ) -> Result<(Self, usize, String), String> {
+        let (device, id) = Self::package(metadata, switches)?;
+        let count = device.scan(switches, |_, _| {}, |_| {})?;
+        Ok((device, count, id))
+    }
+
+    fn package(metadata: Vec<u8>, switches: &[u8]) -> Result<(Self, String), String> {
         let device = Self::parse(&metadata)?;
         let id = crate::dump::hex(Sha256::digest(&metadata));
         drop(metadata);
-        let graph = device.checked_graph(switches)?;
-        Ok((device, graph, id))
+        device.check_data(switches)?;
+        Ok((device, id))
     }
 
     fn parse(metadata: &[u8]) -> Result<Self, String> {
         serde_json::from_slice(metadata).map_err(|e| format!("device.json: {e}"))
     }
 
-    fn checked_graph(&self, switches: &[u8]) -> Result<Graph, String> {
+    fn check_data(&self, switches: &[u8]) -> Result<(), String> {
         if self.switches_sha256 != crate::dump::hex(Sha256::digest(switches)) {
             return Err("switches.bin: integrity mismatch with device.json".into());
         }
-        self.validate()?;
-        self.switches(switches)
+        self.validate()
     }
 
     fn validate(&self) -> Result<(), String> {
@@ -203,10 +220,28 @@ impl Device {
         (rows, writes)
     }
 
-    fn switches(&self, mut bytes: &[u8]) -> Result<Graph, String> {
+    fn switches(&self, bytes: &[u8]) -> Result<Graph, String> {
         let (rows, total) = self.switch_sizes(bytes);
         let mut edges: Vec<_> = rows.into_iter().map(Vec::with_capacity).collect();
         let mut writes = Vec::with_capacity(total);
+        self.scan(
+            bytes,
+            |from, edge| edges[from].push(edge),
+            |v| writes.push(v),
+        )?;
+        Ok(Graph { edges, writes })
+    }
+
+    // Retain file order even when source rows are interleaved. The count-only
+    // consumer must still reject out-of-range writes and unaddressable starts.
+    fn scan(
+        &self,
+        mut bytes: &[u8],
+        mut edge: impl FnMut(usize, Edge),
+        mut write: impl FnMut(u32),
+    ) -> Result<usize, String> {
+        let mut records = 0;
+        let mut offset = 0usize;
         while !bytes.is_empty() {
             let Some((header, rest)) = bytes.split_first_chunk::<16>() else {
                 return Err("switches.bin: truncated switch header".into());
@@ -221,7 +256,7 @@ impl Device {
             }
             let (settings, tail) = rest.split_at(count as usize * 4);
             bytes = tail;
-            let start = u32::try_from(writes.len()).map_err(|_| "too many switch settings")?;
+            let start = u32::try_from(offset).map_err(|_| "too many switch settings")?;
             for chunk in settings.as_chunks::<4>().0 {
                 let v = u32::from_le_bytes(*chunk);
                 if v >> 1 >= self.bits {
@@ -230,17 +265,22 @@ impl Device {
                         v >> 1
                     ));
                 }
-                writes.push(v);
+                write(v);
             }
-            edges[from as usize].push(Edge {
-                to,
-                start,
-                count,
-                invert: flags >> 31 != 0,
-                delay_ps: flags & 0x7fff_ffff,
-            });
+            edge(
+                from as usize,
+                Edge {
+                    to,
+                    start,
+                    count,
+                    invert: flags >> 31 != 0,
+                    delay_ps: flags & 0x7fff_ffff,
+                },
+            );
+            records += 1;
+            offset += count as usize;
         }
-        Ok(Graph { edges, writes })
+        Ok(records)
     }
 }
 
