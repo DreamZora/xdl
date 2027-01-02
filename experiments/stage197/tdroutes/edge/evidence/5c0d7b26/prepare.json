@@ -1,0 +1,62 @@
+{
+  "first_outside": 5,
+  "matches": 7,
+  "paths": [
+    [
+      "known",
+      "duplicate",
+      "outside-known",
+      "outside-unknown",
+      "unknown"
+    ],
+    [
+      "known",
+      "outside-known",
+      "known"
+    ],
+    [
+      "known",
+      "outside-duplicate",
+      "known"
+    ],
+    [
+      "known",
+      "duplicate",
+      "outside-known",
+      "known"
+    ],
+    [
+      "known",
+      "outside-unknown",
+      "known"
+    ],
+    [
+      "known",
+      "outside-known",
+      "known"
+    ],
+    [
+      "known",
+      "outside-known",
+      "known"
+    ]
+  ],
+  "hand": [
+    {
+      "control": "runtime-41",
+      "bits": 10,
+      "wrong": 0
+    },
+    {
+      "control": "timing-1",
+      "bits": 10,
+      "wrong": 0
+    }
+  ],
+  "single_column_reviewed": true,
+  "added": 5,
+  "routes": 78,
+  "new_switches": 15,
+  "added_bits": 129,
+  "y0_bits": 47
+}

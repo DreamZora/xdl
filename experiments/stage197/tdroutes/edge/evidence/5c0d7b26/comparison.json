@@ -1,0 +1,106 @@
+{
+  "first_outside": 5,
+  "matches": 7,
+  "paths": [
+    [
+      "known",
+      "duplicate",
+      "outside-known",
+      "outside-unknown",
+      "unknown"
+    ],
+    [
+      "known",
+      "outside-known",
+      "known"
+    ],
+    [
+      "known",
+      "outside-duplicate",
+      "known"
+    ],
+    [
+      "known",
+      "duplicate",
+      "outside-known",
+      "known"
+    ],
+    [
+      "known",
+      "outside-unknown",
+      "known"
+    ],
+    [
+      "known",
+      "outside-known",
+      "known"
+    ],
+    [
+      "known",
+      "outside-known",
+      "known"
+    ]
+  ],
+  "cases": {
+    "base": {
+      "absolute": 3012,
+      "wrong": 0,
+      "changed": 0,
+      "receivers": 78,
+      "switches": 200,
+      "added": 129,
+      "nets": 50,
+      "added_ones": 28,
+      "unknown_delays": 213,
+      "image_states": 16777216,
+      "circuit_states": 16777216
+    },
+    "all": {
+      "absolute": 3012,
+      "wrong": 0,
+      "changed": 47,
+      "receivers": 78,
+      "switches": 200,
+      "added": 129,
+      "nets": 50,
+      "added_ones": 28,
+      "unknown_delays": 214,
+      "image_states": 16777216,
+      "circuit_states": 16777216
+    },
+    "restore": {
+      "absolute": 3012,
+      "wrong": 0,
+      "changed": 0,
+      "receivers": 78,
+      "switches": 200,
+      "added": 129,
+      "nets": 50,
+      "added_ones": 28,
+      "unknown_delays": 213,
+      "image_states": 16777216,
+      "circuit_states": 16777216
+    }
+  },
+  "revision": "d1bfd340b15ad125eb5839a5dc7c19a94eb9c9af30af8b0e79e520d569beb5aa",
+  "board": "not_run",
+  "timing": "not_verified",
+  "faults": [
+    "no unique predecessor",
+    "no unique predecessor",
+    "unknown selector",
+    "no unique predecessor",
+    "no unique predecessor",
+    "unknown selector",
+    "no unique predecessor",
+    "no unique predecessor",
+    "unknown selector",
+    "no unique predecessor",
+    "no unique predecessor",
+    "unknown selector",
+    "no unique predecessor",
+    "no unique predecessor",
+    "unknown selector"
+  ],
+  "restored": true
+}

@@ -1,0 +1,10 @@
+{
+  "revision": "d1bfd340b15ad125eb5839a5dc7c19a94eb9c9af30af8b0e79e520d569beb5aa",
+  "cases": {
+    "base": "delivered",
+    "all": "delivered",
+    "open": "E_IMPLEMENT",
+    "conflict": "E_IMPLEMENT",
+    "restore": "delivered"
+  }
+}
