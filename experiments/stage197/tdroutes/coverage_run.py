@@ -44,6 +44,16 @@ def coverage(args, reader, src, out):
         folders.append((held, OWNERSHIP))
     inputs = mount(args, reader, src, out, groups, folders)
     reader.extend(["--ro-bind", candidate.resolve()/"model", "/profiles"])
+    if args.gaps:
+        for folder, cases in folders:
+            for design in cases:
+                inputs.extend(["--ro-bind", (folder/design/"sample.json").resolve(), "/stats/"+design])
+        reader.extend(["--ro-bind", src/"tdroutes/gaps.py", "/gaps.py"])
+        result = run([*reader, *inputs, "/usr/bin/python3", "-SB", "/gaps.py"], out/"gaps.log")
+        if result.stdout:
+            save_report(out/"report.json", result.stdout)
+        require(result.returncode == 0, "uncovered terminal analysis failed")
+        return
     predicted, inspected = out/"predicted", out/"inspected"
     predicted.mkdir()
     inspected.mkdir()
