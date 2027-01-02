@@ -142,3 +142,15 @@ inputs+=(--extra "$p/serial-source-finish-1/data/upgrade.json")
 ```
 
 按每个物理前驱与目的、实际经过的开关和相关写位对照 `prior`。这批首次把 460 条路径全部接入同一图。与另一组站点证据交叉时发现 E5 候选与逻辑模式重叠，故这份配置窗口只作为原始读回保留，不能把重叠部分算作独立路由位。
+
+### 将已知模式设置从 E5 中排除
+
+用另一组已有单项校准的实际位置核对 E5 的所有字段，参照[片内控制](../../tdcarry/modes/README.md)。三处各排除 6 位，剩余 11 位仍须能区分实际来源，且新增候选中该值必须唯一。只允许移除相应的零位、原来每一条连接与所有其它写位不变，逐稿核对。
+
+```bash
+inputs+=(--modes "$p/modes-cal-2/data/controls.json")
+"${serial[@]}" --out "$p/serial-integrate-6" prepare "${inputs[@]}"
+"${serial[@]}" --out "$p/serial-integrated-native-6" produce --prepared "$p/serial-integrate-6"
+"${serial[@]}" --out "$p/serial-integrated-check-6" verify --production "$p/serial-integrated-native-6" \
+  --previous "$p/serial-integrated-native-5" "${inputs[@]}"
+```
