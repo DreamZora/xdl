@@ -1,0 +1,75 @@
+"""Run a private, offline comparison with archived TD transfers."""
+import argparse
+import json
+import os
+from pathlib import Path
+
+from ....evidence_output import save_report
+from ....stage133bind.sandbox import libs
+from ...td.reports import require
+from ...tdclock.mesh import inspector
+from ...tdpins.compare import run
+from ..joint import CASES, REVISION, mount
+
+HERE = Path(__file__).resolve().parent
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--archive", required=True, type=Path)
+    parser.add_argument("--out", required=True, type=Path)
+    args = parser.parse_args()
+    archive = args.archive.resolve(strict=True)
+    carry = archive/"tdcarry"
+    out = args.out.resolve()
+    require(out.parent == carry and out.name.startswith("connected-"), "private output")
+    require(os.sched_getaffinity(0) == {3}, "taskset -c 3")
+    kit = archive/"eg4-53278589939"
+    require((kit/"revision.txt").read_text().strip() == REVISION, "Actions revision")
+    os.umask(0o077)
+    out.mkdir()
+    data = out/"data"
+    data.mkdir()
+    reader = inspector()
+    mount(reader, HERE/"worker.py", "worker.py")
+    mount(reader, HERE.parent/"whole/check.py", "whole.py")
+    mount(reader, HERE.parents[1]/"tdpads/selection.py", "literal.py")
+    mount(reader, HERE.parent/"pins_only/prepare.py", "prepare.py")
+    prep = reader.copy()
+    mount(prep, carry/"join-1/model/expanded/device.toml", "original.toml")
+    mount(prep, carry/"tieoffs-model-2/data/device.toml", "ties.toml")
+    mount(prep, archive/"tdpads/plan-2/data", "pads")
+    made = run([*prep, "--bind", data, "/data", "/usr/bin/python3", "-SB", "/worker.py", "merge"],
+               out/"merge.log")
+    require(made.returncode == 0, "merge")
+    save_report(out/"inventory.json", made.stdout)
+    exe = kit/"xumi"
+    tools = ["--ro-bind", exe, "/xumi", *libs([exe]), "--chdir", "/work"]
+    compiled = run(["--bind", out, "/work", *tools, "--ro-bind", data/"device.toml", "/device/device.toml",
+                    "/xumi", "device", "compile", "/device", "--out", "pack"], out/"compile.log")
+    require(compiled.returncode == 0, "compile")
+    for name, (key, init, clock, _) in (CASES | {"conflict": CASES["base"], "recover": CASES["base"]}).items():
+        dest = out/name
+        dest.mkdir()
+        part = (data/"conflict.toml", "/part/device.toml") if name == "conflict" else (out/"pack", "/part")
+        result = run(["--bind", dest, "/work", *tools, "--ro-bind", *part,
+                      "--ro-bind", HERE.parent/"pins_only/divider.xum", "/divider.xum",
+                      "--ro-bind", data/(clock+".json"), "/pins.json", "/xumi", "implement", "/divider.xum",
+                      "--pins", "/pins.json", "--device-data", "/part", "-P", f"KEY={key}", "-P", f"INIT={init}",
+                      "--seed", "1", "--out", "delivery"], dest/"implement.log")
+        if name == "conflict":
+            require(result.returncode == 1 and "E_IMPLEMENT" in result.stderr
+                    and not (dest/"delivery").exists(), "conflict")
+        else:
+            require(result.returncode == 0 and json.loads(result.stdout)["implementation"] == "native", name)
+    for name in CASES:
+        mount(reader, carry/"join-td-1"/name/"td/design.bit", name+".bit")
+        mount(reader, carry/"pinless-produced-1/three"/name/"delivery", "prior/"+name)
+    mount(reader, out, "out")
+    checked = run([*reader, "/usr/bin/python3", "-SB", "/worker.py", "audit"], out/"audit.log")
+    require(checked.returncode == 0, "audit")
+    save_report(out/"report.json", checked.stdout)
+
+
+if __name__ == "__main__":
+    main()
