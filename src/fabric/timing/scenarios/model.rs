@@ -186,7 +186,7 @@ impl Delays {
             propagation(&format!("{at}.{pin}"), *delay)?;
         }
         for pin in self.setup.keys().chain(self.hold.keys()) {
-            if mode.kind == "registered_table" {
+            if crate::fabric::SAMPLED.contains(&mode.kind.as_str()) {
                 if !mode
                     .ports
                     .iter()

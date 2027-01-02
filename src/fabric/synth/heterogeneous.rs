@@ -3,6 +3,7 @@
 //! reachability and configuration conflicts are checked on the physical graph.
 use super::lut::{repack, Cut, Network};
 use super::{registered, tree, Cell, Circuit, Device, Net};
+use crate::fabric::{DFF, SAMPLED};
 use std::collections::{btree_map::Entry, BTreeMap, BTreeSet, HashMap};
 use std::rc::Rc;
 
@@ -41,11 +42,11 @@ impl<'d> Library<'d> {
     fn read(device: &'d Device) -> Result<Self, String> {
         let mut library = Self::default();
         for site in &device.sites {
-            if site.kind == "dff" {
-                library.registers.standalone += 1;
+            if let Some(edge) = DFF.iter().position(|&k| k == site.kind) {
+                library.registers.standalone[edge] += 1;
                 continue;
             }
-            if site.kind == "registered_table" {
+            if let Some(edge) = SAMPLED.iter().position(|&k| k == site.kind) {
                 let rows = site.params.len();
                 if !rows.is_power_of_two() {
                     return Err(format!(
@@ -54,7 +55,7 @@ impl<'d> Library<'d> {
                     ));
                 }
                 library.arity = library.arity.max(rows.ilog2() as usize);
-                library.registers.add(rows);
+                library.registers.add(edge, rows);
                 continue;
             }
             if site.kind.starts_with("table_tree:") {
@@ -454,11 +455,9 @@ pub(super) fn covers(logic: Network, device: &Device) -> Result<Vec<(String, Cir
             (cut, realizable(d))
         })?;
     let separate = sampled.is_none()
-        || (library.registers.standalone != 0
-            && cells
-                .iter()
-                .filter(|c| c.kind == "dff")
-                .all(|c| realizable(c.inputs["D"])));
+        || cells
+            .iter()
+            .all(|c| library.registers.separate(c, realizable));
     let plans = sampled
         .as_deref()
         .map(|roots| (roots, "-registered"))
@@ -478,7 +477,7 @@ pub(super) fn covers(logic: Network, device: &Device) -> Result<Vec<(String, Cir
             // physical rows for the combinational part of this cover.
             let Some(left) = roots
                 .iter()
-                .filter(|c| c.kind == "registered_table")
+                .filter(|c| SAMPLED.contains(&c.kind.as_str()))
                 .map(|c| c.params.len())
                 .chain(picks.iter().map(|p| p.mode.rows()))
                 .try_fold(remaining, |rows, count| rows.checked_sub(count))
@@ -510,7 +509,7 @@ fn pin_variants(covers: &mut Vec<(String, Circuit)>, mut remaining: usize) {
         let (label, circuit) = &covers[i];
         let mut swaps = Vec::new();
         for (index, cell) in circuit.cells.iter().enumerate() {
-            if matches!(cell.kind.as_str(), "lut" | "registered_table")
+            if (cell.kind == "lut" || SAMPLED.contains(&cell.kind.as_str()))
                 && cell.inputs.contains_key("I0")
                 && cell.params.len() >= 4
             {

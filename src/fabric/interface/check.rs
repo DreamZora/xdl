@@ -218,7 +218,7 @@ impl Mode {
         let mut fixed = HashSet::new();
         for key in &self.model {
             let site = package.site(key)?;
-            if site.kind != "dff"
+            if !crate::fabric::DFF.contains(&site.kind.as_str())
                 && !site.kind.starts_with("adff_")
                 && !site.kind.starts_with("truth:")
             {

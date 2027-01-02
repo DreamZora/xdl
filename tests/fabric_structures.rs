@@ -125,6 +125,34 @@ fn register_input_cut_needs_neither_a_standalone_lut_nor_a_standalone_ff() {
 }
 
 #[test]
+fn falling_table_cannot_absorb_a_rising_register_or_the_reverse() {
+    let part = compile(&SAMPLED.replace("rising", "falling")).unwrap();
+    let rising = xumi::compile("rise.xum", CAPTURE, &Default::default()).unwrap();
+    let falling = xumi::compile(
+        "fall.xum",
+        &CAPTURE.replace("rising", "falling"),
+        &Default::default(),
+    )
+    .unwrap();
+    let original = compile(SAMPLED).unwrap();
+    assert!(alternatives(&rising, &part.device).is_err());
+    assert!(alternatives(&falling, &original.device).is_err());
+    let covers = alternatives(&falling, &part.device).unwrap();
+    let table = covers[0]
+        .1
+        .cells
+        .iter()
+        .find(|c| c.kind == "registered_table_falling")
+        .unwrap();
+    let clock = covers[0].1.cells.iter().find(|c| c.name == "clk").unwrap();
+    assert_eq!(table.inputs["CLK"], clock.outputs["O"]);
+    for i in 0..8 {
+        let (a, b, c) = (i & 1, (i >> 1) & 1, i >> 2);
+        assert_eq!(table.params[i], ((a & !b) ^ c) as u8);
+    }
+}
+
+#[test]
 fn sampled_output_cannot_act_as_a_combinational_tap() {
     let source = CAPTURE
         .replace("out q:bit @d", "out q:bit @d, out tap:bit @d")
@@ -161,7 +189,7 @@ fn declarations_validate_topology_and_timing_before_mapping() {
             "kind=\"setup\", from=\"A\"",
             "timing role",
         ),
-        (SAMPLED, "rising", "falling", "edge"),
+        (SAMPLED, "rising", "both", "edge"),
         (SAMPLED, "to=\"capture\"", "to=\"held\"", "timing role"),
         (SAMPLED, "from=\"capture\"", "from=\"A\"", "timing role"),
         (SAMPLED, "name=\"data\"", "name=\"capture\"", "clock"),

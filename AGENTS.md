@@ -98,7 +98,7 @@ Xumi 是一门独立的参数化硬件描述语言。**让工程师能直接读�
 
 [第 184～197 阶段](docs/roadmap.md#第-184-至-197-阶段)的[交付边界](docs/stage-184-197.md)：原 [schema 1](experiments/fabric/contract.md) 继续支持。新包用 [schema 2](docs/stage-184-description.md)，先 `xumi device check DIR`，再用 [`device inspect`](docs/stage-196-inspect.md) 定位站点、开关或位址。只有二进制镜像时用 [`device inspect DIR --image FILE`](docs/stage-196-inspect.md#只有镜像和器件目录如何读出真值) 区分实际传输与省零。与固定写入相容不等于模式已选；同一规则下重编码不能代替独立行为回放。对比完整交付用 [`device diff DIR BEFORE AFTER`](docs/stage-196-inspect.md#比较两次物理交付)，按实例核对具名状态，不按局部网号推断等价。改物理选择须同时核对[九档镜像判据](docs/stage-185-hardware.md)、[双输出共享](docs/stage-187-fracture.md)、[时序缺项](docs/stage-189.md)、[硬接口](docs/stage-190-interfaces.md)、[求解器互换](docs/stage-192-routing.md)和[检查点恢复](docs/stage-193.md)。具名包用 [`Fabric::from_description` 和 `Physical::verify_with`](src/fabric/pir.rs) 携带原始声明和实际约束。默认与显式求解器、常驻复用与全量交付都要过同一物理检查。
 
-改具名器件 RAM 时，分别检查[显式全零、未知上电与初值丢失](experiments/stage190/storage/power-up.md)。换位选档须保留[原来的可行走线](experiments/stage188/site-order/README.md)，从镜像核对实际位置和全角结论。大图抽样不能声明穷尽。
+[普通触发器和表内寄存器](docs/stage-189.md#按实际采样沿验收物理模式)按上升或下降沿匹配。改物理时钟、模式或采样时检查不同沿的发射与捕获、异步释放、非等分波形和修改后的实际配置。改具名器件 RAM 时，分别检查[显式全零、未知上电与初值丢失](experiments/stage190/storage/power-up.md)。换位选档须保留[原来的可行走线](experiments/stage188/site-order/README.md)，从镜像核对实际位置和全角结论。大图抽样不能声明穷尽。
 
 手动 CI 选 `validation=pir` 跑接口、实际九档镜像和整机压力；`physical-kits` 跑[普通与静态 ORC 两套隔离交付](experiments/through197/kits/README.md)。选 `targets` 后按[专项范围](.github/targets/README.md#在-actions-运行)分测两族。`196` 复跑[首批工程](docs/stage-196-independent.md)、[第二批工程](docs/stage-196-fresh.md)、[扫描线工程](docs/stage-196-policy.md)和[原始答卷及错稿](experiments/stage196ai/REPLAY.md)。`holdout` 可单跑扫描线工程；公开回归不计独立样本。`ai196` 按[独立修改协议](experiments/stage196ai/host/README.md)先预检再派题，答卷评分期间不移动受测分支。
 

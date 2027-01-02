@@ -442,7 +442,7 @@ impl<'a> Bank<'a> {
                                 continue;
                             }
                             let q = logic.net();
-                            logic.dff(format!("{}$write${pin}", cell.name), clk, *net, q);
+                            logic.dff(format!("{}$write${pin}", cell.name), clk, *net, q, false);
                             *net = q;
                             if pin.starts_with('W') {
                                 captured.insert(pin.clone(), q);

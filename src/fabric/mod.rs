@@ -23,6 +23,20 @@ pub type Wire = u32;
 pub type Write = u32;
 pub type PinMap = BTreeMap<String, String>;
 
+// Keep rising mode keys stable in device data and saved implementations.
+// The suffix denotes a sampling edge, never a phase inversion on the net.
+const DFF: [&str; 2] = ["dff", "dff_falling"];
+const SAMPLED: [&str; 2] = ["registered_table", "registered_table_falling"];
+
+fn register_kind(falling: bool, asynchronous: Option<(bool, bool)>) -> String {
+    let Some((high, value)) = asynchronous else {
+        return DFF[usize::from(falling)].into();
+    };
+    let polarity = if high { "high" } else { "low" };
+    let edge = if falling { "_falling" } else { "" };
+    format!("adff_{polarity}_{}{edge}", u8::from(value))
+}
+
 #[derive(Debug, Clone, Serialize, Deserialize, Default, PartialEq, Eq)]
 pub struct Circuit {
     pub cells: Vec<Cell>,

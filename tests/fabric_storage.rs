@@ -235,6 +235,15 @@ fn design(source: &str, data: &str) -> Design {
         .unwrap()
 }
 
+#[test]
+fn a_falling_domain_cannot_be_assigned_to_a_rising_read_port() {
+    let dev = compile(DEVICE).unwrap().device;
+    let input = TENSOR.replace("domain tile = rising", "domain tile = falling");
+    let reason = synthesize(&design(&input, DATA), &dev).unwrap_err();
+    assert!(reason.contains("requires a rising read edge"), "{reason}");
+    synthesize(&design(TENSOR, DATA), &dev).unwrap();
+}
+
 // Mapping tests need shapes and gates but no placed routes. Keep the
 // physical example above separate from this library of additional modes.
 const CONTROLS: &str = r#"

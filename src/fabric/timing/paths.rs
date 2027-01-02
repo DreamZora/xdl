@@ -11,7 +11,7 @@ pub(super) enum Launch<'a> {
     Constant,
     PadClock(&'a str),
     Input(&'a str),
-    Clock(&'a str),
+    Clock(&'a str, bool),
 }
 
 #[derive(Clone, Copy)]
@@ -145,13 +145,14 @@ impl Trace {
         let start = match launch {
             Launch::Constant => Reference::internal(None, true),
             Launch::Input(port) => Reference::external(ir, port),
-            Launch::Clock(name) | Launch::PadClock(name) => Reference::internal(Some(name), true),
+            Launch::Clock(name, rising) => Reference::internal(Some(name), rising),
+            Launch::PadClock(name) => Reference::internal(Some(name), true),
         };
         let end = if cell.kind == "output" {
             Reference::external(ir, base_port(&cell.name))
         } else {
-            let rising =
-                !cell.kind.starts_with("ram_fall_") || route.to_pin.starts_with(['R', 'Q']);
+            let rising = !cell.kind.ends_with("_falling")
+                && (!cell.kind.starts_with("ram_fall_") || route.to_pin.starts_with(['R', 'Q']));
             Reference::internal(capture, rising)
         };
         let crossing = start.clock.is_some() && end.clock.is_some() && start.clock != end.clock;
@@ -160,9 +161,9 @@ impl Trace {
             Launch::Constant => "constant",
             Launch::Input(_) if cell.kind == "output" => "feedthrough",
             Launch::Input(_) => "input",
-            Launch::Clock(_) if cell.kind == "output" => "output",
-            Launch::Clock(_) if crossing => "cross_clock",
-            Launch::Clock(_) => "same_clock",
+            Launch::Clock(..) if cell.kind == "output" => "output",
+            Launch::Clock(..) if crossing => "cross_clock",
+            Launch::Clock(..) => "same_clock",
         };
         let budget = match launch {
             Launch::Constant | Launch::PadClock(_) => None,

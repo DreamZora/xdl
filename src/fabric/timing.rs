@@ -80,7 +80,8 @@ fn ram(kind: &str) -> bool {
 }
 
 fn register(kind: &str) -> bool {
-    matches!(kind, "dff" | "registered_table")
+    super::DFF.contains(&kind)
+        || super::SAMPLED.contains(&kind)
         || kind.starts_with("adff_")
         || kind.starts_with("clocked_product:")
 }
@@ -192,7 +193,7 @@ impl<'a> Analysis<'a> {
                     .ok_or_else(|| format!("{}: unknown timing boundary", cell.name))?;
                 let name = self.primary(cell, clock)?;
                 (
-                    Launch::Clock(name),
+                    Launch::Clock(name, !cell.kind.ends_with("_falling")),
                     Some(self.arc(index, "tcq", clock, pin)),
                 )
             }
@@ -200,11 +201,13 @@ impl<'a> Analysis<'a> {
         let mut arrival = self
             .trace
             .start(index, arc.map(|i| (i, self.arcs[i].delay_ps)));
-        if let (Launch::Clock(_), Some(id), Pass::Corner(view, early)) = (launch, arc, &self.pass) {
+        if let (Launch::Clock(_, rising), Some(id), Pass::Corner(view, early)) =
+            (launch, arc, &self.pass)
+        {
             let route = self.wiring.sinks[index][self.arcs[id].from];
             arrival.delay_ps = arrival
                 .delay_ps
-                .zip(view.insertion(route, true, *early))
+                .zip(view.insertion(route, rising, *early))
                 .map(|(data, clock)| data + clock);
         }
         self.arrivals

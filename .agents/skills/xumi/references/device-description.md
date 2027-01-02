@@ -20,7 +20,7 @@ d=experiments/stage184/description
 
 [表树](../../../../experiments/stage187/structures/tree/device.toml)用 `role="table_tree"`。每个输入只进一个叶表，根表 `address` 列出叶名。检查各表独立的行序，不能按整张大表计位。
 
-[表内寄存](../../../../experiments/stage187/structures/sampled/device.toml)用 `role="registered_table"`。沿用 `logic` 的局部图，另给 `clock` 和 `edge="rising"`。输出只在上升沿更新。若同时需要组合结果，须另有组合出口。即使器件没有独立的表和触发器，也能从仓库根运行：
+[表内寄存](../../../../experiments/stage187/structures/sampled/device.toml)用 `role="registered_table"`。沿用 `logic` 的局部图，另给 `clock` 和 `edge`。普通 `register` 与表内寄存均可声明 `edge="rising"` 或 `edge="falling"`，只能在对应沿采样。若同时需要组合结果，须另有组合出口。即使器件没有独立的表和触发器，也能从仓库根运行：
 
 ```sh
 d=experiments/stage187/structures/sampled

@@ -32,17 +32,6 @@ fn label(signal: &Signal, bit: usize) -> String {
     }
 }
 
-/// Canonical pin contract shared by device declarations and synthesis.
-/// The physical site must match the raw polarity and each bit's reset value.
-pub(super) fn async_kind(active_high: bool, value: bool) -> &'static str {
-    match (active_high, value) {
-        (false, false) => "adff_low_0",
-        (false, true) => "adff_low_1",
-        (true, false) => "adff_high_0",
-        (true, true) => "adff_high_1",
-    }
-}
-
 #[derive(Clone, Copy)]
 struct AsyncReset {
     pin: Net,
@@ -52,6 +41,7 @@ struct AsyncReset {
 #[derive(Clone, Copy)]
 struct Clock {
     pin: Net,
+    falling: bool,
     // Active-high qualification for synchronous D muxes and memory requests.
     reset: Option<Net>,
     // Drives the real asynchronous control, never a data-path mux.
@@ -61,13 +51,13 @@ struct Clock {
 impl Clock {
     fn sample(self, logic: &mut Network, name: String, data: Net, q: Net, init: Net) {
         if let Some(reset) = self.asynchronous {
-            logic.adff(name, self.pin, data, q, reset, init == HIGH);
+            logic.adff(name, self, data, q, reset, init == HIGH);
         } else {
             let d = match self.reset {
                 Some(reset) => logic.choose(reset, init, data),
                 None => data,
             };
-            logic.dff(name, self.pin, d, q);
+            logic.dff(name, self.pin, d, q, self.falling);
         }
     }
 
@@ -240,9 +230,12 @@ fn lower_plan<'d>(
     }
     let mut clocks = HashMap::new();
     for (key, domain) in &design.domains {
-        if domain.edge != Edge::Rising || (device.schema != 2 && domain.mode != ResetMode::Sync) {
+        if domain.edge == Edge::Both
+            || (device.schema != 2
+                && (domain.edge != Edge::Rising || domain.mode != ResetMode::Sync))
+        {
             let reason = if device.schema == 2 {
-                "register modes require a rising edge"
+                "register modes require one active edge"
             } else {
                 "fabric dff is rising-edge with synchronous or no reset"
             };
@@ -254,6 +247,7 @@ fn lower_plan<'d>(
         let raw = domain.reset.as_ref().map(|name| wires[name.as_str()][0]);
         let mut clock = Clock {
             pin: wires[domain.clock.as_str()][0],
+            falling: domain.edge == Edge::Falling,
             reset: raw.map(|pin| {
                 if domain.active_high {
                     pin
@@ -279,6 +273,12 @@ fn lower_plan<'d>(
     }
     let mut banks = Vec::new();
     for (index, memory) in design.memories.iter().enumerate() {
+        if clocks[memory.domain.as_str()].falling {
+            return Err(format!(
+                "{}:{}: memory {} requires a rising read edge",
+                design.source, memory.at.line, memory.name
+            ));
+        }
         charge(memory.width.saturating_mul(memory.depth), memory.at.line)?;
         let bank = Bank::allocate(
             memory,
@@ -420,8 +420,13 @@ fn lower_plan<'d>(
                 continue;
             }
         }
+        let edge = if cell.kind.ends_with("_falling") {
+            " (Falling edge)"
+        } else {
+            ""
+        };
         return Err(format!(
-            "{}: no {} mode for {}",
+            "{}: no {} mode for {}{edge}",
             design.module, cell.kind, cell.name
         ));
     }

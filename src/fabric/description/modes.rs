@@ -136,21 +136,15 @@ impl Mode {
                 async_reset,
                 arcs,
             } => {
-                if edge != "rising" {
-                    return Err(format!(
-                        "unsupported register edge {edge:?}; expected rising"
-                    ));
-                }
+                let falling = falling(edge)?;
                 ports.insert("CLK".into(), clock.clone());
                 ports.insert("D".into(), input.clone());
                 ports.insert("Q".into(), output.clone());
-                let kind = if let Some(reset) = async_reset {
+                let control = async_reset.as_ref().map(|reset| {
                     ports.insert("ARST".into(), reset.pin.clone());
-                    crate::fabric::synth::async_kind(reset.active_high, reset.value)
-                } else {
-                    "dff"
-                };
-                (kind.into(), arcs)
+                    (reset.active_high, reset.value)
+                });
+                (crate::fabric::register_kind(falling, control), arcs)
             }
             Self::TableTree {
                 inputs,
@@ -174,11 +168,7 @@ impl Mode {
                 arcs,
                 ..
             } => {
-                if edge != "rising" {
-                    return Err(format!(
-                        "unsupported registered table edge {edge:?}; expected rising"
-                    ));
-                }
+                let falling = falling(edge)?;
                 if nodes.iter().any(|node| node.name() == clock) {
                     return Err(format!("local name conflicts with clock {clock:?}"));
                 }
@@ -187,7 +177,7 @@ impl Mode {
                 }
                 ports.insert("CLK".into(), clock.clone());
                 ports.insert("Q".into(), output.clone());
-                ("registered_table".into(), arcs)
+                (crate::fabric::SAMPLED[usize::from(falling)].into(), arcs)
             }
             Self::Memory(memory) => {
                 let (kind, init) = memory.bind(&mut ports, budget)?;
@@ -271,6 +261,16 @@ impl Mode {
             pad,
             rows,
         })
+    }
+}
+
+fn falling(edge: &str) -> Result<bool, String> {
+    match edge {
+        "rising" => Ok(false),
+        "falling" => Ok(true),
+        _ => Err(format!(
+            "unsupported register edge {edge:?}; expected rising or falling"
+        )),
     }
 }
 

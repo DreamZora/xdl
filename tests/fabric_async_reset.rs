@@ -37,7 +37,7 @@ fn require_exact_declared_control_and_keep_schema_one_closed() {
         ("pin=\"force\"", "pin=\"sample\"", "duplicate pin"),
         ("active_high=false, ", "", "active_high"),
         (", value=true}", "}", "value"),
-        ("edge = \"rising\"", "edge = \"falling\"", "edge"),
+        ("edge = \"rising\"", "edge = \"both\"", "edge"),
     ] {
         let text = DEVICE.replacen(from, to, 1);
         let err = description::compile(&text).unwrap_err();
@@ -65,6 +65,7 @@ const HIGH: u64 = u64::MAX;
 
 struct Flop {
     clock: Net,
+    falling: bool,
     d: Net,
     q: Net,
     reset: Net,
@@ -89,7 +90,11 @@ struct Model {
 
 impl Model {
     fn new(design: &Design) -> Self {
-        let device = description::compile(DEVICE).unwrap().device;
+        Self::with_device(design, DEVICE)
+    }
+
+    fn with_device(design: &Design, part: &str) -> Self {
+        let device = description::compile(part).unwrap().device;
         let Circuit { cells } = synthesize(design, &device).unwrap();
         let ground = cells.len();
         let mut wires = vec![0; ground + 1];
@@ -112,6 +117,8 @@ impl Model {
                     out
                 }
                 kind => {
+                    let falling = kind.ends_with("_falling");
+                    let kind = kind.strip_suffix("_falling").unwrap_or(kind);
                     let (asserted, value) = match kind {
                         "adff_low_0" => (0, 0),
                         "adff_low_1" => (0, HIGH),
@@ -124,6 +131,7 @@ impl Model {
                     wires[q] = !value;
                     flops.push(Flop {
                         clock: cell.inputs["CLK"],
+                        falling,
                         d: cell.inputs["D"],
                         q,
                         reset: cell.inputs["ARST"],
@@ -173,12 +181,16 @@ impl Model {
     }
 
     fn rise(&mut self, pin: &str) {
+        self.edge(pin, false);
+    }
+
+    fn edge(&mut self, pin: &str, falling: bool) {
         self.settle();
         let clock = self.names[pin];
         for f in &mut self.flops {
             f.next = if self.wires[f.reset] == f.asserted {
                 f.value
-            } else if f.clock == clock {
+            } else if f.clock == clock && f.falling == falling {
                 self.wires[f.d]
             } else {
                 self.wires[f.q]
@@ -207,6 +219,26 @@ impl Model {
             if f.clock == first.clock && f.reset != first.reset {
                 assert_eq!((f.reset, f.asserted), (second.q, HIGH));
             }
+        }
+    }
+}
+
+#[test]
+fn release_and_state_use_only_the_declared_falling_edge() {
+    let top = design(&TOP.replace("rising", "falling"));
+    let mut m = Model::with_device(&top, &DEVICE.replace("rising", "falling"));
+    m.check_pair("clk", "rst_n");
+    let q = m.names["q"];
+    m.wires[m.names["en"]] = HIGH;
+    for _ in 0..2 {
+        m.drive_reset("rst_n", 0);
+        assert_eq!(m.wires[q], 0);
+        m.drive_reset("rst_n", HIGH);
+        for value in [0, 0, HIGH] {
+            m.rise("clk");
+            assert_eq!(m.wires[q], 0);
+            m.edge("clk", true);
+            assert_eq!(m.wires[q], value);
         }
     }
 }

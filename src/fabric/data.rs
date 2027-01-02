@@ -250,7 +250,7 @@ fn check_compact_mode(site: &super::Site) -> Result<(), String> {
     if site.kind.starts_with("table_tree:") {
         return super::synth::validate_tree(site);
     }
-    let registered = site.kind == "registered_table";
+    let registered = super::SAMPLED.contains(&site.kind.as_str());
     let rows = if let Some(table) = site.kind.strip_prefix("truth:") {
         if !site.params.is_empty() || !table.bytes().all(|c| matches!(c, b'0' | b'1')) {
             return Err(format!("{}: invalid fixed function", site.name));

@@ -231,7 +231,10 @@ pins={CLK="w",Q="r",D="s"}
     for value in ["0x01", "001"] {
         reject(&text.replace("0001", value), "4 binary rows");
     }
-    reject(&text.replace("rising", "falling"), "edge");
+    let falling = compile(&text.replace("rising", "falling")).unwrap().device;
+    assert_eq!(falling.sites[2].kind, "dff_falling");
+    assert_eq!(falling.timing.cells["dff_falling"].setup["D"], -3);
+    reject(&text.replace("rising", "both"), "edge");
     reject(&text.replace("to=\"Q\"", "to=\"D\""), "timing role");
     reject(&text.replace("role=\"clock\"", ""), "role");
 }

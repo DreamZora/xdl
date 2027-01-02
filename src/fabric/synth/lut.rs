@@ -1,7 +1,8 @@
 //! Grow truth tables bottom-up. A cut names the wires at its boundary,
 //! not the expressions that computed them. Register and RAM outputs are
 //! always leaves, so absorption cannot move logic across a clock edge.
-use super::{async_kind, bus, AsyncReset, Cell, Circuit, Net};
+use super::{bus, AsyncReset, Cell, Circuit, Clock, Net};
+use crate::fabric::register_kind;
 use crate::rtlil::bits::Logic;
 use std::collections::HashMap;
 use std::rc::Rc;
@@ -281,22 +282,30 @@ impl Network {
         false
     }
 
-    pub fn dff(&mut self, name: String, clk: Net, d: Net, q: Net) {
+    pub fn dff(&mut self, name: String, clk: Net, d: Net, q: Net, falling: bool) {
         self.cells.push(Cell {
             name,
-            kind: "dff".into(),
+            kind: register_kind(falling, None),
             inputs: [("CLK".into(), clk), ("D".into(), d)].into(),
             outputs: [("Q".into(), q)].into(),
             params: vec![],
         });
     }
 
-    pub fn adff(&mut self, name: String, clk: Net, d: Net, q: Net, reset: AsyncReset, value: bool) {
+    pub fn adff(
+        &mut self,
+        name: String,
+        clock: Clock,
+        d: Net,
+        q: Net,
+        reset: AsyncReset,
+        value: bool,
+    ) {
         self.cells.push(Cell {
             name,
-            kind: async_kind(reset.active_high, value).into(),
+            kind: register_kind(clock.falling, Some((reset.active_high, value))),
             inputs: [
-                ("CLK".into(), clk),
+                ("CLK".into(), clock.pin),
                 ("D".into(), d),
                 ("ARST".into(), reset.pin),
             ]
