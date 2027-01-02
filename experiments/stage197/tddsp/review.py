@@ -201,6 +201,7 @@ def sample(root, name):
     arcs,regs = delays(sdf,cells,width==18,units==2,mode=="both")
     check(regs==used["reg"] and used["gclk"]==int(name.startswith("global_") or mode in ("first","opposite")),"control resources")
     return dict(width=width,signs=signs, mode=mode, dsp=units, pads=used["pad"], ff=regs,
+                wiring=interconnect(sdf,cells),
                 global_clock=used["gclk"], dsp_iopath=arcs, local_clock_warning=bool(warnings)), frames, pnl, sdf, cells
 
 
@@ -241,3 +242,33 @@ def trace(name, binding):
             rows += 2
     check(len(results)==rows and final["status"]=="ok" and final["engine"]=="interpreter","native trace")
     return rows
+
+
+def interconnect(sdf, cells):
+    drivers = {}
+    receivers = {}
+    required = set()
+    for inst,(kind,_,ports) in cells.items():
+        for port, values in ports.items():
+            for i, signal in enumerate(values):
+                if signal.startswith(("open_n", "18'b")):
+                    continue
+                target = inst+"/"+port+(f"[{i}]" if len(values)>1 else "")
+                if port == "ipad":
+                    required.add((signal,target))
+                elif port == "opad":
+                    required.add((target,signal))
+                elif port in ("q","p","di","clko"):
+                    check(signal not in drivers,"multiply driven signal")
+                    drivers[signal] = target
+                else:
+                    check(target not in receivers,"duplicate pin")
+                    receivers[target] = signal
+    required.update((drivers[signal],target) for target,signal in receivers.items())
+    arcs = re.findall(r"\(INTERCONNECT (\S+) (\S+) \((\d+):(\d+):(\d+)\)\)",sdf.replace("\\",""))
+    check({(d,t) for d,t,*_ in arcs}==required and len(required)==len(arcs)==sdf.count("(INTERCONNECT"),
+          "routed links")
+    check(all(int(lo)<=int(mid)<=int(hi) for _,_,lo,mid,hi in arcs),"timing columns")
+    clocks = {int(hi) for d,t,_,_,hi in arcs if t.endswith("/clk")}
+    return dict(links=len(arcs), clock_net_max_ps=sorted(clocks),
+                product_outputs=sum("/p[" in d for d,t in required))

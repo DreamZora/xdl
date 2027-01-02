@@ -76,7 +76,7 @@ if __name__ == "__main__" and sys.argv[1]=="train":
 
 def verify():
     from copy import deepcopy
-    from review import sample, endpoints, delays, trace
+    from review import sample, endpoints, delays, trace, interconnect
     summary = dict(logic={}, matching={}, held={}, faults=[])
     controls = calibrate()
     ref, baseline = control("raw_00")
@@ -123,6 +123,9 @@ def verify():
                 summary["faults"].append(reject(why,endpoints,bad,name))
             summary["faults"].append(reject("DSP arcs",delays,sdf.replace("a[0] p[0]", "a[0] p[1]",1),
                                             cells,False,False,False))
+            missing = re.sub(r"^.*INTERCONNECT .*?$", "", sdf, count=1, flags=re.M)
+            summary["faults"].append(reject("routed links",interconnect,missing,cells))
+            interconnect(sdf,cells)
             bad = dict(info, signs=["11","11"])
             summary["faults"].append(reject("combination",trace,name,bad))
             check(trace(name,info)==512,"restore trace")
