@@ -21,7 +21,11 @@ xumi implement "$d/timed.xum" --device-data "$d" --pins "$d/pins.json" \
 | 8 | 0 | 空脚 5，置一 | 不写，仍为 0 |
 | 9 | 1 | 不写，仍为 1 | 空脚 6，清零 |
 
-组内的 `triggers` 用站点名，任一触发站点被选中时，所有 `members` 的 `{site,bit,value}` 生效。成员可以有多个绝对位址。一组内每个地址只声明一次；成员和触发者必须存在，触发者须是成员。未触发的组不要求任何位值。普通真值参数的 0 仍按参数位映射写入，不改成“不写”。
+组内的 `triggers` 用站点名，任一触发站点被选中时，所有 `members` 生效。成员可以有多个绝对位址。一组内每个地址只声明一次；触发者必须是组中的站点成员。未触发的组不要求任何位值。普通真值参数的 0 仍按参数位映射写入，不改成“不写”。
+
+### 只有配置位，没有可放置站点
+
+成员用 `{site,bit,value}` 指向站点，用 `{resource,bit,value}` 指向资源，二者必须择一。后一种适用于控制行或不在可放置范围内的未用脚。比如在顶层 `resources` 加入 `"control_row"`，把示例中的第 7 位写为 `{resource="control_row", bit=7, value=false}` 即可。用 `device inspect DIR --bit 7` 看 `owners`，站点成员仍用 `member`，资源用 `resource`。资源名称只指明配置归属，不产生占用、额外放置位置或触发条件。见[原始判据](../experiments/stage191/group-resources.md)。
 
 [编制器](../src/fabric/description/groups.rs)将组内要求并入各触发站点的固定写集合，以便放置、搜索撤销与配置复查都看到同样的要求。重复同值合并，和触发站点自己的可编程字段重叠或对同一触发者提出相反要求时拒绝；不同触发者之间的冲突取决于实际选址。展开写入和局部表共用字段预算。`report.json` 的 `device_bindings.groups` 保留组名与成员。
 

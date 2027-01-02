@@ -132,6 +132,46 @@ members = [{{site="first",bit=8,value=false}}]
 }
 
 #[test]
+fn passive_resource_bits_do_not_add_sites_or_trigger_groups_by_name() {
+    let part = DEVICE
+        .replace(
+            r#""idle_a", "idle_b""#,
+            r#""idle_a", "idle_b", "row", "first""#,
+        )
+        .replace("site=\"idle_A\"", "resource=\"row\"")
+        .replace("site=\"idle_B\"", "resource=\"idle_b\"");
+    let original = compile(DEVICE).unwrap();
+    let data = compile(&part).unwrap();
+    assert_eq!(data.device.sites.len(), original.device.sites.len());
+    assert_eq!(data.device.sites[0].writes, [6439, 14, 17]);
+    assert_eq!(
+        data.device.sites[0].resources,
+        original.device.sites[0].resources
+    );
+    let group = &data.bindings["groups"][0]["members"];
+    assert_eq!(group[0], json!({"site":"first","bit":3219,"value":true}));
+    assert_eq!(group[1], json!({"resource":"row","bit":7,"value":false}));
+    for (from, to, error) in [
+        (
+            "resource=\"row\"",
+            "resource=\"absent\"",
+            "unknown member resource",
+        ),
+        (
+            "resource=\"row\"",
+            "resource=\"row\",site=\"idle_A\"",
+            "exactly one",
+        ),
+        ("resource=\"row\",", "", "exactly one"),
+        ("site=\"first\"", "resource=\"first\"", "not a member"),
+        ("bit=7,", "bit=8,", "duplicate"),
+    ] {
+        let reason = compile(&part.replace(from, to)).unwrap_err();
+        assert!(reason.contains(error), "{reason}");
+    }
+}
+
+#[test]
 fn restarting_the_crc_is_not_a_hardware_reset_guarantee() {
     for field in ["trim = true", "when = [0, 8]"] {
         let text = LEGACY.replace(

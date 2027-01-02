@@ -16,7 +16,10 @@ pub(super) struct Group {
 #[derive(Deserialize, Serialize)]
 #[serde(deny_unknown_fields)]
 struct Member {
-    site: String,
+    #[serde(skip_serializing_if = "Option::is_none")]
+    site: Option<String>,
+    #[serde(skip_serializing_if = "Option::is_none")]
+    resource: Option<String>,
     bit: u32,
     value: bool,
 }
@@ -27,6 +30,7 @@ impl Source {
     pub(super) fn expand_groups(
         &self,
         sites: &mut [Site],
+        resources: &super::Resources<'_>,
         budget: &mut Budget,
     ) -> Result<(), String> {
         if self.groups.is_empty() {
@@ -52,8 +56,28 @@ impl Source {
             let mut members = HashSet::new();
             let mut bits = HashSet::new();
             for member in &group.members {
-                if !index.contains_key(member.site.as_str()) {
-                    return Err(format!("group {name:?}: unknown member {:?}", member.site));
+                match (member.site.as_deref(), member.resource.as_deref()) {
+                    (Some(site), None) => {
+                        if !index.contains_key(site) {
+                            return Err(format!("group {name:?}: unknown member {site:?}"));
+                        }
+                        members.insert(site);
+                    }
+                    (None, Some(resource)) => {
+                        // Ownership does not make a resource placeable or
+                        // turn its name into a site trigger.
+                        if !resources.contains(resource) {
+                            return Err(format!(
+                                "group {name:?}: unknown member resource {resource:?}"
+                            ));
+                        }
+                    }
+                    _ => {
+                        return Err(format!(
+                            "group {name:?}: bit {} requires exactly one of site or resource",
+                            member.bit
+                        ))
+                    }
                 }
                 if member.bit >= self.bits || !bits.insert(member.bit) {
                     return Err(format!(
@@ -61,7 +85,6 @@ impl Source {
                         member.bit
                     ));
                 }
-                members.insert(member.site.as_str());
             }
             for trigger in names("group trigger", &group.triggers)?.keys() {
                 if !members.contains(trigger) {

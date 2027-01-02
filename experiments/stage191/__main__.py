@@ -83,6 +83,32 @@ def controls(image):
     return list(cases)
 
 
+def passive(binary, root, deliver, reference, profiles):
+    model = PART.replace('"idle_a", "idle_b"', '"idle_a", "idle_b", "control_row"')
+    model = model.replace('site="idle_A"', 'resource="control_row"').replace(
+        'site="idle_B"', 'resource="idle_b"')
+    for profile in profiles:
+        data = deliver("passive-"+profile, opt=profile, device=model)
+        require(data == reference, "group resource changed the image or ranking")
+    other = deliver("passive-other", device=model, pins=PINS.replace('"a":"1"', '"a":"4"'))
+    decode(other, 0x0f6)
+    part = root / "part/device.toml"
+    bit, = readback.inspect(binary, part, other, "--bit", "7")["matches"]
+    require(bit["value"] is True, "inactive row failed to restore the default")
+    deliver("passive-restore", device=model.replace('resource="control_row"', 'resource="typo"'),
+            error="unknown member resource")
+    restored = deliver("passive-restore", device=model)
+    require(restored == reference, "row recovery")
+    zero, one, trigger = readback.inspect(binary, part, restored, "--bit", "7", "--bit", "8",
+                                           "--bit", "3219")["matches"]
+    for item, value in ((zero, False), (one, True)):
+        owner = dict(group="A", triggers=["first"], resource="control_row", value=value)
+        require(owner in item["owners"] and item["sent"] and item["value"] is value, item)
+    require(dict(group="A", triggers=["first"], member="first", value=True) in trigger["owners"],
+            "lost trigger identity")
+    return dict(profiles=len(profiles), inactive=bit, active=[zero, one], restored=True)
+
+
 def run(binary, root):
     prefix = isolate(binary, root) + ["/xumi", "implement"]
     (root / "part").mkdir()
@@ -136,6 +162,7 @@ def run(binary, root):
         decode(image, 0x376)
         require(reference == image, f"{profile}: profile changed the transfer")
 
+    resources = passive(binary, root, deliver, reference, profiles)
     faults = {
         "conflicting writes at bit 8": PART + """
 [[groups]]
@@ -154,7 +181,7 @@ members = [{site="first",bit=8,value=false}]
     decode(recovered, 0x376)
     require(recovered == reference, "restore differs")
     return {"bytes": len(reference), "profiles": profiles, "image_controls": detected,
-            "device_controls": list(faults), "restored": True,
+            "device_controls": list(faults), "restored": True, "group_resources": resources,
             "bank_ranges": {"bytes": len(ranged), "rejected": list(spans), "restored": True},
             "words": words.exercise(binary, deliver, ORIGINAL),
             "blocks": exercise(deliver, ORIGINAL), "initialization": initialization.exercise(deliver),

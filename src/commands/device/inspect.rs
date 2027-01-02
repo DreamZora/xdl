@@ -142,10 +142,16 @@ fn owners(desc: &Description, bits: &mut BTreeMap<u32, Vec<Value>>) {
         for member in entries(&group["members"]) {
             let bit = member["bit"].as_u64().expect("compiled group bit") as u32;
             if let Some(found) = bits.get_mut(&bit) {
-                found.push(json!({
+                let mut owner = json!({
                     "group":group["name"],"triggers":group["triggers"],
-                    "member":member["site"],"value":member["value"]
-                }));
+                    "value":member["value"]
+                });
+                if let Some(resource) = member.get("resource") {
+                    owner["resource"] = resource.clone();
+                } else {
+                    owner["member"] = member["site"].clone();
+                }
+                found.push(owner);
             }
         }
     }

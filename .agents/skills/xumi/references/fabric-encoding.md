@@ -13,6 +13,8 @@ members = [
 ]
 ```
 
+如果第 7 位属于控制行，在器件根 `resources` 加入 `"control_row"`，将对应成员改成 `{resource="control_row",bit=7,value=false}`。每项只能选 `site` 或 `resource`。后者不新增站点、占用或触发者。用 `xumi device inspect DIR --bit 7` 核对 `owners` 中的 `resource`、`group` 与 `triggers`，原来的站点成员仍查 `member`。
+
 用 `xumi device check DIR` 先查成员、位址、字段宽度和覆盖。条件帧或裁零可能省略配置字节时，用器件根字段 `zero_reset` 给出硬件复位清零的依据。帧内 `reset=true` 只重置流校验。不要用条件帧代替组级要求。
 
 按[完整示例](../../../../experiments/stage191/device.toml)在 `[recipe.frames.bank]` 给出帧长、字长、字节顺序、区末填充和地址序列。每条 `records` 的 `source` 是起始**位**址，连续取数时跳过 `ecc` 自动生成的校验字段。示例每帧 101 个 32 位字，扣除 13 位后取 3,219 个配置位。条件、裁零和普通帧的 `source=[起始位,字节数]` 不与 `bank` 混用。

@@ -74,6 +74,10 @@ impl<'a> Resources<'a> {
         })
     }
 
+    pub(super) fn contains(&self, resource: &str) -> bool {
+        self.capacities.contains_key(resource)
+    }
+
     fn claims(&mut self, claims: &'a Claims, share: Option<&'a str>) -> Result<(), String> {
         for (name, &count) in claims {
             let capacity = self

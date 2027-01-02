@@ -186,7 +186,7 @@ impl Source {
             record["line"] = json!(n);
             site_bindings.push(record);
         }
-        self.expand_groups(&mut sites, &mut budget)?;
+        self.expand_groups(&mut sites, &resources, &mut budget)?;
         resources::check_selectors(&sites, &site_bindings)?;
         let mut graph = Graph {
             edges: vec![vec![]; self.wires.len()],
