@@ -18,6 +18,7 @@ def main():
     for key, inputs in (("cross", ("first","cross","codes","controls")),
                         ("access", ("codes", *shared)),
                         ("displacement", ("codes","reserve", *shared)),
+                        ("entries", ("codes","reserve","fresh", *shared)),
                         ("train", ("first","train","original","fields")),
                         ("verify", ("test","prediction","kit")),
                         ("inferred", ("behavior","unpacked", *shared)),
@@ -40,7 +41,7 @@ def main():
         reader.extend(["--ro-bind", (data/(source+".py")).resolve(), "/"+name+".py"])
     save_report(out/"tables.json", json.dumps(LABELS)+"\n")
     reader.extend(["--ro-bind", out/"tables.json", "/tables.json"])
-    if args.action in ("train","inferred","constant","access","displacement"):
+    if args.action in ("train","inferred","constant","access","displacement","entries"):
         original = args.original.resolve()
         reader.extend(["--ro-bind", original/"package/inventory/td.log", "/package/td.log",
                        "--ro-bind", original/"train-7e3453f5", "/training",
@@ -49,13 +50,17 @@ def main():
             reader.extend(["--ro-bind", args.first.resolve(), "/first",
                            "--ro-bind", args.train.resolve(), "/train"])
         else:
-            from ..tddata.boards import PILOT, OTHERS, RESERVE
-            cases = PILOT+OTHERS+(RESERVE if args.action == "displacement" else ())
+            from ..tddata.boards import PILOT, OTHERS, RESERVE, FRESH
+            cases = PILOT+OTHERS
+            if args.action in ("displacement","entries"):
+                cases += RESERVE
+            if args.action == "entries":
+                cases += FRESH
             save_report(out/"cases.json", json.dumps(cases)+"\n")
             reader.extend(["--ro-bind", HERE/"inferred.py", "/inferred.py",
                            "--ro-bind", out/"cases.json", "/cases.json",
                            "--ro-bind", args.controls.resolve(), "/controls.json"])
-            if args.action in ("access","displacement"):
+            if args.action in ("access","displacement","entries"):
                 reader.extend(["--ro-bind", HERE/"access.py", "/access.py",
                                "--ro-bind", args.codes.resolve(), "/codes.json"])
                 inputs = ()
@@ -67,6 +72,9 @@ def main():
             for field in inputs:
                 reader.extend(["--ro-bind", getattr(args,field).resolve(), "/"+field])
             for case in cases:
+                if case in FRESH:
+                    reader.extend(["--ro-bind", args.fresh.resolve()/case, "/boards/"+case])
+                    continue
                 new = original/("pilot-eede0e55" if case in PILOT else "others-eede0e55")
                 if case in RESERVE:
                     new = args.reserve.resolve()
@@ -86,7 +94,7 @@ def main():
                        "--ro-bind", args.codes.resolve(), "/codes.json",
                        "--ro-bind", args.controls.resolve(), "/controls.json"])
     script = "/constant.py" if args.action in ("constant","cross") else "/reader.py"
-    if args.action in ("access","displacement"):
+    if args.action in ("access","displacement","entries"):
         script = "/access.py"
     p = run([*reader, "/usr/bin/python3", "-SB", script, args.action], out/"read.log")
     save_report(out/"report.json", p.stdout)

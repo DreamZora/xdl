@@ -53,7 +53,7 @@ def source(incoming, site, key):
     return "/".join(result), tx-x, ty-y
 
 
-def expected_mask(site, key, source_id, size):
+def expected_mask(site, key, source_id, size, *, extended):
     label, dx, dy = source_id
     local = label.split("/")[-1]
     mask = [0]*size
@@ -62,15 +62,24 @@ def expected_mask(site, key, source_id, size):
             mask[int(key=="SRMUX" or site[-1]=="1")] = 1
         elif key=="CEMUX" and local in ("local2","local4") and not (dx or dy):
             mask[1+int(site[-1])] = 1
+        elif extended and key=="SRMUX" and (local,dx,dy)==("n2end3",0,0):
+            mask[1] = 1
+    elif extended and key=="CEMUX" and (local,dx,dy)==("e2mid4",0,0):
+        mask[0] = 1
     return mask
 
 
 def test_controls(locate, table, names):
+    def require_code(image, addresses, expected):
+        check([state(image, pos) for pos in addresses] == expected, "control code")
     known = set()
     summary = {"seen": Counter(), "reserve": Counter()}
+    extended = len(names)>36
+    if extended:
+        summary["fresh"] = Counter()
     details = []
     for name in names:
-        group = "seen" if name in names[:12] else "reserve"
+        group = "seen" if name in names[:12] else "reserve" if name in names[:36] else "fresh"
         counts = summary[group]
         path = Path("/boards")/name/"td"
         pnl = (path/"design.pnl").read_text()
@@ -85,20 +94,35 @@ def test_controls(locate, table, names):
                     continue
                 conductor = ("constant",0,0) if value in ("0","1") else source(incoming, site, key)
                 identity = ("M" if site[-1] in "01" else "L", key, conductor)
-                if group == "seen":
+                if group == "seen" or (extended and group=="reserve"):
                     known.add(identity)
                 original = entry["codes"][value]
-                change = expected_mask(site, key, conductor, len(original))
+                change = expected_mask(site, key, conductor, len(original),extended=extended)
                 address = [p+shift for p in entry["positions"]]
                 pred.append((identity, address, original, change, site))
-        image = parse((Path("/history")/name).read_bytes(), name.split("/")[0])
-        check(image==parse((path/"design.bit").read_bytes(), name.split("/")[0]), "history")
+        image = parse((path/"design.bit").read_bytes(), name.split("/")[0])
+        if group!="fresh":
+            check(image==parse((Path("/history")/name).read_bytes(), name.split("/")[0]), "history")
         counts["designs"] += 1
         for identity, address, original, change, site in pred:
             observed = [state(image, p) for p in address]
             final = [a ^ b for a,b in zip(original,change,strict=True)]
             if identity not in known:
                 counts["new_access"] += 1
+            if extended:
+                old = expected_mask(site,identity[1],identity[2],len(original),extended=False)
+                if old != change:
+                    counts["added_"+identity[0]] += 1
+                    check(observed != [a ^ b for a,b in zip(original,old,strict=True)], "missing new conductor")
+                if observed == final and "wrong_bit_rejected" not in counts:
+                    copy = image.copy()
+                    frame, pos = divmod(address[0], 3904)
+                    damaged = bytearray(copy[frame])
+                    damaged[pos//8] ^= 1 << (7 - pos%8)
+                    copy[frame] = bytes(damaged)
+                    reject("control code", require_code, copy, address, final)
+                    require_code(image, address, final)
+                    counts["wrong_bit_rejected"] += 1
             counts["tested"] += 1
             if observed != original:
                 counts["baseline_wrong"] += 1
@@ -108,10 +132,13 @@ def test_controls(locate, table, names):
                 details.append((name, identity, site, observed, original, final))
             elif observed != original:
                 counts["corrected"] += 1
-            if expected_mask(site,identity[1],(identity[2][0],0,0),len(original)) != change:
+            if expected_mask(site,identity[1],(identity[2][0],0,0),len(original),extended=extended) != change:
                 counts["sensitive_to_location"] += 1
     check(summary["seen"]["baseline_wrong"]==54 and summary["seen"]["tested"]==690,"training scope")
     check(summary["reserve"]["designs"]==24 and summary["reserve"]["tested"]>0,"reserved layouts")
+    if extended:
+        check(summary["fresh"]["designs"]==18 and summary["fresh"]["tested"]>0,"new layouts")
+        check(summary["reserve"]["added_M"]==21 and summary["reserve"]["added_L"]==4,"new codes")
     with Path("/prepared/unresolved.json").open("x") as f:
         json.dump(details, f)
     return summary
@@ -130,7 +157,9 @@ def main():
     if len(names) > 12:
         controls = test_controls(locate, table, names)
         print(json.dumps(controls,indent=2))
-        return int(any(row["wrong"] for row in controls.values()))
+        fresh = controls.get("fresh")
+        untested = fresh is not None and (not fresh["added_M"] or not fresh["added_L"])
+        return int(untested or any(row["wrong"] for row in controls.values()))
     other = dict(fields)
     other["0"] = fields["1"]
     failures = [reject("overlap", verify, other, table, local)]
