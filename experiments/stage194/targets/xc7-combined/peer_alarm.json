@@ -1,0 +1,24 @@
+{
+  "part": "xc7a35tcpg236-1-observation",
+  "package": "internal-no-pads",
+  "pins": {
+    "south[0]": "INT_L_X2Y49.IMUX_L7",
+    "south[1]": "INT_L_X2Y49.IMUX_L2",
+    "south[2]": "INT_L_X2Y49.IMUX_L1",
+    "south[3]": "INT_L_X2Y49.IMUX_L11",
+    "south[4]": "INT_L_X2Y49.IMUX_L8",
+    "south[5]": "INT_L_X2Y49.IMUX_L4",
+    "south_enable": "INT_L_X2Y49.IMUX_L6",
+    "south_ack": "INT_L_X2Y49.IMUX_L3",
+    "south_alarm": "INT_L_X2Y49.LOGIC_OUTS_L8",
+    "north[0]": "INT_L_X2Y50.IMUX_L7",
+    "north[1]": "INT_L_X2Y50.IMUX_L2",
+    "north[2]": "INT_L_X2Y50.IMUX_L1",
+    "north[3]": "INT_L_X2Y50.IMUX_L11",
+    "north[4]": "INT_L_X2Y50.IMUX_L8",
+    "north[5]": "INT_L_X2Y50.IMUX_L4",
+    "north_enable": "INT_L_X2Y50.IMUX_L6",
+    "north_ack": "INT_L_X2Y50.IMUX_L3",
+    "north_alarm": "INT_L_X2Y50.LOGIC_OUTS_L8"
+  }
+}

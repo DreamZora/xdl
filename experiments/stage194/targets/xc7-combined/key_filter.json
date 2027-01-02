@@ -1,0 +1,15 @@
+{
+  "part": "xc7a35tcpg236-1-observation",
+  "package": "internal-no-pads",
+  "pins": {
+    "x": "IMUX_L6",
+    "y": "IMUX_L3",
+    "key[0]": "IMUX_L7",
+    "key[1]": "IMUX_L2",
+    "key[2]": "IMUX_L1",
+    "key[3]": "IMUX_L11",
+    "key[4]": "IMUX_L8",
+    "key[5]": "IMUX_L4",
+    "valid": "LOGIC_OUTS_L8"
+  }
+}
