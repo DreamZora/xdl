@@ -15,7 +15,8 @@ def main():
     parser = ArgumentParser(description=__doc__)
     actions = parser.add_subparsers(dest="action", required=True)
     for key, inputs in (("train", ("first","train","original","fields")),
-                        ("verify", ("test","prediction","kit"))):
+                        ("verify", ("test","prediction","kit")),
+                        ("inferred", ("behavior","unpacked","original","fields","controls","history"))):
         cli = actions.add_parser(key)
         for field in ("out", *inputs):
             cli.add_argument("--"+field, type=Path, required=True)
@@ -34,13 +35,26 @@ def main():
         reader.extend(["--ro-bind", (data/(source+".py")).resolve(), "/"+name+".py"])
     save_report(out/"tables.json", json.dumps(LABELS)+"\n")
     reader.extend(["--ro-bind", out/"tables.json", "/tables.json"])
-    if args.action=="train":
+    if args.action in ("train","inferred"):
         original = args.original.resolve()
         reader.extend(["--ro-bind", original/"package/inventory/td.log", "/package/td.log",
                        "--ro-bind", original/"train-7e3453f5", "/training",
-                       "--ro-bind", args.fields.resolve(), "/tables-10.json",
-                       "--ro-bind", args.first.resolve(), "/first",
-                       "--ro-bind", args.train.resolve(), "/train"])
+                       "--ro-bind", args.fields.resolve(), "/tables-10.json"])
+        if args.action=="train":
+            reader.extend(["--ro-bind", args.first.resolve(), "/first",
+                           "--ro-bind", args.train.resolve(), "/train"])
+        else:
+            from ..tddata.boards import PILOT, OTHERS
+            save_report(out/"cases.json", json.dumps(PILOT+OTHERS)+"\n")
+            reader.extend(["--ro-bind", HERE/"inferred.py", "/inferred.py",
+                           "--ro-bind", out/"cases.json", "/cases.json",
+                           "--ro-bind", args.controls.resolve(), "/controls.json",
+                           "--ro-bind", args.behavior.resolve(), "/behavior",
+                           "--ro-bind", args.unpacked.resolve(), "/unpacked"])
+            for case in PILOT+OTHERS:
+                new = original/("pilot-eede0e55" if case in PILOT else "others-eede0e55")
+                reader.extend(["--ro-bind", new/case, "/boards/"+case,
+                               "--ro-bind", args.history.resolve()/case/"td/design.bit", "/history/"+case])
         for key in ("first", *(f"plane{i}" for i in range(5))):
             reader.extend(["--ro-bind", original/"labels"/key, "/planes/"+key])
     elif args.action == "verify":

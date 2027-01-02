@@ -183,5 +183,10 @@ def verify():
 
 
 if __name__ == "__main__":
+    if sys.argv[1] == "inferred":
+        from inferred import run
+        result = run()
+        print(json.dumps(result,indent=2))
+        raise SystemExit(0 if result["passed"] else 1)
     action = {"train":train, "verify":verify}[sys.argv[1]]
     print(json.dumps(action(),indent=2))
