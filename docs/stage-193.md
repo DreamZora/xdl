@@ -1,6 +1,6 @@
 # 第 193 阶段：连续改稿与可搬移检查点
 
-[两轮计时与帧复用](stage-193-results.md) · [连续改接和换速](stage-193-series.md) · [调用示例](../.agents/skills/xumi/references/physical-edits.md) · [预登记与复跑](../experiments/stage193/README.md) · [失效范围](architecture.md#复用到哪一层为止)
+[三轮计时与帧复用](stage-193-results.md) · [连续改接和换速](stage-193-series.md) · [调用示例](../.agents/skills/xumi/references/physical-edits.md) · [预登记与复跑](../experiments/stage193/README.md) · [失效范围](architecture.md#复用到哪一层为止)
 
 ## 交付边界
 
