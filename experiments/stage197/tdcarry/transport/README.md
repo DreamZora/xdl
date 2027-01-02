@@ -1,0 +1,43 @@
+# EG4 分频灯：让分段投影也经过完整的校验链
+
+2027-01-02 UTC · 起点 `310d2fcd` · [七稿分别核过的 2,927 个位置](../joint.md) · [第 191 阶段传输声明](../../../../docs/stage-191.md) · [普通 TD 镜像的结构](../../../../docs/stage-197-frames.md)。这是已有放置、字段和独立读回基础上的协议试验，不是新盲题。只在获准的 TD 同机隔离环境比较。**不生成可下载的文件。**
+
+## 先冻结可预测内容
+
+[Project Tang 的器件记录](https://github.com/mmicko/prjtang/blob/1d8b3c90aa2edb3fc53eec679f51a434a81a5cf4/devices.json#L31-L44)和[主线写入器](https://github.com/mmicko/prjtang/blob/1d8b3c90aa2edb3fc53eec679f51a434a81a5cf4/libtang/src/Bitstream.cpp#L842-L894)给出 F0 的 QFN88 器件 ID、C7 的 1,259 × 488 字节、C8 的 1,152 字节、F1 的复位校验、EC 主帧数和 F7 结束块。版本与用户码 C1 的四字节由本试验显式选择，不能依赖厂家默认值。普通命令 CRC-16/UMTS 独立起算，首帧续算 EC，其余每帧从零起算。按[头部协议提案 #7](https://github.com/mmicko/prjtang/blob/ea17efdd105075a686df0dd9c3144986e2c52929/docs/architecture/bitstream_format.rst#L68-L104)分别核对拼接块体和带长度传输的 CRC-32/MPEG-2，头内两个校验最低位先写。
+
+- [旧格式示例](https://github.com/mmicko/prjtang/blob/1d8b3c90aa2edb3fc53eec679f51a434a81a5cf4/docs/architecture/bitstream_format.rst#L33-L65)用 BG256 的 ID，还列出 C5；不能直接用作 NG88 的 C4。主线写入器另带 F5，锁定的 TD 七稿没有 F5。[上游寄存器默认值标为 TODO](https://github.com/mmicko/prjtang/blob/1d8b3c90aa2edb3fc53eec679f51a434a81a5cf4/libtang/include/Chip.hpp#L66-L71)。先从已有 36 份原始对照与七组改稿清点 C2、C3、CA、C4 与 C1 的变化，按设计、选项、种子、内容差分列出；同一值不代表适用于其他工程。单独核对 C1 与头内 USER CODE 的正序与反序，不能把两个 CRC 的顺序直接套到用户码。
+- 原生声明**移除**开头两块全一和同步标志（42 字节）、四项未证实设置及其校验（48 字节）。不复制任何厂家外围。自有文件头写明确的实验标识；C1 用 ASCII `XUMI` 的四字节，另换一个非对称值。不假设厂商自动生成这一数值。二进制区预期 1,273 块共 629,247 字节；外部长度为大端位数，共 2,546 字节。保留原 624,470 字节的 EC 和主帧区，不省略零帧。无 ED 内容；尾部四个空块只取这一组实测几何，不能推作所有器件或所有工程的硬核数。
+- 同一 [Actions 构建 `d1bfd340`](https://github.com/DreamZora/xumi/actions/runs/53278589939) 直接读描述和源码；编制与生产都不挂载旧镜像。对七稿按[原联合条件](../joint.md)核对接线、单元、主帧和关键字段差分。校验从实发字节独立算出，不用原生布局作协议预期。相对首稿，主帧负载变化必须精确等于 TD 变化集合，计数为 0、2、49、51、51、2、0。逐帧局部校验的异或差分也须相同。若七稿 TD 的固定命令和尾部一致，校验覆盖长度在第一个变化字节后相同，则两类整文件校验各自相对首稿的异或差分也应相同；这不能用来证明绝对值相同。
+- 错封装 ID、错主帧宽、漏首帧 EC 续算、移动边界、破坏尾块、截断、两项文件头校验互换或单项错误、用户码文本与命令不一致，都应在协议层定位。改 ID 和宽度须保留有效命令和头部校验。完整传输正确但取了另一稿的主帧必须在对照中拒绝；恢复后再次核实。用原生 `device inspect` 另查有效和破损镜像。保留[上游传输缺项与未消费声明](../../../../docs/studies/pir-regressions.md)的故障边界。
+
+原始资料、校准数据、包、二进制与完整诊断保存在本机私有目录。只挂载所需输入；不启动 TD，不操作板卡，不从未解释的字段补写配置。
+
+### 用户码不是常量
+
+TD 七份控制的文件头 USER CODE 除首尾外均不同。保留“固定命令相同才直接比较两份校验差分”的判据；C1 不同的稿不能记作原始校验差相同。另以明确的 C1 差分补做位置核对：若只有 C1 和主帧区不同，取原厂两份完整 C1 块的异或（含局部校验），按各自范围在后面补到二进制区末尾的零，将它和等长全零各自按已知 CRC-32/MPEG-2 计算后异或。预期此差与原生两稿头部校验差的异或，等于对应 TD 的头部校验差。只计算变化量，不修改、移用或写回 TD 字节，也不从校验求数据。若还有其他变化，逐项列出，不把它混入 C1 差。
+
+另查 36 份原环境的公开参数报告与[40 份焊盘组合对照](../../tdpads/README.md)，区分控制选择、驱动设置对命令的影响。原交付、各组改稿和专门改变生成选项的对照不得互相代替。
+
+## 只改同一份 PNL 的两个公开生成选项
+
+2027-01-02 UTC · 基线 `6da7e87c`。前述协议读取只比较旧文件，另在获准的 TD 环境中作两项独立对照。沿用相同原料、[标准离线重载](../../tdroutes/reencode.py)与 CPU 3，不启动下载器；先查普通 `bitgen -help` 和 `report_param -detail`。固定原灯未编辑稿的 PNL 与 ADC，唯一变量为 `version` 或 `unused_io_status`，两者不同时改。保留原始参数报告列出的 `0x00` 与 `pullup`，验证同一个无编辑工程可以恢复原来全部主帧和有校验的命令，才比较差异。观察结果只归因于本次参数动作，不将隐含默认值写入生产端。
+
+- 版号：先用未指定值、显式 0x00、八处单一位和 0xA5、0x3C、0xFF、恢复。要求工具接受、前后属性和布线不变，重载后明确可查实际值。检验版号是否只替换 C1 高字节，低 24 位、其他命令与主帧均不变。头部 USER CODE 以高位在前对照，另留反序偏差。
+- 未用脚：按工具公开选项检查保持上拉、取消上拉以及支持的其他状态，恢复上拉。明确拒绝、不认识、警告或静默保留原值不得记为“更改成功且无差异”。记录命令区哪些寄存器变化、主帧受影响的帧数和位数，与原稿同样核验局部与全文件校验。不得从总位差反推未用引脚配置。若实际入口不支持某选项，保留原结果并从已支持项继续。
+- 负例：用正确的传输检查错误的用户码预期；用改变的主帧作未变预期，或若主帧未变则用实际差异区检查。验证完整恢复。重新读回不能替代新 DRC、电气、时序与硬件验证。
+
+## 离线复跑原生片段
+
+从仓库根运行，Python 3.11+、bubblewrap、taskset，绝对路径。KIT 是上述 Actions 的 `pir-linux-x86_64`。MODEL、PREVIOUS、VENDOR 分别是[联合对照](../joint.md#在隔离环境复跑)的 `data/model/expanded`、`native` 和 `loaded`。HISTORY 为[原始对照](../../td/README.md)的 `20270101-066b90fb`，PADS 为[焊盘组](../../tdpads/README.md)的 `joint`。NEW 是私有空目录。挂载范围逐次收窄到该步所需文件，不接硬件。
+
+```bash
+tool=(taskset -c 3 python3 -B -m experiments.stage197.tdcarry.transport)
+"${tool[@]}" --out "$NEW/produced" produce --kit "$KIT" --model "$MODEL"
+"${tool[@]}" --out "$NEW/checked" audit --production "$NEW/produced" \
+    --previous "$PREVIOUS" --vendor "$VENDOR" --history "$HISTORY" --pads "$PADS"
+"${tool[@]}" --out "$NEW/inspected" inspect --kit "$KIT" --production "$NEW/produced" \
+    --audit "$NEW/checked"
+```
+
+[准备步骤](prepare.py)只在原始器件描述上替换一段[手写协议](recipe.toml)。Xumi 编制时只挂载该声明，交付时只给一个编制包、源码、引脚和本次参数。生成不依赖 TD、Python、任何旧镜像或其他工程。[独立读回](audit.py)先验证原生片段，再比较原联合对照和厂商传输；最后的原生 `inspect` 仅凭编制包、待检文件复查。看 `checked/report.json` 及 `inspected/inspect.json`。故障副本仅对应无法装载的原生片段，保存在独立私有目录中。

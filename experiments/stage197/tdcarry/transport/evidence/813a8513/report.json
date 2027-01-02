@@ -1,0 +1,232 @@
+{
+  "revision": "d1bfd340b15ad125eb5839a5dc7c19a94eb9c9af30af8b0e79e520d569beb5aa",
+  "python": "3.14.4",
+  "board": "not_run",
+  "timing": "not_verified",
+  "complete_device": false,
+  "bytes": 629447,
+  "body_bytes": 629247,
+  "packets": 1273,
+  "cases": {
+    "base": {
+      "payload_bits": 0,
+      "changed_frames": 0,
+      "frames": 1259,
+      "changed_user_code": false,
+      "raw_delta_equal": true,
+      "corrected_delta_equal": true
+    },
+    "zero": {
+      "payload_bits": 2,
+      "changed_frames": 2,
+      "frames": 1259,
+      "changed_user_code": true,
+      "raw_delta_equal": false,
+      "corrected_delta_equal": true
+    },
+    "clock": {
+      "payload_bits": 49,
+      "changed_frames": 24,
+      "frames": 1259,
+      "changed_user_code": true,
+      "raw_delta_equal": false,
+      "corrected_delta_equal": true
+    },
+    "both": {
+      "payload_bits": 51,
+      "changed_frames": 25,
+      "frames": 1259,
+      "changed_user_code": true,
+      "raw_delta_equal": false,
+      "corrected_delta_equal": true
+    },
+    "one": {
+      "payload_bits": 51,
+      "changed_frames": 24,
+      "frames": 1259,
+      "changed_user_code": true,
+      "raw_delta_equal": false,
+      "corrected_delta_equal": true
+    },
+    "single": {
+      "payload_bits": 2,
+      "changed_frames": 1,
+      "frames": 1259,
+      "changed_user_code": true,
+      "raw_delta_equal": false,
+      "corrected_delta_equal": true
+    },
+    "restore": {
+      "payload_bits": 0,
+      "changed_frames": 0,
+      "frames": 1259,
+      "changed_user_code": false,
+      "raw_delta_equal": true,
+      "corrected_delta_equal": true,
+      "restored": true
+    }
+  },
+  "vendor": {
+    "files": 7,
+    "distinct": {
+      "F0": 1,
+      "C2": 1,
+      "C3": 1,
+      "C7": 1,
+      "C8": 1,
+      "C1": 6,
+      "CA": 1,
+      "C4": 1,
+      "F1": 1,
+      "F7": 1
+    },
+    "forward": 7,
+    "reverse": 0
+  },
+  "alternate": {
+    "different_block": 3,
+    "changed_checksums": 2,
+    "payload_bits": 0
+  },
+  "faults": {
+    "fault-00": "register f0",
+    "fault-01": "register c7",
+    "fault-02": "user code",
+    "fault-03": "bit count 6",
+    "fault-04": "CRC 0",
+    "fault-05": "bit count 7",
+    "fault-06": "tail",
+    "fault-07": "truncated 1272",
+    "fault-08": "Bitstream CRC",
+    "fault-09": "Transfer CRC",
+    "fault-10": "Bitstream CRC"
+  },
+  "wrong_delivery": "wrong hardware",
+  "original": {
+    "files": 36,
+    "distinct": {
+      "F0": 1,
+      "C2": 1,
+      "C3": 1,
+      "C7": 1,
+      "C8": 1,
+      "C1": 30,
+      "CA": 1,
+      "C4": 1,
+      "F1": 1,
+      "F7": 1
+    },
+    "forward": 36,
+    "reverse": 0,
+    "changes": {
+      "design": {
+        "pairs": 36,
+        "F0": 0,
+        "C2": 0,
+        "C3": 0,
+        "C7": 0,
+        "C8": 0,
+        "C1": 36,
+        "CA": 0,
+        "C4": 0,
+        "F1": 0,
+        "F7": 0
+      },
+      "strategy": {
+        "pairs": 54,
+        "F0": 0,
+        "C2": 0,
+        "C3": 0,
+        "C7": 0,
+        "C8": 0,
+        "C1": 48,
+        "CA": 0,
+        "C4": 0,
+        "F1": 0,
+        "F7": 0
+      },
+      "seed": {
+        "pairs": 36,
+        "F0": 0,
+        "C2": 0,
+        "C3": 0,
+        "C7": 0,
+        "C8": 0,
+        "C1": 36,
+        "CA": 0,
+        "C4": 0,
+        "F1": 0,
+        "F7": 0
+      }
+    },
+    "default_option_reports": 72
+  },
+  "pads": {
+    "files": 40,
+    "distinct": {
+      "F0": 1,
+      "C2": 1,
+      "C3": 1,
+      "C7": 1,
+      "C8": 1,
+      "C1": 37,
+      "CA": 1,
+      "C4": 1,
+      "F1": 1,
+      "F7": 1
+    },
+    "forward": 40,
+    "reverse": 0,
+    "vs_default": {
+      "register": {
+        "F0": 0,
+        "C2": 0,
+        "C3": 0,
+        "C7": 0,
+        "C8": 0,
+        "C1": 31,
+        "CA": 0,
+        "C4": 0,
+        "F1": 0,
+        "F7": 0
+      },
+      "electrical": {
+        "F0": 0,
+        "C2": 0,
+        "C3": 0,
+        "C7": 0,
+        "C8": 0,
+        "C1": 4,
+        "CA": 0,
+        "C4": 0,
+        "F1": 0,
+        "F7": 0
+      },
+      "mixed": {
+        "F0": 0,
+        "C2": 0,
+        "C3": 0,
+        "C7": 0,
+        "C8": 0,
+        "C1": 1,
+        "CA": 0,
+        "C4": 0,
+        "F1": 0,
+        "F7": 0
+      },
+      "restore": {
+        "F0": 0,
+        "C2": 0,
+        "C3": 0,
+        "C7": 0,
+        "C8": 0,
+        "C1": 0,
+        "CA": 0,
+        "C4": 0,
+        "F1": 0,
+        "F7": 0
+      }
+    }
+  },
+  "status": "ok"
+}
