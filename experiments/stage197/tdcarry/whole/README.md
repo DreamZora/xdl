@@ -40,3 +40,17 @@ taskset -c 3 python3 -B -m experiments.stage197.tdcarry.whole \
 - 先按同一份 TD 目标分别复查 14 路复位、36 路常量、P23 后段、普通数据补线、模式、低位辅助表接线。最初的复位短路线和后续完整路线只能计后者，P23 后段与复位控制共用的干线只计一次。低位辅助表的旧 16 行拆成独立表不能再算新增。P23 单改方案的归属只与原始同条件稿对照，不能与另一组不同的 KEY、INIT、时钟或垫属性混用。遇到尚未交付或未匹配的稿件保持未测，不补算。
 - 候选分别给出已归属旧位置、独立声明的新码、实际写入及对应影像。对位置集合的交集同时查重数和位值；同值相交仍拒绝直接合计，不同值相交另外报告冲突。判断必须覆盖全部 0/1，不能仅以减少了多少个 1 判通过。各稿分别核对投影外仍未知的 1 与实际原件；报告多个**独立包**可能减少的数量与**合并交付**分开。
 - 额外反例包括把旧位当新增、两个增量重用为同一组、同值重叠和反向重叠、删掉一个零写、少写一个一、额外增加未声明的一、漏原有字段和错误帧宽。还原后重查。诊断保留在私有目录，汇总只列计数和判据，不生成或传递器件位表。
+
+### 核对多个已产出的包
+
+使用[独立增量检查](increments.py)。接收端扩充后按实际归档号指定 `--routes N`（`union-prepare-N` 和 `union-native-N`）、`--modes N`（`modes-model-N` 和 `modes-prod-N`），合包写作 `--combined RUN=组名,...`。未指定的候选不参与核对。指定后缺少文件、修改了已知位置、漏写零、越界或同址多义都拒绝。
+
+```sh
+taskset -c 3 python3 -B -m experiments.stage197.tdcarry.whole.increments \
+    --archive "$ARCHIVE" --out "$ARCHIVE/tdcarry/whole-union86-new" \
+    --routes 1 --combined 3=reset,ties,output,routes
+```
+
+- 原生基线、七份 TD 传输同前。复位用 `reset-plan-2`、`reset-native-2`；固定输入用 `tieoffs-model-2`、`tieoffs-native-2`；辅助表用 `helper-graph-1`、`helper-native-1`。由各组[原始增量声明](claims.py)限定允许写入的范围，不统计重分组的旧位置。
+- 输出接线用 `tdpads/plan-2` 和 `native-2` 首稿。先以 `direct-2` 首稿逐帧确认共同参照，再用 `control-read-1` 另存的五组控制值检查选中路径。备选接法的相反值不是工作点的另一处写入。它在其他稿的计数必须取自当稿实际包含此组的合包。
+- [复核函数](scope.py)的 `audit_expansion` 输入依次为原生旧投影、新投影、TD 的解帧负载、已验地址集和按归属分组的绝对地址到电平的映射。传入 `committed=` 指定由实际站点和开关选中的增量写入，核实零值没有遗漏。未传入时结果明确标示为未核验写入。离线挂载本目录 `check.py` 为 `/prior.py`，其余读取器取自 `tdclock.mesh.inspector()`。

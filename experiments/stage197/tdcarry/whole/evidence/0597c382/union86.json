@@ -1,0 +1,345 @@
+{
+  "revision": "d1bfd340b15ad125eb5839a5dc7c19a94eb9c9af30af8b0e79e520d569beb5aa",
+  "python": "3.14.4",
+  "baseline": 2927,
+  "groups": {
+    "reset": {
+      "bits": 238,
+      "ones": 66
+    },
+    "ties": {
+      "bits": 386,
+      "ones": 87
+    },
+    "helper": {
+      "bits": 32,
+      "ones": 6
+    },
+    "output": {
+      "bits": 42,
+      "ones": 15
+    },
+    "routes": {
+      "bits": 404,
+      "ones": 91
+    }
+  },
+  "cases": {
+    "base": {
+      "reset": {
+        "covered": 3165,
+        "remaining_ones": 332,
+        "new_writes": 238
+      },
+      "ties": {
+        "covered": 3313,
+        "remaining_ones": 311,
+        "new_writes": 386
+      },
+      "helper": {
+        "covered": 2959,
+        "remaining_ones": 392,
+        "new_writes": 32
+      },
+      "output": {
+        "covered": 3207,
+        "remaining_ones": 317,
+        "new_writes": 280
+      },
+      "routes": {
+        "covered": 3331,
+        "remaining_ones": 307,
+        "new_writes": 404
+      },
+      "combined": {
+        "covered": 3997,
+        "remaining_ones": 139,
+        "new_writes": 1070
+      },
+      "separate_union": {
+        "groups": [
+          "helper",
+          "output",
+          "reset",
+          "routes",
+          "ties"
+        ],
+        "covered": 4029,
+        "additional_ones": 265,
+        "remaining": {
+          "bits": 133,
+          "frames": 41
+        }
+      }
+    },
+    "zero": {
+      "reset": {
+        "covered": 3165,
+        "remaining_ones": 332,
+        "new_writes": 238
+      },
+      "ties": {
+        "covered": 3313,
+        "remaining_ones": 311,
+        "new_writes": 386
+      },
+      "helper": {
+        "covered": 2959,
+        "remaining_ones": 392,
+        "new_writes": 32
+      },
+      "routes": {
+        "covered": 3331,
+        "remaining_ones": 307,
+        "new_writes": 404
+      },
+      "combined": {
+        "covered": 3997,
+        "remaining_ones": 139,
+        "new_writes": 1070
+      },
+      "separate_union": {
+        "groups": [
+          "helper",
+          "output",
+          "reset",
+          "routes",
+          "ties"
+        ],
+        "covered": 4029,
+        "additional_ones": 265,
+        "remaining": {
+          "bits": 133,
+          "frames": 41
+        }
+      }
+    },
+    "clock": {
+      "reset": {
+        "covered": 3165,
+        "remaining_ones": 332,
+        "new_writes": 238
+      },
+      "ties": {
+        "covered": 3313,
+        "remaining_ones": 311,
+        "new_writes": 386
+      },
+      "helper": {
+        "covered": 2959,
+        "remaining_ones": 392,
+        "new_writes": 32
+      },
+      "routes": {
+        "covered": 3331,
+        "remaining_ones": 307,
+        "new_writes": 404
+      },
+      "combined": {
+        "covered": 3997,
+        "remaining_ones": 139,
+        "new_writes": 1070
+      },
+      "separate_union": {
+        "groups": [
+          "helper",
+          "output",
+          "reset",
+          "routes",
+          "ties"
+        ],
+        "covered": 4029,
+        "additional_ones": 265,
+        "remaining": {
+          "bits": 133,
+          "frames": 41
+        }
+      }
+    },
+    "both": {
+      "reset": {
+        "covered": 3165,
+        "remaining_ones": 332,
+        "new_writes": 238
+      },
+      "ties": {
+        "covered": 3313,
+        "remaining_ones": 311,
+        "new_writes": 386
+      },
+      "helper": {
+        "covered": 2959,
+        "remaining_ones": 392,
+        "new_writes": 32
+      },
+      "routes": {
+        "covered": 3331,
+        "remaining_ones": 307,
+        "new_writes": 404
+      },
+      "combined": {
+        "covered": 3997,
+        "remaining_ones": 139,
+        "new_writes": 1070
+      },
+      "separate_union": {
+        "groups": [
+          "helper",
+          "output",
+          "reset",
+          "routes",
+          "ties"
+        ],
+        "covered": 4029,
+        "additional_ones": 265,
+        "remaining": {
+          "bits": 133,
+          "frames": 41
+        }
+      }
+    },
+    "one": {
+      "reset": {
+        "covered": 3165,
+        "remaining_ones": 332,
+        "new_writes": 238
+      },
+      "ties": {
+        "covered": 3313,
+        "remaining_ones": 311,
+        "new_writes": 386
+      },
+      "helper": {
+        "covered": 2959,
+        "remaining_ones": 392,
+        "new_writes": 32
+      },
+      "routes": {
+        "covered": 3331,
+        "remaining_ones": 307,
+        "new_writes": 404
+      },
+      "combined": {
+        "covered": 3997,
+        "remaining_ones": 139,
+        "new_writes": 1070
+      },
+      "separate_union": {
+        "groups": [
+          "helper",
+          "output",
+          "reset",
+          "routes",
+          "ties"
+        ],
+        "covered": 4029,
+        "additional_ones": 265,
+        "remaining": {
+          "bits": 133,
+          "frames": 41
+        }
+      }
+    },
+    "single": {
+      "reset": {
+        "covered": 3165,
+        "remaining_ones": 332,
+        "new_writes": 238
+      },
+      "ties": {
+        "covered": 3313,
+        "remaining_ones": 311,
+        "new_writes": 386
+      },
+      "helper": {
+        "covered": 2959,
+        "remaining_ones": 392,
+        "new_writes": 32
+      },
+      "routes": {
+        "covered": 3331,
+        "remaining_ones": 307,
+        "new_writes": 404
+      },
+      "combined": {
+        "covered": 3997,
+        "remaining_ones": 139,
+        "new_writes": 1070
+      },
+      "separate_union": {
+        "groups": [
+          "helper",
+          "output",
+          "reset",
+          "routes",
+          "ties"
+        ],
+        "covered": 4029,
+        "additional_ones": 265,
+        "remaining": {
+          "bits": 133,
+          "frames": 41
+        }
+      }
+    },
+    "restore": {
+      "reset": {
+        "covered": 3165,
+        "remaining_ones": 332,
+        "new_writes": 238
+      },
+      "ties": {
+        "covered": 3313,
+        "remaining_ones": 311,
+        "new_writes": 386
+      },
+      "helper": {
+        "covered": 2959,
+        "remaining_ones": 392,
+        "new_writes": 32
+      },
+      "routes": {
+        "covered": 3331,
+        "remaining_ones": 307,
+        "new_writes": 404
+      },
+      "combined": {
+        "covered": 3997,
+        "remaining_ones": 139,
+        "new_writes": 1070
+      },
+      "separate_union": {
+        "groups": [
+          "helper",
+          "output",
+          "reset",
+          "routes",
+          "ties"
+        ],
+        "covered": 4029,
+        "additional_ones": 265,
+        "remaining": {
+          "bits": 133,
+          "frames": 41
+        }
+      }
+    }
+  },
+  "board": "not_run",
+  "timing": "not_verified",
+  "full_bitstream": "incomplete",
+  "rejected": [
+    "duplicate group",
+    "same-value claims",
+    "opposite claims",
+    "existing field reclaimed",
+    "lost previous field",
+    "wrong or missing new write",
+    "wrong reference prediction",
+    "old fields changed",
+    "missing or wrong field",
+    "unassigned data added",
+    "frame geometry"
+  ],
+  "restored": true
+}
