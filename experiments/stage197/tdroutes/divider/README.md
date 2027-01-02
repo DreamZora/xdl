@@ -31,3 +31,13 @@ run=(taskset -c 3 python3 -B -m experiments.stage197.tdroutes.divider --archive 
 
 - 保留首轮所有端点及接线。继续追到出口，若另一段还缺字段、缺唯一有向邻接，保留对应缺口。对 13 处分别核对声明和实际表值，未纳入原生交付的不能计作原生表。
 - 只更换器件数据，保留原 936 位、已接入的 1,307 位和上轮同样的三稿、全帧差分、故障与恢复条件。检查所有借表的占用、准确物理输入与 16 行真值。至少测一个同址占用冲突；给实际位翻转并重算校验，原行校验器仍需拒绝后再恢复。没有直接证据的邻接与配置留白。另检验上一轮未通过的多个前驱是否可以由物理网局部名称消歧，不能因某个来源碰巧使路径连通就采用。
+
+### 复查带借表的版本
+
+沿用上面的 `run`、`p` 与全部原件，在新目录中执行。须同时保留第一轮的普通端点。第三步先按原 13 个接法从实际 TD 传输读取表值，再核对原生包中连通部分的容量、输入轴和 16 个地址。额外的 `busy` 故障使同一张表被另一逻辑重复占用，须在交付前拒绝。
+
+```bash
+"${run[@]}" --out "$p/routing-pass-model" prepare --passes
+"${run[@]}" --out "$p/routing-pass-native" produce --prepared "$p/routing-pass-model"
+"${run[@]}" --out "$p/routing-pass-check" compare --passes --production "$p/routing-pass-native"
+```

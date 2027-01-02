@@ -2,6 +2,8 @@
 from collections import defaultdict, Counter
 import json
 from pathlib import Path
+import re
+import sys
 import tomllib
 
 import conductors
@@ -71,14 +73,68 @@ def inputs(table, text):
     return source, sinks
 
 
-def analyze(table, text, profiles, locate):
+def passes(nets, locate, incoming, reserved):
+    """Read lane assignments only. Derive row contents from the selected input."""
+    offsets = json.loads(Path("/fields.json").read_bytes())
+    result = {}
+    occupied = set(reserved)
+    for net in nets:
+        for listing in re.findall(r"feedthroughs\s*\{([^}]*)\}", net):
+            for item in listing.strip().splitlines():
+                name, z, pin, lane, output = re.fullmatch(
+                    r"(x\d+y\d+)_([0-3])\(([abcd])([01])\.(fx?)\4\)", item.strip()).groups()
+                n = str(2*int(z)+int(lane))
+                src = name+"_"+pin+n
+                dst = name+"_"+output+n
+                check((src.replace("_","."), dst.replace("_",".")) in edges(net), "pass not on net")
+                check(src not in incoming[dst] and dst not in result, "double occurrence of pass")
+                key = ("F" if output == "f" else "G")+lane
+                if key == "F0" and int(z) < 2:
+                    addresses = locate(name+"z"+z)
+                else:
+                    shift = locate(name+"z0")[0]-locate("x1y56z0")[0]
+                    addresses = [p+shift for p in offsets[f"z{z}_{key}"]]
+                check(len(set(addresses)) == 16 and occupied.isdisjoint(addresses), "pass alias")
+                occupied.update(addresses)
+                axis = "abcd".index(pin)
+                result[dst] = (src, {p:(row>>axis)&1 for row,p in enumerate(addresses)})
+    check(len(result) == 13, "pass declarations")
+    return result
+
+
+def exits(incoming, nodes):
+    """Learn only unambiguous matches of a local exit and a physical conductor."""
+    observations = defaultdict(set)
+    plans = sorted(Path("/plans").glob("*/*"))
+    check(len(plans) == 54, "prior layouts")
+    for plan in plans:
+        for net in plan.read_text().split("\n\tnet ")[1:]:
+            pairs = [(a.replace(".","_",1),b.replace(".","_",1)) for a,b in edges(net)]
+            seen = {b for _,b in pairs}
+            for src, dst in pairs:
+                if src in nodes:
+                    continue
+                options = conductors.possible(src, seen, nodes, incoming[dst])
+                if len(options) == 1:
+                    x,y,_ = split(dst)
+                    a,b,label = split(src)
+                    u,v,wire = split(options[0])
+                    observations[a-x,b-y,label].add((u-x,v-y,wire))
+    return observations
+
+
+def analyze(table, text, profiles, locate, bridge=False):
     outputs, pins = inputs(table, text)
     # Keep each actual driver and the physical pin on the same PNL net.
     stats = Counter()
     paths = {}
     targets = {}
-    nets = [edges(net) for net in text.split("\n\tnet ")[1:]]
+    blocks = text.split("\n\tnet ")[1:]
+    nets = [edges(net) for net in blocks]
     wanted = {dst.replace(".", "_", 1) for net in nets for _, dst in net}
+    if bridge:
+        for plan in Path("/plans").glob("*/*"):
+            wanted.update(b.replace(".", "_", 1) for _, b in edges(plan.read_text()))
     incoming = defaultdict(list)
     nodes = set()
     with Path("/full.dmp").open() as stream:
@@ -92,6 +148,10 @@ def analyze(table, text, profiles, locate):
     check(len(nodes) == 649774, "graph size")
     protected = {w["bit"] for s in table["sites"]+table["switches"] for w in s["writes"]}
     check(len(protected) == 936, "original fields")
+    borrowed = passes(blocks, locate, incoming, protected) if bridge else {}
+    aliases = exits(incoming, nodes) if bridge else {}
+    pass_uses = 0
+    resolved = 0
     records = {}
     counts = Counter()
     for net in nets:
@@ -136,6 +196,21 @@ def analyze(table, text, profiles, locate):
                 key = (a-x,b-y,local)
                 options = profiles.get(name,{})
                 possible = conductors.possible(src,seen,nodes,incoming[end])
+                if end in borrowed:
+                    check(not possible and borrowed[end][0] == src and src in seen, "ambiguous pass")
+                    records[end] = borrowed[end]
+                    trail.append(end)
+                    end = src
+                    pass_uses += 1
+                    continue
+                if bridge and len(possible) > 1 and src not in nodes:
+                    observed = conductors.at_site(x, y, name, key, aliases, incoming)
+                    if observed:
+                        u,v,label = observed
+                        candidate = f"x{x+u}y{y+v}_{label}"
+                        if possible.count(candidate) == 1:
+                            possible = [candidate]
+                            resolved += 1
                 if not tile(x,y):
                     reason = "outside"
                 elif len(possible) != 1:
@@ -173,13 +248,15 @@ def analyze(table, text, profiles, locate):
     fields = set()
     choices = {}
     for dst, (src, writes) in active.items():
+        check(fields.isdisjoint(writes), "selector overlap")
+        fields.update(writes)
+        choices[dst] = {src: writes}
+        if dst in borrowed:
+            continue
         x, y, name = split(dst)
         base = locate(f"x{x}y{y}z0")[0]
         codes = profiles[name]
         check(all({base+p for p in row} == set(writes) for row in codes.values()), "field shape")
-        check(fields.isdisjoint(writes), "selector overlap")
-        fields.update(writes)
-        choices[dst] = {src: writes}
         if dst not in paths:
             continue
         for electrode in sorted(drivers & set(incoming[dst])):
@@ -192,13 +269,17 @@ def analyze(table, text, profiles, locate):
             values = {base+k:v for k,v in code.items()}
             check(values not in choices[dst].values(), "alternative alias")
             choices[dst][electrode] = values
-    check(len(fields) == 1307 and len(paths) == 57 and len(active) == 130, "changed pilot scope")
+    if not bridge:
+        check(len(fields) == 1307 and len(paths) == 57 and len(active) == 130, "changed pilot scope")
     fanout = Counter(targets[d][3] for d in paths)
     distribution = Counter(len(path) for path in paths.values())
     kinds = Counter("counter" if name.startswith("q") else "increment" if name[0] in "sd" and
                     name[1:].isdigit() else "feedback" for _,_,_,name in (targets[d] for d in paths))
-    plan = dict(active=active, signals=outputs, target=targets, paths=paths, choices=choices)
+    plan = dict(active=active, signals=outputs, target=targets, paths=paths, choices=choices,
+                passes=borrowed)
     return plan, dict(terminals=counts, wires=len(drivers), steps=len(active), outcomes=stats,
+                declared_passes=len(borrowed), pass_visits=pass_uses, resolved=resolved,
+                routed_passes=len(borrowed.keys() & active.keys()),
                 destinations_with_choices=sum(len(v) > 1 for v in choices.values()),
                 alternatives=sum(len(v)-1 for v in choices.values()), receivers=kinds,
                 by_length=distribution, fanout=Counter(fanout.values()), tick=fanout["tick"],
@@ -218,7 +299,7 @@ def emit(table, plan):
             if site["resources"][0] == label:
                 check(site["pins"][pin] == wire, "wrong wire")
                 site["pins"][pin] = dst
-    table["revision"] = "routed-observation-1"
+    table["revision"] = "routed-observation-2" if plan["passes"] else "routed-observation-1"
     table["wires"].extend(sorted(plan["active"]))
     added = []
     for dst, options in plan["choices"].items():
@@ -227,6 +308,10 @@ def emit(table, plan):
             wire = signals.get(src, src)
             edge = {"from":wire, "to":dst, "name":name,
                     "writes":[dict(bit=p, value=bool(v)) for p,v in sorted(values.items())]}
+            if dst in plan["passes"]:
+                pool = "pass_"+dst
+                table.setdefault("pools", {})[pool] = 1
+                edge["claims"] = {pool:1}
             added.append(edge)
     table["switches"].extend(added)
     endpoint = min(paths)
@@ -240,6 +325,13 @@ def emit(table, plan):
     with Path("/out/open.json").open("x") as dst:
         json.dump(board, dst)
     cell, = [s for s in table["sites"] if s["name"] == "segment0"]
+    if plan["passes"]:
+        check(table["pools"], "no routed pass")
+        cell["claims"] = {min(table["pools"]):1}
+        with Path("/out/busy.toml").open("x") as dst:
+            for key, value in table.items():
+                print(key+"="+toml(value), file=dst)
+        del cell["claims"]
     setting = cell["writes"][0]
     for edge in added:
         if edge["to"] == endpoint:
@@ -253,6 +345,6 @@ if __name__ == "__main__":
     profiles, locate = gaps.install()
     check(sum(len(next(iter(code.values()))) for code in profiles.values()) == 1042, "wrong calibration")
     table = tomllib.loads(Path("/before/device.toml").read_text())
-    plan, result = analyze(table, Path("/divider.pnl").read_text(), profiles, locate)
+    plan, result = analyze(table, Path("/divider.pnl").read_text(), profiles, locate, "--passes" in sys.argv)
     emit(table, plan)
     print(json.dumps(result, indent=2))

@@ -60,7 +60,8 @@ def mounts(args):
 def prepare(args):
     work = args.out/"data"
     work.mkdir()
-    result = run([*mounts(args), "--bind", work, "/out", "/usr/bin/python3", "-SB", "/paths.py"],
+    result = run([*mounts(args), "--bind", work, "/out", "/usr/bin/python3", "-SB", "/paths.py",
+                  *(["--passes"] if args.passes else [])],
                  args.out/"prepare.log")
     save_report(args.out/"inventory.json", result.stdout)
     require(result.returncode == 0, "route analysis")
@@ -77,11 +78,14 @@ def produce(args):
     built = run(["--bind", args.out, "/work", *flags, "--ro-bind", part/"device.toml", "/data/device.toml",
                  "/xumi", "device", "compile", "/data", "--out", "compiled"], args.out/"compile.log")
     require(built.returncode == 0, "compiled graph")
-    cases = {"base":"base", "all":"all", "open":"open", "conflict":"base", "restore":"restore"}
+    cases = {"base":"base", "all":"all", "open":"open", "conflict":"base"}
+    if (part/"busy.toml").exists():
+        cases["busy"] = "base"
+    cases["restore"] = "restore"
     results = {}
     for name, key in cases.items():
-        package = (args.out/"compiled", "/device") if name != "conflict" else (
-            part/"conflict.toml", "/device/device.toml")
+        package = (args.out/"compiled", "/device") if name not in ("conflict","busy") else (
+            part/(name+".toml"), "/device/device.toml")
         work = args.out/name
         work.mkdir()
         attempt = run(["--bind", work, "/work", *flags, "--ro-bind", *package,
@@ -97,7 +101,7 @@ def produce(args):
             require(json.loads(attempt.stdout)["implementation"] == "native", "native result")
             results[name] = "delivered"
     save_report(args.out/"status.json", json.dumps(dict(revision=REVISION, cases=results), indent=2)+"\n")
-    require(all(status == ("rejected" if case in ("conflict", "open") else "delivered")
+    require(all(status == ("rejected" if case in ("conflict", "open", "busy") else "delivered")
                 for case, status in results.items()), "check route outcomes")
 
 
@@ -114,7 +118,8 @@ def compare(args):
         root = archive/"tdroutes/divider-td-1"/name/"td"
         for file in ("design.bit", "check.pnl"):
             cmd.extend(["--ro-bind", root/file, f"/vendor/{name}/{file}"])
-    result = run([*cmd, "/usr/bin/python3", "-SB", "/read.py"], args.out/"compare.log")
+    result = run([*cmd, "/usr/bin/python3", "-SB", "/read.py", *(["--passes"] if args.passes else [])],
+                 args.out/"compare.log")
     save_report(args.out/"report.json", result.stdout)
     require(result.returncode == 0, "independent comparison")
 
@@ -124,13 +129,16 @@ def main():
     parser.add_argument("--archive", type=Path, required=True)
     parser.add_argument("--out", type=Path, required=True)
     steps = parser.add_subparsers(required=True)
-    steps.add_parser("prepare").set_defaults(action=prepare)
+    model = steps.add_parser("prepare")
+    model.add_argument("--passes", action="store_true")
+    model.set_defaults(action=prepare)
     p = steps.add_parser("produce")
     p.set_defaults(action=produce)
     p.add_argument("--prepared", required=True, type=Path)
     c = steps.add_parser("compare")
     c.set_defaults(action=compare)
     c.add_argument("--production", required=True, type=Path)
+    c.add_argument("--passes", action="store_true")
     args = parser.parse_args()
     os.umask(0o077)
     args.archive = args.archive.resolve(strict=True)
