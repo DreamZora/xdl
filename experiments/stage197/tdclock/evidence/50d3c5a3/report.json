@@ -1,0 +1,21 @@
+{
+  "seen": {
+    "undeclared": 204,
+    "designs": 12,
+    "tested": 690,
+    "baseline_wrong": 54,
+    "corrected": 54,
+    "sensitive_to_location": 4
+  },
+  "reserve": {
+    "undeclared": 336,
+    "designs": 24,
+    "tested": 1044,
+    "baseline_wrong": 73,
+    "corrected": 48,
+    "new_access": 34,
+    "wrong": 25,
+    "wrong_new": 25,
+    "sensitive_to_location": 3
+  }
+}
