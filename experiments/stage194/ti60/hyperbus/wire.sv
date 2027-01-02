@@ -153,6 +153,6 @@ module tb;
         transfer(1, 32'h5ac38124, 4'h9);
         transfer(0, 32'h5aadbe24, 4'h0);
         $display("PASS hyperbus differential + 4 transfers");
-        $finish;
+        $finish(0);
     end
 endmodule
