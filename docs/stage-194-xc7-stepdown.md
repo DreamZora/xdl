@@ -38,3 +38,28 @@ done
 故障在[生成错稿的工具](../experiments/stage194/targets/xc7_combined.py)，不在原生交付。U14 是帧 `0x00400027` 的字 0 位 31，前面 2,891 个实帧和 4 个补帧；在大端命令流中位于字节 `60 + 2,895 × 404 = 1,169,640`。错稿改对了位置，但写回 ECC 时覆盖整个字 50，顺带清除了同帧 HCLK 的位 14、15、16。随后按这个损坏的载荷计算命令 CRC，因此 CRC 正确也不能保证帧校验正确。
 
 改为保留字 50 高 19 位，仅清除和重算低 13 位。[故障检查](../experiments/stage194/targets/xc7_stepdown.py)对每个副本先查命令 CRC、所有帧的 ECC 和区间填充，再要求数据位的精确差集等于指定坐标，撤回后恢复完整报文。单独翻转四个 HCLK 位，另将首帧、U14、HCLK 和末个 RAM 帧放在一次改动中，防止同帧或跨区修改相互覆盖。
+
+## 复测：只接一个焊球也写齐 54 位
+
+2027-01-02 UTC · [Actions 53271304150](https://github.com/DreamZora/xumi/actions/runs/53271304150/job/164972343068) · Xumi 0.1.0-alpha.1 `10315696` · X-Ray `c9f02d85`、器件库 `0a0added` · [逐稿结果](../experiments/stage194/targets/xc7-stepdown/evidence/53271304150/report.json) · [原件](../experiments/stage194/targets/xc7-stepdown/evidence/53271304150/original.tar.xz)
+
+`bitread -C` 读回 **16 份**原生报文，每份 2,189,764 字节。逐份按原顺序核对 5,408 个实帧、546,208 个字和 64 行真值，均相符。Bank 34 的六个观察位均未被写成 1。
+
+| 端点 | 份数 | 每份置一的 STEPDOWN 位 | 其中未接入的 IOB |
+| --- | ---: | ---: | ---: |
+| 全片内及撤回 | 2 | 0 | 0 |
+| K17、L17、M19、M18 各单独接入 | 4 | 54 | 49 |
+| 两入一出，含换脚、改异或及撤回 | 10 | 54 | 47 |
+
+十份三焊球稿与同修订、同接法的 LVCMOS33 稿分别相差 **58 个数据位**，没有多改真值或路由。撤回后电路、布局和报文均恢复。
+
+[上轮](../experiments/stage194/targets/xc7-stepdown/evidence/53269129715/report.json)卡在 U14 的错稿现在通过 ECC 和命令校验，首差为预期的 `IOB_X0Y0 STEPDOWN`。独立检查器共拒绝两项越界别名及十二项配置故障，包含四处 HCLK 分别缺位。首帧、U14、四个 HCLK 位和末个 RAM 帧同时改动时，数据差集恰为这七处，撤回后整包一致。另把未接入的组员资源改为 `UNKNOWN`，编制器报 `E_DEVICE_DATA`。
+
+复跑选手动 CI 的 `validation=pir`，在同次 [I/O 与原电压对照完成后](../experiments/stage194/targets/xc7-stepdown-plan.md#判据)运行：
+
+```sh
+python3 -B -m experiments.stage194.targets.xc7_stepdown target/release/xumi \
+    "$RUNNER_TEMP/hardware/xc7-stepdown" "$RUNNER_TEMP/xray"
+```
+
+本次只验固定电平标准下的组写与数字通路。未发 START，未验电气约束、时序及实板启动。

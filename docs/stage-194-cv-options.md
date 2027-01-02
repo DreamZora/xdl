@@ -46,3 +46,19 @@ bash experiments/stage194/targets/cv-options/check.sh target/release/xumi \
 [Actions 53269129715](https://github.com/DreamZora/xumi/actions/runs/53269129715) 的 `d5680148` 产出了 7,007,204 字节的文件，但核对器只把前 43 页 PRAM 传给了 [`pages`](../experiments/stage194/targets/cv_periphery.py#L141)。该函数返回外围数据，入口却先要求 PRAM 和 CRAM 合计 **7,005,568 字节**。首份原稿在这里被拒，未进入 `mistral-cv cycle`，不能计入往返通过。
 
 复查时，去掉 1,020 字节选项区和 616 字节尾部后的整个中段交给 `pages`。只有 [`unpack`](../experiments/stage194/targets/cv_transport.py#L69) 单独接收后面 6,966,180 字节的 CRAM。保留仅传 39,388 字节的反例，原长度判据不变。
+
+## 复测：九份原生报文均能由 Mistral 原样写回
+
+2027-01-02 UTC · [Actions 53271304150](https://github.com/DreamZora/xumi/actions/runs/53271304150/job/164972343068) · Xumi 0.1.0-alpha.1 `10315696` · Mistral `665cb3c2` · [逐稿结果](../experiments/stage194/targets/cv-options/evidence/53271304150/report.json) · [原件与外部写回](../experiments/stage194/targets/cv-options/evidence/53271304150/original.tar.xz)
+
+按[独立复查命令](#怎样独立复查)执行，八份用同一个编制包，另有一份只改 JTAG 用户值。**每份 7,007,204 字节**，`mistral-cv cycle` 写回后逐字节一致。两个选项值的头尾都与 `comp` 独立生成的对照相符。两段尾部校验的线序分别为 `5d 01`、`60 44`。
+
+| 改动 | 从实际字节读出的差别（位置从零算起） |
+| --- | --- |
+| 两路共用 V11 | `diff` 只报 `pram 00.00056: 1 -> 0`。文件只改字节 39,808 及当页校验 40,406、40,407；三个来源均为 V11 |
+| 只把用户值从 `ffffffff` 改成 `fffffffe` | `diff` 只报 `oram 07.08: 1 -> 0`。文件只改字节 164 和校验 294、295，校验线序由 `ae e8` 变为 `af 11` |
+| ALM 的 KEY 从 9 改成 25 | 只改 CRAM 第 1,509、1,519 列。上表由 `00000200` 变为 `02000000`，下表保持 `fffff7ff`，各 256 个输入中命中 8 个 |
+
+[首次截短](../experiments/stage194/targets/cv-options/evidence/53269129715/report.json)仍按 39,388 ≠ 7,005,568 被拒绝。九类传输损坏、截掉末字节和缺头尾的旧中段均触发 `E_DEVICE_INSPECT`。四种重算校验的错误选项则由原生程序如实读位，独立检查器再按字段拒绝。少一字节的选项声明在位 53,852,824 报缺项；禁用选源开关后未能交付。撤回后电路、布局和镜像均恢复。
+
+全长只指未压缩传输；它仍是 `internal-no-pads` 的观察件。完整封装、未知时钟驱动极性、时序和上电行为未验证，不可用于下载。
