@@ -1,0 +1,64 @@
+{
+  "run": 53319933140,
+  "revision": "64575bfa923686d36ff9208bf513f73a3c89a1a4a75d59d095be433636910896",
+  "baseline": "b8f04b7f200c143107c438f57d84cf327f44d7a753a3f26c6f08b3200cfb8757",
+  "inputs": "4b2d7deda360d062b3fada65614d0b22797e47a923d65a0c4100c41ccb2f855b",
+  "connected": "bb2f4931bfb028e76d30b1411a700d262a13520f618e48b69386b81c047f4819",
+  "python": "3.14.4",
+  "frames": 1259,
+  "pins": {
+    "clk": "34",
+    "key_n": "50",
+    "led": "23"
+  },
+  "timing": "not_verified",
+  "board": "not_run",
+  "packages": {
+    "split": {
+      "switches": 304,
+      "absolute": 4400,
+      "written": 4392,
+      "inactive": 8,
+      "missing": 5,
+      "extra": 0,
+      "faults": {
+        "inverted_ci": "carry source",
+        "origin": "pad origin",
+        "lost_ce": "pad enable",
+        "clock": "different CLK",
+        "crc_valid_bit": "wrong field value"
+      },
+      "cases": {
+        "original": {
+          "status": "verified",
+          "mapping": "word-match-adder-ci-4-guarded-fixed-output-shadow",
+          "shadow": true,
+          "cells": 57,
+          "registers": 27,
+          "states": 16777216,
+          "wrong": 0,
+          "changed": 0
+        },
+        "wrong_port": {
+          "status": "rejected",
+          "code": 1,
+          "reason": "missing pad",
+          "clean": true
+        },
+        "restored": {
+          "status": "verified",
+          "mapping": "adder-ci-4-exact-direct-cut-2-control-pins",
+          "shadow": false,
+          "cells": 57,
+          "registers": 27,
+          "states": 16777216,
+          "wrong": 0,
+          "changed": 0
+        }
+      },
+      "verified": 1,
+      "restored": true
+    }
+  },
+  "passed": true
+}

@@ -1,0 +1,187 @@
+{
+  "run": 53319933140,
+  "revision": "64575bfa923686d36ff9208bf513f73a3c89a1a4a75d59d095be433636910896",
+  "baseline": "d1bfd340b15ad125eb5839a5dc7c19a94eb9c9af30af8b0e79e520d569beb5aa",
+  "inputs": "4b2d7deda360d062b3fada65614d0b22797e47a923d65a0c4100c41ccb2f855b",
+  "connected": "72dd4fbbe82bd54829614cd4ad613037a093064cb14f0fa869ae1e7402ed1d25",
+  "python": "3.14.4",
+  "frames": 1259,
+  "pins": {
+    "clk": "34",
+    "key_n": "50",
+    "led": "23"
+  },
+  "timing": "not_verified",
+  "board": "not_run",
+  "packages": {
+    "three": {
+      "switches": 198,
+      "absolute": 2927,
+      "written": 2919,
+      "inactive": 8,
+      "missing": 398,
+      "extra": 0,
+      "faults": {
+        "origin": "pad origin",
+        "lost_ce": "pad enable",
+        "clock": "different CLK",
+        "crc_valid_bit": "wrong field value"
+      },
+      "cases": {
+        "conditional": {
+          "status": "verified",
+          "mapping": "adder-0-exact-direct-cut-2-mixed-last-toggle",
+          "shadow": false,
+          "cells": 56,
+          "registers": 27,
+          "states": 16777216,
+          "wrong": 0,
+          "changed": 0
+        },
+        "one_copy": {
+          "status": "verified",
+          "mapping": "adder-0-exact-feedback-cut-2-output-shadow",
+          "shadow": true,
+          "cells": 56,
+          "registers": 27,
+          "states": 16777216,
+          "wrong": 0,
+          "changed": 0
+        },
+        "comparison": {
+          "status": "verified",
+          "mapping": "word-match-adder-0-compact-control-pins",
+          "shadow": false,
+          "cells": 56,
+          "registers": 27,
+          "states": 16777216,
+          "wrong": 0,
+          "changed": 0
+        },
+        "word_clear": {
+          "status": "verified",
+          "mapping": "adder-0-guarded-exact-cut-2-control-pins",
+          "shadow": false,
+          "cells": 56,
+          "registers": 27,
+          "states": 16777216,
+          "wrong": 0,
+          "changed": 0
+        },
+        "original": {
+          "status": "verified",
+          "mapping": "word-match-adder-0-guarded-fixed-output-shadow",
+          "shadow": true,
+          "cells": 56,
+          "registers": 27,
+          "states": 16777216,
+          "wrong": 0,
+          "changed": 0
+        },
+        "wrong_port": {
+          "status": "rejected",
+          "code": 1,
+          "reason": "missing pad",
+          "clean": true
+        },
+        "restored": {
+          "status": "verified",
+          "mapping": "adder-0-exact-direct-cut-2-control-pins",
+          "shadow": false,
+          "cells": 56,
+          "registers": 27,
+          "states": 16777216,
+          "wrong": 0,
+          "changed": 0
+        }
+      },
+      "verified": 5,
+      "restored": true
+    },
+    "connected": {
+      "switches": 290,
+      "absolute": 3997,
+      "written": 3989,
+      "inactive": 8,
+      "missing": 139,
+      "extra": 0,
+      "faults": {
+        "origin": "pad origin",
+        "lost_ce": "pad enable",
+        "clock": "different CLK",
+        "crc_valid_bit": "wrong field value"
+      },
+      "cases": {
+        "conditional": {
+          "status": "verified",
+          "mapping": "adder-0-exact-direct-cut-2-mixed-last-toggle",
+          "shadow": false,
+          "cells": 56,
+          "registers": 27,
+          "states": 16777216,
+          "wrong": 0,
+          "changed": 0
+        },
+        "one_copy": {
+          "status": "verified",
+          "mapping": "adder-0-exact-feedback-cut-2-output-shadow",
+          "shadow": true,
+          "cells": 56,
+          "registers": 27,
+          "states": 16777216,
+          "wrong": 0,
+          "changed": 0
+        },
+        "comparison": {
+          "status": "verified",
+          "mapping": "word-match-adder-0-compact-control-pins",
+          "shadow": false,
+          "cells": 56,
+          "registers": 27,
+          "states": 16777216,
+          "wrong": 0,
+          "changed": 0
+        },
+        "word_clear": {
+          "status": "verified",
+          "mapping": "adder-0-guarded-exact-cut-2-control-pins",
+          "shadow": false,
+          "cells": 56,
+          "registers": 27,
+          "states": 16777216,
+          "wrong": 0,
+          "changed": 0
+        },
+        "original": {
+          "status": "verified",
+          "mapping": "word-match-adder-0-guarded-fixed-output-shadow",
+          "shadow": true,
+          "cells": 56,
+          "registers": 27,
+          "states": 16777216,
+          "wrong": 0,
+          "changed": 0
+        },
+        "wrong_port": {
+          "status": "rejected",
+          "code": 1,
+          "reason": "missing pad",
+          "clean": true
+        },
+        "restored": {
+          "status": "verified",
+          "mapping": "adder-0-exact-direct-cut-2-control-pins",
+          "shadow": false,
+          "cells": 56,
+          "registers": 27,
+          "states": 16777216,
+          "wrong": 0,
+          "changed": 0
+        }
+      },
+      "verified": 5,
+      "restored": true
+    }
+  },
+  "passed": true
+}

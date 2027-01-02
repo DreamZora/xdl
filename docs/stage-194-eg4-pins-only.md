@@ -2,7 +2,24 @@
 
 **三个物理引脚就够了。** [三脚版](../experiments/stage197/tdcarry/pins_only/divider.xum)只保留 P34 时钟、P50 低有效按键和 P23 LED。对比[原设计](../experiments/stage197/tdcarry/divider.xum)，去掉的是顶层 `q` 和驱动语句，计数器、比较条件、两级异步复位释放、片内灯与垫内寄存器均不变。默认 24 MHz 输入，每 6,000,000 个工作上升沿翻转一次，即 2 Hz 闪烁。
 
-2027-01-02 UTC · EG4S20NG88 / NA，TD 2026.2_SP1 既有七稿 · Xumi 0.1.0-alpha.1 [`d1bfd340`](https://github.com/DreamZora/xumi/actions/runs/53278589939) · [判据与复跑](../experiments/stage197/tdcarry/pins_only/README.md) · [逐稿结果](../experiments/stage197/tdcarry/pins_only/evidence/c42003f1/report.json)
+2027-01-02 UTC · EG4S20NG88 / NA，TD 2026.2_SP1 既有七稿 · 初始对照 Xumi 0.1.0-alpha.1 [`d1bfd340`](https://github.com/DreamZora/xumi/actions/runs/53278589939) · [判据与复跑](../experiments/stage197/tdcarry/pins_only/README.md) · [逐稿结果](../experiments/stage197/tdcarry/pins_only/evidence/c42003f1/report.json)
+
+## 未改写原灯，主帧与 TD 逐字节相同
+
+[Actions 53319933140 的 Xumi `64575bfa9`](https://github.com/DreamZora/xumi/actions/runs/53319933140) 直接实现 [原始灯](../experiments/stage194/eg4/yadan_blink.xum)。源码只写一个灯状态、整字判等和条件清零，不需要手动拆位或声明垫副本。24 MHz 输入、2 Hz 闪烁及三个实际引脚均不变。以下按[预登记输入](../experiments/stage197/tdcarry/pins_only/candidate.md)分组，每包只和自己的分组基准比较，未扩大的包仍有原来的遗漏。
+
+| 同机复验，核验器 `120ee0718` | `e4243a6ca` | `64575bfa9` | 实际开关 | TD 主帧遗漏的 1 |
+| --- | ---: | ---: | ---: | ---: |
+| [原三脚，四项单改与原灯](../experiments/stage197/tdcarry/pins_only/evidence/53319933140/candidate.json) | 5/5 | 5/5 | 198 | 398 |
+| [首份连接合包，同五稿](../experiments/stage197/tdcarry/pins_only/evidence/53319933140/candidate.json) | 4/5 | 5/5 | 290 | 139 |
+| [最低位分支合包，仅原灯](../experiments/stage197/tdcarry/pins_only/evidence/53319933140/split.json) | 0/1 | 1/1 | 304 | 5 |
+| [补齐复位和使能，仅原灯](../experiments/stage197/tdcarry/pins_only/evidence/53319933140/complete.json) | 未列入 | 1/1 | 304 | 0 |
+
+前一版耗尽搜索预算时，已尝试过现在交付的两种映射。新程序在前 4,096 次选择仍未找到布局时，[沿有向连线传播可用站点](../src/fabric/joint/search/support.rs)，排除即使不考虑互斥也接不到相邻端口的位置。此前失败的两组分别用原有 `word-match-adder-0-guarded-fixed-output-shadow` 和 `word-match-adder-ci-4-guarded-fixed-output-shadow` 完成交付。各包都按布局位置核对驱动、接收脚、开关和 27 个实际寄存器，并各自验证错脚拒绝、无残余与恢复。
+
+第四组使用[补齐复位和使能的图](stage-194-eg4-connected.md)。原灯、错脚、再改回原灯，三次都从空目录启动。首尾两次原生交付的电路和布局相同；各自对照 TD 的 1,259 个主帧，连同长度、校验和填充共 **624,470 字节全部相等**。57 个单元中最低位由反相器反馈，原值同时驱动进位入口；输出副本与片内灯同沿更新。各次按物理表及既有接线回放 16,777,216 组状态，无差异。分别漏写四处使能位之一，或在未归属的位置多写一个 1，即使重算校验，五个反例也都被检出。
+
+主帧内的 1,180 个 1 均有来源。4,405 个已知位置中实写 4,397 个，另 8 个未激活；其余 4,910,731 个零值的位置含义不能由本例确定。相符范围限这份数字设计的主帧区，外围命令、速度角和实板启动另行验证。
 
 ## 移除观察点，不移除内部导线
 
@@ -17,19 +34,19 @@
 
 [独立核查器](../experiments/stage197/tdcarry/pins_only/compare.py)从实际传输反查 47 根普通数据网的 185 个选择，按已知接线复算全部 16,777,216 组计数和灯状态。再以站点、物理输入脚、实际输出端为标识，核对所有保留单元、接线及实际开关。两个包换轨前后分别使用 198、199 个开关，含时钟选择。改变垫寄存器的 D 与使能接线，或把 LED 位置改为 P50，即使未改传输字节，均被核查器拒绝。[旧观察脚绑定、漏绑 LED、断路](../experiments/stage197/tdcarry/pins_only/evidence/c42003f1/status.json)在两条生产路径上均返回 `E_IMPLEMENT`，未交付残缺目录。恢复后得到原始字节。
 
-## 原始简写还不能直接交付
+## 初版的五项失败
 
-在只含真实引脚的设备上，分别从成功稿[单独恢复一种写法](../experiments/stage197/tdcarry/pins_only/variants.py)，最后试用[未经更改的原始灯](../experiments/stage194/eg4/yadan_blink.xum)。五稿均返回 `E_IMPLEMENT`，诊断包含搜索预算耗尽。下面把实际候选的冲突和可能的改进分开，不能把失败解释为硬件无解。
+用 `d1bfd340` 和只含真实引脚的器件包，分别从成功稿[单独恢复一种写法](../experiments/stage197/tdcarry/pins_only/variants.py)，最后试用[未经更改的原始灯](../experiments/stage194/eg4/yadan_blink.xum)。五稿均返回 `E_IMPLEMENT`，诊断包含搜索预算耗尽。下面把实际候选的冲突和可能的改进分开，不能把失败解释为硬件无解。
 
 | 单一改动 | 已观察到的问题 | 可以独立检查的改进 |
 | --- | --- | --- |
-| 片内灯改用 `tick ? !lit : lit` | 带专用使能的候选在 P23 争线 | [当前策略](../src/fabric/synth.rs)把两份保持反馈一起转为使能，另有全部保留反馈的候选。要能把唯一的使能位置留给垫，片内仍用异或 |
+| 片内灯改用 `tick ? !lit : lit` | 带专用使能的候选在 P23 争线 | [当时的策略](../src/fabric/synth.rs)把两份保持反馈一起转为使能，另有全部保留反馈的候选。要能把唯一的使能位置留给垫，片内仍用异或 |
 | 去掉垫寄存器，直接输出 `lit` | 没有专用使能候选，内部状态直接输出不能重现既有接线 | 在时钟、复位、沿和使能语义相同时，检验可选同沿副本，不能补一级流水 |
-| 直接比较 23 位 | 紧凑候选重复要求同一可写位置 | [现有等值比较](../src/rtlil/bits.rs)按中点递归分组，须按实际可达的输入集合重选边界 |
+| 直接比较 23 位 | 紧凑候选重复要求同一可写位置 | [当时的等值比较](../src/rtlil/bits.rs)按中点递归分组，须按实际可达的输入集合重选边界 |
 | 整字清零 | 直接输入候选尝试把低位送到仅能屏蔽其他位的位置 | 在终值条件下，证明哪些增量位必然为零，不能按固定下标省略门 |
 | 未改原灯 | 紧凑候选重复要求可写位置 | 上述修改须在同一请求中共存，不能拿单项成功代替 |
 
-改回三脚分组稿即可恢复原接线和相同字节。当前是[受限观察包](stage-194-eg4-divider-routing.md)的三引脚交付，不是全片可下载的位流。仍有 15/88 个普通数据输入缺完整路径；其中一部分接线和模式仍须依靠原 PNL。未核实电气行为、完整速度角或实板。
+改回三脚分组稿即可恢复原接线和相同字节。当时使用[受限观察包](stage-194-eg4-divider-routing.md)的三引脚交付，不是全片可下载的位流。仍有 15/88 个普通数据输入缺完整路径；其中一部分接线和模式仍须依靠原 PNL。未核实电气行为、完整速度角或实板。
 
 ## 原灯恢复：单独换一种写法通过，合在一起还要验布线
 
