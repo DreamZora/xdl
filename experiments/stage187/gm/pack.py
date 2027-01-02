@@ -11,6 +11,8 @@ import sys
 
 
 TREE = "table_tree:2,2"
+HOLD = "ram_hold_2048x10"
+EXPLICIT_HOLD = HOLD + ":we-high:mask-high"
 
 
 def input_wires(path, addresses):
@@ -134,6 +136,17 @@ def sampled_timing(delays, ff):
     return dict(setup=setup, tcq=ff["tcq"])
 
 
+def migrate_ram(sites, timing):
+    # The original A0 port has an active-high write and ten active-high
+    # masks. Schema 2 matches both polarities explicitly, including timing.
+    banks = [site for site in sites if site["kind"] == HOLD]
+    if len(banks) != 32 or EXPLICIT_HOLD in timing:
+        raise ValueError("expected 32 legacy RAM sites and their timing model")
+    for site in banks:
+        site["kind"] = EXPLICIT_HOLD
+    timing[EXPLICIT_HOLD] = timing.pop(HOLD)
+
+
 def main():
     parser = ArgumentParser(description=__doc__)
     parser.add_argument("--database", type=Path, required=True, help="trusted Peppercorn checkout")
@@ -159,15 +172,16 @@ def main():
     timing = data["timing"]["cells"]
     delays = chip.get_timings("worst_spd")
     timing[TREE] = tree_timing(delays)
+    migrate_ram(data["sites"], timing)
     data["schema"] = 2
-    data["revision"] = "peppercorn-1.15-worst_spd-tree-1"
+    data["revision"] = "peppercorn-1.15-worst_spd-tree-2"
     if args.sampled:
         packed = list(sampled_sites(data["sites"]))
         if len(packed) != len(additions):
             raise ValueError("incomplete registered-table inventory")
         data["sites"].extend(packed)
         timing["registered_table"] = sampled_timing(delays, timing["dff"])
-        data["revision"] = "peppercorn-1.15-worst_spd-tree-sampled-1"
+        data["revision"] = "peppercorn-1.15-worst_spd-tree-sampled-2"
     with TemporaryDirectory(dir=args.out.parent) as tmp:
         package = Path(tmp) / "data"
         package.mkdir()

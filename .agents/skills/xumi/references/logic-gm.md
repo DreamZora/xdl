@@ -45,3 +45,19 @@ done
   各含四个输出桥。这是该工程的结果，不代表其他电路同样受益。
 - 从 `timing_analysis.paths` 查 `same_clock`，并核对 `coverage`。此例的输入路径仍缺时延，
   外部输出也未约束，不能用已知最慢路径宣称时序签核或比厂家快。
+
+## 同一包还要放掩码 RAM
+
+用 `device check` 查 `revision`。树形包应为 `…-tree-2`，带表内寄存的包应为 `…-tree-sampled-2`。
+旧树形包缺少存储写使能和掩码的极性，若出现 `no matching memory geometry`，先换新版数据，不要改写电路。
+
+```sh
+d=experiments/stage181
+out=$(mktemp -d)
+"$x" implement "$d/masked_bank.toml" --device-data "$DATA_ROOT/ccgm1a1-fbga324-tree-sampled" \
+    --pins "$d/native/masked_bank.pins.json" --seed 1 --out "$out/bank"
+```
+
+在 `resources` 查一个 `ram_hold_2048x10:we-high:mask-high`，按实例核对 `delayed` 的十位状态和读有效位。
+写入时保持读输出，复位禁止写入但不清空 RAM。按[存储验收](../../../../experiments/stage197/quality/ram.md)
+从输出字节复核真实写沿；用解码后的坐标数占用槽，桥接的两个半块可能共用一槽。
