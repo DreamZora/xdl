@@ -1,7 +1,8 @@
 //! Deterministic speculative routing followed by branch-local negotiation.
 //! Workers read one occupancy snapshot. Only the coordinator commits paths.
 use super::{
-    check_bindings, place, search::TreeView, setting, Hop, Incoming, Occupancy, Search, Tree,
+    check_bindings, place, search::TreeView, Hop, Incoming, Occupancy, Search, Settings, Tree,
+    Write,
 };
 use crate::fabric::{
     pir::{Mapping, Solver},
@@ -361,8 +362,8 @@ struct Worker<'a> {
     search: Search<'a>,
     phases: Vec<u8>,
     trunk: Vec<Wire>,
-    writes: Vec<u8>,
-    touched: Vec<usize>,
+    writes: Settings,
+    touched: Vec<Write>,
     searched: usize,
     retries: usize,
 }
@@ -370,7 +371,7 @@ struct Worker<'a> {
 struct PrivateTree<'a> {
     usage: &'a Occupancy<'a>,
     phases: &'a [u8],
-    writes: &'a [u8],
+    writes: &'a Settings,
 }
 
 impl TreeView for PrivateTree<'_> {
@@ -417,11 +418,7 @@ impl<'a> Worker<'a> {
             self.phases[edge.to as usize] = 1 + u8::from(inverted ^ edge.invert);
             self.trunk.push(edge.to);
             for &w in usage.graph.settings(edge) {
-                let addr = (w >> 1) as usize;
-                if self.writes[addr] == 0 {
-                    self.writes[addr] = setting(w);
-                    self.touched.push(addr);
-                }
+                self.writes.pin(w, &mut self.touched);
             }
         }
     }
@@ -459,8 +456,8 @@ impl<'a> Worker<'a> {
             for wire in self.trunk.drain(..) {
                 self.phases[wire as usize] = 0;
             }
-            for addr in self.touched.drain(..) {
-                self.writes[addr] = 0;
+            for w in self.touched.drain(..) {
+                self.writes.remove(w);
             }
             let Some(sink) = blocked else {
                 return Ok(route);
