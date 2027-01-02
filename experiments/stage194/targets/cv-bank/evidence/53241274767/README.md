@@ -1,0 +1,1 @@
+[Actions 53241274767](https://github.com/DreamZora/xumi/actions/runs/53241274767/job/164876898707)，受测程序与数据 `6f356b70`。在[首个编制包](pack.tar.xz)核验阶段，`cv_bank.py:109` 按上游开关位置核对写入集合时找不到第 7,402,520 位。[报告](report.json)中没有工程交付，不计回放。
