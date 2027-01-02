@@ -89,8 +89,12 @@ fn logic(kind: &str) -> bool {
     kind == "lut" || kind.starts_with("truth:") || kind.starts_with("table_tree:")
 }
 
+fn word_logic(kind: &str) -> bool {
+    kind.starts_with("product:") || kind.starts_with("adder:")
+}
+
 fn combinational(cell: &Cell) -> bool {
-    (logic(&cell.kind) || cell.kind.starts_with("umul_") || cell.kind.starts_with("product:"))
+    (logic(&cell.kind) || cell.kind.starts_with("umul_") || word_logic(&cell.kind))
         && !cell.inputs.is_empty()
 }
 
@@ -247,22 +251,29 @@ impl<'a> Analysis<'a> {
         }
     }
 
-    // Only input i <= output j can affect unsigned product bit j. A library
-    // may explicitly characterize additional physical arcs; retain them too.
+    // A carry propagates toward higher bits. CI can affect every sum bit,
+    // and every operand bit can affect QCO. Neither is a numbered data pin.
+    // A physical arc beyond the logical cone still needs both timing bounds.
     fn combine(&mut self, index: usize) -> Result<(), String> {
         let cell = &self.circuit.cells[index];
         let product = cell.kind.starts_with("umul_");
+        let adder = cell.kind.starts_with("adder:");
         for (out, &net) in &cell.outputs {
             let mut group = Group::new();
             for input in cell.inputs.keys() {
                 let arc = self.arc(index, "comb", input, out);
-                if product && self.arcs[arc].delay_ps.is_none() {
+                if (product || adder && input != "CI" && out != "QCO")
+                    && self.arcs[arc].delay_ps.is_none()
+                {
                     let bit = |pin: &str| {
+                        let role = if adder { "adder" } else { "product" };
                         pin.get(1..)
                             .and_then(|s| s.parse::<usize>().ok())
-                            .ok_or_else(|| format!("invalid product pin {pin}"))
+                            .ok_or_else(|| format!("invalid {role} pin {pin}"))
                     };
-                    if bit(input)? > bit(out)? {
+                    if bit(input)? > bit(out)?
+                        && !matches!(self.pass, Pass::Corner(view, _) if adder && view.declared(index, input, out))
+                    {
                         self.arcs.pop();
                         continue;
                     }

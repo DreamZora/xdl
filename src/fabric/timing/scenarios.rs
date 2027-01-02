@@ -503,6 +503,18 @@ impl View<'_> {
         )
     }
 
+    pub(super) fn declared(&self, cell: usize, from: &str, to: &str) -> bool {
+        let (mode, _) = self.cells[cell];
+        mode.timing
+            .comb
+            .get(from)
+            .is_some_and(|out| out.contains_key(to))
+            || mode
+                .adder_arcs
+                .get(mode.physical(from))
+                .is_some_and(|out| out.contains(mode.physical(to)))
+    }
+
     pub(super) fn arc(
         &self,
         cell: usize,

@@ -1,6 +1,6 @@
 //! Device facts are keyed by mode and physical terminal. Logical names only
 //! occur at the boundary to the normalized circuit and route graph.
-use super::super::{is_clock, ram, register, CellDelays, Device, Wire};
+use super::super::{is_clock, ram, register, word_logic, CellDelays, Device, Wire};
 use super::network::{Event, Network};
 use serde::{Deserialize, Serialize};
 use serde_json::Value;
@@ -117,11 +117,35 @@ pub(super) struct Mode {
     pub kind: String,
     pub ports: BTreeMap<String, String>,
     pub timing: CellDelays,
+    #[serde(skip)]
+    pub adder_arcs: BTreeMap<String, BTreeSet<String>>,
 }
 
 impl Bindings {
     pub fn read(raw: &Value) -> Result<Self, String> {
-        Self::deserialize(raw).map_err(|e| format!("timing bindings: {e}"))
+        let mut bindings = Self::deserialize(raw).map_err(|e| format!("timing bindings: {e}"))?;
+        // Take the union of physical paths once per mode, not the union of
+        // delay values: a missing bound cannot borrow another corner's value.
+        if let Some(model) = &bindings.scenarios {
+            for corner in model.corners.values() {
+                for (name, delays) in &corner.cells {
+                    let Some(mode) = bindings
+                        .modes
+                        .get_mut(name)
+                        .filter(|m| m.kind.starts_with("adder:"))
+                    else {
+                        continue;
+                    };
+                    for (from, outputs) in &delays.comb {
+                        mode.adder_arcs
+                            .entry(from.clone())
+                            .or_default()
+                            .extend(outputs.keys().cloned());
+                    }
+                }
+            }
+        }
+        Ok(bindings)
     }
 }
 
@@ -213,7 +237,7 @@ impl Delays {
                 "output" => from == mode.physical("I"),
                 "clock" | "input" => from == "PAD",
                 kind if register(kind) || ram(kind) => false,
-                kind if kind.starts_with("product:") => mode
+                kind if word_logic(kind) => mode
                     .ports
                     .iter()
                     .any(|(pin, name)| !pin.starts_with('Q') && name == from),
@@ -228,7 +252,7 @@ impl Delays {
             for (to, delay) in outputs {
                 let valid_output = match mode.kind.as_str() {
                     "output" => to == "PAD",
-                    kind if kind.starts_with("product:") => mode
+                    kind if word_logic(kind) => mode
                         .ports
                         .iter()
                         .any(|(pin, name)| pin.starts_with('Q') && name == to),
