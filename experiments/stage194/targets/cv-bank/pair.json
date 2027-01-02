@@ -1,0 +1,10 @@
+{
+  "part": "5CSEBA6U23I7-observation",
+  "package": "internal-no-pads",
+  "pins": {
+    "a": "GCLK.000.036.0004",
+    "b": "GCLK.000.036.0012",
+    "x": "HCLK.000.018.0000",
+    "y": "HCLK.016.018.0000"
+  }
+}
