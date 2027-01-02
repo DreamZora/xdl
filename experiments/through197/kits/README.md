@@ -310,3 +310,9 @@ bash experiments/through197/kits/images.sh gatemate
 [最终双构建 53259123605](https://github.com/DreamZora/xumi/actions/runs/53259123605) · [修订 `2eb75652`](evidence/53259123605/revision.txt) · [PIR 及实物回归 53259120566](https://github.com/DreamZora/xumi/actions/runs/53259120566)。[两套结果](evidence/53259123605/physical/features/repair.json)中，直达使用 3 条开关，前缀 `63 80`。降低可用容量或反转单条边则改用 4 条开关，前缀 `6d 80`。两路皆断时拒绝，恢复后原件逐字节相同。另复核[同一 EG4 图](../../../docs/stage-194-eg4-routing.md#同一张图不预选路线为什么同块直达也要-111-跳)和[九档中的过慢捷径](../../../tests/fabric_site_order.rs)。
 
 每套均核对 30 份 [iCE40](evidence/53259123605/physical/ice40/paired.json)、18 份 [GateMate](evidence/53259123605/physical/gatemate/paired.json) 无板回放，技能的八组样例在[普通版](evidence/53259123605/skill-default.log)、[静态 ORC 版](evidence/53259123605/skill-static-orc.log)全部通过。详见[同一批原生交付](evidence/53259123605/physical.tar.xz)。
+
+### 同一进位信号分别驱动 CI 和反相器
+
+[双构建 53313695746](https://github.com/DreamZora/xumi/actions/runs/53313695746)与 [PIR 53313691404](https://github.com/DreamZora/xumi/actions/runs/53313691404)使用同一修订 [`b8f04b7f`](evidence/53313695746/revision.txt)。普通版与静态 ORC 各完成 25 组。[三位加一](evidence/53313695746/physical/features/adder_entry.json)九档镜像均为 `1d`，八个输入依次得到 1～8。慢角最低位与最高位的建立余量分别为 910、800 ps。遮断和反接两个入口均拒绝，表行倒置在输入 0 处错成 0，恢复后通过。
+
+[两套交付原件](evidence/53313695746/physical.tar.xz)各包括 30 份 iCE40 和 18 份 GateMate 无板回放；[普通版](evidence/53313695746/skill-default.log)和[静态 ORC](evidence/53313695746/skill-static-orc.log)的技能示例各八项通过。三脚真实接线的[同机对照](../../../docs/stage-194-eg4-helper.md)单列。
