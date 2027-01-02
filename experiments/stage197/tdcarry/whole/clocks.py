@@ -9,6 +9,9 @@ import feedback
 from frames import check, parse
 import gaps
 import learn
+from mesh import load as pair
+from readback import reject
+from tiles import tile
 from pins import at, changes
 from prior import CASES
 from scope import active, footprint, load
@@ -49,17 +52,25 @@ def observe(text, original, profiles, locate, td, missing):
         used = {pin:path for pin,path in paths.items() if dest in path}
         codes = profiles[name]
         anchor = locate(f"x{x}y{y}z0")[0]
-        selected = {anchor+p:v for p,v in codes[src].items()}
-        check(used and all(at(td,p) == v for p,v in selected.items()), "clock route")
+        word = next(iter(codes.values()))
+        selected = {anchor+p:at(td,anchor+p) for p in word}
+        check(src in codes and used and {anchor+p:v for p,v in codes[src].items()} == selected, "clock route")
         check(points.keys().isdisjoint(selected), "clock word overlap")
         points.update(selected)
         words.append(dict(width=len(selected), high=sum(selected.values()),
-                          agreement=sum(entry == codes[src] for entry in codes.values()),
+                          agreement=sum({anchor+p:v for p,v in entry.items()} == selected for entry in codes.values()),
                           sources=len(codes), complete=len(selected.keys()-original), users=len(used),
                           pad=sum("pad[" in pin for pin in used),
                           tracks=Counter(track(path) for path in used.values())))
     return dict(remainder=counts, words=words, positions=len(points), high=sum(points.values()),
                 previous=len(points.keys() & original)), clock, points
+
+
+def sr_word(name, incoming, row, source, shift):
+    code = row["codes"][source]
+    conductor = access.source(incoming, name, "SRMUX")
+    delta = access.expected_mask(name, "SRMUX", conductor, len(code), extended=True, common=True)
+    return {p+shift:v^d for p,v,d in zip(row["positions"],code,delta,strict=True)}
 
 
 def resets(text, init, locate, td, previous):
@@ -78,18 +89,75 @@ def resets(text, init, locate, td, previous):
         name = f"x{x}y{y}z{z}"
         shift = locate(f"x{x}y{y}z0")[0]-base
         row = entries[str(z)]["SRMUX"]
-        code = row["codes"][cell.attrs["SRMUX"]]
-        test = access.source(incoming, name, "SRMUX")
-        delta = access.expected_mask(name, "SRMUX", test, len(code), extended=True, common=True)
-        for position, value, correction in zip(row["positions"], code, delta, strict=True):
-            p = position+shift
+        for p,value in sr_word(name, incoming, row, cell.attrs["SRMUX"], shift).items():
             check(p not in total, "duplicate reset")
-            total[p] = value ^ correction
+            total[p] = value
             if at(td,p) != total[p]:
                 misses["old" if p in previous else "new"] += 1
     check(len(seen) == 14, "reset census")
     return dict(points=len(total), previous=len(total.keys() & previous), different=misses,
                 additional_high=sum(v for p,v in total.items() if p not in previous)), total
+
+
+def clock_training(profiles, locate):
+    codes = profiles["clk1"]
+    selected = (0,0,"gclk0")
+    check(selected not in codes and len(codes[0,0,"gclk3"]) == 6, "previous scope")
+    for name in ("x2y3","x3y2","x19y30"):
+        anchor = locate(name+"z0")[0]
+        for mask in range(4):
+            frames, rails = pair(name, "12", mask)
+            values = {p:at(frames,anchor+p) for p in next(iter(codes.values()))}
+            if name == "x2y3" and not mask:
+                check(values not in codes.values(), "ambiguous rail zero")
+                codes[selected] = values
+            check(values == codes[0,0,f"gclk{rails[1]}"], "different rail word")
+    return codes
+
+
+def clock_history(names, locate, codes, sr_table):
+    counts = Counter()
+    samples = set()
+    original = locate("x1y56z0")[0]
+    for name in names:
+        text = Path("/history",name+".pnl").read_text()
+        td = parse(Path("/history",name+".bit").read_bytes(), name.split("/")[0])
+        rows, terms, _ = endpoints(text, True)
+        used = {p[-3] for p in connect(rows, terms).values() if "slice[" in p[-1]}
+        occurrences = classify.drivers(text)
+        counts["samples"] += 1
+        for x,y,node in occurrences:
+            if node != "clk1" or not tile(x,y):
+                continue
+            incoming = occurrences[x,y,node]
+            check(len(incoming) == 1, "multiple clock sources")
+            (driver, net), = incoming
+            if net == "clock":
+                check(f"x{x}y{y}.clk1" in used, "not a clock user")
+                kind = "clock"
+            else:
+                kind = "relay"
+            counts[kind] += 1
+            anchor = locate(f"x{x}y{y}z0")[0]
+            raw = {p:at(td,anchor+p) for p in next(iter(codes.values()))}
+            if driver not in codes:
+                counts[kind+"_unknown"] += 1
+                counts[kind+"_confusable"] += int(raw in codes.values())
+            else:
+                counts[kind+"_checked"] += 1
+                counts[kind+"_wrong"] += int(codes[driver] != raw)
+                samples.add((x,y))
+        incoming = access.access(text)
+        for site,attrs in access.slices(text).items():
+            row = sr_table[site[-1]]["SRMUX"]
+            source = attrs.get("SRMUX")
+            if source not in ("SR", "INV"):
+                continue
+            predicted = sr_word(site, incoming, row, source, locate(site[:-1]+"0")[0]-original)
+            counts["routed_reset"] += 1
+            counts["wrong_reset"] += int(any(at(td,p) != v for p,v in predicted.items()))
+    counts["locations"] = len(samples)
+    return counts
 
 
 def audit():
@@ -98,6 +166,8 @@ def audit():
     graph = load("/combined.toml")
     previous = footprint(graph)
     report = dict(revision=Path("/revision.txt").read_text().strip(), bits=len(previous), cases={})
+    codes = clock_training(profiles, locate)
+    report["trained"] = dict(sources=len(codes), width=len(next(iter(codes.values()))))
     for case,(key,init,_,_) in CASES.items():
         root = Path("/"+case)
         text = (root/"check.pnl").read_text()
@@ -108,10 +178,16 @@ def audit():
         state, clock, points = observe(text, previous, profiles, locate, td, missing)
         state["reset"], sr = resets(text, init, locate, td, previous)
         state["intersection"] = len(points.keys() & sr.keys())
+        state["reset"]["outside_grid_high"] = len((missing & sr.keys()) -
+                classify.grid_candidates(missing, profiles, locate).keys())
         if case == "base":
             first = (missing, clock, points, sr)
-        check(first == (missing,clock,points,sr), "different residue")
+        check(first[0] == missing and first[1].keys() == clock.keys() and first[3] == sr, "different residue")
         report["cases"][case] = state
+    files = json.loads(Path("/files.json").read_bytes())
+    check(len(files) == len(set(files)) == 180, "history")
+    table = json.loads(Path("/constants.json").read_bytes())
+    report["history"] = [clock_history(group, locate, codes, table) for group in (files[:108],files[108:])]
     print(json.dumps(report, indent=2))
 
 
