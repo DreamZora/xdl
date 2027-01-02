@@ -63,7 +63,7 @@ def coordinates(site):
     return tuple(map(int, re.fullmatch(r"x(\d+)y(\d+)z(\d+)", site).groups()))
 
 
-def calibrate(wires):
+def predictor(wires):
     positions, inverted, *_ = reference.calibration()
     check(not any(inverted), "origin polarity")
     origin = [3904 * frame + 3903 - bit for frame, bit in positions]
@@ -88,6 +88,11 @@ def calibrate(wires):
         shift += crossings * (centre - 21*down)
         return moved(origin, shift, z)
 
+    return predict
+
+
+def calibrate(wires):
+    predict = predictor(wires)
     # Do not reuse the original sample's SDF at a different placement.
     source = Path("/window.toml").read_text()
     source = re.sub(r"^arcs = \[.*?\]\n(?=\n)", "", source, flags=re.S | re.M)
