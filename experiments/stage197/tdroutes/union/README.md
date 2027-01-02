@@ -14,3 +14,15 @@
 [上游风险](../../../../docs/studies/pir-regressions.md)：沿用 VPR 开关序号变化、FPGA Interchange #76 直通占位、RapidWright #1412 共用路径恢复的反例。重排同一点的入边不得改变唯一前驱，补同码的第二个物理来源必须拒绝；断开一个新增接脚、让选择写位与原有控制相撞、占用一路借表均不能交付。故意以合法 CRC 写错位、交换原生端点或遗漏一条分支须独立检出，恢复后再核对。
 
 仅在授权主机内断网隔离复查已有 TD 结果，生产不挂载 TD 或私有模型生成脚本。校准输入、导体、地址、原始报告与文件保留在受控目录；只提交自编程序、汇总、复跑命令。没有重做布线后电气规则检查和速度角签核，不可下载。
+
+## 在已有离线记录中清点
+
+ARCHIVE 指向许可内同机归档。按[原接线清点](../divider/README.md)准备已有输入，按[联合验收](../../tdcarry/joint.md)生成 2,927 位基准的两组用户物理记录、编制包与原生交付。归档内明确使用的子目录为 `tdcarry/routing-verify-1`、`tdcarry/join-1/model/expanded`、`tdcarry/join-prod-1/expanded`、`tdcarry/join-plans-2/inputs` 和 `tdcarry/join-td-1`。输出目录事先不存在；需要 Linux、Python 3.11+、bubblewrap。清点只读物理导体表、已有训练与接线，不挂待测的灯镜像或产生新的厂家工程。
+
+```bash
+p="$ARCHIVE/tdcarry"
+audit=(taskset -c 3 python3 -B -m experiments.stage197.tdroutes.union --archive "$ARCHIVE")
+"${audit[@]}" --out "$p/union-survey" survey
+```
+
+`report.json` 的 `initial` 每个端点只记第一处；`occurrences` 统计从各端点沿同网反向走到根时的每次缺口；`different` 另按导体目的去重。`sequences` 按端点归纳从接收者到驱动者的缺口顺序。逐线细目只在同机私有的 `data/gaps.json` 中保存。
