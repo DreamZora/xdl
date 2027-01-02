@@ -31,6 +31,7 @@ def main():
     out.mkdir()
     shared = inspector()
     mount(shared, HERE/"check.py", "prior.py")
+    mount(shared, HERE/"inventory.py", "inventory.py")
     for name in ("scope.py", "claims.py"):
         mount(shared, HERE/name, name)
     sources = dict(

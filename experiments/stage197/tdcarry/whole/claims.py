@@ -5,6 +5,7 @@ import sys
 
 from frames import check, parse
 from trees import connect, endpoints, track
+from inventory import count_writes
 from readback import reject
 from prior import CASES, REVISION, bitmap, summary
 from scope import active, additions, audit_expansion, claim, faults, footprint, load
@@ -143,6 +144,8 @@ def audit():
             result = audit_expansion(before, after, ref, previous, groups, committed=added)
             if name == "combined" and "ingress" in groups:
                 report.setdefault("ingress", {})[case] = ingress(Path("/combined", case), case, groups["ingress"])
+                report.setdefault("inventory", {})[case] = count_writes(
+                    graph, Path("/combined", case), case, chosen, after, ref)
             groups_checked.update(groups)
             outputs[name] = dict(covered=result["covered"], remaining_ones=result["remaining_ones"],
                                  new_writes=len(added))
