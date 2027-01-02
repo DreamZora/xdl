@@ -195,3 +195,7 @@ bash experiments/through197/kits/images.sh gatemate
 [Actions 53231421948](https://github.com/DreamZora/xumi/actions/runs/53231421948) 在 [`2f5ed41d`](evidence/53231421948/revision.txt) 用普通和静态 ORC 程序各执行 19 组定向检查。[控制脚](evidence/53231421948/physical/features/register_controls.json)新增同步清零与异步置一，分别得到 `1f`、`3f`；[独立预期与接线故障](../../../docs/stage-190-reset.md#同时核对停钟反相和关闭使能)覆盖停钟、反相和错误优先级。两套结果一致。
 
 每套另有 [30 份 iCE40](evidence/53231421948/physical/ice40/paired.json) 和 [18 份 GateMate](evidence/53231421948/physical/gatemate/paired.json) 镜像通过无板回放。[完整原件](evidence/53231421948/physical.tar.xz) · [普通技能](evidence/53231421948/skill-default.log) · [静态 ORC 技能](evidence/53231421948/skill-static-orc.log)。
+
+## 区内帧地址与数据位分别推进
+
+[Actions 53233503614](https://github.com/DreamZora/xumi/actions/runs/53233503614) 使用 [`fcd23f17`](evidence/53233503614/revision.txt)。[普通](evidence/53233503614/physical/models/default/report.json)与[静态 ORC](evidence/53233503614/physical/models/static-orc/report.json) 的 `frames.bank_ranges` 均从紧凑声明交付 2,847 字节，逐字节等于三条显式记录。地址步长为零、来源超出 1 位、最后 1 位未覆盖时均拒绝，恢复后在原位置成功交付。另验[两族与19组隔离原件](evidence/53233503614/physical.tar.xz)、[普通技能](evidence/53233503614/skill-default.log)和[静态 ORC 技能](evidence/53233503614/skill-static-orc.log)。这里只验证[配置协议](../../stage191/bank-ranges.md)，不把两瓦片工程首次布线失败计作通过。
