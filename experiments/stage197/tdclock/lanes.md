@@ -49,3 +49,17 @@ old=(--initial "$PRIVATE/initial" --training "$PILOT" "$OTHERS" "$RESERVE" "$FRE
 
 - 只有两个接收端、位置和上升沿不变；每条路径都回到同一 P34，任一支路必须从头到尾使用同一轨号，其他所有网不动。若 TD 不接受分叉至两种轨号的连接，不将其录为通过。
 - 以原样传输为基准，单换的两套变化要能解释双换。对每个位置按四种组合区分仅一半、任一半、两半都换才有的值以及其他条件。不把两个半块共用的变化简单异或。先用 x2y3 原组检验路径和传输是否可行，再运行其他五组。所有位置的固定位、移动位和未决情况单列，禁止用这些观察直接推断启动或模拟性质。
+
+### 初次分支实验
+
+地点 x2y3、z1 与 z2。依次只换前一片、只换后一片、两片同换，与原稿相比的位变更分别为 10、10、20。按“仅 M、仅 L、两片”三种变化是否出现编码：101、011 各 4 位，两片都换才触发的 001 有 6 位，任一片改换就触发的 111 有 6 位。验证下一组的假设：同一位置切换 z0 与 z3 不改变上述集合；同列位置的共享要求一致。不同列、不同上下半区的变化不假定完全相同。只有在多个位置受控对照后才考虑共享的物理归属。
+
+```bash
+paths=(--initial "$PRIVATE/placed" --training "$PILOT" "$OTHERS" "$RESERVE" "$FRESH")
+"${lanes[@]}" variants "${paths[@]}" --out "$PRIVATE/split"
+"${encode[@]}" --inputs "$PRIVATE/split/inputs" --out "$PRIVATE/split-load"
+"${lanes[@]}" variants "${paths[@]}" --transfers "$PRIVATE/split-load" --out "$PRIVATE/split-check"
+"${lanes[@]}" collect --group pairs "${td[@]}" --out "$PRIVATE/others"
+```
+
+数字掩码 0、1、2、3、4 表示原稿、仅 M、仅 L、两片、恢复。没有用更改 TD 安装、原语模型或时钟接入脚的方式来换轨。

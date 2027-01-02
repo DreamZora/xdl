@@ -59,8 +59,79 @@ def inferred():
     check(result["same_pnl"] and not result["changed_bits"], "changed reload")
 
 
+def variants():
+    cases = json.loads(Path("/cases.json").read_bytes())
+    samples = {}
+    for path in sorted(Path("/lessons").glob("*/*")):
+        rows, terms, _ = endpoints(path.read_text(),True)
+        for endpoint, route in connect(rows,terms).items():
+            if track(route)=="3":
+                samples.setdefault(endpoint,set()).add(route)
+    summary = {}
+    for name,(tile,lanes) in cases.items():
+        root = Path("/runs")/name
+        text = (root/"td/design.pnl").read_text()
+        log = (root/"td.log").read_text(errors="replace")
+        check(not re.search("error:|warning:", log, re.I) and "model gclk;" not in text, "placement")
+        original = payload((root/"td/design.bit").read_bytes())
+        rows,terms,nets = endpoints(text,True)
+        paths = connect(rows,terms)
+        terminals = [f"{tile}.slice[{z}].clk" for z in lanes]
+        check(set(paths)==set(terminals) and set(terms.values())=={"CLK"}, "requested sites")
+        check(all(track(path)=="0" for path in paths.values()),"original path")
+        choices = {}
+        for endpoint in terminals:
+            route, = samples[endpoint]
+            choices[endpoint] = route
+        occupied = {b for key,net in nets.items() if key!="clk_dup_1" for _,b in edges(net)}
+        marker = "\n\t\troute\n\t\t{\n"
+        start = text.index(marker,text.index("\n\tnet clk_dup_1\n"))+len(marker)
+        end = text.index("\n\t\t}",start)
+        result = summary[name] = {}
+        toggles = {}
+        for mask in (0,3,1,2,4):
+            key = f"{name}-{mask}"
+            desired = {ep: (choices if mask & (1<<i) else paths)[ep] for i,ep in enumerate(terminals)}
+            links = []
+            for route in desired.values():
+                for arc in zip(("x14y0.inck_2", *route),route):
+                    if arc not in links:
+                        links.append(arc)
+            if mask in (0,4):
+                links = rows
+            check(connect(links,terms)==desired, "track change")
+            check(occupied.isdisjoint(b for _,b in links), "other net conflict")
+            fragment = "\n".join(f"\t\t\t{a},{b};" for a,b in links)
+            updated = text[:start]+fragment+text[end:]
+            if mask in (0,4):
+                check(updated==text, "original")
+            result[str(mask)] = dict(links=len(links))
+            if Path("/inputs").exists():
+                for ext, content in [("pnl",updated), ("adc",(root/"truth.adc").read_text())]:
+                    with (Path("/inputs")/(key+"."+ext)).open("x") as output:
+                        output.write(content)
+                continue
+            path, = Path("/results").glob("*/"+key)
+            actual,image = reload(path,7,12)
+            check(body(actual)==body(updated), "changed connection or attribute")
+            observed,sinks,_ = endpoints(actual,True)
+            check(sinks==terms and connect(observed,sinks)==desired, "wrong output route")
+            toggles[mask] = pins.changes(image,original)
+            result[str(mask)]["changed"] = len(toggles[mask])
+            if mask in (0,4):
+                check(not toggles[mask],"original transfer")
+        if toggles:
+            total = toggles[1] | toggles[2] | toggles[3]
+            result["patterns"] = {"".join(str(int(bit in toggles[k])) for k in (1,2,3)):0 for bit in total}
+            for bit in total:
+                result["patterns"]["".join(str(int(bit in toggles[k])) for k in (1,2,3))] += 1
+    print(json.dumps(summary,indent=2))
+
+
 if __name__ == "__main__":
     if Path("/unpacked").exists():
         inferred()
+    elif Path("/cases.json").exists():
+        variants()
     else:
         primary()
