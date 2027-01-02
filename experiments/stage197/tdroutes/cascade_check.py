@@ -196,9 +196,9 @@ def check_netlist(text, first, second, local):
     check(re.search(r"\.do\(\{(?:open_n\d+,){3}y_dup_1\}\),\s*\.opad\(y\)", text), "pad output")
 
 
-def vendor(root, label, route, words):
+def vendor(root, locations, words):
     check(json.loads((root/"sample.json").read_bytes())["steps"][0]["exit_code"] == 0, "TD exit")
-    start, end, _ = chain.WINDOWS[label]
+    start, end = locations
     local = start == end
     pin = "b" if local else "a"
     log = (root/"td.log").read_text(errors="replace")
@@ -240,13 +240,7 @@ def vendor(root, label, route, words):
             check((f"{tile}.gnd", f"{tile}.{p}{2*i+1}") in nets["_al_n0"] and
                   (f"{tile}.{p}{2*i+1}", at+p+"[1]") in nets["_al_n0"], "unused input")
     check(nets["y_dup_1"][0] == (end+".slice[1].f[0]", end+".f2"), "output net")
-    expected = [(start+".slice[0].f[0]", start+".f0")]
-    for src, dst, _ in route:
-        tile, name = dst.split("_")
-        source = src.split("_")[1].replace("beg","end")
-        expected.append((tile+"."+source, tile+"."+name))
-    expected.append((end+"."+pin+"2", end+".slice[1]."+pin+"[0]"))
-    check(nets["h"] == expected, "different TD interconnect")
+    check(nets["h"][0] == (start+".slice[0].f[0]", start+".f0"), "TD internal driver")
     sdf = (td/"route.sdf").read_text()
     check("(TIMESCALE 1ps)" in sdf, "SDF time unit")
     arc, = re.findall(r"\(INTERCONNECT producer/f\[0\] consumer/"+pin+r"\[0\] \((\d+:\d+:\d+)\)\)", sdf)
@@ -294,7 +288,14 @@ def compare(label, tables, routes):
         result["cases"][case] = dict(path=active, selectors=len(fields)-32, hops=len(route),
                                       changed=len(delta), vectors=128)
         if Path("/vendor").exists():
-            image, identity, details = vendor(Path("/vendor")/label/case,label,route,logic(first,second,local))
+            start, end, _ = chain.WINDOWS[label]
+            image, identity, details = vendor(Path("/vendor")/label/case, (start,end),logic(first,second,local))
+            expected = []
+            for src, dst, _ in route:
+                tile, name = dst.split("_")
+                source = src.split("_")[1].replace("beg","end")
+                expected.append((tile+"."+source, tile+"."+name))
+            check(identity[1]["h"][1:-1] == expected, "different TD interconnect")
             if case == "base":
                 reference_data, reference_wiring = image, identity
             check(reference_wiring == identity, "other changes")

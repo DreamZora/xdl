@@ -18,6 +18,7 @@ OLD = ("local","east","spine","column")
 NEW = {"straight": ("x3y54","x6y54"), "turn": ("x3y52","x5y54"),
        "across": ("x6y53","x10y54"), "return": ("x7y55","x3y53")}
 CASES = {k:WINDOWS[k][:2] for k in OLD} | NEW
+RECOVERY = "5d18ae94cf138028131baa84a79f0d9fd7692f345f790bcbe3478fff861e0e2c"
 
 
 def td(args):
@@ -34,14 +35,17 @@ def td(args):
     return 0
 
 
-def native(args, work):
+def native(args, work, source=None):
     exe = (args.kit/"xumi").resolve(strict=True)
     cmd = ["--ro-bind", exe, "/xumi", *libs([exe]), "--chdir", "/work"]
-    model = work/"package"
-    model.mkdir()
-    packed = run(["--bind", model, "/work", *cmd, "--ro-bind", work/"data", "/device",
-                  "/xumi", "device", "compile", "/device", "--out", "compiled"], work/"compile.log")
-    require(packed.returncode == 0, "network compile")
+    if source is None:
+        source = work
+        model = work/"package"
+        model.mkdir()
+        packed = run(["--bind", model, "/work", *cmd, "--ro-bind", source/"data", "/device",
+                      "/xumi", "device", "compile", "/device", "--out", "compiled"], work/"compile.log")
+        require(packed.returncode == 0, "network compile")
+    model = source/"package"
     result = {}
     for name in CASES:
         stats = result[name] = {}
@@ -50,7 +54,7 @@ def native(args, work):
             run_dir.mkdir(parents=True)
             output = run(["--bind", run_dir, "/work", *cmd, "--ro-bind", model/"compiled", "/device",
                           "--ro-bind", Path(__file__).with_name("cascade.xum").resolve(), "/design.xum",
-                          "--ro-bind", work/"bindings"/(name+".json"), "/pins.json",
+                          "--ro-bind", source/"bindings"/(name+".json"), "/pins.json",
                           "/xumi", "implement", "/design.xum", "-P", f"FIRST={first}",
                           "-P", f"SECOND={second}", "--pins", "/pins.json", "--device-data",
                           "/device", "--seed", "1", "--out", "delivery"], run_dir/"stderr.log")
@@ -71,6 +75,9 @@ def main():
     c = sub.add_parser("td")
     for param in ("td-root","license-dir","out"):
         c.add_argument("--"+param, required=True, type=Path)
+    replay = sub.add_parser("recover")
+    for param in ("kit","original","out"):
+        replay.add_argument("--"+param, required=True, type=Path)
     for action in ("prepare","read","match","compare"):
         s = sub.add_parser(action)
         inputs(s)
@@ -89,6 +96,9 @@ def main():
     args.out.mkdir()
     if args.action == "td":
         return td(args)
+    if args.action == "recover":
+        require((args.kit/"revision.txt").read_text().strip() == RECOVERY, "recovery revision")
+        return native(args, args.out, args.original.resolve())
     src = Path(__file__).resolve().parent.parent
     reader = calibration(args, src)
     for key, code in [("sites","tddata/sites"),("predict","tddata/predict"),("chain","tdroutes/cascade"),

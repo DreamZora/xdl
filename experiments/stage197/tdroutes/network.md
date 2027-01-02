@@ -30,3 +30,18 @@ common=("${cal[@]}" --lessons "$PILOT" "$OTHERS" "$RESERVE" "$FRESH")
 
 - [上游弧身份与馈通冲突](../../../docs/studies/pir-regressions.md)要求对新路径重新复查：不能用两个端点和跳数相同推断可互换，也不能因少一跳忽略共享资源、条件模式、固定导通、反相和已写位。只在原先抽样全拒绝的恢复过程中，在已确认的相同布点上尝试正常的整网寻路；严格更短且按同一规则复查后才加入候选。保留原有合法恢复路径，未改动小图、四次抽样命中、显式求解器、紧凑包与历史回放。按原硬件条件评估九档，不更换评分规则。
 - 公开反例：一个受固定输入和输出限制的二输入表，位置相同的陷阱站点没有入口；可用站点的输入有直达与先列的长链。预期优先保留直达；当直达需要超额占用或错极性，须保留可用长链；删去回路全部出口后拒绝，恢复后镜像和路径一致。另测两套裸程序的镜像、既有位置计数、时序和四包。原 40 块图不能删线、换接脚或改评分；须用同一份编制包和八组接脚重跑并逐份核对，未抵达下界的样本另列。
+
+### 保持编制包不动，复核新求解器
+
+使用同修订旧包和其外部接线，`FIXED` 为 [Actions 53257812497](https://github.com/DreamZora/xumi/actions/runs/53257812497) 的 `pir-linux-x86_64`。从已有原包加载设备，不重新编制。四份额外位置的 TD 原件在原生旧程序生成 32 个结果后收集，修复后仍用相同样本。TD 不读取 Xumi 结果，单独重载比对时例外。
+
+```bash
+"${net[@]}" td "${td[@]}" --out "$PRIVATE/grid-td"
+"${net[@]}" recover --original "$PRIVATE/grid-base" --kit "$FIXED" --out "$PRIVATE/grid-fixed"
+check_grid=("${common[@]}" --production "$PRIVATE/grid-fixed" --controls "$PRIVATE/two-td" "$PRIVATE/grid-td")
+"${net[@]}" match "${check_grid[@]}" --out "$PRIVATE/matched"
+"${encode[@]}" --inputs "$PRIVATE/matched/sources" --out "$PRIVATE/transfers"
+"${net[@]}" compare "${check_grid[@]}" --reencoded "$PRIVATE/transfers" --out "$PRIVATE/checked"
+```
+
+原始路径相同则直接用 TD 独立输入。路径不同时仅替换 `h` 的路径，按同一信号名称和原始端点核对十个网络、物理属性和每个有向跳转；输出其他网已占的目标则保留冲突，不能借用重载绕过。按所有目标及实际路径核对两个 LUT 真值和控制字段。改稿与原稿按 1,259 个主帧作差，不以字段以内的变化替代。未测位置给出非零退出，不计入通过。

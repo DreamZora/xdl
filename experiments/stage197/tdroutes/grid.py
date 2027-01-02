@@ -222,6 +222,63 @@ def physical(folder, start, end, path, first, second):
     check(actual == {(a,b) for a,b,_ in path}, "physical connection")
 
 
+def transmission(root, requested):
+    check(json.loads((root/"sample.json").read_text())["steps"][0]["exit_code"] == 0, "reload failure")
+    log = (root/"td.log").read_text(errors="replace")
+    check(not re.search("error:|warning:",log,re.I) and
+          'start command "read_pnl ./original.pnl"' in log and
+          'start command "read_adc ./original.adc"' in log and
+          'start command "route' not in log, "changed reload mode")
+    count, = re.findall(r"Init pips completely, net num: 10, pip num: (\d+)", log)
+    check(int(count)+26 == len(re.findall(r"^\s*x[^,\s]+,[^;\s]+;$",requested,re.M)), "reload count")
+
+    def normalize(text):
+        result = re.sub(r"phyID=\d+", "phyID", text[text.index("Pnl Version:"):])
+        for name in ("producer","consumer"):
+            result = result.replace("MACRO:"+name.upper(), "MACRO:"+name)
+        return result.replace("16'B","16'b")
+    check(normalize((root/"td/check.pnl").read_text()) == normalize(requested), "changed PNL")
+    return pins.payload((root/"td/design.bit").read_bytes())
+
+
+def compare_route(name, case, path, edges, row):
+    root = Path("/controls-td")/name/case
+    start, end = CASES[name]
+    words = pair.logic(*chain.EDITS[case], start==end)
+    image, identity, details = pair.vendor(root, (start,end), words)
+    nets = identity[1]
+    interconnect = nets["h"]
+    planned = [(edges[a,b][0],b.replace("_",".",1)) for a,b,_ in path]
+    row.update(ordinary_steps=len(interconnect)-2, ordinary_same=planned==interconnect[1:-1],
+               external_bridges=details["outside_bridges"])
+    if row["ordinary_same"]:
+        return image, identity
+    # No guessed mapping of a borrowed LUT or two physical drivers.
+    text = (root/"td/design.pnl").read_text()
+    block = text.split("\n\tnet h\n")[1].split("\n\t}")[0]
+    check("feedthroughs" not in block, "internal LUT bridge")
+    used = {d for key, path in nets.items() if key != "h" for _, d in path}
+    conflict = {d for _,d in planned} & used
+    row["external_conflicts"] = len(conflict)
+    if conflict:
+        return None, identity
+    marker = "\n\t\troute\n\t\t{\n"
+    begin = text.index(marker, text.index("\n\tnet h\n"))+len(marker)
+    stop = text.index("\n\t\t}", begin)
+    requested = [interconnect[0], *planned, interconnect[-1]]
+    fragment = "\n".join(f"\t\t\t{a},{b};" for a,b in requested)
+    updated = text[:begin] + fragment + text[stop:]
+    key = name+"-"+case
+    if Path("/reencoded").exists():
+        return transmission(Path("/reencoded")/key,updated), identity
+    dest = Path("/out/sources")
+    dest.mkdir(exist_ok=True)
+    for ext, value in [(".pnl",updated),(".adc",(root/"truth.adc").read_text())]:
+        with (dest/(key+ext)).open("x") as f:
+            f.write(value)
+    return None, identity
+
+
 def review(locate, edges):
     incoming = defaultdict(list)
     for (src,dst),(_,values) in edges.items():
@@ -259,6 +316,19 @@ def review(locate, edges):
                 check(raw == baseline[0], "restore")
             rows[case] = dict(steps=len(path), shortest=shortest, vectors=128, fields=len(fields),
                               changed=len(delta))
+            if Path("/controls-td").exists():
+                row = rows[case]
+                image, identity = compare_route(name, case, path, edges, row)
+                if case == "base":
+                    vendor_base = image, identity
+                check(identity == vendor_base[1], "ordinary wiring changed")
+                if image is not None:
+                    check(vendor_base[0] is not None, "different external conflict")
+                    row["wrong"] = len(pins.changes(data,image) & fields)
+                    row["delta_errors"] = len(pins.changes(vendor_base[0],image) ^ delta)
+                    if not row["wrong"]:
+                        check(trace(image,name,incoming)==path,"vendor reconstruction")
+                    row["matched"] = not row["wrong"] and not row["delta_errors"]
     return report
 
 
@@ -270,6 +340,9 @@ def main():
     else:
         report = review(locate,edges)
     print(json.dumps(report, indent=2))
+    if sys.argv[1] == "compare" and not all(
+            v.get("matched") for group in report.values() for v in group.values()):
+        raise SystemExit(1)
 
 
 if __name__ == "__main__":
