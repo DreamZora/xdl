@@ -3,7 +3,7 @@
 schema = 2
 part = "xc7a35t-1-io-observation"
 package = "cpg236"
-revision = "xray-0a0added-gpio-r1"
+revision = "xray-0a0added-gpio-r2"
 requires = ["logic", "routing", "pools", "frames"]
 bits = 17408352
 pools = {xc7a35t_lut6=20800}
@@ -329,11 +329,10 @@ output = "pin"
 role = "output"
 input = "pin"
 
-# A3 and A5 are the low two logical inputs. The address vector restores
-# physical A1..A6 order before the X-Ray INIT permutation is applied.
+# Preserve the physical A1..A6 order. Only A3 and A5 have incoming routes here.
 [modes.lut6]
 role = "logic"
-inputs = ["I2", "I4", "I0", "I1", "I3", "I5"]
+inputs = ["I0", "I1", "I2", "I3", "I4", "I5"]
 output = "O6"
 result = "init"
 

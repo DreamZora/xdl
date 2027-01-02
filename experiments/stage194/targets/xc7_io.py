@@ -8,6 +8,7 @@ from itertools import product
 from pathlib import Path
 import subprocess
 
+from experiments.evidence import ROOT, read_bytes
 from experiments.stage196.harness import Kit, PACK, SOURCE, emit
 from experiments.through197.kits.models import check_bundle
 from . import artix, xc7_bank as bank
@@ -19,6 +20,9 @@ from .xc7_transfer import WORDS, ecc
 HERE = Path(__file__).with_name("xc7-io")
 TOP = "qualify.xum"
 LOGIC = "SLICE_X1Y25.A6LUT"
+BASELINE = "944fff3064e48f841b178404edd91c60bc7a6bd6c05288b31be9c81f1c911d63"
+PRIOR = (2, 4, 0, 1, 3, 5)
+NATURAL = tuple(range(6))
 ROWS = {25: "K17", 26: "L17", 27: "M19", 28: "M18"}
 SOURCE_PIN = {"EE2END0": "K17", "SL1END0": "L17"}
 DRIVE = "LVCMOS33_LVTTL.DRIVE.I4"
@@ -260,7 +264,7 @@ class Reader:
         check("configuration outside ECC", word == 50 and bit < 13, False)
         return self.inv.indices[far] * bank.DATA_BITS + 32 * word + bit - 13 * (word >= 50)
 
-    def check_package(self, packed):
+    def check_package(self, packed, permutation):
         device, graph = packed["device"], packed["graph"]
         self.inv.records(device)
         wires = packed["bindings"]["wires"]
@@ -275,7 +279,6 @@ class Reader:
             ball = site["pad"]
             if ball is None:
                 check("logic", (site["name"], site["kind"]), (LOGIC, "lut"))
-                permutation = [2, 4, 0, 1, 3, 5]
                 expected = {f"I{i}": f"CLBLL_L_A{p+1}" for i, p in enumerate(permutation)}
                 check("LUT inputs", pins, dict(expected, O="INT_L_X2Y25.LOGIC_OUTS_L8"))
                 check("table rows", len(site["params"]), 64)
@@ -381,7 +384,7 @@ class Reader:
         change("unexpected ones", 1, (0x00c0017f, 100, 31))
 
 
-def reconcile(files, pins, result):
+def reconcile(files, pins, result, permutation):
     report = json.loads(files["report.json"])
     check("synthesis", report["resources"], {"input": 2, "output": 1, "lut": 1})
     check("timing", report["timing"], "not_verified")
@@ -403,12 +406,27 @@ def reconcile(files, pins, result):
             check(cell["name"], site["pad"], pins[cell["name"]])
             if cell["kind"] == "input":
                 drivers[cell["outputs"]["O"]] = site["pad"]
-    for port, key in (("I0", "a3"), ("I1", "a5")):
-        check("routed " + key, drivers[lut["inputs"][port]], result[key])
+    check("seed", report["seed"], 1)
+    ports = {}
+    for physical, key in ((2, "a3"), (4, "a5")):
+        port = f"I{permutation.index(physical)}"
+        net = lut["inputs"][port]
+        ports[port] = drivers[net]
+        check("routed " + key, ports[port], result[key])
+        # The union of used switches cannot identify swapped net ownership.
+        edges = [switches[tuple(hop)] for hop in layout["routes"][str(net)]]
+        y, = [y for y, ball in ROWS.items() if ball == drivers[net]]
+        path = [f"ILOGIC_X0Y{y}.D", f"INT_L_X0Y{y}.LOGIC_OUTS_L18", f"INT_L_X2Y{y}.EE2END0"]
+        if y == 26:
+            path.append("INT_L_X2Y25.SL1END0")
+        path.append(f"CLBLL_L_A{physical+1}")
+        check("net " + key, sorted(edges), sorted(zip(path, path[1:])))
+    check("table connections", sorted(lut["inputs"]), sorted(ports))
     check("parameter count", len(lut["params"]), 64)
     for row, bit in enumerate(lut["params"]):
-        address = sum(((row >> i) & 1) << j for i, j in enumerate([2, 4, 0, 1, 3, 5]))
+        address = sum(((row >> i) & 1) << j for i, j in enumerate(permutation))
         check("reordered input", bit, int(result["init"], 16) >> address & 1)
+    return ports
 
 
 def exercise(kit, audit, report):
@@ -420,12 +438,6 @@ def exercise(kit, audit, report):
     grid = json.loads(read("xc7a50t/tilegrid.json"))
     report["topology"] = topology(audit, read, grid)
     reader = Reader(bank.Inventory(bank.addresses(audit)), read, grid)
-    source = {SOURCE: (HERE/"device.toml").read_bytes()}
-    receipt = report["compile"] = kit.command(kit.out/"compile", source, "device", "compile", "data",
-                                              "--out", "out")
-    check("device", (receipt["part"], receipt["package"]), ("xc7a35t-1-io-observation", "cpg236"))
-    packed = {PACK: (kit.out/"compile/work/out/device.pir.json").read_bytes()}
-    reader.check_package(json.loads(packed[PACK]))
     base = json.loads((HERE/"pins.json").read_bytes())
     check("initial pins", base["pins"], dict(a="K17", b="L17", q="M19"))
     design = (HERE/TOP).read_bytes()
@@ -439,10 +451,42 @@ def exercise(kit, audit, report):
         check("logic rows", summary["checked"], 4)
         report["simulation"].append(summary)
 
+    prior = report["prior"] = dict(device_source=BASELINE)
+    old = read_bytes(BASELINE, (HERE/"device.toml").relative_to(ROOT))
+    replay(kit, audit, prior, reader, design, base, old, PRIOR, "prior-")
+    replay(kit, audit, report, reader, design, base, (HERE/"device.toml").read_bytes(), NATURAL, "")
+    check("ten paired transfers", len(report["deliveries"]), 10)
+    for old, new in zip(prior["deliveries"], report["deliveries"], strict=True):
+        label = old["label"]
+        check(label+" decoded", {k: v for k, v in new.items() if k != "ports"},
+              {k: v for k, v in old.items() if k != "ports"})
+        before = kit.out / ("prior-"+label) / "work/out"
+        after = kit.out / label / "work/out"
+        check(label+" complete payload", (before/"image.bit").read_bytes() == (after/"image.bit").read_bytes(), True)
+        identities = [json.loads((folder/"report.json").read_bytes()) for folder in (before, after)]
+        for field in ("sources", "pins", "part", "package", "seed", "resources"):
+            check(label+" "+field, identities[0][field], identities[1][field])
+    report.update(status="pass", full_bitstream="not_run", timing="not_verified", board="not_run")
+
+
+def without(text, switch):
+    first = text.index(f'[[switches]]\nname = "{switch}"'.encode())
+    last = text.index(b'[[switches]]', first+1)
+    return text[:first] + text[last:]
+
+
+def replay(kit, audit, report, reader, design, base, device, permutation, prefix):
+    source = {SOURCE: device}
+    compiled = kit.out / (prefix+"compile")
+    receipt = report["compile"] = kit.command(compiled, source, "device", "compile", "data",
+                                              "--out", "out")
+    check("device", (receipt["part"], receipt["package"]), ("xc7a35t-1-io-observation", "cpg236"))
+    packed = {PACK: (compiled/"work/out/device.pir.json").read_bytes()}
+    reader.check_package(json.loads(packed[PACK]), permutation)
     results = report["deliveries"] = []
 
-    def deliver(label, data, binding, change=False, reject=()):
-        dest = kit.out / label
+    def deliver(label, data, binding, change=False, reject=(), records=results):
+        dest = kit.out / (prefix+label)
         pins = json.dumps(binding)
         reply = kit.command(dest, {**data, TOP: design, "pins.json": pins}, "implement", TOP,
                             "-P", "CHANGE="+str(change).lower(), "--device-data", "data",
@@ -452,8 +496,8 @@ def exercise(kit, audit, report):
         files = {p.name: p.read_bytes() for p in (dest/"work/out").iterdir()}
         check_bundle(reply, files, pins)
         decoded = reader.decode(files["image.bit"], binding["pins"], change)
-        reconcile(files, binding["pins"], decoded)
-        results.append(dict(label=label, bytes=len(files["image.bit"]), **decoded))
+        ports = reconcile(files, binding["pins"], decoded, permutation)
+        records.append(dict(label=label, bytes=len(files["image.bit"]), ports=ports, **decoded))
         return files
 
     original = deliver("direct", source, base)
@@ -467,18 +511,35 @@ def exercise(kit, audit, report):
             diff = reader.ones(ordinary["image.bit"]) ^ reader.ones(changed["image.bit"])
             check("functional edit only", (len(diff), diff <= set(reader.lut)), (16, True))
             if a == "K17":
-                bank.inspect(kit, label+"-inspect", packed, ordinary["image.bit"],
+                bank.inspect(kit, prefix+label+"-inspect", packed, ordinary["image.bit"],
                              {9278972: q == "M18", 9282184: q == "M19"})
     report["wrong_package"] = deliver("bad-package", packed, dict(base, package="csg324"),
                                       reject=["part/package mismatch"])
-    first = source[SOURCE].index(b'[[switches]]\nname = "INT_L_X2Y25.WW2BEG0.LOGIC_OUTS_L8"')
-    last = source[SOURCE].index(b'[[switches]]', first+1)
-    cut = {SOURCE: source[SOURCE][:first] + source[SOURCE][last:]}
+    cut = {SOURCE: without(device, "INT_L_X2Y25.WW2BEG0.LOGIC_OUTS_L8")}
     report["cut"] = deliver("broken-return", cut, base, reject=["E_IMPLEMENT"])
+    if permutation == NATURAL:
+        options = report["limited"] = []
+        limited = without(device, "INT_L_X2Y25.IMUX_L0.EE2END0")
+        swapped = deliver("force-swap", {SOURCE: limited}, base, records=options)
+        check("forced ports", options[0]["ports"], {"I2": "L17", "I4": "K17"})
+        check("forced INIT", options[0]["init"], "0f0f00000f0f0000")
+        check("original INIT", results[0]["init"], "0000f0f00000f0f0")
+        changes = reader.ones(swapped["image.bit"]) ^ reader.ones(original["image.bit"])
+        rows = changes.intersection(reader.lut)
+        permitted = set()
+        for mux in ("IMUX_L0", "IMUX_L9"):
+            for src in SOURCE_PIN:
+                permitted.update(reader.selector(2, 25, mux, src))
+        check("swap-only writes", (len(rows), bool(changes - rows), changes <= permitted | rows),
+              (32, True, True))
+        stale = toggle(reader.inv, swapped["image.bit"], *rows)
+        audit.reject("physical row 4", 1, reader.decode, stale, base["pins"], False)
+        broken = without(limited, "INT_L_X2Y25.IMUX_L9.EE2END0")
+        report["cut_input"] = deliver("broken-input", {SOURCE: broken}, base, reject=["E_IMPLEMENT"])
     restored = deliver("restore", packed, base)
     for key in ("image.bit", "circuit.json", "layout.json"):
         check("recovered "+key, restored[key] == original[key], True)
-    report.update(status="pass", restored=True, full_bitstream="not_run", timing="not_verified", board="not_run")
+    report["restored"] = True
 
 
 def main():

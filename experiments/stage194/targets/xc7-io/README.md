@@ -18,7 +18,7 @@ xumi device inspect "$out/pack" --image "$out/moved/image.bit" --bit 9278972 --b
 
 输出脚的 T1 非反相位：原稿 `0,1`，换到 M18 后 `1,0`。读回还要核实 HARD0 到 T 的整条使能路径，不能把位是否传输当作值。更换逻辑时另加 `-P CHANGE=true` 并另选输出目录。四个焊球按单端 LVCMOS33 数据用途建模，不推论实际电路板接法。
 
-[路径和反例](../xc7-io-plan.md)采用 [Project X-Ray DB 0a0addedd73e7e4139d52a6d8db4258763e0f1f3](https://github.com/f4pga/prjxray-db/tree/0a0addedd73e7e4139d52a6d8db4258763e0f1f3/artix7)（[CC0](https://github.com/f4pga/prjxray-db/blob/0a0addedd73e7e4139d52a6d8db4258763e0f1f3/LICENSE)）中的料号表、网格、相邻线对、站点、位表和固定连接。位址是扣除每帧 13 位 ECC 后的配置地址；主帧顺序沿用[全地址示例](../xc7-bank/README.md)。输入输出的模式、固定资源及选择位在 [device.toml](device.toml) 中声明，未选的其他区域留白。物理输入 A3、A5 放在逻辑参数的低两位，表访问仍按 A1 到 A6 的物理顺序。另四个脚未接入信号，要求其全部电平组合得到相同的逻辑结果。
+[路径和反例](../xc7-io-plan.md)采用 [Project X-Ray DB 0a0addedd73e7e4139d52a6d8db4258763e0f1f3](https://github.com/f4pga/prjxray-db/tree/0a0addedd73e7e4139d52a6d8db4258763e0f1f3/artix7)（[CC0](https://github.com/f4pga/prjxray-db/blob/0a0addedd73e7e4139d52a6d8db4258763e0f1f3/LICENSE)）中的料号表、网格、相邻线对、站点、位表和固定连接。位址是扣除每帧 13 位 ECC 后的配置地址；主帧顺序沿用[全地址示例](../xc7-bank/README.md)。输入输出的模式、固定资源及选择位在 [device.toml](device.toml) 中声明，未选的其他区域留白。输入列表与表地址均按 A1 到 A6 的自然顺序。实际只能接到 A3、A5，交付网表的有效输入应为 `I2`、`I4`，无需将它们人工移到前两位。另四个脚未接入信号，要求其全部电平组合得到相同的逻辑结果。
 
 每份文件仅是 2,189,680 字节的 FDRI 数据。未覆盖其余焊球、模式、启动命令和完整 −1 时序，不能据此判定未配置的电路处于安全状态。**不可烧写。**
 
@@ -32,3 +32,9 @@ cat "$out/check-io/report.json"
 ```
 
 [读取器](../xc7_io.py)从锁定的公开表查所有启用的路由选择，包括不在生产窗口中的其他候选驱动。先独立恢复实际的焊球、输出使能、真值和正反相，再拿布局对照。宿主机只为读公开表联网；每次交付使用原有 Linux 隔离入口。报告的 `missing_delays` 列出上游有向边中没有延迟的项；未提供完整速度角时，整条路径仍未验证。
+
+## 对照旧脚序，强制交换两条路线
+
+复跑需要含 [`944fff30`](https://github.com/DreamZora/xumi/tree/944fff3064e48f841b178404edd91c60bc7a6bd6c05288b31be9c81f1c911d63) 的完整 Git 历史，供宿主[读取旧器件数据](../../../evidence.py)。当前描述的编制与交付不需要 Git。报告的 `prior.deliveries` 记录旧列表，`deliveries` 是自然脚序；两者同名的十对交付应有相同的物理选择与镜像。原始报告见[首次接线窗口](evidence/53242211922/report.json)。
+
+另读 `limited`：去掉 K17 通向 A3 的选路后，同一份 `a & !b` 应从 `I2=K17, I4=L17` 改为 `I2=L17, I4=K17`。这时若漏改真值，尽管焊球和 ECC 仍正确，物理第 4 行就会出错。继续断开 K17 唯一剩余的入口，原生交付应拒绝；恢复描述后网表、布局和镜像应与原稿相同。
