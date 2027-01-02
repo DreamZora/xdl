@@ -1,0 +1,153 @@
+{
+  "groups": {
+    "original": {
+      "other": {
+        "added_bits": 133055,
+        "added_matches": 16769,
+        "added_unique": 15663,
+        "original_bits": 11700,
+        "original_matches": 1170,
+        "original_unique": 1091
+      },
+      "table_pin": {
+        "added_bits": 139163,
+        "added_matches": 11775,
+        "added_unique": 11770,
+        "original_bits": 18876,
+        "original_matches": 1699,
+        "original_unique": 1698
+      },
+      "local": {
+        "original_bits": 15576,
+        "original_matches": 1947,
+        "original_unique": 1208,
+        "added_bits": 10856,
+        "added_matches": 1357,
+        "added_unique": 1096
+      }
+    },
+    "selectors": {
+      "other": {
+        "added_bits": 41866,
+        "added_matches": 5300,
+        "added_unique": 5027,
+        "original_bits": 3480,
+        "original_matches": 348,
+        "original_unique": 317
+      },
+      "table_pin": {
+        "added_bits": 42590,
+        "added_matches": 3602,
+        "added_unique": 3600,
+        "original_bits": 5304,
+        "original_matches": 476,
+        "original_unique": 473
+      },
+      "local": {
+        "original_bits": 4704,
+        "original_matches": 588,
+        "original_unique": 407,
+        "added_bits": 3168,
+        "added_matches": 396,
+        "added_unique": 355
+      }
+    },
+    "boundary": {
+      "other": {
+        "added_bits": 41404,
+        "added_matches": 5268,
+        "added_unique": 4932,
+        "original_bits": 3640,
+        "original_matches": 364,
+        "original_unique": 335
+      },
+      "table_pin": {
+        "added_bits": 42230,
+        "added_matches": 3573,
+        "added_unique": 3573,
+        "original_bits": 5409,
+        "original_matches": 485,
+        "original_unique": 483
+      },
+      "local": {
+        "original_bits": 4648,
+        "original_matches": 581,
+        "original_unique": 346,
+        "added_bits": 3296,
+        "added_matches": 412,
+        "added_unique": 329
+      }
+    },
+    "new": {
+      "other": {
+        "added_bits": 41212,
+        "added_matches": 5273,
+        "added_unique": 4922,
+        "original_bits": 3510,
+        "original_matches": 351,
+        "original_unique": 332
+      },
+      "table_pin": {
+        "added_bits": 43576,
+        "added_matches": 3686,
+        "added_unique": 3684,
+        "original_bits": 5183,
+        "original_matches": 464,
+        "original_unique": 463
+      },
+      "local": {
+        "original_bits": 4728,
+        "original_matches": 591,
+        "original_unique": 389,
+        "added_bits": 3352,
+        "added_matches": 419,
+        "added_unique": 352
+      }
+    },
+    "held": {
+      "other": {
+        "added_bits": 41869,
+        "added_matches": 5318,
+        "added_unique": 5053,
+        "original_bits": 3340,
+        "original_matches": 334,
+        "original_unique": 318
+      },
+      "table_pin": {
+        "added_bits": 42580,
+        "added_matches": 3601,
+        "added_unique": 3601,
+        "original_bits": 5033,
+        "original_matches": 450,
+        "original_unique": 448
+      },
+      "local": {
+        "original_bits": 4424,
+        "original_matches": 553,
+        "original_unique": 382,
+        "added_bits": 3400,
+        "added_matches": 425,
+        "added_unique": 374
+      }
+    }
+  },
+  "first": {},
+  "controls": [
+    "field value",
+    "field value"
+  ],
+  "total": {
+    "bits": 733172,
+    "wrong": 0
+  },
+  "errors": {},
+  "comparison": {
+    "retained_wrong": 0,
+    "retained": 584061,
+    "retained_old_wrong": 0,
+    "removed": 3017,
+    "removed_old_wrong": 8,
+    "added": 48465,
+    "added_wrong": 0
+  }
+}

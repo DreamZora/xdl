@@ -1,0 +1,47 @@
+{
+  "inputs": {
+    "explicit": 49086,
+    "site": 13122,
+    "outside_grid": 1670,
+    "destinations": 34294,
+    "duplicates": 0
+  },
+  "selection": {
+    "destinations": 161,
+    "reserved": 255,
+    "insufficient_sources": 39,
+    "no_stable_field": 7,
+    "unstable": 215,
+    "candidate_bits": 946,
+    "overlap": 97
+  },
+  "groups": {
+    "other": {
+      "total": 22098,
+      "original": 807,
+      "old_unseen": 8,
+      "new_destinations": 81,
+      "new_sources": 762,
+      "added": 12321,
+      "uncovered": 8962
+    },
+    "table_pin": {
+      "total": 9886,
+      "original": 1109,
+      "old_unseen": 24,
+      "new_destinations": 28,
+      "new_sources": 504,
+      "added": 8350,
+      "uncovered": 403
+    },
+    "local": {
+      "total": 2310,
+      "original": 1344,
+      "old_unseen": 2,
+      "new_destinations": 4,
+      "new_sources": 72,
+      "added": 937,
+      "uncovered": 27
+    }
+  }
+}
