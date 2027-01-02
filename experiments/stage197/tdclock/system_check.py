@@ -26,7 +26,9 @@ def inspect(design):
     info = dict(endpoints=len(terms), taps=len(taps), connections=len(rows), pad_clocks=len(pads))
     check(len(pads) == 1, "registered output")
     if design == "yadan_blink":
-        check((len(terms), len(taps)) == (15, 10), "clock count")
+        check((len(terms), len(taps)) == (15, 9), "clock count")
+        check(taps == {"x15y8.clk0", "x2y3.clk0", "x2y3.clk1", "x2y2.clk0", "x2y2.clk1",
+                       "x3y3.clk0", "x3y2.clk0", "x3y1.clk0", "x3y1.clk1"}, "tap census")
     if Path("/inputs").exists():
         for suffix, data in ((".pnl", text.encode()), (".adc", pins)):
             with Path("/inputs", design+suffix).open("xb") as stream:
