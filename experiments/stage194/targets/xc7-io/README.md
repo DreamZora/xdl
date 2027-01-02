@@ -21,3 +21,14 @@ xumi device inspect "$out/pack" --image "$out/moved/image.bit" --bit 9278972 --b
 [路径和反例](../xc7-io-plan.md)采用 [Project X-Ray DB 0a0addedd73e7e4139d52a6d8db4258763e0f1f3](https://github.com/f4pga/prjxray-db/tree/0a0addedd73e7e4139d52a6d8db4258763e0f1f3/artix7)（[CC0](https://github.com/f4pga/prjxray-db/blob/0a0addedd73e7e4139d52a6d8db4258763e0f1f3/LICENSE)）中的料号表、网格、相邻线对、站点、位表和固定连接。位址是扣除每帧 13 位 ECC 后的配置地址；主帧顺序沿用[全地址示例](../xc7-bank/README.md)。输入输出的模式、固定资源及选择位在 [device.toml](device.toml) 中声明，未选的其他区域留白。物理输入 A3、A5 放在逻辑参数的低两位，表访问仍按 A1 到 A6 的物理顺序。另四个脚未接入信号，要求其全部电平组合得到相同的逻辑结果。
 
 每份文件仅是 2,189,680 字节的 FDRI 数据。未覆盖其余焊球、模式、启动命令和完整 −1 时序，不能据此判定未配置的电路处于安全状态。**不可烧写。**
+
+## 独立检查
+
+在仓库根另执行以下命令；实际构建和验证选用手动 Actions 的 `validation=pir`，不是向实板发送命令。
+
+```sh
+python3 -B -m experiments.stage194.targets.xc7_io target/release/xumi "$out/check-io"
+cat "$out/check-io/report.json"
+```
+
+[读取器](../xc7_io.py)从锁定的公开表查所有启用的路由选择，包括不在生产窗口中的其他候选驱动。先独立恢复实际的焊球、输出使能、真值和正反相，再拿布局对照。宿主机只为读公开表联网；每次交付使用原有 Linux 隔离入口。报告的 `missing_delays` 列出上游有向边中没有延迟的项；未提供完整速度角时，整条路径仍未验证。
