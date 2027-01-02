@@ -17,10 +17,17 @@ pub(super) struct Arc {
 
 #[derive(Deserialize, Serialize)]
 #[serde(deny_unknown_fields)]
-pub(super) struct AsyncReset {
+pub(super) struct Reset {
     pin: String,
     active_high: bool,
     value: bool,
+}
+
+#[derive(Deserialize, Serialize)]
+#[serde(deny_unknown_fields)]
+pub(super) struct Enable {
+    pin: String,
+    active_high: bool,
 }
 
 #[derive(Deserialize, Serialize)]
@@ -47,7 +54,13 @@ pub(super) enum Mode {
         output: String,
         edge: String,
         #[serde(skip_serializing_if = "Option::is_none")]
-        async_reset: Option<AsyncReset>,
+        async_reset: Option<Reset>,
+        #[serde(skip_serializing_if = "Option::is_none")]
+        sync_reset: Option<Reset>,
+        #[serde(skip_serializing_if = "Option::is_none")]
+        enable: Option<Enable>,
+        #[serde(skip_serializing_if = "Option::is_none")]
+        priority: Option<String>,
         #[serde(default)]
         arcs: Vec<Arc>,
     },
@@ -134,17 +147,40 @@ impl Mode {
                 output,
                 edge,
                 async_reset,
+                sync_reset,
+                enable,
+                priority,
                 arcs,
             } => {
                 let falling = falling(edge)?;
                 ports.insert("CLK".into(), clock.clone());
                 ports.insert("D".into(), input.clone());
                 ports.insert("Q".into(), output.clone());
-                let control = async_reset.as_ref().map(|reset| {
-                    ports.insert("ARST".into(), reset.pin.clone());
-                    (reset.active_high, reset.value)
+                if async_reset.is_some() && sync_reset.is_some() {
+                    return Err("register cannot combine async_reset and sync_reset".into());
+                }
+                let asynchronous = async_reset.is_some();
+                let control = async_reset.as_ref().or(sync_reset.as_ref()).map(|reset| {
+                    let pin = if asynchronous { "ARST" } else { "SRST" };
+                    ports.insert(pin.into(), reset.pin.clone());
+                    crate::fabric::ResetControl {
+                        asynchronous,
+                        active_high: reset.active_high,
+                        value: reset.value,
+                    }
                 });
-                (crate::fabric::register_kind(falling, control), arcs)
+                let gate = enable.as_ref().map(|en| {
+                    ports.insert("EN".into(), en.pin.clone());
+                    en.active_high
+                });
+                if control.is_some() && gate.is_some() {
+                    if priority.as_deref() != Some("reset") {
+                        return Err("enable with reset requires priority=\"reset\"".into());
+                    }
+                } else if priority.is_some() {
+                    return Err("priority requires both enable and reset".into());
+                }
+                (crate::fabric::register_kind(falling, control, gate), arcs)
             }
             Self::TableTree {
                 inputs,
@@ -311,7 +347,7 @@ impl Arc {
                 let ps = i32::try_from(self.delay_ps).map_err(|_| "setup delay_ps out of range")?;
                 table.setup.insert(from.into(), ps).is_some()
             }
-            ("setup", Mode::Register { .. }, "D", "CLK") => {
+            ("setup", Mode::Register { .. }, "D" | "EN" | "SRST", "CLK") => {
                 let ps = i32::try_from(self.delay_ps).map_err(|_| "setup delay_ps out of range")?;
                 table.setup.insert(from.into(), ps).is_some()
             }

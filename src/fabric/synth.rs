@@ -1,6 +1,7 @@
 //! Technology map an expanded hardware graph directly into fabric cells.
 //! No text netlist or simulator is involved. The arithmetic decomposition
 //! is the same one used for direct generic gate emission.
+mod controls;
 mod heterogeneous;
 mod lut;
 mod memory;
@@ -33,7 +34,7 @@ fn label(signal: &Signal, bit: usize) -> String {
 }
 
 #[derive(Clone, Copy)]
-struct AsyncReset {
+struct ResetPin {
     pin: Net,
     active_high: bool,
 }
@@ -45,7 +46,7 @@ struct Clock {
     // Active-high qualification for synchronous D muxes and memory requests.
     reset: Option<Net>,
     // Drives the real asynchronous control, never a data-path mux.
-    asynchronous: Option<AsyncReset>,
+    asynchronous: Option<ResetPin>,
 }
 
 impl Clock {
@@ -76,7 +77,7 @@ impl Clock {
             );
             data = q;
         }
-        self.asynchronous = Some(AsyncReset {
+        self.asynchronous = Some(ResetPin {
             pin: data,
             active_high: true,
         });
@@ -255,7 +256,7 @@ fn lower_plan<'d>(
                     logic.invert(pin)
                 }
             }),
-            asynchronous: (domain.mode != ResetMode::Sync).then(|| AsyncReset {
+            asynchronous: (domain.mode != ResetMode::Sync).then(|| ResetPin {
                 pin: raw.expect("checked asynchronous domain"),
                 active_high: domain.active_high,
             }),
@@ -359,6 +360,11 @@ fn lower_plan<'d>(
             controls.push(pins);
         }
     }
+    let use_controls = device.schema == 2
+        && modes
+            .keys()
+            .any(|kind| kind.starts_with("sdff_") || kind.contains("_ce_"));
+    let mut dedicated = Vec::new();
     for s in &design.signals {
         match &s.role {
             Role::Output { drive } => {
@@ -375,14 +381,40 @@ fn lower_plan<'d>(
                 if plan.unused_registers.contains(&s.name) {
                     continue;
                 }
-                let clock = clocks[s.domain.as_deref().expect("checked register domain")];
+                let key = s.domain.as_deref().expect("checked register domain");
+                let clock = clocks[key];
                 if let Some(state) = plan.states.get(&s.name) {
                     state.emit(&s.name, clock, &wires[s.name.as_str()], &values, &mut logic);
                     continue;
                 }
+                let hold = if use_controls {
+                    controls::feedback(design, bindings, *next)
+                } else {
+                    None
+                };
+                let domain = &design.domains[key];
+                let control = clock.asynchronous.or_else(|| {
+                    domain.reset.as_ref().map(|pin| ResetPin {
+                        pin: wires[pin.as_str()][0],
+                        active_high: domain.active_high,
+                    })
+                });
                 for (i, &q) in wires[s.name.as_str()].iter().enumerate() {
                     let init = reset.map_or(LOW, |id| values[id][i]);
                     clock.sample(&mut logic, label(s, i), values[*next][i], q, init);
+                    if use_controls {
+                        let request = controls::Request {
+                            clock,
+                            control,
+                            init,
+                            next: values[*next][i],
+                            enable: hold.and_then(|mux| mux.enable(&values, i, q)),
+                        };
+                        let index = logic.cells.len() - 1;
+                        if let Some(mapped) = request.direct(&logic.cells[index], &modes) {
+                            dedicated.push((index, mapped));
+                        }
+                    }
                 }
             }
             Role::SyncLevel { source, .. } => {
@@ -404,7 +436,38 @@ fn lower_plan<'d>(
         }
     }
     let candidates = if device.schema == 2 {
-        memory::control_covers(logic, device, controls)?
+        let mut pins = Vec::new();
+        if !dedicated.is_empty() {
+            let mut variant = logic.fork_for_cover();
+            for (index, cell) in dedicated {
+                variant.cells[index] = cell;
+            }
+            if let Ok(direct) = memory::control_covers(variant, device, controls.clone()) {
+                for (name, circuit) in direct {
+                    if circuit
+                        .cells
+                        .iter()
+                        .all(|c| modes.contains_key(c.kind.as_str()))
+                    {
+                        pins.push((format!("{name}-control-pins"), circuit));
+                    }
+                }
+            }
+        }
+        let ordinary = memory::control_covers(logic, device, controls);
+        if pins.is_empty() {
+            ordinary?
+        } else {
+            if let Ok(others) = ordinary {
+                pins.extend(others.into_iter().filter(|(_, circuit)| {
+                    circuit
+                        .cells
+                        .iter()
+                        .all(|c| modes.contains_key(c.kind.as_str()))
+                }));
+            }
+            pins
+        }
     } else {
         vec![("legacy".into(), logic.finish())]
     };

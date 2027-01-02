@@ -28,13 +28,44 @@ pub type PinMap = BTreeMap<String, String>;
 const DFF: [&str; 2] = ["dff", "dff_falling"];
 const SAMPLED: [&str; 2] = ["registered_table", "registered_table_falling"];
 
-fn register_kind(falling: bool, asynchronous: Option<(bool, bool)>) -> String {
-    let Some((high, value)) = asynchronous else {
+#[derive(Clone, Copy)]
+struct ResetControl {
+    asynchronous: bool,
+    active_high: bool,
+    value: bool,
+}
+
+fn register_kind(falling: bool, reset: Option<ResetControl>, enable: Option<bool>) -> String {
+    if reset.is_none() && enable.is_none() {
         return DFF[usize::from(falling)].into();
+    }
+    let polarity = |high| if high { "high" } else { "low" };
+    let mut kind = match reset {
+        Some(ResetControl {
+            asynchronous,
+            active_high: high,
+            value,
+        }) => {
+            let prefix = if asynchronous { "adff" } else { "sdff" };
+            format!("{prefix}_{}_{}", polarity(high), u8::from(value))
+        }
+        None => "dff".to_string(),
     };
-    let polarity = if high { "high" } else { "low" };
-    let edge = if falling { "_falling" } else { "" };
-    format!("adff_{polarity}_{}{edge}", u8::from(value))
+    if let Some(high) = enable {
+        kind.push_str("_ce_");
+        kind.push_str(polarity(high));
+    }
+    if falling {
+        kind.push_str("_falling");
+    }
+    kind
+}
+
+fn discrete_register(kind: &str) -> bool {
+    DFF.contains(&kind)
+        || kind.starts_with("adff_")
+        || kind.starts_with("sdff_")
+        || kind.starts_with("dff_ce_")
 }
 
 #[derive(Debug, Clone, Serialize, Deserialize, Default, PartialEq, Eq)]

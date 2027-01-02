@@ -80,9 +80,8 @@ fn ram(kind: &str) -> bool {
 }
 
 fn register(kind: &str) -> bool {
-    super::DFF.contains(&kind)
+    super::discrete_register(kind)
         || super::SAMPLED.contains(&kind)
-        || kind.starts_with("adff_")
         || kind.starts_with("clocked_product:")
 }
 

@@ -218,10 +218,7 @@ impl Mode {
         let mut fixed = HashSet::new();
         for key in &self.model {
             let site = package.site(key)?;
-            if !crate::fabric::DFF.contains(&site.kind.as_str())
-                && !site.kind.starts_with("adff_")
-                && !site.kind.starts_with("truth:")
-            {
+            if !crate::fabric::discrete_register(&site.kind) && !site.kind.starts_with("truth:") {
                 return Err(format!("{key}: expected a register or fixed digital model"));
             }
             if site.kind.starts_with("truth:") {
@@ -264,7 +261,7 @@ impl Mode {
                 .ok_or_else(|| format!("unknown or duplicate input {}.{}", path.to, path.pin))?;
             let required = match input {
                 "CLK" => Role::Clock,
-                "ARST" => Role::Reset,
+                "ARST" | "SRST" => Role::Reset,
                 _ => Role::Input,
             };
             if *source != required {

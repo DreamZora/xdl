@@ -41,7 +41,7 @@ tiles = [
 | --- | --- | --- |
 | `input` / `clock` | `output`，分别为数据输入和时钟输入 | O |
 | `output` | `input` | I |
-| `register` | `input`、`clock`、`output`、`edge="rising"` 或 `"falling"` | D、CLK、Q，可选 ARST |
+| `register` | `input`、`clock`、`output`、`edge="rising"` 或 `"falling"` | D、CLK、Q，可选 EN、SRST 或 ARST |
 | [`product`](stage-190-dsp.md) | 操作数、符号、位宽与引脚 | 由算术模式决定 |
 | [`memory`](stage-190-storage.md) | 深度、位宽、读写行为、控制和数据端口 | 由端口与掩码合同决定 |
 | `fixed` | `inputs`、`output`、二态字符串 `truth` | I0 起、O |
@@ -49,7 +49,7 @@ tiles = [
 | [`table_tree`](stage-187-logic.md#具名表树和表内寄存) | `inputs`、`output`、表节点 `nodes` 和根表 `result` | 按叶分组的 I0 起、O |
 | [`registered_table`](stage-187-logic.md#具名表树和表内寄存) | `logic` 的字段加 `clock`、`edge="rising"` 或 `"falling"` | I0 起、CLK、Q |
 
-寄存器在上升沿采样，默认没有复位脚；可声明 [`async_reset`](stage-190-reset.md) 的实际控制脚、极性和复位值。上电值没有保证。把数据脚取名 `CLK` 不会使它变成时钟。固定函数的第一个输入为行号最低位，按行号递增给出 `truth`；两个输入的与门为 `"0001"`，第一个输入为 1 且第二个为 0 的函数为 `"0100"`。无输入常量写 `inputs=[]` 和一行真值。器件可以没有可编程表。
+寄存器按声明的单沿采样，默认无控制脚；可声明 [`enable`、`sync_reset` 或 `async_reset`](stage-190-reset.md#使能与同步复位直连)。上电值没有保证。把数据脚取名 `CLK` 不会使它变成时钟。固定函数的第一个输入为行号最低位，按行号递增给出 `truth`；两个输入的与门为 `"0001"`，第一个输入为 1 且第二个为 0 的函数为 `"0100"`。无输入常量写 `inputs=[]` 和一行真值。器件可以没有可编程表。
 
 每个 `[[sites]]` 给出唯一 `name`、引用的 `mode`、整数 `x` 和 `y`、非空 `resources`、全部物理脚到导体的 `pins`。仅输入、输出、时钟模式填写封装脚 `pad`；有可编程字段的模式填写基址 `base`。同一位置的互斥模式用不同站点记录并共用排他资源。可选的 `region` 必须已声明；它标出归属，不会自动产生跨区连线。
 

@@ -32,3 +32,15 @@ async_reset = {pin="force", active_high=false, value=true}
 在 `circuit.json` 检查原始复位接两级的 `ARST`，第一级 D 接常零、第二级 D 接第一级 Q，业务位的 `ARST` 接第二级 Q。父子同域共享一对，不同域各自释放。另查实际路径的恢复和移除时间；生成镜像不代表时序通过。
 
 若设计采下降沿，写 `domain sys = falling(clk) reset async_sync low(rst_n)`，把器件包中相应的释放与业务模式都声明为 `edge="falling"`。两次上升沿不能推进释放，松开后 `en=1` 时前三个下降沿的预期为 0、0、1。查 `adff_low_1_falling` 与 `adff_high_0_falling`；缺少模式时补具名描述和真实配置依据，不在时钟线上临时插反相器。见[按沿检查](../../../../docs/stage-189.md#按实际采样沿验收物理模式)。
+
+## 把保持分支交给使能脚
+
+同步复位时照常写 `next held = en ? data : held`。要用硬件使能脚和同步清零，按[完整模式](../../../../docs/stage-190-reset.md#使能与同步复位直连)在 `role="register"` 里加入：
+
+```toml
+enable = {pin="gate", active_high=true}
+sync_reset = {pin="reset", active_high=true, value=false}
+priority = "reset"
+```
+
+检查 `circuit.json`：`sdff_high_0_ce_high` 的 `EN` 接 en，`SRST` 接原始高有效复位，D 直接接 data。使能关闭、复位有效时下一拍仍必须清零。写 `en ? held : data` 需要低有效使能；把 held 换成另一状态位不能用使能脚替代。异步置位用 `async_reset` 替换 `sync_reset`，不能同时声明。用实际计时报告区分建立保持与恢复移除。

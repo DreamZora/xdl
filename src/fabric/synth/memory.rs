@@ -224,6 +224,7 @@ pub(super) struct Bank<'a> {
     valid: Option<Net>,
 }
 
+#[derive(Clone)]
 pub(super) struct Direct {
     banks: std::ops::Range<usize>,
     enable: Net,

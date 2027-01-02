@@ -172,6 +172,10 @@ impl Delays {
                             _ => false,
                         }
                 })
+            } else if crate::fabric::discrete_register(&mode.kind) && role == "D" {
+                ["D", "EN", "SRST"]
+                    .iter()
+                    .any(|&key| mode.ports.get(key).is_some_and(|p| p == pin))
             } else {
                 register(&mode.kind) && mode.ports.get(role).is_some_and(|p| p == pin)
             };
