@@ -14,7 +14,7 @@ pub struct Bank {
     padding: usize,
     #[serde(default)]
     fields: Vec<Field>,
-    records: Vec<Record>,
+    pub(in crate::fabric) records: Vec<Record>,
     ecc: Option<Ecc>,
 }
 
@@ -27,10 +27,10 @@ enum Endian {
 
 #[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
 #[serde(deny_unknown_fields)]
-struct Record {
+pub(in crate::fabric) struct Record {
     region: u32,
-    address: u32,
-    source: usize,
+    pub(in crate::fabric) address: u32,
+    pub(in crate::fabric) source: usize,
 }
 
 #[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
@@ -154,6 +154,11 @@ impl Ecc {
 }
 
 impl Bank {
+    pub(in crate::fabric) fn data_bits(&self) -> Result<usize, String> {
+        let (size, _, width, _) = self.geometry()?;
+        Ok(size - width)
+    }
+
     fn geometry(&self) -> Result<(usize, usize, usize, usize), String> {
         if self.records.is_empty()
             || self.frame_bytes == 0

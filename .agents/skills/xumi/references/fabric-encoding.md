@@ -17,6 +17,8 @@ members = [
 
 按[完整示例](../../../../experiments/stage191/device.toml)在 `[recipe.frames.bank]` 给出帧长、字长、字节顺序、区末填充和地址序列。每条 `records` 的 `source` 是起始**位**址，连续取数时跳过 `ecc` 自动生成的校验字段。示例每帧 101 个 32 位字，扣除 13 位后取 3,219 个配置位。条件、裁零和普通帧的 `source=[起始位,字节数]` 不与 `bank` 混用。
 
+连续地址可把示例前两条记录合成 `{region=0, address=0x1234, source=3219, repeat={count=2}}`。第二帧取位 6438，不取 6451；ECC 不占来源位。交错取数时分别给出正数 `address_step` 和 `stride_bits`。同一区内的段之间不填充。[检查编制包](../../../../docs/stage-191.md#连续的帧地址不必逐条计算)应仍有三条记录。
+
 从仓库根执行：
 
 ```sh

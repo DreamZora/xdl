@@ -117,11 +117,18 @@ fn predicates_gate_resets_and_trimming_changes_the_header_checksum() {
 fn a_changed_record_not_its_byte_neighbors_rebuilds_ecc() {
     let desc = include_str!("../experiments/stage191/device.toml");
     let recipe = compile(desc).unwrap().device.recipe;
+    let compact = desc.replace(
+        "source=3219},\n    {region=0, address=0x1235, source=6438",
+        "source=3219, repeat={count=2}",
+    );
+    assert_ne!(compact, desc);
+    let ranged = compile(&compact).unwrap().device.recipe;
+    assert_eq!(ranged, recipe);
     let mut input = vec![0; 9657];
     let (zeros, before, report) = transfer(&input, &recipe, None, [0, 1, 0]);
     assert_eq!(report["rebuilt_records"], 3);
     input[3219] = 1;
-    let (image, after, report) = transfer(&input, &recipe, Some(&before), [0, 1, 0]);
+    let (image, after, report) = transfer(&input, &ranged, Some(&before), [0, 1, 0]);
     assert_eq!(report["reused_records"], 2);
     assert_eq!(report["rebuilt_records"], 1);
     assert_eq!(&image[7..11], &1u32.to_be_bytes());
@@ -279,6 +286,55 @@ fn named_recipe(n: usize, frames: &str) -> Result<Recipe, String> {
         .replace("bits = 8", &format!("bits = {n}"))
         .replace("source = [0, 1]", frames);
     compile(&text).map(|desc| desc.device.recipe)
+}
+
+#[test]
+fn interleaved_record_addresses_and_sources_preserve_wire_order() {
+    let data = r#"bank={frame_bytes=3,word_bytes=3,endian="big",padding=1,fields=[{field="address",bytes=1,endian="big"}],records=[{region=5,address=7,source=0,repeat={count=2,address_step=3,stride_bits=48}},{region=5,address=6,source=24,repeat={count=2,address_step=3,stride_bits=48}}]}"#;
+    let recipe = named_recipe(96, data).unwrap();
+    let mut input = [0; 96];
+    for i in [0, 33, 66, 95] {
+        input[i] = 1;
+    }
+    // Three-byte words, most significant byte and bit first. No padding
+    // between the two spans, even though the next physical address is lower.
+    assert_eq!(
+        encode(&input, &recipe).unwrap(),
+        [7, 0, 0, 128, 10, 32, 0, 0, 6, 0, 64, 0, 9, 1, 0, 0, 0, 0, 0]
+    );
+}
+
+#[test]
+fn record_ranges_reject_invalid_endpoints_before_allocation() {
+    let bank = r#"bank={frame_bytes=1,word_bytes=1,endian="little",padding=0,fields=[{field="address",bytes=1,endian="big"}],records=[{region=1,address=5,source=0,repeat={count=3}},{region=1,address=4,source=24}]}"#;
+    let overflow = format!("count=3,stride_bits={}", usize::MAX / 2);
+    for (from, to, fault) in [
+        ("count=3", "count=0", "positive"),
+        ("count=3", "count=3,address_step=0", "address_step"),
+        ("count=3", "count=3,step=1", "step"),
+        ("count=3", "count=3,stride_bits=0", "positive"),
+        ("count=3", &overflow, "source address overflow"),
+        ("count=3", "count=5", "source end 40"),
+        ("count=3", "count=2", "unreferenced configuration bit at 16"),
+        ("address=5", "address=4294967294", "frame address overflow"),
+        ("address=5", "address=254", "does not fit"),
+        ("address=4", "address=7", "duplicate frame address"),
+    ] {
+        let err = named_recipe(32, &bank.replace(from, to)).unwrap_err();
+        assert!(err.contains(fault), "{to}: {err}");
+    }
+    let many = bank
+        .replace("count=3", "count=3000000,stride_bits=1")
+        .replace(
+            "address=4,source=24",
+            "address=4,source=24,repeat={count=3000000,stride_bits=1}",
+        );
+    let error = named_recipe(3000040, &many).unwrap_err();
+    assert!(
+        error.contains("bank.records[1].repeat: frame expansion budget"),
+        "{error}"
+    );
+    assert!(named_recipe(32, bank).is_ok());
 }
 
 #[test]

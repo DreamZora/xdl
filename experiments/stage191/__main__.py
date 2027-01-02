@@ -115,6 +115,17 @@ def run(binary, root):
                         pins=(ORIGINAL / "pins.json").read_text())
     decode(reference, 0x376)
     require(deliver("timed") == reference, "adding the timing reference changed the payload")
+    compact = PART.replace("source=3219},\n    {region=0, address=0x1235, source=6438",
+                           "source=3219, repeat={count=2}")
+    require(compact != PART, "expected two explicit records")
+    spans = {"address_step must be positive": "count=2,address_step=0",
+             "source end 9658": "count=2,stride_bits=3220",
+             "unreferenced configuration bit at 9656": "count=2,stride_bits=3218"}
+    for message, replacement in spans.items():
+        deliver("ranged", device=compact.replace("count=2", replacement), error=message)
+    ranged = deliver("ranged", device=compact)
+    decode(ranged, 0x376)
+    require(ranged == reference, "record expansion changed contents or padding")
     detected = controls(reference)
     decode(deliver("other", pins=PINS.replace('"a":"1"', '"a":"4"')), 0x0f6)
     decode(deliver("edit", design=DESIGN.replace("a ^ b", "a & b")), 0x378)
@@ -144,6 +155,7 @@ members = [{site="first",bit=8,value=false}]
     require(recovered == reference, "restore differs")
     return {"bytes": len(reference), "profiles": profiles, "image_controls": detected,
             "device_controls": list(faults), "restored": True,
+            "bank_ranges": {"bytes": len(ranged), "rejected": list(spans), "restored": True},
             "blocks": exercise(deliver, ORIGINAL), "initialization": initialization.exercise(deliver),
             "span": span.exercise(deliver, ORIGINAL), "image_only": readback.exercise(binary, root)}
 
