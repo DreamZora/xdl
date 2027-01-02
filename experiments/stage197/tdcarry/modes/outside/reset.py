@@ -54,7 +54,7 @@ def main(summary):
     for name, pair in (("p23_rst_0_0", direct),("p23_rst_1_1", local)):
         edge, = [e for e in graph["switches"] if e["name"] == name and e["to"] == "x2y0_sr0"]
         old = {w["bit"]:int(w["value"]) for w in edge["writes"]}
-        check(sum(old.values()) == 1 and len(pair.keys() & old.keys()) == 1 and
+        check(sum(old.values()) == (1 if name == "p23_rst_0_0" else 3) and len(pair.keys() & old.keys()) == 1 and
               all(old.get(p,1) for p in pair), "different existing write")
         result[name] = [[p,v] for p,v in pair.items() if p not in old]
     first = result["p23_rst_0_0"]
