@@ -1,0 +1,91 @@
+{
+  "revision": "103156963ea85acaf46eb492008dd5d15bc0d395166e5f54ef0b8e1a93efcf0f",
+  "board": "not_run",
+  "timing": "not_verified",
+  "cases": {
+    "base": {
+      "new_fields": 1307,
+      "new_ones": 258,
+      "steps": 130,
+      "absolute": 2243,
+      "wrong": 0,
+      "changed": 0,
+      "actual_nets": 40,
+      "circuit_states": 16777216,
+      "physical_states": 16777216,
+      "unknown_switch_delays": 143
+    },
+    "all": {
+      "new_fields": 1307,
+      "new_ones": 258,
+      "steps": 130,
+      "absolute": 2243,
+      "wrong": 0,
+      "changed": 47,
+      "actual_nets": 40,
+      "circuit_states": 16777216,
+      "physical_states": 16777216,
+      "unknown_switch_delays": 144
+    },
+    "restore": {
+      "new_fields": 1307,
+      "new_ones": 258,
+      "steps": 130,
+      "absolute": 2243,
+      "wrong": 0,
+      "changed": 0,
+      "actual_nets": 40,
+      "circuit_states": 16777216,
+      "physical_states": 16777216,
+      "unknown_switch_delays": 143
+    }
+  },
+  "scope": {
+    "terminals": {
+      "other_slice_data": 37,
+      "clock": 14,
+      "pad": 4,
+      "eligible": 88,
+      "reset": 14
+    },
+    "wires": 40,
+    "steps": 130,
+    "outcomes": {
+      "verified": 57,
+      "no_edge": 13,
+      "unknown_source": 11,
+      "outside": 5,
+      "multiple": 1,
+      "ambiguous_code": 1
+    },
+    "destinations_with_choices": 47,
+    "alternatives": 91,
+    "receivers": {
+      "increment": 13,
+      "counter": 30,
+      "feedback": 14
+    },
+    "by_length": {
+      "2": 26,
+      "3": 23,
+      "4": 5,
+      "1": 2,
+      "5": 1
+    },
+    "fanout": {
+      "1": 30,
+      "2": 9,
+      "9": 1
+    },
+    "tick": 9,
+    "selected_bits": 1307,
+    "total_hops": 148,
+    "cross": 55
+  },
+  "rejected": [
+    "no unique predecessor",
+    "no unique predecessor",
+    "selector code"
+  ],
+  "restored": true
+}
