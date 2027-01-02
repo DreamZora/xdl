@@ -119,3 +119,16 @@ taskset -c 3 python3 -B -m experiments.stage197.tdcarry.whole.increments \
 `b5ae1aae0` 初次读取在片内改用 0 轨时未找到对应码。原有 3 轨记录不能替代 0 轨。先固定 3 个 L 半块实际使用的六位字作为检查范围，0 轨只用独立双寄存器样本的第一处提取同一组既定位址的值，第二、三处与每处四种组合必须独立复现。不能把属于原四位码的翻转位置再计一次。仅当 0、3 轨对照、原 180 份布局和目标七次换轨都能复现时，才将两轨共用的额外设置交给接线所有者。若只有某些位随用户选择变化，整组作为观测字处理，不能按位推断开关。
 
 初次检查的时钟候选共 3 处，各自都在不同的 L 半片。进一步固定检查：按三处接收端的实际使用，验证同位置未使用时的完整六位读值与混淆情况，复位端另查导体的相对位置。如果未使用也出现相同码，不以该字判断是否激活。将校准中独立于旧窗口的位写在实际开关上。第 9 份合包以后的复核同时要求全体活跃分支都正确，挂接到备选开关不能代替实际使用。将整个未用脚组删除、只漏掉一个零值、换到错误的触发站点或让两个同址不同接线同时计数，都须拒绝。部分读值一致而未激活、放错站点或组合冲突不能判定通过。
+
+```sh
+run=(taskset -c 3 python3 -B -m experiments.stage197.tdcarry.whole.clock
+     --archive "$ARCHIVE" --combined 9)
+"${run[@]}" --out "$ARCHIVE/tdcarry/whole-clock-new" --delivered 11
+"${run[@]}" --out "$ARCHIVE/tdcarry/whole-switches-new" --prepare
+taskset -c 3 python3 -B -m experiments.stage197.tdcarry.whole.increments \
+    --archive "$ARCHIVE" --out "$ARCHIVE/tdcarry/whole-merged-new" \
+    --routes 4 --modes 1 --mode-ownership \
+    --combined 11=reset,ties,output,routes,modes,helper,taps,enables,leaves,fx,unused
+```
+
+读回用三份同块双寄存器、[两个批次 180 份布局](../../tdroutes/divider/README.md)、起点为第 9 份的合包。只有 `--delivered` 另挂待验证的新合包；校准时不用它。制备额外字段时只给出原接线、器件声明和独立训练输入。原始位置按 `tdroutes/clk-mux-td-1`、`clk-mux-td-2` 和[程序中的挂载表](clock.py)指定。复核第 11 份合包使用 `whole-switches-1/extra.json`、`edge-fx-3/private/exits.json` 及 `transport-policies-2/fields.json`，分别对应时钟和复位、过表出口、未用脚配置组。通用增量复查用 `increments`；另查活动用户与备用轨不能混用时用 `clock`。
