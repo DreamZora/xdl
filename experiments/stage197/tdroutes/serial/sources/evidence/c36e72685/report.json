@@ -1,0 +1,20 @@
+{
+  "ownership-1": {
+    "mode_offsets": 24,
+    "anchors": 2450,
+    "a0_overlap": 0,
+    "e5_shared": {
+      "MODE": 2,
+      "DEMUX0": 1,
+      "DEMUX1": 1,
+      "LSFXMUX0": 1,
+      "LSFXMUX1": 1
+    },
+    "e5_in_scope": {
+      "choices": 2,
+      "removed": 12
+    },
+    "remaining_bits": 570,
+    "retained": 53
+  }
+}
