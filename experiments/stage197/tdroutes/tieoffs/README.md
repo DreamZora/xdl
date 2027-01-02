@@ -18,3 +18,17 @@
 1. 对照下游 72 份既有布局，按实际常零入口复核所有相关接法的每个已知值。按已登记来源表判断能否从码唯一反查，不能按观察频次认定唯一。覆盖率单列，不与七份组合稿相加。
 2. 同一份 73 路器件包和全部七个工程修订，36 个端点的接地位置与实际 PNL 相同。加法器模式只覆盖实际存在的隐式固定输入，按单元占用这些已知资源，不能为不可选常量添加可选普通输入。一级释放的外接 MI 必须由真实常零单元驱动到实际终端。测量尚缺的 PIP 不能报告为已通过独立物理图核验。
 3. 七稿各自都要匹配原 2,927 + 359 个绝对位。附加显式零不应改变图像比特，而错误描述仍须被检测。按新增字段向 TD 原件核对，并以原始同一稿为参照查全域差集。删除 MI 路、反写共享位、遗漏一条值为零的设置，分别检查生成失败或独立核验失败；先验证故障，再检查恢复文件。
+
+## 离线复跑
+
+ARCHIVE 是已有的私有归档目录；要求与[分频灯接线案](../divider/README.md)相同的资料、`tdcarry/routing-verify-1` 的附加来源、`tdcarry/join-1/model/expanded` 原包、`tdcarry/join-prod-1` 原生七稿与 `tdcarry/join-td-1` 的 TD 原稿。可执行文件取 `eg4-53278589939` 的 `pir-linux-x86_64`。主机使用 Python 3.11+、Bubblewrap。所有 OUT 指向同一私有文件系统下的新目录。
+
+```bash
+probe=(taskset -c 3 python3 -B -m experiments.stage197.tdroutes.tieoffs --archive "$ARCHIVE")
+"${probe[@]}" --out "$OUT-model" prepare
+"${probe[@]}" --out "$OUT-cross" cross
+"${probe[@]}" --out "$OUT-native" produce --prepared "$OUT-model"
+"${probe[@]}" --out "$OUT-read" audit --production "$OUT-native"
+```
+
+首步按原 PNL 和冻结的校准模型生成，不挂载目标 TD 位流。第二步检查既有 72 份布局，检查每个受测接法的反查条件；第三步隔离于原件和脚本，只用器件数据、工程及板级约束生产。末步从两边实发位恢复来源，再核对原生各站点实际写位、占用及两份状态回放。每个受测端点分别翻转一处零和一处一并更新帧校验。只记录已定义的观察位置，不计整片、电气行为、时序或上板。
