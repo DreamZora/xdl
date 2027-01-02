@@ -107,6 +107,11 @@ def audit():
     for name in ("taps", "enables"):
         if name in merged.split(","):
             claims[name] = site_additions(name, packages["combined"])
+    for name in ("leaves","fx"):
+        if name in merged.split(","):
+            claims[name] = switches(name, packages["combined"])
+    if "unused" in merged.split(","):
+        claims["unused"], report["unused_checks"] = pads(packages["combined"])
     claim(claims.items())
     report["groups"] = {k:dict(bits=len(g),ones=sum(g.values())) for k,g in claims.items()}
     selected = {k:{k:g} for k,g in raw.items()}
@@ -184,6 +189,55 @@ def site_additions(label, package):
             actual[item["name"]] = dict(selected)
     check({k:dict(row) for k,row in rows.items()} == actual, "missing or changed site control")
     return values
+
+
+def switches(label, package):
+    rows = json.loads(Path("/"+label+".json").read_bytes())
+    expected = {name:dict(entries) for name,entries in rows.items()}
+    check(all(len(entries) == len(expected[name]) for name,entries in rows.items()), "duplicate switch bit")
+    values = {}
+    for settings in expected.values():
+        for p,v in settings.items():
+            check(values.setdefault(p,v) == v, "opposed switch groups")
+    if label == "leaves":
+        check(len(rows) == 20 and len(values) == 26 and sum(values.values()) == 5, "leaf count")
+        clock = {s:v for s,v in expected.items() if not s.startswith("reset")}
+        check(len(clock) == 6 and all(len(v) == 4 and clock[s[:-1]+"0"] == clock[s[:-1]+"3"]
+                                      for s,v in clock.items()), "rail choices")
+    else:
+        check(len(rows) == len(values) == 3, "fx count")
+    actual = {}
+    for item in package["sites"] + package["switches"]:
+        selected = [(w["bit"],w["value"]) for w in item.get("writes",[]) if w["bit"] in values]
+        if selected:
+            check("from" in item and len(dict(selected)) == len(selected), "not a distinct switch")
+            check(item["name"] not in actual, "duplicate switch")
+            actual[item["name"]] = dict(selected)
+    check(actual == expected, "switched declaration")
+    return values
+
+
+def pads(package):
+    fields = json.loads(Path("/unused.json").read_bytes())
+    check(fields["pins"] == dict(clk="34", key_n="50", led="23"), "pad experiment")
+    led, = [s for s in package["sites"] if s["name"] == "led"]
+    anchor = dict(site="led", **led["writes"][0])
+    points = fields["none"] + fields["keeper"]
+    check(len(fields["none"]) == 63 and len(points) == len(set(points)) == 126, "policy axes")
+    expected = [dict(resource="idle_pad_set",bit=p,value=False) for p in points]
+    def verify(groups):
+        check(len(groups) == 1 and groups[0]["name"] == "unused_pullup", "not a pull-up")
+        check(groups[0]["triggers"] == ["led"], "wrong unused-pad trigger")
+        check(groups[0]["members"] == [anchor,*expected], "unused-pad members")
+    groups = package["groups"]
+    verify(groups)
+    rejected = [reject("not a pull-up", verify, []),
+                reject("wrong unused-pad trigger", verify, [dict(groups[0],triggers=["clk"])]),
+                reject("unused-pad members", verify, [dict(groups[0],members=[anchor,*expected[1:]])])]
+    verify(groups)
+    old = {w["bit"] for s in package["sites"]+package["switches"] for w in s.get("writes",())}
+    check(old.isdisjoint(points), "unused control overlaps")
+    return dict.fromkeys(points,0), rejected
 
 
 if __name__ == "__main__":
