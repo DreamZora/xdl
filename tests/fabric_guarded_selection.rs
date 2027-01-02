@@ -12,10 +12,11 @@ const PART: &str = include_str!("../experiments/stage187/logic/scarce/feedback/d
 const PINS: &str = include_str!("../experiments/stage187/logic/scarce/feedback/pins.json");
 const SOURCE: &str = include_str!("../experiments/stage197/tdcarry/divider.xum");
 
-fn deliver(part: &Description, source: &str) -> Result<Delivery, String> {
+fn deliver(part: &Description, source: &str, key: u32) -> Result<Delivery, String> {
     let board: Value = serde_json::from_str(PINS).unwrap();
     let pins: PinMap = serde_json::from_value(board["pins"].clone()).unwrap();
-    let design = xumi::compile("divider.xum", source, &Default::default()).unwrap();
+    let design =
+        xumi::compile("divider.xum", source, &[("KEY".into(), key.into())].into()).unwrap();
     Synthesis {
         design: &design,
         timing: &Default::default(),
@@ -33,7 +34,7 @@ fn connections(part: &Description, delivery: &Delivery) -> BTreeMap<String, Stri
         .collect();
     assert_eq!(sites.len(), 79);
     assert!(delivery.layout.routes.values().all(Vec::is_empty));
-    assert_eq!(delivery.image, [8, 0]);
+
     let mut sources = BTreeMap::new();
     for (site, cell) in &sites {
         for (pin, net) in &cell.outputs {
@@ -70,25 +71,37 @@ fn connections(part: &Description, delivery: &Delivery) -> BTreeMap<String, Stri
 #[test]
 fn a_word_clear_uses_only_the_ten_required_masks() {
     let part = compile(PART).unwrap();
-    let old = deliver(&part, SOURCE).unwrap();
+    let old = deliver(&part, SOURCE, 3).unwrap();
+    assert_eq!(old.image, [8, 0]);
     let expected = connections(&part, &old);
     let whole = SOURCE.replace(
         "let keep: uint[23] = tick ? 2_388_607 : 8_388_607\n        next count = increment & keep",
         "next count = tick ? 0 : increment",
     );
     assert_ne!(whole, SOURCE);
-    let result = deliver(&part, &whole).unwrap();
-    assert!(result.mapping.contains("guarded"), "{}", result.mapping);
-    assert_eq!(connections(&part, &result), expected);
+    for key in [3, 0, 1, 2] {
+        let result = deliver(&part, &whole, key).unwrap();
+        let label = if key == 3 {
+            "guarded-"
+        } else {
+            "guarded-access-"
+        };
+        assert!(
+            result.mapping.contains(label),
+            "KEY={key}: {}",
+            result.mapping
+        );
+        assert_eq!(result.image, (1u16 << key).to_le_bytes());
+        assert_eq!(connections(&part, &result), expected, "KEY={key}");
+    }
     for wrong in [
         whole.replace("count +% 1", "count +% 2"),
         whole.replace("bit_at(count, 22)", "bit_at(count, 21)"),
     ] {
         assert_ne!(wrong, whole);
-        assert!(deliver(&part, &wrong).is_err());
+        assert!(deliver(&part, &wrong, 3).is_err());
     }
-    assert_eq!(
-        connections(&part, &deliver(&part, &whole).unwrap()),
-        expected
-    );
+    let restored = deliver(&part, &whole, 3).unwrap();
+    assert_eq!(restored.image, old.image);
+    assert_eq!(connections(&part, &restored), expected);
 }
