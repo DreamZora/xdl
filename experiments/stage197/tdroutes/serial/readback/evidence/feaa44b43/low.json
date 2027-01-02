@@ -1,0 +1,28 @@
+{
+  "written": 12742,
+  "ones": 3377,
+  "switches": 1067,
+  "receivers": 461,
+  "nets": 109,
+  "borrowed": 38,
+  "functions": 88,
+  "registers": 73,
+  "data_inputs": {
+    "F": 60,
+    "MI": 6,
+    "FX": 6
+  },
+  "auxiliary_luts": 1,
+  "auxiliary_hops": [
+    2
+  ],
+  "missing_mi": 0,
+  "changes": 16,
+  "first": {
+    "tick": 109757,
+    "phase": 16,
+    "expected": 1,
+    "actual": 0
+  },
+  "outside_ones": 39
+}
