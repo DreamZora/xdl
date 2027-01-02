@@ -74,7 +74,8 @@ def audit():
     rows = locate("x3y2z1")
     scope = positions(graph["sites"] + graph["switches"]) | set(rows)
     scope.update(w["bit"] for group in graph["groups"] for w in group["members"])
-    check(len(scope) == 4400, "scope")
+    complete = sys.argv[2] == "connected-16"
+    check(len(scope) == (4405 if complete else 4400), "scope")
     fields = reset_fields(graph, Path("/out/inputs/base.pnl").read_text())
     base = Path("/base.bit").read_bytes()
     origin = projection(base)
@@ -88,7 +89,10 @@ def audit():
 
     report = {}
     for name, (key, init, track, count) in CASES.items():
-        vendor = Path("/out/loaded", name)
+        vendor = Path("/loaded", name)
+        for ext in (".pnl", ".adc"):
+            check(Path("/reference", name+ext).read_bytes() == Path("/out/inputs", name+ext).read_bytes(),
+                  "changed TD inputs")
         check(json.loads((vendor/"sample.json").read_bytes())["steps"][0]["exit_code"] == 0 and
               all(word not in (vendor/"td.log").read_text(errors="replace").lower()
                   for word in ("error:", "warning:")), "TD status")
@@ -109,7 +113,7 @@ def audit():
         if name == "base":
             missing = target & ~value
             first = target
-            check(missing.bit_count() == 5, "baseline omissions")
+            check(missing.bit_count() == (0 if complete else 5), "baseline omissions")
 
         delta = bitmap([p for i, (p, _) in enumerate(fields) if init >> i & 1])
         if key == 2:
