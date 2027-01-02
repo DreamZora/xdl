@@ -1,6 +1,7 @@
 //! A fixed record envelope with independent data-plane and wire checks.
 //! Address intervals suppress only the inner code, not the data or its slot.
 use super::{Bank, Endian};
+use crate::fabric::encode::Crc;
 use serde::{Deserialize, Serialize};
 
 #[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
@@ -51,22 +52,6 @@ impl Plane {
         crc
     }
 }
-
-static MODBUS: [u16; 256] = {
-    let mut table = [0; 256];
-    let mut i = 0;
-    while i < table.len() {
-        let mut value = i as u16;
-        let mut n = 0;
-        while n < 8 {
-            value = (value >> 1) ^ (0xa001 & 0u16.wrapping_sub(value & 1));
-            n += 1;
-        }
-        table[i] = value;
-        i += 1;
-    }
-    table
-};
 
 impl RecordChecks {
     pub(super) fn geometry(&self, bank: &Bank) -> Result<(usize, usize), String> {
@@ -126,11 +111,9 @@ impl RecordChecks {
         }
         bytes.resize(bytes.len() + self.gap_bytes, 0);
         if self.crc16_modbus {
-            let mut crc = u16::MAX;
-            for &byte in &bytes[start..] {
-                crc = (crc >> 8) ^ MODBUS[(crc as u8 ^ byte) as usize];
-            }
-            bytes.extend_from_slice(&crc.to_le_bytes());
+            let crc = Crc::Modbus;
+            let value = crc.update(crc.initial(), &bytes[start..]);
+            bytes.extend_from_slice(&crc.check_bytes(value));
         }
     }
 }
