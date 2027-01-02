@@ -91,10 +91,7 @@ impl Device {
         let mut blocks = Vec::new();
         let mut rows = Vec::new();
         let mut writes = 0;
-        // Retained blocks compete with millions of small row allocations.
-        // Release them in smaller units so heap pages can serve new rows.
-        const BLOCK: usize = 64 * 1024;
-        let (device, id) = Self::stream::<BLOCK>(metadata, path, |device, bytes, eof| {
+        let (device, id) = Self::stream(metadata, path, |device, bytes, eof| {
             rows.resize(device.wires as usize, 0);
             let used = Self::switch_sizes(bytes, &mut rows, &mut writes);
             if used != 0 || eof {
@@ -118,9 +115,7 @@ impl Device {
         path: &Path,
     ) -> Result<(Self, usize, String), String> {
         let mut cursor = Cursor::default();
-        // Counting reuses one buffer; favour fewer reads.
-        const BLOCK: usize = 4 * 1024 * 1024;
-        let (device, id) = Self::stream::<BLOCK>(metadata, path, |device, bytes, eof| {
+        let (device, id) = Self::stream(metadata, path, |device, bytes, eof| {
             let used = device.scan(bytes, eof, &mut cursor, |_, _| {}, |_| {})?;
             bytes.drain(..used);
             Ok(())
@@ -130,11 +125,12 @@ impl Device {
 
     // Read errors precede metadata errors, then integrity, sites and records.
     // Defer reporting until EOF, hashing even the suffix after a bad record.
-    fn stream<const BLOCK: usize>(
+    fn stream(
         metadata: Vec<u8>,
         path: &Path,
         mut consume: impl FnMut(&Self, &mut Vec<u8>, bool) -> Result<(), String>,
     ) -> Result<(Self, String), String> {
+        const BLOCK: usize = 4 * 1024 * 1024;
         let io_error = |e: std::io::Error| format!("{}: {e}", path.display());
         let mut file = std::fs::File::open(path).map_err(io_error)?;
         let device = match Self::parse(&metadata) {
