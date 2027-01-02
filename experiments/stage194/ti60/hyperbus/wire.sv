@@ -39,7 +39,7 @@ module tb;
         begin
             #5 clk = 1;
             #2 check_outputs(0, 0, 0, 0);
-            if (done !== 0 || error !== 0) $fatal(1, "idle response");
+            if (ready !== 0 || done !== 0 || error !== 0) $fatal(1, "idle response");
             #3 clk = 0;
         end
     endtask
@@ -113,15 +113,46 @@ module tb;
         end
     endtask
 
+    task automatic boot(input [1:0] indication);
+        integer n, octet;
+        reg [63:0] cr1;
+        begin
+            // Readiness cannot substitute for the memory recovery interval.
+            rst = 1;
+            valid = 1;
+            repeat (21) idle_cycle();
+            rst = 0;
+            repeat (15000) idle_cycle();
+            cr1 = 64'h600001000001ff81;
+            for (n = 1; n <= 22; n = n + 1) begin
+                #5 clk = 1;
+                #1;
+                if (n == 1) mem_strobe = indication;
+                if (n == 13) mem_strobe = 2'b00;
+                if (n == 17) mem_strobe = 2'bzz;
+                #1;
+                check_outputs(n <= 16 && n % 4 >= 2, n <= 17, n <= 16, 0);
+                if (n <= 16) begin
+                    octet = (n-1)/2;
+                    if (dq !== {8'h00, cr1[63-8*octet -: 8]})
+                        $fatal(1, "CR1 byte %0d: got %h", octet+1, dq);
+                end
+                if (done !== 0 || error !== 0 || ready !== (n == 22))
+                    $fatal(1, "startup handshake: n=%0d", n);
+                #3 clk = 0;
+            end
+            valid = 0;
+        end
+    endtask
+
     initial begin
-        repeat (21) idle_cycle();
-        rst = 0;
-        repeat (15001) idle_cycle();
+        boot(2'b11);
+        boot(2'b00);
         transfer(1, 32'hdeadbeef, 4'hf);
         transfer(0, 32'hdeadbeef, 4'h0);
         transfer(1, 32'h5ac38124, 4'h9);
         transfer(0, 32'h5aadbe24, 4'h0);
-        $display("PASS hyperbus x16 4 transfers");
+        $display("PASS hyperbus differential + 4 transfers");
         $finish;
     end
 endmodule
