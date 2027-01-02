@@ -202,5 +202,73 @@ def train():
     print(json.dumps(fields))
 
 
+def faults(native, sample, field_rows, other_rows, source_pnl):
+    swapped = field_rows.copy()
+    swapped[0], swapped[1] = swapped[1], swapped[0]
+    wrong = bytearray(sample)
+    wrong[-6] ^= 1
+    driver, = re.findall(r"\.slice\[2\]\.(fx?\[1\]),", source_pnl)
+    check(driver == "fx[1]", "control outlet")
+    rejected = [
+        reject("truth mismatch", recover, native, swapped, 0x0962),
+        reject("row coverage", recover, native, field_rows[:-1], 0x0962),
+        reject("truth mismatch", recover, native, field_rows, 0xF69D),
+        reject("truth mismatch", recover, native, other_rows, 0x0962),
+        reject("output lane", output, driver.replace("fx", "f"), "G", 1),
+        reject("CRC 1258", projection.frames, wrong),
+    ]
+    output(driver, "G", 1)
+    recover(projection.frames(sample), field_rows, 0x0962)
+    return rejected
+
+
+def verify():
+    fields = json.loads(Path("/fields.json").read_text())
+    shifts = json.loads(Path("/shift.json").read_text())
+    expected = dict(first=0x0962, inverse=0xF69D, other=0xA6C5)
+    reports = {}
+    rejected = []
+    for tile in TEST:
+        for field in FIELDS:
+            name = role(*field)
+            print("checking", tile, name, file=sys.stderr, flush=True)
+            images, sdf = group(tile, field, expected)
+            rows = [p + shifts[tile] for p in fields[name]]
+            actual = changed(images["inverse"], images["first"])
+            check(actual == set(rows), "position")
+            changes = {}
+            for case, value in expected.items():
+                root = Path("/native")/tile/name/case/"delivery"
+                raw = (root/"image.bit").read_bytes()
+                _, timing = projection.circuit(root, value)
+                check(timing["coverage"]["missing_paths"] == 4, "no measured timing")
+                native = projection.frames(raw)
+                if case == "first":
+                    base = native
+                # Compare both sides against the separate logical expectation.
+                recover(native, rows, value)
+                recover(images[case], rows, value)
+                check(sum(int.from_bytes(b, "big").bit_count() for b in native) == value.bit_count(),
+                      "unexpected configuration outside table")
+                diff = delta(native, base)
+                check(diff == delta(images[case], images["first"]), "additional frame differences")
+                bits = sum(item.bit_count() for item in diff.values())
+                check(bits == (value ^ expected["first"]).bit_count(), "bit count")
+                changes[case] = bits
+                if tile == TEST[0] and name == "z2_G1" and case == "first":
+                    path = Path("/test")/tile/name/case/"td/design.pnl"
+                    other = [v + shifts[tile] for v in fields["z2_F1"]]
+                    rejected = faults(native, raw, rows, other, path.read_text())
+            reports[tile+"_"+name] = dict(changes=changes, frames=len({a//3904 for a in rows}),
+                                          interconnect=sdf[0], iopath=sdf[1])
+    check(len(rejected) == 6 and len(reports) == 20, "complete controls")
+    return dict(revision=projection.REVISION, initial_controls=60, fields=len(fields),
+                native_images=60, validation_controls=60, observed_sites=reports,
+                rejected=rejected, restored=True)
+
+
 if __name__ == "__main__":
-    train()
+    if sys.argv[1] == "train":
+        train()
+    elif sys.argv[1] == "verify":
+        print(json.dumps(verify(), indent=2))
