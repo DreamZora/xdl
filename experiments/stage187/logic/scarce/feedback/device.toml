@@ -1,0 +1,140 @@
+# Synthetic single-domain fabric. All connections are direct; only one
+# four-input comparison can change its function without rewiring.
+schema = 2
+part = "feedback"
+package = "p26"
+revision = "1"
+requires = ["logic","fixed","register","adder"]
+bits = 16
+recipe = {order="lsb",crc="ccitt_false",frames=[{source=[0,2]}]}
+wires = [
+    "clk","key_n","led","stage","release","zero","lit","lit_next","pad_next","nibble",
+    "ten","middle","bottom","eighteen","upper","terminal","q0","q1","q2","q3",
+    "q4","q5","q6","q7","q8","q9","q10","q11","q12","q13",
+    "q14","q15","q16","q17","q18","q19","q20","q21","q22","d0",
+    "d1","d2","d3","d4","d5","d6","d7","d8","d9","d10",
+    "d11","d12","d13","d14","d15","d16","d17","d18","d19","d20",
+    "d21","d22","s7","s8","s10","s11","s15","s16","s17","s19",
+    "s20","s22","carry1","carry2","carry3","carry4","carry5"
+]
+resources = [
+    "pad",
+    "clk","key_n","led","stage","release","zero","lit","lit_next","pad_next","nibble",
+    "ten","middle","bottom","eighteen","upper","terminal","q0","q1","q2","q3",
+    "q4","q5","q6","q7","q8","q9","q10","q11","q12","q13",
+    "q14","q15","q16","q17","q18","q19","q20","q21","q22","reg0",
+    "reg1","reg2","reg3","reg4","reg5","reg6","reg7","reg8","reg9","reg10",
+    "reg11","reg12","reg13","reg14","reg15","reg16","reg17","reg18","reg19","reg20",
+    "reg21","reg22","clear7","clear8","clear10","clear11","clear15","clear16","clear17","clear19",
+    "clear20","clear22","add0","add1","add2","add3","add4","add5"
+]
+
+sites = [
+    {name="clk",mode="ref",x=0,y=0,resources=["clk"],pad="clk",pins={p="clk"}},
+    {name="key_n",mode="get",x=0,y=1,resources=["key_n"],pad="key_n",pins={p="key_n"}},
+    {name="led",mode="put",x=6,y=23,resources=["led"],pad="led",pins={p="led"}},
+    {name="q0",mode="put",x=6,y=0,resources=["q0"],pad="q0",pins={p="q0"}},
+    {name="q1",mode="put",x=6,y=1,resources=["q1"],pad="q1",pins={p="q1"}},
+    {name="q2",mode="put",x=6,y=2,resources=["q2"],pad="q2",pins={p="q2"}},
+    {name="q3",mode="put",x=6,y=3,resources=["q3"],pad="q3",pins={p="q3"}},
+    {name="q4",mode="put",x=6,y=4,resources=["q4"],pad="q4",pins={p="q4"}},
+    {name="q5",mode="put",x=6,y=5,resources=["q5"],pad="q5",pins={p="q5"}},
+    {name="q6",mode="put",x=6,y=6,resources=["q6"],pad="q6",pins={p="q6"}},
+    {name="q7",mode="put",x=6,y=7,resources=["q7"],pad="q7",pins={p="q7"}},
+    {name="q8",mode="put",x=6,y=8,resources=["q8"],pad="q8",pins={p="q8"}},
+    {name="q9",mode="put",x=6,y=9,resources=["q9"],pad="q9",pins={p="q9"}},
+    {name="q10",mode="put",x=6,y=10,resources=["q10"],pad="q10",pins={p="q10"}},
+    {name="q11",mode="put",x=6,y=11,resources=["q11"],pad="q11",pins={p="q11"}},
+    {name="q12",mode="put",x=6,y=12,resources=["q12"],pad="q12",pins={p="q12"}},
+    {name="q13",mode="put",x=6,y=13,resources=["q13"],pad="q13",pins={p="q13"}},
+    {name="q14",mode="put",x=6,y=14,resources=["q14"],pad="q14",pins={p="q14"}},
+    {name="q15",mode="put",x=6,y=15,resources=["q15"],pad="q15",pins={p="q15"}},
+    {name="q16",mode="put",x=6,y=16,resources=["q16"],pad="q16",pins={p="q16"}},
+    {name="q17",mode="put",x=6,y=17,resources=["q17"],pad="q17",pins={p="q17"}},
+    {name="q18",mode="put",x=6,y=18,resources=["q18"],pad="q18",pins={p="q18"}},
+    {name="q19",mode="put",x=6,y=19,resources=["q19"],pad="q19",pins={p="q19"}},
+    {name="q20",mode="put",x=6,y=20,resources=["q20"],pad="q20",pins={p="q20"}},
+    {name="q21",mode="put",x=6,y=21,resources=["q21"],pad="q21",pins={p="q21"}},
+    {name="q22",mode="put",x=6,y=22,resources=["q22"],pad="q22",pins={p="q22"}},
+
+    {name="zero",mode="gnd",x=0,y=2,resources=["zero"],pins={p="zero"}},
+    {name="stage",mode="sync",x=0,y=3,resources=["stage"],pins={clk="clk",rst="key_n",d="zero",q="stage"}},
+    {name="release",mode="sync",x=0,y=4,resources=["release"],pins={clk="clk",rst="key_n",d="stage",q="release"}},
+    {name="reg0",mode="data",x=5,y=0,resources=["reg0"],pins={clk="clk",rst="release",d="d0",q="q0"}},
+    {name="reg1",mode="data",x=5,y=1,resources=["reg1"],pins={clk="clk",rst="release",d="d1",q="q1"}},
+    {name="reg2",mode="data",x=5,y=2,resources=["reg2"],pins={clk="clk",rst="release",d="d2",q="q2"}},
+    {name="reg3",mode="data",x=5,y=3,resources=["reg3"],pins={clk="clk",rst="release",d="d3",q="q3"}},
+    {name="reg4",mode="data",x=5,y=4,resources=["reg4"],pins={clk="clk",rst="release",d="d4",q="q4"}},
+    {name="reg5",mode="data",x=5,y=5,resources=["reg5"],pins={clk="clk",rst="release",d="d5",q="q5"}},
+    {name="reg6",mode="data",x=5,y=6,resources=["reg6"],pins={clk="clk",rst="release",d="d6",q="q6"}},
+    {name="reg7",mode="data",x=5,y=7,resources=["reg7"],pins={clk="clk",rst="release",d="d7",q="q7"}},
+    {name="reg8",mode="data",x=5,y=8,resources=["reg8"],pins={clk="clk",rst="release",d="d8",q="q8"}},
+    {name="reg9",mode="data",x=5,y=9,resources=["reg9"],pins={clk="clk",rst="release",d="d9",q="q9"}},
+    {name="reg10",mode="data",x=5,y=10,resources=["reg10"],pins={clk="clk",rst="release",d="d10",q="q10"}},
+    {name="reg11",mode="data",x=5,y=11,resources=["reg11"],pins={clk="clk",rst="release",d="d11",q="q11"}},
+    {name="reg12",mode="data",x=5,y=12,resources=["reg12"],pins={clk="clk",rst="release",d="d12",q="q12"}},
+    {name="reg13",mode="data",x=5,y=13,resources=["reg13"],pins={clk="clk",rst="release",d="d13",q="q13"}},
+    {name="reg14",mode="data",x=5,y=14,resources=["reg14"],pins={clk="clk",rst="release",d="d14",q="q14"}},
+    {name="reg15",mode="data",x=5,y=15,resources=["reg15"],pins={clk="clk",rst="release",d="d15",q="q15"}},
+    {name="reg16",mode="data",x=5,y=16,resources=["reg16"],pins={clk="clk",rst="release",d="d16",q="q16"}},
+    {name="reg17",mode="data",x=5,y=17,resources=["reg17"],pins={clk="clk",rst="release",d="d17",q="q17"}},
+    {name="reg18",mode="data",x=5,y=18,resources=["reg18"],pins={clk="clk",rst="release",d="d18",q="q18"}},
+    {name="reg19",mode="data",x=5,y=19,resources=["reg19"],pins={clk="clk",rst="release",d="d19",q="q19"}},
+    {name="reg20",mode="data",x=5,y=20,resources=["reg20"],pins={clk="clk",rst="release",d="d20",q="q20"}},
+    {name="reg21",mode="data",x=5,y=21,resources=["reg21"],pins={clk="clk",rst="release",d="d21",q="q21"}},
+    {name="reg22",mode="data",x=5,y=22,resources=["reg22"],pins={clk="clk",rst="release",d="d22",q="q22"}},
+
+    {name="add0",mode="start",x=3,y=0,resources=["add0"],pins={a0="q0",a1="q1",a2="q2",s0="d0",s1="d1",s2="d2",co="carry1"}},
+    {name="add1",mode="chain",x=3,y=1,resources=["add1"],pins={a0="q3",a1="q4",a2="q5",a3="q6",s0="d3",s1="d4",s2="d5",s3="d6",ci="carry1",co="carry2"}},
+    {name="add2",mode="chain",x=3,y=2,resources=["add2"],pins={a0="q7",a1="q8",a2="q9",a3="q10",s0="s7",s1="s8",s2="d9",s3="s10",ci="carry2",co="carry3"}},
+    {name="add3",mode="chain",x=3,y=3,resources=["add3"],pins={a0="q11",a1="q12",a2="q13",a3="q14",s0="s11",s1="d12",s2="d13",s3="d14",ci="carry3",co="carry4"}},
+    {name="add4",mode="chain",x=3,y=4,resources=["add4"],pins={a0="q15",a1="q16",a2="q17",a3="q18",s0="s15",s1="s16",s2="s17",s3="d18",ci="carry4",co="carry5"}},
+    {name="add5",mode="end",x=3,y=5,resources=["add5"],pins={a0="q19",a1="q20",a2="q21",a3="q22",s0="s19",s1="s20",s2="d21",s3="s22",ci="carry5"}},
+
+    {name="nibble",mode="all4",x=1,y=0,resources=["nibble"],pins={a="q2",b="q3",c="q4",d="q5",p="nibble"}},
+    {name="ten",mode="lookup",base=0,x=1,y=1,resources=["ten"],pins={a="q10",b="q11",c="q12",d="q13",p="ten"}},
+    {name="middle",mode="five",x=2,y=1,resources=["middle"],pins={a="q6",b="q7",c="q8",d="q9",e="ten",p="middle"}},
+    {name="eighteen",mode="six",x=1,y=2,resources=["eighteen"],pins={a="q18",b="q19",c="q20",d="q21",p="eighteen"}},
+    {name="upper",mode="fourteen",x=2,y=2,resources=["upper"],pins={a="q14",b="q15",c="q16",d="q17",e="eighteen",p="upper"}},
+    {name="bottom",mode="all5",x=2,y=0,resources=["bottom"],pins={a="q0",b="q1",c="q22",d="nibble",e="middle",p="bottom"}},
+    {name="terminal",mode="both",x=3,y=0,resources=["terminal"],pins={c="bottom",d="upper",p="terminal"}},
+    {name="clear7",mode="mask",x=4,y=7,resources=["clear7"],pins={a="s7",b="terminal",p="d7"}},
+    {name="clear8",mode="mask",x=4,y=8,resources=["clear8"],pins={a="s8",b="terminal",p="d8"}},
+    {name="clear10",mode="mask",x=4,y=10,resources=["clear10"],pins={a="s10",b="terminal",p="d10"}},
+    {name="clear11",mode="mask",x=4,y=11,resources=["clear11"],pins={a="s11",b="terminal",p="d11"}},
+    {name="clear15",mode="mask",x=4,y=15,resources=["clear15"],pins={a="s15",b="terminal",p="d15"}},
+    {name="clear16",mode="mask",x=4,y=16,resources=["clear16"],pins={a="s16",b="terminal",p="d16"}},
+    {name="clear17",mode="mask",x=4,y=17,resources=["clear17"],pins={a="s17",b="terminal",p="d17"}},
+    {name="clear19",mode="mask",x=4,y=19,resources=["clear19"],pins={a="s19",b="terminal",p="d19"}},
+    {name="clear20",mode="mask",x=4,y=20,resources=["clear20"],pins={a="s20",b="terminal",p="d20"}},
+    {name="clear22",mode="mask",x=4,y=22,resources=["clear22"],pins={a="s22",b="terminal",p="d22"}},
+
+    {name="toggle",mode="xor",x=4,y=23,resources=["lit_next"],pins={a="lit",b="terminal",p="lit_next"}},
+    {name="invert",mode="not",x=4,y=24,resources=["pad_next"],pins={a="lit",p="pad_next"}},
+    {name="lit",mode="data",x=5,y=23,resources=["lit"],pins={clk="clk",rst="release",d="lit_next",q="lit"}},
+    {name="pad",mode="enabled",x=5,y=24,resources=["pad"],pins={clk="clk",rst="release",en="terminal",d="pad_next",q="led"}},
+]
+
+[modes]
+get = {role="input",output="p"}
+put = {role="output",input="p"}
+lookup = {role="logic",inputs=["a","b","c","d"],output="p",nodes=[{name="match",op="table",address=["a","b","c","d"],start=0}],result="match"}
+all4 = {role="fixed",inputs=["a","b","c","d"],output="p",truth="0000000000000001"}
+five = {role="fixed",inputs=["a","b","c","d","e"],output="p",truth="00000000000000000000010000000000"}
+six = {role="fixed",inputs=["a","b","c","d"],output="p",truth="0000001000000000"}
+fourteen = {role="fixed",inputs=["a","b","c","d","e"],output="p",truth="00000000000000000000000000000010"}
+all5 = {role="fixed",inputs=["a","b","c","d","e"],output="p",truth="00000000000000000000000000000001"}
+both = {role="fixed",inputs=["c","d"],output="p",truth="0001"}
+mask = {role="fixed",inputs=["a","b"],output="p",truth="0100"}
+xor = {role="fixed",inputs=["a","b"],output="p",truth="0110"}
+not = {role="fixed",inputs=["a"],output="p",truth="10"}
+gnd = {role="fixed",inputs=[],output="p",truth="0"}
+
+start = {role="adder",a=["a0","a1","a2"],sum=["s0","s1","s2"],initial=true,carry_out="co"}
+chain = {role="adder",a=["a0","a1","a2","a3"],sum=["s0","s1","s2","s3"],carry_in="ci",carry_out="co"}
+end = {role="adder",a=["a0","a1","a2","a3"],sum=["s0","s1","s2","s3"],carry_in="ci"}
+
+ref = {role="clock",output="p"}
+sync = {role="register",clock="clk",input="d",output="q",edge="rising",async_reset={pin="rst",active_high=false,value=true}}
+data = {role="register",clock="clk",input="d",output="q",edge="rising",async_reset={pin="rst",active_high=true,value=false}}
+enabled = {role="register",clock="clk",input="d",output="q",edge="rising",async_reset={pin="rst",active_high=true,value=false},enable={pin="en",active_high=true},priority="reset"}
