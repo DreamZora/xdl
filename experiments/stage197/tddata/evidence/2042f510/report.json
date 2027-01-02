@@ -1,0 +1,243 @@
+{
+  "controls": [
+    {
+      "name": "yadan_blink/default-1",
+      "placement": {
+        "mslices": 10,
+        "lslices": 10
+      },
+      "modes": {
+        "LOGIC": {
+          "compared": 7
+        },
+        "no_mode": {
+          "undeclared": 3
+        }
+      },
+      "compared": 7,
+      "first_bad": null,
+      "former_mismatch": 3
+    },
+    {
+      "name": "yadan_monitor/default-1",
+      "placement": {
+        "mslices": 27,
+        "lslices": 27
+      },
+      "modes": {
+        "no_mode": {
+          "undeclared": 2
+        },
+        "LOGIC": {
+          "compared": 20
+        },
+        "RIPPLE": {
+          "undeclared": 5
+        }
+      },
+      "compared": 20,
+      "first_bad": null,
+      "explicit_zero": 1
+    },
+    {
+      "name": "hand_blink/default-1",
+      "placement": {
+        "mslices": 11,
+        "lslices": 10
+      },
+      "modes": {
+        "LOGIC": {
+          "compared": 10
+        },
+        "no_mode": {
+          "undeclared": 1
+        }
+      },
+      "compared": 10,
+      "first_bad": null,
+      "former_mismatch": 6
+    },
+    {
+      "name": "hand_blink/default-7",
+      "placement": {
+        "mslices": 10,
+        "lslices": 10
+      },
+      "modes": {
+        "LOGIC": {
+          "compared": 9
+        },
+        "no_mode": {
+          "undeclared": 1
+        }
+      },
+      "compared": 9,
+      "first_bad": null,
+      "former_mismatch": 6
+    },
+    {
+      "name": "hand_blink/default-41",
+      "placement": {
+        "mslices": 11,
+        "lslices": 10
+      },
+      "modes": {
+        "LOGIC": {
+          "compared": 10
+        },
+        "no_mode": {
+          "undeclared": 1
+        }
+      },
+      "compared": 10,
+      "first_bad": null,
+      "former_mismatch": 6
+    },
+    {
+      "name": "yadan_blink/default-7",
+      "placement": {
+        "mslices": 11,
+        "lslices": 10
+      },
+      "modes": {
+        "LOGIC": {
+          "compared": 9
+        },
+        "no_mode": {
+          "undeclared": 2
+        }
+      },
+      "compared": 9,
+      "first_bad": null,
+      "former_mismatch": 5
+    },
+    {
+      "name": "yadan_blink/default-41",
+      "placement": {
+        "mslices": 10,
+        "lslices": 11
+      },
+      "modes": {
+        "LOGIC": {
+          "compared": 8
+        },
+        "no_mode": {
+          "undeclared": 2
+        }
+      },
+      "compared": 8,
+      "first_bad": null,
+      "former_mismatch": 4
+    },
+    {
+      "name": "yadan_monitor/default-7",
+      "placement": {
+        "mslices": 27,
+        "lslices": 27
+      },
+      "modes": {
+        "LOGIC": {
+          "compared": 20
+        },
+        "no_mode": {
+          "undeclared": 2
+        },
+        "RIPPLE": {
+          "undeclared": 5
+        }
+      },
+      "compared": 20,
+      "first_bad": null,
+      "explicit_zero": 1
+    },
+    {
+      "name": "yadan_monitor/default-41",
+      "placement": {
+        "mslices": 26,
+        "lslices": 27
+      },
+      "modes": {
+        "LOGIC": {
+          "compared": 19
+        },
+        "no_mode": {
+          "undeclared": 2
+        },
+        "RIPPLE": {
+          "undeclared": 5
+        }
+      },
+      "compared": 19,
+      "first_bad": null,
+      "explicit_zero": 1
+    },
+    {
+      "name": "yadan_monitor/area-1",
+      "placement": {
+        "mslices": 27,
+        "lslices": 27
+      },
+      "modes": {
+        "LOGIC": {
+          "compared": 21
+        },
+        "no_mode": {
+          "undeclared": 1
+        },
+        "RIPPLE": {
+          "undeclared": 5
+        }
+      },
+      "compared": 21,
+      "first_bad": null,
+      "explicit_zero": 1
+    },
+    {
+      "name": "yadan_monitor/runtime-1",
+      "placement": {
+        "mslices": 26,
+        "lslices": 27
+      },
+      "modes": {
+        "LOGIC": {
+          "compared": 20
+        },
+        "RIPPLE": {
+          "undeclared": 5
+        },
+        "no_mode": {
+          "undeclared": 1
+        }
+      },
+      "compared": 20,
+      "first_bad": null,
+      "explicit_zero": 1
+    },
+    {
+      "name": "yadan_monitor/timing-1",
+      "placement": {
+        "mslices": 28,
+        "lslices": 27
+      },
+      "modes": {
+        "LOGIC": {
+          "compared": 26
+        },
+        "no_mode": {
+          "undeclared": 2
+        }
+      },
+      "compared": 26,
+      "first_bad": null,
+      "explicit_zero": 4
+    }
+  ],
+  "rejected": [
+    "equation",
+    "instance count",
+    "duplicate site",
+    "contents",
+    "contents"
+  ],
+  "passed": true
+}
