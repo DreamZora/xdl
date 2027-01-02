@@ -21,7 +21,7 @@ from experiments.stage187.gm.counter import positions
 from experiments.stage197.quality.__main__ import COUNTER_ROLES, NATIVE, native_report, negative
 from experiments.stage197.quality.replay import decode
 
-BASE = "310d2fcd09410567744f498b88a94664b4b589ae3097e64ff8c8633655b825d1"
+BASE = "1174888b41472acfd27d274a590cb341ec9f2d2e413d65a69aaf3c0739890657"
 # Device identities recorded in run 53227151553, not the previous P1 package.
 METADATA = {"B": "372c1169117a01b5c37754a7eb33778a630dd40550ab102ba43433cd6f1c1738",
             "P": "9f07fe60af44f43663fcf66a9796486a3459b61b177eeffac8eec95f51ed27ee"}
