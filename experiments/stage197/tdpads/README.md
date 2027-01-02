@@ -45,3 +45,13 @@ taskset -c 3 python3 -B -m experiments.stage197.tdpads.generate --training "$PRI
 "${pads[@]}" combinations --adc "$ADC" --out "$PRIVATE/references"
 "${encode[@]}" --inputs "$PRIVATE/references/samples" --out "$PRIVATE/joint"
 ```
+
+PRIOR 指向原 936 位原生结果 `produced`，只在核对时挂载：
+
+```bash
+taskset -c 3 python3 -B -m experiments.stage197.tdpads.compare --stable "$STABLE" \
+    --training "$PRIVATE/training" --prior "$PRIOR" --production "$PRIVATE/production" \
+    --joint "$PRIVATE/joint" --out "$PRIVATE/checked"
+```
+
+`checked/report.json` 分开记录每次绝对位值、完整主帧变化与已核验事件。`production/model/control` 是独立寄存器的原包，`production/model/default` 是在灯工程默认设置下叠加三只焊盘已核实字段的描述。两者均使用 `pins.json`。先查受测程序及实际网表，再看每个故障与撤回。样本主机不加载任何额外编译器；不要公开私有器件描述、原程序输入和传输。
