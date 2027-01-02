@@ -95,3 +95,7 @@
 - [同一编制包的 20 份交付](../experiments/stage194/targets/xc7-transport/evidence/53248184263/pads.json)分别复现十份片内与十份焊球载荷。原稿发送校验为 `98bc2e92`，撤回相同。占用已用焊球、删除一条固定连接、使用另一封装均拒绝。
 - 对焊球十份，先用上游 [bitread](../experiments/stage194/targets/xc7-transport/evidence/53248184263/xray-pads.json) 各读 5,408 帧、546,208 字，再用返回值核对接脚、选源、输出三态使能和 64 行。用合法的其他接法冒充原稿也会被检出。另查[原始传输](../experiments/stage194/targets/xc7-transport/evidence/53248184263/original.tar.xz)中六组填充。
 - 只有焊球设计使用实际外部端点。其余三项仍是片内探针。没有完整外围和时序，未发 START，不可下载。
+
+## 保持编制包不动，限定工程能走的开关
+
+[Actions 53263409507](https://github.com/DreamZora/xumi/actions/runs/53263409507) 的 `11df2ab2` 对同一份四焊球编制包，仅在 `--pins` 文件里禁用 `INT_L_X2Y25.IMUX_L0.EE2END0`，K17 转入 A5，L17 转入 A3。查找表同时重排，INIT 为 `0f0f00000f0f0000`。与先前直接删除开关的对照相比，[全部 2,189,680 字节](../experiments/stage194/targets/xc7-io/evidence/53263409507/original.tar.xz)相同；[独立读回](../experiments/stage194/targets/xc7-io/evidence/53263409507/report.json)同时核对 64 行、实际导通路径和输出。再禁用 K17 的 A5 入口则搜索失败且未交付。撤回后网表、布局和载荷恢复。这一轮是 FDRI 观察窗口，不是全器件布通率。
