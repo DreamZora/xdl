@@ -536,6 +536,18 @@ def replay(kit, audit, report, reader, design, base, device, permutation, prefix
         audit.reject("physical row 4", 1, reader.decode, stale, base["pins"], False)
         broken = without(limited, "INT_L_X2Y25.IMUX_L9.EE2END0")
         report["cut_input"] = deliver("broken-input", {SOURCE: broken}, base, reject=["E_IMPLEMENT"])
+
+        # Preserve both original ordinals. Change only board constraints.
+        blocked = ["INT_L_X2Y25.IMUX_L0.EE2END0"]
+        rerouted = report["rerouted"] = []
+        same = deliver("same-package", packed, dict(base, disabled_switches=blocked), records=rerouted)
+        check("same physical image", same["image.bit"] == swapped["image.bit"], True)
+        check("same physical pins", rerouted[0]["ports"], options[0]["ports"])
+        receipt = json.loads(same["report.json"])
+        check("original graph", receipt["data_sha256"], json.loads(ordinary["report.json"])["data_sha256"])
+        check("disabled switch", receipt["disabled_switches"], blocked)
+        both = dict(base, disabled_switches=blocked + ["INT_L_X2Y25.IMUX_L9.EE2END0"])
+        report["sealed_input"] = deliver("sealed-input", packed, both, reject=["E_IMPLEMENT"])
     restored = deliver("restore", packed, base)
     for key in ("image.bit", "circuit.json", "layout.json"):
         check("recovered "+key, restored[key] == original[key], True)
