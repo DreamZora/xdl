@@ -1,0 +1,44 @@
+{
+  "default": {
+    "cases": {
+      "full_sum": {
+        "image": "77",
+        "vectors": 1024
+      },
+      "wrapped": {
+        "image": "27",
+        "vectors": 1024
+      },
+      "increment": {
+        "image": "7b",
+        "vectors": 32
+      }
+    },
+    "rejected": {
+      "link": "E_IMPLEMENT: no verified implementation: adder-0-compact: no feasible placement and routing for this mapping: disabled_switches: switch \"link\" is unavailable; adder-1-compact: no feasible placement and routing for this mapping: net 5: no path between wire 5 and start_pair.A0 on wire 0",
+      "exit": "E_IMPLEMENT: no verified implementation: adder-0-compact: no feasible placement and routing for this mapping: disabled_switches: switch \"exit\" is unavailable; adder-1-compact: no feasible placement and routing for this mapping: net 5: no path between wire 5 and start_pair.A0 on wire 0",
+      "wrong_initial": "full_sum(0,0): 1 != 0"
+    }
+  },
+  "static-orc": {
+    "cases": {
+      "full_sum": {
+        "image": "77",
+        "vectors": 1024
+      },
+      "wrapped": {
+        "image": "27",
+        "vectors": 1024
+      },
+      "increment": {
+        "image": "7b",
+        "vectors": 32
+      }
+    },
+    "rejected": {
+      "link": "E_IMPLEMENT: no verified implementation: adder-0-compact: no feasible placement and routing for this mapping: disabled_switches: switch \"link\" is unavailable; adder-1-compact: no feasible placement and routing for this mapping: net 5: no path between wire 5 and start_pair.A0 on wire 0",
+      "exit": "E_IMPLEMENT: no verified implementation: adder-0-compact: no feasible placement and routing for this mapping: disabled_switches: switch \"exit\" is unavailable; adder-1-compact: no feasible placement and routing for this mapping: net 5: no path between wire 5 and start_pair.A0 on wire 0",
+      "wrong_initial": "full_sum(0,0): 1 != 0"
+    }
+  }
+}
