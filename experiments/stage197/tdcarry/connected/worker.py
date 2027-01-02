@@ -5,7 +5,7 @@ from pathlib import Path
 import sys
 import tomllib
 
-from frames import check, parse
+from frames import Difference, check, parse
 from literal import declaration
 from prepare import PINS, Q
 from whole import CASES, REVISION, bitmap, index, match_bindings, positions, projection, separate
@@ -18,6 +18,45 @@ def load(path):
 def store(name, text):
     with Path("/data", name).open("x") as out:
         out.write(text)
+
+
+def require_same(left, right):
+    check(left == right, "different owner or value")
+
+
+def reconcile(ties, modes, common):
+    # Both inputs are unconditional writes whenever this exact site is selected.
+    def collect(entries):
+        result = {}
+        for name, bit, value in entries:
+            if bit in common:
+                check(bit not in result, "ambiguous site")
+                result[bit] = (name, value)
+        check(result.keys() == common, "missing shared bit")
+        return result
+
+    left = collect((s["name"], w["bit"], w["value"])
+                   for s in ties["sites"] for w in s.get("writes", []))
+    right = collect((name, bit, value) for name, pairs in modes.items() for bit, value in pairs)
+    require_same(left, right)
+    check(len(common) == 18 and all(sum(name == owner for name, _ in left.values()) == 6
+                                    for owner in ("segment1", "segment3", "segment5")), "shared sites")
+    for bit, (name, value) in left.items():
+        for source in (left, right):
+            damaged = source.copy()
+            damaged[bit] = (name, not value)
+            try:
+                require_same(damaged if source is left else left, damaged if source is right else right)
+            except Difference:
+                continue
+            raise Difference("accepted contradictory write")
+        moved = right.copy()
+        moved[bit] = ("segment0", value)
+        try:
+            require_same(left, moved)
+        except Difference:
+            continue
+        raise Difference("accepted wrong trigger")
 
 
 def merge():
@@ -37,8 +76,14 @@ def merge():
     hops = union["switches"][count:]
     groups = dict(data=positions(hops), original=existing, reset=positions(reset), output=positions(output),
                   ties=(positions(ties["sites"])-existing) | positions(extra))
+    modes = json.loads(Path("/extra.json").read_bytes())
+    groups["modes"] = {bit for pairs in modes.values() for bit, _ in pairs}
+    check(len(modes) == 13 and sum(map(len, modes.values())) == 75, "mode owners")
+    common = groups["modes"] & groups["ties"]
+    reconcile(ties, modes, common)
+    groups["modes"] -= common
     sizes = {k:len(v) for k,v in groups.items()}
-    check(sizes == dict(original=2927, reset=238, output=42, ties=386, data=404), "group sizes")
+    check(sizes == dict(original=2927, reset=238, output=42, ties=386, data=440, modes=57), "group sizes")
     separate(groups)
     check(all(edge["name"].startswith("hop_union_") for edge in hops), "data path")
     graph["switches"].extend(extra + hops)
@@ -75,7 +120,13 @@ def merge():
     graph["sites"] = [s for s in graph["sites"] if s.get("pad") not in Q.values()]
     graph["resources"] = [r for r in graph["resources"] if r not in Q.values()]
     check({s["name"]:s["pad"] for s in graph["sites"] if "pad" in s} == PINS, "pads")
-    graph["revision"] = "connected-1"
+    sites = index(graph["sites"])
+    for owner, pairs in modes.items():
+        for bit, value in pairs:
+            check(value in (0, 1), "mode value")
+            if bit not in common:
+                sites[owner]["writes"].append(dict(bit=bit, value=bool(value)))
+    graph["revision"] = "connected-3"
     store("device.toml", declaration(graph))
     for name in ("base", "all", "restore"):
         board = json.loads(Path("/pads", name+".json").read_bytes())
@@ -143,13 +194,17 @@ def audit():
     graph = load(out/"data/device.toml")
     rows = graph["modes"]["ten"]["nodes"][0]["offsets"]
     scope = positions(graph["sites"] + graph["switches"]) | set(rows)
-    check(len(scope) == 3997, "footprint")
-    expected = {s["name"] for s in graph["switches"][337:] if not (s["name"].startswith("p23_") and "_1_" in s["name"])}
+    check(len(scope) == 4090, "footprint")
+    expected = {s["name"] for s in graph["switches"][337:]
+                if not (s["name"].startswith("p23_") and "_1_" in s["name"])}
+    check(len(expected) == 96, "new routes")
     report = dict(groups=read(out, "inventory"), revision=REVISION, cases={})
     for name, (key, _, _, count) in CASES.items():
         root = out/name/"delivery"
         prior = Path("/prior", name)
         settings, used, identity = actual(root, graph, key)
+        check(len(scope - settings.keys()) == (3 if name in ("clock", "both", "one") else 8),
+              "unselected clock count")
         check(read(root, "circuit") == read(prior, "circuit"), "circuit changed")
         old = read(prior, "report")["device_bindings"]
         mapping = {(s["from"], s["index"]):s["name"] for s in old["switches"]}

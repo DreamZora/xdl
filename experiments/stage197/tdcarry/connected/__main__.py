@@ -38,7 +38,8 @@ def main():
     prep = reader.copy()
     mount(prep, carry/"join-1/model/expanded/device.toml", "original.toml")
     mount(prep, carry/"tieoffs-model-2/data/device.toml", "ties.toml")
-    mount(prep, carry/"union-prepare-1/data/device.toml", "union.toml")
+    mount(prep, carry/"union-prepare-2/data/device.toml", "union.toml")
+    mount(prep, carry/"modes-model-1/data/extra.json", "extra.json")
     mount(prep, archive/"tdpads/plan-2/data", "pads")
     made = run([*prep, "--bind", data, "/data", "/usr/bin/python3", "-SB", "/worker.py", "merge"],
                out/"merge.log")
