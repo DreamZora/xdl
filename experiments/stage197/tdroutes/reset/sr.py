@@ -130,6 +130,10 @@ def inspect(output):
 if __name__ == "__main__":
     result = {}
     try:
-        inspect(result)
+        if sys.argv[1] == "inspect":
+            inspect(result)
+        else:
+            import corner
+            corner.measure(result)
     finally:
         print(json.dumps(result, indent=2))
