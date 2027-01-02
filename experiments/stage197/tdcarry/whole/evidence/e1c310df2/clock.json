@@ -1,0 +1,432 @@
+{
+  "revision": "b8f04b7f200c143107c438f57d84cf327f44d7a753a3f26c6f08b3200cfb8757",
+  "bits": 4205,
+  "cases": {
+    "base": {
+      "remainder": {
+        "outside": 43,
+        "clock": 3,
+        "other": 3
+      },
+      "words": [
+        {
+          "width": 6,
+          "high": 3,
+          "agreement": 1,
+          "sources": 5,
+          "complete": 4,
+          "users": 2,
+          "pad": 0,
+          "tracks": {
+            "3": 2
+          }
+        },
+        {
+          "width": 6,
+          "high": 3,
+          "agreement": 1,
+          "sources": 5,
+          "complete": 4,
+          "users": 1,
+          "pad": 0,
+          "tracks": {
+            "3": 1
+          }
+        },
+        {
+          "width": 6,
+          "high": 3,
+          "agreement": 1,
+          "sources": 5,
+          "complete": 4,
+          "users": 1,
+          "pad": 0,
+          "tracks": {
+            "3": 1
+          }
+        }
+      ],
+      "positions": 18,
+      "high": 9,
+      "previous": 6,
+      "reset": {
+        "points": 28,
+        "previous": 14,
+        "different": {},
+        "additional_high": 2,
+        "outside_grid_high": 2
+      },
+      "intersection": 0
+    },
+    "zero": {
+      "remainder": {
+        "outside": 43,
+        "clock": 3,
+        "other": 3
+      },
+      "words": [
+        {
+          "width": 6,
+          "high": 3,
+          "agreement": 1,
+          "sources": 5,
+          "complete": 4,
+          "users": 2,
+          "pad": 0,
+          "tracks": {
+            "3": 2
+          }
+        },
+        {
+          "width": 6,
+          "high": 3,
+          "agreement": 1,
+          "sources": 5,
+          "complete": 4,
+          "users": 1,
+          "pad": 0,
+          "tracks": {
+            "3": 1
+          }
+        },
+        {
+          "width": 6,
+          "high": 3,
+          "agreement": 1,
+          "sources": 5,
+          "complete": 4,
+          "users": 1,
+          "pad": 0,
+          "tracks": {
+            "3": 1
+          }
+        }
+      ],
+      "positions": 18,
+      "high": 9,
+      "previous": 6,
+      "reset": {
+        "points": 28,
+        "previous": 14,
+        "different": {},
+        "additional_high": 2,
+        "outside_grid_high": 2
+      },
+      "intersection": 0
+    },
+    "clock": {
+      "remainder": {
+        "outside": 43,
+        "clock": 3,
+        "other": 3
+      },
+      "words": [
+        {
+          "width": 6,
+          "high": 1,
+          "agreement": 1,
+          "sources": 5,
+          "complete": 4,
+          "users": 2,
+          "pad": 0,
+          "tracks": {
+            "0": 2
+          }
+        },
+        {
+          "width": 6,
+          "high": 1,
+          "agreement": 1,
+          "sources": 5,
+          "complete": 4,
+          "users": 1,
+          "pad": 0,
+          "tracks": {
+            "0": 1
+          }
+        },
+        {
+          "width": 6,
+          "high": 1,
+          "agreement": 1,
+          "sources": 5,
+          "complete": 4,
+          "users": 1,
+          "pad": 0,
+          "tracks": {
+            "0": 1
+          }
+        }
+      ],
+      "positions": 18,
+      "high": 3,
+      "previous": 6,
+      "reset": {
+        "points": 28,
+        "previous": 14,
+        "different": {},
+        "additional_high": 2,
+        "outside_grid_high": 2
+      },
+      "intersection": 0
+    },
+    "both": {
+      "remainder": {
+        "outside": 43,
+        "clock": 3,
+        "other": 3
+      },
+      "words": [
+        {
+          "width": 6,
+          "high": 1,
+          "agreement": 1,
+          "sources": 5,
+          "complete": 4,
+          "users": 2,
+          "pad": 0,
+          "tracks": {
+            "0": 2
+          }
+        },
+        {
+          "width": 6,
+          "high": 1,
+          "agreement": 1,
+          "sources": 5,
+          "complete": 4,
+          "users": 1,
+          "pad": 0,
+          "tracks": {
+            "0": 1
+          }
+        },
+        {
+          "width": 6,
+          "high": 1,
+          "agreement": 1,
+          "sources": 5,
+          "complete": 4,
+          "users": 1,
+          "pad": 0,
+          "tracks": {
+            "0": 1
+          }
+        }
+      ],
+      "positions": 18,
+      "high": 3,
+      "previous": 6,
+      "reset": {
+        "points": 28,
+        "previous": 14,
+        "different": {},
+        "additional_high": 2,
+        "outside_grid_high": 2
+      },
+      "intersection": 0
+    },
+    "one": {
+      "remainder": {
+        "outside": 43,
+        "clock": 3,
+        "other": 3
+      },
+      "words": [
+        {
+          "width": 6,
+          "high": 1,
+          "agreement": 1,
+          "sources": 5,
+          "complete": 4,
+          "users": 2,
+          "pad": 0,
+          "tracks": {
+            "0": 2
+          }
+        },
+        {
+          "width": 6,
+          "high": 1,
+          "agreement": 1,
+          "sources": 5,
+          "complete": 4,
+          "users": 1,
+          "pad": 0,
+          "tracks": {
+            "0": 1
+          }
+        },
+        {
+          "width": 6,
+          "high": 1,
+          "agreement": 1,
+          "sources": 5,
+          "complete": 4,
+          "users": 1,
+          "pad": 0,
+          "tracks": {
+            "0": 1
+          }
+        }
+      ],
+      "positions": 18,
+      "high": 3,
+      "previous": 6,
+      "reset": {
+        "points": 28,
+        "previous": 14,
+        "different": {},
+        "additional_high": 2,
+        "outside_grid_high": 2
+      },
+      "intersection": 0
+    },
+    "single": {
+      "remainder": {
+        "outside": 43,
+        "clock": 3,
+        "other": 3
+      },
+      "words": [
+        {
+          "width": 6,
+          "high": 3,
+          "agreement": 1,
+          "sources": 5,
+          "complete": 4,
+          "users": 2,
+          "pad": 0,
+          "tracks": {
+            "3": 2
+          }
+        },
+        {
+          "width": 6,
+          "high": 3,
+          "agreement": 1,
+          "sources": 5,
+          "complete": 4,
+          "users": 1,
+          "pad": 0,
+          "tracks": {
+            "3": 1
+          }
+        },
+        {
+          "width": 6,
+          "high": 3,
+          "agreement": 1,
+          "sources": 5,
+          "complete": 4,
+          "users": 1,
+          "pad": 0,
+          "tracks": {
+            "3": 1
+          }
+        }
+      ],
+      "positions": 18,
+      "high": 9,
+      "previous": 6,
+      "reset": {
+        "points": 28,
+        "previous": 14,
+        "different": {},
+        "additional_high": 2,
+        "outside_grid_high": 2
+      },
+      "intersection": 0
+    },
+    "restore": {
+      "remainder": {
+        "outside": 43,
+        "clock": 3,
+        "other": 3
+      },
+      "words": [
+        {
+          "width": 6,
+          "high": 3,
+          "agreement": 1,
+          "sources": 5,
+          "complete": 4,
+          "users": 2,
+          "pad": 0,
+          "tracks": {
+            "3": 2
+          }
+        },
+        {
+          "width": 6,
+          "high": 3,
+          "agreement": 1,
+          "sources": 5,
+          "complete": 4,
+          "users": 1,
+          "pad": 0,
+          "tracks": {
+            "3": 1
+          }
+        },
+        {
+          "width": 6,
+          "high": 3,
+          "agreement": 1,
+          "sources": 5,
+          "complete": 4,
+          "users": 1,
+          "pad": 0,
+          "tracks": {
+            "3": 1
+          }
+        }
+      ],
+      "positions": 18,
+      "high": 9,
+      "previous": 6,
+      "reset": {
+        "points": 28,
+        "previous": 14,
+        "different": {},
+        "additional_high": 2,
+        "outside_grid_high": 2
+      },
+      "intersection": 0
+    }
+  },
+  "trained": {
+    "sources": 5,
+    "width": 6
+  },
+  "history": [
+    {
+      "samples": 108,
+      "clock": 1083,
+      "clock_checked": 1083,
+      "clock_wrong": 0,
+      "relay": 13,
+      "relay_checked": 12,
+      "relay_wrong": 0,
+      "routed_reset": 3091,
+      "wrong_reset": 0,
+      "relay_unknown": 1,
+      "relay_confusable": 0,
+      "locations": 198
+    },
+    {
+      "samples": 72,
+      "clock": 573,
+      "clock_checked": 573,
+      "clock_wrong": 0,
+      "routed_reset": 1738,
+      "wrong_reset": 0,
+      "relay": 12,
+      "relay_checked": 10,
+      "relay_wrong": 0,
+      "relay_unknown": 2,
+      "relay_confusable": 0,
+      "locations": 156
+    }
+  ]
+}

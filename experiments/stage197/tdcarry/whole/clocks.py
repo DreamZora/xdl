@@ -1,6 +1,8 @@
 """Independent, read-only clock tree and reset census. No target-derived field proposals."""
 from collections import Counter
 import json
+import re
+import sys
 from pathlib import Path
 
 import access
@@ -191,5 +193,58 @@ def audit():
     print(json.dumps(report, indent=2))
 
 
+def prepare():
+    profiles, locate = gaps.install()
+    learn.extend(profiles)
+    codes = clock_training(profiles, locate)
+    graph = load("/combined.toml")
+    previous = footprint(graph)
+    text = Path("/divider.pnl").read_text()
+    _, regs = feedback.states(feedback.netlist(text), "count", "xumi$sys$release")
+    entries = json.loads(Path("/constants.json").read_bytes())
+    base = locate("x1y56z0")[0]
+    incoming = access.access(text)
+    fields = {}
+    bindings = {}
+    for cell,_,_ in regs.values():
+        x,y,z = cell.xyz
+        name = f"x{x}y{y}z{z}"
+        shift = locate(f"x{x}y{y}z0")[0]-base
+        row = entries[str(z)]["SRMUX"]
+        group = sr_word(name, incoming, row, cell.attrs["SRMUX"], shift)
+        bindings[f"x{x}y{y}_sr{z}"] = group
+    clock = {}
+    reset = {}
+    for edge in graph["switches"]:
+        label = edge["name"]
+        if match := re.fullmatch(r"(x\d+y\d+)l([03])", label):
+            site, rail = match.groups()
+            anchor = locate(site+"z0")[0]
+            word = {p+anchor:v for p,v in codes[0,0,"gclk"+rail].items()}
+            old = {w["bit"]:w["value"] for w in edge["writes"]}
+            check(len(word.keys() & old.keys()) == 2 and all(v == word.get(p,v) for p,v in old.items()),
+                  "old tap conflict")
+            extra = {p:v for p,v in word.items() if p not in previous}
+            check(len(extra) == 4 and sum(extra.values()) == 1, "tap scope")
+            check(clock.setdefault(site, extra) == extra, "different rail requirement")
+        elif label.startswith("reset") and edge["to"] in bindings:
+            word = bindings[edge["to"]]
+            extra = {p:v for p,v in word.items() if p not in previous}
+            check(len(extra) == 1, "reset scope")
+            reset.update(extra)
+        else:
+            continue
+        fields[label] = sorted(extra.items())
+    check(len(fields) == 20 and len(clock) == 3 and len(reset) == 14, "switch count")
+    check(len(set(reset).union(*clock.values())) == 26, "field overlap")
+    with Path("/new/extra.json").open("x") as stream:
+        json.dump(fields, stream)
+    print(json.dumps(dict(previous=len(previous), reset=len(reset), reset_high=sum(reset.values()),
+                          clock=12, clock_high=3, branches=len(fields))))
+
+
 if __name__ == "__main__":
-    audit()
+    if sys.argv[1:] == ["prepare"]:
+        prepare()
+    else:
+        audit()

@@ -17,6 +17,7 @@ def main():
     cli.add_argument("--archive", type=Path, required=True)
     cli.add_argument("--combined", type=int, required=True)
     cli.add_argument("--out", type=Path, required=True)
+    cli.add_argument("--prepare", action="store_true")
     args = cli.parse_args()
     args.archive = args.archive.resolve(strict=True)
     carry = args.archive/"tdcarry"
@@ -46,6 +47,12 @@ def main():
         for i in range(4):
             for file in ("check.pnl", "design.bit"):
                 mount(cmd, args.archive/"tdroutes"/folder/f"{group}-{i}"/"td"/file, f"samples/{key}/{i}/{file}")
+    if args.prepare:
+        proc = run([*cmd, "--bind", args.out, "/new", "/usr/bin/python3", "-SB", "/clocks.py",
+                    "prepare"], args.out/"private.log")
+        save_report(args.out/"report.json", proc.stdout)
+        require(proc.returncode == 0, "clock preparation")
+        return
     for case in CASES:
         for file in ("check.pnl", "design.bit"):
             mount(cmd, carry/"join-td-1"/case/"td"/file, case+"/"+file)
