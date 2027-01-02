@@ -1,0 +1,151 @@
+{
+  "replay": {
+    "checked": 12,
+    "engine": "interpreter",
+    "events": 13,
+    "status": "ok"
+  },
+  "rejected": [
+    "edge",
+    "ranked",
+    "ranked-divider"
+  ],
+  "measured_clocks": 15,
+  "registers": 27,
+  "sdf_failures": [
+    "wrong SDF driver",
+    "IOPATH missing or wrong edge"
+  ],
+  "original": {
+    "slow": {
+      "setup_ps": 40054,
+      "hold_ps": 124,
+      "known": 2,
+      "missing": 10,
+      "checks": 12
+    },
+    "fast": {
+      "setup_ps": 40372,
+      "hold_ps": 110,
+      "known": 2,
+      "missing": 10,
+      "checks": 12
+    }
+  },
+  "late": {
+    "slow": {
+      "setup_ps": null,
+      "hold_ps": 124,
+      "known": 1,
+      "missing": 11,
+      "checks": 12
+    },
+    "fast": {
+      "setup_ps": 40372,
+      "hold_ps": 110,
+      "known": 2,
+      "missing": 10,
+      "checks": 12
+    }
+  },
+  "hold": {
+    "slow": {
+      "setup_ps": 40054,
+      "hold_ps": 124,
+      "known": 2,
+      "missing": 10,
+      "checks": 12
+    },
+    "fast": {
+      "setup_ps": 40372,
+      "hold_ps": null,
+      "known": 1,
+      "missing": 11,
+      "checks": 12
+    }
+  },
+  "divider": {
+    "slow": {
+      "setup_ps": 40054,
+      "hold_ps": 124,
+      "recovery": {
+        "count": 25,
+        "minimum_ps": 39083,
+        "maximum_ps": 39583,
+        "negative": 0
+      },
+      "removal": {
+        "count": 25,
+        "minimum_ps": 203,
+        "maximum_ps": 621,
+        "negative": 0
+      },
+      "known": 52,
+      "missing": 158,
+      "checks": 210
+    },
+    "fast": {
+      "setup_ps": 40372,
+      "hold_ps": 110,
+      "recovery": {
+        "count": 25,
+        "minimum_ps": 39594,
+        "maximum_ps": 40006,
+        "negative": 0
+      },
+      "removal": {
+        "count": 25,
+        "minimum_ps": 157,
+        "maximum_ps": 491,
+        "negative": 0
+      },
+      "known": 52,
+      "missing": 158,
+      "checks": 210
+    }
+  },
+  "gap": {
+    "slow": {
+      "setup_ps": 40054,
+      "hold_ps": 124,
+      "recovery": {
+        "count": 25,
+        "minimum_ps": 39083,
+        "maximum_ps": 39583,
+        "negative": 0
+      },
+      "removal": {
+        "count": 24,
+        "minimum_ps": 203,
+        "maximum_ps": 621,
+        "negative": 0
+      },
+      "known": 51,
+      "missing": 159,
+      "checks": 210
+    },
+    "fast": {
+      "setup_ps": 40372,
+      "hold_ps": 110,
+      "recovery": {
+        "count": 25,
+        "minimum_ps": 39594,
+        "maximum_ps": 40006,
+        "negative": 0
+      },
+      "removal": {
+        "count": 25,
+        "minimum_ps": 157,
+        "maximum_ps": 491,
+        "negative": 0
+      },
+      "known": 52,
+      "missing": 158,
+      "checks": 210
+    }
+  },
+  "restored": true,
+  "revision": "d1bfd340b15ad125eb5839a5dc7c19a94eb9c9af30af8b0e79e520d569beb5aa",
+  "board": "not_run",
+  "signoff": "incomplete"
+}

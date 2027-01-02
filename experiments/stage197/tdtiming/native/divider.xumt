@@ -1,0 +1,3 @@
+timing for divider {
+    clock clk = period(41666ps)
+}

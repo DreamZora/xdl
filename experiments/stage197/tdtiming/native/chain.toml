@@ -1,0 +1,37 @@
+# Dedicated observation graph; each measured wire represents an entire SDF connection.
+# One byte records the presence of the three active links, not real chip bits.
+schema = 2
+part = "observed_release"
+package = "internal_tap"
+revision = "measured-1"
+requires = ["routing", "register", "fixed", "scenarios"]
+bits = 8
+wires = ["ref", "button", "clk", "reset", "gnd", "first", "data", "last"]
+resources = ["osc", "key", "zero", "a", "b", "tap"]
+sites = [
+    {name="clk",mode="ref",x=0,y=0,pad="34",resources=["osc"],pins={p="ref"}},
+    {name="key",mode="entry",x=0,y=1,pad="50",resources=["key"],pins={p="button"}},
+    {name="zero",mode="ground",x=0,y=2,resources=["zero"],pins={p="gnd"}},
+    {name="a",mode="first",x=1,y=0,resources=["a"],pins={pulse="clk",data="gnd",stored="first",clear="reset"}},
+    {name="b",mode="second",x=1,y=1,resources=["b"],pins={pulse="clk",data="data",stored="last",clear="reset"}},
+    {name="tap",mode="probe",x=2,y=0,pad="tap",resources=["tap"],pins={p="last"}},
+]
+switches = [
+    {name="branch",from="ref",to="clk",writes=[{bit=0,value=true}]},
+    {name="button",from="button",to="reset",writes=[{bit=1,value=true}]},
+    {name="link",from="first",to="data",writes=[{bit=2,value=true}]},
+]
+recipe = {order="lsb",crc="ccitt_false",frames=[{source=[0,1]}]}
+
+[modes]
+ref = {role="clock",output="p"}
+entry = {role="input",output="p"}
+ground = {role="fixed",inputs=[],output="p",truth="0"}
+probe = {role="output",input="p"}
+first = {role="register",clock="pulse",input="data",output="stored",edge="rising",async_reset={pin="clear",active_high=false,value=true}}
+second = {role="register",clock="pulse",input="data",output="stored",edge="rising",async_reset={pin="clear",active_high=false,value=true}}
+
+[scenarios]
+source = "TD 2026.2 SP1 observed reset synchronizer; path-local SDF envelopes in ps"
+hold_scale_ps = 1000
+pulse_scale_ps = 1000
