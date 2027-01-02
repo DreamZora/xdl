@@ -18,4 +18,4 @@ done
 rustc --edition=2021 -C lto=thin -C opt-level=2 -L "dependency=$(dirname "$path")" \
     "${deps[@]}" experiments/stage189/coverage/bound.rs -o "$work/bound"
 "$work/bound" "$DATA_ROOT/ccgm1a1-fbga324" "${1:?native output}" \
-    "${2:?coverage report}" "${3:?new report}" "$(git rev-parse HEAD)"
+    "${2:?coverage report}" "${3:?new report}" "$(git rev-parse HEAD)" "${@:4}"
