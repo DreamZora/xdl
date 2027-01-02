@@ -33,3 +33,9 @@ python3 -B -m experiments.stage197.tddata.boards --history "$HISTORY" \
     --td-root "$TD_ROOT" --license-dir "$TD_LICENSE_DIR" --group routing --out "$PRIVATE/routing"
 "${score[@]}" --new-designs "$PRIVATE/routing" --out "$PRIVATE/grid-total"
 ```
+
+### 原始失败及归因预期
+
+[同机两种读取器](evidence/8b01b0e2/native.json)在 132 份镜像上都读到相同的八处错误，其中 24 份新种子 94,174 个查询没有增加错误。错在七个目的端：a3 一处末位，w1beg2 一处两位，w6beg0 五处末位。不能靠删除出错目标使其他结果合格。
+
+对所有候选都检查**目的没有出现**的位置。按原校准的每个逻辑块、每份文件看这些地址：如果一个位在未使用目的时也能取不同值，查重叠于哪个相对位置、是否另有目标同时被选。先检验能否只从 54 个校准样本的未用状态否定错误归属。拒绝当前候选不等于得到了正确归属，不得删掉先前明确验错的位置来维持旧分母。按每个候选来源的出现位置数、同一块内选择和异地选择分别核对。

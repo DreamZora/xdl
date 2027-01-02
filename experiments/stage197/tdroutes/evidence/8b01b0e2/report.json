@@ -1,0 +1,145 @@
+{
+  "groups": {
+    "original": {
+      "other": {
+        "added_bits": 125742,
+        "added_matches": 16768,
+        "added_unique": 15436,
+        "original_bits": 11700,
+        "original_matches": 1170,
+        "original_unique": 1091,
+        "added_failed": 1
+      },
+      "table_pin": {
+        "added_bits": 122730,
+        "added_matches": 11774,
+        "added_unique": 11048,
+        "original_bits": 18876,
+        "original_matches": 1699,
+        "original_unique": 1698,
+        "added_failed": 1
+      },
+      "local": {
+        "original_bits": 15576,
+        "original_matches": 1947,
+        "original_unique": 1208,
+        "added_bits": 10856,
+        "added_matches": 1357,
+        "added_unique": 1096
+      }
+    },
+    "selectors": {
+      "other": {
+        "added_bits": 39607,
+        "added_matches": 5298,
+        "added_unique": 4941,
+        "original_bits": 3480,
+        "original_matches": 348,
+        "original_unique": 317,
+        "added_failed": 2
+      },
+      "table_pin": {
+        "added_bits": 37655,
+        "added_matches": 3602,
+        "added_unique": 3352,
+        "original_bits": 5304,
+        "original_matches": 476,
+        "original_unique": 473
+      },
+      "local": {
+        "original_bits": 4704,
+        "original_matches": 588,
+        "original_unique": 407,
+        "added_bits": 3168,
+        "added_matches": 396,
+        "added_unique": 355
+      }
+    },
+    "boundary": {
+      "other": {
+        "added_bits": 39204,
+        "added_matches": 5265,
+        "added_unique": 4849,
+        "original_bits": 3640,
+        "original_matches": 364,
+        "original_unique": 335,
+        "added_failed": 3
+      },
+      "table_pin": {
+        "added_bits": 37309,
+        "added_matches": 3573,
+        "added_unique": 3317,
+        "original_bits": 5409,
+        "original_matches": 485,
+        "original_unique": 483
+      },
+      "local": {
+        "original_bits": 4648,
+        "original_matches": 581,
+        "original_unique": 346,
+        "added_bits": 3296,
+        "added_matches": 412,
+        "added_unique": 329
+      }
+    },
+    "new": {
+      "other": {
+        "added_bits": 38896,
+        "added_matches": 5273,
+        "added_unique": 4825,
+        "original_bits": 3510,
+        "original_matches": 351,
+        "original_unique": 332
+      },
+      "table_pin": {
+        "added_bits": 38505,
+        "added_matches": 3686,
+        "added_unique": 3427,
+        "original_bits": 5183,
+        "original_matches": 464,
+        "original_unique": 463
+      },
+      "local": {
+        "original_bits": 4728,
+        "original_matches": 591,
+        "original_unique": 389,
+        "added_bits": 3352,
+        "added_matches": 419,
+        "added_unique": 352
+      }
+    }
+  },
+  "first": {
+    "original": {
+      "design": "yadan_monitor/timing-8",
+      "destination": "a3",
+      "kind": "added",
+      "wrong_bits": 1
+    },
+    "selectors": {
+      "design": "hand_blink/default-15",
+      "destination": "w6beg0",
+      "kind": "added",
+      "wrong_bits": 1
+    },
+    "boundary": {
+      "design": "yadan_blink/default-17",
+      "destination": "w6beg0",
+      "kind": "added",
+      "wrong_bits": 1
+    }
+  },
+  "controls": [
+    "field value",
+    "field value"
+  ],
+  "total": {
+    "bits": 587078,
+    "wrong": 8
+  },
+  "errors": {
+    "a3": 1,
+    "w1beg2": 2,
+    "w6beg0": 5
+  }
+}

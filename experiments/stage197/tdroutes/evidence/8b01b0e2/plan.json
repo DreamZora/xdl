@@ -1,0 +1,126 @@
+{
+  "original": {
+    "counts": {
+      "explicit": 70120,
+      "site": 18893,
+      "outside_grid": 2023,
+      "destinations": 49204,
+      "duplicates": 0,
+      "bits": 305480
+    },
+    "groups": {
+      "other": {
+        "total": 31337,
+        "unseen": 1864,
+        "no_field": 11534,
+        "added": 16769,
+        "original": 1170
+      },
+      "table_pin": {
+        "total": 14447,
+        "added": 11775,
+        "original": 1699,
+        "unseen": 973
+      },
+      "local": {
+        "total": 3420,
+        "original": 1947,
+        "added": 1357,
+        "unseen": 116
+      }
+    }
+  },
+  "selectors": {
+    "counts": {
+      "explicit": 21639,
+      "site": 5837,
+      "outside_grid": 693,
+      "destinations": 15109,
+      "duplicates": 0,
+      "bits": 93918
+    },
+    "groups": {
+      "other": {
+        "total": 9732,
+        "added": 5300,
+        "no_field": 3538,
+        "unseen": 546,
+        "original": 348
+      },
+      "table_pin": {
+        "total": 4367,
+        "added": 3602,
+        "original": 476,
+        "unseen": 289
+      },
+      "local": {
+        "total": 1010,
+        "original": 588,
+        "added": 396,
+        "unseen": 26
+      }
+    }
+  },
+  "boundary": {
+    "counts": {
+      "explicit": 21838,
+      "site": 5818,
+      "outside_grid": 820,
+      "destinations": 15200,
+      "duplicates": 0,
+      "bits": 93506
+    },
+    "groups": {
+      "other": {
+        "total": 9817,
+        "added": 5268,
+        "no_field": 3573,
+        "unseen": 612,
+        "original": 364
+      },
+      "table_pin": {
+        "total": 4369,
+        "added": 3573,
+        "unseen": 311,
+        "original": 485
+      },
+      "local": {
+        "total": 1014,
+        "original": 581,
+        "added": 412,
+        "unseen": 21
+      }
+    }
+  },
+  "new": {
+    "counts": {
+      "explicit": 21849,
+      "site": 5827,
+      "outside_grid": 818,
+      "destinations": 15204,
+      "duplicates": 0,
+      "bits": 94174
+    },
+    "groups": {
+      "other": {
+        "total": 9780,
+        "added": 5273,
+        "no_field": 3572,
+        "unseen": 584,
+        "original": 351
+      },
+      "table_pin": {
+        "total": 4398,
+        "added": 3686,
+        "original": 464,
+        "unseen": 248
+      },
+      "local": {
+        "total": 1026,
+        "original": 591,
+        "added": 419,
+        "unseen": 16
+      }
+    }
+  }
+}
