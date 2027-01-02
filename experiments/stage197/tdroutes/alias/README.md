@@ -54,3 +54,15 @@ bash experiments/stage197/tdroutes/alias/reload.sh "$ARCHIVE" "$NEW/turn-plan" "
 ```
 
 查看 `resolved/report.json` 的全部九次重载，`resolved/witness.json` 只在全部判据满足时生成。不同位置上的输入别名不做全局合并，追加的 `supplemental` 只作用在本次核对的目的位置。新来源导致同码集合有变时须重新查证。
+
+### 原生双跳短段
+
+```bash
+native=(taskset -c 3 python3 -B -m experiments.stage197.tdroutes.alias.native --archive "$ARCHIVE")
+"${native[@]}" --out "$NEW/window" prepare --witness "$NEW/resolved"
+"${native[@]}" --out "$NEW/native" produce --prepared "$NEW/window"
+"${native[@]}" --out "$NEW/confirm" compare --witness "$NEW/resolved" \
+    --production "$NEW/native" --reload "$NEW/reload"
+```
+
+需要 [Actions 的 `d1bfd340`](https://github.com/DreamZora/xumi/actions/runs/53278589939) 和其 `revision.txt` 一起解包到 `ARCHIVE/eg4-53278589939`。逻辑段只读编制包、[四路观察](probes.xum)和端口约束。位置源至接收脚的两步均须在有向图上，禁用或写入反向要求时必须拒绝。验证端检查短段相对支路、整组镜像和换名稿；不产生硬件可用的位流。
