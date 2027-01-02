@@ -1,0 +1,77 @@
+{
+  "revision": "b8f04b7f200c143107c438f57d84cf327f44d7a753a3f26c6f08b3200cfb8757",
+  "previous": 4205,
+  "cases": {
+    "base": {
+      "candidates": 3,
+      "changed": 0,
+      "adopted_bits": 51,
+      "other_fixes": 5,
+      "unaccounted": 41,
+      "rejected": {
+        "pass disabled": 6,
+        "pass truth": 12
+      }
+    },
+    "zero": {
+      "candidates": 3,
+      "changed": 2,
+      "adopted_bits": 51,
+      "other_fixes": 5,
+      "unaccounted": 41,
+      "rejected": {
+        "pass disabled": 3
+      }
+    },
+    "clock": {
+      "candidates": 3,
+      "changed": 49,
+      "adopted_bits": 51,
+      "other_fixes": 5,
+      "unaccounted": 41,
+      "rejected": {
+        "pass disabled": 3
+      }
+    },
+    "both": {
+      "candidates": 3,
+      "changed": 51,
+      "adopted_bits": 51,
+      "other_fixes": 5,
+      "unaccounted": 41,
+      "rejected": {
+        "pass disabled": 3
+      }
+    },
+    "one": {
+      "candidates": 3,
+      "changed": 51,
+      "adopted_bits": 51,
+      "other_fixes": 5,
+      "unaccounted": 41,
+      "rejected": {
+        "pass disabled": 3
+      }
+    },
+    "single": {
+      "candidates": 3,
+      "changed": 2,
+      "adopted_bits": 51,
+      "other_fixes": 5,
+      "unaccounted": 41,
+      "rejected": {
+        "pass disabled": 3
+      }
+    },
+    "restore": {
+      "candidates": 3,
+      "changed": 0,
+      "adopted_bits": 51,
+      "other_fixes": 5,
+      "unaccounted": 41,
+      "rejected": {
+        "pass disabled": 3
+      }
+    }
+  }
+}
