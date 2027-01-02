@@ -1,0 +1,4 @@
+timing for divider {
+    clock clk = period(41666ps)
+    output led relative falling(clk) min -30ps max 125ps
+}
