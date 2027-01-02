@@ -6,11 +6,13 @@
 
 ## 本机复跑
 
-A 是获准的私有 through197 归档根。使用 [Actions 53278589939](https://github.com/DreamZora/xumi/actions/runs/53278589939) 的 d1bfd340。需保留 tdcarry 下的 join-1、tieoffs-model-2、pinless-produced-1、join-td-1 和 tdpads/plan-2。指定新目录，不覆盖上轮。原始材料、日志和整套输出都只存本机。
+A 是获准的私有 through197 归档根。使用 [Actions 53278589939](https://github.com/DreamZora/xumi/actions/runs/53278589939) 的 d1bfd340。需保留 tdcarry 下的 join-1、tieoffs-model-2、union-prepare-1、pinless-produced-1、join-td-1 和 tdpads/plan-2。指定新目录，不覆盖上轮。原始材料、日志和整套输出都只存本机。
 
 ```bash
 taskset -c 3 python3 -B -m experiments.stage197.tdcarry.connected \
     --archive "$A" --out "$A/tdcarry/connected-new"
 ```
 
-制包从三个观测包合并，额外开关保留可选支路。验证逐网从驱动脚追踪到接收脚，按实际选用的站点和开关枚举写入。独立读取 TD 主帧和原生传输，逐记录查校验，分别统计缺失和多写。争用稿给首段加一位与必经常量开关相反的写入；检查失败后再用正常包交付。
+制包从四个观测包合并，额外开关保留可选支路。验证逐网从驱动脚追踪到接收脚，按实际选用的站点和开关枚举写入。独立读取 TD 主帧和原生传输，逐记录查校验，分别统计缺失和多写。争用稿给首段加一位与必经常量开关相反的写入；检查失败后再用正常包交付。
+
+[第一组](https://github.com/DreamZora/xumi/commit/0a29c68e)的 3,593 位只接复位、输出垫和常量。第二组在相同七稿上加入普通接收端的其余已证通道，不替换原先选中的开关；要求所有新增导线、端子变化和开关写入均与前三组分离。重复使用的导线源仍须回到同一个驱动。

@@ -24,23 +24,37 @@ def merge():
     original = load("/original.toml")
     pads = load("/pads/device.toml")
     ties = load("/ties.toml")
+    union = load("/union.toml")
     rows = original["modes"]["ten"]["nodes"][0]["offsets"]
     existing = positions(original["sites"] + original["switches"]) | set(rows)
     graph = deepcopy(pads)
     count = len(original["switches"])
-    for model in pads, ties:
+    for model in pads, ties, union:
         check(model["switches"][:count] == original["switches"], "base edges")
         check(model["modes"] == original["modes"] and not model["ones"], "base modes")
     reset, output = pads["switches"][count:count+35], pads["switches"][count+35:]
     extra = ties["switches"][count:]
-    groups = dict(original=existing, reset=positions(reset), output=positions(output),
+    hops = union["switches"][count:]
+    groups = dict(data=positions(hops), original=existing, reset=positions(reset), output=positions(output),
                   ties=(positions(ties["sites"])-existing) | positions(extra))
     sizes = {k:len(v) for k,v in groups.items()}
-    check(sizes == dict(original=2927, reset=238, output=42, ties=386), "group sizes")
+    check(sizes == dict(original=2927, reset=238, output=42, ties=386, data=404), "group sizes")
     separate(groups)
-    graph["switches"].extend(extra)
+    check(all(edge["name"].startswith("hop_union_") for edge in hops), "data path")
+    graph["switches"].extend(extra + hops)
+    check(original["pools"].items() <= union["pools"].items(), "resource pools")
+    graph["pools"] = union["pools"]
+    for base, site, shifted in zip(original["sites"], graph["sites"], union["sites"], strict=True):
+        check(dict(shifted, pins=base["pins"]) == base, "non-routing change")
+        for pin, wire in shifted["pins"].items():
+            if wire != base["pins"][pin]:
+                check(site["pins"][pin] == base["pins"][pin], "routing collision")
+                site["pins"][pin] = wire
     for field in "wires", "resources":
-        graph[field].extend(x for x in ties[field] if x not in graph[field])
+        for model in ties, union:
+            additions = [x for x in model[field] if x not in original[field]]
+            check(set(additions).isdisjoint(graph[field]), "shared declaration")
+            graph[field].extend(additions)
     for base, site, tie in zip(original["sites"], graph["sites"], ties["sites"], strict=True):
         check(base["name"] == site["name"] == tie["name"], "site identity")
         check(site.get("writes") == base.get("writes"), "pad changed settings")
@@ -129,8 +143,8 @@ def audit():
     graph = load(out/"data/device.toml")
     rows = graph["modes"]["ten"]["nodes"][0]["offsets"]
     scope = positions(graph["sites"] + graph["switches"]) | set(rows)
-    check(len(scope) == 3593, "footprint")
-    expected = {s["name"] for s in graph["switches"][337:] if "_1_" not in s["name"]}
+    check(len(scope) == 3997, "footprint")
+    expected = {s["name"] for s in graph["switches"][337:] if not (s["name"].startswith("p23_") and "_1_" in s["name"])}
     report = dict(groups=read(out, "inventory"), revision=REVISION, cases={})
     for name, (key, _, _, count) in CASES.items():
         root = out/name/"delivery"
