@@ -1,0 +1,9 @@
+module cascade[FIRST: nat = 2402, SECOND: nat = 42693](
+    in a: bit, in b: bit, in c: bit, in d: bit,
+    in e: bit, in f: bit, in g: bit, out y: bit
+) where FIRST < 65536 where SECOND < 65536 {
+    let first: uint[16] = FIRST
+    let second: uint[16] = SECOND
+    let h = bit_at(shr(first, cat(cat(d, c), cat(b, a))), 0)
+    drive y = bit_at(shr(second, cat(cat(g, f), cat(h, e))), 0)
+}
