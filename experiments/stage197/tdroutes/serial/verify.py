@@ -104,6 +104,42 @@ def prune(plan, dropped):
     return trimmed, {p:v for node in pruned for p,v in plan["active"][node][1].items()}
 
 
+def records(root):
+    table = json.loads((root/"report.json").read_bytes())["device_bindings"]
+    raw = (root/"image.bit").read_bytes()
+    image = frames(raw)
+    wires = table["wires"]
+    selectors = {(s["from"], s["index"]):s for s in table["switches"]}
+    layout = json.loads((root/"layout.json").read_bytes())
+    active = {}
+    values = {}
+    def confirm(item):
+        for setting in item["writes"]:
+            p, v = setting["bit"], int(setting["value"])
+            check(at(image,p)==v and values.setdefault(p,v)==v, "inconsistent commitment")
+    for idx in layout["sites"]:
+        confirm(table["sites"][idx])
+    for group in layout["routes"].values():
+        for src,idx in group:
+            step = selectors[src,idx]
+            dst = wires[step["to"]]
+            check(dst not in active,"repeated destination")
+            active[dst] = wires[src]
+            confirm(step)
+    return active,values,image
+
+
+def prior(folder):
+    before,old,reference = records(Path("/previous",folder.parent.name,"delivery"))
+    routes,current,image = records(folder)
+    check(before.items() <= routes.items(), "changed physical route")
+    check(old.items() <= current.items(), "changed prior bit")
+    extra = current.keys()-old.keys()
+    check(changes(image,reference)=={p for p in extra if current[p]}, "extra frame difference")
+    return dict(retained=len(before), previously_checked=len(old), additional=len(extra),
+                ones=sum(current[p] for p in extra))
+
+
 def verify(stats, plan, evidence, binding, dropped):
     native = Path("/native")
     drivers,ports = binding
@@ -126,6 +162,8 @@ def verify(stats, plan, evidence, binding, dropped):
         check(sum(int.from_bytes(group,"big").bit_count() for group in image)==sum(values.values()),
               "out of scope write")
         identity = actual(folder,model,ports,drivers,links)
+        if Path("/previous").exists():
+            row["prior"] = prior(folder)
         if name=="base":
             initial, baseline, key = raw,image,identity
             stats["faults"] = controls(model,raw,evidence,dropped)
