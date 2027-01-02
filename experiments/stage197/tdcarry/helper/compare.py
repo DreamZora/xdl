@@ -194,6 +194,13 @@ def verify(fields, text, profiles, locate, report):
             check(not feedback.replay(cells, "count", "xumi$sys$release", signature, lamp, terminal, init),
                   "physical replay")
         pairs, _, receipt = logic.read(root)
+        if split:
+            pins = {cell["name"]:site["pad"] for cell,site in pairs.values()
+                    if cell["kind"] in ("input","clock","output")}
+            check(pins == receipt["pins"] == {"clk":"34", "key_n":"50", "led":"23"}, "actual pins")
+            check(len(pairs) == 57 and len(receipt["device_bindings"]["sites"]) == 80, "tap removal")
+            check(raw == Path("/explicit",name,"delivery/image.bit").read_bytes(), "explicit image bytes")
+            report.update(pins=pins, cells=len(pairs), equal_explicit=True)
         nets = routes.actual(root, receipt, pairs, plan, decoded)
         check(nets == 47, "data net count")
         probes = mapped(pairs, feedback.chain(cells), selector, rows, split, init, terminal)
