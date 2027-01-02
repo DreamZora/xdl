@@ -114,10 +114,7 @@ def hardware(root, case):
     return views, payload((output/"design.bit").read_bytes())
 
 
-def addresses():
-    wires = reference.pads(Path("/package/td.log").read_text(errors="replace"))
-    locate = predictor(wires)
-    extras = json.loads(Path("/fields.json").read_text())
+def addresses(locate, extras):
     base = locate("x1y19z0")[0] - locate("x1y56z0")[0]
     planes = [locate("x1y19z"+str(z)) if lane == 0 else
               [p+base for p in extras[f"z{z}_F1"]] for z in range(2) for lane in range(2)]
@@ -135,7 +132,9 @@ def review(case, value, fields):
 
 
 def train():
-    fields = addresses()
+    locate = predictor(reference.pads(Path("/package/td.log").read_text(errors="replace")))
+    extras = json.loads(Path("/fields.json").read_text())
+    fields = addresses(locate, extras)
     identity, first = hardware(Path("/first"), "first")
     review("first", first, fields)
     labels = {}
@@ -149,8 +148,37 @@ def train():
     text = Path("/sample.toml").read_text().replace('"@fields"', json.dumps(fields))
     with Path("/model/device.toml").open("x") as f:
         f.write(text)
+    pairs(text, locate, extras)
     print(json.dumps(dict(positions=len(labels), frames=len({x//3904 for x in fields}), inverted=0,
                           dedicated_nets=11, user_nets=18, write_arcs=9, read_arcs=16)))
+
+
+def logic_fields(locate, extras, tile, z):
+    base = locate(tile+"z0")[0] - locate("x1y56z0")[0]
+    return [p+base for lane in range(2) for kind in "FG" for p in extras[f"z{z}_{kind}{lane}"]]
+
+
+def pairs(text, locate, extras):
+    for mode in ("local", "conflict", "relocated"):
+        header = text.replace('"register","frames"', '"register","logic","frames"')
+        header = header.replace('resources=[', 'resources=["l3","adjacent","e","f","view","slot",', 1)
+        header = header.replace('wires=[', 'wires=["e","f","view",', 1)
+        if mode != "local":
+            header = header.replace('base=0,resources=["m0"', 'base=0,resources=["slot","m0"')
+        extra = [f'{{name="pin_{pin}",mode="{kind}",x=0,y={row},pad="{pin}",resources=["{pin}"],pins={{p="{pin}"}}}}'
+                 for row,(pin,kind) in enumerate((("e","source"),("f","source"),("view","sink")), 23)]
+        order = '["a","b","c","d","e","f"]'
+        for x in ([1, 2] if mode == "relocated" else [1]):
+            names = '["l3","slot"]' if x == 1 else '["adjacent"]'
+            extra.append(f'{{name="logic{x}",mode="logic{x}",x={x},y=19,base=0,resources={names},'
+                         'pins={a="r0",b="r1",c="r2",d="r3",e="e",f="f",o="view"}}')
+            rows = logic_fields(locate, extras, f"x{x}y19", 3)
+            header += (f'\n[modes.logic{x}]\nrole="logic"\ninputs={order}\noutput="o"\nresult="z"\n'
+                       f'nodes=[{{name="z",op="table",address={order},offsets={rows}}}]\n')
+        folder = Path("/model")/mode
+        folder.mkdir()
+        with (folder/"device.toml").open("x") as f:
+            f.write(header.replace("sites=[\n", "sites=[\n"+",\n".join(extra)+",\n"))
 
 
 if __name__ == "__main__":

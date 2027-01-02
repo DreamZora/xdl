@@ -74,6 +74,8 @@ def main():
             return proc.returncode
         save_report(dest/"training.json",proc.stdout)
         produce(args.kit.resolve(), dest)
+        from .pair import produce as paired
+        paired(args.kit.resolve(), dest)
     else:
         cli.error("validation not collected yet")
     return 0
