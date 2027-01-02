@@ -2,6 +2,7 @@
 from collections import Counter, defaultdict
 import json
 from pathlib import Path
+import sys
 
 import alias
 import conductors
@@ -151,6 +152,40 @@ def check_driver(src, incoming, count):
     check(incoming.count(src)==count==1,"not unique")
 
 
+def check_pairs(result):
+    plans = json.loads(Path("/requested/plans.json").read_bytes())
+    check(len(plans["edited"])==6 and len(plans["restore"])==3, "pair count")
+    tested = json.loads(Path("/a0.json").read_bytes())
+    index = json.loads(Path("/index.json").read_bytes())
+    old = [tested["fields"].index(d) for d in index["positions"]["a0"]]
+    index["positions"]["a0"] = tested["fields"]
+    requested = [dict(name="a0",key=(0,0,"n2end6"),path=(0,-2,"n2beg6"),sites={}),
+                 dict(name="a0",key=(0,0,"e2mid7"),path=(-1,0,"e2beg7"),sites={})]
+    topo = graph(index["cases"],plans)
+    _,locate = gaps.install()
+    words = {tuple(k):v for k,v in tested["observed"]}
+    codes = {"a0":defaultdict(set)}
+    detours(plans,index,requested,locate,topo,codes,result)
+    same = defaultdict(set)
+    for info in plans["edited"].values():
+        same[info["case"],info["net"],info["pivot"]].add(info["index"])
+    check(len(same)==3 and all(v=={0,1} for v in same.values()),"changed pair")
+    blocked = {s["dst"] for row in json.loads(Path("/ledger.json").read_bytes())["rows"]
+               for s in row["steps"] if s["dst"].endswith("_a0")}
+    blocked.update(dst for src,_,_,dst,_ in index["rows"]["a0"]
+                   if tuple(src) in {entry["key"] for entry in requested})
+    left,right = requested
+    check(len(left["sites"])==3 and left["sites"].keys()==right["sites"].keys()
+          and blocked.isdisjoint(left["sites"]), "paired sites")
+    for dst in left["sites"]:
+        a,b = [item["sites"][dst][0][2] for item in requested]
+        check(a!=b and all(a[i]==b[i] for i in old),"old conflict not reproduced")
+        compare(words[left["key"]],a)
+        compare(words[right["key"]],b)
+        reject("changed selector", compare, words[right["key"]],a)
+    result.update(pairs=3,old_collisions=3,discriminated=3)
+
+
 def verify(result):
     index = json.loads(Path("/index.json").read_bytes())
     targets = cases()
@@ -243,6 +278,9 @@ def verify(result):
 if __name__=="__main__":
     summary = {}
     try:
-        verify(summary)
+        if sys.argv[1:]==["check-pairs"]:
+            check_pairs(summary)
+        else:
+            verify(summary)
     finally:
         print(json.dumps(summary,indent=2))

@@ -109,7 +109,7 @@ def review(args):
         mount(cmd, args.vendor, "vendor")
     if args.widened:
         mount(cmd,args.widened/"data/verified.json","a0.json")
-    proc = run([*cmd, "--bind", args.out/"data", "/out", "/usr/bin/python3", "-SB", "/review.py"],
+    proc = run([*cmd, "--bind", args.out/"data", "/out", "/usr/bin/python3", "-SB", "/review.py",args.mode],
                args.out/"review.log")
     save_report(args.out/"report.json", proc.stdout)
     require(proc.returncode == 0, "independent selector checks")
@@ -129,6 +129,10 @@ def main():
     r.set_defaults(action=review)
     for key in ("history","e5","plans","vendor","widened"):
         r.add_argument("--"+key, type=Path, required=key in ("history","e5"))
+    p = sub.add_parser("check-pairs")
+    p.set_defaults(action=review)
+    for key in ("history","e5","plans","vendor","widened"):
+        p.add_argument("--"+key, type=Path, required=True)
     w = sub.add_parser("widen")
     w.set_defaults(action=widen)
     for key in ("history","e5","candidate"):

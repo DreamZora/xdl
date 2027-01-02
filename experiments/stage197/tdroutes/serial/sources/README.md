@@ -56,3 +56,12 @@ e5=(--e5 "$p/serial-probe-1")
 初版 `d9552ad63` 在 162 稿中选出 3 个附加位，71 稿的未启用位置检出电平变化，整组拒绝。仅靠某一稿单独变化，无法证明该位受 A0 控制。重新筛选沿用[原有跨位置门槛](../../separate.py)：每个电平分别至少在三个实际位置和两份文件上出现。对候选仍完整核对原 71 稿，另用非目标单网资料复查，不把旧稿重放计作新的独立题。
 
 新制 3 组双向对照，每组同一网改为北向长段或东向中点，接收位置、实际驱动、电极及其他网不变。每组随附原定位复原稿；不可使用待验分支或上述两种来源在先前布局出现过的位置。旧位须相同，新字段须为两个不同的已测码；如果两者无法区分或读到其它来源，保持 A0 缺口。
+
+```bash
+"${probe[@]}" --out "$p/serial-source-pairs" pairs "${history[@]}"
+flock -x "$ARCHIVE/.td-session.lock" taskset -c 3 python3 -B -m experiments.stage197.tdroutes.reencode \
+    --mode encode --td-root "$TD" --license-dir "$LICENSE_DIR" --inputs "$p/serial-source-pairs/data" \
+    --out "$p/serial-source-alt"
+"${probe[@]}" --out "$p/serial-source-compare" check-pairs "${history[@]}" "${e5[@]}" \
+    --plans "$p/serial-source-pairs" --vendor "$p/serial-source-alt" --widened "$p/serial-source-a0"
+```
