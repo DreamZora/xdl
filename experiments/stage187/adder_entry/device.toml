@@ -1,0 +1,65 @@
+# Synthetic two-branch physical data. No feed between the table and the adder.
+schema = 2
+part = "split_entry"
+package = "p8"
+revision = "1"
+requires = ["logic", "adder", "routing", "pools", "scenarios"]
+bits = 8
+recipe = {order="lsb", crc="ccitt_false", frames=[{source=[0,1]}]}
+wires = ["clk","a0","a1","a2","q0","q1","q2","q3","lut_in","carry_in"]
+resources = ["clk","a0","a1","a2","q0","q1","q2","q3","table","upper"]
+pools = {cells=2, branches=2}
+sites = [
+    {name="clock",mode="reference",pad="C",x=0,y=0,resources=["clk"],pins={p="clk"}},
+    {name="a0",mode="source",pad="A0",x=0,y=1,resources=["a0"],pins={p="a0"}},
+    {name="a1",mode="source",pad="A1",x=0,y=2,resources=["a1"],pins={p="a1"}},
+    {name="a2",mode="source",pad="A2",x=0,y=3,resources=["a2"],pins={p="a2"}},
+    {name="q0",mode="sink",pad="Q0",x=2,y=0,resources=["q0"],pins={p="q0"}},
+    {name="q1",mode="sink",pad="Q1",x=2,y=1,resources=["q1"],pins={p="q1"}},
+    {name="q2",mode="sink",pad="Q2",x=2,y=2,resources=["q2"],pins={p="q2"}},
+    {name="q3",mode="sink",pad="Q3",x=2,y=3,resources=["q3"],pins={p="q3"}},
+    {name="helper",mode="lookup",x=1,y=0,base=0,resources=["table"],claims={cells=1},pins={i="lut_in",o="q0"}},
+    {name="upper",mode="sum",x=1,y=1,resources=["upper"],claims={cells=1},pins={x="a1",y="a2",ci="carry_in",p="q1",r="q2",z="q3"},writes=[{bit=2,value=true}]},
+]
+switches = [
+    {name="to_lut",from="a0",to="lut_in",claims={branches=1},writes=[{bit=3,value=true}]},
+    {name="to_ci",from="a0",to="carry_in",claims={branches=1},writes=[{bit=4,value=true}]},
+]
+
+[modes]
+reference = {role="clock",output="p"}
+source = {role="input",output="p"}
+sink = {role="output",input="p"}
+lookup = {role="logic",inputs=["i"],output="o",nodes=[{name="row",op="table",address=["i"],start=0}],result="row"}
+sum = {role="adder",a=["x","y"],sum=["p","r"],carry_in="ci",carry_out="z"}
+
+[scenarios]
+source = "synthetic split-entry timing, ps"
+hold_scale_ps = 5
+pulse_scale_ps = 5
+
+[scenarios.corners.slow.cells]
+reference.comb.PAD.p = [5,10]
+source.comb.PAD.p = [5,10]
+sink.comb.p.PAD = [5,10]
+lookup.comb.i.o = [6,30]
+sum.comb.x = {p=[7,30],r=[8,35],z=[9,40]}
+sum.comb.y = {r=[6,30],z=[6,35]}
+sum.comb.ci = {p=[10,40],r=[10,60],z=[10,80]}
+
+[scenarios.corners.slow.switches]
+to_lut = [4,40]
+to_ci = [11,100]
+
+[scenarios.corners.fast.cells]
+reference.comb.PAD.p = [3,6]
+source.comb.PAD.p = [3,6]
+sink.comb.p.PAD = [3,6]
+lookup.comb.i.o = [4,20]
+sum.comb.x = {p=[5,20],r=[6,25],z=[7,30]}
+sum.comb.y = {r=[4,20],z=[4,25]}
+sum.comb.ci = {p=[8,30],r=[8,40],z=[8,50]}
+
+[scenarios.corners.fast.switches]
+to_lut = [2,28]
+to_ci = [9,60]
