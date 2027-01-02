@@ -1,7 +1,7 @@
 //! Logical constants share a driver. The two physical islands below do not.
 use xumi::fabric::{
     description::compile,
-    pir::{incremental::Proposal, Fabric, Synthesis},
+    pir::{incremental::Proposal, Algorithm, Fabric, Synthesis},
     profile::Profile,
     PinMap,
 };
@@ -19,10 +19,10 @@ wires=["left","right","middle","a","b","c"]
 resources=["left","right","a","b","c"]
 pools={sources=2}
 sites=[
- {name="left",mode="tie",x=0,y=0,resources=["left"],claims={sources=1},pins={p="left"}},
- {name="right",mode="tie",x=0,y=1,resources=["right"],claims={sources=1},pins={p="right"},writes=[{bit=4,value=false}]},
+ {name="left",mode="tie",x=0,y=100,resources=["left"],claims={sources=1},pins={p="left"}},
+ {name="right",mode="tie",x=0,y=0,resources=["right"],claims={sources=1},pins={p="right"},writes=[{bit=4,value=false}]},
  {name="a",mode="put",pad="a",x=1,y=0,resources=["a"],pins={p="a"}},
- {name="b",mode="put",pad="b",x=1,y=1,resources=["b"],pins={p="b"}},
+ {name="b",mode="put",pad="b",x=1,y=100,resources=["b"],pins={p="b"}},
  {name="c",mode="put",pad="c",x=1,y=2,resources=["c"],pins={p="c"}},
 ]
 switches=[
@@ -86,6 +86,14 @@ fn a_constant_is_replicated_only_across_disjoint_exits() {
             assert_eq!(hot.circuit, got.circuit);
             assert_eq!(hot.image, got.image);
             assert_eq!(hot.layout.routes, got.layout.routes);
+        }
+        // Both nearer sources feed the wrong island. Explicit placers must
+        // not rely on a small-graph exhaustive search to repair the swap.
+        for algorithm in [Algorithm::Negotiated, Algorithm::Branch { threads: 1 }] {
+            let got = view
+                .run_indexed(&fabric, &desc.bindings, &pins, 1, None, Some(algorithm))
+                .unwrap();
+            assert_eq!(got.image, [15]);
         }
         for off in ["other", "last"] {
             let cut = fabric.with_disabled_switches(&[off.into()]).unwrap();
