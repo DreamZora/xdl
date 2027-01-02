@@ -11,7 +11,7 @@ use super::{
     TimingIr, Wiring,
 };
 use crate::fabric::site_writes;
-use model::{Bindings, Corner, Delays, Mode, Range};
+use model::{Bindings, Comb, Corner, Delays, Mode, Range};
 use serde::{Serialize, Serializer};
 use serde_json::{json, Value};
 use std::collections::BTreeMap;
@@ -146,7 +146,7 @@ impl<'a> Prepared<'a> {
                     if pin == "O" {
                         continue;
                     }
-                    let Range::Both([_, late]) = *arcs.get(from)?.get(output)? else {
+                    let Range::Both([_, late]) = *arcs.get(from)?.get(output)?.delay()? else {
                         return None;
                     };
                     latest = latest.max(late);
@@ -304,8 +304,9 @@ impl<'a> Prepared<'a> {
             let mut view = View {
                 cells: modes
                     .iter()
-                    .map(|&(name, mode)| (mode, corner.cells.get(name)))
+                    .map(|&(name, mode)| (name.as_str(), mode, corner.cells.get(name)))
                     .collect(),
+                pad_sources: BTreeMap::new(),
                 routes: Vec::new(),
                 clocks: BTreeMap::new(),
             };
@@ -403,7 +404,8 @@ struct ClockPath {
 }
 
 pub(super) struct View<'a> {
-    cells: Vec<(&'a Mode, Option<&'a Delays>)>,
+    cells: Vec<(&'a str, &'a Mode, Option<&'a Delays>)>,
+    pad_sources: BTreeMap<usize, usize>,
     routes: Vec<Window>,
     clocks: BTreeMap<usize, ClockPath>,
 }
@@ -454,6 +456,20 @@ impl View<'_> {
             }
         }
         for (id, route) in wiring.routes.iter().enumerate() {
+            // Wiring walks this specific sink back to its physical driver.
+            // An empty path means equal wire IDs, not a zero-valued switch.
+            let (_, sink, table) = self.cells[route.to];
+            if sink.kind == "output"
+                && route.to_pin == "I"
+                && route.from_pin == "Q"
+                && paths[id].is_empty()
+            {
+                let pad = table.and_then(|t| t.comb.get(sink.physical("I"))?.get("PAD"));
+                if matches!(pad, Some(Comb::Pad { included_in_tcq }) if included_in_tcq == self.cells[route.from].0)
+                {
+                    self.pad_sources.insert(route.to, route.from);
+                }
+            }
             let clock = is_clock(route.to_pin);
             let delay = |path: &[(&str, bool)], mut rising| {
                 let mut ps = Window::DIRECT;
@@ -484,7 +500,7 @@ impl View<'_> {
                         let pad = corner
                             .cells
                             .get(alt.mode)
-                            .and_then(|t| t.comb.get("PAD")?.get(alt.output));
+                            .and_then(|t| t.comb.get("PAD")?.get(alt.output)?.delay());
                         let branch =
                             |rising| Window::measured(pad).series(delay(&alt.switches, rising));
                         clock.rise = clock.rise.envelope(branch(true));
@@ -497,14 +513,17 @@ impl View<'_> {
     }
 
     fn comb(&self, cell: usize, from: &str, to: &str) -> Window {
-        let (mode, table) = self.cells[cell];
-        Window::measured(
-            table.and_then(|t| t.comb.get(mode.physical(from))?.get(mode.physical(to))),
-        )
+        let (_, mode, table) = self.cells[cell];
+        Window::measured(table.and_then(|t| {
+            t.comb
+                .get(mode.physical(from))?
+                .get(mode.physical(to))?
+                .delay()
+        }))
     }
 
     pub(super) fn declared(&self, cell: usize, from: &str, to: &str) -> bool {
-        let (mode, _) = self.cells[cell];
+        let (_, mode, _) = self.cells[cell];
         mode.timing
             .comb
             .get(from)
@@ -523,7 +542,7 @@ impl View<'_> {
         to: &str,
         early: bool,
     ) -> Option<i64> {
-        let (mode, table) = self.cells[cell];
+        let (_, mode, table) = self.cells[cell];
         let table = table?;
         match kind {
             "recovery" if early => Some(-i64::from(*table.removal.get(mode.physical(from))?)),
@@ -531,6 +550,10 @@ impl View<'_> {
             "setup" if early => Some(-i64::from(*table.hold.get(mode.physical(from))?)),
             "setup" => Some(i64::from(*table.setup.get(mode.physical(from))?)),
             "tcq" => Window::measured(table.tcq.get(mode.physical(to))).bound(early),
+            "comb" if to == "PAD" => match self.pad_sources.get(&cell) {
+                Some(&owner) => self.arc(owner, "tcq", "CLK", "Q", early).map(|_| 0),
+                None => self.comb(cell, from, to).bound(early),
+            },
             _ => self.comb(cell, from, to).bound(early),
         }
     }

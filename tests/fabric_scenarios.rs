@@ -1308,3 +1308,71 @@ fn launch_and_capture_use_opposite_clock_bounds() {
         "82"
     );
 }
+
+#[test]
+fn included_pad_requires_the_declared_direct_q_and_its_measured_side() {
+    let mut design = Fixture::sequential();
+    design.cell("send", "q", &[("I", 3, 7)], &[]);
+    let claim = json!({"included_in_tcq":"register"});
+    let modes = &mut design.bindings["modes"];
+    modes["other"] = modes["register"].clone();
+    let cells = &mut design.bindings["scenarios"]["corners"]["slow"]["cells"];
+    cells["other"] = cells["register"].clone();
+    cells["send"]["comb"]["sense"]["PAD"] = claim.clone();
+    let baseline = design.report();
+    let setup = row(&baseline, "slow", "q", "setup");
+    assert_eq!(setup["slack_ps"], "13"); // 80 - 22 - 25 - 20
+    assert_eq!(row(&baseline, "slow", "q", "hold")["slack_ps"], "134");
+    assert_eq!(
+        setup["path"]["arcs"][1]["included_in_tcq"],
+        json!({"mode":"register","cell":4,"pin":"out"})
+    );
+
+    let incomplete = |d: &Fixture, kind: &str| {
+        let report = d.report();
+        let check = row(&report, "slow", "q", kind);
+        assert!(check["slack_ps"].is_null());
+        assert!(check["missing"]
+            .as_str()
+            .unwrap()
+            .contains("missing comb q.I->PAD"));
+        let pad = check["path"]["arcs"].as_array().unwrap().last().unwrap();
+        assert!(pad["delay_ps"].is_null() && pad.get("included_in_tcq").is_none());
+    };
+    design.bindings["sites"][4]["mode"] = json!("other");
+    incomplete(&design, "setup");
+    design.bindings["sites"][4]["mode"] = json!("register");
+    let tcq = "/scenarios/corners/slow/cells/register/tcq";
+    *design.bindings.pointer_mut(tcq).unwrap() = json!({"out":{"min":5}});
+    incomplete(&design, "setup");
+    assert_eq!(
+        row(&design.report(), "slow", "q", "hold")["slack_ps"],
+        "134"
+    );
+    *design.bindings.pointer_mut(tcq).unwrap() = json!({});
+    incomplete(&design, "hold");
+    *design.bindings.pointer_mut(tcq).unwrap() = json!({"out":[5,25]});
+    let pad = "/scenarios/corners/slow/cells/send/comb";
+    for invalid in [
+        json!([0, 0]),
+        json!({"included_in_tcq":"register","min":1}),
+        json!({"included_in_tcq":"unknown"}),
+        json!({"included_in_tcq":"invert"}),
+    ] {
+        *design.bindings.pointer_mut(pad).unwrap() = json!({"sense":{"PAD":invalid}});
+        assert!(design.run(&constraints()).is_err());
+    }
+    *design.bindings.pointer_mut(pad).unwrap() = json!({});
+    incomplete(&design, "setup");
+    *design.bindings.pointer_mut(pad).unwrap() = json!({"sense":{"PAD":claim}});
+    assert_eq!(design.report(), baseline);
+    design.device.sites[5].pins.insert("I".into(), 8);
+    design.route(3, 7, 8, "detour", [1, 2]);
+    incomplete(&design, "hold");
+
+    let mut feedthrough = Fixture::new();
+    feedthrough.cell("receive", "d", &[], &[("O", 0, 0)]);
+    feedthrough.cell("send", "q", &[("I", 0, 0)], &[]);
+    *feedthrough.bindings.pointer_mut(pad).unwrap() = json!({"sense":{"PAD":claim}});
+    incomplete(&feedthrough, "setup");
+}

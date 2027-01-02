@@ -20,6 +20,27 @@ pub(super) enum Range {
     Late { max: u32 },
 }
 
+/// Only an output pad may share a measured register launch arc.
+#[derive(Debug, Clone, Deserialize, Serialize)]
+#[serde(
+    untagged,
+    deny_unknown_fields,
+    expecting = "a [min, max] delay pair, one named min or max in ps, or an included_in_tcq pad reference"
+)]
+pub(super) enum Comb {
+    Delay(Range),
+    Pad { included_in_tcq: String },
+}
+
+impl Comb {
+    pub fn delay(&self) -> Option<&Range> {
+        match self {
+            Self::Delay(value) => Some(value),
+            Self::Pad { .. } => None,
+        }
+    }
+}
+
 /// Explicit board constraints; device tables may not decide project timing.
 #[derive(Debug, Clone, Default, Serialize, Deserialize)]
 #[serde(default, deny_unknown_fields)]
@@ -74,7 +95,7 @@ pub(super) struct ClockEdge {
 #[derive(Debug, Clone, Default, Serialize, Deserialize)]
 #[serde(default, deny_unknown_fields)]
 pub(super) struct Delays {
-    pub comb: BTreeMap<String, BTreeMap<String, Range>>,
+    pub comb: BTreeMap<String, BTreeMap<String, Comb>>,
     pub tcq: BTreeMap<String, Range>,
     pub setup: BTreeMap<String, i32>,
     pub hold: BTreeMap<String, i32>,
@@ -177,7 +198,7 @@ fn propagation(at: &str, delay: Range) -> Result<(), String> {
 }
 
 impl Delays {
-    fn validate(&self, at: &str, mode: &Mode) -> Result<(), String> {
+    fn validate(&self, at: &str, mode: &Mode, bindings: &Bindings) -> Result<(), String> {
         if let Some(required) = self.feedback_period_ps {
             if !mode.accumulates() || required == 0 {
                 return Err(format!(
@@ -261,7 +282,18 @@ impl Delays {
                 if !valid_output {
                     return Err(format!("{at}: invalid combinational destination {to}"));
                 }
-                propagation(&format!("{at}.{from}->{to}"), *delay)?;
+                match delay {
+                    Comb::Delay(value) => propagation(&format!("{at}.{from}->{to}"), *value)?,
+                    Comb::Pad { included_in_tcq } => {
+                        if mode.kind != "output"
+                            || !bindings.modes.get(included_in_tcq).is_some_and(|owner| {
+                                register(&owner.kind) && owner.ports.contains_key("Q")
+                            })
+                        {
+                            return Err(format!("{at}.{from}->{to}: included_in_tcq requires an output pad and a register mode with Q: {included_in_tcq}"));
+                        }
+                    }
+                }
             }
         }
         Ok(())
@@ -329,7 +361,7 @@ impl Scenarios {
                     .modes
                     .get(mode)
                     .ok_or_else(|| format!("{name}: unknown timing mode {mode}"))?;
-                delays.validate(&format!("{name}.{mode}"), ports)?;
+                delays.validate(&format!("{name}.{mode}"), ports, bindings)?;
             }
         }
         Ok(())
