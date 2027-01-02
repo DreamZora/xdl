@@ -1,0 +1,349 @@
+{
+  "revision": "b8f04b7f200c143107c438f57d84cf327f44d7a753a3f26c6f08b3200cfb8757",
+  "compile_ns": 33168823,
+  "close_ns": 4592461,
+  "checkpoint_bytes": 52967,
+  "samples": [
+    {
+      "label": "full-base",
+      "case": "base",
+      "wall_ns": 268069253,
+      "outcome": "matched",
+      "record_bytes": 624470
+    },
+    {
+      "label": "full-zero",
+      "case": "zero",
+      "wall_ns": 258644552,
+      "outcome": "matched",
+      "record_bytes": 624470
+    },
+    {
+      "label": "full-clock",
+      "case": "clock",
+      "wall_ns": 345531291,
+      "outcome": "matched",
+      "record_bytes": 624470
+    },
+    {
+      "label": "full-both",
+      "case": "both",
+      "wall_ns": 266108162,
+      "outcome": "matched",
+      "record_bytes": 624470
+    },
+    {
+      "label": "full-one",
+      "case": "one",
+      "wall_ns": 256739105,
+      "outcome": "matched",
+      "record_bytes": 624470
+    },
+    {
+      "label": "full-single",
+      "case": "single",
+      "wall_ns": 261443887,
+      "outcome": "matched",
+      "record_bytes": 624470
+    },
+    {
+      "label": "full-restore",
+      "case": "restore",
+      "wall_ns": 265912476,
+      "outcome": "matched",
+      "record_bytes": 624470
+    },
+    {
+      "label": "base",
+      "case": "base",
+      "wall_ns": 262543161,
+      "outcome": "matched",
+      "record_bytes": 624470,
+      "action": "rebuild",
+      "origin": "none",
+      "sites": 0,
+      "edges": 0,
+      "index_reused": false,
+      "invalidated": [
+        "initial"
+      ],
+      "definition_reused": false,
+      "reused": 0,
+      "rebuilt": 1260,
+      "reused_bytes": 0,
+      "rebuilt_bytes": 624470
+    },
+    {
+      "label": "repeat",
+      "case": "base",
+      "wall_ns": 21667202,
+      "outcome": "matched",
+      "record_bytes": 624470,
+      "action": "reuse",
+      "origin": "session",
+      "sites": 57,
+      "edges": 304,
+      "index_reused": true,
+      "invalidated": [],
+      "definition_reused": true,
+      "reused": 1260,
+      "rebuilt": 0,
+      "reused_bytes": 621950,
+      "rebuilt_bytes": 2520
+    },
+    {
+      "label": "zero",
+      "case": "zero",
+      "wall_ns": 235996078,
+      "outcome": "matched",
+      "record_bytes": 624470,
+      "action": "rebuild",
+      "origin": "session",
+      "sites": 0,
+      "edges": 0,
+      "index_reused": true,
+      "invalidated": [
+        "topology"
+      ],
+      "definition_reused": false,
+      "reused": 0,
+      "rebuilt": 1260,
+      "reused_bytes": 0,
+      "rebuilt_bytes": 624470
+    },
+    {
+      "label": "clock",
+      "case": "clock",
+      "wall_ns": 224163296,
+      "outcome": "matched",
+      "record_bytes": 624470,
+      "action": "rebuild",
+      "origin": "session",
+      "sites": 0,
+      "edges": 0,
+      "index_reused": true,
+      "invalidated": [
+        "disabled_switches"
+      ],
+      "definition_reused": true,
+      "reused": 0,
+      "rebuilt": 1260,
+      "reused_bytes": 0,
+      "rebuilt_bytes": 624470
+    },
+    {
+      "label": "both",
+      "case": "both",
+      "wall_ns": 237406866,
+      "outcome": "matched",
+      "record_bytes": 624470,
+      "action": "rebuild",
+      "origin": "session",
+      "sites": 0,
+      "edges": 0,
+      "index_reused": true,
+      "invalidated": [
+        "topology"
+      ],
+      "definition_reused": false,
+      "reused": 0,
+      "rebuilt": 1260,
+      "reused_bytes": 0,
+      "rebuilt_bytes": 624470
+    },
+    {
+      "label": "one",
+      "case": "one",
+      "wall_ns": 237626498,
+      "outcome": "matched",
+      "record_bytes": 624470,
+      "action": "rebuild",
+      "origin": "session",
+      "sites": 0,
+      "edges": 0,
+      "index_reused": true,
+      "invalidated": [
+        "topology"
+      ],
+      "definition_reused": false,
+      "reused": 0,
+      "rebuilt": 1260,
+      "reused_bytes": 0,
+      "rebuilt_bytes": 624470
+    },
+    {
+      "label": "single",
+      "case": "single",
+      "wall_ns": 222300419,
+      "outcome": "matched",
+      "record_bytes": 624470,
+      "action": "rebuild",
+      "origin": "session",
+      "sites": 0,
+      "edges": 0,
+      "index_reused": true,
+      "invalidated": [
+        "disabled_switches"
+      ],
+      "definition_reused": false,
+      "reused": 0,
+      "rebuilt": 1260,
+      "reused_bytes": 0,
+      "rebuilt_bytes": 624470
+    },
+    {
+      "label": "restore",
+      "case": "restore",
+      "wall_ns": 247106594,
+      "outcome": "matched",
+      "record_bytes": 624470,
+      "action": "rebuild",
+      "origin": "session",
+      "sites": 0,
+      "edges": 0,
+      "index_reused": true,
+      "invalidated": [
+        "topology"
+      ],
+      "definition_reused": false,
+      "reused": 0,
+      "rebuilt": 1260,
+      "reused_bytes": 0,
+      "rebuilt_bytes": 624470
+    },
+    {
+      "label": "invalid",
+      "case": "base",
+      "wall_ns": 81032,
+      "error": "E_CONSTRAINT",
+      "outcome": "rejected"
+    },
+    {
+      "label": "cut",
+      "case": "base",
+      "wall_ns": 284831308,
+      "error": "E_IMPLEMENT",
+      "outcome": "rejected"
+    },
+    {
+      "label": "occupied",
+      "case": "both",
+      "wall_ns": 36699,
+      "error": "E_OUTPUT",
+      "outcome": "rejected"
+    },
+    {
+      "label": "retry",
+      "case": "base",
+      "wall_ns": 21442140,
+      "outcome": "matched",
+      "record_bytes": 624470,
+      "action": "reuse",
+      "origin": "session",
+      "sites": 57,
+      "edges": 304,
+      "index_reused": true,
+      "invalidated": [],
+      "definition_reused": true,
+      "reused": 1260,
+      "rebuilt": 0,
+      "reused_bytes": 621950,
+      "rebuilt_bytes": 2520
+    },
+    {
+      "label": "save",
+      "case": "base",
+      "wall_ns": 23379847,
+      "outcome": "matched",
+      "record_bytes": 624470,
+      "action": "reuse",
+      "origin": "session",
+      "sites": 57,
+      "edges": 304,
+      "index_reused": true,
+      "invalidated": [],
+      "definition_reused": true,
+      "reused": 1260,
+      "rebuilt": 0,
+      "reused_bytes": 621950,
+      "rebuilt_bytes": 2520
+    },
+    {
+      "label": "resume-same",
+      "case": "base",
+      "wall_ns": 60453540,
+      "outcome": "matched",
+      "record_bytes": 624470,
+      "action": "reuse",
+      "origin": "checkpoint",
+      "sites": 57,
+      "edges": 304,
+      "index_reused": false,
+      "invalidated": [],
+      "definition_reused": false
+    },
+    {
+      "label": "resume",
+      "case": "zero",
+      "wall_ns": 275076808,
+      "outcome": "matched",
+      "record_bytes": 624470,
+      "action": "rebuild",
+      "origin": "checkpoint",
+      "sites": 0,
+      "edges": 0,
+      "index_reused": false,
+      "invalidated": [
+        "topology"
+      ],
+      "definition_reused": false
+    },
+    {
+      "label": "damaged",
+      "case": "zero",
+      "wall_ns": 32417012,
+      "error": "E_CHECKPOINT",
+      "outcome": "rejected"
+    },
+    {
+      "label": "recover",
+      "case": "zero",
+      "wall_ns": 256601818,
+      "outcome": "matched",
+      "record_bytes": 624470
+    }
+  ],
+  "td_wall_ns": {
+    "base": 1773301509,
+    "zero": 1506416483,
+    "clock": 1559520301,
+    "both": 1535541301,
+    "one": 1553728943,
+    "single": 1500318008,
+    "restore": 1601735636
+  },
+  "key_changes": [
+    {
+      "before": "base",
+      "after": "zero",
+      "fixed_renamed": 17,
+      "changed_tables": 1,
+      "same_layout": true
+    },
+    {
+      "before": "both",
+      "after": "one",
+      "fixed_renamed": 17,
+      "changed_tables": 1,
+      "same_layout": true
+    },
+    {
+      "before": "single",
+      "after": "restore",
+      "fixed_renamed": 17,
+      "changed_tables": 1,
+      "same_layout": true
+    }
+  ],
+  "batch_verification_ns": 1683915787
+}
