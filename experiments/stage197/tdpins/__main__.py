@@ -10,7 +10,7 @@ from ..td.__main__ import execute
 from ..tdtruth.__main__ import HERE as TRUTH
 
 
-def collect(args, name, table, order, *, location=None):
+def collect(args, name, table, order, *, location=None, output=10):
     root = args.out / name
     work = root / "td"
     work.mkdir(parents=True)
@@ -18,7 +18,7 @@ def collect(args, name, table, order, *, location=None):
     place = "" if location is None else "set_inst_assignment {element} {location = "+location+";}\n"
     save_report(root / "truth.adc", "".join(
         f"set_pin_assignment {{{pin}}} {{LOCATION=P{pad}; IOSTANDARD=LVCMOS33;}}\n"
-        for pin, pad in zip("abcdy", (*order, 10), strict=True)) + place)
+        for pin, pad in zip("abcdy", (*order, output), strict=True)) + place)
     save_report(root / "flow.tcl", (TRUTH / "flow.tcl").read_text()
                 + (TRUTH.parent / "tddata/routes.tcl").read_text())
     mounts = ["--bind", work, "/work", "--chdir", "/work",

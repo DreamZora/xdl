@@ -26,7 +26,8 @@ class Observation:
     pinned: str
 
 
-def observe(root, order, table, pads, fabric, *, pip_count=32, pair_count=45, site=("1", "56", "0")):
+def observe(root, order, table, pads, fabric, *, pip_count=32, pair_count=45, site=("1", "56", "0"),
+            output="10"):
     check(json.loads((root/"sample.json").read_bytes())["steps"][0]["exit_code"] == 0, "TD exit")
     init = truth({i for i in range(16) if (table >> i) & 1})
     folder = root / "td"
@@ -34,7 +35,7 @@ def observe(root, order, table, pads, fabric, *, pip_count=32, pair_count=45, si
     connections(log, init, pips=pip_count, site=site)
     x, y, z = site
     pos = f"x{x}y{y}"
-    actual = [*order, "10"]
+    actual = [*order, output]
     hardware = []
     for stage in ("gate", "route"):
         area = (folder / (stage+".area")).read_text()
@@ -43,7 +44,7 @@ def observe(root, order, table, pads, fabric, *, pip_count=32, pair_count=45, si
         if stage == "route":
             bindings = re.findall(r"^\s*(\w+)\s+(INPUT|OUTPUT)\s+P(\d+)\s+LVCMOS33\s", area, re.M)
             check(sorted(bindings) == [(pin, "INPUT", num) for pin, num in zip("abcd", order, strict=True)]
-                  + [("y","OUTPUT","10")], "package binding")
+                  + [("y","OUTPUT",output)], "package binding")
         rtl = netlist((folder / (stage+".v")).read_text(), init)
         check(re.findall(r'\.LOCATION\("P(\d+)"\)', rtl) == actual, "netlist pin")
         hardware.append(re.sub(r'\.LOCATION\("P\d+"\)', ".LOCATION", rtl))
