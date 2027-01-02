@@ -1,0 +1,19 @@
+{
+  "layouts": 72,
+  "contacts": 216,
+  "blocks": 176400,
+  "sources": 11,
+  "ground": 198,
+  "faults": [
+    "owner conflict",
+    "code mismatch",
+    "code mismatch"
+  ],
+  "bits": 9,
+  "ground_idle": false,
+  "conflicts": 0,
+  "contacts_checked": 201,
+  "repeated_sources": 2,
+  "absolute": 1809,
+  "restored": true
+}
