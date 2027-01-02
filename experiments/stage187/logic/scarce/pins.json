@@ -1,0 +1,11 @@
+{
+  "part": "sparse", "package": "p24",
+  "pins": {
+    "count[0]":"q0","count[1]":"q1","count[2]":"q2","count[3]":"q3","count[4]":"q4",
+    "count[5]":"q5","count[6]":"q6","count[7]":"q7","count[8]":"q8","count[9]":"q9",
+    "count[10]":"q10","count[11]":"q11","count[12]":"q12","count[13]":"q13","count[14]":"q14",
+    "count[15]":"q15","count[16]":"q16","count[17]":"q17","count[18]":"q18","count[19]":"q19",
+    "count[20]":"q20","count[21]":"q21","count[22]":"q22",
+    "tick":"tick"
+  }
+}

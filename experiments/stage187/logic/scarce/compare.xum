@@ -1,0 +1,8 @@
+// Comparator only: no restriction from the divider's counter-clear wiring.
+module compare[KEY: nat = 3](in count: uint[23], out tick: bit) where KEY <= 15 {
+    let nibble = slice(count, 5, 2) == 15
+    let middle = (slice(count, 9, 6) == 5) & (slice(count, 13, 10) == KEY)
+    let bottom = bit_at(count, 0) & bit_at(count, 1) & bit_at(count, 22) & nibble & middle
+    let upper = (slice(count, 17, 14) == 14) & (slice(count, 21, 18) == 6)
+    drive tick = bottom & upper
+}
