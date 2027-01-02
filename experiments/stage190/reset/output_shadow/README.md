@@ -18,3 +18,16 @@
 - 只测试直接驱动单个输出的普通单比特寄存器，内部唯一用途为与使能异或再回送本位。指定输出脚有独立的 CE 触发器，不能驱动内部反馈。另接一个观察者、改为无复位或直接异步复位、改变反馈真值、两级释放少接一级、接错时钟或使能、改输出寄存器有效沿或清零值都不能借用此候选。普通直接接线可行时仍能选择原方案。
 - 首沿没断言过复位的事件流应报 `E_UNINITIALIZED`；不能以复位值代替初值。未复位时两份可异值，停钟异步复位须同时生效。共同释放后验上升和下降沿、复位值 0 和 1、使能关闭保持与开启翻转、再次断言。故障使两份异值时，关闭使能不能自行恢复；共同断言或下一次开启使能的有效沿才恢复。
 - 逐项核对输出副本名称、真实资源、数据与控制路径、增量检查点失效和恢复。正例与错例都由同一原生物理入口驱动，保留普通逻辑复制的原限制。
+
+## 复跑
+
+[最小翻转器](../../../../docs/stage-190-output-shadow.md)用本目录的 `device.toml`。三脚分频器的器件复用固定接线版，单独给出三脚清单：
+
+```sh
+d=experiments/stage190/reset/output_shadow
+out=$(mktemp -d)
+xumi implement "$d/divider.xum" -P KEY=3 --pins "$d/divider.json" \
+  --device-data experiments/stage187/logic/scarce/feedback --seed 1 --out "$out/three"
+```
+
+`pir` 中[最小测试](../../../../tests/fabric_output_shadow.rs)查轨迹、异值恢复、错接、控制时序端点及存档；[完整对照](../../../../tests/fabric_shadow_divider.rs)比较实际各站点功能和逐脚驱动。`physical-kits` 用[隔离复算](check.py)的 `output_shadow(exe)` 分别检查普通和静态 ORC 构建；每套程序独立生成器件包、生成镜像并对照文本输入。首差要看 `lit`、`lit$output_shadow` 与 `lit$output_inv` 的端点及 `image.bit`，只匹配报告标签不算通过。
