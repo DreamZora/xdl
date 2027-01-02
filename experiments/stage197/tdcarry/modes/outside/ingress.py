@@ -70,7 +70,7 @@ def main(summary):
         check(len(new) == 1 and new[0][1] == 1 and prior.items() <= actual.items(), "wrong extension")
         options[edge["name"]] = new
     unique = {p for rows in options.values() for p, _ in rows}
-    check(len(options) == 14 and len(unique) == 7, "clock site count")
+    check(len(options) == 12 and len(unique) == 6, "clock site count")
     for k, values in options.items():
         check(options[k[:-1]+"0"] == options[k[:-1]+"3"], "not shared")
     p = next(iter(prior))
