@@ -1,0 +1,17 @@
+{
+  "candidate": {
+    "width": 3,
+    "new": 1,
+    "previous": 4,
+    "sources": 8,
+    "unstable": 0,
+    "requested": 80,
+    "locations": 38,
+    "total": 280,
+    "same_site": 3
+  },
+  "inactive": {
+    "count": 568120,
+    "hit": 0
+  }
+}

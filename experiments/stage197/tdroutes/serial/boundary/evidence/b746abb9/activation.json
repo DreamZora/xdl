@@ -1,0 +1,84 @@
+{
+  "samples": {
+    "fx4": {
+      "logic": 488,
+      "passes": 276,
+      "unused": 567636
+    },
+    "fx5": {
+      "logic": 627,
+      "passes": 401,
+      "unused": 567372
+    },
+    "fx6": {
+      "logic": 627,
+      "passes": 361,
+      "unused": 567412
+    },
+    "fx7": {
+      "logic": 627,
+      "passes": 699,
+      "unused": 567074
+    }
+  },
+  "exits": {
+    "fx4": 3,
+    "fx6": 1,
+    "fx7": 4,
+    "fx5": 2
+  },
+  "support": [
+    {
+      "locations": 40,
+      "same_site": 8,
+      "same_pin": 2
+    },
+    {
+      "locations": 60,
+      "same_site": 1,
+      "same_pin": 0
+    },
+    {
+      "locations": 56,
+      "same_site": 7,
+      "same_pin": 2
+    },
+    {
+      "locations": 78,
+      "same_site": 13,
+      "same_pin": 5
+    },
+    {
+      "locations": 58,
+      "same_site": 9,
+      "same_pin": 0
+    },
+    {
+      "locations": 27,
+      "same_site": 11,
+      "same_pin": 2
+    },
+    {
+      "locations": 54,
+      "same_site": 6,
+      "same_pin": 1
+    },
+    {
+      "locations": 87,
+      "same_site": 3,
+      "same_pin": 2
+    },
+    {
+      "locations": 60,
+      "same_site": 2,
+      "same_pin": 0
+    },
+    {
+      "locations": 100,
+      "same_site": 3,
+      "same_pin": 3
+    }
+  ],
+  "previous": 12707,
+  "new_exits": 10
+}
