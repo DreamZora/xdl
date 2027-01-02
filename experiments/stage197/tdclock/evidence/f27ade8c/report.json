@@ -1,0 +1,23 @@
+{
+  "boards": {
+    "bits": 12820,
+    "wrong": 0,
+    "new_passed": 1738,
+    "wrong_rail_errors": 12820,
+    "wrong_half_errors": 2592,
+    "repeated_passed": 1467,
+    "old_boundary_errors": 1784
+  },
+  "negative": [
+    "tap width",
+    "tap code"
+  ],
+  "buffers": {
+    "bits": 160,
+    "wrong": 0,
+    "new_passed": 40,
+    "wrong_rail_errors": 160,
+    "wrong_half_errors": 80,
+    "old_boundary_errors": 40
+  }
+}

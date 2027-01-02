@@ -1,0 +1,37 @@
+{
+  "calibration": {
+    "positions": 3,
+    "identical": [
+      true,
+      true
+    ]
+  },
+  "locations": {
+    "points": 19600,
+    "prior": 0
+  },
+  "same_locations": {
+    "clk1": 4900
+  },
+  "boards": {
+    "files": 156,
+    "terminals": 4250,
+    "io": 156,
+    "new": 1738,
+    "m": 1738,
+    "tap_bits": 12820,
+    "moved": 886,
+    "repeated_bits": 2934,
+    "repeated": 1467,
+    "l": 1467
+  },
+  "buffers": {
+    "files": 40,
+    "terminals": 40,
+    "new": 40,
+    "m": 20,
+    "tap_bits": 160,
+    "moved": 20,
+    "l": 20
+  }
+}
