@@ -81,6 +81,10 @@ def main():
                 if name != TARGET and name.startswith("yadan_monitor/"):
                     mount(cmd, args.archive/"tddata"/folder/name/"td/design.bit", "controls/"+name)
     if args.action == "verify":
+        mount(cmd, HERE/"leaves.py","leaves.py")
+        mount(cmd, HERE/"analyze.py","analyze.py")
+        mount(cmd, carry/"serial-prepare-4/data/device.toml", "ordinary.toml")
+        mount(cmd, carry/"serial-inventory-2/data/ledger.json", "next-ledger.json")
         mount(cmd, HERE/"verify.py","verify.py")
         mount(cmd, args.prepared/"data/links.json", "links.json")
         mount(cmd, args.archive/"tddata/special-28e455b1"/TARGET/"td/design.bit", "target.bit")
