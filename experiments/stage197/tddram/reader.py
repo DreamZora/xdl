@@ -88,7 +88,8 @@ def hardware(root, case):
     table = ["".join(str(word(case, r) >> b & 1) for r in reversed(range(16))) for b in range(4)]
     pnl = (output/"design.pnl").read_text()
     wiring(pnl, table)
-    mask = lambda s: re.sub(r"(INIT_LUT[01].{1}16'b)[01]{16}", r"\1", s)
+    def mask(text):
+        return re.sub(r"(INIT_LUT[01].16'b)[01]{16}", r"\1", text)
     views = [mask(pnl[pnl.index("Pnl Version:"):])]
     for stage in ("gate","route"):
         area = (output/(stage+".area")).read_text()
@@ -269,6 +270,8 @@ def verify():
     result = dict(held=edits, rejected=rejected, collision_rejected=True, restored=True,
                   frames_per_image=1259, native_images=7, physical_images=14)
     result["placement"] = placements(locate, extras, fields)
+    unpacked = recover(first, fields)
+    result["initial"] = [sum(unpacked[r*4+i] << i for i in range(4)) for r in range(16)]
     print(json.dumps(result, indent=2))
 
 

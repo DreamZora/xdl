@@ -38,6 +38,46 @@ def produce(kit, dest):
         print("native",name,"exit",proc.returncode,flush=True)
 
 
+def capture(exe, dest, output, words):
+    # Generate stimulus and expected values from the independently recovered TD rows.
+    # Only initial input words, an Xumi design and the bare stimulus enter the producer.
+    steps = [(0, i, 0, 0) for i in range(16)]
+    trace = [(0, 0, 0, 0), *steps, (1, 3, 3, 5), (1, 11, 11, 9),
+             (0, 11, 0, 0), (0, 11, 0, 0), *steps]
+    events = []
+    for we, rd, wa, di in trace:
+        events.extend(dict(inputs=dict(clk=clk,we=we,rd=rd,wa=wa,di=di)) for clk in (0,1))
+    save_report(output/"events.jsonl", "".join(json.dumps(x)+"\n" for x in events))
+    changed = words.copy()
+    changed[3], changed[11] = 5, 9
+    wanted = [None, *words, words[15], words[15], words[15], 9, *changed]
+    waveform = [v for before, after in zip([None]+wanted[:-1],wanted,strict=True) for v in (before,after)]
+    design = (HERE/"sample.xum").read_text()
+    save_report(output/"bad.xum", design.replace("!(we | previous)", "!we"))
+    original = HERE/"sample.xum"
+    for tag, path in (("base",original), ("unguarded",output/"bad.xum"), ("restore",original)):
+        args = ["--ro-bind",exe,"/xumi",*libs([exe]),"--ro-bind",path,"/probe.xum",
+                "--ro-bind",dest/"native/first/data.hex","/initial.hex",
+                "--ro-bind",output/"events.jsonl","/events.jsonl","--chdir","/tmp",
+                "/xumi","/probe.xum","--image","DATA=/initial.hex","--events","/events.jsonl"]
+        proc = run(args,output/(tag+".log"))
+        if proc.returncode:
+            raise ValueError("capture simulation "+tag)
+        rows = [json.loads(line) for line in proc.stdout.splitlines()]
+        summary = rows.pop()
+        actual = [row["after"]["q"] for row in rows]
+        if summary["events"] != len(events) or len(actual) != len(events):
+            raise ValueError("incomplete capture")
+        mismatch = [i for i in range(3, len(events)) if actual[i] != waveform[i]]
+        if tag == "unguarded":
+            if not mismatch or mismatch[0] != 39 or actual[39] != 9:
+                raise ValueError("missing first-cycle guard: "+str(mismatch[:5]))
+        elif mismatch:
+            raise ValueError(f"capture mismatch {tag}: {mismatch[:5]}")
+    return dict(levels=len(events), first_checked=3, discrepancies=0, unguarded_first_error=39,
+                held=words[15], updated=9, restored=True)
+
+
 def main():
     cli = ArgumentParser(description=__doc__)
     for key in ("out","first","labels","package","training","planes","fields","kit"):
@@ -89,7 +129,9 @@ def main():
         proc = run([*reader,*command,"verify"],args.report/"verify.log")
         if proc.returncode:
             return proc.returncode
-        save_report(args.report/"report.json",proc.stdout)
+        result = json.loads(proc.stdout)
+        result["events"] = capture(args.kit.resolve()/"xumi", dest, args.report.resolve(), result.pop("initial"))
+        save_report(args.report/"report.json",json.dumps(result, indent=2)+"\n")
     return 0
 
 

@@ -1,10 +1,10 @@
 """Collect independent EG4 distributed memory controls under the normal TD isolation."""
 from argparse import ArgumentParser
+import json
 import os
 from pathlib import Path
-
-import json
 from time import monotonic_ns
+
 from ...evidence_output import save_report
 from ..td.__main__ import execute
 from ..tdtruth.__main__ import HERE as TRUTH
@@ -44,7 +44,7 @@ def main():
     for field in ("td-root", "license-dir", "out"):
         cli.add_argument("--"+field, required=True, type=Path)
     runs = {"first": ("first",), "labels": LABELS, "checks": CHECKS,
-            "placement": PLACEMENTS, "controls": ("tie", "far"), "second": ("second", "near"),
+            "free": ("free",), "placement": PLACEMENTS, "controls": ("tie", "far"), "second": ("second", "near"),
             "unseen": ("row0", "row32", "again")}
     cli.add_argument("--group", choices=runs, required=True)
     args = cli.parse_args()
@@ -54,11 +54,11 @@ def main():
     args.out.mkdir()
     adc = "".join(f"set_pin_assignment {{{pin}}} {{LOCATION=P{pad}; IOSTANDARD=LVCMOS33;}}\n"
                   for pin, pad in PADS.items())
-    if args.group in ("placement", "controls", "second", "unseen"):
+    if args.group in ("free", "placement", "controls", "second", "unseen"):
         for case in runs[args.group]:
             rtl, extra = combined(case)
             status = collect(args, case, rtl, adc+extra)
-            reject = case in ("blocked", "shared", "five", "four", "tie", "second")
+            reject = case in ("free","blocked", "shared", "five", "four", "tie", "second")
             if status != int(reject):
                 return 1
         return 0
