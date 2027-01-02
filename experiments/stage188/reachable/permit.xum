@@ -1,0 +1,9 @@
+module permit(in request: bit, in inhibit: bit, in clk: clock, out permit_out: bit) {
+    timing {
+        clock clk = period(1000ps)
+        input request relative rising(clk) min 0ps max 0ps
+        input inhibit relative rising(clk) min 0ps max 0ps
+        output permit_out relative rising(clk) min 0ps max 0ps
+    }
+    drive permit_out = request & !inhibit
+}

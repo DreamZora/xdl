@@ -1,0 +1,5 @@
+{
+  "part": "sparse_inputs",
+  "package": "four",
+  "pins": {"request": "1", "inhibit": "2", "clk": "3", "permit_out": "4"}
+}
