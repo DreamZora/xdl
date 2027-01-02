@@ -1,0 +1,125 @@
+"""Check the transfer against the measured codes before reading actual placement and routing."""
+from copy import deepcopy
+import json
+from pathlib import Path
+
+from decode import decode
+from fanout import flip
+from frames import check, parse
+from pins import at, changes
+from projection import frames
+from readback import reject
+from tiles import split
+
+
+def actual(folder, plan, ports, drivers, decoded):
+    report = json.loads((folder/"report.json").read_bytes())
+    table = report["device_bindings"]
+    cells = json.loads((folder/"circuit.json").read_bytes())["cells"]
+    layout = json.loads((folder/"layout.json").read_bytes())
+    check(report["implementation"]=="native" and report["board"]=="not_run" and
+          report["timing"]=="not_verified","unmeasured conditions")
+    outputs, inputs = {}, {}
+    for cell,site in zip(cells,layout["sites"],strict=True):
+        place = table["sites"][site]
+        wire = place["pins"]["p"]
+        x,y,_ = split(wire)
+        check(place["pad"]==ports[wire]==cell["name"] and (x,y)==(place["x"],place["y"]), "electrode")
+        if wire in drivers:
+            check(wire not in inputs and cell["kind"]=="input","source")
+            inputs[wire] = cell["outputs"]["O"]
+        else:
+            check(wire not in outputs and cell["kind"]=="output","destination")
+            outputs[wire] = cell["inputs"]["I"]
+    check(outputs.keys()==plan["paths"].keys() and inputs.keys()==set(drivers) and
+          len(set(inputs.values()))==len(inputs),"endpoint inventory")
+    wires = table["wires"]
+    graph = {(s["from"],s["index"]):s for s in table["switches"]}
+    routes = {}
+    for key,items in layout["routes"].items():
+        for src,index in items:
+            edge = graph[src,index]
+            dst = wires[edge["to"]]
+            check(dst not in routes and not edge["invert"],"duplicate or inverted assignment")
+            if dst in plan["passes"]:
+                pool = "pass_"+dst
+                check(table["pools"][pool]==1 and edge["claims"]=={pool:1},"feedthrough capacity")
+            routes[dst] = wires[src],int(key)
+    check(routes.keys()==decoded.keys(),"wrong branch set")
+    for terminal,trail in plan["paths"].items():
+        net = inputs[plan["target"][terminal][2]]
+        check(outputs[terminal]==net,"wrong root")
+        for dst in trail:
+            check(routes[dst]==(decoded[dst], net),"wrong branch")
+    return report["data_sha256"]
+
+
+def controls(plan, raw, evidence, dropped):
+    image = frames(raw)
+    source, field = plan["active"][dropped]
+    fake = deepcopy(plan)
+    fake["choices"][dropped]["unrelated"] = field
+    errors = [reject("unrecognized or duplicate selector",decode,fake,image,evidence)]
+    profiles,locate,links,proofs,boundary = evidence
+    parallel = links | {dropped:links[dropped]+[source]}
+    errors.append(reject("insufficient evidence",decode,plan,image,(profiles,locate,parallel,proofs,boundary)))
+    fake = deepcopy(plan)
+    fake["target"][dropped] = "wrong","wrong","other",None
+    errors.append(reject("wrong electrode",decode,fake,image,evidence))
+    errors.append(reject("unrecognized or duplicate selector",decode,plan,flip(raw,next(iter(field))),evidence))
+    borrowed = plan["passes"].keys() & plan["active"].keys()
+    for dst in borrowed:
+        p = next(iter(plan["active"][dst][1]))
+        reject("pass truth",decode,plan,flip(raw,p),evidence)
+    check(decode(plan,frames(raw),evidence)==decode(plan,image,evidence),"recovery")
+    return dict(rejected=errors,borrowed_faults=len(borrowed))
+
+
+def prune(plan, dropped):
+    trimmed = deepcopy(plan)
+    del trimmed["paths"][dropped]
+    used = {n for path in trimmed["paths"].values() for n in path}
+    pruned = trimmed["active"].keys() - used
+    check(pruned and set(plan["paths"][dropped]) & used,"no shared path")
+    for node in pruned:
+        del trimmed["active"][node]
+    return trimmed, {p:v for node in pruned for p,v in plan["active"][node][1].items()}
+
+
+def verify(stats, plan, evidence, binding, dropped):
+    native = Path("/native")
+    drivers,ports = binding
+    check(json.loads((native/"status.json").read_bytes())==
+          dict(base="delivered",cut="E_IMPLEMENT",prune="delivered",restore="delivered"), "outcomes")
+    reference = parse(Path("/serial.bit").read_bytes(),"yadan_monitor")
+    stats.update(revision=(native/"revision.txt").read_text().strip(),board="not_run",timing="not_verified",
+                 frames=len(reference),cases={})
+    check(len(reference)==1259,"frame count")
+    pruned, removed = prune(plan,dropped)
+    for name,model in (("base",plan),("prune",pruned),("restore",plan)):
+        folder = native/name/"delivery"
+        raw = (folder/"image.bit").read_bytes()
+        image = frames(raw)
+        links,values = decode(model,image,evidence)
+        wrong = sum(at(reference,p)!=v for p,v in values.items())
+        row = stats["cases"][name] = dict(switches=len(links),terminals=len(model["paths"]),
+                                         nets=len(drivers),bits=len(values),wrong=wrong)
+        check(not wrong and decode(model,reference,evidence)==(links,values),"vendor values")
+        check(sum(int.from_bytes(group,"big").bit_count() for group in image)==sum(values.values()),
+              "out of scope write")
+        identity = actual(folder,model,ports,drivers,links)
+        if name=="base":
+            initial, baseline, key = raw,image,identity
+            stats["faults"] = controls(model,raw,evidence,dropped)
+            inverted = links.copy()
+            inverted[dropped] = "other"
+            reject("wrong branch",actual,folder,model,ports,drivers,inverted)
+            stats["faults"]["rejected"].append("wrong branch")
+        if name=="prune":
+            check(not any(at(image,p) for p in removed), "discarded branch")
+            check(changes(image,baseline)=={p for p,v in removed.items() if v}, "incorrect branch diff")
+            row.update(removed=len(removed), changed=sum(removed.values()))
+        if name=="restore":
+            check(raw==initial, "unrestored bytes")
+        check(key==identity,"different compiled graph")
+    stats["restored"] = True
