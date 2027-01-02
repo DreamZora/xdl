@@ -46,7 +46,7 @@ def inactive(graph, case, selected):
     return {w["bit"] for name,s in branches.items() if name not in active for w in s["writes"]}
 
 
-def count_writes(graph, root, case, written, actual, reference):
+def count_writes(graph, root, case, written, actual, reference, shared_enable):
     layout = json.loads((root/"layout.json").read_bytes())
     table = json.loads((root/"report.json").read_bytes())["device_bindings"]
     edges = {(s["from"],s["index"]):s for s in table["switches"]}
@@ -77,9 +77,13 @@ def count_writes(graph, root, case, written, actual, reference):
         check(data.keys() == written.keys() == expected-unused, "missing or unowned request")
         shape = Counter(alias(v) for v in data.values())
         direct = shape.pop("direct")
-        check(shape == dict(trigger=len(table["groups"]), paired=68, d=10, ce=12, clk=7), "unexpected sharing")
+        check(all(alias(data[p]) == "paired" for p in shared_enable), "missing paired enable")
+        triggers = len(table["groups"])
+        paired = 68 + len(shared_enable)
+        check(shape == dict(trigger=triggers, paired=paired, d=10, ce=12, clk=7), "unexpected sharing")
         total = sum(map(len,data.values()))
-        check(total == len(data)+123+len(table["groups"]) and direct+97+len(table["groups"]) == len(data), "request census")
+        check(total == len(data)+55+triggers+paired and direct+29+triggers+paired == len(data),
+              "request census")
         return total, shape
 
     total, overlap = valid(owners)
@@ -101,15 +105,29 @@ def count_writes(graph, root, case, written, actual, reference):
     payload = int.from_bytes(b"".join(actual), "big")
     target = int.from_bytes(b"".join(reference), "big")
     unknown = FRAMES*WIDTH*8-len(expected)
-    unknown_ones = (target & ~bitmap(expected)).bit_count()
-    check(not (payload ^ target) & bitmap(expected) and not payload & ~target, "payload mismatch")
+    covered = bitmap(expected)
+    unknown_ones = (target & ~covered).bit_count()
+    unassigned = ((1 << (FRAMES*WIDTH*8))-1) ^ covered
+    unknown_zeros = (unassigned & ~target).bit_count()
+    check(unknown_zeros+unknown_ones == unknown and len(written)+len(unused)+unknown == FRAMES*WIDTH*8,
+          "unclassified position")
+
+    def verify_bits(data):
+        check(not (data ^ target) & covered, "payload mismatch")
+        check(not data & ~covered, "unassigned high")
+
+    if case == "base":
+        stray = next(p for p in range(FRAMES*WIDTH*8) if p not in expected and not
+                     reference[p//(WIDTH*8)][(p//8)%WIDTH] & (128 >> (p%8)))
+        result["rejected"].append(reject("unassigned high", verify_bits, payload | bitmap([stray])))
+    verify_bits(payload)
     check(not payload & bitmap(unused), "inactive settings")
     check((target & ~payload).bit_count() == unknown_ones, "payload accounting")
     actual_file = (root/"image.bit").read_bytes()
     td_file = Path("/"+case+".bit").read_bytes()
     result.update(transfer(td_file, actual_file))
     check(result["ec_region_equal"] == (actual == reference), "EC consistency")
-    result.update(unexplained_ones=unknown_ones, unexplained_zeroes=unknown-unknown_ones, unknown=unknown,
+    result.update(unexplained_ones=unknown_ones, unexplained_zeroes=unknown_zeros, unknown=unknown,
                   extra_high=(payload & ~target).bit_count(), payload_equal=actual == reference,
                   complete_file_equal=actual_file == td_file)
     return result
