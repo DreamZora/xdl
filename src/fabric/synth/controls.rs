@@ -136,9 +136,17 @@ pub(super) fn covers(
         covers
     };
     let mut mixed = Vec::new();
+    let mut folded = Vec::new();
     allocate(&logic, &dedicated, modes, |variant, suffix| {
+        if let Some(toggle) = toggles(&variant, &dedicated, modes) {
+            folded.extend(map(toggle, &format!("{suffix}-toggle")));
+        }
         mixed.extend(map(variant, suffix));
     });
+    if let Some(toggle) = toggles(&logic, &dedicated, modes) {
+        folded.extend(map(toggle, "-toggle"));
+    }
+    mixed.extend(folded);
 
     // Preserve both original covers and their order, including diagnostics
     // from ordinary lowering if no supported pin cover exists.
@@ -156,6 +164,39 @@ pub(super) fn covers(
     }
     pins.extend(mixed);
     Ok(pins)
+}
+
+// The bounded cut frontier can lose the common boundary of both arms
+// when a complex select has many cheaper partial cuts. Keep the original
+// decomposition and offer one more D-only cover per control allocation.
+// A physical CE may be unavailable even when the inventory is sufficient.
+fn toggles(
+    logic: &Network,
+    dedicated: &[Dedicated],
+    modes: &HashMap<&str, usize>,
+) -> Option<Network> {
+    let mut extra = None;
+    for (index, _, request) in dedicated {
+        let Some((enable, high, update)) = request.enable else {
+            continue;
+        };
+        let cell = &logic.cells[*index];
+        let q = cell.outputs["Q"];
+        // Feedback::enable proved that the other arm holds this exact Q.
+        // Never replace a reset mux or a direct enable's payload with XOR.
+        if cell.inputs.contains_key("EN")
+            || cell.inputs["D"] != request.next
+            || enable == q
+            || !modes.contains_key(if high { "truth:0110" } else { "truth:1001" })
+            || !logic.inverts(update, q)
+        {
+            continue;
+        }
+        let variant = extra.get_or_insert_with(|| logic.fork_for_cover());
+        let d = variant.toggle(q, enable, high);
+        variant.cells[*index].inputs.insert("D".into(), d);
+    }
+    extra
 }
 
 // Each mode key already distinguishes edge, reset, init and CE polarity.

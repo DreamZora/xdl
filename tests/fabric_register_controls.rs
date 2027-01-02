@@ -260,3 +260,55 @@ fn only_live_requests_consume_matching_enables_and_original_choices_stay_first()
         BTreeSet::from([vec!["bank[0]", "bank[1]"], vec!["bank[2]", "bank[3]"]])
     );
 }
+
+#[test]
+fn a_spare_enable_does_not_hide_the_data_toggle_or_change_its_polarity() {
+    let mut device = compile(PART).unwrap().device;
+    for kind in [
+        "dff",
+        "dff_ce_high",
+        "dff_ce_low",
+        "truth:10",
+        "truth:0110",
+        "truth:1001",
+    ] {
+        device.sites.push(Site {
+            kind: kind.into(),
+            ..Site::default()
+        });
+    }
+    let text = "module retain(in clk: clock, in en: bit @p, in d: bit @p, out q: bit @p) {
+        domain p = rising(clk) reset none
+        sync p {
+            reg held: bit
+            next held = en ? !held : held
+            drive q = held
+        }
+    }";
+    for (expr, gate, dedicated) in [
+        ("en ? !held : held", "truth:0110", "dff_ce_high"),
+        ("!en ? held : !held", "truth:0110", "dff_ce_high"),
+        ("en ? held : !held", "truth:1001", "dff_ce_low"),
+        ("!en ? !held : held", "truth:1001", "dff_ce_low"),
+    ] {
+        let source = text.replace("en ? !held : held", expr);
+        let choices = alternatives(&design(&source), &device).unwrap();
+        assert!(choices[0].1.cells.iter().any(|c| c.kind == dedicated));
+        let (_, folded) = choices
+            .iter()
+            .find(|(label, _)| label.ends_with("-toggle"))
+            .unwrap();
+        let cell = |name: &str| folded.cells.iter().find(|c| c.name == name).unwrap();
+        let op = folded.cells.iter().find(|c| c.kind == gate).unwrap();
+        assert_eq!(cell("held").kind, "dff");
+        assert_eq!(cell("held").inputs["D"], op.outputs["O"]);
+        assert_eq!(op.inputs["I0"], cell("en").outputs["O"]);
+        assert_eq!(op.inputs["I1"], cell("held").outputs["Q"]);
+    }
+    let other = text.replace("!held", "!d");
+    let reset = CAPTURE.replace("en ? d : held", "en ? !held : held");
+    for source in [other, reset] {
+        let choices = alternatives(&design(&source), &device).unwrap();
+        assert!(choices.iter().all(|(label, _)| !label.contains("-toggle")));
+    }
+}

@@ -239,14 +239,24 @@ impl Network {
         None
     }
 
-    // Fork only for a second liveness/cover pass. Cuts are immutable;
-    // neither pass constructs new gates or needs the gate interning table.
+    // Each cover gets its own cells and can append local cuts without
+    // changing the shared gates. No need to copy the interning table.
     pub fn fork_for_cover(&self) -> Self {
         Self {
             cuts: self.cuts.clone(),
             cells: self.cells.clone(),
             ..Self::gates()
         }
+    }
+
+    pub fn inverts(&self, net: Net, input: Net) -> bool {
+        self.cuts[net]
+            .as_ref()
+            .is_some_and(|cut| cut.pins == [input] && cut.table == [1, 0])
+    }
+
+    pub fn toggle(&mut self, q: Net, enable: Net, high: bool) -> Net {
+        self.function(&[q, enable], if high { 0b0110 } else { 0b1001 })
     }
 
     // A retained gate boundary can make an intermediate cut too large:
