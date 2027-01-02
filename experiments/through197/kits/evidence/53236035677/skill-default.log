@@ -1,0 +1,57 @@
+/tmp/tmp.GvV2slgamp/tag_word.jsonl: {"checked":1,"engine":"interpreter","samples":1,"status":"ok"}
+/tmp/tmp.GvV2slgamp/tag_word.jsonl: {"checked":1,"engine":"interpreter","samples":1,"status":"ok"}
+/tmp/tmp.GvV2slgamp/pick.jsonl: {"checked":2,"engine":"interpreter","samples":2,"status":"ok"}
+/tmp/tmp.GvV2slgamp/word_ops.jsonl: {"checked":2,"engine":"interpreter","samples":2,"status":"ok"}
+/tmp/tmp.GvV2slgamp/io_reference.jsonl: {"checked":2,"engine":"interpreter","samples":2,"status":"ok"}
+/tmp/tmp.GvV2slgamp/optional_sample.jsonl: {"checked":3,"engine":"interpreter","samples":3,"status":"ok"}
+/tmp/tmp.GvV2slgamp/optional_sample.jsonl: {"checked":2,"engine":"interpreter","samples":2,"status":"ok"}
+adder/test.jsonl: {"checked":3,"engine":"interpreter","samples":3,"status":"ok"}
+blink/eight_hz.jsonl: {"checked":5,"engine":"interpreter","samples":5,"status":"ok"}
+lanes/test.jsonl: {"checked":3,"engine":"interpreter","samples":3,"status":"ok"}
+lanes/reverse.jsonl: {"checked":3,"engine":"interpreter","samples":3,"status":"ok"}
+signed/test.jsonl: {"checked":3,"engine":"interpreter","samples":3,"status":"ok"}
+ram/masked_store.jsonl: {"checked":8,"engine":"interpreter","samples":8,"status":"ok"}
+crossing/alarm_bridge.jsonl: {"checked":13,"engine":"interpreter","events":13,"status":"ok"}
+stream/pixel_pipe.jsonl: {"checked":9,"engine":"interpreter","samples":9,"status":"ok"}
+pair/test.jsonl: {"checked":5,"engine":"interpreter","samples":5,"status":"ok"}
+{
+  "after_values": 3,
+  "artifacts": {
+    "map": "/tmp/tmp.GvV2slgamp/lanes.sv.map.json",
+    "sv": "/tmp/tmp.GvV2slgamp/lanes.sv"
+  },
+  "checked": 3,
+  "config": "reversed",
+  "engine": "interpreter",
+  "format": "xumi-project-summary-v1",
+  "identity": "ff3734261860869b1574f641ff29ae90ffb3bad40c799a186e63939c71f2120e",
+  "samples": 3,
+  "status": "passed",
+  "tests": 1,
+  "top": "lanes"
+}
+{
+  "after_values": 3,
+  "checked": 3,
+  "config": "reversed",
+  "engine": "interpreter",
+  "format": "xumi-project-summary-v1",
+  "identity": "ff3734261860869b1574f641ff29ae90ffb3bad40c799a186e63939c71f2120e",
+  "ok": true,
+  "samples": 3,
+  "status": "passed",
+  "tests": 1,
+  "top": "lanes",
+  "verified": [
+    "map",
+    "sv"
+  ]
+}
+{"ok":true,"top":"blink","verified":["map","sv"]}
+/tmp/tmp.GvV2slgamp/typed.jsonl: {"checked":4,"engine":"interpreter","samples":4,"status":"ok"}
+/tmp/tmp.GvV2slgamp/copied.jsonl: {"checked":3,"engine":"interpreter","samples":3,"status":"ok"}
+/tmp/tmp.GvV2slgamp/grouped.jsonl: {"checked":5,"engine":"interpreter","samples":5,"status":"ok"}
+smoke.jsonl: {"checked":3,"engine":"interpreter","samples":3,"status":"ok"}
+Expected fault reproduced: sample 4, after, a=1 instead of 0.
+{"format":"xumi-mutants-v1","solver_invoked":false,"status":"reproduced","witnessed_mutants":1}
+All eight examples passed, including fault detection and the corrected preview.
