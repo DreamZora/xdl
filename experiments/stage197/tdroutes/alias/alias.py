@@ -55,13 +55,13 @@ def relative(wire, x, y):
     return a-x,b-y,label
 
 
-def evidence(files, nodes, incoming):
+def evidence(files, nodes, incoming, *, include_edge=False):
     observations = defaultdict(Counter)
     for path in files:
         for network in wires(path.read_text()):
             for dst, src in network.items():
                 x,y,name = split(dst)
-                if not tile(x,y):
+                if not tile(x,y) and not (include_edge and y == 0):
                     continue
                 candidate = conductors.possible(src, network, nodes, incoming[dst])
                 if len(candidate) == 1:

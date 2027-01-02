@@ -20,7 +20,7 @@ def main():
     cli = ArgumentParser(description=__doc__)
     cli.add_argument("--archive", type=Path, required=True)
     cli.add_argument("--out", type=Path, required=True)
-    cli.add_argument("action", choices=("survey","prepare","boundary"))
+    cli.add_argument("action", choices=("survey","prepare","boundary","mixed"))
     args = cli.parse_args()
     os.umask(0o077)
     args.archive = args.archive.resolve(strict=True)
@@ -34,7 +34,7 @@ def main():
             src = args.original/folder/name/"td/design.pnl"
             dst = "fit" if i < 4 else "review"
             command.extend(["--ro-bind", src.resolve(strict=True), "/"+dst+"/"+name])
-    script = {"survey":"alias", "prepare":"resolve", "boundary":"boundary"}[args.action]
+    script = {"survey":"alias", "prepare":"resolve", "mixed":"resolve", "boundary":"boundary"}[args.action]
     for name in ("alias", "resolve", "witness", "boundary"):
         command += ["--ro-bind", HERE/(name+".py"), "/"+name+".py"]
     (args.out/"data").mkdir()

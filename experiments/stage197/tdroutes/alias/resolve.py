@@ -3,6 +3,7 @@ from collections import Counter
 from copy import deepcopy
 from pathlib import Path
 import json
+import sys
 import tomllib
 
 import alias
@@ -41,10 +42,10 @@ def append(plan, dst, trail):
     plan["paths"][dst] = list(trail)
 
 
-def extend(table, text, profiles, locate, baseline):
+def extend(table, text, profiles, locate, baseline, *, mixed=False):
     groups = alias.mentions()
     nodes, incoming = alias.graph(text, groups)
-    aliases = {name:alias.evidence(files, nodes, incoming) for name,files in groups.items()}
+    aliases = {name:alias.evidence(files, nodes, incoming, include_edge=mixed) for name,files in groups.items()}
     check(len(baseline["paths"]) == 73, "expected original full path inventory")
     plan = deepcopy(baseline)
     claimed = {w["bit"] for s in table["sites"]+table["switches"] for w in s["writes"]}
@@ -120,9 +121,12 @@ def main():
     profiles, locate = gaps.install()
     learn.extend(profiles)
     baseline, _ = paths.analyze(table, text, profiles, locate, True)
-    plan, report = extend(table, text, profiles, locate, baseline)
+    mixed = sys.argv[1] == "mixed"
+    plan, report = extend(table, text, profiles, locate, baseline, mixed=mixed)
+    check(report["witnessed"] == (2 if mixed else 3), "original witness count")
     print(json.dumps(report, indent=2))
-    paths.emit(table, plan)
+    if not mixed:
+        paths.emit(table, plan)
 
 
 if __name__ == "__main__":

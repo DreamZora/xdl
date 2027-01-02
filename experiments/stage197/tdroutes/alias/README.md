@@ -21,6 +21,7 @@ pair=(taskset -c 3 python3 -B -m experiments.stage197.tdroutes.alias --archive "
 "${pair[@]}" survey --out "$NEW/survey"
 "${pair[@]}" boundary --out "$NEW/boundary"
 "${pair[@]}" prepare --out "$NEW/prepared"
+"${pair[@]}" mixed --out "$NEW/mixed"
 probe=(taskset -c 3 python3 -B -m experiments.stage197.tdroutes.alias.probe --archive "$ARCHIVE")
 "${probe[@]}" --out "$NEW/plan"
 export TD_ROOT TD_LICENSE_DIR
@@ -28,7 +29,7 @@ bash experiments/stage197/tdroutes/alias/reload.sh "$ARCHIVE" "$NEW/plan" "$NEW/
 "${probe[@]}" --vendor "$NEW/reload" --out "$NEW/controls"
 ```
 
-`prepared/witness.json` 的每个键是物理目的位置，记录同一配置下所有来源、每组相对候选及计数和有重数的入边。核对用 [resolves](witness.py)，按新位置的实际入边和**全部**等码来源再核验；若新增了未见等码项，原记录不得用于证明新集合。原始导线名称和坐标、控制表与重载诊断保留在本机。
+`mixed` 有意混合底边和逻辑区，复现 `0a7f37f2` 的额外反例，不能作为后续接线依据。`prepared/witness.json` 的每个键是物理目的位置，记录同一配置下所有来源、每组相对候选及计数和有重数的入边。核对用 [resolves](witness.py)，按新位置的实际入边和**全部**等码来源再核验；若新增了未见等码项，原记录不得用于证明新集合。原始导线名称和坐标、控制表与重载诊断保留在本机。
 
 ## 边界中段要用不同的接线交叉验证
 
