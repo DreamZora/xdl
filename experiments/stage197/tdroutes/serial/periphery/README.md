@@ -13,3 +13,24 @@
 1. 选取串口默认稿和 `default-15` 的既有普通导出，不读取目标。固定 P34 与全局入口。先只删 `vtk25 → hpspx3`，再只删 `hpspx3 → hspx3r`，再同时删除，逐项与原稿比较。若两项孤立变化独立且共删时多清除另两位，才测试其是否与中间点的使用有关。另改一段或多段时若仍无法区分则保留不明。断线仅作校准，不得据此宣称通过路由检查。
 2. 从[双终端校准](../../../tdclock/README.md)左、右分列独立求交。只有共享设置与串口共删的额外变化逐位一致，且与常规选择位互斥、实际线路和正反向对照均通过，才附着在共同入口上；不是某条单边的独占新码。另用手写灯双向分支核对只撤部分用户和撤回。
 3. 对两个串口布局复查全部未用脚选项和默认设置恢复。配置两位按上一轮独立证据，在新布局分别切换并合改；用错误的漏写零、错误用户数和恢复反例检查。器件选择、其余选项、命令及布局不应发生意外改变。
+
+## 在已获准的同机环境复跑
+
+`ARCHIVE` 是本机私有 `through197` 归档，TD 与 LICENSE_DIR 指定安装和授权目录。使用全新的前缀 `p`，保留 [三脚校准](../../../tdcarry/transport/invariants.md)、[首轮未用脚对照](../../../tdcarry/transport/README.md)、[另一串口控制](../pads/README.md)、`clk-mux-td-2`、串口第七份交付和 `serial-residual-classify-1` 归档。先捕获非目标工程；原始布局和设置来源在 [capture.py](capture.py) 中固定。所有训练输入须明确指定。
+
+```bash
+set -eu
+umask 077
+p="$ARCHIVE/tdcarry/serial-periphery"
+use=(flock -x "$ARCHIVE/.td-session.lock" taskset -c 3 python3 -B -m)
+module=experiments.stage197.tdroutes.serial.periphery
+for name in serial hand other; do
+    "${use[@]}" "$module.capture" "$name" --archive "$ARCHIVE" --td-root "$TD" \
+        --license-dir "$LICENSE_DIR" --out "$p-$name-1"
+done
+"${use[@]}" "$module" --archive "$ARCHIVE" --out "$p-train-1" train \
+    --serial "$p-serial-1" --hand "$p-hand-1" --other "$p-other-1"
+"${use[@]}" "$module" --archive "$ARCHIVE" --out "$p-audit-1" audit --trained "$p-train-1"
+```
+
+训练与读回分别生成 `report.json`。训练输出中 `data/extra.json` 给合图，按 `device`、`clock`、`unused` 分开使用；`controls.json` 只查无拉、保持分组。实际合图时另核对初始值为 1 的未用脚被显式清零，不把只在旧交付读到 0 计为已经写出。
