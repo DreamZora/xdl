@@ -1,0 +1,18 @@
+{
+  "base": "delivered",
+  "d": "delivered",
+  "ce": "delivered",
+  "rst": "delivered",
+  "clk": "delivered",
+  "data": "delivered",
+  "mixed": "delivered",
+  "all": "delivered",
+  "zero": "delivered",
+  "together": "delivered",
+  "cut_d": "E_IMPLEMENT",
+  "cut_ce": "E_IMPLEMENT",
+  "cut_rst": "E_IMPLEMENT",
+  "cut_clk": "E_IMPLEMENT",
+  "conflict": "E_IMPLEMENT",
+  "restore": "delivered"
+}

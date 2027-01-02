@@ -1,0 +1,110 @@
+{
+  "nodes": 26,
+  "edges": 25,
+  "rejected": [
+    "not a single directed hop",
+    "not a single directed hop",
+    "pad route code",
+    "pad route code",
+    "pad route code",
+    "pad route code",
+    "pad route code"
+  ],
+  "revision": "d1bfd340b15ad125eb5839a5dc7c19a94eb9c9af30af8b0e79e520d569beb5aa",
+  "paths": {
+    "base": {
+      "decoded": [],
+      "different": 0,
+      "changes": 0,
+      "switches": 244,
+      "pad_hops": 11,
+      "frames": 1259
+    },
+    "d": {
+      "decoded": [
+        "d"
+      ],
+      "different": 0,
+      "changes": 10,
+      "switches": 246,
+      "pad_hops": 13,
+      "frames": 1259
+    },
+    "ce": {
+      "decoded": [
+        "ce"
+      ],
+      "different": 0,
+      "changes": 12,
+      "switches": 245,
+      "pad_hops": 12,
+      "frames": 1259
+    },
+    "rst": {
+      "decoded": [
+        "rst"
+      ],
+      "different": 0,
+      "changes": 4,
+      "switches": 245,
+      "pad_hops": 12,
+      "frames": 1259
+    },
+    "clk": {
+      "decoded": [
+        "clk"
+      ],
+      "different": 0,
+      "changes": 12,
+      "switches": 245,
+      "pad_hops": 11,
+      "frames": 1259
+    },
+    "data": {
+      "decoded": [
+        "ce",
+        "d",
+        "rst"
+      ],
+      "different": 0,
+      "changes": 26,
+      "switches": 248,
+      "pad_hops": 15,
+      "frames": 1259
+    },
+    "mixed": {
+      "decoded": [
+        "ce",
+        "clk",
+        "d",
+        "rst"
+      ],
+      "different": 0,
+      "changes": 38,
+      "switches": 249,
+      "pad_hops": 15,
+      "frames": 1259
+    },
+    "all": {
+      "decoded": [],
+      "different": 0,
+      "changes": 47,
+      "switches": 245,
+      "pad_hops": 11,
+      "frames": 1259
+    },
+    "zero": {
+      "decoded": [
+        "clk"
+      ],
+      "different": 0,
+      "changes": 59,
+      "switches": 244,
+      "pad_hops": 11,
+      "frames": 1259
+    }
+  },
+  "absolute": 3207,
+  "board": "not_run",
+  "timing": "not_verified"
+}
