@@ -99,7 +99,16 @@ fn a_constant_is_replicated_only_across_disjoint_exits() {
             let cut = fabric.with_disabled_switches(&[off.into()]).unwrap();
             assert!(run(&cut, None).is_err());
         }
+        let inverted = raw.replace("name=\"other\"", "name=\"other\",invert=true");
+        let paired = inverted.replace("name=\"last\"", "name=\"last\",invert=true");
+        assert_eq!(
+            view.run(&compile(&paired).unwrap(), &pins, 1, None)
+                .unwrap()
+                .image,
+            [15]
+        );
         for bad in [
+            inverted,
             raw.replace("from=\"middle\",to=\"b\"", "from=\"b\",to=\"middle\""),
             raw.replace("sources=2", "sources=1"),
         ] {

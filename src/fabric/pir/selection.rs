@@ -156,12 +156,13 @@ fn legacy_pool_peak(occupied: &BTreeMap<String, u64>, targets: &Targets) -> BigR
 pub(super) struct Covers {
     pub direct: Vec<(String, Circuit)>,
     original: usize,
+    shared: usize,
     pub conflicts: Vec<String>,
 }
 
 impl Covers {
     pub(super) fn include_reachable(&mut self, fabric: &Fabric<'_>, pins: &PinMap) {
-        reachable::extend(&mut self.direct, fabric, pins);
+        self.shared = reachable::extend(&mut self.direct, fabric, pins);
     }
 }
 
@@ -188,6 +189,7 @@ pub(super) fn alternatives(
     output_shadow::extend(&mut covers, view.design, fabric, pins);
     let mut result = Covers {
         original: covers.len(),
+        shared: covers.len(),
         direct: covers,
         conflicts,
     };
@@ -232,6 +234,7 @@ pub(super) fn search(
     let Covers {
         direct: mut covers,
         original,
+        mut shared,
         mut conflicts,
     } = candidates;
     let initial_conflicts = conflicts.len();
@@ -270,7 +273,9 @@ pub(super) fn search(
             .map(|i| (i, false))
             .chain(range.map(|i| (i, true)))
     };
-    let mut queue = proposals(0..original);
+    // Keep existing fanout replicas ahead of the new split-constant covers.
+    let batches = |start, boundary, end| proposals(start..boundary).chain(proposals(boundary..end));
+    let mut queue = batches(0, original, original);
     let mut expanded = false;
     loop {
         let Some((cover, copy)) = queue.next() else {
@@ -280,10 +285,10 @@ pub(super) fn search(
             expanded = true;
             if profile.is_none() {
                 covers.truncate(direct);
-                reachable::extend(&mut covers, fabric, pins);
+                shared = reachable::extend(&mut covers, fabric, pins);
                 direct = covers.len();
             }
-            queue = proposals(original..direct);
+            queue = batches(original, shared, direct);
             continue;
         };
         let id = if copy {
@@ -464,6 +469,7 @@ pub(super) fn search(
         Covers {
             direct: covers,
             original,
+            shared,
             conflicts,
         }
     });
