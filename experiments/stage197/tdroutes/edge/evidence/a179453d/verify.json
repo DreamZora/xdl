@@ -1,0 +1,90 @@
+{
+  "short": {
+    "training": 37,
+    "validation": 25,
+    "matched": 9
+  },
+  "tail": {
+    "matched": 8,
+    "unique": true
+  },
+  "mid6": {
+    "total": 0,
+    "hub": 2,
+    "tail": 0,
+    "all_changes": 8,
+    "high": 3,
+    "matched": 2
+  },
+  "mid2": {
+    "total": 8,
+    "hub": 0,
+    "tail": 3
+  },
+  "east6": {
+    "total": 10,
+    "hub": 2,
+    "tail": 0,
+    "all_changes": 8,
+    "high": 3,
+    "matched": 2
+  },
+  "east2": {
+    "total": 16,
+    "hub": 0,
+    "tail": 3
+  },
+  "south6": {
+    "total": 12,
+    "hub": 2,
+    "tail": 0,
+    "all_changes": 8,
+    "high": 3,
+    "matched": 2
+  },
+  "south2": {
+    "total": 18,
+    "hub": 0,
+    "tail": 3
+  },
+  "tail2": {
+    "total": 16,
+    "hub": 0,
+    "tail": 1
+  },
+  "tail6": {
+    "total": 12,
+    "hub": 2,
+    "tail": 1
+  },
+  "restore": {
+    "total": 0,
+    "hub": 2,
+    "tail": 0
+  },
+  "distinct": 3,
+  "matches": 1,
+  "codes": 8,
+  "tail_proof": {
+    "total": 384,
+    "sources": 17,
+    "selected": 15,
+    "unobserved": 0,
+    "matches": 1
+  },
+  "other": {
+    "mid": {
+      "bypass_only": 2,
+      "outside_known": 1
+    },
+    "east": {
+      "bypass_only": 2,
+      "outside_known": 0
+    },
+    "south": {
+      "bypass_only": 2,
+      "outside_known": 0
+    }
+  },
+  "faults": 15
+}
