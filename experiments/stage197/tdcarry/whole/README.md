@@ -69,3 +69,41 @@ taskset -c 3 python3 -B -m experiments.stage197.tdcarry.whole.increments \
 ```
 
 这里对照 `modes-verify-1`、`modes-model-1`、`modes-prod-1` 及第 6 份合包。去掉 `--mode-ownership` 将按原条件在同址处拒绝，不能用开关跳过冲突检查。只有三处原站点上的这组控制允许重分配，三组之外的同值覆盖仍拒绝。
+
+### 反查剩余的 1，保留同码和无从判断的位置
+
+```sh
+taskset -c 3 python3 -B -m experiments.stage197.tdcarry.whole.extend \
+    --archive "$ARCHIVE" --out "$ARCHIVE/tdcarry/whole-grid-new" --combined 6
+```
+
+`extend` 使用原七稿的 pilot、expanded、原分频灯路径校准及 `routing-verify-1`，另挂 `tdclock/5db6a3ee/training.json`。可选 `--combined` 只进一步查看指定合包的首稿；须先用 `increments` 核实该包实际属于哪些组。以 `--routes 3 --modes 1 --mode-ownership --combined 7=reset,ties,output,routes,modes,helper` 复查普通接收端增加到 88 个的第 7 份合包。
+
+### 同址的 14 个控制候选和网格之外的 1
+
+2027-01-02 UTC · `1644e6963`。在首份六组合包的漏位中有 14 个控制候选，数量与当前 14 片寄存器相同。已知[常量使能单改还会改变其他位](../../../../docs/stage-194-eg4-clock.md#常量选择为什么不能套用单一位码)。不能把候选数相等当成确认。固定如下检验：
+
+- 从站点绑定、接脚和 PNL 逐个核实使用的控制身份，按 `tdclock/217761e7` 的常量选择码平移到目标位置，既要检查已有的极性候选，也要检查全部其余码位。与原始声明、各个工作点、不同片区和 TD 主帧逐一核对。若同一位也归其他接线所有，按完整请求查重，存在冲突则停止，不做择优。
+- 多站点重复与共享触发器先去重，分别拒绝漏零、改值、换站、与其他组冲突；撤回后重读。只有原生实际写过的位才计覆盖。未使用的脚位能否解释网格模型外的差异，按同位置的四种脚策略整帧变化集求交；余下的位不能推作默认。
+
+```sh
+taskset -c 3 python3 -B -m experiments.stage197.tdcarry.whole.control \
+    --archive "$ARCHIVE" --out "$ARCHIVE/tdcarry/whole-controls-new" --combined 7
+taskset -c 3 python3 -B -m experiments.stage197.tdcarry.whole.control \
+    --archive "$ARCHIVE" --out "$ARCHIVE/tdcarry/whole-fields-new" --combined 8 --prepare
+```
+
+第一条用 `tdclock/5db6a3ee` 的触发器极性定位和 `tdclock/217761e7` 的常量使能整组控制。未用脚对照取自 `tdcarry/transport-cmd-pads-1`。第二条不挂载目标设计的 TD 位流、布局与接线，也不挂载目标设计的原生交付。只使用原器件站点、另存的控制训练码及坐标校准输入，在本机新目录写出按物理站点名组织的观测字段 `extra.json`。每个寄存器的两种复位状态使用同一个使能字段。同片两个活动状态重复要求相同值，按不同位置计。只适用于本实验中已证明恒使能的站点；不能应用到任意有使能输入的触发器。
+
+```sh
+taskset -c 3 python3 -B -m experiments.stage197.tdcarry.whole.increments \
+    --archive "$ARCHIVE" --out "$ARCHIVE/tdcarry/whole-taps-new" \
+    --routes 4 --modes 1 --mode-ownership \
+    --combined 8=reset,ties,output,routes,modes,helper,taps
+taskset -c 3 python3 -B -m experiments.stage197.tdcarry.whole.increments \
+    --archive "$ARCHIVE" --out "$ARCHIVE/tdcarry/whole-enables-new" \
+    --routes 4 --modes 1 --mode-ownership \
+    --combined 9=reset,ties,output,routes,modes,helper,taps,enables
+```
+
+第 8、9 份合包额外核对 `modes-taps-check-1/data/extra.json`，第 9 份再核对 `whole-fields-1/extra.json`。控制字 38 位全部置一，没有可删去的零；遗漏零写的反例由同一审核入口对复位组执行。

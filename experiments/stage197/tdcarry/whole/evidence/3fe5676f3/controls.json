@@ -1,0 +1,87 @@
+{
+  "revision": "b8f04b7f200c143107c438f57d84cf327f44d7a753a3f26c6f08b3200cfb8757",
+  "previous": 4163,
+  "controls": 14,
+  "positions": 38,
+  "high": 38,
+  "polarity": 14,
+  "overlap": 0,
+  "cases": {
+    "base": {
+      "polarity": 14,
+      "additional": 24,
+      "outside": 53
+    },
+    "zero": {
+      "polarity": 14,
+      "additional": 24,
+      "outside": 53
+    },
+    "clock": {
+      "polarity": 14,
+      "additional": 24,
+      "outside": 53
+    },
+    "both": {
+      "polarity": 14,
+      "additional": 24,
+      "outside": 53
+    },
+    "one": {
+      "polarity": 14,
+      "additional": 24,
+      "outside": 53
+    },
+    "single": {
+      "polarity": 14,
+      "additional": 24,
+      "outside": 53
+    },
+    "restore": {
+      "polarity": 14,
+      "additional": 24,
+      "outside": 53
+    }
+  },
+  "faults": [
+    "missing station",
+    "missing or moved address",
+    "wrong enable level",
+    "opposite claims"
+  ],
+  "unused": {
+    "pullup": {
+      "changed": 0,
+      "among_missing": 0,
+      "overlapping_enable": 0,
+      "overlapping_original": 0
+    },
+    "none": {
+      "changed": 63,
+      "among_missing": 0,
+      "overlapping_enable": 0,
+      "overlapping_original": 0
+    },
+    "pulldown": {
+      "changed": 126,
+      "among_missing": 0,
+      "overlapping_enable": 0,
+      "overlapping_original": 0
+    },
+    "keeper": {
+      "changed": 63,
+      "among_missing": 0,
+      "overlapping_enable": 0,
+      "overlapping_original": 0
+    },
+    "restore": {
+      "changed": 0,
+      "among_missing": 0,
+      "overlapping_enable": 0,
+      "overlapping_original": 0
+    }
+  },
+  "board": "not_run",
+  "timing": "not_verified",
+  "restored": true
+}
