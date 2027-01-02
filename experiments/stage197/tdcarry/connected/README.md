@@ -6,7 +6,7 @@
 
 ## 本机复跑
 
-A 是获准的私有 through197 归档根。使用 [Actions 53313691404](https://github.com/DreamZora/xumi/actions/runs/53313691404) 的 b8f04b7f。需保留 tdcarry 下的 join-1、tieoffs-model-2、union-prepare-4、modes-model-1、modes-taps-check-1、connected-7、helper-three-1、helper-candidate-1、join-td-1 和 tdpads/plan-2。指定新目录，不覆盖上轮。原始材料、日志和整套输出都只存本机。
+A 是获准的私有 through197 归档根。使用 [Actions 53313691404](https://github.com/DreamZora/xumi/actions/runs/53313691404) 的 b8f04b7f。需保留 tdcarry 下的 join-1、tieoffs-model-2、union-prepare-4、modes-model-1、modes-taps-check-1、whole-fields-1、connected-7、connected-8、helper-three-1、helper-candidate-1、join-td-1 和 tdpads/plan-2。指定新目录，不覆盖上轮。原始材料、日志和整套输出都只存本机。
 
 ```bash
 taskset -c 3 python3 -B -m experiments.stage197.tdcarry.connected \

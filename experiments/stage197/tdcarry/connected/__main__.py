@@ -41,6 +41,7 @@ def main():
     mount(reader, carry/"tieoffs-model-2/data/device.toml", "ties.toml")
     mount(reader, carry/"modes-model-1/data/extra.json", "extra.json")
     mount(reader, carry/"modes-taps-check-1/data/extra.json", "taps.json")
+    mount(reader, carry/"whole-fields-1/extra.json", "enable.json")
     prep = reader.copy()
     mount(prep, carry/"union-prepare-4/data/device.toml", "union.toml")
     mount(prep, carry/"helper-three-1/data/device.toml", "helper.toml")
@@ -70,6 +71,7 @@ def main():
             require(result.returncode == 0 and json.loads(result.stdout)["implementation"] == "native", name)
     for name in CASES:
         mount(reader, carry/"connected-7"/name/"delivery/image.bit", "before/"+name+".bit")
+        mount(reader, carry/"connected-8"/name/"delivery/image.bit", "previous/"+name+".bit")
         mount(reader, carry/"join-td-1"/name/"td/design.bit", name+".bit")
         mount(reader, carry/"helper-candidate-1"/name/"delivery", "prior/"+name)
     mount(reader, out, "out")
