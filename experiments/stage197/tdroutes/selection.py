@@ -144,6 +144,10 @@ def calibrate(train, pads, fabric, logic):
     if prepare:
         report["structure"] = native.model(expanded, inferred)
         template = Path("/model/full/device.toml").read_text()
+    else:
+        import projection
+        from readback import reject
+        initial = projection.frames(Path("/native/restore/delivery/image.bit").read_bytes())
     runs = report["trials"] = {}
     for label, (order, combo, routes) in cases.items():
         choices = {dst:src for path in combo for src,dst in zip(path,path[1:])}
@@ -151,6 +155,38 @@ def calibrate(train, pads, fabric, logic):
         if prepare:
             branches.subset(Path("/model"), label, choices, hops, template)
         runs[label] = dict(pads=order)
+        if prepare:
+            continue
+        calibration = label.startswith("cal")
+        source = Path("/inputs") / ("calibrate" if calibration else "evaluate")
+        text = (source / (label+".pnl")).read_text()
+        for pin, route in zip("abcd", routes, strict=True):
+            check(text[slice(*same.route_span(text,pin))] == route, "requested route")
+        td = verify(label, text, Path("/calibration" if calibration else "/vendor"))
+        if label == "restore":
+            check(td == base.data, "unchanged baseline")
+        folder = Path("/native") / label / "delivery"
+        data = projection.frames((folder/"image.bit").read_bytes())
+        decoded = native.decode(data, expanded, inferred, logic, order, pins.TABLE)
+        native.trace(folder, wires, hops, order, pins.TABLE, decoded)
+        wanted = {pin: tuple(wires[w] for w in path) for pin, path in zip("abcd", combo, strict=True)}
+        check(decoded == wanted, "route changed")
+        delta = pins.changes(td, base.data)
+        actual = pins.changes(data, initial)
+        residual = pins.changes(td,data) & changed
+        missing = len(delta-changed)
+        wrong = len(actual ^ delta)
+        runs[label].update(differences=wrong, outside=missing, absolute_errors=len(residual),
+                           changed=len(delta), matched=not (wrong or residual))
+        if label == "hold0":
+            reject("route differential", same.same_delta, actual ^ {min(changed)}, delta)
+            other = (source / "hold1.pnl").read_text()
+            reject("TD changed a connection or property", same.equivalent, text, other)
+            raw = bytearray((folder/"image.bit").read_bytes())
+            raw[-5] ^= 1
+            reject("CRC 1258", projection.frames, raw)
+    if not prepare:
+        report["verified"] = all(x["matched"] for x in runs.values())
     return report
 
 

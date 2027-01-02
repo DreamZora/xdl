@@ -10,3 +10,23 @@
 ## 复核组入场前的结果
 
 `16d27dfc` 固定了 31 条对照输入。在[原先的 18 对检查](transfer.md)基础上，以 7 个校准报文匹配到 9 个新增位。原 59 位从 20 个多解位减到 8 个；新增 9 位在给定的目标线中各只有一个候选。这些数字都只是单目的线假设下的相容数，不是已知开关总数。另把 31 种指定拓扑逐一交给 Xumi `0869eb99` 并保留交付结果，未将后续 TD 验收输入挂给原生实现。
+
+## 离线复跑
+
+复用[已知路径](README.md#复跑投影和同路径对照)与[异地互补表](transfer.md#严格检查和复跑)的三个位置组、原始输入、`moves` 和 Bash 数组 `td`。本组使用 [`0869eb99`](https://github.com/DreamZora/xumi/actions/runs/53236032305) 对应的 `pir-linux-x86_64`，放在 `BRIDGE_KIT`。所有路径均指向私有隔离目录，尤其不能将来源或派生表交给公开 CI。
+
+```bash
+probe=(python3 -B -m experiments.stage197.tdroutes.probes --first "$FIRST" --second "$SECOND"
+    --graph "$GRAPH" --package "$PACKAGE" --planes "$PLANES"
+    --train "$PRIVATE/train" --held "$PRIVATE/held")
+encode=(python3 -B -m experiments.stage197.tdroutes.reencode "${td[@]}" --mode encode)
+"${probe[@]}" --out "$PRIVATE/extra"
+"${encode[@]}" --inputs "$PRIVATE/extra/inputs/calibrate" --out "$PRIVATE/cal"
+conditions=(--calibration "$PRIVATE/cal" --samples "$PRIVATE/extra/inputs"
+    --relocate "$TRAIN" "$TEST" "$BOUNDARIES" "$PRIVATE/moves")
+"${probe[@]}" "${conditions[@]}" --kit "$BRIDGE_KIT" --out "$PRIVATE/candidate"
+"${encode[@]}" --inputs "$PRIVATE/extra/inputs/evaluate" --out "$PRIVATE/observed"
+"${probe[@]}" "${conditions[@]}" --results "$PRIVATE/candidate" "$PRIVATE/observed" --out "$PRIVATE/compare"
+```
+
+看 `compare/report.json`。核对所有主帧差分和变化位的绝对值。原生端按所保留的候选对每条实际走线限制可用连接，不是让 Xumi 复现 TD 的默认策略；配置位仍由通用求解器按所选连接写入，没有用 TD 产物填充外围。
