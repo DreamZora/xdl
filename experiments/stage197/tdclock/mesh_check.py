@@ -32,8 +32,8 @@ def switch(name, source, dest, values):
     return f'{{name="{name}",from="{source}",to="{dest}",writes=[{writes}]}}'
 
 
-def responses(tile):
-    samples = [load(tile, "12", mask)[0] for mask in range(4)]
+def responses(tile, pair="12"):
+    samples = [load(tile, pair, mask)[0] for mask in range(4)]
     toggles = [changes(sample, samples[0]) for sample in samples[1:]]
     groups = defaultdict(list)
     for addr in sorted(set.union(*toggles)):
@@ -70,7 +70,15 @@ def prepare(tile):
     for i, half in enumerate("ml"):
         sites.append(f'{{name="{half}",mode="store",x={x},y={y},resources=["{half}"],'
                      f'pins={{pulse="{half}",data="d{i}",stored="q{i}"}}}}')
-    text = f"""schema=2
+    text = declaration(ones, wires, resources, sites, links, recipe)
+    folder = Path("/model", tile)
+    folder.mkdir()
+    with (folder/"device.toml").open("x") as stream:
+        stream.write(text)
+
+
+def declaration(ones, wires, resources, sites, links, recipe):
+    return f"""schema=2
 part="{PART}"
 package="{PACKAGE}"
 revision="tap-1"
@@ -88,10 +96,6 @@ exit={{role="output",input="p"}}
 store={{role="register",clock="pulse",input="data",output="stored",edge="rising"}}
 [recipe]
 {recipe}"""
-    folder = Path("/model", tile)
-    folder.mkdir()
-    with (folder/"device.toml").open("x") as stream:
-        stream.write(text)
 
 
 def decode(data, observed):

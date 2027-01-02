@@ -14,7 +14,7 @@ HERE = Path(__file__).resolve().parent
 TILES = tuple(tile for tile, pair in pairs().values() if pair == "12")
 
 
-def reader(args, phase, native=None):
+def inspector():
     command = ["--ro-bind", "/usr", "/usr", "--symlink", "usr/bin", "/bin",
                "--symlink", "usr/lib", "/lib", "--symlink", "usr/lib64", "/lib64",
                "--chdir", "/tmp"]
@@ -23,6 +23,11 @@ def reader(args, phase, native=None):
                              graph="tdgraph/readback", controls="tdtruth/readback",
                              mesh="tdclock/mesh_check").items():
         command.extend(["--ro-bind", HERE.parent/(module+".py"), "/"+name+".py"])
+    return command
+
+
+def reader(args, phase, native=None):
+    command = inspector()
     training = phase == "prepare"
     for key, (tile, pair) in pairs().items():
         if pair != ("12" if training else "03"):
