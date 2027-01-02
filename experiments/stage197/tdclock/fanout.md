@@ -6,3 +6,14 @@
 2. 先按每处四种选择和恢复对照，核对两个局部四位组与主干两个六位组。对 0 和 3 分别检查：换列、换方向、同列移动、两组都换的交集数和共同位置的极性。先把每个位的使用范围作为条件，不根据个数猜测它对应某根导线。用全部单块记录冻结模型后才采集异地传输。地址、物理接线、模型与安装材料不进入仓库。
 3. 对 x2y3z1 → x2y2z2（同列）、x2y3z1 → x3y2z2（邻列）、x2y3z1 → x15y29z2（另一垂直方向）、x2y3z1 → x17y8z2（另一水平侧）、x2y3z1 → x19y30z2（两者都换）及 x19y30z1 → x19y31z2（右侧同列），各做原稿、首端、次端、双换、恢复五组。箭头仅表示两个接收端的位置，不是以第一个输出打第二个时钟。独立从各处校准产生同一器件图，按端口选择物理终端，以工程约束切换轨道。Xumi 不输入任何 TD 位流、局部目标位值或预置路线。两条支路不应被自动绑为同一轨。
 4. 先固定原生输出，再检查 TD 同端点落位与重载接线。独立从字节解出轨号、干线共享状态与归属，再核对两个 CLK、D、Q、主帧差分与所有已知地址的绝对值。若原稿的外来支路使用了其他字段，单列影响，不能按差分正确宣称绝对值验证通过。缺干线、提前关断、遗漏最后一次关断、把相同地址算作两条独立资源、翻错一位但重算校验均须能区分。原生恢复要字节相同。以上是局部观察，不含完整器件、时序签核、烧写或板上时钟验证。
+
+新增[四处同块校准](evidence/b5246815/local.json)均观察到 4、4、6、6 的四种分组。沿用[本机变量](lanes.md)，下列目录均须新建：
+
+```bash
+training=(--training "$PILOT" "$OTHERS" "$RESERVE" "$FRESH")
+"${lanes[@]}" collect --group local "${td[@]}" --out "$PRIVATE/local"
+prepare=(variants --initial "$PRIVATE/local" --fanout local "${training[@]}")
+"${lanes[@]}" "${prepare[@]}" --out "$PRIVATE/local-moves"
+"${encode[@]}" --inputs "$PRIVATE/local-moves/inputs" --out "$PRIVATE/local-load"
+"${lanes[@]}" "${prepare[@]}" --transfers "$PRIVATE/local-load" --out "$PRIVATE/local-read"
+```

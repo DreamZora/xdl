@@ -1,0 +1,148 @@
+{
+  "revision": "11df2ab2020eb18fb14223bb168cf8bdc366fe177127c91b9688bf4e139100df",
+  "tiles": {
+    "x19y30": {
+      "samples": [
+        {
+          "rails": [
+            0,
+            0
+          ],
+          "changed": 0
+        },
+        {
+          "rails": [
+            3,
+            0
+          ],
+          "changed": 10
+        },
+        {
+          "rails": [
+            0,
+            3
+          ],
+          "changed": 10
+        },
+        {
+          "rails": [
+            3,
+            3
+          ],
+          "changed": 20
+        },
+        {
+          "rails": [
+            0,
+            0
+          ],
+          "changed": 0
+        }
+      ],
+      "faults": [
+        "CRC 0",
+        "trunk lifetime",
+        "partial clock code"
+      ],
+      "rollback": true
+    },
+    "x2y3": {
+      "samples": [
+        {
+          "rails": [
+            0,
+            0
+          ],
+          "changed": 0
+        },
+        {
+          "rails": [
+            3,
+            0
+          ],
+          "changed": 10
+        },
+        {
+          "rails": [
+            0,
+            3
+          ],
+          "changed": 10
+        },
+        {
+          "rails": [
+            3,
+            3
+          ],
+          "changed": 20
+        },
+        {
+          "rails": [
+            0,
+            0
+          ],
+          "changed": 0
+        }
+      ],
+      "faults": [
+        "CRC 0",
+        "trunk lifetime",
+        "partial clock code"
+      ],
+      "rollback": true
+    },
+    "x3y2": {
+      "samples": [
+        {
+          "rails": [
+            0,
+            0
+          ],
+          "changed": 0
+        },
+        {
+          "rails": [
+            3,
+            0
+          ],
+          "changed": 10
+        },
+        {
+          "rails": [
+            0,
+            3
+          ],
+          "changed": 10
+        },
+        {
+          "rails": [
+            3,
+            3
+          ],
+          "changed": 20
+        },
+        {
+          "rails": [
+            0,
+            0
+          ],
+          "changed": 0
+        }
+      ],
+      "faults": [
+        "CRC 0",
+        "trunk lifetime",
+        "partial clock code"
+      ],
+      "rollback": true
+    }
+  },
+  "design": "mesh.xum",
+  "calibrated": 12,
+  "generated": 15,
+  "frames_per_image": 1259,
+  "fields_per_image": 20,
+  "timing": "not_verified",
+  "board": "not_run",
+  "full_bitstream": "not_run"
+}

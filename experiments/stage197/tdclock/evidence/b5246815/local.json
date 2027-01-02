@@ -1,0 +1,165 @@
+{
+  "x15y29": {
+    "0": {
+      "links": 15,
+      "changed": 0
+    },
+    "3": {
+      "links": 15,
+      "changed": 20
+    },
+    "1": {
+      "links": 19,
+      "changed": 10
+    },
+    "2": {
+      "links": 19,
+      "changed": 10
+    },
+    "4": {
+      "links": 15,
+      "changed": 0
+    },
+    "patterns": {
+      "001": 6,
+      "011": 4,
+      "101": 4,
+      "111": 6
+    }
+  },
+  "x17y8": {
+    "0": {
+      "links": 15,
+      "changed": 0
+    },
+    "3": {
+      "links": 15,
+      "changed": 20
+    },
+    "1": {
+      "links": 19,
+      "changed": 10
+    },
+    "2": {
+      "links": 19,
+      "changed": 10
+    },
+    "4": {
+      "links": 15,
+      "changed": 0
+    },
+    "patterns": {
+      "001": 6,
+      "011": 4,
+      "101": 4,
+      "111": 6
+    }
+  },
+  "x2y2": {
+    "0": {
+      "links": 15,
+      "changed": 0
+    },
+    "3": {
+      "links": 15,
+      "changed": 20
+    },
+    "1": {
+      "links": 19,
+      "changed": 10
+    },
+    "2": {
+      "links": 19,
+      "changed": 10
+    },
+    "4": {
+      "links": 15,
+      "changed": 0
+    },
+    "patterns": {
+      "001": 6,
+      "011": 4,
+      "101": 4,
+      "111": 6
+    }
+  },
+  "x19y31": {
+    "0": {
+      "links": 15,
+      "changed": 0
+    },
+    "3": {
+      "links": 15,
+      "changed": 20
+    },
+    "1": {
+      "links": 19,
+      "changed": 10
+    },
+    "2": {
+      "links": 19,
+      "changed": 10
+    },
+    "4": {
+      "links": 15,
+      "changed": 0
+    },
+    "patterns": {
+      "001": 6,
+      "011": 4,
+      "101": 4,
+      "111": 6
+    }
+  },
+  "shared": {
+    "101": {
+      "all_positions": 0,
+      "unique_positions": 16,
+      "pair_counts": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    "011": {
+      "all_positions": 0,
+      "unique_positions": 16,
+      "pair_counts": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    "001": {
+      "all_positions": 4,
+      "unique_positions": 10,
+      "pair_counts": [
+        4,
+        5,
+        4,
+        4,
+        5,
+        4
+      ]
+    },
+    "111": {
+      "all_positions": 4,
+      "unique_positions": 10,
+      "pair_counts": [
+        4,
+        5,
+        4,
+        4,
+        5,
+        4
+      ]
+    }
+  },
+  "xor_errors": 12
+}
