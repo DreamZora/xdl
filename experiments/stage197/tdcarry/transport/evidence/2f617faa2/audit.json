@@ -1,0 +1,93 @@
+{
+  "revision": "b8f04b7f200c143107c438f57d84cf327f44d7a753a3f26c6f08b3200cfb8757",
+  "board": "not_run",
+  "timing": "not_verified",
+  "serial": {
+    "none": {
+      "positions": 62,
+      "gained": 1,
+      "lost": 2
+    },
+    "keeper": {
+      "positions": 62,
+      "gained": 1,
+      "lost": 2
+    },
+    "pulldown": {
+      "positions": 124,
+      "gained": 2,
+      "lost": 4
+    },
+    "active_P23_matches_none": true
+  },
+  "policies": {
+    "pullup": {
+      "changed": 0,
+      "missing": 91
+    },
+    "none": {
+      "changed": 63,
+      "missing": 91
+    },
+    "keeper": {
+      "changed": 63,
+      "missing": 91
+    },
+    "pulldown": {
+      "changed": 126,
+      "missing": 91
+    }
+  },
+  "divider": {
+    "base": {
+      "confirmed_zeroes": 126,
+      "missing": 91,
+      "stale_missing": 100,
+      "overlap": 0
+    },
+    "zero": {
+      "confirmed_zeroes": 126,
+      "missing": 91,
+      "stale_missing": 100,
+      "overlap": 0
+    },
+    "clock": {
+      "confirmed_zeroes": 126,
+      "missing": 91,
+      "stale_missing": 100,
+      "overlap": 0
+    },
+    "both": {
+      "confirmed_zeroes": 126,
+      "missing": 91,
+      "stale_missing": 100,
+      "overlap": 0
+    },
+    "one": {
+      "confirmed_zeroes": 126,
+      "missing": 91,
+      "stale_missing": 100,
+      "overlap": 0
+    },
+    "single": {
+      "confirmed_zeroes": 126,
+      "missing": 91,
+      "stale_missing": 100,
+      "overlap": 0
+    },
+    "restore": {
+      "confirmed_zeroes": 126,
+      "missing": 91,
+      "stale_missing": 100,
+      "overlap": 0
+    }
+  },
+  "rejected": [
+    "unexpected unused-pin positions",
+    "unexpected unused-pin positions",
+    "wrong unused-pin setting",
+    "wrong unused-pin setting"
+  ],
+  "conflict": "compiler rejected opposite write",
+  "status": "ok"
+}
