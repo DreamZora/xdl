@@ -1,0 +1,156 @@
+"""Cross-check new claims from separate packages with the original seven edits."""
+import json
+from pathlib import Path
+import sys
+
+from frames import check, parse
+from readback import reject
+from prior import CASES, REVISION, bitmap, summary
+from scope import active, additions, audit_expansion, claim, faults, footprint, load
+
+
+def declared(name, graph, previous):
+    """Only independently nominated producers may claim the new addresses."""
+    if name == "output":
+        controls = json.loads(Path("/codes.json").read_bytes())
+        groups = claim((k,{int(p):v for p,v in points.items()}) for k,points in controls.items())
+        check({k:len(v) for k,v in groups.items()} == dict(d=10, ce=12, rst=4, clk=7, entry=9),
+              "control fields")
+        return {p:v for group in groups.values() for p,v in group.items()}
+    if name == "modes":
+        extra = json.loads(Path("/extra.json").read_bytes())
+        groups = claim((site,dict(rows)) for site,rows in extra.items())
+        check(all(len(groups[k]) == len(v) for k,v in extra.items()), "mode aliases")
+        return {p:v for group in groups.values() for p,v in group.items()}
+    settings = {}
+    edges = graph["switches"]
+    if name == "ties":
+        owners = [s for s in graph["sites"] if s["name"] in {f"segment{i}" for i in range(6)}]
+        owners += [s for s in edges if s["name"] == "tie_release"]
+        check(len(owners) == 7, "ties")
+    else:
+        prefix = dict(reset="reset", helper="hop_aux", routes="hop_union_")[name]
+        owners = [s for s in edges if s["name"].startswith(prefix)]
+    for s in owners:
+        for w in s["writes"]:
+            if name == "ties" and "mode" in s and w["bit"] in previous:
+                continue
+            check(settings.setdefault(w["bit"],w["value"]) == w["value"], "owner collision")
+    return settings
+
+
+def same_owner(expected, rows):
+    actual = {}
+    for p, site, value in rows:
+        check(p not in actual, "written twice")
+        actual[p] = site, value
+    check(actual == expected, "wrong owner or level")
+
+
+def reconcile(groups, packages, combined):
+    """A wire experiment also varied its E7 controls. Verify their *other* owner."""
+    check(json.loads(Path("/verified.json").read_bytes())["valid"] is True, "control verification")
+    rejected = [reject("same-value claims", claim, groups.items())]
+    extra = json.loads(Path("/extra.json").read_bytes())
+    owners = {p:(site,v) for site,rows in extra.items() for p,v in rows}
+    check(len(extra) == 13 and len(owners) == 75, "modes")
+    common = groups["modes"].keys() & groups["ties"].keys()
+    nominated = {}
+    for i in (1,3,5):
+        site = f"segment{i}"
+        highs = {p:(site,v) for p,v in extra[site] if v}
+        check(len(highs) == 6 and len(extra[site]) == 10, "mode word")
+        nominated.update(highs)
+    check(common == nominated.keys(), "unexpected tie/selection overlap")
+    for name in ["ties", "modes"] + (["combined"] if "modes" in combined else []):
+        expected = nominated if name == "ties" else owners
+        part = packages[name]
+        present = [(w["bit"],s["name"],w["value"]) for s in part["sites"] + part["switches"]
+                   for w in s.get("writes",[]) if w["bit"] in owners]
+        same_owner(expected, present)
+    (p,s,v), *rest = present
+    for label, rows in [("written twice", present + [(p,s,v)]),
+                        ("wrong owner or level", [(p,s+"x",v), *rest]),
+                        ("wrong owner or level", [(p,s,1-v), *rest]),
+                        ("wrong owner or level", rest)]:
+        rejected.append(reject(label, same_owner, expected, rows))
+    same_owner(expected, present)
+    revised = groups | {"ties":{p:v for p,v in groups["ties"].items() if p not in common}}
+    return claim(revised.items()), dict(assigned_to_modes=len(common), rejected=rejected)
+
+
+def audit():
+    revision, merged, *labels = sys.argv[1:]
+    check(REVISION == revision, "producer version")
+    packages = {k:load(f"/{k}/device.toml") for k in labels}
+    original = packages["original"]
+    previous = footprint(original)
+    check(len(previous) == 2927, "prior window")
+    report = dict(revision=revision, python=sys.version.split()[0], baseline=len(previous),
+                  cases={}, board="not_run", timing="not_verified", full_bitstream="incomplete")
+    for name, graph in packages.items():
+        root = Path("/"+name)
+        if name == "combined":
+            producer = json.loads((root/"producer.json").read_bytes())["revision"]
+            if producer != REVISION:
+                check(producer == "b8f04b7f200c143107c438f57d84cf327f44d7a753a3f26c6f08b3200cfb8757"
+                      and (root/"revision.txt").read_text().strip() == producer, "combined producer")
+            report["combined_revision"] = producer
+        else:
+            check((root/"revision.txt").read_text().strip() == REVISION, "producer")
+        check(graph["recipe"] == original["recipe"], "recipe")
+    raw = {k:declared(k,g,previous) for k,g in packages.items() if k not in ("original","combined")}
+    if Path("/verified.json").exists():
+        claims, report["shared"] = reconcile(raw, packages, merged.split(","))
+    else:
+        claims = claim(raw.items())
+    report["groups"] = {k:dict(bits=len(g),ones=sum(g.values())) for k,g in claims.items()}
+    selected = {k:{k:g} for k,g in raw.items()}
+    selected["output"]["reset"] = raw["reset"]
+    if merged:
+        selected["combined"] = claim((k,claims[k]) for k in merged.split(","))
+    for name, groups in selected.items():
+        check(footprint(packages[name]) == previous.union(*groups.values()), "declared scope")
+    first = {}
+    for case, (key, _, _, count) in CASES.items():
+        ref = parse(Path(f"/{case}.bit").read_bytes(), "yadan_blink")
+        if case == "base":
+            check(parse(Path("/output.bit").read_bytes(), "yadan_blink") == ref, "different pad reference")
+            initial = int.from_bytes(b"".join(ref),"big")
+        truth = int.from_bytes(b"".join(ref),"big")
+        check((truth ^ initial).bit_count() == count, "different target edit")
+        before, old = active(original, Path("/original",case), key)
+        remaining = truth & ~bitmap(previous)
+        check(remaining.bit_count() == 398, "different baseline")
+        groups_checked = set()
+        outputs = report["cases"][case] = {}
+        for name, groups in selected.items():
+            if name == "output" and case != "base":
+                continue  # The separate pad experiment used a different edit sequence.
+            graph = packages[name]
+            after, chosen = active(graph, Path("/"+name,case), key)
+            added = additions(old, chosen, previous, footprint(graph))
+            result = audit_expansion(before, after, ref, previous, groups, committed=added)
+            groups_checked.update(groups)
+            outputs[name] = dict(covered=result["covered"], remaining_ones=result["remaining_ones"],
+                                 new_writes=len(added))
+            if case == "base":
+                first[name] = after
+                if name == "reset":
+                    report["rejected"] = faults(before, after, ref, previous, groups, added)
+            check((int.from_bytes(b"".join(first[name]),"big") ^ int.from_bytes(b"".join(after),"big"))
+                  == truth ^ initial, "unexpected edit")
+            if case == "restore":
+                check(after == first[name], "missing restoration")
+        # This projects *counts*, never an image. There may not be one producer
+        # that has delivered this union or even a solution using all these edges.
+        computed = {p:v for k in groups_checked for p,v in claims[k].items()}
+        outputs["separate_union"] = dict(groups=sorted(groups_checked),
+            covered=len(previous)+len(computed), additional_ones=sum(computed.values()),
+            remaining=summary(remaining & ~bitmap(computed)))
+    report["restored"] = True
+    print(json.dumps(report, indent=2))
+
+
+if __name__ == "__main__":
+    audit()

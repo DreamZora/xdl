@@ -1,0 +1,80 @@
+"""Read-only budget audit of explicitly selected EG4 comparison archives."""
+from argparse import ArgumentParser
+import os
+from pathlib import Path
+
+from ....evidence_output import save_report
+from ...td.reports import require
+from ...tdclock.mesh import inspector
+from ...tdpins.compare import run
+from ..joint import CASES, REVISION, mount
+
+HERE = Path(__file__).resolve().parent
+
+
+def main():
+    cli = ArgumentParser(description=__doc__)
+    cli.add_argument("--archive", type=Path, required=True)
+    cli.add_argument("--out", type=Path, required=True)
+    cli.add_argument("--routes", type=int, help="matching union-prepare and union-native run number")
+    cli.add_argument("--modes", type=int, help="matching modes-model and modes-prod run number")
+    cli.add_argument("--mode-ownership", action="store_true", help="audit the E7 shared controls")
+    cli.add_argument("--combined", metavar="RUN=GROUP,...", help="verify connected-RUN as well")
+    args = cli.parse_args()
+    archive = args.archive.resolve(strict=True)
+    carry = archive/"tdcarry"
+    pads = archive/"tdpads"
+    out = args.out.resolve()
+    require(out.parent == carry and out.name.startswith("whole-"), "private output")
+    require(os.sched_getaffinity(0) == {3}, "taskset -c 3")
+    os.umask(0o077)
+    out.mkdir()
+    shared = inspector()
+    mount(shared, HERE/"check.py", "prior.py")
+    for name in ("scope.py", "claims.py"):
+        mount(shared, HERE/name, name)
+    sources = dict(
+        original=(carry/"join-1/model/expanded", carry/"join-prod-1/expanded"),
+        reset=(carry/"reset-plan-2/data", carry/"reset-native-2"),
+        ties=(carry/"tieoffs-model-2/data", carry/"tieoffs-native-2"),
+        helper=(carry/"helper-graph-1/data", carry/"helper-native-1"),
+        output=(pads/"plan-2/data", pads/"native-2"))
+    if args.routes is not None:
+        sources["routes"] = (carry/f"union-prepare-{args.routes}/data", carry/f"union-native-{args.routes}")
+    if args.modes is not None:
+        model = carry/f"modes-model-{args.modes}/data"
+        sources["modes"] = model, carry/f"modes-prod-{args.modes}"
+        mount(shared, model/"extra.json", "extra.json")
+    if args.mode_ownership:
+        require(args.modes == 1, "requires the first verified mode package")
+        mount(shared, carry/"modes-verify-1/report.json", "verified.json")
+    combined = ""
+    if args.combined:
+        run_id, _, combined = args.combined.partition("=")
+        require(run_id.isdecimal() and set(combined.split(",")) <= sources.keys() - {"original"}, "groups")
+        merged = carry/("connected-"+run_id)
+        sources["combined"] = merged/"data", merged
+    mount(shared, pads/"control-read-1/samples/codes.json", "codes.json")
+    mount(shared, pads/"direct-2/base/td/design.bit", "output.bit")
+    for case in CASES:
+        mount(shared, carry/"join-td-1"/case/"td/design.bit", case+".bit")
+    for name,(model, native) in sources.items():
+        mount(shared, model/"device.toml", name+"/device.toml")
+        if name == "combined":
+            mount(shared, native/"report.json", name+"/producer.json")
+            if (native/"revision.txt").is_file():
+                mount(shared, native/"revision.txt", name+"/revision.txt")
+        else:
+            root = native.parent if name == "original" else native
+            mount(shared, root/"revision.txt", name+"/revision.txt")
+        for case in (("base",) if name == "output" else CASES):
+            for file in ("image.bit", "layout.json", "report.json", "circuit.json"):
+                mount(shared, native/case/"delivery"/file, f"{name}/{case}/{file}")
+    proc = run([*shared, "/usr/bin/python3", "-SB", "/claims.py", REVISION, combined, *sources],
+               out/"private.log")
+    save_report(out/"report.json", proc.stdout)
+    require(proc.returncode == 0, "increment audit")
+
+
+if __name__ == "__main__":
+    main()
