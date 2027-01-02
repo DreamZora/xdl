@@ -15,7 +15,8 @@ def main():
     parser = ArgumentParser(description=__doc__)
     actions = parser.add_subparsers(dest="action", required=True)
     shared = ("original","fields","controls","history")
-    for key, inputs in (("train", ("first","train","original","fields")),
+    for key, inputs in (("cross", ("first","cross","codes","controls")),
+                        ("train", ("first","train","original","fields")),
                         ("verify", ("test","prediction","kit")),
                         ("inferred", ("behavior","unpacked", *shared)),
                         ("constant", ("first","constant","both","test","complete","third",*shared))):
@@ -68,7 +69,14 @@ def main():
         reader.extend(["--ro-bind", args.test.resolve(), "/test",
                        "--ro-bind", args.prediction.resolve(), "/prediction.json",
                        "--ro-bind", HERE/"fields.toml", "/part"])
-    script = "/constant.py" if args.action=="constant" else "/reader.py"
+    elif args.action=="cross":
+        reader.extend(["--ro-bind", HERE/"inferred.py", "/inferred.py",
+                       "--ro-bind", HERE/"constant.py", "/constant.py",
+                       "--ro-bind", args.first.resolve(), "/first",
+                       "--ro-bind", args.cross.resolve(), "/cross",
+                       "--ro-bind", args.codes.resolve(), "/codes.json",
+                       "--ro-bind", args.controls.resolve(), "/controls.json"])
+    script = "/constant.py" if args.action in ("constant","cross") else "/reader.py"
     p = run([*reader, "/usr/bin/python3", "-SB", script, args.action], out/"read.log")
     save_report(out/"report.json", p.stdout)
     if not p.returncode and args.action=="verify":

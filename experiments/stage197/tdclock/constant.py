@@ -119,5 +119,42 @@ def main():
     return 0 if passed else 1
 
 
+
+def crossed():
+    table = json.loads(Path("/codes.json").read_text())
+    controls = json.loads(Path("/controls.json").read_text())
+    decisions = {}
+    for z in "0123":
+        site = START+"z"+z
+        ref, orig = sample(Path("/first",site),"0",0)
+        test, _ = sample(Path("/cross",site),"0",0)
+        for letter, target, pad in (("c","ce",0),("d","sr",1)):
+            def path(pnl):
+                return pnl.split("\n\tnet "+letter+"_dup_1\n")[1].split("\n\t}")[0]
+            before = path(ref[0])
+            after = path(test[0])
+            check(f"x0y56.pad[{1-pad}].di," in before and f"x0y56.pad[{pad}].di," in after
+                  and f"{site[:-2]}.slice[{z}].{target};" in after, "not crossed")
+        images, deltas = calibration(site, ("/cross",)*4)
+        wrong, single = [], []
+        for n,image in enumerate(images):
+            for bit, key, const in ((1,"CEMUX","1"),(2,"SRMUX","0")):
+                entry = table[z][key]
+                value = [state(image,i) for i in entry["positions"]]
+                if value != entry["codes"][const if bit&n else ROLES[key][0]]:
+                    wrong.append([n,key])
+            for i,(at,baseline) in enumerate(controls[z]):
+                if (i==3 and n&1) or (i==2 and n&2):
+                    continue
+                if state(image,at)!=baseline:
+                    single.append([n,i])
+        decisions[z] = dict(changes=[len(d) for d in deltas], wrong=wrong,
+                            moved=len(differences(images[0],orig)), original_field_error=single)
+    return decisions
+
+
 if __name__=="__main__":
-    raise SystemExit(main())
+    if Path("/cross").exists():
+        print(json.dumps(crossed(),indent=2))
+    else:
+        raise SystemExit(main())
