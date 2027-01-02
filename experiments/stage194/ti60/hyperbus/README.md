@@ -31,3 +31,11 @@ python3 -B -m experiments.stage194.ti60.hyperbus target/release/xumi "$RUNNER_TE
 [核对器](__main__.py)以干净的临时目录运行。Xumi 侧只挂载解释器、必要的系统库、实验源码与向量。初始复位和空闲后，第一笔写到第 65 拍被复位中止，不产生应答；恢复后 16 对读写、3 个故障输入和 1 个正常读合计 36 次应答。读数据半字互换应在样本 213 报 `E_MISMATCH`。全部 2,733 行都有沿后期望。原生检查中的中止和快速恢复只检验同步控制，不用其短间隔驱动真实存储器。
 
 外部对照把 [控制器](hyperbus.xum) 的实际 RTL 连到 [三态球位](pins.py)，再由[独立接收端](wire.md)采样。核对 `report.json` 的 `connections`、`native`、`wire` 与 `checkout`，并保留 `core.v`、`core.v.map.json`、`pins.vh`。若某个故障未按预定方式检出，保留该次首差，不以其余通过项替代。
+
+## 修正上电前提：CK# 互补不等于存储器已经选用差分
+
+2027-01-02 UTC · 初稿 `a71694d3` 的四次事务有一个未满足的前提：控制器驱动两条互补时钟，[W958D6NW 表 11](https://e2e.ti.com/cfs-file/__key/communityserver-discussions-components-files/908/W958D6NW-256Mb-HyperRAM-3.0-x16-WLCSP30-datasheet_5F00_A01_2D00_007_5F00_20230314.pdf#page=24)的 CR1[6] 复位后却为 1（单端）。原稿没有写它。第一轮预期只说明已切换模式后的行为，不计作完整接入。以下替代上文由上层等待外部恢复、排除所有寄存器访问和 2,733 拍的运行条件。
+
+- 只要电源稳定，控制时钟为 100 MHz，上层先保持同步复位至少 200 ns。[表 15、17](https://e2e.ti.com/cfs-file/__key/communityserver-discussions-components-files/908/W958D6NW-256Mb-HyperRAM-3.0-x16-WLCSP30-datasheet_5F00_A01_2D00_007_5F00_20230314.pdf#page=31)要求 RESET# 撤销后留恢复时间。先验 21 拍复位。控制器在首个非复位沿拉高 RESET#，保持片选关闭，等满 15,000 个间隔即 150 µs 才开始初始化。在此期间 `ready` 必须保持为零。
+- 按[表 5、§9.2](https://e2e.ti.com/cfs-file/__key/communityserver-discussions-components-files/908/W958D6NW-256Mb-HyperRAM-3.0-x16-WLCSP30-datasheet_5F00_A01_2D00_007_5F00_20230314.pdf#page=19)首次写配置寄存器 1，前六字节应为 `60 00 01 00 00 01`，零初始等待，紧跟 `ff 81`。只改时钟选择，保留位用默认值、低两位为只读；RWDS 全程由主机释放。该事务不产生上层完成应答。以启动拉低 CS# 为第 1 拍，第 17 拍释放数据，第 18 拍释放 CS#，第 22 拍才重新允许用户请求。
+- 中断一笔活动写操作后再复位，须等满恢复时间并重新发配置，先后向从端提供不同的 RWDS 提示，均不影响写 CR1。继续检查原来 36 个数据请求。两轮 21 + 15,022 拍，外加被取消的 65 拍和 36 × 74 拍，共 32,815 拍。读顺序错误应在样本 30,295 检出；把 CR1 改回单端则先在样本 15,036 的配置低字节检出。外部接收端也要独立拒绝单端模式错稿。
