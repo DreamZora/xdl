@@ -4,10 +4,62 @@ import json
 
 from frames import check
 from measuring import FRONT, BACK, PERIOD, samples
+from paths import sdf, walks, physical, EXPECTED
+from collections import Counter
+import re
 
 
-def verify(case, measurements):
-    full = case in ("divider", "gap")
+def expected_data(placed, name):
+    original = sdf(Path("/"+name+".sdf").read_text())
+    paths = walks(*original)
+    check(Counter(kind for _,kind in paths) == EXPECTED, "SDF workload")
+    at = {place: signal for signal,place in placed.items()}
+    launchers = {f"{cell}.q[{lane}]":signal for (cell,lane), signal in at.items()}
+    results = {}
+    for pins, kind in paths:
+        if kind not in ("setup","hold"):
+            continue
+        cell, pin = pins[-1].rsplit(".", 1)
+        if cell == placed["pad"][0]:
+            check(pin in ("ce","do[0]"), "output register capture")
+            dest, role = "pad", "EN" if pin == "ce" else "D"
+        else:
+            lane = re.fullmatch(r"(?:mi|c|d)\[([01])\]", pin)
+            check(lane, "unbound input")
+            dest, role = at[cell,lane[1]], "D"
+        slack = physical(original, pins, kind)[-1]
+        key = dest, role, kind
+        expected = results.setdefault(key, {})
+        driver = launchers[pins[1]]
+        expected[driver] = min(slack, expected.get(driver, slack))
+    check(len(results) == 54, "register checks")
+    return results
+
+
+def data_replay(case, name, placed, rows, cells):
+    expected = expected_data(placed, name)
+    faults = {("no_inverter","slow"): {("pad","D","setup"), ("pad","D","hold")},
+              ("no_early","fast"): {("pad","EN","hold")}}
+    missing = faults.get((case,name), set())
+    extrema = {}
+    for key, drivers in sorted(expected.items()):
+        dest, role, kind = key
+        row = rows[key]
+        if key in missing:
+            check(row["slack_ps"] is None and row["missing"], "masked missing arc "+str(key))
+            continue
+        minimum = min(drivers.values())
+        check(row["missing"] is None and row["slack_ps"] == str(minimum),
+              f"{case} {name} {dest} {role} {kind} expected {minimum}, got {row['slack_ps']} ({row['missing']})")
+        signal = cells[row["path"]["from"]]["name"]
+        check(drivers.get(signal) == minimum and cells[row["path"]["to"]]["name"] == dest, "path identity")
+        extrema[kind] = min(minimum, extrema.get(kind,minimum))
+    return dict(known=len(expected)-len(missing), missing=len(missing), worst_ps=extrema)
+
+
+def verify(case, measurements, physical_cells):
+    data_paths = case in ("complete_paths", "no_inverter", "no_early", "no_carry")
+    full = case in ("divider", "gap") or data_paths
     folder = Path("/native", case, "delivery")
     report = json.loads((folder/"report.json").read_text())
     check(report["board"] == "not_run" and report["timing"] == "not_verified", "boundary")
@@ -30,8 +82,22 @@ def verify(case, measurements):
     result = {}
     for name, data in measurements.items():
         table = timing["corners"][name]
-        rows = {(r["endpoint"], r["pin"], r["check"]):r for r in table["checks"]}
-        check(len(rows) == len(table["checks"]) and table["missing"] > 0, "timing rows")
+        # A separate missing branch is a second witness, not a duplicate
+        # or a replacement for the worst fully measured path at that pin.
+        carry_gap = case == "no_carry" and name == "slow"
+        rows, extra = {}, {}
+        for r in table["checks"]:
+            key = r["endpoint"], r["pin"], r["check"]
+            if carry_gap and key[:2] == ("count[22]", "D") and r["missing"]:
+                check(key not in extra and r["slack_ps"] is None and "CI->Q3" in r["missing"],
+                      "missing carry branch")
+                extra[key] = r
+            else:
+                check(key not in rows, "unexpected duplicate")
+                rows[key] = r
+        check(table["missing"] > 0 and len(rows) == (210 if full else 12), "timing rows")
+        if carry_gap:
+            check({k[2] for k in extra} == {"setup","hold"}, "omitted carry witness")
         checks = {}
         registers = data["registers"]
 
@@ -86,10 +152,15 @@ def verify(case, measurements):
                                     negative=sum(v < 0 for v in values))
         known = [r for r in rows.values() if r["slack_ps"] is not None]
         omitted = int((case,name) in (("late","slow"), ("hold","fast"), ("gap","slow")))
-        check(len(known) == (52 if full else 2)-omitted, "known path coverage")
+        target = (52 if full else 2)-omitted
+        if data_paths:
+            checks["data"] = data_replay(case, name, physical_cells, rows, cells)
+            target += checks["data"]["known"]-2  # stage-to-stage is already counted above.
+        check(len(known) == target, "known path coverage")
         check(table["negative_slack"] == sum(int(r["slack_ps"]) < 0 for r in known), "negative count")
-        check(table["missing"] == len(rows)-len(known), "missing check count")
-        checks.update(known=len(known), missing=table["missing"], checks=len(rows))
+        check(table["missing"] == len(rows)+len(extra)-len(known), "missing check count")
+        checks.update(known=len(known), missing=table["missing"], checks=len(table["checks"]),
+                      additional_gap_witnesses=len(extra))
         result[name] = checks
     return result
 
@@ -98,9 +169,11 @@ def main():
     placed, measurements = samples()
     summary = dict(measured_clocks=len({v[0] for v in placed.values()}), registers=len(placed),
                    sdf_failures=["wrong SDF driver", "IOPATH missing or wrong edge"])
-    for case in ("original", "late", "hold", "divider", "gap"):
-        summary[case] = verify(case, measurements)
-    for case, repeated in (("original","restored"), ("divider","restored-divider")):
+    for case in ("original", "late", "hold", "divider", "gap", "complete_paths", "no_inverter",
+                 "no_early", "no_carry"):
+        summary[case] = verify(case, measurements, placed)
+    for case, repeated in (("original","restored"), ("divider","restored-divider"),
+                           ("complete_paths","restored-complete_paths")):
         for file in ("circuit.json", "layout.json", "image.bit", "report.json"):
             check(Path("/native", case, "delivery", file).read_bytes() ==
                   Path("/native", repeated, "delivery", file).read_bytes(), "not restored")

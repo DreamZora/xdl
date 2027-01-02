@@ -6,6 +6,7 @@ import tomllib
 
 from frames import check
 from measuring import FRONT, BACK, samples
+from data import augment
 
 
 def literal(value):
@@ -110,8 +111,23 @@ def divider(placed, measurements):
                                          recovery=dict(rst=recovery), removal=dict(rst=removal))
     check(len(branches) == 14, "release load count")
     save("divider", table)
-    del sc["corners"]["slow"]["cells"]["receiver_pad"]["removal"]
-    save("gap", table)
+    fault = deepcopy(table)
+    del fault["scenarios"]["corners"]["slow"]["cells"]["receiver_pad"]["removal"]
+    save("gap", fault)
+    augment(table, placed, measurements)
+    table["revision"] = "divider-paths-1"
+    save("complete_paths", table)
+    fault = deepcopy(table)
+    del fault["scenarios"]["corners"]["slow"]["cells"]["path_invert"]["comb"]["a"]
+    save("no_inverter", fault)
+    fault = deepcopy(table)
+    clock = fault["scenarios"]["corners"]["fast"]["switches"]
+    clock["pad_en"] = dict(max=clock["pad_en"][1])
+    save("no_early", fault)
+    fault = deepcopy(table)
+    slow = fault["scenarios"]["corners"]["slow"]["cells"]["path_add5"]["comb"]["ci"]
+    del slow["s3"]
+    save("no_carry", fault)
 
 
 if __name__ == "__main__":

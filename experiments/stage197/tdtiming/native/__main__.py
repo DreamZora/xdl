@@ -40,11 +40,13 @@ def exercise(args, model):
     require(record == dict(engine="interpreter", status="ok", events=13, checked=12), "event count")
     rejected = []
     for case in ("original", "late", "hold", "edge", "ranked", "restored",
-                 "divider", "gap", "ranked-divider", "restored-divider"):
-        full = case in ("divider", "gap", "ranked-divider", "restored-divider")
-        src = "divider" if full else "original"
-        if case in ("late", "hold", "edge", "gap"):
-            src = case
+                 "divider", "gap", "ranked-divider", "restored-divider",
+                 "complete_paths", "no_inverter", "no_early", "no_carry", "ranked-complete_paths",
+                 "restored-complete_paths"):
+        src = case.partition("-")[2] or case
+        if src in ("ranked", "restored"):
+            src = "original"
+        full = src not in ("original", "late", "hold", "edge")
         ranked = case.startswith("ranked")
         task = ["--opt", "timing-2"] if ranked else []
         source, pins = (DIVIDER, FEEDBACK) if full else (HERE/"release_chain.xum", HERE)
@@ -78,11 +80,13 @@ def main():
     args.out.mkdir()
     model = args.out/"model"
     model.mkdir()
-    reports = [*inspector(), "--ro-bind", HERE/"measuring.py", "/measuring.py"]
+    reports = [*inspector(), "--ro-bind", HERE/"measuring.py", "/measuring.py",
+               "--ro-bind", HERE.parent/"paths.py", "/paths.py"]
     data = (args.sample/"td").resolve(strict=True)
     for name in ("design.pnl", "combined.sdf", "slow.sdf", "fast.sdf"):
         reports.extend(["--ro-bind", data/name, "/"+name])
     build = run([*reports, "--ro-bind", HERE/"prepare.py", "/prepare.py",
+                 "--ro-bind", HERE/"data.py", "/data.py",
                  "--ro-bind", HERE/"chain.toml", "/chain.toml", "--bind", model, "/model",
                  "--ro-bind", FEEDBACK/"device.toml", "/feedback.toml",
                  "/usr/bin/python3", "-SB", "/prepare.py"], args.out/"prepare.log")
