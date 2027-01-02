@@ -1,0 +1,85 @@
+{
+  "inputs": {
+    "explicit": 49086,
+    "site": 13122,
+    "outside_grid": 1670,
+    "destinations": 34294,
+    "duplicates": 0
+  },
+  "selection": {
+    "destinations": 161,
+    "reserved": 255,
+    "insufficient_sources": 39,
+    "no_stable_field": 7,
+    "candidate_bits": 888,
+    "overlap": 370
+  },
+  "groups": {
+    "other": {
+      "total": 22098,
+      "original": 807,
+      "old_unseen": 8,
+      "new_destinations": 81,
+      "new_sources": 762,
+      "added": 12321,
+      "uncovered": 8962
+    },
+    "table_pin": {
+      "total": 9886,
+      "original": 1109,
+      "old_unseen": 24,
+      "new_destinations": 28,
+      "new_sources": 504,
+      "added": 8350,
+      "uncovered": 403
+    },
+    "local": {
+      "total": 2310,
+      "original": 1344,
+      "old_unseen": 2,
+      "new_destinations": 4,
+      "new_sources": 72,
+      "added": 937,
+      "uncovered": 27
+    }
+  },
+  "idle": {
+    "positions": 132300,
+    "bits": {
+      "stable": 882,
+      "varied": 6
+    },
+    "by_destination": {
+      "a3": {
+        "unstable": 1,
+        "total": 8,
+        "columns": [
+          7
+        ]
+      },
+      "ce3": {
+        "unstable": 1,
+        "total": 6
+      },
+      "e6": {
+        "unstable": 1,
+        "total": 8
+      },
+      "w1beg2": {
+        "unstable": 2,
+        "total": 12,
+        "columns": [
+          0,
+          1
+        ]
+      },
+      "w6beg0": {
+        "unstable": 1,
+        "total": 5,
+        "columns": [
+          4
+        ]
+      }
+    }
+  }
+}
