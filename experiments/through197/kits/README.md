@@ -172,3 +172,5 @@ bash experiments/through197/kits/images.sh gatemate
 
 1. 手动 `pir` 及 `physical-kits` 共用[分区帧入口](../../stage191/README.md)。`6e → 4e` 时位 1 保持 1，逻辑行 2 变 0；只给接收方独立编制包也须能读。帧组各测 ECC、交换记录、填充和截断；即使重算 CRC 也须检出结构错误。再测两种文件头校验、显式存储初始化的 9,216 位和 1,259 个主帧中的首位、末位及变更行；只查首位也要拒绝末帧损坏。
 2. `physical-kits` 另取每套程序各自交付、已独立回放的三款 iCE40 工作负载与 GateMate 计数、掩码 RAM，均用种子 1。iCE40 按[独立协议读取器](../../stage175/native/layout.py)核对各分区首尾、跨字、非零位；15 个包应全部发出。GateMate 由[独立单片协议](../../stage181/native/frames.py)恢复 RAM 坐标、内容和路由位。21,231 条固定配方中须有跳过与裁零。只在未发该块时其初值位才可标记为未发送；另测显式全零 5,120 字节初值与未分配块的区别。破坏末端 CRC 后两款程序均须拒绝；完整原件恢复后核对相同位置。配置位相容不代表选中了物理模式。
+
+`models/*/report.json` 的 `frames.image_only` 对照手写、分区、存储和重复帧，见[复查步骤](../../stage191/README.md#用公开命令从单个文件复查)。`{ice40,gatemate}/raw-images.json` 在原两族独立回放通过后记录每套程序的[裸镜像检查](readback.py)。`checked_bits` 是抽查的地址数，`omitted` 是其中被跳过或裁掉的地址数；`image` 的统计覆盖整个文件，不是硬件占用。GateMate 按各块最后一个非零字节独立复算裁零量，分别统计路由和逻辑两趟写入；显式全零 RAM 的 `transmitted_initializers` 应为 1，计数器为 0。

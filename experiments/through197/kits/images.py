@@ -6,6 +6,7 @@ from pathlib import Path
 from experiments.stage175.native.run import implement
 from experiments.stage183.physical import native_images as native
 from experiments.through183.images import FILES, RECEIPTS, verify
+from .readback import sample
 
 SEEDS = (1, 7, 41)
 
@@ -85,6 +86,7 @@ def main():
     native.record(root / "paired.json", dict(ordinary=ordinary, audit=cases, matched=FILES,
                                               images_per_kit=len(ordinary) + len(cases),
                                               prior_receipts=RECEIPTS, board="not_run", signoff=False))
+    native.record(root / "raw-images.json", sample(options.family, builds, root))
 
 
 if __name__ == "__main__":
