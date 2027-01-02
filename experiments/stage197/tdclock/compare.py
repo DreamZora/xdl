@@ -14,9 +14,11 @@ HERE = Path(__file__).resolve().parent
 def main():
     parser = ArgumentParser(description=__doc__)
     actions = parser.add_subparsers(dest="action", required=True)
+    shared = ("original","fields","controls","history")
     for key, inputs in (("train", ("first","train","original","fields")),
                         ("verify", ("test","prediction","kit")),
-                        ("inferred", ("behavior","unpacked","original","fields","controls","history"))):
+                        ("inferred", ("behavior","unpacked", *shared)),
+                        ("constant", ("first","constant","both","test",*shared))):
         cli = actions.add_parser(key)
         for field in ("out", *inputs):
             cli.add_argument("--"+field, type=Path, required=True)
@@ -35,7 +37,7 @@ def main():
         reader.extend(["--ro-bind", (data/(source+".py")).resolve(), "/"+name+".py"])
     save_report(out/"tables.json", json.dumps(LABELS)+"\n")
     reader.extend(["--ro-bind", out/"tables.json", "/tables.json"])
-    if args.action in ("train","inferred"):
+    if args.action in ("train","inferred","constant"):
         original = args.original.resolve()
         reader.extend(["--ro-bind", original/"package/inventory/td.log", "/package/td.log",
                        "--ro-bind", original/"train-7e3453f5", "/training",
@@ -48,9 +50,14 @@ def main():
             save_report(out/"cases.json", json.dumps(PILOT+OTHERS)+"\n")
             reader.extend(["--ro-bind", HERE/"inferred.py", "/inferred.py",
                            "--ro-bind", out/"cases.json", "/cases.json",
-                           "--ro-bind", args.controls.resolve(), "/controls.json",
-                           "--ro-bind", args.behavior.resolve(), "/behavior",
-                           "--ro-bind", args.unpacked.resolve(), "/unpacked"])
+                           "--ro-bind", args.controls.resolve(), "/controls.json"])
+            if args.action=="constant":
+                reader.extend(["--ro-bind", HERE/"constant.py", "/constant.py"])
+                inputs = ("first","constant","both","test")
+            else:
+                inputs = ("behavior","unpacked")
+            for field in inputs:
+                reader.extend(["--ro-bind", getattr(args,field).resolve(), "/"+field])
             for case in PILOT+OTHERS:
                 new = original/("pilot-eede0e55" if case in PILOT else "others-eede0e55")
                 reader.extend(["--ro-bind", new/case, "/boards/"+case,
@@ -61,7 +68,8 @@ def main():
         reader.extend(["--ro-bind", args.test.resolve(), "/test",
                        "--ro-bind", args.prediction.resolve(), "/prediction.json",
                        "--ro-bind", HERE/"fields.toml", "/part"])
-    p = run([*reader, "/usr/bin/python3", "-SB", "/reader.py", args.action], out/"read.log")
+    script = "/constant.py" if args.action=="constant" else "/reader.py"
+    p = run([*reader, "/usr/bin/python3", "-SB", script, args.action], out/"read.log")
     save_report(out/"report.json", p.stdout)
     if not p.returncode and args.action=="verify":
         from .events import inspect
