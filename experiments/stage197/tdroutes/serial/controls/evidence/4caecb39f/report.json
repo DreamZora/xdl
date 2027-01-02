@@ -1,0 +1,14 @@
+{
+  "branches": {
+    "receivers": 67,
+    "related_pads": 2,
+    "visits": 354,
+    "conductors": 157,
+    "shared": 42
+  },
+  "checked": 128,
+  "frames": 1259,
+  "wrong_routes": 69,
+  "crc_valid_mutations": 17,
+  "restored": true
+}

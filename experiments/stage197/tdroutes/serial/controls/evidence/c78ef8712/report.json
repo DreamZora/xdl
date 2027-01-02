@@ -1,0 +1,22 @@
+{
+  "known_grid": 2450,
+  "new_offsets": 16,
+  "observed_taps": {
+    "calibration": 1322,
+    "review": 432
+  },
+  "reencode": {
+    "midpoint": 3,
+    "foldback": 2,
+    "restored": 4
+  },
+  "rejected": {
+    "arc count": 37,
+    "ambiguous fixed link": 20,
+    "wrong predecessor": 17,
+    "ambiguous source": 17
+  },
+  "links": 37,
+  "fixed": 20,
+  "positions": 128
+}
