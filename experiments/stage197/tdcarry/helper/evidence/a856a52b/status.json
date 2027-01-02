@@ -1,0 +1,16 @@
+{
+  "revision": "b8f04b7f200c143107c438f57d84cf327f44d7a753a3f26c6f08b3200cfb8757",
+  "results": {
+    "base": "delivered",
+    "zero": "delivered",
+    "clock": "delivered",
+    "both": "delivered",
+    "one": "delivered",
+    "single": "delivered",
+    "restore": "delivered",
+    "no_seed": "E_IMPLEMENT",
+    "no_helper": "E_IMPLEMENT",
+    "busy": "E_IMPLEMENT",
+    "opposed": "E_IMPLEMENT"
+  }
+}

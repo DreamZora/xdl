@@ -1,0 +1,15 @@
+{
+  "reachable": {
+    "no_seed": {
+      "CI": false,
+      "D1": true
+    },
+    "no_helper": {
+      "CI": true,
+      "D1": false
+    }
+  },
+  "ownership": "occupied",
+  "configuration": "conflict",
+  "same_diagnostic": true
+}

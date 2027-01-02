@@ -1,0 +1,155 @@
+{
+  "seed": [
+    {
+      "predecessors": 1,
+      "codes": 24,
+      "matches": 1,
+      "bits": 12
+    },
+    {
+      "predecessors": 1,
+      "codes": 28,
+      "matches": 1,
+      "bits": 10
+    }
+  ],
+  "helper": [
+    {
+      "predecessors": 1,
+      "codes": 23,
+      "matches": 1,
+      "bits": 12
+    },
+    {
+      "predecessors": 1,
+      "codes": 23,
+      "matches": 1,
+      "bits": 10
+    },
+    {
+      "predecessors": 1,
+      "codes": 21,
+      "matches": 1,
+      "bits": 10
+    }
+  ],
+  "revision": "b8f04b7f200c143107c438f57d84cf327f44d7a753a3f26c6f08b3200cfb8757",
+  "split": true,
+  "board": "not_run",
+  "timing": "not_verified",
+  "cases": {
+    "base": {
+      "clock": "base",
+      "key": 3,
+      "init": 0,
+      "changed": 0,
+      "nets": 47,
+      "selected": 188,
+      "absolute": 2959,
+      "wrong": 0,
+      "additional": 32,
+      "probes": 0,
+      "circuit_states": 16777216,
+      "physical_states": 16777216
+    },
+    "zero": {
+      "clock": "base",
+      "key": 0,
+      "init": 0,
+      "changed": 2,
+      "nets": 47,
+      "selected": 188,
+      "absolute": 2959,
+      "wrong": 0,
+      "additional": 32,
+      "probes": 0,
+      "circuit_states": 16777216,
+      "physical_states": 16777216
+    },
+    "clock": {
+      "clock": "all",
+      "key": 0,
+      "init": 0,
+      "changed": 49,
+      "nets": 47,
+      "selected": 188,
+      "absolute": 2959,
+      "wrong": 0,
+      "additional": 32,
+      "probes": 0,
+      "circuit_states": 16777216,
+      "physical_states": 16777216
+    },
+    "both": {
+      "clock": "all",
+      "key": 0,
+      "init": 4194305,
+      "changed": 51,
+      "nets": 47,
+      "selected": 188,
+      "absolute": 2959,
+      "wrong": 0,
+      "additional": 32,
+      "probes": 0,
+      "circuit_states": 16777216,
+      "physical_states": 16777216
+    },
+    "one": {
+      "clock": "all",
+      "key": 1,
+      "init": 4194305,
+      "changed": 51,
+      "nets": 47,
+      "selected": 188,
+      "absolute": 2959,
+      "wrong": 0,
+      "additional": 32,
+      "probes": 0,
+      "circuit_states": 16777216,
+      "physical_states": 16777216
+    },
+    "single": {
+      "clock": "base",
+      "key": 1,
+      "init": 0,
+      "changed": 2,
+      "nets": 47,
+      "selected": 188,
+      "absolute": 2959,
+      "wrong": 0,
+      "additional": 32,
+      "probes": 0,
+      "circuit_states": 16777216,
+      "physical_states": 16777216
+    },
+    "restore": {
+      "clock": "restore",
+      "key": 3,
+      "init": 0,
+      "changed": 0,
+      "nets": 47,
+      "selected": 188,
+      "absolute": 2959,
+      "wrong": 0,
+      "additional": 32,
+      "probes": 0,
+      "circuit_states": 16777216,
+      "physical_states": 16777216
+    }
+  },
+  "pins": {
+    "clk": "34",
+    "key_n": "50",
+    "led": "23"
+  },
+  "cells": 57,
+  "equal_explicit": true,
+  "faults": [
+    "not local F",
+    "D inversion",
+    "D inversion",
+    "selector code",
+    "selector code"
+  ],
+  "restored": true
+}

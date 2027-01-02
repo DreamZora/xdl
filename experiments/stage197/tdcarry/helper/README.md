@@ -37,3 +37,29 @@ next count = cat(slice(increment, 22, 1), !bit_at(count, 0)) & keep
 ```
 
 [读取器](compare.py)从位置和物理接脚还原两支路径，用原 73 端点的校准，另从原双位训练中仅改高位寄存输入的两份传输独立定位选择位。检查反相表的实际 16 行、取数方式与各自写入的站点。按镜像逐段追溯实际前驱，再对照已布单元和网络。两个入口分别检出选择码错误；反相表交换 C、D 脚和改坏一行分别检出。镜像判错后重新读取撤回稿，要求完整原生字节一致。
+
+## 预登记：去掉观察口后直接使用进位输入
+
+承接[显式反相对照](evidence/f52316d0/report.json)与 `0c3d74c2` 固定的三脚原稿及去观察口脚本。去掉顶层 23 个观察口及其空站点，内部导体、原有约束和已校准字段不动。只接 P34、P50、P23；更新方程直接用 `count +% 1` 的结果，不切片、不手工拼接，不允许用未连出的低和位。
+
+- 先用原程序 `d1bfd340` 和 `split.toml` 的三脚变体保留原稿第一处失败。候选只换 Actions 的程序，重新编制同一份器件数据。每稿应交付 57 个单元，只有一个输出脚，首段的 CI 和反相表都接计数位 0 的真实 Q；首段只有两位和及段间进位。两支路的物理终点、占用、选源与上节相同。
+- 其余七稿、2,959 位、状态穷举、四个交付反例与五个读回反例不变。逐稿与旧程序显式拆开的交付比较完整原生字节，任何多余的物理变化都须定位。撤回必须恢复首稿原件。
+
+从前述 `helper-graph` 生成一份去观察口的数据；原程序与新程序分别编制，使用相同的 `divider.xum`。此处 `KIT` 指候选 Actions 包，`CANDIDATE` 为对应完整提交。复核时才挂载前述显式写法的原生交付。
+
+```bash
+"${helper[@]}" --out "$work/helper-three" three --prepared "$work/helper-graph"
+"${helper[@]}" --out "$work/helper-old" split --prepared "$work/helper-three" \
+    --kit "$ARCHIVE/eg4-53278589939" --revision "$(git rev-parse d1bfd340)"
+"${helper[@]}" --out "$work/helper-candidate" split --prepared "$work/helper-three" \
+    --kit "$KIT" --revision "$CANDIDATE"
+"${helper[@]}" --out "$work/helper-replay" compare --split --revision "$CANDIDATE" \
+    --production "$work/helper-candidate" --explicit "$work/helper-native"
+```
+
+两种断线的首个候选诊断未必指出失效位置。单独从真实 Q0 导体沿允许的有向开关遍历，要求只失去预期的一支。再检查重复占用与反向写入的拒绝原因，不能用其他候选的通用错误代替。
+
+```bash
+"${helper[@]}" --out "$work/helper-faults" faults --prepared "$work/helper-three" \
+    --production "$work/helper-candidate"
+```
