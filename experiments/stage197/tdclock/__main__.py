@@ -21,10 +21,12 @@ def build(args, root, verilog, extra_adc, lslice):
     flow = flow.replace("read_adc ./truth.adc", "read_adc ./truth.adc\nread_sdc ./probe.sdc")
     save_report(root/"probe.sdc", """create_clock -name clk -period 41.666666 [get_ports {clk}]
 """)
-    if args.group == "behavior":
+    if args.group in ("behavior","unpacked"):
         flow = "".join(line for line in flow.splitlines(keepends=True) if "$block" not in line and not line.startswith("set block "))
     if lslice:
         flow = flow.replace("EG_PHY_MSLICE", "EG_PHY_LSLICE")
+    if args.group == "unpacked":
+        flow = flow.replace("read_hdl -file", "set_param gate pack_seq_in_io off\nread_hdl -file")
     save_report(root/"flow.tcl", flow)
     mounts = ["--bind", work, "/work", "--chdir", "/work",
               "--ro-bind", "/usr/bin", "/usr/bin", "--ro-bind", "/usr/lib", "/usr/lib",
@@ -45,13 +47,13 @@ def main():
     cli = ArgumentParser(description=__doc__)
     for name in ("td-root", "license-dir", "out"):
         cli.add_argument("--"+name, type=Path, required=True)
-    cli.add_argument("--group", choices=("first", "train", "test", "behavior"), required=True)
+    cli.add_argument("--group", choices=("first", "train", "test", "behavior", "unpacked"), required=True)
     args = cli.parse_args()
     if any(args.out.resolve().is_relative_to(p.resolve()) for p in (args.td_root, args.license_dir)):
         cli.error("keep results outside TD")
     os.umask(0o077)
     args.out.mkdir()
-    if args.group == "behavior":
+    if args.group in ("behavior","unpacked"):
         pins = fixture("").split("set_inst_assignment")[0]
         for mask in INFER:
             if build(args, args.out/str(mask), ordinary(mask), pins, False):
