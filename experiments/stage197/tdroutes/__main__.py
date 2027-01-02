@@ -1,0 +1,34 @@
+"""Collect independent permutations for a single user-authored fixed LUT."""
+import argparse
+from itertools import permutations
+import os
+from pathlib import Path
+
+from ..tdpins.__main__ import collect
+
+HELD = ("2453", "3524", "4235", "5342")
+TRAIN = sorted(set(map("".join, permutations("2345"))) - set(HELD))
+
+
+def main():
+    cli = argparse.ArgumentParser(description=__doc__)
+    for field in ("td-root", "license-dir", "out"):
+        cli.add_argument("--" + field, type=Path, required=True)
+    cli.add_argument("group", choices=("train", "held", "edit"))
+    args = cli.parse_args()
+    if any(args.out.resolve().is_relative_to(p.resolve()) for p in (args.td_root, args.license_dir)):
+        cli.error("keep results outside TD")
+    os.umask(0o077)
+    args.out.mkdir()
+    if args.group == "edit":
+        jobs = [(k, "8963", k) for k in HELD] + [("restore", "0962", "2345")]
+    else:
+        jobs = [(k, "0962", k) for k in (HELD if args.group == "held" else TRAIN)]
+    for name, truth, order in jobs:
+        if collect(args, name, truth, order, location="x1y56z0"):
+            return 1
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())
