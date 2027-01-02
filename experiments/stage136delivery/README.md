@@ -43,3 +43,15 @@ python3 -m experiments.stage136delivery --static-orc \
 - 每次启动 strace 只允许依次成功执行宿主解析到的 `bwrap`、隔离区的 `/xumi` 各一次。即使测试预期 Xumi 返回非零，两次 `execve` 也必须成功。一次调用多出的记录不能补另一条命令的缺口。
 - 只合并相邻、同一 PID、同一 `execve` 的未完行和恢复行。拒绝缺行、截断、乱序、跨 PID 拼接、失败调用、`execveat`、额外程序和无法解释的行。回归同时覆盖单行与拆行写法，不能以忽略不匹配的行消除错误。
 - 用 `validation=physical-kits` 复验默认版和静态 ORC。逐次保留命令、原始记录和判错信息，按实测调用统计 `isolated_invocations`，沿用既有退出码、标准输出和错误输出检查。新的复测只证明对应修订，不倒推原作业的成败原因。
+
+### 定位一次调用
+
+[回归用例](test_trace.py)由 [accept-kit.sh](../../.github/tests/accept-kit.sh) 在构建前执行。解包验收在宿主写入 `exec.jsonl`，每行是一条隔离命令。按 `offset` 对照 `exec.log` 中的字节位置；`args` 是命令参数，`status` 是进程退出码，`raw` 保留本次 strace 原文。启动链异常时查 `error`，即使本次没有写入任何记录也会留下一行。汇总时核对各段是否连续、与原文相符且覆盖全文件。
+
+在 `physical-kits` 的 `paired-physical-kits-*` 附件中读取 `exec-default.jsonl` 或 `exec-static-orc.jsonl`。例如复查静态版的失败命令：
+
+```sh
+jq -c 'select(.error) | {offset,args,status,error,raw}' exec-static-orc.jsonl
+```
+
+旧版只有 `exec.log` 时，可核对启动链及其顺序，但无法还原每条命令的边界。

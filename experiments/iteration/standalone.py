@@ -2,6 +2,7 @@
 import argparse
 import json
 from pathlib import Path
+import re
 import shutil
 import subprocess
 from tempfile import TemporaryDirectory
@@ -89,6 +90,59 @@ CASES = {
 }
 RUNTIME = ("libgcc_s.so.1", "libc.so.6", "libm.so.6", "ld-linux-x86-64.so.2")
 
+# Match the syscall itself, not a path inside another program's argv. Quoted
+# arguments can contain parentheses and escaped quotes, including truncated argv.
+_EXECVE = re.compile(
+    r'execve\("([^"]+)", \[(?:[^()"\r\n]|"(?:\\.|[^"\\])*")*\], '
+    r'(?:NULL|0x[0-9a-fA-F]+(?: /\* [0-9]+ vars? \*/)?)\)[ \t]+= 0'
+)
+
+
+def trace_launches(text):
+    """Count complete bwrap -> /xumi chains, including split strace -f records."""
+    expected = (shutil.which("bwrap"), "/xumi")
+    require(text, "empty exec trace")
+    require(text.endswith("\n"), "truncated exec trace")
+    lines = iter(enumerate(text[:-1].split("\n"), 1))
+    events = 0
+    for number, line in lines:
+        fields = re.fullmatch(r" *([1-9][0-9]*)[ \t]+(.*)", line)
+        require(fields, f"line {number}: missing PID: {line!r}")
+        pid, call = fields.groups()
+        marker = " <unfinished ...>"
+        if call.startswith("execve(") and call.endswith(marker):
+            _, tail = next(lines, (None, ""))
+            resumed = re.fullmatch(rf" *{pid}[ \t]+<\.\.\. execve resumed>(.*)", tail)
+            require(resumed, f"line {number}: expected execve resumption for PID {pid}: {tail!r}")
+            call = call.removesuffix(marker) + resumed[1]
+        program = expected[events % 2]
+        match = _EXECVE.fullmatch(call)
+        require(match and match[1] == program,
+                f"line {number}: expected successful execve of {program}: {call!r}")
+        events += 1
+    require(events % 2 == 0, "missing /xumi after bwrap")
+    return events // 2
+
+
+def _record_launch(trace, start, args, status, stderr=b""):
+    # The catalog, examples and ORC history share the log, but never one invocation.
+    with trace.open("rb") as stream:
+        stream.seek(start)
+        raw = stream.read().decode("utf-8", "surrogateescape")
+    entry = dict(offset=start, args=list(map(str, args)), status=status, raw=raw)
+    try:
+        if status is None:
+            entry["error"] = "strace did not start or timed out"
+            return  # Preserve the original subprocess exception.
+        count = trace_launches(raw)
+        require(count == 1, f"expected one exec chain, found {count}")
+    except ValueError as exc:
+        entry["error"] = str(exc)
+        raise ValueError(f"{trace} at byte {start}, {args}: {exc}; stderr: {stderr[:500]!r}") from exc
+    finally:
+        with trace.with_suffix(".jsonl").open("a", encoding="utf-8") as log:
+            log.write(json.dumps(entry) + "\n")
+
 
 def isolated_run(root, compiler, *, runtime=RUNTIME, trace=None):
     prefix = ["bwrap", "--die-with-parent", "--unshare-all", "--clearenv"]
@@ -100,11 +154,21 @@ def isolated_run(root, compiler, *, runtime=RUNTIME, trace=None):
                "--chdir", "/project", "/xumi"]
 
     if trace is not None:
+        trace.touch(exist_ok=True)
         prefix = ["strace", "-f", "-qq", "-A", "-e", "trace=execve,execveat",
                   "-e", "signal=none", "-o", trace, *prefix]
 
     def run(*args, data=b"", error=None, status=0, empty_stdout=False):
-        result = subprocess.run([*prefix, *args], input=data, capture_output=True, timeout=60)
+        if trace is not None:
+            start = trace.stat().st_size
+        try:
+            result = subprocess.run([*prefix, *args], input=data, capture_output=True, timeout=60)
+        except (OSError, subprocess.TimeoutExpired):
+            if trace is not None:
+                _record_launch(trace, start, args, None)
+            raise
+        if trace is not None:
+            _record_launch(trace, start, args, result.returncode, result.stderr)
         if error is not None:
             if result.returncode != 1 or error.encode() not in result.stderr or result.stdout:
                 raise ValueError((args, result))
