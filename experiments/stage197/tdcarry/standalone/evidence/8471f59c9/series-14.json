@@ -1,0 +1,623 @@
+{
+  "cases": {
+    "base": {
+      "sites": 57,
+      "switches": 304,
+      "positions": 4400,
+      "written": 4392,
+      "assigned_ones": 1175,
+      "unused": 8,
+      "resources": 92,
+      "route_claims": 13,
+      "pins": {
+        "output": "23",
+        "input": "50",
+        "clock": "34"
+      },
+      "roles": {
+        "output": 1,
+        "register": 27,
+        "fixed": 20,
+        "input": 1,
+        "clock": 1,
+        "adder": 6,
+        "logic": 1
+      },
+      "receivers": 164,
+      "direct": 18,
+      "reset_paths": {
+        "5": 10,
+        "10": 2,
+        "6": 13,
+        "7": 2
+      },
+      "pad_reset": 6,
+      "clock": {
+        "shared_prefix": {
+          "3": 26
+        },
+        "split_after": 2,
+        "same_as_pad": 26
+      },
+      "initial": 0,
+      "rising": [
+        [
+          0,
+          1,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          1,
+          0,
+          0
+        ]
+      ],
+      "segments": [
+        2,
+        4,
+        4,
+        4,
+        4,
+        4
+      ],
+      "dedicated": 5,
+      "branches": {
+        "low": 3,
+        "carry": 2
+      },
+      "key": 3,
+      "comparison_inputs": [
+        10,
+        11,
+        12,
+        13
+      ],
+      "terminal": 5999999,
+      "states": 16777216,
+      "mismatches": 0
+    },
+    "zero": {
+      "sites": 57,
+      "switches": 304,
+      "positions": 4400,
+      "written": 4392,
+      "assigned_ones": 1175,
+      "unused": 8,
+      "resources": 92,
+      "route_claims": 13,
+      "pins": {
+        "output": "23",
+        "input": "50",
+        "clock": "34"
+      },
+      "roles": {
+        "output": 1,
+        "register": 27,
+        "fixed": 20,
+        "input": 1,
+        "clock": 1,
+        "adder": 6,
+        "logic": 1
+      },
+      "receivers": 164,
+      "direct": 18,
+      "reset_paths": {
+        "6": 13,
+        "10": 2,
+        "5": 10,
+        "7": 2
+      },
+      "pad_reset": 6,
+      "clock": {
+        "shared_prefix": {
+          "3": 26
+        },
+        "split_after": 2,
+        "same_as_pad": 26
+      },
+      "initial": 0,
+      "rising": [
+        [
+          0,
+          1,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          1,
+          0,
+          0
+        ]
+      ],
+      "segments": [
+        2,
+        4,
+        4,
+        4,
+        4,
+        4
+      ],
+      "dedicated": 5,
+      "branches": {
+        "low": 3,
+        "carry": 2
+      },
+      "key": 0,
+      "comparison_inputs": [
+        10,
+        11,
+        12,
+        13
+      ],
+      "terminal": 5996927,
+      "states": 16777216,
+      "mismatches": 0
+    },
+    "clock": {
+      "sites": 57,
+      "switches": 305,
+      "positions": 4400,
+      "written": 4397,
+      "assigned_ones": 1180,
+      "unused": 3,
+      "resources": 92,
+      "route_claims": 13,
+      "pins": {
+        "output": "23",
+        "input": "50",
+        "clock": "34"
+      },
+      "roles": {
+        "output": 1,
+        "register": 27,
+        "fixed": 20,
+        "input": 1,
+        "clock": 1,
+        "adder": 6,
+        "logic": 1
+      },
+      "receivers": 164,
+      "direct": 18,
+      "reset_paths": {
+        "5": 10,
+        "6": 13,
+        "7": 2,
+        "10": 2
+      },
+      "pad_reset": 6,
+      "clock": {
+        "shared_prefix": {
+          "2": 26
+        },
+        "split_after": 2,
+        "same_as_pad": 0
+      },
+      "initial": 0,
+      "rising": [
+        [
+          0,
+          1,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          1,
+          0,
+          0
+        ]
+      ],
+      "segments": [
+        2,
+        4,
+        4,
+        4,
+        4,
+        4
+      ],
+      "dedicated": 5,
+      "branches": {
+        "low": 3,
+        "carry": 2
+      },
+      "key": 0,
+      "comparison_inputs": [
+        10,
+        11,
+        12,
+        13
+      ],
+      "terminal": 5996927,
+      "states": 16777216,
+      "mismatches": 0
+    },
+    "both": {
+      "sites": 57,
+      "switches": 305,
+      "positions": 4400,
+      "written": 4397,
+      "assigned_ones": 1178,
+      "unused": 3,
+      "resources": 92,
+      "route_claims": 13,
+      "pins": {
+        "output": "23",
+        "input": "50",
+        "clock": "34"
+      },
+      "roles": {
+        "output": 1,
+        "register": 27,
+        "fixed": 20,
+        "input": 1,
+        "clock": 1,
+        "adder": 6,
+        "logic": 1
+      },
+      "receivers": 164,
+      "direct": 18,
+      "reset_paths": {
+        "6": 13,
+        "5": 10,
+        "10": 2,
+        "7": 2
+      },
+      "pad_reset": 6,
+      "clock": {
+        "shared_prefix": {
+          "2": 26
+        },
+        "split_after": 2,
+        "same_as_pad": 0
+      },
+      "initial": 4194305,
+      "rising": [
+        [
+          0,
+          1,
+          4194305,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          4194305,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          4194306,
+          0,
+          0
+        ]
+      ],
+      "segments": [
+        2,
+        4,
+        4,
+        4,
+        4,
+        4
+      ],
+      "dedicated": 5,
+      "branches": {
+        "low": 3,
+        "carry": 2
+      },
+      "key": 0,
+      "comparison_inputs": [
+        10,
+        11,
+        12,
+        13
+      ],
+      "terminal": 5996927,
+      "states": 16777216,
+      "mismatches": 0
+    },
+    "one": {
+      "sites": 57,
+      "switches": 305,
+      "positions": 4400,
+      "written": 4397,
+      "assigned_ones": 1178,
+      "unused": 3,
+      "resources": 92,
+      "route_claims": 13,
+      "pins": {
+        "output": "23",
+        "input": "50",
+        "clock": "34"
+      },
+      "roles": {
+        "output": 1,
+        "register": 27,
+        "fixed": 20,
+        "input": 1,
+        "clock": 1,
+        "adder": 6,
+        "logic": 1
+      },
+      "receivers": 164,
+      "direct": 18,
+      "reset_paths": {
+        "5": 10,
+        "6": 13,
+        "10": 2,
+        "7": 2
+      },
+      "pad_reset": 6,
+      "clock": {
+        "shared_prefix": {
+          "2": 26
+        },
+        "split_after": 2,
+        "same_as_pad": 0
+      },
+      "initial": 4194305,
+      "rising": [
+        [
+          0,
+          1,
+          4194305,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          4194305,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          4194306,
+          0,
+          0
+        ]
+      ],
+      "segments": [
+        2,
+        4,
+        4,
+        4,
+        4,
+        4
+      ],
+      "dedicated": 5,
+      "branches": {
+        "low": 3,
+        "carry": 2
+      },
+      "key": 1,
+      "comparison_inputs": [
+        10,
+        11,
+        12,
+        13
+      ],
+      "terminal": 5997951,
+      "states": 16777216,
+      "mismatches": 0
+    },
+    "single": {
+      "sites": 57,
+      "switches": 304,
+      "positions": 4400,
+      "written": 4392,
+      "assigned_ones": 1175,
+      "unused": 8,
+      "resources": 92,
+      "route_claims": 13,
+      "pins": {
+        "output": "23",
+        "input": "50",
+        "clock": "34"
+      },
+      "roles": {
+        "output": 1,
+        "register": 27,
+        "fixed": 20,
+        "input": 1,
+        "clock": 1,
+        "adder": 6,
+        "logic": 1
+      },
+      "receivers": 164,
+      "direct": 18,
+      "reset_paths": {
+        "5": 10,
+        "10": 2,
+        "6": 13,
+        "7": 2
+      },
+      "pad_reset": 6,
+      "clock": {
+        "shared_prefix": {
+          "3": 26
+        },
+        "split_after": 2,
+        "same_as_pad": 26
+      },
+      "initial": 0,
+      "rising": [
+        [
+          0,
+          1,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          1,
+          0,
+          0
+        ]
+      ],
+      "segments": [
+        2,
+        4,
+        4,
+        4,
+        4,
+        4
+      ],
+      "dedicated": 5,
+      "branches": {
+        "low": 3,
+        "carry": 2
+      },
+      "key": 1,
+      "comparison_inputs": [
+        10,
+        11,
+        12,
+        13
+      ],
+      "terminal": 5997951,
+      "states": 16777216,
+      "mismatches": 0
+    },
+    "restore": {
+      "sites": 57,
+      "switches": 304,
+      "positions": 4400,
+      "written": 4392,
+      "assigned_ones": 1175,
+      "unused": 8,
+      "resources": 92,
+      "route_claims": 13,
+      "pins": {
+        "output": "23",
+        "input": "50",
+        "clock": "34"
+      },
+      "roles": {
+        "output": 1,
+        "register": 27,
+        "fixed": 20,
+        "input": 1,
+        "clock": 1,
+        "adder": 6,
+        "logic": 1
+      },
+      "receivers": 164,
+      "direct": 18,
+      "reset_paths": {
+        "6": 13,
+        "5": 10,
+        "7": 2,
+        "10": 2
+      },
+      "pad_reset": 6,
+      "clock": {
+        "shared_prefix": {
+          "3": 26
+        },
+        "split_after": 2,
+        "same_as_pad": 26
+      },
+      "initial": 0,
+      "rising": [
+        [
+          0,
+          1,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          1,
+          0,
+          0
+        ]
+      ],
+      "segments": [
+        2,
+        4,
+        4,
+        4,
+        4,
+        4
+      ],
+      "dedicated": 5,
+      "branches": {
+        "low": 3,
+        "carry": 2
+      },
+      "key": 3,
+      "comparison_inputs": [
+        10,
+        11,
+        12,
+        13
+      ],
+      "terminal": 5999999,
+      "states": 16777216,
+      "mismatches": 0
+    }
+  },
+  "changes": [
+    0,
+    2,
+    49,
+    51,
+    51,
+    2,
+    0
+  ],
+  "restored": true
+}
