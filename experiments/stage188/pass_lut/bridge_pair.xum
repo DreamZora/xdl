@@ -1,0 +1,16 @@
+module bridge_pair(
+    in clk: clock, in a: bit, in b: bit,
+    out tap_a: bit, out tap_b: bit, out q: bit
+) {
+    timing {
+        clock clk = period(1000ps)
+        input a relative rising(clk) min 0ps max 0ps
+        input b relative rising(clk) min 0ps max 0ps
+        output tap_a relative rising(clk) min 0ps max 0ps
+        output tap_b relative rising(clk) min 0ps max 0ps
+        output q relative rising(clk) min 0ps max 0ps
+    }
+    drive tap_a = a
+    drive tap_b = b
+    drive q = a ^ b
+}
