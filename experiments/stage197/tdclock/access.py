@@ -48,7 +48,73 @@ def source(incoming, site, key):
         if not label.startswith(pin) or len(incoming[n]) != 1:
             break
         n, = incoming[n]
-    return "/".join(result)
+    tx,ty = map(int, re.fullmatch(r"x(\d+)y(\d+)", tile).groups())
+    x,y = map(int, re.fullmatch(r"x(\d+)y(\d+)", n.split(".")[0]).groups())
+    return "/".join(result), tx-x, ty-y
+
+
+def expected_mask(site, key, source_id, size):
+    label, dx, dy = source_id
+    local = label.split("/")[-1]
+    mask = [0]*size
+    if site[-1] in "01":
+        if (local, dx, dy) in (("e2mid3",0,0), ("n2mid3",0,1)):
+            mask[int(key=="SRMUX" or site[-1]=="1")] = 1
+        elif key=="CEMUX" and local in ("local2","local4") and not (dx or dy):
+            mask[1+int(site[-1])] = 1
+    return mask
+
+
+def test_controls(locate, table, names):
+    known = set()
+    summary = {"seen": Counter(), "reserve": Counter()}
+    details = []
+    for name in names:
+        group = "seen" if name in names[:12] else "reserve"
+        counts = summary[group]
+        path = Path("/boards")/name/"td"
+        pnl = (path/"design.pnl").read_text()
+        incoming = access(pnl)
+        pred = []
+        for site, params in slices(pnl).items():
+            shift = locate(site[:-1]+"0")[0]-locate(START+"z0")[0]
+            for key, entry in table[site[-1]].items():
+                value = params.get(key)
+                if value not in entry["codes"]:
+                    counts["undeclared"] += 1
+                    continue
+                conductor = ("constant",0,0) if value in ("0","1") else source(incoming, site, key)
+                identity = ("M" if site[-1] in "01" else "L", key, conductor)
+                if group == "seen":
+                    known.add(identity)
+                original = entry["codes"][value]
+                change = expected_mask(site, key, conductor, len(original))
+                address = [p+shift for p in entry["positions"]]
+                pred.append((identity, address, original, change, site))
+        image = parse((Path("/history")/name).read_bytes(), name.split("/")[0])
+        check(image==parse((path/"design.bit").read_bytes(), name.split("/")[0]), "history")
+        counts["designs"] += 1
+        for identity, address, original, change, site in pred:
+            observed = [state(image, p) for p in address]
+            final = [a ^ b for a,b in zip(original,change,strict=True)]
+            if identity not in known:
+                counts["new_access"] += 1
+            counts["tested"] += 1
+            if observed != original:
+                counts["baseline_wrong"] += 1
+            if observed != final:
+                counts["wrong"] += 1
+                counts["wrong_new" if identity not in known else "wrong_known"] += 1
+                details.append((name, identity, site, observed, original, final))
+            elif observed != original:
+                counts["corrected"] += 1
+            if expected_mask(site,identity[1],(identity[2][0],0,0),len(original)) != change:
+                counts["sensitive_to_location"] += 1
+    check(summary["seen"]["baseline_wrong"]==54 and summary["seen"]["tested"]==690,"training scope")
+    check(summary["reserve"]["designs"]==24 and summary["reserve"]["tested"]>0,"reserved layouts")
+    with Path("/prepared/unresolved.json").open("x") as f:
+        json.dump(details, f)
+    return summary
 
 
 def main():
@@ -60,6 +126,11 @@ def main():
         local.update(row)
     check(len(local) == 192, "table coverage")
     combined = verify(fields, table, local)
+    names = json.loads(Path("/cases.json").read_text())
+    if len(names) > 12:
+        controls = test_controls(locate, table, names)
+        print(json.dumps(controls,indent=2))
+        return int(any(row["wrong"] for row in controls.values()))
     other = dict(fields)
     other["0"] = fields["1"]
     failures = [reject("overlap", verify, other, table, local)]
@@ -69,7 +140,7 @@ def main():
     rows = []
     codes = defaultdict(Counter)
     summary = Counter()
-    for name in json.loads(Path("/cases.json").read_text()):
+    for name in names:
         image = parse((Path("/history")/name).read_bytes(), name.split("/")[0])
         path = Path("/boards")/name/"td"
         check(parse((path/"design.bit").read_bytes(), name.split("/")[0]) == image, "history")
@@ -82,7 +153,7 @@ def main():
                 if value not in entry["codes"]:
                     summary["undeclared"] += 1
                     continue
-                path_id = "constant"
+                path_id = ("constant",0,0)
                 if value not in ("1","0"):
                     path_id = source(incoming, site, key)
                     if len(failures) == 2:
@@ -94,7 +165,7 @@ def main():
                 summary["wrong" if wrong else "matched"] += 1
                 if wrong:
                     summary[key+"="+value] += 1
-                identity = (site[-1], key, value, path_id)
+                identity = (site[-1], key, value, path_id[0])
                 codes[identity][mask] += 1
                 rows.append((site, key, value, path_id, mask, name))
     check(summary["wrong"] == 54 and summary["matched"] == 636, "original failure count")
@@ -107,4 +178,4 @@ def main():
 
 
 if __name__ == "__main__":
-    main()
+    raise SystemExit(main())
