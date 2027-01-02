@@ -14,3 +14,25 @@
 按 `14e0ec4f0` 的接口保留 339 个物理输入和原始的 6,064 个逻辑地址。另在同一编制包生成 88 个布尔出口的独立电路。M 的 10 个辅助输出在这个布局中两组 A…D 由相同的四个网络驱动；只有复核八个物理接收脚和各自来源后，才允许原生局部函数的两张子表共享四个逻辑输入。原始双表仍按 512 行逐一检验，另查同网约束下的 32 行。局部图预期有 299 个输入端口和 88 个输出端口。
 
 在原有脚序和固定功能约束下，把模式、函数和地址映射到对应站点。每个出口独立，不能用传输模板、伪造串联或只在边缘焊盘写入来冒充逻辑。若首个精确匹配失败，留存首差；重新组织等价方程后再以原完整判据判断。对生成的镜像核全部 2,497 个位置，按实际单元、布点与连线复算所有可达行，断开必要连接或反写位置应拒绝，撤回应恢复。此局部图不含寄存器与导线开关，不能代替与接线合图的独立核对。
+
+## 在许可内的同机环境复验
+
+Linux、Python 3.11+、Bubblewrap、util-linux。ARCHIVE 是主机原始 through197 归档，TD 和 LICENSE_DIR 为已授权安装与许可目录。需要[原生交付套件](../README.md)、`serial-inventory-2/data/ledger.json`、训练与异址双寄存器第二组、L 模式单改校准、M0 位置与其他表的独立校准及 94 份监视器原始布局；具体挂载见[入口](__main__.py)。不要在已有结果上重写，先为 NEW 选一个不重复的代号。所有输出在同一私有归档下，原件不入库。
+
+```bash
+export ARCHIVE TD LICENSE_DIR
+set -eu
+umask 077
+root="$ARCHIVE/tdcarry/serial-logic-$NEW"
+serial=(taskset -c 3 python3 -B -m experiments.stage197.tdroutes.serial.logic --archive "$ARCHIVE")
+"${serial[@]}" --out "$root-controls" probes
+bash experiments/stage197/tdroutes/serial/logic/capture.sh "$root-controls" "$root-collected"
+"${serial[@]}" --out "$root-calibrated" calibrate --inputs "$root-controls" --captured "$root-collected"
+"${serial[@]}" --out "$root-plan" plan --calibrated "$root-calibrated"
+"${serial[@]}" --out "$root-window" window --prepared "$root-plan"
+"${serial[@]}" --out "$root-built" produce --prepared "$root-window"
+"${serial[@]}" --out "$root-check" audit --calibrated "$root-calibrated" \
+    --prepared "$root-plan" --production "$root-built"
+```
+
+`capture.sh` 持 `.td-session.lock`，只在离线环境通过 TD 用户接口重载四个探针的六种状态，不挂设备。控制输入由 `2c74e912d` 产生。其余动作均不执行厂家程序。`plan/data/functions.json` 中坐标、接脚、布尔真值和写入只留在主机。`window` 接收函数而不是目标镜像，`produce` 只收到程序和库、函数电路、显式引脚与器件声明或编制包。`audit` 才读取原始目标传输，并在独立环境重做方程与位址检查。结果见[逻辑报告](../../../../../docs/stage-194-eg4-serial-logic.md)。

@@ -1,0 +1,16 @@
+{
+  "types": {
+    "M_F": 27,
+    "M_FX": 10,
+    "L_F": 51
+  },
+  "inputs": 339,
+  "outputs": 88,
+  "roots": 32,
+  "registered": 66,
+  "tables": 149,
+  "table_bits": 2384,
+  "controls": 113,
+  "positions": 2497,
+  "rows": 6064
+}

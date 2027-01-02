@@ -1,0 +1,34 @@
+{
+  "training_z0": {
+    "base": 0,
+    "on": 1,
+    "f": 1,
+    "fx": 1,
+    "both": 2,
+    "restore": 0
+  },
+  "training_z1": {
+    "base": 0,
+    "on": 1,
+    "f": 1,
+    "fx": 1,
+    "both": 2,
+    "restore": 0
+  },
+  "test_z0": {
+    "base": 0,
+    "on": 1,
+    "f": 1,
+    "fx": 1,
+    "both": 2,
+    "restore": 0
+  },
+  "test_z1": {
+    "base": 0,
+    "on": 1,
+    "f": 1,
+    "fx": 1,
+    "both": 2,
+    "restore": 0
+  }
+}
