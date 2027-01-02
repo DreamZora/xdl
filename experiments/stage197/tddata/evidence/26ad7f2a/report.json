@@ -1,0 +1,448 @@
+{
+  "controls": [
+    {
+      "name": "yadan_blink/default-1",
+      "placement": {
+        "mslices": 10,
+        "lslices": 10
+      },
+      "modes": {
+        "LOGIC": {
+          "compared": 7
+        },
+        "no_mode": {
+          "undeclared": 3
+        }
+      },
+      "compared": 7,
+      "first_bad": null,
+      "former_mismatch": 3,
+      "all_tables": {
+        "compared": {
+          "L.RIPPLE": 24,
+          "M.LOGIC": 13,
+          "L.LOGIC": 14
+        },
+        "undeclared": {
+          "L.RIPPLE": 0,
+          "M.LOGIC": 1,
+          "L.LOGIC": 2,
+          "M.no_mode": 6
+        },
+        "mismatches": {},
+        "first_bad": null
+      }
+    },
+    {
+      "name": "yadan_monitor/default-1",
+      "placement": {
+        "mslices": 27,
+        "lslices": 27
+      },
+      "modes": {
+        "no_mode": {
+          "undeclared": 2
+        },
+        "LOGIC": {
+          "compared": 20
+        },
+        "RIPPLE": {
+          "undeclared": 5
+        }
+      },
+      "compared": 20,
+      "first_bad": null,
+      "explicit_zero": 1,
+      "all_tables": {
+        "compared": {
+          "L.RIPPLE": 28,
+          "M.LOGIC": 37,
+          "L.LOGIC": 70
+        },
+        "undeclared": {
+          "L.RIPPLE": 0,
+          "L.no_mode": 8,
+          "M.no_mode": 4,
+          "M.LOGIC": 3,
+          "L.LOGIC": 2,
+          "M.RIPPLE": 10
+        },
+        "mismatches": {},
+        "first_bad": null
+      }
+    },
+    {
+      "name": "hand_blink/default-1",
+      "placement": {
+        "mslices": 11,
+        "lslices": 10
+      },
+      "modes": {
+        "LOGIC": {
+          "compared": 10
+        },
+        "no_mode": {
+          "undeclared": 1
+        }
+      },
+      "compared": 10,
+      "first_bad": null,
+      "former_mismatch": 6,
+      "all_tables": {
+        "compared": {
+          "L.RIPPLE": 24,
+          "M.LOGIC": 16,
+          "L.LOGIC": 8
+        },
+        "undeclared": {
+          "L.RIPPLE": 0,
+          "M.LOGIC": 4,
+          "L.no_mode": 8,
+          "L.LOGIC": 0,
+          "M.no_mode": 2
+        },
+        "mismatches": {},
+        "first_bad": null
+      }
+    },
+    {
+      "name": "hand_blink/default-7",
+      "placement": {
+        "mslices": 10,
+        "lslices": 10
+      },
+      "modes": {
+        "LOGIC": {
+          "compared": 9
+        },
+        "no_mode": {
+          "undeclared": 1
+        }
+      },
+      "compared": 9,
+      "first_bad": null,
+      "former_mismatch": 6,
+      "all_tables": {
+        "compared": {
+          "L.RIPPLE": 24,
+          "M.LOGIC": 15,
+          "L.LOGIC": 10
+        },
+        "undeclared": {
+          "L.RIPPLE": 0,
+          "M.LOGIC": 3,
+          "L.no_mode": 4,
+          "L.LOGIC": 2,
+          "M.no_mode": 2
+        },
+        "mismatches": {},
+        "first_bad": null
+      }
+    },
+    {
+      "name": "hand_blink/default-41",
+      "placement": {
+        "mslices": 11,
+        "lslices": 10
+      },
+      "modes": {
+        "LOGIC": {
+          "compared": 10
+        },
+        "no_mode": {
+          "undeclared": 1
+        }
+      },
+      "compared": 10,
+      "first_bad": null,
+      "former_mismatch": 6,
+      "all_tables": {
+        "compared": {
+          "L.RIPPLE": 24,
+          "M.LOGIC": 16,
+          "L.LOGIC": 8
+        },
+        "undeclared": {
+          "L.RIPPLE": 0,
+          "M.LOGIC": 4,
+          "L.no_mode": 8,
+          "L.LOGIC": 0,
+          "M.no_mode": 2
+        },
+        "mismatches": {},
+        "first_bad": null
+      }
+    },
+    {
+      "name": "yadan_blink/default-7",
+      "placement": {
+        "mslices": 11,
+        "lslices": 10
+      },
+      "modes": {
+        "LOGIC": {
+          "compared": 9
+        },
+        "no_mode": {
+          "undeclared": 2
+        }
+      },
+      "compared": 9,
+      "first_bad": null,
+      "former_mismatch": 5,
+      "all_tables": {
+        "compared": {
+          "L.RIPPLE": 24,
+          "M.LOGIC": 15,
+          "L.LOGIC": 10
+        },
+        "undeclared": {
+          "L.RIPPLE": 0,
+          "M.LOGIC": 3,
+          "L.LOGIC": 2,
+          "L.no_mode": 4,
+          "M.no_mode": 4
+        },
+        "mismatches": {},
+        "first_bad": null
+      }
+    },
+    {
+      "name": "yadan_blink/default-41",
+      "placement": {
+        "mslices": 10,
+        "lslices": 11
+      },
+      "modes": {
+        "LOGIC": {
+          "compared": 8
+        },
+        "no_mode": {
+          "undeclared": 2
+        }
+      },
+      "compared": 8,
+      "first_bad": null,
+      "former_mismatch": 4,
+      "all_tables": {
+        "compared": {
+          "L.RIPPLE": 24,
+          "M.LOGIC": 13,
+          "L.LOGIC": 14
+        },
+        "undeclared": {
+          "L.RIPPLE": 0,
+          "M.LOGIC": 3,
+          "L.LOGIC": 2,
+          "M.no_mode": 4,
+          "L.no_mode": 4
+        },
+        "mismatches": {},
+        "first_bad": null
+      }
+    },
+    {
+      "name": "yadan_monitor/default-7",
+      "placement": {
+        "mslices": 27,
+        "lslices": 27
+      },
+      "modes": {
+        "LOGIC": {
+          "compared": 20
+        },
+        "no_mode": {
+          "undeclared": 2
+        },
+        "RIPPLE": {
+          "undeclared": 5
+        }
+      },
+      "compared": 20,
+      "first_bad": null,
+      "explicit_zero": 1,
+      "all_tables": {
+        "compared": {
+          "L.RIPPLE": 28,
+          "M.LOGIC": 38,
+          "L.LOGIC": 68
+        },
+        "undeclared": {
+          "L.RIPPLE": 0,
+          "M.LOGIC": 2,
+          "L.no_mode": 8,
+          "M.no_mode": 4,
+          "L.LOGIC": 4,
+          "M.RIPPLE": 10
+        },
+        "mismatches": {},
+        "first_bad": null
+      }
+    },
+    {
+      "name": "yadan_monitor/default-41",
+      "placement": {
+        "mslices": 26,
+        "lslices": 27
+      },
+      "modes": {
+        "LOGIC": {
+          "compared": 19
+        },
+        "no_mode": {
+          "undeclared": 2
+        },
+        "RIPPLE": {
+          "undeclared": 5
+        }
+      },
+      "compared": 19,
+      "first_bad": null,
+      "explicit_zero": 1,
+      "all_tables": {
+        "compared": {
+          "L.RIPPLE": 28,
+          "M.LOGIC": 37,
+          "L.LOGIC": 70
+        },
+        "undeclared": {
+          "L.RIPPLE": 0,
+          "M.LOGIC": 1,
+          "M.no_mode": 4,
+          "L.LOGIC": 6,
+          "M.RIPPLE": 10,
+          "L.no_mode": 4
+        },
+        "mismatches": {},
+        "first_bad": null
+      }
+    },
+    {
+      "name": "yadan_monitor/area-1",
+      "placement": {
+        "mslices": 27,
+        "lslices": 27
+      },
+      "modes": {
+        "LOGIC": {
+          "compared": 21
+        },
+        "no_mode": {
+          "undeclared": 1
+        },
+        "RIPPLE": {
+          "undeclared": 5
+        }
+      },
+      "compared": 21,
+      "first_bad": null,
+      "explicit_zero": 1,
+      "all_tables": {
+        "compared": {
+          "L.RIPPLE": 28,
+          "M.LOGIC": 38,
+          "L.LOGIC": 70
+        },
+        "undeclared": {
+          "L.RIPPLE": 0,
+          "M.LOGIC": 4,
+          "M.no_mode": 2,
+          "L.no_mode": 8,
+          "L.LOGIC": 2,
+          "M.RIPPLE": 10
+        },
+        "mismatches": {},
+        "first_bad": null
+      }
+    },
+    {
+      "name": "yadan_monitor/runtime-1",
+      "placement": {
+        "mslices": 26,
+        "lslices": 27
+      },
+      "modes": {
+        "LOGIC": {
+          "compared": 20
+        },
+        "RIPPLE": {
+          "undeclared": 5
+        },
+        "no_mode": {
+          "undeclared": 1
+        }
+      },
+      "compared": 20,
+      "first_bad": null,
+      "explicit_zero": 1,
+      "all_tables": {
+        "compared": {
+          "L.RIPPLE": 28,
+          "M.LOGIC": 38,
+          "L.LOGIC": 68
+        },
+        "undeclared": {
+          "L.RIPPLE": 0,
+          "L.no_mode": 8,
+          "M.LOGIC": 2,
+          "L.LOGIC": 4,
+          "M.RIPPLE": 10,
+          "M.no_mode": 2
+        },
+        "mismatches": {},
+        "first_bad": null
+      }
+    },
+    {
+      "name": "yadan_monitor/timing-1",
+      "placement": {
+        "mslices": 28,
+        "lslices": 27
+      },
+      "modes": {
+        "LOGIC": {
+          "compared": 26
+        },
+        "no_mode": {
+          "undeclared": 2
+        }
+      },
+      "compared": 26,
+      "first_bad": null,
+      "explicit_zero": 4,
+      "all_tables": {
+        "compared": {
+          "M.LOGIC": 48,
+          "L.LOGIC": 100
+        },
+        "undeclared": {
+          "M.LOGIC": 4,
+          "M.no_mode": 4,
+          "L.LOGIC": 4,
+          "L.no_mode": 4
+        },
+        "mismatches": {},
+        "first_bad": null
+      }
+    }
+  ],
+  "rejected": [
+    "equation",
+    "instance count",
+    "duplicate site",
+    "contents",
+    "contents"
+  ],
+  "passed": true,
+  "all_tables": {
+    "L.RIPPLE": 284,
+    "M.LOGIC": 324,
+    "L.LOGIC": 510
+  },
+  "additional_faults": [
+    "F/G swap",
+    "carry",
+    "second table",
+    "row count"
+  ]
+}

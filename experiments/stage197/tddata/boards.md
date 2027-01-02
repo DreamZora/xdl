@@ -15,3 +15,23 @@
 ## 同址可否同时解释多张表？
 
 先登记扩展问题。上述 12 份 PNL 中另有 145 张 M.F1，223 个 L 实例中 71 个 RIPPLE 给出四份 INIT，120 个 LOGIC 给四份布尔式，15 个 LOGIC 只给两份，17 个没有该声明。预期总计 **1,118 张**，其中 284 张为显式进位常量、834 张为组合方程。缺声明的不补零。位置由原五处训练和 x1y56 的各功能独立标签确定；同片多表不能共用物理位址。对每个位置只用同一行列位移和该功能自己的行序，不允许用 YADAN 结果修补偏移。拒绝替换同址不同表、互换 F/G、少一行、错误进位初值。额外一张表有偏差即保留全部失败与模式，不能当成全通过。数据源仍是 `066b90fb` 的先前历史交付，不把同一批工程再计作盲测。
+
+## 离线复核命令
+
+依[原始正式复跑](../../../docs/stage-197-td.md)保留受测修订的输入，令 HISTORY 指向私有原件 `20270101-066b90fb`，其中应有三种设计的顶层和每份输入、报告与位流。不要用本轮工作树重新导出。ORIGINAL 指向[位置预测](sites.md#复跑)使用的 PRIVATE；FIELDS 为[十张额外表](../tdhalves/README.md)的 `prepared/fields.json`。新任务另设不存在的 RUN。
+
+```bash
+set -eu
+umask 077
+mkdir "$RUN"
+for group in pilot others; do
+    taskset -c 12 python3 -B -m experiments.stage197.tddata.boards --history "$HISTORY" \
+        --td-root "$TD_ROOT" --license-dir "$TD_LICENSE_DIR" --group "$group" --out "$RUN/$group"
+done
+taskset -c 12 python3 -B -m experiments.stage197.tddata.workloads \
+    --history "$HISTORY" --pilot "$RUN/pilot" --others "$RUN/others" \
+    --planes "$ORIGINAL/planes" --package "$ORIGINAL/resources/inventory" \
+    --training "$ORIGINAL/train" --fields "$FIELDS" --out "$RUN/results"
+```
+
+检查 [12 份实测](evidence/26ad7f2a/report.json)的 `controls[].all_tables`，分开核对可读回、无声明、与声明不同的数目。无声明属于未测。若缺原件，不要用新结果替代旧输入。
