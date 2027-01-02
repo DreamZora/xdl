@@ -1,6 +1,10 @@
 #!/usr/bin/env bash
 set -euo pipefail
-base=9db860b7c9559f03eecd5a0a1e846dcead946b1da08564731f61d3f5d81e121d
+case ${1:-} in
+    '') base=310d2fcd09410567744f498b88a94664b4b589ae3097e64ff8c8633655b825d1 ;;
+    probe) base=9db860b7c9559f03eecd5a0a1e846dcead946b1da08564731f61d3f5d81e121d ;;
+    *) echo 'Usage: run.sh [probe]' >&2; exit 2 ;;
+esac
 git merge-base --is-ancestor "$base" HEAD
 root=$RUNNER_TEMP/load
 out=$RUNNER_TEMP/evidence
