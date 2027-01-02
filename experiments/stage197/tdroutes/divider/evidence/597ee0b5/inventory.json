@@ -1,0 +1,42 @@
+{
+  "terminals": {
+    "other_slice_data": 37,
+    "clock": 14,
+    "pad": 4,
+    "eligible": 88,
+    "reset": 14
+  },
+  "wires": 40,
+  "steps": 130,
+  "outcomes": {
+    "verified": 57,
+    "no_edge": 13,
+    "unknown_source": 11,
+    "outside": 5,
+    "multiple": 1,
+    "ambiguous_code": 1
+  },
+  "destinations_with_choices": 47,
+  "alternatives": 91,
+  "receivers": {
+    "increment": 13,
+    "counter": 30,
+    "feedback": 14
+  },
+  "by_length": {
+    "2": 26,
+    "3": 23,
+    "4": 5,
+    "1": 2,
+    "5": 1
+  },
+  "fanout": {
+    "1": 30,
+    "2": 9,
+    "9": 1
+  },
+  "tick": 9,
+  "selected_bits": 1307,
+  "total_hops": 148,
+  "cross": 55
+}
