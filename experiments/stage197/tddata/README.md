@@ -31,3 +31,22 @@
 1. 校准进程只挂入封装报告、原表与五份标签稿；输出的私有描述只含 16 行的位址、五条固定连线、该样本的 SDF 最大值和帧格式。只生成主帧块，除这张表外全部置零。没有命令头尾、完整默认配置或切换开关的数据，不能用于下载。
 2. 生产进程只给编译器、一个带参数的 Xumi 模块、绑定和上述声明。逐稿由四个独立输入选位，必须恰用一张表；检查实际引脚、所有真值、1,259 帧、长度、填充、每帧校验、其余位全零。基准与八稿主帧负载的**全部异或差**应和 TD 相同，撤回重现。另核对四条无约束路径 a、b、c、d 至 y 的最大延迟分别为 8584、8365、8403、8081 ps；这只验证单位、选脚与求和，不代表已推得布线时序模型。
 3. 由另一进程读取两方结果。调换第 9、10 行的有效地址、改无关负载位再重算校验、破坏末帧校验、调换 b/c 路径均须被拒绝，恢复后原判据仍通过。按[既有风险](../../../docs/studies/pir-regressions.md)分别辨认位序、配置覆盖、引脚与时延。所有位置、原始 SDF 和程序产物仅留在本机。
+
+## 离线复跑
+
+[结果及首次偏差](../../../docs/stage-197-tddata.md)。在获准的同机对照环境中，按 [TD 运行条件](../../../docs/stage-197-td.md)设置 TD_ROOT、TD_LICENSE_DIR；KIT 为 [53215857912](https://github.com/DreamZora/xumi/actions/runs/53215857912) 的 pir-linux-x86_64 解包目录，含可执行 xumi 与 revision.txt。PRIVATE 指向事先不存在的私有目录。不要在公开运行器采集。
+
+```bash
+set -eu
+umask 077
+mkdir "$PRIVATE"
+for mode in resources routes window planes; do
+    python3 -B -m experiments.stage197.tddata --flow "$mode" \
+        --td-root "$TD_ROOT" --license-dir "$TD_LICENSE_DIR" --out "$PRIVATE/$mode"
+done
+inputs=(--package "$PRIVATE/resources/inventory" --samples "$PRIVATE/routes" --planes "$PRIVATE/planes")
+python3 -B -m experiments.stage197.tddata.check "${inputs[@]}" --out "$PRIVATE/check"
+python3 -B -m experiments.stage197.tddata.compare "${inputs[@]}" --kit "$KIT" --out "$PRIVATE/compare"
+```
+
+`check/report.json` 用实际 PNL 和真值差确认连接与校准；`compare/report.json` 另查原生网表、负载差、路径与故障。模板 `window.toml` 仅用于离线试验，位置与时延占位由校准进程填入私有目录，不是公开器件包。[资源图复查](../tdgraph/README.md)另需 `window/first/td` 下的 DMP 和 `routes/first/td` 下的 PNL。原始样本与诊断留在本机。

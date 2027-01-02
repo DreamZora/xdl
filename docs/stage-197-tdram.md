@@ -1,5 +1,7 @@
 # EG4 双口 RAM：逻辑 B 口不一定接物理 WEB
 
+[本机安装资料复核](stage-197-tddata.md#td-安装资料能确认什么)：WEBMUX 默认选择 SIG，不能据此推断内部写使能极性。
+
 2027-01-01 · [预登记与分时读回表](../experiments/stage197/tdram/criteria.md) · [器件资料争议](studies/fabric-eg4-yadan.md#让真实物理结构决定选择) · [存储映射边界](stage-190-storage.md#证据边界)
 
 **TD 在逻辑原语例化时保留 A/B，推断同一规格时则交换了两口。** 仅反转逻辑 B 的写条件，前者改变 `WEBMUX`，后者改变 `WEAMUX`。本次证实的是 TD 对逻辑写条件的映射方式。**裸物理 WEB 的写入电平仍为 `not_run`，有争议的映射继续禁用。**

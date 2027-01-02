@@ -1,0 +1,22 @@
+{
+  "pads": 66,
+  "nets": 6,
+  "route_records": 45,
+  "exact_pnl": true,
+  "bitgen_pips": 32,
+  "changes": [
+    0,
+    1,
+    0
+  ],
+  "rejected": [
+    "package",
+    "oscillator",
+    "endpoint a",
+    "route counts",
+    "edge identities",
+    "location",
+    "frame 1258 CRC"
+  ],
+  "restored": true
+}

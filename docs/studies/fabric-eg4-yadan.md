@@ -45,6 +45,8 @@ DS301 第 3 页将核心架构指向 EG4X20。以下按[安路资料中心](http
 
 ## TD 对照与 YADAN 实板分开验收
 
+[TD 数据核对](../stage-197-tddata.md)交叉确认了五脚的 bank 和复用角色。[全器件邻接](../stage-194-eg4-graph.md)包含重复端点，不能代替逐开关配置。
+
 **厂家基线。** [TangDynasty](https://www.anlogic.com/product/software/1.htmlTangDynasty) 安装包附带的 `release_note.pdf` 第 6～9 页为 2026.2_SP1（6.2.3，218141）。运行时另记录程序实际构建、所用库、器件和参数。按 `TD_User_Guide_V6.2.pdf` 第 253～254 页 EG4 列，从默认、`AreaOptimize`、`LogicLevelOptimize` 配 `TimingHigh` 开始校准；拥塞和运行时间策略另计。不套用别的系列预设，不把一套厂家设置强行对应到三个等级。
 
 按 SWUG105 TD2026.2 记录 `optimize_rtl`、`optimize_gate`、`legalize_phy_inst`、`place`、`route`、最终时序与 `bitgen` 的实际边界；保存 gate/place/route 三次资源与质量报告、全部有效设置和每次重试。检查漏约束 PLL、未计时路径和非法受限 I/O。按 SWUG103 TD2026.2 多种子章节保留全部结果，不用最优一轮代替总体。TD 只作独立对照；[性能判据](fabric-benchmark.md)与其他厂家相同。

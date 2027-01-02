@@ -1,0 +1,105 @@
+{
+  "clock_objects": 3286,
+  "nonclock_objects": 646488,
+  "per_row_class": "unreported",
+  "device": {
+    "cells": 2952,
+    "rows": 649774,
+    "no_inputs": 154741,
+    "no_outputs": 247738,
+    "isolated": 80808,
+    "self_arcs": 904,
+    "arcs": 9433145,
+    "directed_pairs": 9399709,
+    "multiplicity": {
+      "1": 9366273,
+      "2": 33436
+    },
+    "external_targets": 0
+  },
+  "window": {
+    "cells": 57,
+    "rows": 12587,
+    "no_inputs": 2925,
+    "no_outputs": 4752,
+    "isolated": 1400,
+    "self_arcs": 76,
+    "arcs": 183284,
+    "directed_pairs": 180852,
+    "multiplicity": {
+      "1": 178420,
+      "2": 2432
+    },
+    "external_targets": 13538,
+    "external_arcs": 29332
+  },
+  "reference": {
+    "cells": 4,
+    "rows": 876,
+    "no_inputs": 276,
+    "no_outputs": 336,
+    "isolated": 112,
+    "self_arcs": 0,
+    "arcs": 12704,
+    "directed_pairs": 12448,
+    "multiplicity": {
+      "1": 12192,
+      "2": 256
+    },
+    "external_targets": 2780,
+    "external_arcs": 6528
+  },
+  "routes": {
+    "a": {
+      "pairs": 6,
+      "direct": 1,
+      "via_previous": 3,
+      "pin_boundary": 2
+    },
+    "b": {
+      "pairs": 5,
+      "direct": 1,
+      "via_previous": 2,
+      "pin_boundary": 2
+    },
+    "c": {
+      "pairs": 5,
+      "direct": 2,
+      "via_previous": 1,
+      "pin_boundary": 2
+    },
+    "d": {
+      "pairs": 4,
+      "direct": 1,
+      "via_previous": 1,
+      "pin_boundary": 2
+    },
+    "y": {
+      "pairs": 8,
+      "direct": 1,
+      "via_previous": 5,
+      "pin_boundary": 2
+    },
+    "constant": {
+      "pairs": 17,
+      "direct": 1,
+      "missing_driver": 8,
+      "pin_boundary": 8
+    }
+  },
+  "rejected": [
+    "duplicate source",
+    "missing in-window source",
+    "source projection",
+    "directed multiset",
+    "empty graph",
+    "reverse turn",
+    "crossed turn",
+    "reverse turn",
+    "crossed turn",
+    "pin attachment"
+  ],
+  "restored": true,
+  "switch_identity": "unknown",
+  "programming_fields": "unknown"
+}

@@ -1,0 +1,34 @@
+{
+  "revision": "c029a582f0a8ba0d7c4ff12b25ca41d78895678c301a91621ab1ef458a782856",
+  "verified_networks": 6,
+  "ordered_links": 45,
+  "cases": 10,
+  "rows_per_table": 16,
+  "frames_per_table": 1259,
+  "bytes_per_projection": 624470,
+  "changed_bits": {
+    "first": 0,
+    "single": 1,
+    "v1": 11,
+    "v2": 7,
+    "v3": 9,
+    "v4": 11,
+    "v5": 8,
+    "v6": 6,
+    "v7": 10,
+    "restore": 0
+  },
+  "unconstrained_max_ps": {
+    "a": 8584,
+    "b": 8365,
+    "c": 8403,
+    "d": 8081
+  },
+  "rejected": [
+    "row position",
+    "unexpected field",
+    "CRC 1258",
+    "path delays"
+  ],
+  "restored": true
+}

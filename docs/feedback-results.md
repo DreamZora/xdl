@@ -18,7 +18,7 @@ F01～F65 的主复核点按[反馈分工](language-feedback.md#第-93-至-103-�
 | F103 | [组级补写、分区帧与纠错](stage-191.md) | 九档各交付 2,847 字节，独立核对 101 字帧、跨区填充、坏镜像和恢复。旧协议四包单 LUT 从编码到完整文件关闭[合并复测](stage-186-bench.md)节省 50.58%～58.63% |
 | F104 | [常驻改稿](stage-193.md)复用特化、支路、受检路径与帧，支持显式检查点 | [两窗改单表](stage-193-results.md)最新一轮 HX8K 为 1.688～1.704 ms，GateMate 为 5.795～5.878 ms；跨进程读检查点 12 次中 10 次较慢。[整机改接](stage-193-series.md)两族都只重算 25 条路径中的 1 条；HX8K 该输出延迟增加 1.207 ns |
 | F105 | [TD](stage-197-td.md)按实际策略、同步链与 I/O 记录；[GateMate 推荐流程](stage-197-quality.md)与[旧参考](stage-197.md)分开 | TD 导出灯和串口默认整程中位数分别为 2.985 和 3.181 秒。缺同质量原生镜像与[正式配对](studies/fabric-benchmark.md)，不判胜负 |
-| F106 | [YADAN](stage-194-eg4.md)灯与串口通过数字核对；[公开位置图](stage-194-eg4-public.md)核对逻辑占用 | 47 段和四类数字输出符合预期。[TD 双口 RAM](stage-197-tdram.md)推断时交换 A/B，写反相跟随实际端口。[片选与写方向分离后的 18 个 RAM 报文](stage-197-init.md)与 TD 逐字节一致，但裸 WEB 有效电平仍未定。缺逐站开关与位表，未产出原生 EG4 镜像、未上板 |
+| F106 | [YADAN](stage-194-eg4.md)灯与串口通过数字核对；[公开位置图](stage-194-eg4-public.md)核对逻辑占用 | 47 段和四类数字输出符合预期。[TD 双口 RAM](stage-197-tdram.md)推断时交换 A/B，写反相跟随实际端口。[片选与写方向分离后的 18 个 RAM 报文](stage-197-init.md)与 TD 逐字节一致，但裸 WEB 有效电平仍未定。[单表原生生成](stage-197-tddata.md)八次改稿与 TD 全部负载位差一致。[全图](stage-194-eg4-graph.md)仍缺开关身份与位表，未生成整片原生镜像、未上板 |
 | F107 | [PIR](architecture.md#分层物理实现-ir)保留多种覆盖，换算法与重用检查点都要复核原约束 | [整网和支路](stage-192-routing.md)同种子跨线程可复现。支路未达到默认采用线。[紧凑工作区](stage-192-queue.md)使 GateMate 双线程峰值约 700→638 MiB，整程未过线；[72 份修改](stage-196-edits.md)未证实辅助流程提速 |
 
 ## 第 173 至 183 阶段

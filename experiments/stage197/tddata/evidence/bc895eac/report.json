@@ -1,0 +1,44 @@
+{
+  "pads": 66,
+  "nets": 6,
+  "route_records": 45,
+  "exact_pnl": true,
+  "bitgen_pips": 32,
+  "changes": [
+    0,
+    1,
+    0
+  ],
+  "rejected": [
+    "package",
+    "oscillator",
+    "endpoint a",
+    "route counts",
+    "edge identities",
+    "location",
+    "frame 1258 CRC"
+  ],
+  "restored": true,
+  "labels": {
+    "positions": 16,
+    "distinct_frames": 2,
+    "inverted": 0,
+    "held_out_bit_changes": {
+      "single": 1,
+      "v1": 11,
+      "v2": 7,
+      "v3": 9,
+      "v4": 11,
+      "v5": 8,
+      "v6": 6,
+      "v7": 10
+    },
+    "rejected": [
+      "duplicate tag",
+      "truth readback",
+      "truth readback"
+    ],
+    "unexplained_changes": 0,
+    "restored": true
+  }
+}

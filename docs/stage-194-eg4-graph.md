@@ -1,6 +1,6 @@
 # EG4S20NG88：转向可以核对，完整开关表仍缺证据
 
-2027-01-01（UTC） · [预登记与复跑方法](../experiments/stage197/tdgraph/README.md) `b8cb51e4` · [采集](../experiments/stage197/tdgraph/__main__.py) `b919edc3` · [核对](../experiments/stage197/tdgraph/readback.py) `fbf488f9`
+2027-01-01（UTC） · [预登记与复跑方法](../experiments/stage197/tdgraph/README.md) `b8cb51e4` · [采集](../experiments/stage197/tdgraph/__main__.py) `b919edc3` · [核对](../experiments/stage197/tdgraph/readback.py) · [汇总 `fbf488f9`](../experiments/stage197/tdgraph/evidence/fbf488f9/report.json)
 
 **五条用户路径的 18 个内部跳转，均在独立的有向邻接报告中找到唯一对应项。** 常零网另有一条直接连接。即便查询范围扩至全器件，仍有 18 项端口连接、8 项常零驱动连接缺端点；报告也不标出选择位。原生求解不能据此推定可用开关、布通引脚或产生可上板镜像。
 

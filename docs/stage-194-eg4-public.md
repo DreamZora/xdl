@@ -1,5 +1,7 @@
 # EG4 公开资料能定位逻辑块，尚不能定位开关位
 
+后续用正常 TD 查询补充了[全器件有向邻接](stage-194-eg4-graph.md)和[一处表的实际位差](stage-197-tddata.md)。下文只对应公开材料，不混入本机安装数据。
+
 2027-01-01 · [预登记判据](../experiments/stage194/eg4public/plan.md) · [制包与核对入口](../experiments/stage194/eg4public/README.md) · [YADAN 数字回放](stage-194-eg4.md)
 
 **首轮通过的是单个 PFB 的局部逻辑与资源核对。** [Actions 53175711569](https://github.com/DreamZora/xumi/actions/runs/53175711569) 使用 [Xumi 0.1.0-alpha.1，修订 `a84bf3c4`](https://github.com/DreamZora/xumi/tree/a84bf3c427f1fe512565ce5ab7a563bcdc8211f808b6efceff894fe8c35f15ca)，[Ubuntu 26.04、Rust 1.99.0、默认 release](https://github.com/DreamZora/xumi/blob/a84bf3c427f1fe512565ce5ab7a563bcdc8211f808b6efceff894fe8c35f15ca/.github/workflows/ci.yml#L100-L156)。[原始报告](../experiments/stage194/evidence/actions-53175711569/eg4-public.json)中的物理地址仍为 `unknown`，未执行布线、器件迁移、镜像回放或实板测试。
