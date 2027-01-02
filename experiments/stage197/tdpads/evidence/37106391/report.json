@@ -1,0 +1,221 @@
+{
+  "board": "not_run",
+  "timing": "not_verified",
+  "version": "103156963ea85acaf46eb492008dd5d15bc0d395166e5f54ef0b8e1a93efcf0f",
+  "cases": {
+    "c00": {
+      "changed": 0,
+      "absolute": 5,
+      "different": 0
+    },
+    "c01": {
+      "changed": 1,
+      "absolute": 5,
+      "different": 0
+    },
+    "c02": {
+      "changed": 1,
+      "absolute": 5,
+      "different": 0
+    },
+    "c03": {
+      "changed": 2,
+      "absolute": 5,
+      "different": 0
+    },
+    "c04": {
+      "changed": 1,
+      "absolute": 5,
+      "different": 0
+    },
+    "c05": {
+      "changed": 2,
+      "absolute": 5,
+      "different": 0
+    },
+    "c06": {
+      "changed": 2,
+      "absolute": 5,
+      "different": 0
+    },
+    "c07": {
+      "changed": 3,
+      "absolute": 5,
+      "different": 0
+    },
+    "c08": {
+      "changed": 1,
+      "absolute": 5,
+      "different": 0
+    },
+    "c09": {
+      "changed": 2,
+      "absolute": 5,
+      "different": 0
+    },
+    "c10": {
+      "changed": 2,
+      "absolute": 5,
+      "different": 0
+    },
+    "c11": {
+      "changed": 3,
+      "absolute": 5,
+      "different": 0
+    },
+    "c12": {
+      "changed": 2,
+      "absolute": 5,
+      "different": 0
+    },
+    "c13": {
+      "changed": 3,
+      "absolute": 5,
+      "different": 0
+    },
+    "c14": {
+      "changed": 3,
+      "absolute": 5,
+      "different": 0
+    },
+    "c15": {
+      "changed": 4,
+      "absolute": 5,
+      "different": 0
+    },
+    "c16": {
+      "changed": 1,
+      "absolute": 5,
+      "different": 0
+    },
+    "c17": {
+      "changed": 2,
+      "absolute": 5,
+      "different": 0
+    },
+    "c18": {
+      "changed": 2,
+      "absolute": 5,
+      "different": 0
+    },
+    "c19": {
+      "changed": 3,
+      "absolute": 5,
+      "different": 0
+    },
+    "c20": {
+      "changed": 2,
+      "absolute": 5,
+      "different": 0
+    },
+    "c21": {
+      "changed": 3,
+      "absolute": 5,
+      "different": 0
+    },
+    "c22": {
+      "changed": 3,
+      "absolute": 5,
+      "different": 0
+    },
+    "c23": {
+      "changed": 4,
+      "absolute": 5,
+      "different": 0
+    },
+    "c24": {
+      "changed": 2,
+      "absolute": 5,
+      "different": 0
+    },
+    "c25": {
+      "changed": 3,
+      "absolute": 5,
+      "different": 0
+    },
+    "c26": {
+      "changed": 3,
+      "absolute": 5,
+      "different": 0
+    },
+    "c27": {
+      "changed": 4,
+      "absolute": 5,
+      "different": 0
+    },
+    "c28": {
+      "changed": 3,
+      "absolute": 5,
+      "different": 0
+    },
+    "c29": {
+      "changed": 4,
+      "absolute": 5,
+      "different": 0
+    },
+    "c30": {
+      "changed": 4,
+      "absolute": 5,
+      "different": 0
+    },
+    "c31": {
+      "changed": 5,
+      "absolute": 5,
+      "different": 0
+    },
+    "undo": {
+      "changed": 0,
+      "absolute": 5,
+      "different": 0
+    },
+    "default": {
+      "changed": 0,
+      "absolute": 954,
+      "different": 0
+    },
+    "output_pads": {
+      "changed": 6,
+      "absolute": 954,
+      "different": 0
+    },
+    "both_inputs": {
+      "changed": 6,
+      "absolute": 954,
+      "different": 0
+    },
+    "alternate": {
+      "changed": 6,
+      "absolute": 954,
+      "different": 0
+    },
+    "combined": {
+      "changed": 12,
+      "absolute": 954,
+      "different": 0
+    },
+    "restore": {
+      "changed": 0,
+      "absolute": 954,
+      "different": 0
+    },
+    "mixed": {
+      "changed": 17,
+      "absolute": 18,
+      "different": 0
+    }
+  },
+  "absolute": 5907,
+  "comparisons": 40,
+  "checked_events": 396,
+  "faults": {
+    "bad_checksum": "CRC 0",
+    "wrong_declaration": "register event",
+    "fall": "register event",
+    "negative_enable": "register event",
+    "negative_reset": "register event",
+    "sync": "register event",
+    "preset": "register event",
+    "partial_drive": "invalid field code"
+  },
+  "restored": true
+}

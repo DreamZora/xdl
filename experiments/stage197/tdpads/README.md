@@ -23,12 +23,12 @@ encode=(taskset -c 3 python3 -B -m experiments.stage197.tdroutes.reencode --mode
 "${pads[@]}" train --single "$PRIVATE/single" --out "$PRIVATE/training"
 ```
 
-只看 `training/report.json` 的各改单项变位数和重叠；`training/model/fields.json` 是本机观察数据，禁止公开。任何 `changed attribute or connection` 都要先看 `td/check.pnl`，不能把请求的设置当作读取结果。
+只看 `training/report.json` 的单项变位数和重叠；`training/model/fields.json` 是本机观察数据，禁止公开。任何 `changed attribute or connection` 都要先看 `td/check.pnl`，不能把请求的设置当作读取结果。
 
 ## 交叉验证
 
 - 保持 P23 输出数据端、CE、复位与时钟端点原样。单独输出寄存器实验将 D、CE、复位作为可驱动观察点。对可区分的二态属性，用一个编制包约束同一只触发器的物理模式，受测设计的实际采样沿、复位类型和极性、使能极性、复位值决定选择。除校准样本外按上述顺序留组合，不得从组合稿补码。
-- 同一程序还要对[分频灯](../tdcarry/README.md#原生投影与独立检查)输出完整的 936 位旧窗口与新增可证实位。保持原来输出寄存器的采样、复位、使能和数据，另做驱动、上下拉、迟滞等电气属性变化。除这些字段外，原生主帧负载还应与旧观察包相同。电气约束只从显式包选项决定，不根据布线猜测模拟行为。仅变更这些设置的 TD 比较要保留相同的整机接线。
+- 同一程序还要对[分频灯](../tdcarry/README.md#原生投影与独立检查)输出完整的 936 位旧窗口与新增可证实位。保持原来输出寄存器的采样、复位、使能和数据，另做驱动、上拉、迟滞等电气属性变化。除这些字段外，原生主帧负载还应与旧观察包相同。电气约束只从显式包选项决定，不根据布线猜测模拟行为。仅变更这些设置的 TD 比较要保留相同的整机接线。
 
 ## 单改结果与组合预期
 
