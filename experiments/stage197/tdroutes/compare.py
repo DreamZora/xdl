@@ -90,7 +90,10 @@ def main():
     cli.add_argument("--prepare-branches", action="store_true")
     cli.add_argument("--branches", type=Path)
     cli.add_argument("--relocate", nargs=4, type=Path, metavar=("ADJACENT", "FAR", "BOUNDARY", "MOVES"))
+    cli.add_argument("--feedthroughs", type=Path)
     args = cli.parse_args()
+    if args.feedthroughs and not args.relocate:
+        cli.error("supply --relocate with --feedthroughs")
     if bool(args.held) != bool(args.edit):
         cli.error("supply both --held and --edit or neither")
     if args.kit and (not args.held or (args.kit / "revision.txt").read_text().strip() != REVISION):
@@ -133,7 +136,18 @@ def main():
             reader.extend(["--ro-bind", path.resolve(), "/"+folder])
         reader.extend(["--ro-bind", src/"tdroutes/transfer.py", "/transfer.py",
                        "--ro-bind", src/"tddata/sites.py", "/sites.py"])
-        result = run([*reader, "/usr/bin/python3", "-SB", "/transfer.py"], args.out / "audit.log")
+        script = "/transfer.py"
+        if args.feedthroughs:
+            from ..tddata.__main__ import LABELS
+            save_report(args.out / "tables.json", json.dumps(LABELS)+"\n")
+            script = "/feedthrough.py"
+            reader.extend(["--ro-bind", args.relocate[0].resolve(), "/training",
+                           "--ro-bind", args.out.resolve()/"tables.json", "/tables.json",
+                           "--ro-bind", args.feedthroughs.resolve(), "/fields.json",
+                           "--ro-bind", src/"tdroutes/feedthrough.py", script,
+                           "--ro-bind", src/"tddata/predict.py", "/predict.py",
+                           "--ro-bind", src/"tddata/workloads.py", "/workloads.py"])
+        result = run([*reader, "/usr/bin/python3", "-SB", script], args.out / "audit.log")
         if result.returncode:
             raise ValueError("relocation audit failed")
         save_report(args.out / "report.json", result.stdout)
