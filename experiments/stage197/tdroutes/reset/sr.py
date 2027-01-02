@@ -113,14 +113,14 @@ def topology(text, profiles):
                     break
                 point = possible[0]
             traces[dst] = trail
-    return detail, traces
+    return detail, traces, incoming, exits
 
 
 def inspect(output):
     profiles, locate = gaps.install()
     learn.extend(profiles)
     text = Path("/divider.pnl").read_text()
-    detail, trails = topology(text, profiles)
+    detail, trails, _, _ = topology(text, profiles)
     with Path("/out/notes.json").open("x") as f:
         json.dump(dict(detail=detail, trails=trails), f)
     output.update(sinks=len(trails), distinct=Counter(d["reason"] for d in detail.values()),
@@ -132,6 +132,9 @@ if __name__ == "__main__":
     try:
         if sys.argv[1] == "inspect":
             inspect(result)
+        elif sys.argv[1] == "plan":
+            import route
+            route.make(result)
         else:
             import corner
             corner.measure(result)

@@ -5,13 +5,50 @@ import os
 from pathlib import Path
 
 from ....evidence_output import save_report
+from ....stage133bind.sandbox import libs
 from ...td.reports import require
 from ...tdpins.compare import run
 from ...tdcarry.joint import CASES, mount
+from ...tdcarry.change import REVISION
 from ...tdroutes.divider.__main__ import mounts
 from ...tddata.boards import BOUNDARY, FRESH, OTHERS, OWNERSHIP, RESERVE, ROUTING, SPECIAL, SWITCHES
 
 HERE = Path(__file__).resolve().parent
+
+
+def produce(args):
+    kit = (args.archive/"eg4-53278589939").resolve(strict=True)
+    require((kit/"revision.txt").read_text().strip() == REVISION, "Actions revision")
+    program = kit/"xumi"
+    source = HERE.parents[1]/"tdcarry/divider.xum"
+    save_report(args.out/"revision.txt", REVISION+"\n")
+    folder = (args.prepared/"data").resolve(strict=True)
+    tools = ["--ro-bind", program, "/xumi", *libs([program]), "--chdir", "/work"]
+    task = run(["--bind", args.out, "/work", *tools, "--ro-bind", folder/"device.toml", "/part/device.toml",
+                "/xumi", "device", "compile", "/part", "--out", "pack"], args.out/"compile.log")
+    require(task.returncode == 0, "device compilation")
+    statuses = {}
+    bad = {"cut":[3,0,"cut",0], "leaf":[3,0,"leaf",0], "conflict":[3,0,"base",0]}
+    variants = dict(CASES)
+    restore = variants.pop("restore")
+    for case, (key, init, clock, _) in (variants | bad | {"restore":restore}).items():
+        dest = args.out/case
+        dest.mkdir()
+        package = ((folder/"conflict.toml", "/part/device.toml") if case == "conflict"
+                   else (args.out/"pack", "/part"))
+        task = run(["--bind", dest, "/work", *tools, "--ro-bind", *package,
+                    "--ro-bind", source, "/divider.xum", "--ro-bind", folder/(clock+".json"), "/pins.json",
+                    "/xumi", "implement", "/divider.xum", "-P", f"KEY={key}", "-P", f"INIT={init}",
+                    "--device-data", "/part", "--pins", "/pins.json", "--seed", "1", "--out", "delivery"],
+                   dest/"implement.log")
+        if case in bad:
+            require(task.returncode == 1 and "E_IMPLEMENT" in task.stderr and not (dest/"delivery").exists(),
+                    "unexpected fault response: "+case)
+            statuses[case] = "E_IMPLEMENT"
+        else:
+            require(task.returncode == 0 and json.loads(task.stdout)["implementation"] == "native", case)
+            statuses[case] = "delivered"
+    save_report(args.out/"status.json", json.dumps(statuses, indent=2)+"\n")
 
 
 def inspect(args):
@@ -41,6 +78,9 @@ def inspect(args):
                     mount(command, sample/("design."+ext), f"observations/{case}.{ext}")
     if args.action == "verify":
         mount(command, args.candidate/"data/turn.json", "turn.json")
+    if args.action == "plan":
+        mount(command, args.candidate/"data/turn.json", "turn.json")
+        mount(command, HERE/"route.py", "route.py")
     directory = args.out/"data"
     directory.mkdir()
     proc = run([*command, "--bind", directory, "/out", "/usr/bin/python3", "-SB", "/sr.py", args.action],
@@ -53,13 +93,17 @@ def main():
     cli = ArgumentParser(description=__doc__)
     for name in ("archive", "out"):
         cli.add_argument("--"+name, required=True, type=Path)
-    cli.add_argument("action", choices=("inspect", "train", "verify"))
+    cli.add_argument("action", choices=("inspect", "train", "verify", "plan", "produce"))
     cli.add_argument("--candidate", type=Path)
+    cli.add_argument("--prepared", type=Path)
     args = cli.parse_args()
     os.umask(0o077)
     args.out = args.out.resolve()
     args.out.mkdir()
-    inspect(args)
+    if args.action == "produce":
+        produce(args)
+    else:
+        inspect(args)
 
 
 if __name__ == "__main__":
