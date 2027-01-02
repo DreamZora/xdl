@@ -42,11 +42,23 @@ def probes(args):
     return cmd
 
 
+def plan(args):
+    root = args.archive/"tdcarry"
+    cmd = sources(args)
+    mount(cmd,root/"modes-cal-2/data/controls.json","selectors.json")
+    mount(cmd,args.calibrated/"data/auxiliary.json","auxiliary.json")
+    mount(cmd,root/"serial-inventory-2/data/ledger.json","ledger.json")
+    target = args.archive/"tddata/special-28e455b1"/TARGET
+    mount(cmd,target/"td/design.pnl","serial.pnl")
+    mount(cmd,target/"sample.json","sample.json")
+    return cmd
+
+
 def main():
     cli = ArgumentParser(description=__doc__)
     for key in ("archive","out"):
         cli.add_argument("--"+key,type=Path,required=True)
-    actions = dict(probes=(probes,()),calibrate=(probes,("inputs","captured")))
+    actions = dict(probes=(probes,()),calibrate=(probes,("inputs","captured")),plan=(plan,("calibrated",)))
     sub = cli.add_subparsers(dest="action",required=True)
     for label, (_, opts) in actions.items():
         step = sub.add_parser(label)
