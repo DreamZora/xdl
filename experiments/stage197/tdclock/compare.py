@@ -14,7 +14,8 @@ HERE = Path(__file__).resolve().parent
 def main():
     parser = ArgumentParser(description=__doc__)
     actions = parser.add_subparsers(dest="action", required=True)
-    for key, inputs in (("train", ("first","train","original","fields")),):
+    for key, inputs in (("train", ("first","train","original","fields")),
+                        ("verify", ("test","prediction","kit"))):
         cli = actions.add_parser(key)
         for field in ("out", *inputs):
             cli.add_argument("--"+field, type=Path, required=True)
@@ -42,8 +43,15 @@ def main():
                        "--ro-bind", args.train.resolve(), "/train"])
         for key in ("first", *(f"plane{i}" for i in range(5))):
             reader.extend(["--ro-bind", original/"labels"/key, "/planes/"+key])
+    elif args.action == "verify":
+        reader.extend(["--ro-bind", args.test.resolve(), "/test",
+                       "--ro-bind", args.prediction.resolve(), "/prediction.json",
+                       "--ro-bind", HERE/"fields.toml", "/part"])
     p = run([*reader, "/usr/bin/python3", "-SB", "/reader.py", args.action], out/"read.log")
     save_report(out/"report.json", p.stdout)
+    if not p.returncode and args.action=="verify":
+        from .events import inspect
+        save_report(out/"events.json", json.dumps(inspect(args,out),indent=2)+"\n")
     return p.returncode
 
 

@@ -128,6 +128,60 @@ def train():
     return dict(samples=28, shared=16, lane=8, overlapping_truth=0, positions=len(fields))
 
 
+def decode(image, fields, mask):
+    check(len(fields) == 6, "missing field")
+    sample = sum((state(image,pos)^level) << i for i,(pos,level) in enumerate(fields))
+    check(sample == mask % 64, "control value")
+
+
+def verify():
+    from native import template, envelope
+    fields = json.loads(Path("/prediction.json").read_bytes())
+    check(set(fields) == {tile+"z"+str(z) for tile in TARGETS for z in range(4)}, "missing position")
+    fixed = template(Path("/test", TARGETS[0]+"z0/0/td/design.bit").read_bytes())
+    report = {}
+    queries = []
+    faults = []
+    clock = Counter()
+    for site, rows in fields.items():
+        changes = []
+        for mask in TEST:
+            image, circuit, sdf = observe("/test",site,mask)
+            if not mask:
+                baseline = circuit
+                original = image
+            check(circuit == baseline, "reconnected network")
+            decode(image, rows, mask)
+            delta = differences(image,original)
+            check(delta == {loc for i, (loc, _) in enumerate(rows) if mask >> i & 1}, "extra fields")
+            changes.append(len(delta))
+            clock[("fall" if mask & 1 else "rise") + ("_async" if mask & 2 else "_sync")] += 1
+            raw = Path("/test",site,str(mask),"td/design.bit").read_bytes()
+            if not queries:
+                faults.append(reject("clock edge", arcs, sdf.replace("(posedge clk)", "(negedge clk)",1), mask))
+                faults.append(reject("control check", arcs, sdf.replace("SETUPHOLD sr", "RECREM sr"), mask))
+                faults.append(reject("missing field", decode, image, rows[:-1], mask))
+                wrong = [r.copy() for r in rows]
+                wrong[0][1] ^= 1
+                faults.append(reject("control value",decode,image,wrong,mask))
+                bad = bytearray(raw)
+                bad[raw.index(b"\n\n")+2+154+1258*496+490] ^= 1
+                faults.append(reject("frame 1258 CRC",payload,bytes(bad)))
+                with Path("/prepared/broken.bit").open("xb") as f:
+                    f.write(bad)
+            if mask == 41:
+                faults.append(reject("control value", decode, image, rows[:4]+rows[4:][::-1], mask))
+            part = Path("/part").read_text()
+            with Path("/prepared",str(len(queries))+".toml").open("x") as f:
+                f.write(part+envelope(raw, fixed, "truth_probe"))
+            queries.append(dict(site=site, mask=mask, fields=rows))
+        check(changes == [0,6,3,3,0], "unexpected changes")
+        report[site] = changes
+    with Path("/prepared/queries.json").open("x") as f:
+        json.dump(queries,f)
+    return dict(changes=report, sdf=clock, rejected=faults, restored=True)
+
+
 if __name__ == "__main__":
-    if sys.argv[1] == "train":
-        print(json.dumps(train(),indent=2))
+    action = {"train":train, "verify":verify}[sys.argv[1]]
+    print(json.dumps(action(),indent=2))
