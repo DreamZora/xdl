@@ -36,6 +36,7 @@ echo "$out"
 | `synthesis` | [双族技术映射计时](../../experiments/stage192/synthesis/README.md)，单独替换模式查询并核对真实网表和解码 |
 | `queue` | [队列消融](../../experiments/stage192/queue/README.md)，核对同分次序、两算法的布局布线代价与独立镜像 |
 | `workspace` | [寻路工作区消融](../../experiments/stage192/queue/README.md#独立测量寻路工作区)，对照使用距离桶的修订，量两种算法和双线程的实际峰值、等待与镜像 |
+| `locality` | [双向搜索标签布局](../../experiments/stage192/queue/locality.md)，按相同种子和工作量对照两族、三种调度的寻路、完整交付及峰值 |
 | `router` | [更换求解器及线程数](../../experiments/stage192/router/timing.md)，测完整交付和布局布线，另从各个种子的镜像回放 |
 | `193` | [改真值与单比特存储初始化](../../experiments/stage193/README.md)，复核常驻、恢复、全量及回本次数 |
 | `series` | [连续多文件改稿](../../experiments/stage193/series/README.md)逐稿与全量实现比对，独立恢复实际接线、改价和换角结果 |
