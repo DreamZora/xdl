@@ -487,6 +487,81 @@ def routing(exe):
     return dict(image=full["image.bit"].hex(), threads=stats, invalid=error, blocked=blocked)
 
 
+def disabled(exe):
+    from .models import PACK
+
+    files = inputs(DEMO, "examples/demo.xum", pins="examples/pins.json")
+    files = changed(files, DEVICE, b'"source", "sink"]', b'"source", "sink", "tap"]')
+    # Independent parallel selector. The default-on side branch has no sink
+    # in the design, and cannot be found by inspecting the chosen hops alone.
+    files[DEVICE] += b"""
+[[switches]]
+name="bypass"
+from="east"
+to="south"
+delay_ps=512
+writes=[{bit=7,value=true}]
+
+[[switches]]
+name="watch"
+from="west"
+to="tap"
+delay_ps=7
+writes=[{bit=4,value=false}]
+"""
+    _, package = invoke(exe, {DEVICE: files[DEVICE]}, "device", "compile", "data", "--out", "out")
+    packed = {f"data/{PACK}": package[PACK], "demo.xum": files["demo.xum"]}
+
+    def request(*names, data=packed):
+        pins = dict(json.loads(files["pins.json"]), disabled_switches=names)
+        return {**data, "pins.json": json.dumps(pins).encode()}
+
+    def deliver(data, expected, *flags):
+        report, products = build(exe, data, *flags)
+        image, = products["image.bit"]
+        require(image == expected, (flags, hex(image), hex(expected)))
+        for row in range(4):
+            require(image >> (7-row) & 1 == ((row & 1) ^ (row >> 1)), ("xor", row))
+        # Bit 7 selects the second outgoing edge at east; b and q retain
+        # their original ordinals. Reject a renumbered or extra route.
+        routes = json.loads(products["layout.json"])["routes"]
+        hops = sorted(hop for tree in routes.values() for hop in tree)
+        require(hops == [[0, image & 1], [1, 0], [4, 0]], hops)
+        names = sorted(json.loads(data["pins.json"]).get("disabled_switches", []))
+        require(report.get("disabled_switches", []) == names, (flags, names))
+        return dict(image=f"{image:02x}", disabled=names, hops=hops), products
+
+    original, before = deliver(files, 0x6e)
+    source, _ = deliver(request("a", data=files), 0x67)
+    rerouted, after = deliver(request("a"), 0x67)
+    require(source == rerouted, "switch changed across device formats")
+    explicit = {solver: deliver(request("a"), 0x67, "--solver", solver)[0]
+                for solver in ("negotiated", "branch")}
+    ordered, direct = deliver(request("watch", "bypass"), 0x6e)
+    summary = invoke(exe, {"receipt": direct["report.json"]}, "device", "inspect",
+                     "--report", "receipt", status="implemented")
+    require(summary["disabled_switches"] == ["bypass", "watch"], summary)
+    blocked = build(exe, request("a", "bypass"), error="E_IMPLEMENT")
+    active = build(exe, request("a", "watch"), error="E_IMPLEMENT")
+    empty, _ = deliver(request(), 0x6e)
+    restored, last = deliver(files, 0x6e)
+    require(original == empty == restored and last == before, "switch rollback")
+
+    bundle = {DEVICE: files[DEVICE]}
+    for path, output in (("before", before), ("after", after)):
+        bundle.update({f"{path}/{key}": value for key, value in output.items()})
+    args = ("device", "diff", "data", "before", "after")
+    stale = dict(json.loads(after["report.json"]), disabled_switches=["a", "watch"])
+    rejected = invoke(exe, {**bundle, "after/report.json": json.dumps(stale).encode()},
+                      *args, error="E_DEVICE_DIFF")
+    diff = invoke(exe, bundle, *args)
+    require(diff["image"]["changed_bytes"] == 1 and diff["sites"] == []
+            and diff["switches"] == dict(removed=["a"], added=["bypass"]), diff)
+    return dict(original=original, source=source, rerouted=rerouted, explicit=explicit, ordered=ordered,
+                disconnected=blocked, default_on=active, stale=rejected, changes=diff["switches"],
+                empty=empty, restored=restored)
+
+
 def repair(exe):
     files = inputs(DEMO, "examples/demo.xum", pins="examples/pins.json",
                    part=Path(__file__).with_name("repair.toml").resolve())
@@ -844,7 +919,7 @@ def main():
     errors = []
     for check in (fracture, pfb, reset, feedback, truncated, banks, enabled, power_up, asymmetric, noncolliding,
                   interfaces, routing, edits, inspect, placement, frame_axes, comparison, edges, register_controls,
-                  reachable, repair):
+                  reachable, repair, disabled):
         results = {}
         for name, exe in (("default", args.default), ("static-orc", args.static)):
             print(check.__name__, name, flush=True)
