@@ -14,6 +14,10 @@ on:
         type: choice
         default: tools
         options: [tools, probe, data, native, '175', '179', '181', '183', all, reference, quality, load, '186', '187', '192', synthesis, queue, workspace, router, '193', series, '195']
+      frozen_devices:
+        description: 'Also compare the frozen and current XC7 and Cyclone V producers when validation is pir'
+        type: boolean
+        default: false
       ai_action:
         description: 'Frozen paired editing: prepare or grade'
         required: false
@@ -140,7 +144,7 @@ jobs:
     if: github.event_name == 'workflow_dispatch' && inputs.validation == 'pir'
     name: Physical implementation and device contracts
     runs-on: ubuntu-26.04
-    timeout-minutes: 40
+    timeout-minutes: ${{ inputs.frozen_devices && 60 || 40 }}
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
         with:
@@ -218,6 +222,11 @@ jobs:
         run: |
           bash experiments/stage194/targets/cv-options/check.sh target/release/xumi "$RUNNER_TEMP/hardware/cv-options" "$RUNNER_TEMP/mistral"
           python3 -B -m experiments.stage194.targets.cv_gpio target/release/xumi "$RUNNER_TEMP/hardware/cv-gpio" "$RUNNER_TEMP/mistral/.worktrees/upstream/mistral-665cb3c2" "$RUNNER_TEMP/mistral/build/mistral-cv/mistral-cv"
+      - name: Compare device deliveries with the original frozen compiler
+        if: success() && inputs.frozen_devices
+        run: |
+          python3 -B -m experiments.stage194.targets.frozen \
+            "$RUNNER_TEMP/hardware/frozen" "$RUNNER_TEMP/xray" "$RUNNER_TEMP/mistral"
       - name: Compare simultaneous logic passes and shared branches
         if: "!cancelled() && steps.profiles.outcome == 'success'"
         run: python3 -B -m experiments.stage188.pass_lut target/release/xumi "$RUNNER_TEMP/hardware/pass-lut"

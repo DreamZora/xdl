@@ -11,7 +11,7 @@
 
 ## 执行与原件
 
-在手动 Actions 的物理验收环境运行。需要完整 Git 历史、上表的开发程序、bubblewrap 和已编好的两个独立读取工具。以下三个目录依次为**新的**输出目录和两个上游工具目录。
+手动启动 CI，选择 `validation=pir` 并开启 `frozen_devices`。默认不重复编译冻结版。需要完整 Git 历史、上表的开发程序、bubblewrap 和已编好的两个独立读取工具。以下三个目录依次为**新的**输出目录和两个上游工具目录。
 
 ```sh
 python3 -B -m experiments.stage194.targets.frozen \
