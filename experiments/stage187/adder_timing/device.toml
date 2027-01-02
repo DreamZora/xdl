@@ -1,0 +1,73 @@
+schema = 2
+part = "carry_test"
+package = "pins"
+revision = "parallel-carry-1"
+requires = ["adder", "routing", "pools", "scenarios"]
+bits = 8
+recipe = {order="lsb", crc="ccitt_false", frames=[{source=[0,1]}]}
+wires = ["clk","a0","a1","a2","b0","b1","b2","q0","q1","q2","q3","co","ci"]
+resources = ["clk","a0","a1","a2","b0","b1","b2","q0","q1","q2","q3","lo","hi"]
+pools = {tracks=10}
+sites = [
+    {name="clock",mode="reference",pad="C",x=0,y=0,resources=["clk"],pins={drive="clk"}},
+    {name="a0",mode="source",pad="A0",x=0,y=1,resources=["a0"],pins={drive="a0"}},
+    {name="a1",mode="source",pad="A1",x=0,y=2,resources=["a1"],pins={drive="a1"}},
+    {name="a2",mode="source",pad="A2",x=0,y=3,resources=["a2"],pins={drive="a2"}},
+    {name="b0",mode="source",pad="B0",x=0,y=4,resources=["b0"],pins={drive="b0"}},
+    {name="b1",mode="source",pad="B1",x=0,y=5,resources=["b1"],pins={drive="b1"}},
+    {name="b2",mode="source",pad="B2",x=0,y=6,resources=["b2"],pins={drive="b2"}},
+    {name="q0",mode="sink",pad="Q0",x=2,y=0,resources=["q0"],pins={sense="q0"}},
+    {name="q1",mode="sink",pad="Q1",x=2,y=1,resources=["q1"],pins={sense="q1"}},
+    {name="q2",mode="sink",pad="Q2",x=2,y=2,resources=["q2"],pins={sense="q2"}},
+    {name="q3",mode="sink",pad="Q3",x=2,y=3,resources=["q3"],pins={sense="q3"}},
+    {name="low",mode="lower",x=1,y=1,resources=["lo"],pins={x="a0",y="a1",u="b0",v="b1",p="q0",r="q1",z="co"}},
+    {name="high",mode="upper",x=1,y=2,resources=["hi"],pins={x="a2",u="b2",cin="ci",p="q2",z="q3"}},
+]
+switches = [
+    {name="thin",from="co",to="ci",claims={tracks=2},writes=[{bit=0,value=true}]},
+    {name="wide",from="co",to="ci",claims={tracks=6},writes=[{bit=1,value=true}]},
+]
+
+[modes]
+reference = {role="clock",output="drive"}
+source = {role="input",output="drive"}
+sink = {role="output",input="sense"}
+lower = {role="adder",a=["x","y"],b=["u","v"],sum=["p","r"],initial=false,carry_out="z"}
+upper = {role="adder",a=["x"],b=["u"],sum=["p"],carry_in="cin",carry_out="z"}
+
+[scenarios]
+source = "synthetic, integer ps"
+hold_scale_ps = 5
+pulse_scale_ps = 5
+
+[scenarios.corners.slow.cells]
+reference.comb.PAD.drive = [5,10]
+source.comb.PAD.drive = [5,10]
+sink.comb.sense.PAD = [5,10]
+lower.comb.x = {p=[5,30],r=[5,30],z=[7,40]}
+lower.comb.y = {r=[5,30],z=[7,40]}
+lower.comb.u = {p=[5,30],r=[5,30],z=[7,40]}
+lower.comb.v = {r=[5,30],z=[7,40]}
+upper.comb.x = {p=[5,30],z=[5,30]}
+upper.comb.u = {p=[5,30],z=[5,30]}
+upper.comb.cin = {p=[8,40],z=[8,50]}
+
+[scenarios.corners.slow.switches]
+thin = [6,690]
+wide = [6,90]
+
+[scenarios.corners.fast.cells]
+reference.comb.PAD.drive = [3,8]
+source.comb.PAD.drive = [3,8]
+sink.comb.sense.PAD = [3,8]
+lower.comb.x = {p=[4,20],r=[4,20],z=[5,30]}
+lower.comb.y = {r=[4,20],z=[5,30]}
+lower.comb.u = {p=[4,20],r=[4,20],z=[5,30]}
+lower.comb.v = {r=[4,20],z=[5,30]}
+upper.comb.x = {p=[4,20],z=[4,20]}
+upper.comb.u = {p=[4,20],z=[4,20]}
+upper.comb.cin = {p=[6,30],z=[6,40]}
+
+[scenarios.corners.fast.switches]
+thin = [5,600]
+wide = [5,60]
