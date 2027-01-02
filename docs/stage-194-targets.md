@@ -52,6 +52,8 @@
 
 ## Cyclone V SE 5CSEBA6U23I7（仅 FPGA）
 
+[三类电路实际共用的配置列](stage-194-cv-bank.md)，含原 880 字节与两层校验的 916 字节两种记录。以下局部观察仍按原始修订核验。
+
 **封装为 U672。** [PT-5CSEBA6 v1.5 第 6 页](https://docs.altera.com/api/khub/documents/TtkskHU7pd5qqLe6zRuaKQ/content#page=6)才是 U23；第 1 页的 U484 属 U19。同一个 V11 在 U23 属 3B，在 U19 属 4A。[Mistral 料号](https://github.com/Ravenslofty/mistral/blob/665cb3c249458018d34f9edac6fdccd43fe797c4/data/models.txt)将目标绑定到 `se120b / sx120f / I7`，同封装的 5CSEBA4U23I7 却是 `se50b / sx50f`。HPS 引脚不作通用 FPGA IO，启动和系统桥另验。
 
 - **同名不同位。** [主线修订](https://github.com/Ravenslofty/mistral/commit/665cb3c249458018d34f9edac6fdccd43fe797c4)交换了 LAB 与 MLAB 三路选源和反相位置。旧表中 LAB 的 CLK0 选源位 (10,44) 在新版是反相位；按相同字段名复用会改变时钟行为。用父修订作反例。[#24](https://github.com/Ravenslofty/mistral/pull/24) 未合入，不能据此假定同一问题单中的 DSP 上半部端口也已修好。

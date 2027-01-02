@@ -1,0 +1,383 @@
+{
+  "revision": "ebbb7414e7acb4a0e733100f51f16eb75c314cb04b2c6b18d3df45d9c7ad2eb7",
+  "inputs": [
+    "https://raw.githubusercontent.com/Ravenslofty/mistral/665cb3c249458018d34f9edac6fdccd43fe797c4/libmistral/cvd-sx120f.cc",
+    "https://raw.githubusercontent.com/Ravenslofty/mistral/665cb3c249458018d34f9edac6fdccd43fe797c4/libmistral/cv-files.cc"
+  ],
+  "rejections": [
+    {
+      "field": "prefix 0",
+      "actual": "853e0100000000000000000000000000000000000000000000000000",
+      "expected": "843e0100000000000000000000000000000000000000000000000000"
+    },
+    {
+      "field": "prefix 7604",
+      "actual": "429e0000000000000000000000000000000000000000000000000000",
+      "expected": "429f0000000000000000000000000000000000000000000000000000"
+    },
+    {
+      "field": "EDCRC 1509",
+      "actual": "c2a367d8",
+      "expected": "2487ee4a"
+    },
+    {
+      "field": "EDCRC 1509",
+      "actual": "c3a367d8",
+      "expected": "c2a367d8"
+    },
+    {
+      "field": "EDCRC 318",
+      "actual": "01000000",
+      "expected": "00000000"
+    },
+    {
+      "field": "gap 573",
+      "actual": "0001",
+      "expected": "0000"
+    },
+    {
+      "field": "CRC16 574",
+      "actual": "8040",
+      "expected": "8140"
+    },
+    {
+      "field": "bytes",
+      "actual": 6965264,
+      "expected": 6966180
+    },
+    {
+      "field": "data 1509",
+      "actual": false,
+      "expected": true
+    }
+  ],
+  "status": "pass",
+  "compile": {
+    "bits": 53539200,
+    "data_sha256": {
+      "device.pir.json": "8a4136eab3b98e71adc1073723df61034e88e379dce9d347ec4d81dcd8aa1541",
+      "device.toml": "79046ebd94348188c162d4dafb0938b0dae2a3aa0d7e948faa9d716b9e59390e"
+    },
+    "fabric_sha256": "79046ebd94348188c162d4dafb0938b0dae2a3aa0d7e948faa9d716b9e59390e",
+    "package": "internal-no-pads",
+    "part": "5CSEBA6U23I7-observation",
+    "revision": "mistral-665cb3c2-records-2",
+    "schema": 2,
+    "sites": 47,
+    "status": "ok",
+    "switches": 31,
+    "wires": 57
+  },
+  "disabled": 2304,
+  "checked": 5301,
+  "stride": 916,
+  "deliveries": [
+    {
+      "label": "base-pair",
+      "bytes": 6966180,
+      "raw_bytes": 6692400,
+      "records": 7605,
+      "leading": "843e01",
+      "trailing": "429f00"
+    },
+    {
+      "label": "base-split_match",
+      "bytes": 6966180,
+      "raw_bytes": 6692400,
+      "records": 7605,
+      "leading": "843e01",
+      "trailing": "429f00"
+    },
+    {
+      "label": "base-crossing",
+      "bytes": 6966180,
+      "raw_bytes": 6692400,
+      "records": 7605,
+      "leading": "843e01",
+      "trailing": "429f00"
+    },
+    {
+      "label": "swap-pair",
+      "bytes": 6966180,
+      "raw_bytes": 6692400,
+      "records": 7605,
+      "leading": "843e01",
+      "trailing": "429f00"
+    },
+    {
+      "label": "edit-split_match",
+      "bytes": 6966180,
+      "raw_bytes": 6692400,
+      "records": 7605,
+      "leading": "843e01",
+      "trailing": "429f00"
+    },
+    {
+      "label": "swap-crossing",
+      "bytes": 6966180,
+      "raw_bytes": 6692400,
+      "records": 7605,
+      "leading": "843e01",
+      "trailing": "429f00"
+    },
+    {
+      "label": "alt-pair",
+      "bytes": 6966180,
+      "raw_bytes": 6692400,
+      "records": 7605,
+      "leading": "843e01",
+      "trailing": "429f00"
+    },
+    {
+      "label": "move-split_match",
+      "bytes": 6966180,
+      "raw_bytes": 6692400,
+      "records": 7605,
+      "leading": "843e01",
+      "trailing": "429f00"
+    },
+    {
+      "label": "source-crossing",
+      "bytes": 6966180,
+      "raw_bytes": 6692400,
+      "records": 7605,
+      "leading": "843e01",
+      "trailing": "429f00"
+    },
+    {
+      "label": "restore-pair",
+      "bytes": 6966180,
+      "raw_bytes": 6692400,
+      "records": 7605,
+      "leading": "843e01",
+      "trailing": "429f00"
+    },
+    {
+      "label": "restore-split_match",
+      "bytes": 6966180,
+      "raw_bytes": 6692400,
+      "records": 7605,
+      "leading": "843e01",
+      "trailing": "429f00"
+    },
+    {
+      "label": "restore-crossing",
+      "bytes": 6966180,
+      "raw_bytes": 6692400,
+      "records": 7605,
+      "leading": "843e01",
+      "trailing": "429f00"
+    }
+  ],
+  "logic_data_changes": [
+    1382703,
+    1391863
+  ],
+  "faults": {
+    "first": "E_DEVICE_INSPECT: input.bit: noncanonical image or invalid check field at byte 0",
+    "last": "E_DEVICE_INSPECT: input.bit: noncanonical image or invalid check field at byte 6965265",
+    "data": "E_DEVICE_INSPECT: input.bit: noncanonical image or invalid check field at byte 1383152",
+    "edcrc": "E_DEVICE_INSPECT: input.bit: noncanonical image or invalid check field at byte 1383152",
+    "disabled": "E_DEVICE_INSPECT: input.bit: noncanonical image or invalid check field at byte 292196",
+    "gap": "E_DEVICE_INSPECT: input.bit: noncanonical image or invalid check field at byte 525781",
+    "crc16": "E_DEVICE_INSPECT: input.bit: noncanonical image or invalid check field at byte 526698",
+    "short": "E_DEVICE_INSPECT: input.bit: invalid or truncated frame 0 at byte 0",
+    "valid_checks_wrong_row": {
+      "0": false,
+      "10626808": false,
+      "10697208": false,
+      "53539199": false
+    },
+    "restored": {
+      "0": false,
+      "10626808": true,
+      "10697208": false,
+      "53539199": false
+    }
+  },
+  "boundaries": [
+    {
+      "column": 317,
+      "edcrc": "c0df3046",
+      "modbus": "5750"
+    },
+    {
+      "column": 318,
+      "edcrc": "00000000",
+      "modbus": "3d56"
+    },
+    {
+      "column": 573,
+      "edcrc": "00000000",
+      "modbus": "3d56"
+    },
+    {
+      "column": 574,
+      "edcrc": "c0df3046",
+      "modbus": "5750"
+    },
+    {
+      "column": 1120,
+      "edcrc": "c0df3046",
+      "modbus": "5750"
+    },
+    {
+      "column": 1121,
+      "edcrc": "00000000",
+      "modbus": "3d56"
+    },
+    {
+      "column": 1376,
+      "edcrc": "00000000",
+      "modbus": "3d56"
+    },
+    {
+      "column": 1377,
+      "edcrc": "c0df3046",
+      "modbus": "5750"
+    },
+    {
+      "column": 2098,
+      "edcrc": "c0df3046",
+      "modbus": "5750"
+    },
+    {
+      "column": 2099,
+      "edcrc": "00000000",
+      "modbus": "3d56"
+    },
+    {
+      "column": 2354,
+      "edcrc": "00000000",
+      "modbus": "3d56"
+    },
+    {
+      "column": 2355,
+      "edcrc": "c0df3046",
+      "modbus": "5750"
+    },
+    {
+      "column": 3058,
+      "edcrc": "c0df3046",
+      "modbus": "5750"
+    },
+    {
+      "column": 3059,
+      "edcrc": "00000000",
+      "modbus": "3d56"
+    },
+    {
+      "column": 3314,
+      "edcrc": "00000000",
+      "modbus": "3d56"
+    },
+    {
+      "column": 3315,
+      "edcrc": "c0df3046",
+      "modbus": "5750"
+    },
+    {
+      "column": 3490,
+      "edcrc": "c0df3046",
+      "modbus": "5750"
+    },
+    {
+      "column": 3491,
+      "edcrc": "00000000",
+      "modbus": "3d56"
+    },
+    {
+      "column": 3746,
+      "edcrc": "00000000",
+      "modbus": "3d56"
+    },
+    {
+      "column": 3747,
+      "edcrc": "c0df3046",
+      "modbus": "5750"
+    },
+    {
+      "column": 4173,
+      "edcrc": "c0df3046",
+      "modbus": "5750"
+    },
+    {
+      "column": 4174,
+      "edcrc": "00000000",
+      "modbus": "3d56"
+    },
+    {
+      "column": 4429,
+      "edcrc": "00000000",
+      "modbus": "3d56"
+    },
+    {
+      "column": 4430,
+      "edcrc": "c0df3046",
+      "modbus": "5750"
+    },
+    {
+      "column": 4939,
+      "edcrc": "c0df3046",
+      "modbus": "5750"
+    },
+    {
+      "column": 4940,
+      "edcrc": "00000000",
+      "modbus": "3d56"
+    },
+    {
+      "column": 5195,
+      "edcrc": "00000000",
+      "modbus": "3d56"
+    },
+    {
+      "column": 5196,
+      "edcrc": "c0df3046",
+      "modbus": "5750"
+    },
+    {
+      "column": 5861,
+      "edcrc": "c0df3046",
+      "modbus": "5750"
+    },
+    {
+      "column": 5862,
+      "edcrc": "00000000",
+      "modbus": "3d56"
+    },
+    {
+      "column": 6117,
+      "edcrc": "00000000",
+      "modbus": "3d56"
+    },
+    {
+      "column": 6118,
+      "edcrc": "c0df3046",
+      "modbus": "5750"
+    },
+    {
+      "column": 6529,
+      "edcrc": "c0df3046",
+      "modbus": "5750"
+    },
+    {
+      "column": 6530,
+      "edcrc": "00000000",
+      "modbus": "3d56"
+    },
+    {
+      "column": 6785,
+      "edcrc": "00000000",
+      "modbus": "3d56"
+    },
+    {
+      "column": 6786,
+      "edcrc": "c0df3046",
+      "modbus": "5750"
+    }
+  ],
+  "rbf": "not_run",
+  "board": "not_run",
+  "timing": "not_verified"
+}
