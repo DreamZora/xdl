@@ -19,6 +19,8 @@ HERE = Path(__file__).resolve().parent
 SOURCE = Path("experiments/stage197")
 FROZEN = "4b2d7deda360d062b3fada65614d0b22797e47a923d65a0c4100c41ccb2f855b"
 CONNECTED = "72dd4fbbe82bd54829614cd4ad613037a093064cb14f0fa869ae1e7402ed1d25"
+SPLIT = "bb2f4931bfb028e76d30b1411a700d262a13520f618e48b69386b81c047f4819"
+SPLIT_INPUT = "b8f04b7f200c143107c438f57d84cf327f44d7a753a3f26c6f08b3200cfb8757"
 PACKAGES = {"three": ("pinless-prepared-1/data", "pinless-produced-1/three"),
             "connected": ("connected-3/data", "connected-3")}
 
@@ -46,7 +48,7 @@ def produce(args, kit, carry, cases, identity):
     exe = (kit/"xumi").resolve(strict=True)
     tools = ["--ro-bind", exe, "/xumi", *libs([exe]), "--chdir", "/work"]
     attempts = {}
-    for package, (data, baseline) in PACKAGES.items():
+    for package, (data, baseline) in args.packages.items():
         folder = args.out/package
         folder.mkdir()
         pins, pack = carry/data/"base.json", carry/baseline/"pack"
@@ -92,8 +94,13 @@ def compare(args, carry, cases, identity):
                    paths="tdroutes/divider/paths", routes="tdroutes/divider/read", learn="tdroutes/divider/learn")
     modules.update({name:"tdroutes/"+name for name in ("coverage","tiles","conductors","gaps","sources","separate")})
     modules.update({name:"tdcarry/"+name for name in ("edit","joined","model")})
+    if args.split:
+        modules["boundary"] = "tdcarry/connected/boundary"
+        mount(cmd, carry/"transport-policies-2/fields.json", "unused.json")
+        mount(cmd, carry/"transport-inv-train-2/data/fields.json", "fixed.json")
+        mount(cmd, args.archive/"tdpads/activation-1/data/extra.json", "output.json")
     for alias, module in modules.items():
-        revision = CONNECTED if alias in ("whole", "connected") else FROZEN
+        revision = identity["connected"] if alias in ("whole", "connected", "boundary") else FROZEN
         save_report(readers/(alias+".py"), read_bytes(revision, SOURCE/(module+".py")).decode())
         mount(cmd, readers/(alias+".py"), alias+".py")
     save_report(readers/"cases.json", json.dumps(CASES))
@@ -105,12 +112,19 @@ def compare(args, carry, cases, identity):
     mount(cmd, carry/"join-td-1/base/td/design.bit", "reference.bit")
     mount(cmd, carry/"join-td-1/base/td/check.pnl", "reference.pnl")
     mount(cmd, carry/"pinless-short-1/revision.txt", "old/revision.txt")
-    mount(cmd, carry/"pinless-produced-1/revision.txt", "three/revision.txt")
-    mount(cmd, carry/"connected-3/report.json", "connected/report.json")
+    if args.split:
+        frozen = read_bytes(SPLIT, SOURCE/"tdcarry/connected/evidence/c00fe240/report.json")
+        save_report(readers/"baseline.json", frozen.decode())
+        mount(cmd, readers/"baseline.json", "baseline.json")
+        mount(cmd, carry/"connected-14/revision.txt", "split/revision.txt")
+        mount(cmd, carry/"connected-14/report.json", "split/report.json")
+    else:
+        mount(cmd, carry/"pinless-produced-1/revision.txt", "three/revision.txt")
+        mount(cmd, carry/"connected-3/report.json", "connected/report.json")
     for label, name, _ in cases:
         if label != "wrong_port":
             mount(cmd, carry/"pinless-short-1"/label/name, "old/"+label+"/"+name)
-    for package, (data, baseline) in PACKAGES.items():
+    for package, (data, baseline) in args.packages.items():
         mount(cmd, carry/data/"device.toml", package+"/device.toml")
         mount(cmd, carry/data/"base.json", package+"/pins.json")
         mount(cmd, carry/baseline/"base/delivery", package+"/prior")
@@ -128,6 +142,7 @@ def main():
     cli.add_argument("--out", type=Path, required=True)
     cli.add_argument("--revision", required=True)
     cli.add_argument("--run", type=int, required=True)
+    cli.add_argument("--split", action="store_true", help="separate 57-cell split-entry graph trial")
     cli.add_argument("--production", type=Path, help="audit an existing production directory without re-running Xumi")
     args = cli.parse_args()
     args.archive = args.archive.resolve(strict=True)
@@ -136,13 +151,17 @@ def main():
     require(args.out.parent == carry and args.out.name.startswith("pinless-"), "private output")
     require(os.sched_getaffinity(0) == {3}, "taskset -c 3")
     kit = args.archive/f"eg4-{args.run}"
-    require(re.fullmatch("[0-9a-f]{64}", args.revision) and args.revision != REVISION and
+    require(re.fullmatch("[0-9a-f]{64}", args.revision) and args.revision not in (REVISION, SPLIT_INPUT) and
             (kit/"revision.txt").read_text().strip() == args.revision, "Actions revision")
     os.umask(0o077)
     args.out.mkdir()
     cases = list(designs())
-    identity = dict(run=args.run, revision=args.revision, baseline=REVISION,
-                    inputs=FROZEN, connected=CONNECTED)
+    args.packages = PACKAGES
+    if args.split:
+        args.packages = {"split": ("connected-14/data", "connected-14")}
+        cases = [row for row in cases if row[0] in ("original", "wrong_port", "restored")]
+    identity = dict(run=args.run, revision=args.revision, baseline=SPLIT_INPUT if args.split else REVISION,
+                    inputs=FROZEN, connected=SPLIT if args.split else CONNECTED)
     if not args.production:
         produce(args, kit, carry, cases, identity)
     return compare(args, carry, cases, identity)
