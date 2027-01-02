@@ -1,0 +1,159 @@
+{
+  "revision": "d5680148a85a97b101cdeadf7821e3bfcb65b30e0470c7dfdd97a9b2dd906c06",
+  "inputs": [
+    "https://raw.githubusercontent.com/Ravenslofty/mistral/665cb3c249458018d34f9edac6fdccd43fe797c4/libmistral/cvd-sx120f.cc",
+    "https://raw.githubusercontent.com/Ravenslofty/mistral/665cb3c249458018d34f9edac6fdccd43fe797c4/data/sx120f-pram.txt",
+    "https://raw.githubusercontent.com/Ravenslofty/mistral/665cb3c249458018d34f9edac6fdccd43fe797c4/data/sx120f-pkg.txt",
+    "https://raw.githubusercontent.com/Ravenslofty/mistral/665cb3c249458018d34f9edac6fdccd43fe797c4/data/sx120f-p2p.txt",
+    "https://raw.githubusercontent.com/Ravenslofty/mistral/665cb3c249458018d34f9edac6fdccd43fe797c4/data/sx120f-cmux.txt",
+    "https://raw.githubusercontent.com/Ravenslofty/mistral/665cb3c249458018d34f9edac6fdccd43fe797c4/data/sx120f-p2r.txt",
+    "https://raw.githubusercontent.com/Ravenslofty/mistral/665cb3c249458018d34f9edac6fdccd43fe797c4/docs/gendoc/cmuxcr-dp2r.rst",
+    "https://raw.githubusercontent.com/Ravenslofty/mistral/665cb3c249458018d34f9edac6fdccd43fe797c4/docs/gendoc/cmuxcr-links.rst",
+    "https://raw.githubusercontent.com/Ravenslofty/mistral/665cb3c249458018d34f9edac6fdccd43fe797c4/data/cmuxc-mux.txt",
+    "https://raw.githubusercontent.com/Ravenslofty/mistral/665cb3c249458018d34f9edac6fdccd43fe797c4/libmistral/cvd-sx120f.cc",
+    "https://raw.githubusercontent.com/Ravenslofty/mistral/665cb3c249458018d34f9edac6fdccd43fe797c4/libmistral/cv-files.cc",
+    "https://raw.githubusercontent.com/Ravenslofty/mistral/665cb3c249458018d34f9edac6fdccd43fe797c4/libmistral/cvd-sx120f.cc",
+    "https://raw.githubusercontent.com/Ravenslofty/mistral/665cb3c249458018d34f9edac6fdccd43fe797c4/data/lab-mux.txt",
+    "https://raw.githubusercontent.com/Ravenslofty/mistral/665cb3c249458018d34f9edac6fdccd43fe797c4/data/mlab-mux.txt"
+  ],
+  "rejections": [
+    {
+      "field": "LAB column",
+      "actual": "MLAB",
+      "expected": "LAB"
+    },
+    {
+      "field": "LAB mask[0]",
+      "actual": [
+        7,
+        6
+      ],
+      "expected": [
+        2,
+        5
+      ]
+    },
+    {
+      "field": "sync",
+      "actual": false,
+      "expected": true
+    },
+    {
+      "field": "ORAM gap",
+      "actual": "0001",
+      "expected": "0000"
+    },
+    {
+      "field": "ORAM checksum",
+      "actual": "afe8",
+      "expected": "aee8"
+    },
+    {
+      "field": "ORAM fill",
+      "actual": false,
+      "expected": true
+    },
+    {
+      "field": "postamble",
+      "actual": false,
+      "expected": true
+    },
+    {
+      "field": "postamble checksum",
+      "actual": "5c01",
+      "expected": "5d01"
+    },
+    {
+      "field": "marker",
+      "actual": false,
+      "expected": true
+    },
+    {
+      "field": "marker checksum",
+      "actual": "6144",
+      "expected": "6044"
+    },
+    {
+      "field": "trailing fill",
+      "actual": false,
+      "expected": true
+    },
+    {
+      "field": "length",
+      "actual": 7007203,
+      "expected": 7007204
+    },
+    {
+      "field": "length",
+      "actual": 7005568,
+      "expected": 7007204
+    },
+    {
+      "field": "uncompressed",
+      "actual": 0,
+      "expected": 1
+    },
+    {
+      "field": "length option",
+      "actual": 56055194,
+      "expected": 56055195
+    },
+    {
+      "field": "variant byte",
+      "actual": 3,
+      "expected": 2
+    },
+    {
+      "field": "user code",
+      "actual": 4294967294,
+      "expected": 4294967295
+    }
+  ],
+  "status": "failed",
+  "upstream": "665cb3c249458018d34f9edac6fdccd43fe797c4",
+  "full_length": 7007204,
+  "oram_bytes": 1020,
+  "tail_bytes": 616,
+  "length_field": 56055195,
+  "board": "not_run",
+  "timing": "not_verified",
+  "complete_device": "not_run",
+  "compression": "disabled",
+  "compile": {
+    "bits": 53852832,
+    "data_sha256": {
+      "device.pir.json": "7b8b38479aaa08240c0025ac077c8df14d320d0b081b8cdf962561bbd2fa5cba",
+      "device.toml": "30f05b95ce8a8782f119fd96bf4fec425693409f16b7b7b9b5cd2e61e8299467"
+    },
+    "fabric_sha256": "30f05b95ce8a8782f119fd96bf4fec425693409f16b7b7b9b5cd2e61e8299467",
+    "package": "internal-no-pads",
+    "part": "5CSEBA6U23I7-observation",
+    "revision": "mistral-665cb3c2-options-1",
+    "schema": 2,
+    "sites": 51,
+    "status": "ok",
+    "switches": 35,
+    "wires": 61
+  },
+  "faults": {
+    "sync": "E_DEVICE_INSPECT: image.bit: invalid or truncated frame 0 at byte 0",
+    "ORAM gap": "E_DEVICE_INSPECT: image.bit: invalid or truncated frame 2 at byte 292",
+    "ORAM checksum": "E_DEVICE_INSPECT: image.bit: noncanonical image or invalid check field at byte 294",
+    "ORAM fill": "E_DEVICE_INSPECT: image.bit: invalid or truncated frame 3 at byte 296",
+    "postamble": "E_DEVICE_INSPECT: image.bit: invalid or truncated frame 8 at byte 7006588",
+    "postamble checksum": "E_DEVICE_INSPECT: image.bit: noncanonical image or invalid check field at byte 7006778",
+    "marker": "E_DEVICE_INSPECT: image.bit: invalid or truncated frame 10 at byte 7006780",
+    "marker checksum": "E_DEVICE_INSPECT: image.bit: noncanonical image or invalid check field at byte 7006790",
+    "trailing fill": "E_DEVICE_INSPECT: image.bit: invalid or truncated frame 12 at byte 7007048",
+    "truncated": "E_DEVICE_INSPECT: image.bit: invalid or truncated frame 12 at byte 7007048",
+    "segment": "E_DEVICE_INSPECT: image.bit: invalid or truncated frame 0 at byte 0",
+    "uncompressed": 1,
+    "length option": 1,
+    "variant byte": 1,
+    "user code": 1
+  },
+  "closed": "E_IMPLEMENT: no verified implementation: compact: joint search budget exhausted: net 0: no compatible path from wire 0 to wire 2 with positive polarity; disabled_switches: switch \"clkpin0_to_sel2\" is unavailable; net 0: incompatible driver or polarity at terminal 1",
+  "omission": "E_DEVICE_DATA: device.toml: recipe: unreferenced configuration bit at 53852824",
+  "deliveries": [],
+  "failure": "length: got 39388, expected 7005568"
+}
