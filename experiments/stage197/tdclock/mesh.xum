@@ -1,0 +1,8 @@
+module mesh(in clk: clock, in d: uint[2] @pipe, out q: uint[2] @pipe) {
+    domain pipe = rising(clk) reset none
+    sync pipe {
+        reg held: uint[2]
+        next held = d
+        drive q = held
+    }
+}
