@@ -17,6 +17,8 @@ def main():
     cli.add_argument("--relocate", nargs=4, type=Path)
     cli.add_argument("--kit", type=Path)
     cli.add_argument("--results", nargs=2, type=Path, metavar=("NATIVE", "VENDOR"))
+    cli.add_argument("--locations", nargs=4, type=Path)
+    cli.add_argument("--turns", type=Path)
     args = cli.parse_args()
     os.umask(0o077)
     out = args.out.resolve()
@@ -25,7 +27,17 @@ def main():
     reader = calibration(args, src)
     reader.extend(["--ro-bind", src/"tdroutes/selection.py", "/selection.py",
                    "--ro-bind", src/"tdroutes/branches.py", "/branches.py",
+                   "--ro-bind", src/"tdroutes/transfer.py", "/transfer.py",
+                   "--ro-bind", src/"tddata/sites.py", "/sites.py",
                    "--ro-bind", args.held.resolve(), "/held"])
+    if args.locations:
+        reader.extend(["--ro-bind",src/"tdroutes/turn.py","/turn.py"])
+        for name, path in zip(("turn","outputs","neighbor","distant"), args.locations, strict=True):
+            reader.extend(["--ro-bind", path.resolve(), "/"+name])
+        if args.turns:
+            reader.extend(["--ro-bind", args.turns.resolve(), "/turns"])
+    if bool(args.turns) != bool(args.calibration and args.locations):
+        cli.error("turns must accompany calibration and locations")
     if args.calibration:
         if not args.samples or not args.relocate or bool(args.kit) == bool(args.results):
             cli.error("need samples, relocate and either a kit or prior results")
@@ -33,8 +45,6 @@ def main():
             cli.error("unexpected kit")
         reader.extend(["--ro-bind", args.calibration.resolve(), "/calibration",
                        "--ro-bind", args.samples.resolve(), "/inputs",
-                       "--ro-bind", src/"tdroutes/transfer.py", "/transfer.py",
-                       "--ro-bind", src/"tddata/sites.py", "/sites.py",
                        "--ro-bind", src/"tddata/window.toml", "/window.toml"])
         for folder, path in zip(("adjacent", "far", "boundary", "moves"), args.relocate, strict=True):
             reader.extend(["--ro-bind", path.resolve(), "/"+folder])

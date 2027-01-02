@@ -16,3 +16,22 @@
 P11、P12、P13 的 12 份原稿也都在输出处遇到相同类型的二重邻接，不能择优删掉。图上同一逻辑块的另一个 M 的 d 输入同样能直接接收这两条线，输出从另一根线起步。按原位置原规则再测 `x1y57z0`，原 a、b 不动，调换 c/d，使 P2 仍为目标输入。接脚为 `3452`、`4532`，先看 P10，再看 P11、P12、P13；两只 M 的能否接通分开记录。只用所有路径均符合原约束的第一组作后续判断。
 
 两只 M × 四个输出脚 × 两种脚序 × 两版逻辑的 32 份原件均有一个二重后继。未用于排除任何解释。检查器仍要求所有网唯一，不能靠删除出口检查判定成功。前 4 只输出都在同一侧的两个相邻焊盘组，TD 将输出接到同一个有问题的中点类型。下一组在原 M1、原脚序和原控制下，换成四个不同位置组的引脚 P14、P16、P17、P18，按 14→16→17→18 的顺序核对全部来源。若路径从别处借用同一选择线，仍排除。每处仍核对 5 个焊盘、互补真值和实际输出接通。
+
+## 在授权主机复跑
+
+从[七条新连接](selectors.md#离线复跑)的校准与保留材料开始。要求同一主机和普通 TD 批处理接口，按原来的隔离环境保持安装、许可和报告不公开。所有目的目录必须未占用。沿用 Bash 数组 `td`、`probe`、`conditions` 和 `encode`：
+
+```bash
+for g in turn outputs neighbor distant; do
+    python3 -B -m experiments.stage197.tdroutes "$g" "${td[@]}" --out "$PRIVATE/$g"
+done
+loc=(--locations "$PRIVATE/turn" "$PRIVATE/outputs" "$PRIVATE/neighbor" "$PRIVATE/distant")
+"${probe[@]}" "${loc[@]}" --out "$PRIVATE/preturn"
+"${encode[@]}" --inputs "$PRIVATE/preturn/inputs" --out "$PRIVATE/turn-check"
+turns=("${conditions[@]}" "${loc[@]}" --turns "$PRIVATE/turn-check")
+"${probe[@]}" "${turns[@]}" --kit "$BRIDGE_KIT" --out "$PRIVATE/turn-candidate"
+"${probe[@]}" "${turns[@]}" --results "$PRIVATE/turn-candidate" "$PRIVATE/observed" \
+    --out "$PRIVATE/turn-result"
+```
+
+检查 `turn-result/report.json` 的 `turn.inventory`、`turn.pairs`、`turn.survivors` 以及 31 份旧接线的 `trials`。首个候选给出的反例排除旧解释，其他对照不能参与修改；任何新增的相反值需单列。这里原生生产仍使用原来的 44 边及其中的选定路线，P14 的直达端点用于独立区分原有规则，并未纳入这张图。

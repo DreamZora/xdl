@@ -138,6 +138,9 @@ def calibrate(train, pads, fabric, logic):
                   extra_masks=dict(Counter(len(inferred[k]) for k in changed-previous)))
     if not all(inferred.values()):
         return dict(report, blocked="unexplained bits")
+    if Path("/turns").exists():
+        import turn
+        report["turn"] = turn.discriminate(train,pads,fabric,inferred,verify)
     wires, hops = native.names(expanded)
     check(len(hops) == 44, "hop inventory")
     prepare = Path("/model").exists()
@@ -193,7 +196,13 @@ def calibrate(train, pads, fabric, logic):
 def main():
     _, logic, _, pads, fabric = pins.controls()
     train = {key: sample("/train", key, pads, fabric) for key in TRAIN}
-    result = calibrate(train,pads,fabric,logic) if Path("/inputs").exists() else generate(train, fabric, Path("/out"))
+    if Path("/inputs").exists():
+        result = calibrate(train,pads,fabric,logic)
+    elif Path("/turn").exists():
+        import turn
+        result, _ = turn.collect(train,pads,fabric,Path("/out"))
+    else:
+        result = generate(train, fabric, Path("/out"))
     print(json.dumps(result, indent=2))
 
 
