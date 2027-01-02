@@ -14,3 +14,9 @@
 - [独立异或与四位竞争](../../../tests/fabric_register_controls.rs)：未声明任何使能模式时，只提供一个 XOR 和一只普通触发器。两种条件反相与显式 XOR 的数据接线必须相同。另在四位同型保持外增加不驱动输出的第五位；供给从四个脚降至两个，新增候选只允许前两位或后两位用脚，原候选必须原样位于前缀。
 - [完整分频灯](../../../tests/fabric_scarce_divider.rs)：原输入只改 `next lit`，并检查删去观察口后交换状态声明的版本。每组从真实镜像取回比较表；除终值外，把计数的每一位分别翻转，检查这时不能触发两只灯。另查保持错接、使能反相、数据漏反相及物理输入接错。
 - [同步复位、两角和九档](mixed/README.md)：从手算余量确定快慢使能线分别在何时落选，从镜像恢复两位状态。运行 `cargo test --locked --test fabric_register_controls --test fabric_scarce_divider --test fabric_mixed_control_timing`（Actions `pir`）及 `physical-kits`，实测与预期分开记录。
+
+## 首次整图复验的偏差
+
+[Actions 53316120914](https://github.com/DreamZora/xumi/actions/runs/53316120914/job/165113998160)（`27f29b90d`）的小图条件反相、两角时序和四位分配通过，完整分频灯的条件反相未交付。日志显示已经有 `mixed-last`，但 `exact-reserved-cut-2` 重复占用 `nibble`，没有保留下能放置的 `exact-direct` 组合。相同反馈改为显式 XOR 则能交付。不能把小图上的逻辑等价视为大图上也能找出同一物理切口。
+
+复验保留原全部判据，另在有匹配固定真值时给已证实的本位反相反馈单独保留二输入边界。高有效使能用 XOR，低有效用 XNOR；另一个状态的反相、使能反接、普通同步复位合在 D 内都不能冒充这条边界。没有竞争时的单状态输出也要能得到该备选，仍须满足原输出副本的全部约束。
