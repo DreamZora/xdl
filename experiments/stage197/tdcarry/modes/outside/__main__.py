@@ -117,11 +117,29 @@ def arc_fields(args):
     return cmd
 
 
+def storage(args):
+    cmd = inspector()
+    table = {}
+    for batch in entries().values():
+        table.update(batch)
+    for n, code in (("early","timing-41"), ("late","default-18"), ("local","timing-2")):
+        key = "hand_blink/"+code
+        base = args.archive/"tddata"/table[key]/key/"td"
+        mount(cmd, base/"design.pnl", n+".pnl")
+        mount(cmd, args.archive/"tdroutes/clk-full-again-1/second/hand_blink.adc", n+".adc")
+    for z in ("2","3"):
+        tag = "z"+z
+        mount(cmd, args.archive/"tdcarry/select-training-2"/(tag+"-0")/"td/check.pnl", tag+".pnl")
+        mount(cmd, args.archive/"tdcarry/select-inputs-2/training"/(tag+"-0.adc"), tag+".adc")
+    mount(cmd, HERE/"probes.py", "probes.py")
+    return cmd
+
+
 def main():
     cli = ArgumentParser(description=__doc__)
     for key in ("archive", "out"):
         cli.add_argument("--"+key, type=Path, required=True)
-    cli.add_argument("action", choices=["census", "probes", "ingress", "arcs", "arc_fields"])
+    cli.add_argument("action", choices=["census", "probes", "ingress", "arcs", "arc_fields", "storage"])
     args = cli.parse_args()
     args.archive = args.archive.resolve(strict=True)
     args.out = args.out.resolve()
@@ -130,7 +148,7 @@ def main():
     os.umask(0o077)
     args.out.mkdir()
     module = args.action
-    command = dict(probes=probes, census=census, ingress=ingress, arcs=arcs, arc_fields=arc_fields)[module](args)
+    command = dict(probes=probes, census=census, ingress=ingress, arcs=arcs, arc_fields=arc_fields, storage=storage)[module](args)
     mount(command, HERE/(("terminals" if module == "arcs" else module)+".py"), "main.py")
     data = args.out/"data"
     data.mkdir()
