@@ -1,0 +1,32 @@
+# XC7A35T：三个焊球怎样触发整组 I/O 写入
+
+同一个 `a & !b` 接到 K17、L17、M19。把[原来的 LVCMOS33](stage-194-xc7-bank.md#两个真实输入焊球和两种输出去向)改为整组单端 LVCMOS18，如果只改两个输入缓冲和输出驱动，就会漏掉 **54 个配置位**。其中 47 个属于没有接入信号的 IOB，3 个属于实际使用的 IOB，还有 4 个属于该组的 HCLK。
+
+## 在同一器件图上比较
+
+从仓库根运行，`xumi` 需支持[具名配置资源](stage-191.md)。[内部接线](../experiments/stage194/targets/xc7-stepdown/internal.json)用 `tap_A3`、`tap_A5` 和 `tap_O6` 直接观察同一逻辑块；它们不是封装脚。
+
+```sh
+d=experiments/stage194/targets
+out=$(mktemp -d)
+xumi device compile "$d/xc7-stepdown" --out "$out/pack"
+for pins in xc7-stepdown/internal xc7-io/pins; do
+    dest="$out/${pins##*/}"
+    xumi implement "$d/xc7-io/qualify.xum" --device-data "$out/pack" \
+        --pins "$d/$pins.json" --seed 1 --out "$dest"
+    xumi device inspect "$out/pack" --image "$dest/image.bit" \
+        --bit 9306160 --bit 9306097 --bit 9307971 --bit 9304512
+done
+```
+
+四处依次为 Bank 14 的两个边界单位置、没有使用的 M18 和 HCLK 的一位。预期从片内版的四个 0 变为四个 1，均为实际传输值。查 `owners` 中的 `group`、`triggers` 和 `resource` 或 `member`；`triggers` 是能触发这组写入的所有候选，不代表四个站点同时用了。
+
+## 为什么不为未用脚多建 46 个站点
+
+[器件数据](../experiments/stage194/targets/xc7-stepdown/device.toml)只声明四条焊球通路。M19 换成 M18 时，两个输出位置互换使用状态，但二者的 STEPDOWN 都要写 1。另 46 个位置和 `HCLK_IOI3_X1Y26` 只声明 `resource`，由同一组补写，不提供无依据的引脚或接线。
+
+[X-Ray 的补写规则](https://github.com/f4pga/prjxray/blob/c9f02d8576042325425824647ab5555b1bc77833/utils/fasm2frames.py#L200-L268)区分已有特征的 IOB 和未使用的位置。这里所有可用脚按[同一低压模式](https://github.com/openXC7/nextpnr-xilinx/blob/bc9b234634cf80756b04ad4ea5f8e7a83293c425/xilinx/fasm.cc#L1585-L1592)设置，取两者的并集，仅在使用实际焊球时触发。该规则不能推广到任意混用标准。两个边缘单位置须先检查别名后的局部字号，尤其是 [X-Ray #2574](https://github.com/f4pga/prjxray/issues/2574) 中负下标落到末字的风险。
+
+[独立检查](../experiments/stage194/targets/xc7_stepdown.py)按[预登记](../experiments/stage194/targets/xc7-stepdown-plan.md)从封装表、网格和位表定位各组成员，再用上游 `bitread -C` 恢复所有帧。查看 `profile-replay/xc7-stepdown/report.json` 的 `membership`、`deliveries` 与 `rejections`。固定的对照程序不参与生产。只有同址同路的三焊球稿才与 LVCMOS33 对照 58 个配置位的变化：两个输入各改一位，输出驱动改两位，其余为上述 54 位。ECC 与命令校验另查。
+
+这是未压缩配置报文的数字观察，不含 START。电气条件、PUDC_B 的可选上拉、时序和整片默认配置均未签核，**不能用于实物下载**。

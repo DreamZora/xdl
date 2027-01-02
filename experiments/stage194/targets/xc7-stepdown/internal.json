@@ -1,0 +1,5 @@
+{
+  "part": "xc7a35t-1-io-observation",
+  "package": "cpg236",
+  "pins": {"a": "tap_A3", "b": "tap_A5", "q": "tap_O6"}
+}
