@@ -1,6 +1,8 @@
 //! Grow a tree backwards from each still-unconnected sink to the existing
 //! tree. A fixed sink order gives one construction per irredundant tree. The
 //! stack holds only cursors and undo marks, not a graph copy per branch.
+mod support;
+
 use super::{claims::Demand, Hop, Layout, Net, Problem, SearchReport, Signal, Trials, Wire};
 use crate::fabric::{site_writes, Write};
 use std::collections::{BTreeMap, HashMap};
@@ -373,7 +375,15 @@ pub(super) fn enumerate(problem: &Problem<'_>, work: &mut Trials) -> SearchRepor
     // For sparse graphs with a large configuration, cap the additional
     // packed value and assignment maps, even for rejected complete trees.
     let mut repair_bytes = 64 * 1024 * 1024usize;
-    while let Some(frame) = stack.last_mut() {
+    let mut filtered = false;
+    while !stack.is_empty() {
+        // Preserve the ordinary search prefix and its first diagnostic.
+        // Only spend graph work when the initial trials found no layout.
+        if !filtered && trials >= 4096 && result.layouts.is_empty() {
+            support::prune(&mut search, &mut stack);
+            filtered = true;
+        }
+        let frame = stack.last_mut().unwrap();
         search.rollback(frame.mark);
         let options = match frame.step {
             Step::Site(rank) => search.choices[rank].1.len(),
