@@ -48,3 +48,7 @@ taskset -c 3 python3 -B -m experiments.stage197.tdpads.deliver --kit "$KIT" \
 ```
 
 `plan/data` 的 `device.toml` 和 `base.json`、`all.json`、`restore.json` 直接替代上次的显式输入。其他各稿只变 `disabled_switches`。不能从 `all` 推断 P23 也改过轨；验最后一只用户一起换轨要用 `zero`。
+
+## 复位输入的最新接线
+
+第一个版本在 `reset-plan-1` 上生成了 11 份交付与 5 份拒绝；还未对照 TD 切换稿，不能作为独立完成。按既定复位输入修订 `reset-plan-2`（在分叉上游补入 5 处选择，额外 26 位，不改 P23 或复位分支），保持手写校准码不变，按原 11 份连线和变化数，再核对 3,165 + 42 = 3,207 个绝对值。两版的地址变化只允许在上游新增的 26 位内。以下复测使用后者。
