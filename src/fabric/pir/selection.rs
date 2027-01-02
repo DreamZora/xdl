@@ -1,6 +1,7 @@
 //! Keep speculative occupancy private. Only the validated winner is encoded.
 mod channels;
 mod fracture;
+mod output_shadow;
 mod pins;
 mod reachable;
 use super::{Algorithm, Checks, Delivery, Fabric, Mapping, Negotiated, Solver, Synthesis};
@@ -182,6 +183,7 @@ pub(super) fn alternatives(
     if let Some(bindings) = timing_bindings {
         pins::extend(&mut covers, bindings);
     }
+    output_shadow::extend(&mut covers, view.design, fabric, pins);
     let mut result = Covers {
         original: covers.len(),
         direct: covers,
