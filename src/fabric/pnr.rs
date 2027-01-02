@@ -333,6 +333,25 @@ pub fn place_route_indexed(
     solve(circuit, device, graph, pins, seed, Some(index))
 }
 
+/// The joint search already validated all terminals on this placement.
+/// Rebuild occupancy from the sites alone, not from the witness's detours.
+pub(super) fn route_fixed(
+    circuit: &Circuit,
+    device: &Device,
+    graph: &Graph,
+    sites: &[usize],
+    seed: u64,
+    index: &Incoming<'_>,
+) -> Result<Layout, String> {
+    index.check_graph(graph)?;
+    let (usage, trees) = Occupancy::bind(graph, circuit, device, sites)?;
+    let routes = usage.route(trees, &mut Search::new(index, graph.edges.len()), seed)?;
+    Ok(Layout {
+        sites: sites.to_vec(),
+        routes,
+    })
+}
+
 fn solve(
     circuit: &Circuit,
     device: &Device,

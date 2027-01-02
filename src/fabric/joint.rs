@@ -74,6 +74,47 @@ struct Problem<'a> {
 }
 
 impl Problem<'_> {
+    // A depth-first witness can make hundreds of turns to reach an
+    // adjacent pin. Try one fresh negotiation on the recovered sites.
+    // Keep the original proposals for fallback and explicit ranking.
+    fn shorten_recovery(&self, result: &mut SearchReport, seed: u64, work: &mut Trials) {
+        let Some(first) = result.layouts.first() else {
+            return;
+        };
+        if !first.routes.values().any(|path| path.len() > 1) {
+            return;
+        }
+        work.route_attempts += 1;
+        let Ok(short) = pnr::route_fixed(
+            self.circuit,
+            self.device,
+            self.graph,
+            &first.sites,
+            seed,
+            self.index,
+        ) else {
+            return;
+        };
+        let length = |layout: &Layout| layout.routes.values().map(Vec::len).sum::<usize>();
+        if length(&short) >= length(first) {
+            return;
+        }
+        if let Some(i) = result
+            .layouts
+            .iter()
+            .position(|prior| prior.sites == short.sites && prior.routes == short.routes)
+        {
+            result.layouts[..=i].rotate_right(1);
+        } else {
+            // A shorter path may violate a capacity, enable an unintended
+            // driver or claim a remote field. Never discard a valid witness.
+            match self.check(&short) {
+                Ok(()) => result.layouts.insert(0, short),
+                Err(reason) => result.reject(reason),
+            }
+        }
+    }
+
     fn check(&self, layout: &Layout) -> Result<(), String> {
         let bits = self.device.configure_packed(
             self.graph,
@@ -269,6 +310,7 @@ impl<'a> Decisions<'a> {
                 for conflict in repair.conflicts {
                     sampled.reject(conflict);
                 }
+                problem.shorten_recovery(&mut sampled, seed, work);
             }
             sampled
         } else {

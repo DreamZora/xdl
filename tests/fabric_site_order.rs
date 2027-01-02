@@ -134,3 +134,64 @@ fn same_terminal_guesses_never_override_real_checks() {
     assert_eq!(read(&fast(&restored_near).unwrap().image), 9);
     assert_eq!(read(&fast(&full).unwrap().image), 4);
 }
+
+#[test]
+fn a_recovered_placement_keeps_a_longer_path_when_the_shortcut_fails() {
+    // All sampled placements prefer the disconnected bank. Only bank0 is
+    // reachable. Backtracking visits "middle" first because its index is 0.
+    let mut data = PART
+        .lines()
+        .filter(|line| {
+            !line.contains("name=\"bank")
+                || line.contains("name=\"bank0\"")
+                || line.contains("name=\"bank9\"")
+        })
+        .collect::<Vec<_>>()
+        .join("\n");
+    data = data
+        .replace("wires = [", "wires = [\"middle\",")
+        .replace(
+            "switches = [",
+            concat!(
+                "switches = [\n",
+                "  {name=\"first\",from=\"a\",to=\"middle\",writes=[{bit=12,value=true}]},\n",
+                "  {name=\"last\",from=\"middle\",to=\"u\",writes=[{bit=13,value=true}]},"
+            ),
+        )
+        .replace(
+            "switches = {in_a=",
+            "switches = {first=[5,10], last=[5,10], in_a=",
+        );
+    let trap = data
+        .lines()
+        .find(|s| s.contains("name=\"bank9\""))
+        .unwrap()
+        .to_string();
+    data = data.replace(&trap, &trap.replace("l=\"u\"", "l=\"unused\""));
+    let full = large(&data);
+    let shorten = |device: &str| run(device, None, None).unwrap();
+    let check = |result: Delivery, short: bool| {
+        let expected = if short { [0x76, 0] } else { [0x66, 0x30] };
+        assert_eq!(result.image[..2], expected);
+        assert!(result.image[2..].iter().all(|&b| b == 0));
+        assert_eq!(
+            result.layout.routes.values().map(Vec::len).sum::<usize>(),
+            if short { 3 } else { 4 }
+        );
+    };
+    check(shorten(&data), false);
+    check(shorten(&full), true);
+    assert!(run(&full, None, Some(Algorithm::Negotiated)).is_err());
+    let overloaded = full.replace("name=\"in_a\"", "name=\"in_a\",claims={tracks=49}");
+    let inverted = full.replace("name=\"in_a\"", "name=\"in_a\",invert=true");
+    for blocked in [&overloaded, &inverted] {
+        check(shorten(blocked), false);
+    }
+    // Both are legal electrically, but a declared late corner rules out
+    // the short path in all profiles. Keep the full witness for ranking.
+    let slow = full.replace("in_a=[5,5]", "in_a=[5,900]");
+    for profile in Profile::ALL {
+        check(run(&slow, Some(profile), None).unwrap(), false);
+    }
+    check(shorten(&full), true);
+}
