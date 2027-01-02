@@ -35,3 +35,14 @@ python3 -B -m experiments.stage195.hold "$XUMI" "$d/systems195" "$d/gm-systems/c
 | 告警 / 9 | (56,65) / IOES2.SB_IN_06 | (1445446,4) | sensor.raised 到 pending |
 
 复验时保留全部位置，要求从真实解包接线找到使用中的回注选择器，反转选择断开回注后必须能区分来源，复原后重新追到原来源。按两角独立遍历核对每条受影响路径，另对照其余已知路径和输入条件。三份缺项的输入窗口仍可计算，但不能参加选优；原 48 份全有已知寄存器路径的验收未满足。若增加、减少或改变上述缺项，须重新检查原件与当前结果的差异。
+
+## 第二次复跑：同一接收脚有两条缺时延的分支
+
+[作业 53316794928](https://github.com/DreamZora/xumi/actions/runs/53316794928)，[修订 c6088205e](../experiments/stage195/hold/evidence/53316794928/revision)。[告警两份已单列缺项](../experiments/stage195/hold/evidence/53316794928/summary.json)；闸机手写种子 11 仍然失败。[首差](../experiments/stage195/hold/evidence/53316794928/failure.log)不是新增接收脚。原生 `timing_analysis.paths` 给出五条见证，但对[全部接线](../experiments/stage195/hold/evidence/53316794928/deliveries.tar.xz)反向遍历得到六条路径。
+
+在 `gm-hold/toll-2/11/hand/chip` 的 `report.json` 中按 `timing_analysis.routes` 下标查线，用 `circuit.json` 查单元。两条从 `box.full.Q` 到 `box.kind.D` 的路径共用 14、16 到 LUT 15，之后分叉：
+
+- 22、25 经 LUT 18 到 LUT 20 的 I0；这是报告选择的见证。
+- 24、26 经 LUT 19 到 LUT 20 的 I1；只查见证会漏掉这支。
+
+二者都经 42、8 到达接收脚。下一次核对从回注支路沿全部报告连线向前展开，在寄存器和输出停止；与从镜像核对后的实际接线反向遍历逐条对账，保留两条完整路序及原选见证。两条均缺时延，不合并计成一条，也不把另一发射路径可算的余量记给这两条。

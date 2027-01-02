@@ -145,7 +145,7 @@ def io_paths(case, design, library, routes, clocks, taps, table, edges, feedback
                                              default=None),
                                 hold_ps=min((p["hold_ps"] for p in launched if p["hold_ps"] is not None),
                                             default=None)))
-    expected = [(p["from"], p["to"], tuple(p["routes"])) for p in feedback["paths"]] if feedback else []
+    expected = feedback["expanded"] if feedback else []
     require(sorted(missing) == sorted(expected), ("unexpected register gaps", missing, expected))
     require(len(outputs) == 5 and sum(kind == "feedthrough" for _, _, kind in groups) == 1
             and len(groups) == (12 if case == "toll" else 16), ("unexpected endpoint inventory", groups))
