@@ -1,0 +1,111 @@
+{
+  "before": {
+    "initial": {
+      "outside": 5,
+      "ambiguous_code": 4,
+      "unknown_source": 6
+    },
+    "occurrences": {
+      "outside": 8,
+      "ambiguous_code": 4,
+      "unknown_source": 9,
+      "missing_field": 5
+    },
+    "different": {
+      "outside": 8,
+      "ambiguous_code": 4,
+      "unknown_source": 9,
+      "missing_field": 5
+    },
+    "sequences": {
+      "outside": 5,
+      "ambiguous_code -> outside": 1,
+      "unknown_source -> missing_field": 3,
+      "unknown_source": 2,
+      "ambiguous_code -> unknown_source -> missing_field": 1,
+      "ambiguous_code -> outside -> outside -> missing_field": 1,
+      "unknown_source -> unknown_source": 1,
+      "ambiguous_code -> unknown_source": 1
+    },
+    "terminals": 88,
+    "complete": 73
+  },
+  "targeted_codes": 27,
+  "after": {
+    "complete": 88,
+    "retained": 73,
+    "added": 15,
+    "switches": 239,
+    "alternatives": 126,
+    "new_bits": 482,
+    "aliases": 4,
+    "boundary": 8,
+    "passes": 13,
+    "unresolved": 0,
+    "gaps": {}
+  },
+  "detour": {
+    "terminal_count": 15,
+    "eligible_arcs": 14585,
+    "alternatives": 34,
+    "by_length": {
+      "4": 23,
+      "3": 11
+    },
+    "new_hops": 3,
+    "old_hops": 3,
+    "new_bits": 23,
+    "known_bits": 3429,
+    "old_bits": 21,
+    "predicted": 10,
+    "vendor_delta": 10,
+    "missing": 0,
+    "extra": 0,
+    "cases": {
+      "base": {
+        "changed": 0,
+        "selected": 2429,
+        "wrong": 0,
+        "removed": 0,
+        "added": 0,
+        "rerouted_nets": 0,
+        "nets": 54,
+        "pins": 88,
+        "states": 16777216,
+        "circuit_states": 16777216
+      },
+      "switch": {
+        "changed": 10,
+        "selected": 2431,
+        "wrong": 0,
+        "removed": 3,
+        "added": 3,
+        "rerouted_nets": 1,
+        "nets": 54,
+        "pins": 88,
+        "states": 16777216,
+        "circuit_states": 16777216
+      },
+      "restore": {
+        "changed": 0,
+        "selected": 2429,
+        "wrong": 0,
+        "removed": 0,
+        "added": 0,
+        "rerouted_nets": 0,
+        "nets": 54,
+        "pins": 88,
+        "states": 16777216,
+        "circuit_states": 16777216
+      }
+    },
+    "faults": [
+      "stale branch",
+      "unrecognized or duplicate selector"
+    ]
+  },
+  "revision": "d1bfd340b15ad125eb5839a5dc7c19a94eb9c9af30af8b0e79e520d569beb5aa",
+  "restored": true,
+  "board": "not_run",
+  "timing": "not_verified"
+}

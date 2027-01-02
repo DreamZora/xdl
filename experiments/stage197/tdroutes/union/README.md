@@ -87,3 +87,26 @@ records=(--edge "$p/edge-prepare-1/private/extra.json"
 ```
 
 [修正后记录](evidence/78637016/report.json)的 `extension` 确认原 3,408 位不变，七稿各加一位，全部 2,429 位接线与 980 位非接线控制均相符。旧的 3,408 位版本仅作漏写反例。
+
+## 接通后能否在同一图中切断一路并自动改走别路？
+
+冻结基线 `53ebb8d91`。只试验后补的 15 个端点，沿用 3,409 位窗口、`d1bfd340` 和相同布点。筛选在 1…7 行列的逻辑区内、最多四跳、不同于原路径的完整替代路径。新中间线不能占用已有网或站点，不允许改端点、借用未验证的长线、改变逻辑或时钟。依次按跳数和物理名称选第一条能完整独立核实的路径；原路径和中间线需独占，以免误断共享分支。通过[同图走线](../network.md)中原校准提取局部出口，并与逐点有向图核对。所有新增候选须在原逻辑区码本中唯一，保留全部原备选。
+
+- 同一编制包内先用原板约束交付，再禁用一个旧选择、恢复；改道之外的站点与各网实际接法必须不变，禁两路末端必须拒绝。不能靠重编制或重绑接收脚选路。
+- 只在原生换路后，用隔离 TD 的普通入口重载同网对应接线，核对端点、完整路径、每个实际位和相对原稿所有主帧变化。删除被放弃的旧路径，旧字段必须确实退回空闲；不能用恢复后总数相同代替逐位核对。每次由独立读回程序按所选码反查到全部 88 脚和出口，再验证实际单元图与逻辑。TD 不参与原生生产。
+- 改道与原来接法同时出现、漏写新增字段、恢复后字节不同都不能通过。若不能在本窗口原路和改道之间切换，保留原因，不改变 88 端点已验证的结果。
+
+### 在许可主机复核同一张图的原路和改道
+
+使用上一节的 `audit`、`records` 与 `p`，指定已获准使用的安装和许可目录。先对同一编制包做原生交付、禁用和恢复；核实确实改走准备的支路并保留全部实际原生输出后，再让 TD 重载这一份用户输入，独立比较。没有许可条件时不运行重载。通过批处理不代表通过 DRC。
+
+```bash
+"${audit[@]}" --out "$p/union-detour-2" detour --prepared "$p/union-prepare-4" "${records[@]}"
+"${audit[@]}" --out "$p/union-reroute-1" reroute --prepared "$p/union-detour-2"
+flock -x "$ARCHIVE/.td-session.lock" taskset -c 3 python3 -B -m experiments.stage197.tdroutes.reencode \
+  --mode encode --td-root "$TD" --license-dir "$LICENSE_DIR" \
+  --inputs "$p/union-detour-2/data" --out "$p/union-switch-td-1"
+"${audit[@]}" --out "$p/union-reroute-check" compare "${records[@]}" \
+  --prepared "$p/union-prepare-4" --baseline "$p/union-native-4" \
+  --production "$p/union-reroute-1" --vendor "$p/union-switch-td-1"
+```

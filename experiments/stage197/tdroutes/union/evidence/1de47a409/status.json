@@ -1,0 +1,6 @@
+{
+  "base": "delivered",
+  "switch": "delivered",
+  "blocked": "E_IMPLEMENT",
+  "restore": "delivered"
+}

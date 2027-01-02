@@ -28,7 +28,6 @@ def worker(args):
     mount(cmd, p/"join-1/model/expanded/device.toml", "prior.toml")
     if args.action != "survey":
         for path, target in ((HERE.parent/"alias/witness.py", "witness.py"),
-                             (HERE.parent/"edge/edge.py", "edge.py"),
                              (HERE.parent/"divider/targeted.py", "targeted.py"),
                              (HERE/"decode.py", "decode.py"),
                              (args.aliases, "aliases.json"), (args.edge, "edge.json")):
@@ -37,6 +36,16 @@ def worker(args):
             mount(cmd, args.turns, "turns.json")
         if args.targeted:
             mount(cmd, args.targeted, "targeted.json")
+    if args.action in ("detour", "compare"):
+        mount(cmd, HERE/"detour.py", "detour.py")
+        mount(cmd, p/"join-plans-2/inputs", "reference")
+        mount(cmd, args.prepared/"data/device.toml", "union.toml")
+        mount(cmd, p/"join-1/model/expanded/base.json", "board.json")
+    if args.action == "compare":
+        for path, target in ((HERE/"check.py", "union_check.py"), (CARRY/"edit.py", "edit.py"),
+                             (args.production, "production"), (args.vendor/"switch", "switched"),
+                             (p/"join-td-1", "vendor"), (args.baseline, "original")):
+            mount(cmd, path, target)
     if args.action == "verify":
         save_report(args.out/"cases.json", json.dumps(CASES)+"\n")
         if args.compare_prior:
@@ -75,13 +84,18 @@ def produce(args):
                  "/xumi", "device", "compile", "/part", "--out", "compiled"], out/"compile.log")
     require(built.returncode == 0, "compiled graph")
     statuses = {}
-    tests = {tag: [3,0,"open" if tag == "open" else "base",0] for tag in ("open","conflict","busy")}
-    for name, (key, init, clock, _) in (tests | CASES).items():
+    if args.action == "reroute":
+        tests = {"blocked"}
+        cases = {tag:[3,0,tag,0] for tag in ("base","switch","blocked","restore")}
+    else:
+        tests = ("open", "conflict", "busy")
+        cases = {tag:[3,0,"open" if tag == "open" else "base",0] for tag in tests} | CASES
+    for name, (key, init, clock, _) in cases.items():
         folder = out/name
         folder.mkdir()
         package = (part/(name+".toml"), "/part/device.toml") if name in ("conflict","busy") else (
             out/"compiled", "/part")
-        board = (part if name == "open" else original)/(clock+".json")
+        board = (part if name in ("open","switch","blocked") else original)/(clock+".json")
         result = run(["--bind", folder, "/work", *tools, "--ro-bind", *package,
                       "--ro-bind", CARRY/"divider.xum", "/divider.xum",
                       "--ro-bind", board, "/pins.json",
@@ -104,20 +118,26 @@ def main():
     cli.add_argument("--out", type=Path, required=True)
     subs = cli.add_subparsers(required=True, dest="action")
     subs.add_parser("survey")
-    for name in ("prepare", "verify"):
+    for name in ("prepare", "verify", "detour", "compare"):
         step = subs.add_parser(name)
         for flag in ("edge", "aliases", "turns", "targeted"):
             step.add_argument("--"+flag, type=Path, required=flag in ("edge", "aliases"))
         if name == "verify":
             step.add_argument("--production", type=Path, required=True)
             step.add_argument("--compare-prior", type=Path, help="first 88-pin native transfers")
+        if name in ("detour","compare"):
+            step.add_argument("--prepared", type=Path, required=True)
+        if name == "compare":
+            for flag in ("production","vendor","baseline"):
+                step.add_argument("--"+flag, type=Path, required=True)
     subs.add_parser("produce").add_argument("--prepared", type=Path, required=True)
+    subs.add_parser("reroute").add_argument("--prepared", type=Path, required=True)
     args = cli.parse_args()
     args.archive = args.archive.resolve(strict=True)
     args.out = args.out.resolve()
     os.umask(0o077)
     args.out.mkdir()
-    if args.action == "produce":
+    if args.action in ("produce","reroute"):
         produce(args)
     else:
         worker(args)
