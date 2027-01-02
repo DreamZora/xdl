@@ -697,6 +697,52 @@ def ranked_edits(exe):
     return results
 
 
+def fixed_cut_edits(exe):
+    fixture = EXPERIMENTS / "stage190/reset/output_shadow"
+    part = EXPERIMENTS / "stage187/logic/scarce/feedback/device.toml"
+    files = inputs(fixture, "divider.xum", part=part, pins="divider.json")
+    steps = [("first", 3), ("edited", 0), ("bad", 4), ("restore", 3)]
+    flags = ["divider.xum", "--pins", "pins.json", "--seed", "1"]
+    result = {}
+    with TemporaryDirectory() as tmp:
+        root = Path(tmp)
+        (root / "data").mkdir()
+        for name, value in files.items():
+            (root / name).write_bytes(value)
+        requests = [json.dumps([*flags, "-P", f"KEY={key}", "--out", out, "--checkpoint"])
+                    for out, key in steps]
+        run = subprocess.run([*isolate(exe, root), "/xumi", "implement", "--session",
+                              "--device-data", "data"], input="\n".join(requests)+"\n", text=True,
+                             capture_output=True, timeout=60)
+        require(run.returncode == 0, run.stderr)
+        for line, (out, key) in zip(run.stdout.splitlines(), steps, strict=True):
+            report = json.loads(line)
+            if out == "bad":
+                require(report["status"] == "failed" and "E_CONSTRAINT" in report["error"]
+                        and not (root / out).exists(), report)
+                result[out] = "E_CONSTRAINT"
+                continue
+            clean, generated = build(exe, files, "-P", f"KEY={key}", "--seed", "1")
+            require(generated["image.bit"] == (1 << key).to_bytes(2, "little"), key)
+            cases = [(out, report, {f: (root/out/f).read_bytes() for f in generated})]
+            if out == "edited":
+                resume = {**files, "prior.json": (root/"first/checkpoint.json").read_bytes()}
+                disk, artifacts = build(exe, resume, "-P", "KEY=0", "--seed", "1", "--resume", "prior.json")
+                cases.append(("resumed", disk, artifacts))
+            for label, receipt, actual in cases:
+                check_bundle(receipt, actual, files["pins.json"])
+                for name in ("circuit.json", "layout.json", "image.bit"):
+                    require(generated[name] == actual[name], (label, name))
+                require(receipt["timing_analysis"] == clean["timing_analysis"], label)
+                work = receipt["incremental"]
+                if label != "first":
+                    require(work["action"] == "reuse" and work["reused_sites"] == 56
+                            and work["rewired_sinks"] == [] and list(work["changed_parameter_bits"].values()) == [2],
+                            work)
+                result[label] = dict(action=work["action"], image=actual["image.bit"].hex())
+    return result
+
+
 def edits(exe):
     files = inputs(DEMO, "examples/demo.xum", pins="examples/pins.json")
     files = changed(files, DEVICE, b"bits = 8", b"bits = 16")
@@ -971,7 +1017,8 @@ def main():
     errors = []
     for check in (fracture, pfb, reset, feedback, truncated, banks, enabled, power_up, asymmetric, noncolliding,
                   interfaces, routing, edits, inspect, placement, frame_axes, comparison, edges, register_controls,
-                  reachable, repair, disabled, adders, scarce, adder_entry, mixed_controls, output_shadow, egress):
+                  reachable, repair, disabled, adders, scarce, adder_entry, mixed_controls, output_shadow, egress,
+                  fixed_cut_edits):
         results = {}
         for name, exe in (("default", args.default), ("static-orc", args.static)):
             print(check.__name__, name, flush=True)

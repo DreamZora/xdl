@@ -100,6 +100,8 @@ Xumi 是一门独立的参数化硬件描述语言。**让工程师能直接读�
 
 改逻辑割保留或固定门匹配时，用[仅有一张可编程表的比较器](experiments/stage187/logic/scarce/README.md)和使能奇偶校验复查实际脚序及不可达的接法。按 `pir` 检查 `fabric_scarce` 与 `fabric_heterogeneous`，不能以固定门替代后能放下为由跳过原可编程接线。
 
+修改[物理增量重绑](docs/stage-193-frames.md)须用 `fabric_incremental` 对照常驻、跨进程检查点与整图重建；同时覆盖匿名固定门、可编程表、具名状态和共享驱动。名称相似和路径同长都不能代替逐脚核对。
+
 改联合放置搜索时，用 `fabric_joint` 检查交错声明的长链、反向开关、并列解顺序和原预算。定向可达性只能排除无支持的站点，不能代替布线、共享配置与最终验证。另用[四位复位组合](docs/stage-194-eg4-novel.md)在获准环境复查。核对原程序接入新数据时，在手动 `pir` 打开 [`frozen_devices`](docs/stage-194-frozen.md)，分开记录程序、输入及验收器修订。
 
 改[整字判等](experiments/stage187/logic/word-match/README.md)或[条件直连](docs/stage-187-guarded.md)时，分开核对输入逐位覆盖、条件证明和物理接线。直连不足时复核 `guarded-access-` 保留的选择门与原始反馈。改[同沿输出副本](docs/stage-190-output-shadow.md)时，核对新增资源、首次复位、原反馈、输出延迟和独占导体；不得放宽任意状态复制。改[输出垫整体计时](docs/stage-189-egress.md)须逐角逐侧核对直连 Q、实际发射模式、缺侧和外部窗口，禁止把未知量填零。改[失败定位](docs/stage-196-witness.md)保留原首错与预算，分清实际声明冲突和全图无解。用 `pir` 复验相应的 `fabric_*`，`physical-kits` 从两套隔离程序读回配置。

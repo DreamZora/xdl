@@ -33,6 +33,10 @@ bash experiments/through197/kits/images.sh gatemate
 - `{ice40,gatemate}/paired.json`：各 30、18 份每套。先用[既有配对入口](../../through183/images.py)核对审计稿的旧回执，再用本次的每份镜像重新解码和回放。首次错配在第 5 拍检出。独立观测与生产图对账分列。
 - 两族各自的 `{default,static-orc}/evidence/`：`native/多级路径` 下有交付和故障摘要，`timing.json` 保留旧包缺弧与未签核项。单项失败看对应步骤的首个异常与已上传材料；缺报告不能按通过处理。
 
+## 匿名固定门与可编程表同时改号
+
+第 29 组 `features/fixed_cut_edits.json` 复查[三脚分频器](../../stage190/reset/output_shadow/README.md)。在同一会话依次选 KEY 为 3、0、4、3。4 必须拒绝且不留交付目录。成功改稿及用首稿检查点另起进程改为 0，均须复用 56 个站点、只改两位表参数；布局、接线、时序和字节必须分别与干净交付相同。
+
 ## 输出垫已经计入发射时间
 
 第 28 组 `features/egress.json` 从[同一导体的寄存器输出](../../../docs/stage-189-egress.md)复查双角 12 项，要求直连镜像为 `0b`。换回开关后不能借用整体测量，删除外部窗口仍报缺项；撤回后编制包必须给出相同的完整结果。
