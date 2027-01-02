@@ -1,0 +1,15 @@
+{
+  "revision": "b8f04b7f200c143107c438f57d84cf327f44d7a753a3f26c6f08b3200cfb8757",
+  "board": "not_run",
+  "timing": "not_verified",
+  "fields": 12707,
+  "extra": 128,
+  "newly_attributed": 4,
+  "remaining": 35,
+  "rejected": [
+    "field mismatch",
+    "field mismatch",
+    "field mismatch"
+  ],
+  "status": "ok"
+}
