@@ -338,3 +338,10 @@ bash experiments/through197/kits/images.sh gatemate
 [PIR 53321516932](https://github.com/DreamZora/xumi/actions/runs/53321516932) 和 [双构建 53321520958](https://github.com/DreamZora/xumi/actions/runs/53321520958) 使用 [`fdd897e96`](evidence/53321520958/revision.txt)。普通与静态 ORC 各自完成 29 组，[固定门和可编程表一起改号](evidence/53321520958/physical/features/fixed_cut_edits.json)时，`KEY=3→0` 的常驻请求和跨进程检查点改参都复用了 56 个站点。镜像从 `08 00` 变为 `01 00`，非法的 4 被拒绝，撤回后复用并还原 `08 00`。逐项对比当次干净交付的单元、布线、时序报告和镜像。
 
 [两套原件](evidence/53321520958/physical.tar.xz)各有 30 份 iCE40 和 18 份 GateMate 无板回放；[普通版](evidence/53321520958/skill-default.log)与[静态 ORC](evidence/53321520958/skill-static-orc.log)的技能复验各八组通过。[EG4 同机复验](../../../docs/stage-194-eg4-edits.md)沿用真实器件上的 57 个站点，单独核对。
+
+## 一个逻辑常量跨两个隔离区
+
+第 30 组 `features/constant_exits.json` 的独立判据（起点 `fe0d811fe`）。用 520 个输出脚和两个同值物理出口，规模超过小图枚举门槛。每个偶数脚只有左源可达，奇数脚只有右源可达，但左右源的几何坐标都靠近另一组负载。每条支路一位使能，第 527 位初始为 1，右源使用时清零。
+
+- 输出全零或全一时须实际使用两个源、520 条支路。每个源各驱动 260 个接收脚；逐脚恢复来源和电平，镜像应为 65 字节 `ff` 和一字节 `00`。任选一个必要入口切断或只给一个源的容量都不能交付。
+- 一处可达全部负载时仍只用一个源，最后一字节为 `80`；不能因存在多处同值出口就复制。恢复隔离图后，重新检查原字节与布线。见[上游反例](../../../docs/studies/pir-regressions.md)中的有向接线、共享驱动和实际配置核验。
