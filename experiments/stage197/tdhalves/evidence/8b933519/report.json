@@ -1,0 +1,76 @@
+{
+  "behavioral": {
+    "6_first": {
+      "logical_rows": 64,
+      "explicit_fields": 5,
+      "func6": 0,
+      "func7": 0,
+      "auxiliary_selectors": 1
+    },
+    "6_swapped": {
+      "logical_rows": 64,
+      "explicit_fields": 5,
+      "func6": 0,
+      "func7": 0,
+      "auxiliary_selectors": 1
+    },
+    "7_first": {
+      "logical_rows": 128,
+      "explicit_fields": 9,
+      "func6": 2,
+      "func7": 0,
+      "auxiliary_selectors": 1
+    },
+    "7_swapped": {
+      "logical_rows": 128,
+      "explicit_fields": 9,
+      "func6": 2,
+      "func7": 0,
+      "auxiliary_selectors": 1
+    }
+  },
+  "projected": {
+    "z2": {
+      "first": 0,
+      "b0": 1,
+      "b31": 1,
+      "b32": 1,
+      "b63": 1,
+      "restore": 0
+    },
+    "z3": {
+      "first": 0,
+      "b0": 1,
+      "b31": 1,
+      "b32": 1,
+      "b63": 1,
+      "restore": 0
+    },
+    "pair": {
+      "first": 0,
+      "b0": 1,
+      "b31": 1,
+      "b32": 1,
+      "b63": 1,
+      "b64": 1,
+      "b127": 1,
+      "restore": 0
+    }
+  },
+  "rejected": [
+    "row mismatch",
+    "row mismatch",
+    "row mismatch",
+    "CRC 1258",
+    "row mismatch",
+    "row mismatch",
+    "row mismatch",
+    "CRC 1258",
+    "row mismatch",
+    "row mismatch",
+    "row mismatch",
+    "CRC 1258"
+  ],
+  "restored": true,
+  "revision": "c029a582f0a8ba0d7c4ff12b25ca41d78895678c301a91621ab1ef458a782856"
+}

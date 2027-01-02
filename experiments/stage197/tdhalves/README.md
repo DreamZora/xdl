@@ -78,3 +78,24 @@ taskset -c 3 python3 -B -m experiments.stage197.tdhalves.five verify \
 下一步固定同一逻辑块 x3y54：六输入分别放 z2、3，低 32 行取组 0，高 32 行取组 1，均从 `fx[0]` 出。七输入明确采用两片 L 加一片 M，在 z0 的 F0 用一张四输入表实现 2:1 选择，第四脚闲置，两半行重复；绝不当作 FUNC7。这组的高低位置按实际 Xumi 生成的接线事先冻结，检查全部 128 行，必须与相同位置、相同极性的 TD 自有例化镜像的表位变化一致。高低两路可交换位置，但不能改变选择器和内容的对应。若一次合成没有得到应有的组合边界，另列该局限。每个宽度沿用上述逐次变更，三组分别核对 6、6、8 份。
 
 `594ddb36` 已生成 20 份原生宽表交付。七输入实际为前六输入共享、组 z2 在低半，z3 在高半，单路 M 分别接 g、低半结果、高半结果，第四输入未使用。观察到末级真值 `E4E4`，与手算 `g ? 高半 : 低半` 在两个未用地址值上均一致。TD 确认组将按这个固定次序例化。前四份普通 RTL 的真实映射另查逐个实际输入、末级选择及位表，不能用这一份位置说明它们也用了相同的布局。
+
+### 复查宽表
+
+沿用[四输入环境](#在原隔离环境复跑)和[五输入使用的 ORIGIN](#用既有字段复核五输入组合)。以下按原次序采集独立行为对照、生成原生结果、采集物理对照，再复查。
+
+```bash
+wide() {
+    taskset -c 3 python3 -B -m experiments.stage197.tdhalves.wide \
+        --td-root "$TD_ROOT" --license-dir "$TD_LICENSE_DIR" --group "$1" --out "$PRIVATE/$1"
+}
+wide behavior
+taskset -c 3 python3 -B -m experiments.stage197.tdhalves.wide_project \
+    --kit "$KIT" --prepared "$PRIVATE/prepared" --predictions "$PREDICTIONS" --out "$PRIVATE/wide"
+wide physical
+taskset -c 3 python3 -B -m experiments.stage197.tdhalves.wide_check \
+    --prepared "$PRIVATE/prepared" --predictions "$PREDICTIONS" --training "$TRAINING" \
+    --origin "$ORIGIN" --behavior "$PRIVATE/behavior" --physical "$PRIVATE/physical" \
+    --native "$PRIVATE/wide/native" --out "$PRIVATE/wide-check"
+```
+
+[逐稿判据](evidence/8b933519/report.json)以同组 first 为基准。宽表字段之外不得有任何其他负载变化。所有物理位置只在受控环境读写。
