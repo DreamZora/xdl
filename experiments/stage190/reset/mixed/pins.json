@@ -1,0 +1,5 @@
+{
+  "part": "mixed",
+  "package": "six",
+  "pins": {"clk": "C", "rst": "R", "en": "E", "d": "D", "p": "P", "q": "Q"}
+}
