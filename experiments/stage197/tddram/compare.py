@@ -42,7 +42,7 @@ def capture(exe, dest, output, words):
     # Generate stimulus and expected values from the independently recovered TD rows.
     # Only initial input words, an Xumi design and the bare stimulus enter the producer.
     steps = [(0, i, 0, 0) for i in range(16)]
-    trace = [(0, 0, 0, 0), *steps, (1, 3, 3, 5), (1, 11, 11, 9),
+    trace = [(1, 0, 0, 6), (0, 0, 0, 0), *steps, (1, 3, 3, 5), (1, 11, 11, 9),
              (0, 11, 0, 0), (0, 11, 0, 0), *steps]
     events = []
     for we, rd, wa, di in trace:
@@ -50,17 +50,23 @@ def capture(exe, dest, output, words):
     save_report(output/"events.jsonl", "".join(json.dumps(x)+"\n" for x in events))
     changed = words.copy()
     changed[3], changed[11] = 5, 9
-    wanted = [None, *words, words[15], words[15], words[15], 9, *changed]
+    wanted = [None, None, *words, words[15], words[15], words[15], 9, *changed]
     waveform = [v for before, after in zip([None]+wanted[:-1],wanted,strict=True) for v in (before,after)]
     design = (HERE/"sample.xum").read_text()
     save_report(output/"bad.xum", design.replace("!(we | previous)", "!we"))
+    save_report(output/"unknown.jsonl", "".join(json.dumps(x)+"\n" for x in events[2:4]))
     original = HERE/"sample.xum"
-    for tag, path in (("base",original), ("unguarded",output/"bad.xum"), ("restore",original)):
+    for tag, path in (("unknown",original), ("base",original), ("unguarded",output/"bad.xum"), ("restore",original)):
+        stimulus = "unknown.jsonl" if tag == "unknown" else "events.jsonl"
         args = ["--ro-bind",exe,"/xumi",*libs([exe]),"--ro-bind",path,"/probe.xum",
                 "--ro-bind",dest/"native/first/data.hex","/initial.hex",
-                "--ro-bind",output/"events.jsonl","/events.jsonl","--chdir","/tmp",
+                "--ro-bind",output/stimulus,"/events.jsonl","--chdir","/tmp",
                 "/xumi","/probe.xum","--image","DATA=/initial.hex","--events","/events.jsonl"]
         proc = run(args,output/(tag+".log"))
+        if tag == "unknown":
+            if proc.returncode != 1 or "E_UNINITIALIZED" not in proc.stderr or "unknown read enable" not in proc.stderr:
+                raise ValueError("initial unknown not rejected")
+            continue
         if proc.returncode:
             raise ValueError("capture simulation "+tag)
         rows = [json.loads(line) for line in proc.stdout.splitlines()]
@@ -68,14 +74,14 @@ def capture(exe, dest, output, words):
         actual = [row["after"]["q"] for row in rows]
         if summary["events"] != len(events) or len(actual) != len(events):
             raise ValueError("incomplete capture")
-        mismatch = [i for i in range(3, len(events)) if actual[i] != waveform[i]]
+        mismatch = [i for i in range(5, len(events)) if actual[i] != waveform[i]]
         if tag == "unguarded":
-            if not mismatch or mismatch[0] != 39 or actual[39] != 9:
+            if not mismatch or mismatch[0] != 41 or actual[41] != 9:
                 raise ValueError("missing first-cycle guard: "+str(mismatch[:5]))
         elif mismatch:
             raise ValueError(f"capture mismatch {tag}: {mismatch[:5]}")
-    return dict(levels=len(events), first_checked=3, discrepancies=0, unguarded_first_error=39,
-                held=words[15], updated=9, restored=True)
+    return dict(levels=len(events), first_checked=5, discrepancies=0, unguarded_first_error=41,
+                held=words[15], updated=9, initial_unknown_rejected=True, restored=True)
 
 
 def main():
