@@ -9,6 +9,7 @@ from ....stage133bind.sandbox import libs
 from ...td.reports import require
 from ...tdclock.mesh import inspector
 from ...tdpins.compare import run
+from ...tdroutes.divider.__main__ import mounts
 from ..joint import CASES, REVISION, mount
 from .variants import variants
 
@@ -20,7 +21,7 @@ def prepare(args):
     folder.mkdir()
     cmd = inspector()
     mount(cmd, HERE/"prepare.py", "prepare.py")
-    mount(cmd, HERE.parents[1]/"tdpads/selection.py", "selection.py")
+    mount(cmd, HERE.parents[1]/"tdpads/selection.py", "literal.py")
     mount(cmd, args.original/"device.toml", "data/device.toml")
     for board in ("base", "all", "restore", "open"):
         mount(cmd, args.original/(board+".json"), "data/"+board+".json")
@@ -71,12 +72,34 @@ def produce(args):
         require(all(statuses[k] == "E_IMPLEMENT" for k in faults), name+" faults")
 
 
+def compare(args):
+    for folder in (args.production, args.variants, args.prior.parent):
+        require((folder/"revision.txt").read_text().strip() == REVISION, "source revision")
+    args.passes = True
+    cmd = mounts(args)
+    save_report(args.out/"cases.json", json.dumps(CASES)+"\n")
+    for path, file in ((HERE/"compare.py", "compare.py"), (HERE/"prepare.py", "prepare.py"),
+                       (HERE.parent/"joined.py", "joined.py"), (HERE.parent/"edit.py", "edit.py"),
+                       (HERE.parents[1]/"tdpads/selection.py", "literal.py"),
+                       (HERE.parents[1]/"tdroutes/divider/read.py", "routes.py"),
+                       (args.archive/"tdpads/training/model/fields.json", "pad-fields.json"),
+                       (args.selectors/"device.toml", "sources.toml"), (args.out/"cases.json", "cases.json"),
+                       (args.prior, "prior"), (args.production, "production"), (args.variants, "variants"),
+                       (args.vendor, "vendor"), (args.reference, "reference")):
+        mount(cmd, path, file)
+    result = run([*cmd, "/usr/bin/python3", "-SB", "/compare.py"], args.out/"compare.log")
+    save_report(args.out/"report.json", result.stdout)
+    require(result.returncode == 0, "comparison")
+
+
 def main():
     cli = ArgumentParser(description=__doc__)
     cli.add_argument("--out", type=Path, required=True)
     steps = cli.add_subparsers(required=True)
     for action, fields in ((prepare, ("original",)), (produce, ("kit","prepared","compiled","original")),
-                           (variants, ("kit","prepared","production"))):
+                           (variants, ("kit","prepared","production")),
+                           (compare, ("archive","prior","production","variants","extended","selectors",
+                                      "vendor","reference"))):
         sub = steps.add_parser(action.__name__)
         sub.set_defaults(action=action)
         for name in fields:

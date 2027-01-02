@@ -4,7 +4,7 @@ from pathlib import Path
 import tomllib
 
 from frames import check
-from selection import declaration
+from literal import declaration
 
 PINS = {"clk":"34", "key_n":"50", "led":"23"}
 Q = {f"q[{i}]": f"q{i}" for i in range(23)}

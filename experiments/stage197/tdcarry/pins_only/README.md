@@ -41,3 +41,17 @@ original="$P/join-1/model/expanded"
 "${probe[@]}" --out "$P/pinless-short" variants --kit "$KIT" \
     --prepared "$P/pinless-prepared" --production "$P/pinless-produced"
 ```
+
+## 按实际字节与接线复查
+
+沿用同一 A 目录。复跑应有[此前的普通信号校准](../../tdroutes/divider/README.md)、[取数](../selector.md)和[联合对照](../joint.md)原件。只在独立核对进程挂入原交付与 TD 用户传输。
+
+```bash
+"${probe[@]}" --out "$P/pinless-checked" compare --archive "$A" \
+    --prior "$P/join-prod-1/expanded" --production "$P/pinless-produced" \
+    --variants "$P/pinless-short" --extended "$P/routing-verify-1" \
+    --selectors "$P/select-cal-3/model/divider" --vendor "$P/join-td-1" \
+    --reference "$P/join-plans-2/inputs"
+```
+
+`report.json` 的 original 表示仍有 102 个可选位置的包，three 表示只剩 79 个位置的包。两组都只能绑定三个端口。先从镜像读取实际接线与表内容、按原物理报告复算反馈，再用单元图和布局核实每一条网的身份。独立对照保留 73/88 个普通数据接收端的真实路由边界，未验证的接线不计入分母外的增量。
