@@ -81,7 +81,9 @@ def main(report):
         packets = {8:("exits","MI"), 9:("expanded",), 10:("ordinary",), 11:()}[number]
         parts = [read(n) for n in packets]
         peripheral = perimeter(old, current, rows, report) if number == 10 else None
-urrentBefore/!b
+        if number == 11:
+            peripheral = pad_clock(old,rows,report)
+        changed = increment(old,current,parts,peripheral)
         declared = settings(current)
         previous = settings(old)
         check(previous.items()<=declared.items(),"previous write lost")
