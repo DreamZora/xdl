@@ -1,0 +1,3 @@
+module increment(in a: uint[5], out q: uint[6]) {
+    drive q = a +& 1
+}

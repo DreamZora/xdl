@@ -1,0 +1,48 @@
+# Two physical segments. The second carry needs a separate path to Q5.
+schema = 2
+part = "two_plus_three"
+package = "p16"
+revision = "segments-1"
+requires = ["adder", "routing"]
+bits = 8
+recipe = {order="lsb", crc="ccitt_false", frames=[{source=[0,1]}]}
+wires = ["x0","x1","x2","x3","x4","y0","y1","y2","y3","y4","s0","s1","s2","s3","s4","s5","start","resume","end"]
+resources = ["A0","A1","A2","A3","A4","B0","B1","B2","B3","B4","Q0","Q1","Q2","Q3","Q4","Q5","bottom","top"]
+
+sites = [
+    {name="A0",mode="get",x=0,y=0,pad="A0",resources=["A0"],pins={p="x0"}},
+    {name="A1",mode="get",x=0,y=1,pad="A1",resources=["A1"],pins={p="x1"}},
+    {name="A2",mode="get",x=0,y=2,pad="A2",resources=["A2"],pins={p="x2"}},
+    {name="A3",mode="get",x=0,y=3,pad="A3",resources=["A3"],pins={p="x3"}},
+    {name="A4",mode="get",x=0,y=4,pad="A4",resources=["A4"],pins={p="x4"}},
+    {name="B0",mode="get",x=1,y=0,pad="B0",resources=["B0"],pins={p="y0"}},
+    {name="B1",mode="get",x=1,y=1,pad="B1",resources=["B1"],pins={p="y1"}},
+    {name="B2",mode="get",x=1,y=2,pad="B2",resources=["B2"],pins={p="y2"}},
+    {name="B3",mode="get",x=1,y=3,pad="B3",resources=["B3"],pins={p="y3"}},
+    {name="B4",mode="get",x=1,y=4,pad="B4",resources=["B4"],pins={p="y4"}},
+    {name="Q0",mode="put",x=3,y=0,pad="Q0",resources=["Q0"],pins={p="s0"}},
+    {name="Q1",mode="put",x=3,y=1,pad="Q1",resources=["Q1"],pins={p="s1"}},
+    {name="Q2",mode="put",x=3,y=2,pad="Q2",resources=["Q2"],pins={p="s2"}},
+    {name="Q3",mode="put",x=3,y=3,pad="Q3",resources=["Q3"],pins={p="s3"}},
+    {name="Q4",mode="put",x=3,y=4,pad="Q4",resources=["Q4"],pins={p="s4"}},
+    {name="Q5",mode="put",x=3,y=5,pad="Q5",resources=["Q5"],pins={p="s5"}},
+    {name="start_pair", mode="pair", x=2, y=0, resources=["bottom"], pins={p="x0",r="x1",v="y0",t="y1",g="s0",f="s1",k="start"}, writes=[{bit=0,value=true},{bit=2,value=true},{bit=3,value=false}]},
+    {name="start_plus", mode="plus", x=2, y=0, resources=["bottom"], pins={p="x0",r="x1",g="s0",f="s1",k="start"}, writes=[{bit=0,value=true},{bit=2,value=false},{bit=3,value=true}]},
+    {name="pair_exit", mode="upper", x=2, y=1, resources=["top"], pins={j="resume",r="x2",p="x3",u="x4",t="y2",v="y3",w="y4",f="s2",g="s3",h="s4",k="end"}, writes=[{bit=1,value=true},{bit=2,value=true},{bit=4,value=true}]},
+    {name="pair_wrap", mode="short", x=2, y=1, resources=["top"], pins={j="resume",r="x2",p="x3",u="x4",t="y2",v="y3",w="y4",f="s2",g="s3",h="s4"}, writes=[{bit=1,value=true},{bit=2,value=true},{bit=4,value=false}]},
+    {name="plus_exit", mode="extend", x=2, y=1, resources=["top"], pins={j="resume",r="x2",p="x3",u="x4",f="s2",g="s3",h="s4",k="end"}, writes=[{bit=1,value=true},{bit=2,value=false},{bit=4,value=true}]},
+]
+
+switches = [
+    {name="link",from="start",to="resume",writes=[{bit=5,value=true}]},
+    {name="exit",from="end",to="s5",writes=[{bit=6,value=true}]},
+]
+
+[modes]
+get = {role="input",output="p"}
+put = {role="output",input="p"}
+pair = {role="adder",a=["p","r"],b=["v","t"],sum=["g","f"],initial=false,carry_out="k"}
+plus = {role="adder",a=["p","r"],sum=["g","f"],initial=true,carry_out="k"}
+upper = {role="adder",a=["r","p","u"],b=["t","v","w"],sum=["f","g","h"],carry_in="j",carry_out="k"}
+short = {role="adder",a=["r","p","u"],b=["t","v","w"],sum=["f","g","h"],carry_in="j"}
+extend = {role="adder",a=["r","p","u"],sum=["f","g","h"],carry_in="j",carry_out="k"}
