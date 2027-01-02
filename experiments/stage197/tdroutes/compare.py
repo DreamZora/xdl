@@ -11,6 +11,7 @@ from ..tdpins.compare import run
 
 
 REVISION = "62cb52613fc84d1c982c0ba747d90a870b5a98f597ff70dfa7a21a2a6c551c56"
+BRIDGE_REVISION = "0869eb992fad9058527177e658b1eac0dd8c2dc046570b4d77310143750e3c96"
 
 
 def implementations(args, reader, src):
@@ -52,6 +53,31 @@ def produce(kit, src, native, jobs, data):
         elif name == "cut" or json.loads(result.stdout)["implementation"] != "native":
             raise ValueError("invalid delivery: "+name)
 
+
+def bridge(args, src, reader):
+    out = args.out.resolve()
+    data, native = out / "data", out / "runs"
+    data.mkdir()
+    native.mkdir()
+    common = [*reader, "--ro-bind", src/"tdroutes/bridge.py", "/bridge.py"]
+    script = ["/usr/bin/python3", "-SB", "/bridge.py"]
+    setup = run([*common, "--ro-bind", src/"tddata/window.toml", "/window.toml",
+                 "--bind", data, "/out", *script], out/"prepare.log")
+    if setup.returncode:
+        raise ValueError("bridge preparation failed")
+    jobs, targets = [], {}
+    for site in json.loads(setup.stdout):
+        for case in ("base", "edit", "busy", "write", "wrong", "restore"):
+            name = site+"-"+case
+            targets[name] = data/site/(case if case in ("busy", "write", "wrong") else "normal")
+            jobs.append((name, "2345", str(0xf69d if case == "edit" else 0x0962)))
+    produce(args.bridge_kit, src, native, jobs, targets.__getitem__)
+    result = run([*common, "--ro-bind", native, "/runs", *script], out/"audit.log")
+    if result.returncode:
+        raise ValueError("native bridge audit failed")
+    save_report(out/"report.json", result.stdout)
+
+
 def branches(args, reader, src):
     out = args.out.resolve()
     reader.extend(["--ro-bind", src/"tdroutes/branches.py", "/branches.py",
@@ -91,9 +117,13 @@ def main():
     cli.add_argument("--branches", type=Path)
     cli.add_argument("--relocate", nargs=4, type=Path, metavar=("ADJACENT", "FAR", "BOUNDARY", "MOVES"))
     cli.add_argument("--feedthroughs", type=Path)
+    cli.add_argument("--bridge-kit", type=Path)
     args = cli.parse_args()
     if args.feedthroughs and not args.relocate:
         cli.error("supply --relocate with --feedthroughs")
+    if args.bridge_kit and (not args.feedthroughs or
+                            (args.bridge_kit / "revision.txt").read_text().strip() != BRIDGE_REVISION):
+        cli.error("supply --feedthroughs and the pinned kit for bridge replay")
     if bool(args.held) != bool(args.edit):
         cli.error("supply both --held and --edit or neither")
     if args.kit and (not args.held or (args.kit / "revision.txt").read_text().strip() != REVISION):
@@ -147,6 +177,8 @@ def main():
                            "--ro-bind", src/"tdroutes/feedthrough.py", script,
                            "--ro-bind", src/"tddata/predict.py", "/predict.py",
                            "--ro-bind", src/"tddata/workloads.py", "/workloads.py"])
+        if args.bridge_kit:
+            return bridge(args, src, reader)
         result = run([*reader, "/usr/bin/python3", "-SB", script], args.out / "audit.log")
         if result.returncode:
             raise ValueError("relocation audit failed")
