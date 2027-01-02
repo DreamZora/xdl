@@ -1,0 +1,665 @@
+{
+  "revision": "837ee25a0aa0d001a3290acb8fe4d4ed4278b7c7b1f8ca2ccf96de05ab66d958",
+  "inputs": [
+    "https://raw.githubusercontent.com/Ravenslofty/mistral/665cb3c249458018d34f9edac6fdccd43fe797c4/libmistral/cvd-sx120f.cc",
+    "https://raw.githubusercontent.com/Ravenslofty/mistral/665cb3c249458018d34f9edac6fdccd43fe797c4/libmistral/cv-files.cc",
+    "https://raw.githubusercontent.com/Ravenslofty/mistral/665cb3c249458018d34f9edac6fdccd43fe797c4/libmistral/cvd-sx120f.cc",
+    "https://raw.githubusercontent.com/Ravenslofty/mistral/665cb3c249458018d34f9edac6fdccd43fe797c4/data/sx120f-pram.txt",
+    "https://raw.githubusercontent.com/Ravenslofty/mistral/665cb3c249458018d34f9edac6fdccd43fe797c4/data/sx120f-pkg.txt",
+    "https://raw.githubusercontent.com/Ravenslofty/mistral/665cb3c249458018d34f9edac6fdccd43fe797c4/data/sx120f-p2p.txt",
+    "https://raw.githubusercontent.com/Ravenslofty/mistral/665cb3c249458018d34f9edac6fdccd43fe797c4/data/sx120f-cmux.txt",
+    "https://raw.githubusercontent.com/Ravenslofty/mistral/665cb3c249458018d34f9edac6fdccd43fe797c4/data/sx120f-p2r.txt",
+    "https://raw.githubusercontent.com/Ravenslofty/mistral/665cb3c249458018d34f9edac6fdccd43fe797c4/docs/gendoc/cmuxcr-dp2r.rst",
+    "https://raw.githubusercontent.com/Ravenslofty/mistral/665cb3c249458018d34f9edac6fdccd43fe797c4/docs/gendoc/cmuxcr-links.rst",
+    "https://raw.githubusercontent.com/Ravenslofty/mistral/665cb3c249458018d34f9edac6fdccd43fe797c4/data/cmuxc-mux.txt"
+  ],
+  "rejections": [
+    {
+      "field": "header 42",
+      "actual": "2bc50100",
+      "expected": "2ac50100"
+    },
+    {
+      "field": "gap 42",
+      "actual": "0100",
+      "expected": "0000"
+    },
+    {
+      "field": "CRC16 42",
+      "actual": "6584",
+      "expected": "6484"
+    },
+    {
+      "field": "length",
+      "actual": 7004652,
+      "expected": 7005568
+    },
+    {
+      "field": "source 2",
+      "actual": 1,
+      "expected": 0
+    },
+    {
+      "field": "main 2",
+      "actual": 9,
+      "expected": 8
+    },
+    {
+      "field": "enable 2",
+      "actual": 2,
+      "expected": 3
+    },
+    {
+      "field": "power 2",
+      "actual": 1,
+      "expected": 0
+    },
+    {
+      "field": "left_tick origin",
+      "actual": "RCLK.000.018.0021",
+      "expected": "RCLK.000.018.0018"
+    }
+  ],
+  "status": "pass",
+  "simulation": {
+    "false": {
+      "checked": 64,
+      "engine": "interpreter",
+      "samples": 64,
+      "status": "ok"
+    },
+    "true": {
+      "checked": 64,
+      "engine": "interpreter",
+      "samples": 64,
+      "status": "ok"
+    }
+  },
+  "compile": {
+    "bits": 53851552,
+    "data_sha256": {
+      "device.pir.json": "ba6f57d336f5b342dc3397841474ac891a75fe4ada04acd629f383837da32784",
+      "device.toml": "89cf08649b8baec69125fcfda3b08fc60a39c7f02f4ee883463901b8c39df40e"
+    },
+    "fabric_sha256": "89cf08649b8baec69125fcfda3b08fc60a39c7f02f4ee883463901b8c39df40e",
+    "package": "internal-no-pads",
+    "part": "5CSEBA6U23I7-observation",
+    "revision": "mistral-665cb3c2-periphery-1",
+    "schema": 2,
+    "sites": 51,
+    "status": "ok",
+    "switches": 35,
+    "wires": 61
+  },
+  "planes": [
+    5806,
+    7434,
+    9669,
+    8169,
+    4862,
+    2772,
+    7162,
+    9607,
+    3438,
+    7484,
+    5751,
+    1984,
+    9500,
+    6800,
+    9136
+  ],
+  "pages": 43,
+  "stride": 916,
+  "bytes": 7005568,
+  "phase": "unknown_at_clkout",
+  "timing": "not_verified",
+  "rbf": "not_run",
+  "board": "not_run",
+  "deliveries": [
+    {
+      "name": "base",
+      "sources": {
+        "RCLK.000.018.0018": "V11",
+        "RCLK.000.018.0021": "Y13"
+      },
+      "tclk_origins": [
+        "V11",
+        "Y13",
+        "Y13"
+      ],
+      "selectors": "8208c200202020800a12140006000008200000",
+      "paths": {
+        "left_tick": [
+          "RCLK.000.018.0018",
+          "SCLK.015.000.0000",
+          "SCLKB1.015.018.0000",
+          "SCLKB2.015.018.0002",
+          "HCLK.000.018.0000",
+          "HCLKB.000.018.0000",
+          "XCLKB1.013.018.0000",
+          "XCLKB2A.013.018.0000",
+          "TCLK.013.018.0000"
+        ],
+        "right_tick": [
+          "RCLK.000.018.0021",
+          "SCLK.015.000.0001",
+          "SCLKB1.015.018.0006",
+          "SCLKB2.015.018.0008",
+          "HCLK.016.018.0000",
+          "HCLKB.016.018.0000",
+          "XCLKB1.016.018.0000",
+          "XCLKB2A.016.018.0000",
+          "TCLK.016.018.0000"
+        ],
+        "peer_tick": [
+          "RCLK.000.018.0021",
+          "SCLK.015.000.0001",
+          "SCLKB1.015.018.0006",
+          "SCLKB2.015.018.0008",
+          "HCLK.016.018.0000",
+          "HCLKB.016.018.0000",
+          "XCLKB1.017.018.0000",
+          "XCLKB2A.017.018.0000",
+          "TCLK.017.018.0000"
+        ],
+        "east_rx": [
+          "GIN.013.018.0000",
+          "H3.014.018.0000",
+          "TD.017.018.0033",
+          "GOUT.017.018.0003"
+        ],
+        "west_rx": [
+          "GIN.016.018.0000",
+          "H3.014.018.0017",
+          "TD.013.018.0007",
+          "GOUT.013.018.0002"
+        ],
+        "sel2": [
+          "GPIO.032.000.0:COMBOUT",
+          "CMUXCR.005.000:SELECT.2"
+        ],
+        "sel5": [
+          "GPIO.056.000.0:COMBOUT",
+          "CMUXCR.005.000:SELECT.5"
+        ]
+      },
+      "reference": "base-crossing",
+      "page42_crc": "6484"
+    },
+    {
+      "name": "swap",
+      "sources": {
+        "RCLK.000.018.0018": "Y13",
+        "RCLK.000.018.0021": "V11"
+      },
+      "tclk_origins": [
+        "Y13",
+        "V11",
+        "V11"
+      ],
+      "selectors": "8208c200202020800a12140006000008200000",
+      "paths": {
+        "left_tick": [
+          "RCLK.000.018.0018",
+          "SCLK.015.000.0000",
+          "SCLKB1.015.018.0000",
+          "SCLKB2.015.018.0002",
+          "HCLK.000.018.0000",
+          "HCLKB.000.018.0000",
+          "XCLKB1.013.018.0000",
+          "XCLKB2A.013.018.0000",
+          "TCLK.013.018.0000"
+        ],
+        "right_tick": [
+          "RCLK.000.018.0021",
+          "SCLK.015.000.0001",
+          "SCLKB1.015.018.0006",
+          "SCLKB2.015.018.0008",
+          "HCLK.016.018.0000",
+          "HCLKB.016.018.0000",
+          "XCLKB1.016.018.0000",
+          "XCLKB2A.016.018.0000",
+          "TCLK.016.018.0000"
+        ],
+        "peer_tick": [
+          "RCLK.000.018.0021",
+          "SCLK.015.000.0001",
+          "SCLKB1.015.018.0006",
+          "SCLKB2.015.018.0008",
+          "HCLK.016.018.0000",
+          "HCLKB.016.018.0000",
+          "XCLKB1.017.018.0000",
+          "XCLKB2A.017.018.0000",
+          "TCLK.017.018.0000"
+        ],
+        "east_rx": [
+          "GIN.013.018.0000",
+          "H3.014.018.0000",
+          "TD.017.018.0033",
+          "GOUT.017.018.0003"
+        ],
+        "west_rx": [
+          "GIN.016.018.0000",
+          "H3.014.018.0017",
+          "TD.013.018.0007",
+          "GOUT.013.018.0002"
+        ],
+        "sel2": [
+          "GPIO.056.000.0:COMBOUT",
+          "CMUXCR.005.000:SELECT.2"
+        ],
+        "sel5": [
+          "GPIO.032.000.0:COMBOUT",
+          "CMUXCR.005.000:SELECT.5"
+        ]
+      },
+      "reference": "base-crossing",
+      "page42_crc": "4120",
+      "changes": [
+        38788,
+        38932
+      ]
+    },
+    {
+      "name": "shared-v11",
+      "sources": {
+        "RCLK.000.018.0018": "V11",
+        "RCLK.000.018.0021": "V11"
+      },
+      "tclk_origins": [
+        "V11",
+        "V11",
+        "V11"
+      ],
+      "selectors": "8208c200202020800a12140006000008200000",
+      "paths": {
+        "left_tick": [
+          "RCLK.000.018.0018",
+          "SCLK.015.000.0000",
+          "SCLKB1.015.018.0000",
+          "SCLKB2.015.018.0002",
+          "HCLK.000.018.0000",
+          "HCLKB.000.018.0000",
+          "XCLKB1.013.018.0000",
+          "XCLKB2A.013.018.0000",
+          "TCLK.013.018.0000"
+        ],
+        "right_tick": [
+          "RCLK.000.018.0021",
+          "SCLK.015.000.0001",
+          "SCLKB1.015.018.0006",
+          "SCLKB2.015.018.0008",
+          "HCLK.016.018.0000",
+          "HCLKB.016.018.0000",
+          "XCLKB1.016.018.0000",
+          "XCLKB2A.016.018.0000",
+          "TCLK.016.018.0000"
+        ],
+        "peer_tick": [
+          "RCLK.000.018.0021",
+          "SCLK.015.000.0001",
+          "SCLKB1.015.018.0006",
+          "SCLKB2.015.018.0008",
+          "HCLK.016.018.0000",
+          "HCLKB.016.018.0000",
+          "XCLKB1.017.018.0000",
+          "XCLKB2A.017.018.0000",
+          "TCLK.017.018.0000"
+        ],
+        "east_rx": [
+          "GIN.013.018.0000",
+          "H3.014.018.0000",
+          "TD.017.018.0033",
+          "GOUT.017.018.0003"
+        ],
+        "west_rx": [
+          "GIN.016.018.0000",
+          "H3.014.018.0017",
+          "TD.013.018.0007",
+          "GOUT.013.018.0002"
+        ],
+        "sel2": [
+          "GPIO.032.000.0:COMBOUT",
+          "CMUXCR.005.000:SELECT.2"
+        ],
+        "sel5": [
+          "GPIO.032.000.0:COMBOUT",
+          "CMUXCR.005.000:SELECT.5"
+        ]
+      },
+      "reference": "base-crossing",
+      "page42_crc": "f74c",
+      "changes": [
+        38788
+      ],
+      "inspected": {
+        "53847936": 0,
+        "53846784": 0
+      }
+    },
+    {
+      "name": "shared-y13",
+      "sources": {
+        "RCLK.000.018.0018": "Y13",
+        "RCLK.000.018.0021": "Y13"
+      },
+      "tclk_origins": [
+        "Y13",
+        "Y13",
+        "Y13"
+      ],
+      "selectors": "8208c200202020800a12140006000008200000",
+      "paths": {
+        "left_tick": [
+          "RCLK.000.018.0018",
+          "SCLK.015.000.0000",
+          "SCLKB1.015.018.0000",
+          "SCLKB2.015.018.0002",
+          "HCLK.000.018.0000",
+          "HCLKB.000.018.0000",
+          "XCLKB1.013.018.0000",
+          "XCLKB2A.013.018.0000",
+          "TCLK.013.018.0000"
+        ],
+        "right_tick": [
+          "RCLK.000.018.0021",
+          "SCLK.015.000.0001",
+          "SCLKB1.015.018.0006",
+          "SCLKB2.015.018.0008",
+          "HCLK.016.018.0000",
+          "HCLKB.016.018.0000",
+          "XCLKB1.016.018.0000",
+          "XCLKB2A.016.018.0000",
+          "TCLK.016.018.0000"
+        ],
+        "peer_tick": [
+          "RCLK.000.018.0021",
+          "SCLK.015.000.0001",
+          "SCLKB1.015.018.0006",
+          "SCLKB2.015.018.0008",
+          "HCLK.016.018.0000",
+          "HCLKB.016.018.0000",
+          "XCLKB1.017.018.0000",
+          "XCLKB2A.017.018.0000",
+          "TCLK.017.018.0000"
+        ],
+        "east_rx": [
+          "GIN.013.018.0000",
+          "H3.014.018.0000",
+          "TD.017.018.0033",
+          "GOUT.017.018.0003"
+        ],
+        "west_rx": [
+          "GIN.016.018.0000",
+          "H3.014.018.0017",
+          "TD.013.018.0007",
+          "GOUT.013.018.0002"
+        ],
+        "sel2": [
+          "GPIO.056.000.0:COMBOUT",
+          "CMUXCR.005.000:SELECT.2"
+        ],
+        "sel5": [
+          "GPIO.056.000.0:COMBOUT",
+          "CMUXCR.005.000:SELECT.5"
+        ]
+      },
+      "reference": "base-crossing",
+      "page42_crc": "d2e8",
+      "changes": [
+        38932
+      ]
+    },
+    {
+      "name": "horizontal",
+      "sources": {
+        "RCLK.000.018.0018": "V11",
+        "RCLK.000.018.0021": "Y13"
+      },
+      "tclk_origins": [
+        "Y13",
+        "V11",
+        "V11"
+      ],
+      "selectors": "82184010202020800a12140006000008200000",
+      "paths": {
+        "left_tick": [
+          "RCLK.000.018.0021",
+          "SCLK.015.000.0001",
+          "SCLKB1.015.018.0006",
+          "SCLKB2.015.018.0008",
+          "HCLK.000.018.0000",
+          "HCLKB.000.018.0000",
+          "XCLKB1.013.018.0000",
+          "XCLKB2A.013.018.0000",
+          "TCLK.013.018.0000"
+        ],
+        "right_tick": [
+          "RCLK.000.018.0018",
+          "SCLK.015.000.0000",
+          "SCLKB1.015.018.0000",
+          "SCLKB2.015.018.0002",
+          "HCLK.016.018.0000",
+          "HCLKB.016.018.0000",
+          "XCLKB1.016.018.0000",
+          "XCLKB2A.016.018.0000",
+          "TCLK.016.018.0000"
+        ],
+        "peer_tick": [
+          "RCLK.000.018.0018",
+          "SCLK.015.000.0000",
+          "SCLKB1.015.018.0000",
+          "SCLKB2.015.018.0002",
+          "HCLK.016.018.0000",
+          "HCLKB.016.018.0000",
+          "XCLKB1.017.018.0000",
+          "XCLKB2A.017.018.0000",
+          "TCLK.017.018.0000"
+        ],
+        "east_rx": [
+          "GIN.013.018.0000",
+          "H3.014.018.0000",
+          "TD.017.018.0033",
+          "GOUT.017.018.0003"
+        ],
+        "west_rx": [
+          "GIN.016.018.0000",
+          "H3.014.018.0017",
+          "TD.013.018.0007",
+          "GOUT.013.018.0002"
+        ],
+        "sel2": [
+          "GPIO.032.000.0:COMBOUT",
+          "CMUXCR.005.000:SELECT.2"
+        ],
+        "sel5": [
+          "GPIO.056.000.0:COMBOUT",
+          "CMUXCR.005.000:SELECT.5"
+        ]
+      },
+      "reference": "swap-crossing",
+      "page42_crc": "6484"
+    },
+    {
+      "name": "data",
+      "sources": {
+        "RCLK.000.018.0018": "V11",
+        "RCLK.000.018.0021": "Y13"
+      },
+      "tclk_origins": [
+        "V11",
+        "Y13",
+        "Y13"
+      ],
+      "selectors": "8208c200202020140a12140006000008200000",
+      "paths": {
+        "left_tick": [
+          "RCLK.000.018.0018",
+          "SCLK.015.000.0000",
+          "SCLKB1.015.018.0000",
+          "SCLKB2.015.018.0002",
+          "HCLK.000.018.0000",
+          "HCLKB.000.018.0000",
+          "XCLKB1.013.018.0000",
+          "XCLKB2A.013.018.0000",
+          "TCLK.013.018.0000"
+        ],
+        "right_tick": [
+          "RCLK.000.018.0021",
+          "SCLK.015.000.0001",
+          "SCLKB1.015.018.0006",
+          "SCLKB2.015.018.0008",
+          "HCLK.016.018.0000",
+          "HCLKB.016.018.0000",
+          "XCLKB1.016.018.0000",
+          "XCLKB2A.016.018.0000",
+          "TCLK.016.018.0000"
+        ],
+        "peer_tick": [
+          "RCLK.000.018.0021",
+          "SCLK.015.000.0001",
+          "SCLKB1.015.018.0006",
+          "SCLKB2.015.018.0008",
+          "HCLK.016.018.0000",
+          "HCLKB.016.018.0000",
+          "XCLKB1.017.018.0000",
+          "XCLKB2A.017.018.0000",
+          "TCLK.017.018.0000"
+        ],
+        "east_rx": [
+          "GIN.013.018.0002",
+          "H3.014.018.0000",
+          "TD.017.018.0033",
+          "GOUT.017.018.0003"
+        ],
+        "west_rx": [
+          "GIN.016.018.0000",
+          "H3.014.018.0017",
+          "TD.013.018.0007",
+          "GOUT.013.018.0002"
+        ],
+        "sel2": [
+          "GPIO.032.000.0:COMBOUT",
+          "CMUXCR.005.000:SELECT.2"
+        ],
+        "sel5": [
+          "GPIO.056.000.0:COMBOUT",
+          "CMUXCR.005.000:SELECT.5"
+        ]
+      },
+      "reference": "source-crossing",
+      "page42_crc": "6484"
+    },
+    {
+      "name": "restore",
+      "sources": {
+        "RCLK.000.018.0018": "V11",
+        "RCLK.000.018.0021": "Y13"
+      },
+      "tclk_origins": [
+        "V11",
+        "Y13",
+        "Y13"
+      ],
+      "selectors": "8208c200202020800a12140006000008200000",
+      "paths": {
+        "left_tick": [
+          "RCLK.000.018.0018",
+          "SCLK.015.000.0000",
+          "SCLKB1.015.018.0000",
+          "SCLKB2.015.018.0002",
+          "HCLK.000.018.0000",
+          "HCLKB.000.018.0000",
+          "XCLKB1.013.018.0000",
+          "XCLKB2A.013.018.0000",
+          "TCLK.013.018.0000"
+        ],
+        "right_tick": [
+          "RCLK.000.018.0021",
+          "SCLK.015.000.0001",
+          "SCLKB1.015.018.0006",
+          "SCLKB2.015.018.0008",
+          "HCLK.016.018.0000",
+          "HCLKB.016.018.0000",
+          "XCLKB1.016.018.0000",
+          "XCLKB2A.016.018.0000",
+          "TCLK.016.018.0000"
+        ],
+        "peer_tick": [
+          "RCLK.000.018.0021",
+          "SCLK.015.000.0001",
+          "SCLKB1.015.018.0006",
+          "SCLKB2.015.018.0008",
+          "HCLK.016.018.0000",
+          "HCLKB.016.018.0000",
+          "XCLKB1.017.018.0000",
+          "XCLKB2A.017.018.0000",
+          "TCLK.017.018.0000"
+        ],
+        "east_rx": [
+          "GIN.013.018.0000",
+          "H3.014.018.0000",
+          "TD.017.018.0033",
+          "GOUT.017.018.0003"
+        ],
+        "west_rx": [
+          "GIN.016.018.0000",
+          "H3.014.018.0017",
+          "TD.013.018.0007",
+          "GOUT.013.018.0002"
+        ],
+        "sel2": [
+          "GPIO.032.000.0:COMBOUT",
+          "CMUXCR.005.000:SELECT.2"
+        ],
+        "sel5": [
+          "GPIO.056.000.0:COMBOUT",
+          "CMUXCR.005.000:SELECT.5"
+        ]
+      },
+      "reference": "base-crossing",
+      "page42_crc": "6484"
+    }
+  ],
+  "idle_input_codes": [
+    15,
+    15,
+    15,
+    15,
+    15,
+    15
+  ],
+  "boundaries": {
+    "markers": 73,
+    "planes": 15,
+    "pages": 43
+  },
+  "faults": {
+    "header": "E_DEVICE_INSPECT: image.bit: noncanonical image or invalid check field at byte 38472",
+    "gap": "E_DEVICE_INSPECT: image.bit: noncanonical image or invalid check field at byte 39384",
+    "CRC16": "E_DEVICE_INSPECT: image.bit: noncanonical image or invalid check field at byte 39386",
+    "missing_page": "E_DEVICE_INSPECT: image.bit: invalid or truncated frame 1 at byte 39388",
+    "source": {
+      "53847936": true
+    },
+    "main": {
+      "53847392": true
+    },
+    "enable": {
+      "53848288": false
+    },
+    "power": {
+      "53846048": true
+    },
+    "restored": {
+      "53847936": 0,
+      "53846784": 1,
+      "10372250": 1,
+      "10383579": 1
+    }
+  },
+  "closed": "E_IMPLEMENT: no verified implementation: compact: joint search budget exhausted: net 0: no compatible path from wire 0 to wire 2 with positive polarity; disabled_switches: switch \"clkpin0_to_sel2\" is unavailable; net 0: incompatible driver or polarity at terminal 1",
+  "ball": "E_IMPLEMENT: no verified implementation: compact: joint search budget exhausted: primary: no input site on pad V11; primary: no compatible input site",
+  "timing_rejection": "E_IMPLEMENT: no eligible candidate: {\"available\":{\"h3\":2},\"candidates\":[{\"area\":\"1\",\"dominated_by\":null,\"key\":\"[\\\"compact\\\",[\\\"GPIO.032.000.0:COMBOUT\\\",\\\"GPIO.056.000.0:COMBOUT\\\",\\\"GIN.013.018.0000\\\",\\\"GIN.016.018.0000\\\",\\\"RCLK.000.018.0018\\\",\\\"RCLK.000.018.0021\\\",\\\"CMUXCR.005.000:SELECT.2\\\",\\\"CMUXCR.005.000:SELECT.5\\\",\\\"GOUT.013.018.0002\\\",\\\"GOUT.017.018.0003\\\",\\\"TCLK.013.018.0000\\\",\\\"TCLK.016.018.0000\\\",\\\"TCLK.017.018.0000\\\"],[[0,[\\\"clkpin0_to_sel2\\\"]],[1,[\\\"clkpin2_to_sel5\\\"]],[2,[\\\"GIN.013.018.0000->H3.014.018.0000\\\",\\\"H3.014.018.0000->TD.017.018.0033\\\",\\\"TD.017.018.0033->GOUT.017.018.0003\\\"]],[3,[\\\"GIN.016.018.0000->H3.014.018.0017\\\",\\\"H3.014.018.0017->TD.013.018.0007\\\",\\\"TD.013.018.0007->GOUT.013.018.0002\\\"]],[4,[\\\"HCLK.000.018.0000->HCLKB.000.018.0000\\\",\\\"HCLKB.000.018.0000->XCLKB1.013.018.0000\\\",\\\"RCLK.000.018.0018->SCLK.015.000.0000\\\",\\\"SCLK.015.000.0000->SCLKB1.015.018.0000\\\",\\\"SCLKB1.015.018.0000->SCLKB2.015.018.0002\\\",\\\"SCLKB2.015.018.0002->HCLK.000.018.0000\\\",\\\"XCLKB1.013.018.0000->XCLKB2A.013.018.0000\\\",\\\"XCLKB2A.013.018.0000->TCLK.013.018.0000\\\"]],[5,[\\\"HCLK.016.018.0000->HCLKB.016.018.0000\\\",\\\"HCLKB.016.018.0000->XCLKB1.016.018.0000\\\",\\\"HCLKB.016.018.0000->XCLKB1.017.018.0000\\\",\\\"RCLK.000.018.0021->SCLK.015.000.0001\\\",\\\"SCLK.015.000.0001->SCLKB1.015.018.0006\\\",\\\"SCLKB1.015.018.0006->SCLKB2.015.018.0008\\\",\\\"SCLKB2.015.018.0008->HCLK.016.018.0000\\\",\\\"XCLKB1.016.018.0000->XCLKB2A.016.018.0000\\\",\\\"XCLKB1.017.018.0000->XCLKB2A.017.018.0000\\\",\\\"XCLKB2A.016.018.0000->TCLK.016.018.0000\\\",\\\"XCLKB2A.017.018.0000->TCLK.017.018.0000\\\"]]]]\",\"limiting_endpoint\":null,\"limiting_pool\":\"h3\",\"occupied\":{\"h3\":2},\"peak\":\"1\",\"rejected\":[\"no early/late timing scenarios; ideal-clock estimates are not comparable\"],\"score\":null,\"slack_ps\":{},\"timing\":null,\"total_negative_slack_ps\":null,\"worst_slack_ps\":null}],\"decided_by\":null,\"layouts_exhaustive\":false,\"mapping_failures\":[],\"peak_basis\":\"legacy_pool\",\"profile\":\"timing-3\",\"reference_ps\":{},\"revision\":\"xumi-profile-v1\",\"runner_up\":null,\"search_conflicts\":[],\"timing_applicable\":false,\"winner\":null,\"winner_minus_runner_up\":null,\"witness\":null}",
+  "restored": true
+}

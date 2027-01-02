@@ -33,6 +33,8 @@
 
 ## 从 V11 能追到哪一路
 
+后续[外围与核心联合交付](stage-194-cv-periphery.md)已从 PRAM 读出第 2、5 路实际选择，驱动器极性仍未知。下面的未纳入说明只指原来的四字节窗口。
+
 [U23 封装表](https://github.com/Ravenslofty/mistral/blob/665cb3c249458018d34f9edac6fdccd43fe797c4/data/sx120f-pkg.txt#L742)把 V11 绑定到 `GPIO.032.000.0`。[相邻端口](https://github.com/Ravenslofty/mistral/blob/665cb3c249458018d34f9edac6fdccd43fe797c4/data/sx120f-p2p.txt#L3013-L3020)和[扇区入口表](https://github.com/Ravenslofty/mistral/blob/665cb3c249458018d34f9edac6fdccd43fe797c4/data/sx120f-cmux.txt#L73-L79)都列出 `GPIO.032.000.0:COMBOUT → CMUXCR.005.000:CLKPIN.0`。同一个 GPIO 也到其他时钟控制器，编号未必相同。例如 CMUXVG.042.000 的入口是 CLKPIN.1，不能把 .1 移植到这个角落。
 
 [局部路由表](https://github.com/Ravenslofty/mistral/blob/665cb3c249458018d34f9edac6fdccd43fe797c4/data/sx120f-p2r.txt#L1-L3)把上述两个 RCLK 起点分别接到 CMUXCR 的第 2、5 路输出。[输入选择表](https://github.com/Ravenslofty/mistral/blob/665cb3c249458018d34f9edac6fdccd43fe797c4/docs/gendoc/cmuxcr-links.rst#L20)中值 8 选 CLKPIN_SEL.0；[字段定义](https://github.com/Ravenslofty/mistral/blob/665cb3c249458018d34f9edac6fdccd43fe797c4/data/cmuxc-mux.txt#L1-L24)又区分 CLKPIN.0、CLKPIN.2。按[外围配置分区](https://github.com/Ravenslofty/mistral/blob/665cb3c249458018d34f9edac6fdccd43fe797c4/data/sx120f-pram.txt#L1)和[位序](https://github.com/Ravenslofty/mistral/blob/665cb3c249458018d34f9edac6fdccd43fe797c4/libmistral/cv-bmux.cc#L221-L233)，这几组字段在 PRAM 第 0 列：

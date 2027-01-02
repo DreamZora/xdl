@@ -2,6 +2,8 @@
 
 [实验器件](../experiments/stage194/targets/cv-periphery/device.toml)把 SX120F 的 43 页外围配置（PRAM）放在[原来 7,605 列 CRAM](stage-194-cv-bank.md#从-880-数据字节到-916-字节的普通列)之前。同一份编制包可改时钟来源、改片内扇区或改数据路径。[两处选择的输出](../experiments/stage194/targets/cv-periphery/periphery.xum)和[跨区网络](../experiments/stage194/targets/cv-logic-link/crossing.xum)在同一稿中生成，生产时不读取任何参考镜像。
 
+**两路都用 V11 时，只改动外围数据的一个位和当页校验。** [Actions 53265449316](https://github.com/DreamZora/xumi/actions/runs/53265449316) 以 Xumi `837ee25a` 验证下表全部情形，交付每份 7,005,568 字节。[七份读回](../experiments/stage194/targets/cv-periphery/evidence/53265449316/report.json)中，交换输入选择与交换片内水平时钟都能让三个端点读出 Y13、V11、V11。前者改变外围的两个数据位，后者只改核心。两种扇出各 64 行组合仿真通过。另核对 15 列的 73 个标记、九类损坏或错接和恢复。[原始报告、配置与参考列](../experiments/stage194/targets/cv-periphery/evidence/53265449316/original.tar.xz)。
+
 ## 在仓库根复现同源扇出
 
 ```sh
