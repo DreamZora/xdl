@@ -33,6 +33,10 @@ bash experiments/through197/kits/images.sh gatemate
 - `{ice40,gatemate}/paired.json`：各 30、18 份每套。先用[既有配对入口](../../through183/images.py)核对审计稿的旧回执，再用本次的每份镜像重新解码和回放。首次错配在第 5 拍检出。独立观测与生产图对账分列。
 - 两族各自的 `{default,static-orc}/evidence/`：`native/多级路径` 下有交付和故障摘要，`timing.json` 保留旧包缺弧与未签核项。单项失败看对应步骤的首个异常与已上传材料；缺报告不能按通过处理。
 
+## 两段加法和出口
+
+第 23 组 `features/adders.json` 分开核对[完整进位、回绕和加一](../../stage187/adder/README.md)。从 77、27 和 7b 三份镜像还原段间接线和末端开关，逐项检查 2,080 组输入。校验通过但初始进位写错的交付必须在输入全零时被独立读回拒绝。
+
 ## 工程禁用具名开关
 
 查看 `physical/features/disabled.json`。按[禁用与恢复判据](../../stage188/disabled.md)，在[一字节异或电路](../../stage184/description/README.md)上固定一张图：`east → south` 有两条同向平行边，配置地址 4、7 分别开启 `a`、`bypass`。另有 `west → tap` 旁支 `watch`，地址 4 为零时导通。位序为高位先发，地址 0～3 是异或四行，5、6 是另一输入和输出。

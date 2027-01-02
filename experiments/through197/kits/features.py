@@ -9,6 +9,7 @@ import traceback
 from experiments.evidence_output import new_report, save_report
 from experiments.stage133bind.sandbox import isolate
 from experiments.stage175.native.verify import require
+from experiments.stage187.adder.check import adders
 from experiments.stage188.reachable.check import reachable
 from experiments.stage189.edges.check import edges
 from experiments.stage190.reset.controls.check import register_controls
@@ -919,7 +920,7 @@ def main():
     errors = []
     for check in (fracture, pfb, reset, feedback, truncated, banks, enabled, power_up, asymmetric, noncolliding,
                   interfaces, routing, edits, inspect, placement, frame_axes, comparison, edges, register_controls,
-                  reachable, repair, disabled):
+                  reachable, repair, disabled, adders):
         results = {}
         for name, exe in (("default", args.default), ("static-orc", args.static)):
             print(check.__name__, name, flush=True)
