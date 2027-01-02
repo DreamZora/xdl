@@ -55,6 +55,24 @@ def reader(args):
             mount(command, archive/"tdroutes/clk-full-id-2/hand_blink/td/design.bit", "old/chain.bit")
     if args.action != "train":
         mount(command, args.calibrated/"data/controls.json", "controls.json")
+    if args.action == "e7":
+        from .history.__main__ import entries
+        groups = entries()
+        for group in ("middle", "late"):
+            save_report(args.out/(group+".json"), json.dumps(list(groups[group]))+"\n")
+            mount(command, args.out/(group+".json"), group+".json")
+            for case, folder in groups[group].items():
+                for ext in ("pnl", "bit"):
+                    source = args.original/folder/case/"td"/("design."+ext)
+                    mount(command, source, "samples/"+case+"."+ext)
+        for tag in ("base", "MODE_RIPPLE", "DEMUX0_E", "DEMUX1_E", "LSFXMUX0_SUM", "LSFXMUX1_SUM"):
+            name = "z3_"+tag
+            mount(command, args.captured/"train"/name/name/"td", "singles/"+tag)
+        for source, dest in ((args.training/"data/candidate.json", "candidate.json"),
+                             (args.confirmed/"data/inferred.json", "observed.json"),
+                             (args.ties/"data/device.toml", "ties.toml"),
+                             (args.model/"data/extra.json", "extra.json")):
+            mount(command, source, dest)
     if args.action == "model":
         mount(command, args.verified/"report.json", "verified.json")
         mount(command, args.part, "part")
@@ -107,6 +125,7 @@ def main():
         parser.add_argument("--"+name, type=Path, required=True)
     actions = parser.add_subparsers(required=True, dest="action")
     for name, fields in dict(prepare=(), train=("inputs", "captured"), verify=("inputs", "captured", "calibrated"),
+                             e7=("calibrated", "captured", "training", "confirmed", "ties", "model"),
                              model=("calibrated", "verified", "part"), produce=("model",),
                              audit=("calibrated", "previous", "vendor", "production", "requests")).items():
         step = actions.add_parser(name)
@@ -123,6 +142,8 @@ def main():
     modules = ["variants", "main"]
     if args.action in ("train", "verify"):
         modules.append("controls_check")
+    if args.action == "e7":
+        modules.append("e7_check")
     if args.action in ("model", "audit"):
         modules.append("projection_check")
     for name in modules:

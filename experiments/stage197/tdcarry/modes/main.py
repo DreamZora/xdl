@@ -16,6 +16,9 @@ def main(action, summary):
         from controls_check import train
         return train(summary, locate)
     fields = json.loads(Path("/controls.json").read_bytes())
+    if action == "e7":
+        from e7_check import check_e7
+        return check_e7(summary, locate, fields)
     if action == "verify":
         from controls_check import verify
         return verify(summary, locate, fields)
