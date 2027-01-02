@@ -1,0 +1,327 @@
+{
+  "local": {
+    "cases": {
+      "base": {
+        "path": 0,
+        "selectors": 12,
+        "hops": 1,
+        "changed": 0,
+        "vectors": 128,
+        "td_pips": 71,
+        "outside_bridges": 0,
+        "interconnect_ps": "129:158:158",
+        "wrong": 0,
+        "delta_errors": 0,
+        "matched": true
+      },
+      "first": {
+        "path": 0,
+        "selectors": 12,
+        "hops": 1,
+        "changed": 1,
+        "vectors": 128,
+        "td_pips": 71,
+        "outside_bridges": 0,
+        "interconnect_ps": "129:158:158",
+        "wrong": 0,
+        "delta_errors": 0,
+        "matched": true
+      },
+      "second": {
+        "path": 0,
+        "selectors": 12,
+        "hops": 1,
+        "changed": 2,
+        "vectors": 128,
+        "td_pips": 71,
+        "outside_bridges": 0,
+        "interconnect_ps": "129:158:158",
+        "wrong": 0,
+        "delta_errors": 0,
+        "matched": true
+      },
+      "restore": {
+        "path": 0,
+        "selectors": 12,
+        "hops": 1,
+        "changed": 0,
+        "vectors": 128,
+        "td_pips": 71,
+        "outside_bridges": 0,
+        "interconnect_ps": "129:158:158",
+        "wrong": 0,
+        "delta_errors": 0,
+        "matched": true
+      }
+    },
+    "controls": [
+      "reverse",
+      "cut",
+      "physical truth",
+      "physical truth",
+      "selector",
+      "unrelated write",
+      "CRC 1258"
+    ]
+  },
+  "east": {
+    "cases": {
+      "base": {
+        "path": 0,
+        "selectors": 22,
+        "hops": 2,
+        "changed": 0,
+        "vectors": 128,
+        "td_pips": 74,
+        "outside_bridges": 0,
+        "interconnect_ps": "259:309:309",
+        "wrong": 0,
+        "delta_errors": 0,
+        "matched": true
+      },
+      "first": {
+        "path": 0,
+        "selectors": 22,
+        "hops": 2,
+        "changed": 1,
+        "vectors": 128,
+        "td_pips": 74,
+        "outside_bridges": 0,
+        "interconnect_ps": "259:309:309",
+        "wrong": 0,
+        "delta_errors": 0,
+        "matched": true
+      },
+      "second": {
+        "path": 0,
+        "selectors": 22,
+        "hops": 2,
+        "changed": 2,
+        "vectors": 128,
+        "td_pips": 74,
+        "outside_bridges": 0,
+        "interconnect_ps": "259:309:309",
+        "wrong": 0,
+        "delta_errors": 0,
+        "matched": true
+      },
+      "restore": {
+        "path": 0,
+        "selectors": 22,
+        "hops": 2,
+        "changed": 0,
+        "vectors": 128,
+        "td_pips": 74,
+        "outside_bridges": 0,
+        "interconnect_ps": "259:309:309",
+        "wrong": 0,
+        "delta_errors": 0,
+        "matched": true
+      }
+    },
+    "controls": [
+      "reverse",
+      "cut",
+      "physical truth",
+      "physical truth",
+      "selector",
+      "unrelated write",
+      "CRC 1258"
+    ]
+  },
+  "spine": {
+    "cases": {
+      "base": {
+        "path": 1,
+        "selectors": 22,
+        "hops": 2,
+        "changed": 0,
+        "vectors": 128,
+        "td_pips": 77,
+        "outside_bridges": 1,
+        "interconnect_ps": "259:309:309",
+        "wrong": 0,
+        "delta_errors": 0,
+        "matched": true
+      },
+      "first": {
+        "path": 1,
+        "selectors": 22,
+        "hops": 2,
+        "changed": 1,
+        "vectors": 128,
+        "td_pips": 77,
+        "outside_bridges": 1,
+        "interconnect_ps": "259:309:309",
+        "wrong": 0,
+        "delta_errors": 0,
+        "matched": true
+      },
+      "second": {
+        "path": 1,
+        "selectors": 22,
+        "hops": 2,
+        "changed": 2,
+        "vectors": 128,
+        "td_pips": 77,
+        "outside_bridges": 1,
+        "interconnect_ps": "259:309:309",
+        "wrong": 0,
+        "delta_errors": 0,
+        "matched": true
+      },
+      "restore": {
+        "path": 1,
+        "selectors": 22,
+        "hops": 2,
+        "changed": 0,
+        "vectors": 128,
+        "td_pips": 77,
+        "outside_bridges": 1,
+        "interconnect_ps": "259:309:309",
+        "wrong": 0,
+        "delta_errors": 0,
+        "matched": true
+      }
+    },
+    "controls": [
+      "reverse",
+      "cut",
+      "physical truth",
+      "physical truth",
+      "selector",
+      "unrelated write",
+      "CRC 1258"
+    ]
+  },
+  "column": {
+    "cases": {
+      "base": {
+        "path": 0,
+        "selectors": 21,
+        "hops": 2,
+        "changed": 0,
+        "vectors": 128,
+        "td_pips": 79,
+        "outside_bridges": 1,
+        "interconnect_ps": "325:367:367",
+        "wrong": 0,
+        "delta_errors": 0,
+        "matched": true
+      },
+      "first": {
+        "path": 0,
+        "selectors": 21,
+        "hops": 2,
+        "changed": 1,
+        "vectors": 128,
+        "td_pips": 79,
+        "outside_bridges": 1,
+        "interconnect_ps": "325:367:367",
+        "wrong": 0,
+        "delta_errors": 0,
+        "matched": true
+      },
+      "second": {
+        "path": 0,
+        "selectors": 21,
+        "hops": 2,
+        "changed": 2,
+        "vectors": 128,
+        "td_pips": 79,
+        "outside_bridges": 1,
+        "interconnect_ps": "325:367:367",
+        "wrong": 0,
+        "delta_errors": 0,
+        "matched": true
+      },
+      "restore": {
+        "path": 0,
+        "selectors": 21,
+        "hops": 2,
+        "changed": 0,
+        "vectors": 128,
+        "td_pips": 79,
+        "outside_bridges": 1,
+        "interconnect_ps": "325:367:367",
+        "wrong": 0,
+        "delta_errors": 0,
+        "matched": true
+      }
+    },
+    "controls": [
+      "reverse",
+      "cut",
+      "physical truth",
+      "physical truth",
+      "selector",
+      "unrelated write",
+      "CRC 1258"
+    ]
+  },
+  "west": {
+    "cases": {
+      "base": {
+        "path": 0,
+        "selectors": 22,
+        "hops": 2,
+        "changed": 0,
+        "vectors": 128,
+        "td_pips": 166,
+        "outside_bridges": 1,
+        "interconnect_ps": "259:309:309",
+        "wrong": 0,
+        "delta_errors": 0,
+        "matched": true
+      },
+      "first": {
+        "path": 0,
+        "selectors": 22,
+        "hops": 2,
+        "changed": 1,
+        "vectors": 128,
+        "td_pips": 166,
+        "outside_bridges": 1,
+        "interconnect_ps": "259:309:309",
+        "wrong": 0,
+        "delta_errors": 0,
+        "matched": true
+      },
+      "second": {
+        "path": 0,
+        "selectors": 22,
+        "hops": 2,
+        "changed": 2,
+        "vectors": 128,
+        "td_pips": 166,
+        "outside_bridges": 1,
+        "interconnect_ps": "259:309:309",
+        "wrong": 0,
+        "delta_errors": 0,
+        "matched": true
+      },
+      "restore": {
+        "path": 0,
+        "selectors": 22,
+        "hops": 2,
+        "changed": 0,
+        "vectors": 128,
+        "td_pips": 166,
+        "outside_bridges": 1,
+        "interconnect_ps": "259:309:309",
+        "wrong": 0,
+        "delta_errors": 0,
+        "matched": true
+      }
+    },
+    "controls": [
+      "reverse",
+      "cut",
+      "physical truth",
+      "physical truth",
+      "selector",
+      "unrelated write",
+      "CRC 1258"
+    ]
+  }
+}
