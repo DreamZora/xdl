@@ -1,0 +1,58 @@
+{
+  "augment-1": {
+    "faults": {
+      "address conflict": 7,
+      "changed old bit": 7,
+      "wrong driver": 7
+    },
+    "stats": {
+      "prior": 65,
+      "added": 7,
+      "destinations": 7
+    }
+  },
+  "calibration-1": {
+    "changed_bits": {
+      "2": 21
+    },
+    "restored": 13,
+    "probes": 7,
+    "owners": {
+      "a1": {
+        "added": 1,
+        "observed": 695,
+        "idle_codes": 1,
+        "spellings": 31
+      },
+      "a5": {
+        "added": 1,
+        "observed": 1110,
+        "idle_codes": 1,
+        "spellings": 31
+      },
+      "d0": {
+        "added": 1,
+        "observed": 1781,
+        "idle_codes": 1,
+        "spellings": 35
+      },
+      "e6beg2": {
+        "added": 1,
+        "observed": 79,
+        "idle_codes": 1,
+        "spellings": 11
+      },
+      "n2beg2": {
+        "added": 1,
+        "observed": 468,
+        "idle_codes": 1,
+        "spellings": 27
+      }
+    }
+  },
+  "opens-1": {
+    "layouts": 13,
+    "opens": 21,
+    "files": 47
+  }
+}

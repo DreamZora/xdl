@@ -76,3 +76,32 @@ flock -x "$ARCHIVE/.td-session.lock" taskset -c 3 python3 -B -m experiments.stag
 "${probe[@]}" --out "$p/serial-source-ownership" ownership --final "$p/serial-source-final" \
     "${e5[@]}" --widened "$p/serial-source-a0"
 ```
+
+## 第七份联合包仍有置位缺口时如何定位
+
+起点 `7c239165b`。第七份串口联合交付的剩余高位中，本轮负责一处有非目标单边试验的同源接法（记为 `previous_arc`）和八处同址历史中多条网表现相同的缺口（`confounded`）。沿用[电平混淆反例](../../../../../docs/stage-194-eg4-serial-sources.md)与[单边断开对照](../../../tdcarry/modes/outside/arc_fields.py)。这是既有工程的缺项定位，不计独立题。
+
+- 用目标布局清单确认物理出口、接收端、同一有向边及已知写入。目标差异分类可用来缩小待查的接线集合，不能据此生成位置或电平。候选地址与新增值只取自**其它布局**。禁止把同网多条边的联合变化认作某条边的配置，禁止填补没有实测的候选或固定字段。
+- 对同一起点和终点类型，在非目标布局做单边断开，要求只改变一条有向连接，原位和撤回复原均与原稿完整主帧相符。对照是故意断路，不是可上板输入。每条接法须有至少三处不同非目标位置及两份实际布局的独立证据，原选码保留全部竞争来源；新位不得与既有资源、其它选择和模式地址冲突。保留在不同目标位置碰巧同值、对照后受其它设置影响的失败。
+- 将新增位置和已知位置按目的分列，留存补前、补后、位置冲突、原码漂移和恢复结果。只有完成非目标校准的表才在独立步骤核对缺口与交接联合图；目标原生镜像和厂商镜像的比较仍由联合入口完成，不能以非目标校准代替。
+
+### 同址共变只用于选择试验
+
+按 `46cceb139` 的初步分类，以实际物理邻接和非目标历史筛查，从九处候选中分出 MI3 与边缘 I/O 两项供各自入口复核。本处锁定七个目标选择：同格 FX7、Q6 或来自上一格的 S2 中点驱动 D0；同格 Q5 驱动 A5；东向末端 E2 通道 6 驱动 A1；西邻 E2 中点通道 2 驱动 N2 通道 2；同格北向长线 N6 末端通道 2 驱动 E6 通道 2。
+
+只从 233 稿及先前独立 42 次改道的实际请求取样，优先同一份布局上的不同单边改动。每类取三处，各次均另留与原件相同的控制稿。单边断开须从相应非目标原件解析出新增高位且三处相对位置严格相同。按原已知选择加上新确认的相对位置，枚举所有出现过的选源与闲置电平；保留之前的同码见证。与原选择码冲突、同码异源、复原不符、未用时漂移和已占用位均拒绝。与本轮其它组按物理目的去重，不能在两个入口各自填同一处。
+
+同机复跑，沿用上面的 233 稿检查 `serial-source-archive-1`、单网 `serial-source-plans-2` 原件及其 TD 输出 `serial-source-vendor-1`。另需第七份联合包、坐标表、原模式和单边差分原件，见[挂载清单](residual.py)。用于控制的单改仅断开指定线，其余物理接线不变。控制程序刻意不挂载待测图或传输。
+
+```bash
+study=(taskset -c 3 python3 -B -m experiments.stage197.tdroutes.serial.sources.residual --archive "$ARCHIVE")
+"${study[@]}" opens --out "$p/serial-source-opens"
+flock -x "$ARCHIVE/.td-session.lock" taskset -c 3 python3 -B -m experiments.stage197.tdroutes.reencode \
+    --mode encode --td-root "$TD" --license-dir "$LICENSE_DIR" --inputs "$p/serial-source-opens/data" \
+    --out "$p/serial-source-cuts"
+"${study[@]}" calibrate --probes "$p/serial-source-opens" --vendor "$p/serial-source-cuts" \
+    --out "$p/serial-source-calibration"
+"${study[@]}" augment --calibration "$p/serial-source-calibration" --out "$p/serial-source-augment"
+```
+
+最后一步只核实目标物理选择与旧图，相同码要还原到同一物理来源。输出 `data/increment.json` 逐项列已有与新加位址，`data/upgrade.json` 按原位置和值扩展测得的字段。只将后者以 `--extra` 交给联合入口；这些增量不能替代原来的选择。
