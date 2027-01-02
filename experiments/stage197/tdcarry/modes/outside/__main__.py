@@ -7,6 +7,7 @@ from pathlib import Path
 from .....evidence_output import save_report
 from ....td.reports import require
 from ....tdclock.mesh import inspector
+from ...replay import calibration
 from ....tdpins.compare import run
 from ....tdroutes.divider.__main__ import mounts
 from ...joint import mount, CASES
@@ -59,11 +60,36 @@ def probes(args):
     return cmd
 
 
+def reader(args):
+    args.original = args.archive/"tddata"
+    args.fields = args.archive/"tdhalves/d057b06b/fields.json"
+    args.hand = args.original/"others-eede0e55/hand_blink/default-1/td"
+    cmd = calibration(args)
+    for name in ("controls_check", "variants"):
+        mount(cmd, HERE.parent/(name+".py"), name+".py")
+    mount(cmd, HERE/"probes.py", "probes.py")
+    mount(cmd, args.archive/"tdcarry/connected-9/data/device.toml", "combined.toml")
+    mount(cmd, args.archive/"tdcarry/whole-switches-1/extra.json", "switches.json")
+    return cmd
+
+
+def ingress(args):
+    cmd = reader(args)
+    for stem in ("x19y30-12", "x3y2-03"):
+        for mask in (0,3):
+            key = stem+"-"+str(mask)
+            for src in ("design.bit", "check.pnl"):
+                mount(cmd, args.archive/"tdroutes/clk-mux-td-2"/key/"td"/src, "original/"+key+"/"+src)
+    mount(cmd, args.archive/"tdcarry/modes-ingress-runs-1/ingress", "td/ingress")
+    mount(cmd, args.archive/"tdcarry/modes-ingress-plan-1/data/ingress", "plan/ingress")
+    return cmd
+
+
 def main():
     cli = ArgumentParser(description=__doc__)
     for key in ("archive", "out"):
         cli.add_argument("--"+key, type=Path, required=True)
-    cli.add_argument("action", choices=["census", "probes"])
+    cli.add_argument("action", choices=["census", "probes", "ingress"])
     args = cli.parse_args()
     args.archive = args.archive.resolve(strict=True)
     args.out = args.out.resolve()
@@ -72,7 +98,7 @@ def main():
     os.umask(0o077)
     args.out.mkdir()
     module = args.action
-    command = probes(args) if module == "probes" else census(args)
+    command = dict(probes=probes, census=census, ingress=ingress)[module](args)
     mount(command, HERE/(module+".py"), "main.py")
     data = args.out/"data"
     data.mkdir()
