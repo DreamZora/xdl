@@ -1,6 +1,6 @@
 # EG4：互补复位字暴露了七稿没覆盖的拒绝
 
-**同一个三脚包，换成第二个复位字后原生交付失败。** [预登记 0dd4bac1](../experiments/stage197/tdcarry/novel/README.md)固定 connected-14、seed 1、P34/P50/P23，不改校准、站点或布线。两个新组合均用 KEY=2，复位字在 23 位内互补；此前[七稿](../experiments/stage197/tdcarry/joint.md)的初值只改过首末位。
+**最初交付失败的两个复位字，已在[同一器件图上通过](#新程序在原图也能交付此前拒绝的两稿)。** [预登记 0dd4bac1](../experiments/stage197/tdcarry/novel/README.md)固定 connected-14、seed 1、P34/P50/P23，不改校准、站点或布线。两个新组合均用 KEY=2，复位字在 23 位内互补；此前[七稿](../experiments/stage197/tdcarry/joint.md)的初值只改过首末位。
 
 2027-01-02 UTC · EG4S20NG88 / NA · Xumi 0.1.0-alpha.1 [b8f04b7f](https://github.com/DreamZora/xumi/actions/runs/53313691404) · TD 2026.2_SP1_NL 断网重载。原件仅留授权主机 novel-1、novel-2。首轮在 inverse 停止；第二轮保留拒绝并继续恢复和 TD 对照。
 

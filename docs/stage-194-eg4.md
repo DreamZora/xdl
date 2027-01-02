@@ -6,9 +6,9 @@
 
 ## 从数字灯到物理接线
 
-- 先读[三脚版本](stage-194-eg4-pins-only.md)与[同一器件包的七次交付](stage-194-eg4-connected.md)。从计数器最低位可跟到[反相与进位](stage-194-eg4-helper.md)、[取数](stage-194-eg4-registers.md)、[接地与模式共用控制](stage-194-eg4-modes.md)、[普通网换路](stage-194-eg4-union.md)、[复位](stage-194-eg4-reset-paths.md)和[输出垫](stage-194-eg4-pads.md)。
+- [原样分频灯](stage-194-eg4-pins-only.md)与[七稿分组对照](stage-194-eg4-connected.md)均已由 Xumi 生成与 TD 逐字节相同的主帧。[连续改表](stage-194-eg4-edits.md)另核对实际复用。从计数器最低位可跟到[反相与进位](stage-194-eg4-helper.md)、[取数](stage-194-eg4-registers.md)、[接地与模式共用控制](stage-194-eg4-modes.md)、[普通网换路](stage-194-eg4-union.md)、[复位](stage-194-eg4-reset-paths.md)和[输出垫](stage-194-eg4-pads.md)。
 - 判定能否使用时，先看[主帧还有哪些不同](stage-194-eg4-whole.md)，再查[仅用描述与匿名主帧的读回](stage-194-eg4-readback.md)、[命令与两层文件校验](stage-194-eg4-transport.md)和[传播时钟下的两角检查](stage-194-eg4-timing.md)。局部写位正确仍不足以给板卡配置。
-- [串口监视器](stage-194-eg4-serial-routes.md)中有 69 张非时钟网完整接通。推广到其他电路，需重新检查[公开位置图](stage-194-eg4-public.md)、[全域邻接](stage-194-eg4-graph.md)、[异地时钟](stage-194-eg4-clock.md)和[不同接法的物理响应](stage-194-eg4-routing.md)。[分布式存储](stage-194-eg4-dram.md)、[双路乘法](stage-194-eg4-dsp.md)、[块 RAM 初始化](stage-197-init.md)和[写极性](stage-197-tdram.md)各有独立的输入与限制。
+- [串口监视器](stage-194-eg4-serial-routes.md)在接线观察图中接通 108 张网和 460 个接收脚，另验[88 个组合函数](stage-194-eg4-serial-logic.md)。推广到其他电路，需重新检查[公开位置图](stage-194-eg4-public.md)、[全域邻接](stage-194-eg4-graph.md)、[异地时钟](stage-194-eg4-clock.md)和[不同接法的物理响应](stage-194-eg4-routing.md)。[分布式存储](stage-194-eg4-dram.md)、[双路乘法](stage-194-eg4-dsp.md)、[块 RAM 初始化](stage-197-init.md)和[写极性](stage-197-tdram.md)各有独立的输入与限制。
 
 ## 从故障首差到恢复
 
