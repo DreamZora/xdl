@@ -43,8 +43,7 @@ def decode(image,selected,mirrors):
     return bits,taps
 
 
-def endpoints(folder,taps,selected,bits):
-    receipt = json.loads((folder/"report.json").read_bytes())
+def endpoints(folder,taps,selected,bits,receipt):
     graph = receipt["device_bindings"]
     cells = json.loads((folder/"circuit.json").read_bytes())["cells"]
     layout = json.loads((folder/"layout.json").read_bytes())
@@ -146,16 +145,23 @@ def compare(stats):
         delta = set().union(*(shifts[k] for k in mirrors))
         check({p for p,v in bits.items() if at(vendor,p)!=v}==delta,"difference from TD")
         check(sum(int.from_bytes(b,"big").bit_count() for b in image)==sum(bits.values()),"other writes")
-        endpoints(folder,taps,selected,bits)
+        receipt = json.loads((folder/"report.json").read_bytes())
+        endpoints(folder,taps,selected,bits,receipt)
         if name=="base":
             baseline = raw
             wrong = deepcopy(normal)
             wrong["x40y20_a1"] = ("wrong",wrong["x40y20_a1"][1])
-            stats["faults"] = [reject("wiring",endpoints,folder,wrong,selected,bits)]
+            stats["faults"] = [reject("wiring",endpoints,folder,wrong,selected,bits,receipt)]
+            inverted = deepcopy(receipt)
+            data, = [sw for sw in inverted["device_bindings"]["switches"]
+                     if sw["name"]=="x40y20_e1end3"]
+            data["invert"] = True
+            reject("wiring",endpoints,folder,taps,selected,bits,inverted)
+            stats["faults"].append("inverted data switch")
             zero = next(p for p,v in bits.items() if not v)
             omitted = bits.copy()
             del omitted[zero]
-            stats["faults"].append(reject("missing explicit writes",endpoints,folder,taps,selected,omitted))
+            stats["faults"].append(reject("missing explicit writes",endpoints,folder,taps,selected,omitted,receipt))
             for dst,row in selected["links"].items():
                 stats["faults"].append(reject("unknown selector",decode,
                     flip(raw,row["positions"][0]),selected,()))
