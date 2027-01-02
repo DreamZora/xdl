@@ -203,7 +203,18 @@ def exercise(kit, audit, report):
     receipt = report["compile"] = kit.command(kit.out / "pack", {SOURCE: text},
                                               "device", "compile", "data", "--out", "out")
     data = {PACK: (kit.out / "pack/work/out/device.pir.json").read_bytes()}
-    frame, = json.loads(data[PACK])["device"]["recipe"]["frames"]
+    package = json.loads(data[PACK])
+    bare_pack = json.loads((prior / "pack/work/out/device.pir.json").read_bytes())
+    # Both serialized device and bindings carry their envelope's own revision.
+    for pack, identity in ((bare_pack, previous["compile"]), (package, receipt)):
+        for section in ("device", "bindings"):
+            check(section + " revision", pack[section]["revision"], identity["revision"])
+    for section in ("graph", "bindings", "device"):
+        omitted = {"graph": (), "bindings": ("revision",), "device": ("recipe", "revision")}[section]
+        before = {k: v for k, v in bare_pack[section].items() if k not in omitted}
+        after = {k: v for k, v in package[section].items() if k not in omitted}
+        check("same physical " + section, before == after, True)
+    frame, = package["device"]["recipe"]["frames"]
     records = frame["bank"]["records"]
     check("address count", len(records), COLUMNS)
     for x, row in enumerate(records):
