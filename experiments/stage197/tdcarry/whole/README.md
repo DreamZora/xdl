@@ -168,3 +168,16 @@ taskset -c 3 python3 -B -m experiments.stage197.tdcarry.whole.increments \
 `4c1f214b1` 的第 15 份合包还差 4 个 1。若后续独立实验能确认这些位置的归属，要检查站点选择、同片其他用户、低电平和闲置行为的证据；收录时按实际归属单列并检查每个位置的一致性，不把写 1 当作开关已连通。最后增加一项反例：即使主帧字节相等，加入一个未标定位置的显式零不得通过。撤回后从交付的原始帧核实，不能把首稿结果当作七稿结果，不能把未知默认值合并进已核地址数。
 
 若加入 L 切片的恒使能补充设置，按 `3cf437cd0` 的判据执行：要求原恒使能实验中恰好 16 个只有两位的候选补足到三位，清零/置位、同片另一位各只有同一补充设置，4 个片、8 个实际用户，净增 4 个物理地址、4 次同片重复要求。不得缩减已有 68 处同片复用。若所有主帧都相符，显式翻转一个未识别的零应引入窗口外的 1，在该位置增加同值零写也必须拒绝。掩码内恢复后核对完整地址分割，仍不认定为空白器件的默认。
+
+### 第 16 份合包：复查七次实际交付
+
+追加 `modes-enable-fields-2/data/sites.json`。此前有外部 CE 接线的实验只能看到两处共同改变，不能确定没有 CE 接线时的所有控制。独立反向对照见[新增控制试验](../modes/outside/README.md)。完整命令：
+
+```bash
+taskset -c 3 python3 -B -m experiments.stage197.tdcarry.whole.increments \
+    --archive "$ARCHIVE" --out "$ARCHIVE/tdcarry/whole-complete-new" \
+    --routes 4 --modes 1 --mode-ownership \
+    --combined 16=reset,ties,output,routes,modes,helper,taps,enables,leaves,fx,unused,ingress,boundary,arcs,pad_reset,l_enable
+```
+
+[汇总](evidence/a6836f1da/complete-records.json)按 `inventory` 逐稿列出实写位置、同值共享、未用支路、未知 0 和 1、主帧记录、EC 数据段和完整传输的独立判断。`retained` 核对原始固定请求、未选开关与辅助表位置。原始位置数据不上传。若校准编号改变，请选独立的新输出路径并显式复核输入；既有报告仍绑定原修订与原归档。
