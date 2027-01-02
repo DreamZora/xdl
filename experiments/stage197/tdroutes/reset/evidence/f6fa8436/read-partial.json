@@ -1,0 +1,296 @@
+{
+  "groups": {
+    "release": {
+      "ends": 13,
+      "registers": 24,
+      "switches": 25,
+      "usable": 25,
+      "unresolved": {}
+    },
+    "key_n": {
+      "ends": 1,
+      "registers": 2,
+      "switches": 10,
+      "usable": 8,
+      "unresolved": {
+        "missing": 1,
+        "outside": 1
+      }
+    }
+  },
+  "choices": {
+    "ordinary": 32,
+    "same_conductor": 2,
+    "special": 1
+  },
+  "revision": "d1bfd340b15ad125eb5839a5dc7c19a94eb9c9af30af8b0e79e520d569beb5aa",
+  "cases": {
+    "base": {
+      "key": 3,
+      "init": 0,
+      "clock": "base",
+      "delta": 0,
+      "prior": 2927,
+      "bits": 212,
+      "ones": 56,
+      "wrong": 0,
+      "used": 30,
+      "fanout": {
+        "2": 12,
+        "1": 2
+      },
+      "events": {
+        "registers": 27,
+        "reset_events": 52,
+        "lamp_events": 12,
+        "stopped_levels": [
+          0,
+          1
+        ],
+        "missing_assertions": 54,
+        "first_event": {
+          "omitted": 1,
+          "swapped_d": 5,
+          "early": 7,
+          "pad_polarity": 3,
+          "pad_enable": 1
+        },
+        "restored": true
+      }
+    },
+    "zero": {
+      "key": 0,
+      "init": 0,
+      "clock": "base",
+      "delta": 2,
+      "prior": 2927,
+      "bits": 212,
+      "ones": 56,
+      "wrong": 0,
+      "used": 30,
+      "fanout": {
+        "2": 12,
+        "1": 2
+      },
+      "events": {
+        "registers": 27,
+        "reset_events": 52,
+        "lamp_events": 12,
+        "stopped_levels": [
+          0,
+          1
+        ],
+        "missing_assertions": 54,
+        "first_event": {
+          "omitted": 1,
+          "swapped_d": 5,
+          "early": 7,
+          "pad_polarity": 3,
+          "pad_enable": 1
+        },
+        "restored": true
+      }
+    },
+    "clock": {
+      "key": 0,
+      "init": 0,
+      "clock": "all",
+      "delta": 49,
+      "prior": 2927,
+      "bits": 212,
+      "ones": 56,
+      "wrong": 0,
+      "used": 30,
+      "fanout": {
+        "2": 12,
+        "1": 2
+      },
+      "events": {
+        "registers": 27,
+        "reset_events": 52,
+        "lamp_events": 12,
+        "stopped_levels": [
+          0,
+          1
+        ],
+        "missing_assertions": 54,
+        "first_event": {
+          "omitted": 1,
+          "swapped_d": 5,
+          "early": 7,
+          "pad_polarity": 3,
+          "pad_enable": 1
+        },
+        "restored": true
+      }
+    },
+    "both": {
+      "key": 0,
+      "init": 4194305,
+      "clock": "all",
+      "delta": 51,
+      "prior": 2927,
+      "bits": 212,
+      "ones": 56,
+      "wrong": 0,
+      "used": 30,
+      "fanout": {
+        "2": 12,
+        "1": 2
+      },
+      "events": {
+        "registers": 27,
+        "reset_events": 52,
+        "lamp_events": 12,
+        "stopped_levels": [
+          0,
+          1
+        ],
+        "missing_assertions": 54,
+        "first_event": {
+          "omitted": 1,
+          "swapped_d": 5,
+          "early": 7,
+          "pad_polarity": 3,
+          "pad_enable": 1
+        },
+        "restored": true
+      }
+    },
+    "one": {
+      "key": 1,
+      "init": 4194305,
+      "clock": "all",
+      "delta": 51,
+      "prior": 2927,
+      "bits": 212,
+      "ones": 56,
+      "wrong": 0,
+      "used": 30,
+      "fanout": {
+        "2": 12,
+        "1": 2
+      },
+      "events": {
+        "registers": 27,
+        "reset_events": 52,
+        "lamp_events": 12,
+        "stopped_levels": [
+          0,
+          1
+        ],
+        "missing_assertions": 54,
+        "first_event": {
+          "omitted": 1,
+          "swapped_d": 5,
+          "early": 7,
+          "pad_polarity": 3,
+          "pad_enable": 1
+        },
+        "restored": true
+      }
+    },
+    "single": {
+      "key": 1,
+      "init": 0,
+      "clock": "base",
+      "delta": 2,
+      "prior": 2927,
+      "bits": 212,
+      "ones": 56,
+      "wrong": 0,
+      "used": 30,
+      "fanout": {
+        "2": 12,
+        "1": 2
+      },
+      "events": {
+        "registers": 27,
+        "reset_events": 52,
+        "lamp_events": 12,
+        "stopped_levels": [
+          0,
+          1
+        ],
+        "missing_assertions": 54,
+        "first_event": {
+          "omitted": 1,
+          "swapped_d": 5,
+          "early": 7,
+          "pad_polarity": 3,
+          "pad_enable": 1
+        },
+        "restored": true
+      }
+    },
+    "restore": {
+      "key": 3,
+      "init": 0,
+      "clock": "restore",
+      "delta": 0,
+      "prior": 2927,
+      "bits": 212,
+      "ones": 56,
+      "wrong": 0,
+      "used": 30,
+      "fanout": {
+        "2": 12,
+        "1": 2
+      },
+      "events": {
+        "registers": 27,
+        "reset_events": 52,
+        "lamp_events": 12,
+        "stopped_levels": [
+          0,
+          1
+        ],
+        "missing_assertions": 54,
+        "first_event": {
+          "omitted": 1,
+          "swapped_d": 5,
+          "early": 7,
+          "pad_polarity": 3,
+          "pad_enable": 1
+        },
+        "restored": true
+      }
+    }
+  },
+  "board": "not_run",
+  "timing": "not_verified",
+  "complete": 13,
+  "faults": [
+    "wrong source",
+    "wrong source",
+    "wrong source",
+    "wrong source",
+    "wrong source",
+    "wrong source",
+    "wrong source",
+    "wrong source",
+    "wrong source",
+    "wrong source",
+    "wrong source",
+    "wrong source",
+    "wrong source",
+    "wrong source",
+    "wrong source",
+    "wrong source",
+    "wrong source",
+    "wrong source",
+    "wrong source",
+    "wrong source",
+    "wrong source",
+    "wrong source",
+    "wrong source",
+    "wrong source",
+    "wrong source",
+    "wrong source",
+    "wrong source",
+    "wrong source",
+    "wrong source",
+    "wrong source"
+  ],
+  "restored": true
+}

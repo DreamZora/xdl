@@ -1,0 +1,10 @@
+{
+  "sinks": 14,
+  "distinct": {
+    "known": 30,
+    "ambiguous": 1,
+    "outside": 3,
+    "key": 1
+  },
+  "complete": 0
+}

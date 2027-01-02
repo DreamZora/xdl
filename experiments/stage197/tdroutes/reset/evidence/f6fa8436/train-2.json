@@ -1,0 +1,9 @@
+{
+  "samples": {
+    "hand_blink": 5
+  },
+  "seeds": 2,
+  "bits": 4,
+  "zero": false,
+  "aliases": 0
+}

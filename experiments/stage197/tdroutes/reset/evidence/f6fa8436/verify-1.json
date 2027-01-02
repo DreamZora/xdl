@@ -1,0 +1,10 @@
+{
+  "samples": {
+    "hand_blink": 12,
+    "yadan_blink": 10
+  },
+  "seeds": 10,
+  "bits": 4,
+  "zero": false,
+  "aliases": 0
+}

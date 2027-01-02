@@ -1,0 +1,44 @@
+{
+  "direction": [
+    "reversed",
+    "parallel",
+    "restored"
+  ],
+  "layouts": 114,
+  "enabled": 93,
+  "inactive": 21,
+  "coactive": 1,
+  "coactive_destinations": 1,
+  "known_choices": 24,
+  "observed": 147,
+  "alignment": {
+    "comparisons": 54,
+    "verified": 393
+  },
+  "target": {
+    "selected": 93,
+    "wrong": 0,
+    "extra_missing": 0,
+    "absent": 21,
+    "false_positive": 0,
+    "absent_ones": 0
+  },
+  "rejected": [
+    "field mismatch",
+    "field mismatch",
+    "field mismatch",
+    "field mismatch",
+    "field mismatch",
+    "field mismatch"
+  ],
+  "restored": true,
+  "logic": {
+    "idle": 279017,
+    "idle_ones": 0,
+    "uses": 5,
+    "prior_mismatch": 0,
+    "extra_mismatch": 0
+  },
+  "independent": true,
+  "known_bits": 5
+}
