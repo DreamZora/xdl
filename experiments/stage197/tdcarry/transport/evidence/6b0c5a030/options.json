@@ -1,0 +1,154 @@
+{
+  "revision": "d1bfd340b15ad125eb5839a5dc7c19a94eb9c9af30af8b0e79e520d569beb5aa",
+  "python": "3.14.4",
+  "td_cases": 19,
+  "window": 2927,
+  "board": "not_run",
+  "timing": "not_verified",
+  "unknown": [
+    "C2",
+    "C3",
+    "CA",
+    "C4"
+  ],
+  "version": {
+    "original": {
+      "restored_body": true
+    },
+    "v00": {
+      "version": 0,
+      "reverse_matches": false,
+      "matched_c1_delta": true,
+      "matched_checksum_deltas": 4
+    },
+    "v01": {
+      "version": 1,
+      "reverse_matches": false,
+      "matched_c1_delta": true,
+      "matched_checksum_deltas": 4
+    },
+    "v02": {
+      "version": 2,
+      "reverse_matches": false,
+      "matched_c1_delta": true,
+      "matched_checksum_deltas": 4
+    },
+    "v04": {
+      "version": 4,
+      "reverse_matches": false,
+      "matched_c1_delta": true,
+      "matched_checksum_deltas": 4
+    },
+    "v08": {
+      "version": 8,
+      "reverse_matches": false,
+      "matched_c1_delta": true,
+      "matched_checksum_deltas": 4
+    },
+    "v10": {
+      "version": 16,
+      "reverse_matches": false,
+      "matched_c1_delta": true,
+      "matched_checksum_deltas": 4
+    },
+    "v20": {
+      "version": 32,
+      "reverse_matches": false,
+      "matched_c1_delta": true,
+      "matched_checksum_deltas": 4
+    },
+    "v40": {
+      "version": 64,
+      "reverse_matches": false,
+      "matched_c1_delta": true,
+      "matched_checksum_deltas": 4
+    },
+    "v80": {
+      "version": 128,
+      "reverse_matches": false,
+      "matched_c1_delta": true,
+      "matched_checksum_deltas": 4
+    },
+    "va5": {
+      "version": 165,
+      "reverse_matches": false,
+      "matched_c1_delta": true,
+      "matched_checksum_deltas": 4
+    },
+    "v3c": {
+      "version": 60,
+      "reverse_matches": false,
+      "matched_c1_delta": true,
+      "matched_checksum_deltas": 4
+    },
+    "vff": {
+      "version": 255,
+      "reverse_matches": false,
+      "matched_c1_delta": true,
+      "matched_checksum_deltas": 4
+    },
+    "restore": {
+      "restored_body": true
+    }
+  },
+  "pads": {
+    "pullup": {
+      "c1_low_bits": 0,
+      "affected_frames": 0,
+      "payload_bits": 0,
+      "in_window": 0,
+      "reverse_matches": false
+    },
+    "none": {
+      "c1_low_bits": 11,
+      "affected_frames": 32,
+      "payload_bits": 63,
+      "in_window": 0,
+      "reverse_matches": false
+    },
+    "pulldown": {
+      "c1_low_bits": 8,
+      "affected_frames": 32,
+      "payload_bits": 126,
+      "in_window": 0,
+      "reverse_matches": false
+    },
+    "keeper": {
+      "c1_low_bits": 9,
+      "affected_frames": 30,
+      "payload_bits": 63,
+      "in_window": 0,
+      "reverse_matches": false
+    },
+    "restore": {
+      "c1_low_bits": 0,
+      "affected_frames": 0,
+      "payload_bits": 0,
+      "in_window": 0,
+      "reverse_matches": false
+    }
+  },
+  "rejected": [
+    "register c1",
+    "blocks: checksum suffix",
+    "transfer: checksum suffix",
+    "none: main data changed",
+    "pulldown: main data changed",
+    "keeper: main data changed"
+  ],
+  "suffix_bytes": {
+    "TD": [
+      626681,
+      629223
+    ],
+    "Xumi": [
+      626661,
+      629199
+    ]
+  },
+  "pad_positions": {
+    "none_keeper_overlap": 0,
+    "pulldown_vs_union": 0
+  },
+  "status": "ok"
+}
