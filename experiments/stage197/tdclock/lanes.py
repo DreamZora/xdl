@@ -20,6 +20,9 @@ REMOTE = {key: ("x2y3z1", tile+"z2") for key, tile in
           (("column","x2y2"), ("neighbor","x3y2"), ("vertical","x15y29"),
            ("horizontal","x17y8"), ("diagonal","x19y30"))}
 REMOTE["east"] = ("x19y30z1", "x19y31z2")
+DIVIDER = {"x3y1": ("x3y1z1", "x3y1z2"), "x3y3": ("x3y3z1", "x3y3z2"),
+           "x15y8": ("x15y8z1", "x15y9z2")}
+GROUPS = dict(local=LOCAL, remote=REMOTE, divider=DIVIDER)
 
 
 def positions(group):
@@ -36,7 +39,7 @@ def main():
     collect = sub.add_parser("collect")
     for field in ("out","td-root","license-dir"):
         collect.add_argument("--"+field,type=Path,required=True)
-    collect.add_argument("--group", choices=("initial","fixed","routed","unpacked","placed","pairs","local","remote"),required=True)
+    collect.add_argument("--group", choices=("initial","fixed","routed","unpacked","placed","pairs",*GROUPS),required=True)
     control = sub.add_parser("identity")
     for name in ("original","reload","out"):
         control.add_argument("--"+name,type=Path,required=True)
@@ -48,7 +51,7 @@ def main():
             task.add_argument("--training",type=Path,nargs=4,required=True)
             task.add_argument("--more",type=Path)
             task.add_argument("--transfers",type=Path,nargs="+")
-            task.add_argument("--fanout", choices=("local","remote"))
+            task.add_argument("--fanout", choices=GROUPS)
         if key == "check":
             task.add_argument("--transfers",type=Path,nargs="+",required=True)
     args = cli.parse_args()
@@ -59,7 +62,7 @@ def main():
     args.out.mkdir()
     if args.action == "collect":
         from .__main__ import build
-        if args.group in ("unpacked","placed","pairs","local","remote"):
+        if args.group in ("unpacked","placed","pairs",*GROUPS):
             from .fixtures import ordinary
             text = ordinary(0).replace("    wire global_clk;\n","").replace(
                 "    EG_LOGIC_BUFG spine (.i(clk), .o(global_clk));\n","").replace("posedge global_clk","posedge clk")
@@ -68,9 +71,8 @@ def main():
                 return build(args,args.out/"pair",text,adc,False)
             group = args.group
             args.group = "unpacked"
-            if group in ("local", "remote"):
-                samples = LOCAL if group == "local" else REMOTE
-                for key, sites in samples.items():
+            if group in GROUPS:
+                for key, sites in GROUPS[group].items():
                     placed = adc+"".join(f"set_inst_assignment {{value_reg[{i}]}} {{location = {site};}}\n"
                                          for i, site in enumerate(sites))
                     if build(args, args.out/key, text, placed, False):
@@ -118,7 +120,7 @@ def main():
                 reader.extend(["--ro-bind",(directory/design/"td/design.pnl").resolve(),"/lessons/"+design])
         samples = pairs()
         if args.fanout:
-            samples = LOCAL if args.fanout == "local" else REMOTE
+            samples = GROUPS[args.fanout]
         elif args.more is None:
             samples = {"pair":samples["pair"]}
         for name in samples:
