@@ -184,6 +184,7 @@ jobs:
       - name: Replay the 35T frame inventory and all six region boundaries
         run: |
           python3 -B -m experiments.stage194.targets.xc7_bank target/release/xumi "$RUNNER_TEMP/hardware/xc7-bank"
+          python3 -B -m experiments.stage194.targets.xc7_combined target/release/xumi "$RUNNER_TEMP/hardware/xc7-combined"
       - name: Check the two-stage Cyclone V sector clock selectors
         run: |
           d=experiments/stage194/targets/cv-window
