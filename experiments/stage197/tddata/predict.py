@@ -6,11 +6,11 @@ from pathlib import Path
 import re
 
 if __package__:
-    from .sites import TRAIN, TEST, SAMPLES
+    from .sites import BOUNDARIES, TEST, SAMPLES
     from .__main__ import LABELS
     from .compare import REVISION
 else:
-    from sites import TRAIN, TEST, SAMPLES
+    from sites import BOUNDARIES, TRAIN, TEST, SAMPLES
     from frames import check, Difference
     import readback as control
     import check as reference
@@ -19,7 +19,7 @@ else:
 
 
 def cases(site):
-    return SAMPLES | (LABELS if site == TEST[1] else {})
+    return SAMPLES | (LABELS if site in (TEST[1], BOUNDARIES[1]) else {})
 
 
 def capture(parent, site, inputs, wires):
@@ -79,13 +79,13 @@ def calibrate(wires):
         shifts.append(offset)
     dx, down, dz, group, centre = shifts
 
-    def predict(site, *, include_group=True):
+    def predict(site, *, include_group=True, former=False):
         x, y, z = coordinates(site)
         shift = dx*(x-1) + down*(56-y) + dz*z
         if include_group:
             shift += (x//8)*(group - 8*dx)
-        if y <= 35:
-            shift += centre - 21*down
+        crossings = int(y <= 35) if former else (y < 54) + (y < 18)
+        shift += crossings * (centre - 21*down)
         return moved(origin, shift, z)
 
     # Do not reuse the original sample's SDF at a different placement.
@@ -93,7 +93,7 @@ def calibrate(wires):
     source = re.sub(r"^arcs = \[.*?\]\n(?=\n)", "", source, flags=re.S | re.M)
     source = re.sub(r"^(?:timing_source|delay_ps) = .*?\n", "", source, flags=re.M)
     source = source.replace('"timing", ', '').replace("sdf-local-r1", "table-projection-r1")
-    for site in TEST:
+    for site in TEST + BOUNDARIES:
         rows = predict(site)
         check(len(set(rows)) == 16 and min(rows) >= 0 and max(rows) < 1259*3904, "extent")
         text = source.replace('"@rows"', json.dumps(rows))
@@ -102,7 +102,9 @@ def calibrate(wires):
         folder.mkdir()
         with (folder/"device.toml").open("x") as f:
             f.write(text)
-    return dict(rows={k: predict(k) for k in TEST}, no_group=predict(TEST[2], include_group=False))
+    return dict(rows={k: predict(k) for k in TEST + BOUNDARIES},
+                former={k: predict(k, former=True) for k in TEST + BOUNDARIES},
+                no_group=predict(BOUNDARIES[5], include_group=False))
 
 
 def verify(frames, rows, value):
@@ -116,7 +118,7 @@ def compare(wires):
     private = json.loads(Path("/prediction.json").read_text())
     report = {}
     faults = []
-    for site in TEST:
+    for site in TEST + BOUNDARIES:
         rows = private["rows"][site]
         tables = cases(site)
         images = capture("/validation", site, tables, wires)
@@ -160,17 +162,21 @@ def compare(wires):
             faults.append(control.reject("missing field", identity, rows[:-1]))
             faults.append(control.reject("site prediction", identity, private["rows"][TEST[1]]))
             identity(rows)
-        if site == TEST[1]:
+        if site in (TEST[1], BOUNDARIES[1]):
             faults.append(control.reject("truth order", verify, images["plane0"],
                                          moved(rows, 0, 1), int(LABELS["plane0"], 16)))
             verify(images["plane0"], rows, int(LABELS["plane0"], 16))
-        if site == TEST[2]:
+        if site == BOUNDARIES[5]:
             def crossed(addresses):
                 check(set(addresses) == actual, "column group")
             faults.append(control.reject("column group", crossed, private["no_group"]))
             crossed(rows)
+        result["former_failed"] = set(private["former"][site]) != actual
+    incorrect = {k for k, v in report.items() if v.get("former_failed")}
+    expected = {TEST[3], TEST[6], *(BOUNDARIES[i] for i in (0, 1, 5, 6, 7, 8))}
     return dict(revision=projection.REVISION, training=len(TRAIN), sites=report, rejected=faults,
-                passed=all(v.get("matched") for v in report.values()) and len(faults) == 6)
+                passed=all(v.get("matched") for v in report.values()) and len(faults) == 7
+                and incorrect == expected)
 
 
 def main():
@@ -181,6 +187,7 @@ def main():
     for name in ("kit", "out", "training", "package", "planes"):
         parser.add_argument("--"+name, type=Path, required=True)
     parser.add_argument("--validation", type=Path, help="only for verification of completed predictions")
+    parser.add_argument("--boundaries", type=Path)
     args = parser.parse_args()
     if (args.kit/"revision.txt").read_text().strip() != REVISION:
         parser.error("expected " + REVISION)
@@ -195,7 +202,12 @@ def main():
         reader.extend(["--ro-bind", (here/(src+".py")).resolve(), "/"+key+".py"])
     command = ["/usr/bin/python3", "-SB", "/predict.py"]
     if args.validation:
-        result = run([*reader, "--ro-bind", args.validation.resolve(), "/validation",
+        if not args.boundaries:
+            parser.error("supply both observed and unseen controls")
+        for sites, source in ((TEST, args.validation), (BOUNDARIES, args.boundaries)):
+            for site in sites:
+                reader.extend(["--ro-bind", (source/site).resolve(strict=True), "/validation/"+site])
+        result = run([*reader,
                       "--ro-bind", out/"native", "/native",
                       "--ro-bind", out/"prediction.json", "/prediction.json",
                       "--ro-bind", out/"tables.json", "/tables.json", *command, "verify"], out/"verify.log")
@@ -218,7 +230,7 @@ def main():
     producer = ["--ro-bind", exe, "/xumi", *libs([exe]),
                 "--ro-bind", here/"truth_probe.xum", "/truth_probe.xum",
                 "--ro-bind", here/"pins.json", "/pins.json"]
-    for site in TEST:
+    for site in TEST + BOUNDARIES:
         for name, mask in cases(site).items():
             work = out/"native"/site/name
             work.mkdir(parents=True)
