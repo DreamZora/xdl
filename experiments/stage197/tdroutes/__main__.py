@@ -14,12 +14,18 @@ def main():
     cli = argparse.ArgumentParser(description=__doc__)
     for field in ("td-root", "license-dir", "out"):
         cli.add_argument("--" + field, type=Path, required=True)
-    cli.add_argument("group", choices=("train", "held", "edit", "moves"))
+    cli.add_argument("group", choices=("train", "held", "edit", "moves", "turn"))
     args = cli.parse_args()
     if any(args.out.resolve().is_relative_to(p.resolve()) for p in (args.td_root, args.license_dir)):
         cli.error("keep results outside TD")
     os.umask(0o077)
     args.out.mkdir()
+    if args.group == "turn":
+        for order in ("3425", "4523"):
+            for table in ("0962", "F69D"):
+                if collect(args, f"{order}/{table}", table, order, location="x1y57z1"):
+                    return 1
+        return 0
     if args.group == "moves":
         for site in ("x1y56z1", "x2y56z0", "x1y55z0"):
             for order in HELD:
