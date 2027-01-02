@@ -245,6 +245,12 @@ jobs:
         run: |
           python3 -B -m experiments.stage189.coverage.ice_global "$DATA_ROOT" \
             "$RUNNER_TEMP/evidence/systems195" "$RUNNER_TEMP/evidence/ice-global.json"
+      - name: Compare propagated GateMate timing for both systems against OpenSTA
+        if: inputs.scope == '195' && matrix.family == 'gatemate'
+        run: |
+          sudo apt-get install -y --no-install-recommends opensta
+          bash experiments/stage189/coverage/gm_systems.sh \
+            "$RUNNER_TEMP/evidence/systems195" "$RUNNER_TEMP/evidence/gm-systems"
       - name: Produce native images in isolation and verify by independent decoding
         if: inputs.scope == 'native'
         id: native

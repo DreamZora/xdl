@@ -34,3 +34,17 @@
 - 原 `pulse_count` 和 `masked_bank` 各三颗种子，分别核对 7、55 个引脚。每份的 12、47 个普通输入接收脚分别追到实际引脚、IOES 选择位、开关平面和 IOSEL 输入支路。IOES 与已知的 I/O 延迟链不得互相替代。两例主钟均从 N14（`IO_SB_A8`）经 CLK0 到 GLB0。
 - 掩码存储逐份核对上半块 A0 的 2,048 × 10 位 TDP、无 ECC、无输出寄存、写时保持、时钟/使能/写使能不反相；时钟选择 `0x23` 指向 CLOCK1 与 GLB0 实际连线。不得根据时序文件的序号猜物理脚名、由采样沿猜脉宽字段的沿含义，或把原始第二列零当作另一种脉宽已通过。
 - 分别只改第 14 项沿标签、挪走时钟号 329 的脉宽引用、使输入独热字段同时选两级、更换 IOES 来源、把 A0 时钟换成 CLOCK2 或将其反相。必须按具体字段拒绝，撤销后重新核对。缺高低脉宽、时钟抽头延时和板级窗口的项仍按未覆盖处理。
+
+## 用 195 的物理整机交付检查时序
+
+选 [Actions 的 `target_scope=195`](../../../.github/targets/README.md#在-actions-运行)。沿用原任务的设备数据、独立读取器和本次 `systems195` 目录，以下各在自己的矩阵任务里执行。GateMate 另装 Ubuntu 的 `opensta`。不使用前次的报告代替新镜像。
+
+```bash
+out="$RUNNER_TEMP/evidence"
+case "$FAMILY" in
+  ice40) python3 -B -m experiments.stage189.coverage.ice_global "$DATA_ROOT" "$out/systems195" "$out/ice-global.json" ;;
+  gatemate) bash experiments/stage189/coverage/gm_systems.sh "$out/systems195" "$out/gm-systems" ;;
+esac
+```
+
+[HX8K](../../../docs/stage-189-ice-global.md)从真实入口追到每个采样脚，分别列出名义时钟和同沿预算。[GateMate](../../../docs/stage-189-gm-systems.md)逐角比对独立枚举、原生时序器和 OpenSTA。检查缺弧、缺脉宽、未给出的外部窗口，不能仅凭最差已知余量签核。原计数和存储的独立复跑仍用 `target_scope=native`。
