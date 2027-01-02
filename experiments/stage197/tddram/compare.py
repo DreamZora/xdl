@@ -42,7 +42,8 @@ def main():
     cli = ArgumentParser(description=__doc__)
     for key in ("out","first","labels","package","training","planes","fields","kit"):
         cli.add_argument("--"+key, type=Path, required=True)
-    cli.add_argument("--checks", type=Path)
+    for key in ("checks","free","placement","controls","second","unseen","report"):
+        cli.add_argument("--"+key, type=Path)
     args = cli.parse_args()
     if (args.kit/"revision.txt").read_text().strip() != KIT:
         cli.error("use the pinned Actions program")
@@ -77,7 +78,18 @@ def main():
         from .pair import produce as paired
         paired(args.kit.resolve(), dest)
     else:
-        cli.error("validation not collected yet")
+        if not args.report:
+            cli.error("--report needs a fresh output directory")
+        args.report.mkdir()
+        reader.extend(["--ro-bind", dest/"tables.json", "/tables.json"])
+        for key in ("native","pair"):
+            reader.extend(["--ro-bind", dest/key, "/"+key])
+        for key in ("checks","free","placement","controls","second","unseen"):
+            reader.extend(["--ro-bind",getattr(args,key).resolve(strict=True),"/"+key])
+        proc = run([*reader,*command,"verify"],args.report/"verify.log")
+        if proc.returncode:
+            return proc.returncode
+        save_report(args.report/"report.json",proc.stdout)
     return 0
 
 
