@@ -3,7 +3,7 @@ from pathlib import Path
 import json
 import sys
 
-from port_edits import plan, replace
+from port_edits import normalize, plan, replace
 from frames import check, parse
 from pins import changes, at
 
@@ -51,7 +51,8 @@ def inspect(report):
     rows = {}
     for label in ("a00","a03"):
         def fetch(name):
-            return read(Path("/cuts",label+"_"+name),Path("/plans",label+"_"+name+".pnl").read_text())
+            wanted = normalize(Path("/plans",label+"_"+name+".pnl").read_text())
+            return read(Path("/cuts",label+"_"+name),wanted)
         initial = fetch("base")
         check(initial==fetch("restore"),"prior recovery")
         text = Path("/plans",label+"_base.pnl").read_text()

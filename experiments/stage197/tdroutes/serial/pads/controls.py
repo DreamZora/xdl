@@ -28,7 +28,10 @@ ATTRS = {
 
 
 def plan(name):
-    text = Path("/"+name+".pnl").read_text()
+    return normalize(Path("/"+name+".pnl").read_text())
+
+
+def normalize(text):
     check("package EG4S20NG88;" in text and "yadan_monitor\n" in text, "design")
     labels = set(re.findall(r"^\s+MACRO:(.*)$",text,re.M))
     check(len(labels)==len({v.upper() for v in labels}), "macro collision")
