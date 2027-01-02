@@ -1,0 +1,44 @@
+{
+  "terminals": {
+    "other_slice_data": 37,
+    "clock": 14,
+    "pad": 4,
+    "eligible": 88,
+    "reset": 14
+  },
+  "wires": 46,
+  "steps": 180,
+  "outcomes": {
+    "verified": 71,
+    "unknown_source": 11,
+    "outside": 5,
+    "ambiguous_code": 1
+  },
+  "declared_passes": 13,
+  "pass_visits": 13,
+  "resolved": 1,
+  "routed_passes": 12,
+  "destinations_with_choices": 56,
+  "alternatives": 111,
+  "receivers": {
+    "increment": 17,
+    "counter": 37,
+    "feedback": 17
+  },
+  "by_length": {
+    "2": 26,
+    "3": 30,
+    "5": 5,
+    "4": 8,
+    "1": 2
+  },
+  "fanout": {
+    "1": 30,
+    "2": 15,
+    "11": 1
+  },
+  "tick": 11,
+  "selected_bits": 1902,
+  "total_hops": 201,
+  "cross": 62
+}
