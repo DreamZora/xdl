@@ -240,10 +240,26 @@ def prepare(plan):
             site["writes"] = writes
         record["sites"].append(site)
     excluded = omitted(plan)
+    peripheral = plan.get("peripheral")
+    if peripheral:
+        trigger = peripheral["trigger"]
+        p,v = next(iter(plan["pads"][trigger].items()))
+        group = dict(name="serial_board",triggers=[ports[trigger]],
+                     members=[dict(site=ports[trigger],bit=p,value=bool(v))])
+        record["groups"] = [group]
+        record["requires"].append("groups")
+        for key in ("device","unused"):
+            record["resources"].append(key)
+            group["members"].extend(dict(resource=key,bit=p,value=bool(v))
+                                    for p,v in peripheral[key].items())
+        # Deliberately contrary starting values expose missing zero writes.
+        record["ones"] = sorted(peripheral["unused"])
     for i,dst in enumerate(sorted(plan["active"])):
         src,values = plan["active"][dst]
         item = {"name":"branch"+str(i), "from":src, "to":dst,
                 "writes":[dict(bit=p,value=bool(v)) for p,v in sorted(values.items())]}
+        if peripheral and dst in peripheral["clock"]:
+            item["writes"].extend(dict(bit=p,value=bool(v)) for p,v in peripheral["clock"][dst].items())
         if dst in plan["passes"]:
             pool = "pass_"+dst
             record["pools"][pool]=1

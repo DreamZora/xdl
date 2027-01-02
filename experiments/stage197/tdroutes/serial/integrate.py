@@ -34,6 +34,43 @@ def load():
     return links,pads,upgrades,exits
 
 
+def perimeter(plan, rows, used):
+    controls = json.loads(Path("/periphery.json").read_bytes())
+    roots = {row["root"] for row in rows if row["kind"]=="clock"}
+    clock, = roots
+    check(clock in plan["pads"] and plan["pads"][clock],"no clock trigger")
+    for name in ("device","unused"):
+        group = controls[name]
+        fields = dict(group)
+        check(len(group)==len(fields)>0 and set(fields.values())=={int(name=="device")}
+              and used.isdisjoint(fields), "peripheral conflict")
+        used.update(fields)
+        controls[name] = fields
+    paths = [plan["paths"][row["sink"]] for row in rows if row["kind"]=="clock"]
+    for dst,fields in controls["clock"].items():
+        requirement = dict(fields)
+        check(dst in plan["active"] and all(dst in path for path in paths) and len(paths)==47,
+              "not a shared trunk")
+        check(used.isdisjoint(requirement) and len(fields)==len(requirement) and
+              set(requirement.values())=={1},"trunk overlap")
+        used.update(requirement)
+        controls["clock"][dst] = requirement
+    if Path("/contact.json").exists():
+        extra = json.loads(Path("/contact.json").read_bytes())["clock"]
+        check(len(extra)==1,"expected one independently observed branch")
+        for dst,fields in extra.items():
+            paths = [r for r in rows if dst in plan["paths"][r["sink"]]]
+            check(len(paths)==1 and paths[0]["kind"]=="clock" and ".osclk" in paths[0]["id"] and
+                  dst not in controls["clock"] and not plan["active"][dst][1], "wrong output branch")
+            check(len(fields)==1 and fields[0][1]==1 and fields[0][0] not in used, "branch overlap")
+            controls["clock"][dst] = dict(fields)
+            used.update(dict(fields))
+    controls["trigger"] = clock
+    plan["peripheral"] = controls
+    return dict(device=len(controls["device"]), unused=len(controls["unused"]),
+                shared=sum(len(v) for v in controls["clock"].values()))
+
+
 def exclude_controls(links,locate):
     """Mode fields can track activity without belonging to a routing selector."""
     groups = json.loads(Path("/site-controls.json").read_bytes())
@@ -220,6 +257,9 @@ def expand(report, plan, evidence, rows):
         check(used.isdisjoint(values) and set(values.values())<={0,1},"overlapping selector or pad")
         used.update(values)
     check(len(terminals)+len(pending)==460 and len(before)==280,"coverage ledger")
+    if Path("/periphery.json").exists():
+        check(len(terminals)==460, "incomplete graph")
+        report["peripheral"] = perimeter(plan,rows,used)
     classes = Counter()
     for net,pins in nets.items():
         covered = len(set(pins)&terminals)
@@ -261,6 +301,9 @@ def decode(plan, image, evidence):
             src, = matching
             if dst in plan["extras"]:
                 step,ref = plan["extras"][dst]
+                if dst in plan["widened"] and step["status"] in ("confirmed","equivalent"):
+                    earlier = {p:v for p,v in bits.items() if p not in plan["widened"][dst]}
+                    check(explain(dst,src,earlier,*evidence)=="confirmed","insufficient evidence")
                 check(src==step["src"] and bits==extension(step,ref,evidence[2]),"extra code")
             elif dst not in plan["passes"]:
                 check(explain(dst,src,bits,*evidence)=="confirmed","insufficient evidence")
@@ -279,6 +322,11 @@ def decode(plan, image, evidence):
     for fields in plan.get("sites",{}).values():
         check({p:at(image,p) for p in fields}==fields, "site setting")
         values.update(fields)
+    if "peripheral" in plan:
+        controls = plan["peripheral"]
+        for fields in [controls["device"],controls["unused"],*controls["clock"].values()]:
+            check({p:at(image,p) for p in fields}==fields, "peripheral setting")
+            values.update(fields)
     if "constant" in plan:
         for p,v in plan["constant"]["writes"]:
             check(at(image,p)==v,"constant table")

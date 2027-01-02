@@ -94,6 +94,11 @@ def worker(args):
             mount(cmd,path,"extras/"+str(i)+".json")
         if args.constant:
             mount(cmd,args.constant,"constant.json")
+        if args.periphery:
+            mount(cmd,args.periphery,"periphery.json")
+        if args.shared_wire:
+            require(args.periphery,"clock trunk controls required")
+            mount(cmd,args.shared_wire,"contact.json")
     if args.review:
         mount(cmd, args.review/"data/extended.json","extended.json")
     if args.aliases:
@@ -197,6 +202,8 @@ def main():
         step.add_argument("--functions",type=Path)
         step.add_argument("--registers",type=Path)
         step.add_argument("--constant",type=Path)
+        step.add_argument("--periphery",type=Path)
+        step.add_argument("--shared-wire",type=Path)
     args = cli.parse_args()
     args.archive = args.archive.resolve(strict=True)
     args.out = args.out.resolve()
