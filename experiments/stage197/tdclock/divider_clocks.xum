@@ -1,0 +1,10 @@
+// Observe each clock consumer in the routed divider, including the pad.
+// D and Q are internal probes, not an implementation of the divider datapath.
+module divider_clocks(in clk: clock, in d: uint[15] @pipe, out q: uint[15] @pipe) {
+    domain pipe = rising(clk) reset none
+    sync pipe {
+        reg sample: uint[15]
+        next sample = d
+        drive q = sample
+    }
+}
