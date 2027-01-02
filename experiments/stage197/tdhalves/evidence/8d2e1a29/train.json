@@ -1,0 +1,30 @@
+{
+  "role": "train",
+  "sites": {
+    "z2": {
+      "selector": 1,
+      "changed_outlet": 23,
+      "restore": 0,
+      "same_pnl_except_mode": true,
+      "same_sdf": true,
+      "remote_dependency": "not_verified"
+    },
+    "z3": {
+      "selector": 1,
+      "changed_outlet": 23,
+      "restore": 0,
+      "same_pnl_except_mode": true,
+      "same_sdf": true,
+      "remote_dependency": "not_verified"
+    }
+  },
+  "rejected": [],
+  "fx1": {
+    "interconnect": 21,
+    "iopath": 20
+  },
+  "fx0": {
+    "interconnect": 33,
+    "iopath": 31
+  }
+}

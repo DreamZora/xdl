@@ -1,0 +1,9 @@
+module truth7[T: nat = 2402](
+    in a: bit, in b: bit, in c: bit, in d: bit, in e: bit, in f: bit, in g: bit, out y: bit
+) {
+    let mask: uint[128] = T
+    let key = cat(cat(f, e), cat(cat(d, c), cat(b, a)))
+    let lo = bit_at(shr(slice(mask, 63, 0), key), 0)
+    let hi = bit_at(shr(slice(mask, 127, 64), key), 0)
+    drive y = g ? hi : lo
+}

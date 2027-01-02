@@ -62,3 +62,69 @@ taskset -c 3 python3 -B -m experiments.stage197.tdhalves.five verify \
 ```
 
 [实际变化](evidence/c0c1d7c1/report.json)以相邻两稿为准，按 F、G 分列。缺失路径仍须报告为未知。
+
+## 六输入和七输入：隐式级联究竟发生在哪组
+
+起点 `80757eda`。UG301 v1.5 第 42 页显示六输入时两组五输入接相同 A～E，`mi[0]` 另取一位，两组 `LSFMUX=FUNC5`、`LSFXMUX0=FUNC6`，使用 `fx[0]`。第 40 页另列 `LSFXMUX1=FUNC7`；[公开结构资料](../../../docs/studies/fabric-eg4-yadan.md#让真实物理结构决定选择)称两片 L 可合成 LUT7，但没有给出选择极性和隐式接线。不能从命名推断级联角色。[先前的片内冲突](../../../docs/stage-194-eg4-public.md)只说明占用关系。
+
+1. 先取不对称的六输入表 `62D983B2A6C50962` 和七输入表 `C2713F65F0A7DC1062D983B2A6C50962`，另将各自上下半表对调。按 A 至 G 从低到高顺序，分别用行为 RTL 表达，输入 P2～5、P11～13，输出 P10。TD 沿用前述设置。逐个门级与布线后脚核实，分别观察是否映射成一片或两片 L，记录实际 F/G 的 LUT4 字段、选择脚和末级输出。按实际逻辑接线穷举选择极性，不能把单一用例反推的表序直接当完整行为。若 TD 另行分解，不按预设级联计入。已知公共资料未说明的选择器输出必须有独立依据。
+2. 若行为路径有唯一对应，原先四输入的物理行位置在六、七输入上复用，不能重做位址校准。**先交付原生结果，后生成独立对照**：在保留位置 x3y54 由已确定的接脚与模式显式组合（是否受支持先用初稿确认），六输入两片 L 各测一路，七输入两片合用。仅在允许的模式用固定输出，不通过更换工具隐式路由掩盖失败。预登记真值改动：逐次翻转逻辑行 0、31、32、63，再对七输入翻转 64 和 127，最后撤回。每次都只相对原稿翻一行，要求其他逻辑属性和整条路线不变，每稿对应的 1,259 个主帧负载差异仅一位，末次回原值。检查全部行，错位、半表/片间调换、单翻边界位、CRC 错误和恢复。
+3. 生产使用同一 Actions 程序，不使用 TD 外围。若物理原语级联不可独立指定，记录具体错误及适用条件；不能用无法核实的暗线或缺失 SDF 得出真实可达性。程序、试验及保护同前。
+
+### 保留首个负例：七输入没有走 FUNC7
+
+`63b88cdf` 两份行为六输入稿实际各用了两张 LUT5 和一张 LUT3，先反相半表再由末级选择并恢复极性。七输入各用两张 LUT6 和一张 LUT3；两片真实 L 选择 `LSFXMUX0=FUNC6`、MI[0] 接第六位，末级为一片 M。没有 `FUNC7`，故不以这四份实现证明隐式级联。[DS300 结构图](https://anlogic.oss-cn-shanghai.aliyuncs.com/web_doc/工具与资料下载/技术文档/EG4/数据手册/DS300_Eagle_Datasheet.pdf#page=12)中的片间 LUT6 I/O 不能由这份外部选择器推断其方向和开关。原两种行为网表按实际端口和最终主帧内容逐行复查，尤其看六输入两半反相和七输入显式选择的不同。
+
+下一步固定同一逻辑块 x3y54：六输入分别放 z2、3，低 32 行取组 0，高 32 行取组 1，均从 `fx[0]` 出。七输入明确采用两片 L 加一片 M，在 z0 的 F0 用一张四输入表实现 2:1 选择，第四脚闲置，两半行重复；绝不当作 FUNC7。这组的高低位置按实际 Xumi 生成的接线事先冻结，检查全部 128 行，必须与相同位置、相同极性的 TD 自有例化镜像的表位变化一致。高低两路可交换位置，但不能改变选择器和内容的对应。若一次合成没有得到应有的组合边界，另列该局限。每个宽度沿用上述逐次变更，三组分别核对 6、6、8 份。
+
+`594ddb36` 已生成 20 份原生宽表交付。七输入实际为前六输入共享、组 z2 在低半，z3 在高半，单路 M 分别接 g、低半结果、高半结果，第四输入未使用。观察到末级真值 `E4E4`，与手算 `g ? 高半 : 低半` 在两个未用地址值上均一致。TD 确认组将按这个固定次序例化。前四份普通 RTL 的真实映射另查逐个实际输入、末级选择及位表，不能用这一份位置说明它们也用了相同的布局。
+
+### 复查宽表
+
+沿用[四输入环境](#在原隔离环境复跑)和[五输入使用的 ORIGIN](#用既有字段复核五输入组合)。以下按原次序采集独立行为对照、生成原生结果、采集物理对照，再复查。
+
+```bash
+wide() {
+    taskset -c 3 python3 -B -m experiments.stage197.tdhalves.wide \
+        --td-root "$TD_ROOT" --license-dir "$TD_LICENSE_DIR" --group "$1" --out "$PRIVATE/$1"
+}
+wide behavior
+taskset -c 3 python3 -B -m experiments.stage197.tdhalves.wide_project \
+    --kit "$KIT" --prepared "$PRIVATE/prepared" --predictions "$PREDICTIONS" --out "$PRIVATE/wide"
+wide physical
+taskset -c 3 python3 -B -m experiments.stage197.tdhalves.wide_check \
+    --prepared "$PRIVATE/prepared" --predictions "$PREDICTIONS" --training "$TRAINING" \
+    --origin "$ORIGIN" --behavior "$PRIVATE/behavior" --physical "$PRIVATE/physical" \
+    --native "$PRIVATE/wide/native" --out "$PRIVATE/wide-check"
+```
+
+[逐稿判据](evidence/8b933519/report.json)以同组 first 为基准。宽表字段之外不得有任何其他负载变化。所有物理位置只在受控环境读写。
+
+### FUNC7 可否通过手册中的模式选择真实连通？
+
+`21a2b9d4` 已见四份普通行为 RTL 都不选 FUNC7。进一步检查是工具不能识别手册名，还是承认该值但不保留远端依赖。内附 `arch/eagle_macro.v` 的明文宏注释在 LSFXMUX1 旁列出 FUNC6，UG301 §19.3 却列 FUNC7；不依据注释或用户字符串通过综合推断支持。
+
+保留 `wide.v` 中两片 L 及 128 行初值，去掉末级 M。在其中一片让 MI[1] 接第七位，`LSFXMUX1` 明确取 FUNC7 并从 `fx[1]` 直出，另一片用单独的 P14 引出 `fx[0]`，避免无用输出被删除；两片互换角色复查，再换回明确的可用控制模式。保持其余材料不变。若拒绝，分别定位命令、首条错误、警告和终止状态；若接受，则逐稿查真实位置、工作模式、出口、对端保留、连接和 SDF。检查是否有证据能说明另一半的实际传播。没有完整数字模型、实际源端到输出的组合依据和物理控制字段时，仍不能将两片判为已验证的 LUT7，不推断级联可用。
+
+`6053a3f7` 的两次 FUNC7 和两次 FUNC6 直出均正常退出，PNL 和物理属性均保留目标。前两份 SDF 比后两份少 12 条 INTERCONNECT 和 11 条 IOPATH。改变输出脚本身也会改变路由，不能据此认定 FUNC7 引起时延漏项。追加同脚对照：`fx[1]` 和其他接线不动，只把 LSFXMUX1 从 FUNC7 改成手册给出的 LUTG，再恢复 FUNC7；检查所有有序路线、属性、主帧位差和时延，区分功能选择变化、端口相关漏项和另行改道。若只改参数且实际连接不变，预期其他表内容相同，主帧至少存在一个不同位。结果仍不能证明远端来源、选择极性或默认状态。
+
+`6643eaa9` 两片实际观测到 FUNC7 与 LUTG 之间恰好一位不同，两个角色的 PNL 排除头部时间和该字段后完全一致，SDF 排除日期后也相同。再验证两个同时存在的假说：该位是仅限当前条件的局部关联位，且与相应 L 的 LUT4 行有同样的位移。使用在另一列组、两条时钟脊之外的 x38y4，先按先前确定的相对位移预测，再收一套相同八稿。正确时要求随移动保持同一对应、极性、地址不落在已核十二张表内、恢复不改任何负载。另查两位置两角色中用 FX0 替换 FX1 时关联或路由是否相同。错取另一片、把换脚差分当作模式位、同脚撤回未清除均须拒绝。该关联即使通过也不是级联逻辑或实际传播的证据。
+
+### 复查固定出口和模式差分
+
+用 `cascade` 采集第一处，调用 `cascade_check` 生成受控的位置预测。再指定 `--remote` 采集第二处，`--proposal` 仅传入先前的受控预测。报告只公布数量，不导出地址和厂商材料。
+
+```bash
+td=(--td-root "$TD_ROOT" --license-dir "$TD_LICENSE_DIR")
+model=(--prepared "$PRIVATE/prepared" --predictions "$PREDICTIONS" --training "$TRAINING")
+taskset -c 3 python3 -B -m experiments.stage197.tdhalves.cascade \
+    "${td[@]}" --out "$PRIVATE/near"
+taskset -c 3 python3 -B -m experiments.stage197.tdhalves.cascade_check \
+    "${model[@]}" --samples "$PRIVATE/near" --out "$PRIVATE/prediction"
+taskset -c 3 python3 -B -m experiments.stage197.tdhalves.cascade \
+    "${td[@]}" --remote --out "$PRIVATE/far"
+taskset -c 3 python3 -B -m experiments.stage197.tdhalves.cascade_check \
+    "${model[@]}" --proposal "$PRIVATE/prediction" --samples "$PRIVATE/far" --out "$PRIVATE/checked"
+```
+
+注意 `remote_dependency=not_verified`：TD 保留属性与位差，不提供从远侧半表到汇合点的独立数字行为证据。

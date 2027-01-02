@@ -1,0 +1,7 @@
+module truth6[T: nat = 2402](
+    in a: bit, in b: bit, in c: bit, in d: bit, in e: bit, in f: bit, out y: bit
+) {
+    let mask: uint[64] = T
+    let key = cat(cat(f, e), cat(cat(d, c), cat(b, a)))
+    drive y = bit_at(shr(mask, key), 0)
+}
