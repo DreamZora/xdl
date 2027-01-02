@@ -1,0 +1,41 @@
+{
+  "nodes": 26,
+  "edges": 25,
+  "rejected": [
+    "not a single directed hop",
+    "not a single directed hop"
+  ],
+  "protected": 3139,
+  "cases": {
+    "d": {
+      "original": 2,
+      "other": 4,
+      "distinct": 10,
+      "common": 0,
+      "ones": 3
+    },
+    "ce": {
+      "original": 3,
+      "other": 4,
+      "distinct": 12,
+      "common": 0,
+      "ones": 5
+    },
+    "rst": {
+      "original": 2,
+      "other": 3,
+      "distinct": 4,
+      "common": 0,
+      "ones": 1
+    },
+    "clk": {
+      "original": 4,
+      "other": 4,
+      "distinct": 7,
+      "common": 5,
+      "ones": 4
+    }
+  },
+  "overlap": {},
+  "entry": 9
+}
