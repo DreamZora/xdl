@@ -1,0 +1,37 @@
+# 从一个 MSLICE 扩展到同一逻辑块的其余表
+
+2027-01-02 UTC · 起点 `284f3d3e` · [原先的单表外推](../tddata/sites.md) · [上游反例](../../../docs/studies/pir-regressions.md) · [固定程序](https://github.com/DreamZora/xumi/actions/runs/53215857912)
+
+## 预登记：名字中的 F 和 G 不能替代实际输出
+
+[UG301 v1.5](https://anlogic.oss-cn-shanghai.aliyuncs.com/web_doc/工具与资料下载/技术文档/EG4/使用指南/8fh487dsjhwre78gion3q4/UG301_EAGLE%20Series%20FPGA%20Libraries%20Guide%20for%20HDL%20Designs.pdf) 第 19、20 章和本机同版手册：逻辑模式下每片 M 含两张四输入表，L 有两组 F、G 输入表。只观察四输入 `a,b,c,d`，地址低位在前。第 i 组 M 和 L 的 F 经 `f[i]`，L 的 G 经 `fx[i]`；L 用 D 和 C 直通，排除 E、MI、FUNC5/6/7 和进位。此次不假设它们能同时使用，也不沿用某张表的脚距或相邻行交换。
+
+1. TD 2026.2_SP1，EG4S20NG88、NA，种子 1、单线程。分别固定一张表，原有 P2～P5 输入和 P10 输出。每份只用一片 M 或 L、无寄存器，物理约束 z0、1 为 M，z2、3 为 L。核对选中脚和另一组接零、表的逻辑属性、物理站点、门级与布线网表，以及实际 PNL 有序连线和 SDF。若工具拒绝直接输出该脚或隐式更换模式，不把位变化当作已验证逻辑。
+2. 训练位置 x1y56，每片 M 只测 F1，两片 L 各测 F0、G0、F1、G1。逐一给出 `0962` 与[五次行标签](../tddata/README.md#在同一位置区分-16-行-lut-内容)，独立按 `row+1` 的编码核对响应。要求每张表 16 个不同的行位，极性可确定；训练中的端点、位置、其他模式及有序连线全部相同。十张表不得互相覆盖，亦不得与[原两张 M 的 F0](../tddata/sites.md)重叠。缺项不补零。
+3. 保持每一 z 的逻辑行顺序，**只用既有 M.F0 的平移**预测同一位置其他表。沿用原先跨列组与时钟脊的修订；用同一 z0 参照，不把 z1 的交换顺序移给其他表。训练时未用的 x3y54 和 x38y4 区域分别靠近和越过时钟脊。先从纯声明向同一个 Actions 程序供给这两处的十张表各 `0962`、`F69D` 和 `A6C5`，再采集相应 TD 的已布线数据。独立检查每份每行取值，反相改 16 位，非对称表变化由逻辑异或计算。按[真实换脚反例](../../../docs/stage-194-eg4-pins.md)，**不同位置之间不直接比较负载差**，同址各次实际接线和延迟需相同；每个同址改稿的完整 1,259 帧负载差必须相同。镜像只含表的观察字段，不能下载。
+4. 错稿：交换地址 0、1，漏一位，颠倒极性，借用相邻表，错用 F 输出代替 G，篡改主帧校验，均要分别拒绝。恢复真实输入后逐址通过。核查模式、接线和实际传输，防止[同脚换模式](../../../docs/stage-187-fracture.md)及[错误归因于可达路径](../../../docs/stage-194-eg4-graph.md)。不将命令返回成功、位数统计或空白外围当行为验收。
+
+## 在原隔离环境复跑
+
+先按 [TD 对照](../tddata/README.md#离线复跑)准备 TD_ROOT、TD_LICENSE_DIR、KIT 和原封装报告。以下用 `$ORIGINAL` 表示原单表目录（含 resources、planes），`$TRAINING` 表示[跨站点对照](../tddata/sites.md)的五对训练稿目录，`$PREDICTIONS` 表示修订 `284f3d3e` 生成的私有预测目录。用不在源码内的新目录 PRIVATE。从仓库根执行；只在授权的离线对照主机使用。原始日志与地址不得上传。
+
+```bash
+set -eu
+umask 077
+mkdir "$PRIVATE"
+collect() {
+    taskset -c 3 python3 -B -m experiments.stage197.tdhalves \
+        --td-root "$TD_ROOT" --license-dir "$TD_LICENSE_DIR" --group "$1" --out "$PRIVATE/$1"
+}
+collect first
+collect labels
+taskset -c 3 python3 -B -m experiments.stage197.tdhalves.compare train \
+    --kit "$KIT" --first "$PRIVATE/first" --labels "$PRIVATE/labels" \
+    --planes "$ORIGINAL/planes" --package "$ORIGINAL/resources/inventory" \
+    --m1 "$TRAINING/x1y56z1" --predictions "$PREDICTIONS" --out "$PRIVATE/prepared"
+collect test
+taskset -c 3 python3 -B -m experiments.stage197.tdhalves.compare verify \
+    --test "$PRIVATE/test" --prepared "$PRIVATE/prepared" --out "$PRIVATE/verification"
+```
+
+`prepared/fields.json` 仅包含原位置的十张表，键如 `z2_G1`，每项按逻辑行列出主帧有效负载内的 16 个位址，从首帧首字节高位起算。`model/shift.json` 是两个目标相对于该处的位移。校准进程只读取原位置的标签及先前 M.F0 的观察，不读待测位置上其他表的 TD 稿。生产进程没有原工程、TD 或厂商镜像。最后核对 `verification/report.json` 的 20 组输出和六个错稿。程序、覆盖与限制见[结果](../../../docs/stage-194-eg4-halves.md)。

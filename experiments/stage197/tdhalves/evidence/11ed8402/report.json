@@ -1,0 +1,218 @@
+{
+  "revision": "c029a582f0a8ba0d7c4ff12b25ca41d78895678c301a91621ab1ef458a782856",
+  "initial_controls": 60,
+  "fields": 10,
+  "native_images": 60,
+  "validation_controls": 60,
+  "observed_sites": {
+    "x3y54_z0_F1": {
+      "changes": {
+        "first": 0,
+        "inverse": 16,
+        "other": 11
+      },
+      "frames": 2,
+      "interconnect": 10,
+      "iopath": 9
+    },
+    "x3y54_z1_F1": {
+      "changes": {
+        "first": 0,
+        "inverse": 16,
+        "other": 11
+      },
+      "frames": 2,
+      "interconnect": 10,
+      "iopath": 9
+    },
+    "x3y54_z2_F0": {
+      "changes": {
+        "first": 0,
+        "inverse": 16,
+        "other": 11
+      },
+      "frames": 4,
+      "interconnect": 10,
+      "iopath": 9
+    },
+    "x3y54_z2_F1": {
+      "changes": {
+        "first": 0,
+        "inverse": 16,
+        "other": 11
+      },
+      "frames": 4,
+      "interconnect": 10,
+      "iopath": 9
+    },
+    "x3y54_z2_G0": {
+      "changes": {
+        "first": 0,
+        "inverse": 16,
+        "other": 11
+      },
+      "frames": 4,
+      "interconnect": 10,
+      "iopath": 9
+    },
+    "x3y54_z2_G1": {
+      "changes": {
+        "first": 0,
+        "inverse": 16,
+        "other": 11
+      },
+      "frames": 4,
+      "interconnect": 5,
+      "iopath": 5
+    },
+    "x3y54_z3_F0": {
+      "changes": {
+        "first": 0,
+        "inverse": 16,
+        "other": 11
+      },
+      "frames": 4,
+      "interconnect": 10,
+      "iopath": 9
+    },
+    "x3y54_z3_F1": {
+      "changes": {
+        "first": 0,
+        "inverse": 16,
+        "other": 11
+      },
+      "frames": 4,
+      "interconnect": 10,
+      "iopath": 9
+    },
+    "x3y54_z3_G0": {
+      "changes": {
+        "first": 0,
+        "inverse": 16,
+        "other": 11
+      },
+      "frames": 4,
+      "interconnect": 10,
+      "iopath": 9
+    },
+    "x3y54_z3_G1": {
+      "changes": {
+        "first": 0,
+        "inverse": 16,
+        "other": 11
+      },
+      "frames": 4,
+      "interconnect": 5,
+      "iopath": 5
+    },
+    "x38y4_z0_F1": {
+      "changes": {
+        "first": 0,
+        "inverse": 16,
+        "other": 11
+      },
+      "frames": 2,
+      "interconnect": 10,
+      "iopath": 9
+    },
+    "x38y4_z1_F1": {
+      "changes": {
+        "first": 0,
+        "inverse": 16,
+        "other": 11
+      },
+      "frames": 2,
+      "interconnect": 10,
+      "iopath": 9
+    },
+    "x38y4_z2_F0": {
+      "changes": {
+        "first": 0,
+        "inverse": 16,
+        "other": 11
+      },
+      "frames": 4,
+      "interconnect": 10,
+      "iopath": 9
+    },
+    "x38y4_z2_F1": {
+      "changes": {
+        "first": 0,
+        "inverse": 16,
+        "other": 11
+      },
+      "frames": 4,
+      "interconnect": 10,
+      "iopath": 9
+    },
+    "x38y4_z2_G0": {
+      "changes": {
+        "first": 0,
+        "inverse": 16,
+        "other": 11
+      },
+      "frames": 4,
+      "interconnect": 10,
+      "iopath": 9
+    },
+    "x38y4_z2_G1": {
+      "changes": {
+        "first": 0,
+        "inverse": 16,
+        "other": 11
+      },
+      "frames": 4,
+      "interconnect": 5,
+      "iopath": 5
+    },
+    "x38y4_z3_F0": {
+      "changes": {
+        "first": 0,
+        "inverse": 16,
+        "other": 11
+      },
+      "frames": 4,
+      "interconnect": 10,
+      "iopath": 9
+    },
+    "x38y4_z3_F1": {
+      "changes": {
+        "first": 0,
+        "inverse": 16,
+        "other": 11
+      },
+      "frames": 4,
+      "interconnect": 10,
+      "iopath": 9
+    },
+    "x38y4_z3_G0": {
+      "changes": {
+        "first": 0,
+        "inverse": 16,
+        "other": 11
+      },
+      "frames": 4,
+      "interconnect": 10,
+      "iopath": 9
+    },
+    "x38y4_z3_G1": {
+      "changes": {
+        "first": 0,
+        "inverse": 16,
+        "other": 11
+      },
+      "frames": 4,
+      "interconnect": 5,
+      "iopath": 5
+    }
+  },
+  "rejected": [
+    "truth mismatch",
+    "row coverage",
+    "truth mismatch",
+    "truth mismatch",
+    "output lane",
+    "CRC 1258"
+  ],
+  "restored": true
+}
