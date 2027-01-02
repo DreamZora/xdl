@@ -215,7 +215,7 @@ def run(work, starts, expected, period, outputs):
     return list(rows.values())
 
 
-def compare(root, record, corner, systems):
+def compare(root, record, corner, systems, *, missing_outputs=()):
     case = record["case"]
     seed = record["seed"]
     if systems:
@@ -240,7 +240,9 @@ def compare(root, record, corner, systems):
         pads = {r["to"]: r for r in view["outputs"]}
         require(len(starts) == len(view["internal"]) == 4 and set(starts) == expected.keys()
                 and len(outputs) == len(view["outputs"]) == 5 and outputs.keys() == pads.keys()
-                and all(isinstance(r[field], int) for r in pads.values() for field in ("setup_ps", "hold_ps"))
+                and set(missing_outputs) <= pads.keys()
+                and all((r[field] is None if i in missing_outputs else isinstance(r[field], int))
+                        for i, r in pads.items() for field in ("setup_ps", "hold_ps"))
                 and set(outputs.values()) == {"ready", "pending", "tag", "total[0]", "total[1]"},
                 "incomplete system endpoints")
         constraints = report["constraints"]
@@ -250,6 +252,11 @@ def compare(root, record, corner, systems):
                 and {b["port"]: b["width"] for b in limits} == dict(ready=1, pending=1, tag=1, total=2)
                 and all((b["clock"], b["edge"], b["min_ns"], b["max_ns"]) == ("clk", "rising", "0", "1/10")
                         for b in limits), "changed output timing window")
+        for i in missing_outputs:
+            require(pads[i]["paths"] and all(path["setup_ps"] is None and path["hold_ps"] is None
+                                             for path in pads[i]["paths"]), "known output dropped")
+            del outputs[i]
+            del pads[i]
         expected.update(pads)
     with TemporaryDirectory() as tmp:
         work = Path(tmp)
@@ -269,6 +276,8 @@ def compare(root, record, corner, systems):
                                            for row in view["internal"]))
     if systems:
         result.update(variant=record["variant"], launches="registers_only")
+    if missing_outputs:
+        result["missing_outputs"] = sorted(missing_outputs)
     return result
 
 

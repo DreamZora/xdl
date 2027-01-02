@@ -12,6 +12,7 @@ from experiments.stage189.coverage import cells, gm_systems, links, sta
 from experiments.stage189.coverage.__main__ import load, read
 from experiments.stage189.coverage.links import require
 from experiments.stage195.systems.__main__ import PARTS, run, save
+from . import feedback
 
 BASE = (1, 7, 41)
 EXTRA = (2, 3, 4, 5, 6, 8, 9, 10, 11)
@@ -24,6 +25,7 @@ def inputs(row):
 
 
 def score(record, design):
+    gap = record.get("feedback")
     limits = []
     known = {}
     require(set(record["corners"]) == set(CORNERS), "corner inventory")
@@ -33,7 +35,9 @@ def score(record, design):
             rows = view[kind]
             require(len(rows) == count, (name, kind))
             for check in ("setup_ps", "hold_ps"):
-                margin = min(r[check] for r in rows)
+                values = [r[check] for r in rows if r[check] is not None]
+                require(len(values) == count - int(bool(gap) and kind == "outputs"), (name, kind, check))
+                margin = min(values)
                 require(margin >= 0, (name, kind, check, margin))
                 known[name][kind + "_" + check] = margin
         limits.extend((name, group) for group in view["ioes_conditions"])
@@ -42,6 +46,7 @@ def score(record, design):
     low = worst["minimum_required_ps"]
     high = min(group["maximum_allowed_ps"] for _, group in limits)
     return dict(seed=record["seed"], image_sha256=record["image_sha256"], known=known,
+                sites=record["sites"], status="incomplete" if gap else "compared", feedback=gap,
                 groups=len(limits), positive=sum(g["minimum_required_ps"] > 0 for _, g in limits),
                 lower_ps=low, upper_ps=high, allows_zero=low <= 0 <= high,
                 worst=dict(corner=corner, bit=worst["bit"], path=path,
@@ -50,12 +55,16 @@ def score(record, design):
 
 def comparison(rows):
     def best(seeds):
-        return min((rows[s] for s in seeds), key=lambda r: (r["lower_ps"], -r["upper_ps"], r["seed"]))
+        return min((rows[s] for s in seeds if rows[s]["status"] == "compared"),
+                   key=lambda r: (r["lower_ps"], -r["upper_ps"], r["seed"]))
 
     before, after = best(BASE), best(EXTRA)
-    return dict(baseline=before["seed"], candidate=after["seed"],
+    require(set(rows) == set(BASE + EXTRA), "incomplete seed inventory")
+    return dict(baseline=before["seed"], candidate=after["seed"], best=best(BASE + EXTRA)["seed"],
+                incomplete=[s for s in rows if rows[s]["status"] == "incomplete"],
                 reduction_ps=before["lower_ps"] - after["lower_ps"],
-                allows_zero=[s for s in rows if rows[s]["allows_zero"]], samples=list(rows.values()))
+                allows_zero=[s for s in rows if rows[s]["status"] == "compared" and rows[s]["allows_zero"]],
+                samples=list(rows.values()))
 
 
 def main():
@@ -118,10 +127,15 @@ def main():
     for delivery in deliveries:
         record = delivery[0]
         try:
-            gm_systems.measure(*delivery, edges, ioes, tables)
+            gap = feedback.inspect(record, delivery[1], delivery[-1], ioes)
+            missing_outputs = set()
+            if gap:
+                record["feedback"] = gap
+                missing_outputs = {p["to"] for p in gap["paths"] if p["class"] == "output"}
+            gm_systems.measure(*delivery, edges, ioes, tables, feedback=gap)
             records.append(record)
             for name in CORNERS:
-                checks.append(sta.compare(out, record, name, True))
+                checks.append(sta.compare(out, record, name, True, missing_outputs=missing_outputs))
             scores[record["case"], record["variant"]][record["seed"]] = score(record, delivery[3])
         except Exception:
             row = delivery[-1].parent
@@ -132,12 +146,16 @@ def main():
     save(out / "coverage.json", dict(**metadata, runs=records))
     version = subprocess.check_output(["sta", "-version"], text=True).strip()
     save(out / "sta.json", dict(**metadata, version=version, runs=checks))
-    summary = dict(**metadata, baseline=BASE, extra=EXTRA, failed=failed, groups={})
+    incomplete = [f"{top}-2/{seed}/{variant}" for (top, variant), rows in scores.items()
+                  for seed, sample in rows.items() if sample["status"] == "incomplete"]
+    summary = dict(**metadata, baseline=BASE, extra=EXTRA, failed=failed, incomplete=incomplete,
+                   planned=len(GROUPS) * len(BASE + EXTRA), groups={})
     for (top, variant), rows in scores.items():
         summary["groups"][f"{top}/{variant}"] = (comparison(rows) if not failed else
                                                 dict(samples=list(rows.values())))
     save(out / "summary.json", summary)
     require(not failed, failed)
+    print("Additional register path gaps, excluded from selection:", incomplete)
     for key, group in summary["groups"].items():
         print(key, "reduction (ps)", group["reduction_ps"], "allows zero", group["allows_zero"])
 
