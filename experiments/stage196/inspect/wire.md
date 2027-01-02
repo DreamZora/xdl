@@ -13,3 +13,11 @@
 
 - 前 60 份：4,816 项，原 42 位字段应有 1,169 项匹配一个来源，扩展 96 位后为 3,997 项；新 24 份为 1,412 项，306 → 1,197。未测的接法不提供推断。每项检查全部候选的相容性和显式冲突，不能只比较匹配个数。
 - 对原先有相同代码的不同来源，完整字段能分辨时再用旧字段读取同一个原件，必须重新看到多种可能。只错误替换一项独立预期、交换一个声明的激活值、截断末尾字符后应在对应层拒绝。撤回后整批候选相同。使用原 TD 同机对照的受控输入与新修订 Actions 构建的程序，不采集速度。
+
+在已授权的同机环境用[相同的 TD 样本和查询范围](../../stage197/tdroutes/separation.md#冻结结果与复跑)。`WIRE_KIT` 为本轮 Actions 的 `pir-linux-x86_64` 目录。只有最后的 `report.json` 含可公开统计，配置、来源列表和中间文件不得上传。
+
+```bash
+python3 -B -m experiments.stage197.tdroutes.wire_check --kit "$WIRE_KIT" \
+    --check "$PRIVATE/extended-score" --serial "$SERIAL" --switches "$PRIVATE/switches" \
+    --selectors "$PRIVATE/selectors" --out "$PRIVATE/wire-observations"
+```
