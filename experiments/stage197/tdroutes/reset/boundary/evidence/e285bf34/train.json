@@ -1,0 +1,20 @@
+{
+  "direction": [
+    "reversed",
+    "parallel",
+    "restored"
+  ],
+  "layouts": 116,
+  "enabled": 53,
+  "inactive": 63,
+  "coactive": 0,
+  "coactive_destinations": 0,
+  "known_choices": 37,
+  "observed": 208,
+  "positive": 2,
+  "negative": 0,
+  "samples": 1147,
+  "searched": 6867,
+  "minimum_errors": 0,
+  "best": 1
+}
