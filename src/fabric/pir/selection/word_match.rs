@@ -230,9 +230,9 @@ impl Probe<'_> {
             .filter(|s| discrete_register(&s.kind))
             .filter_map(|s| s.pins.get("Q").copied())
             .collect();
-        let observed = design.signals.iter().find_map(|s| match s.role {
-            Role::Output { drive } if matches!(&design.nodes[drive].op, Op::Ref(n) if n == &word.name) => Some(s),
-            _ => None,
+        let observed = design.signals.iter().find(|s| {
+            matches!(s.role, Role::Output { drive }
+                if matches!(&design.nodes[drive].op, Op::Ref(n) if n == &word.name))
         });
         let terminals = if let Some(output) = observed {
             pads(sites, pins, output, false)?
