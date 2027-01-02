@@ -109,7 +109,7 @@ def audit():
     for name in ("taps", "enables"):
         if name in merged.split(","):
             claims[name] = site_additions(name, packages["combined"])
-    for name in ("leaves","fx","ingress","arcs"):
+    for name in ("leaves","fx","ingress","arcs","pad_reset"):
         if name in merged.split(","):
             claims[name] = switches(name, packages["combined"])
     if "unused" in merged.split(","):
@@ -147,6 +147,8 @@ def audit():
             added = additions(old, chosen, previous, footprint(graph))
             result = audit_expansion(before, after, ref, previous, groups, committed=added)
             if name == "combined" and "ingress" in groups:
+                if "pad_reset" in groups:
+                    report.setdefault("pad_reset", {})[case] = pad_reset(graph, Path("/combined",case), groups["pad_reset"])
                 if "arcs" in groups:
                     report.setdefault("arc_activation", {})[case] = arcs(graph, case)
                 if "boundary" in groups:
@@ -218,6 +220,10 @@ def switches(label, package):
         clock = {s:v for s,v in expected.items() if not s.startswith("reset")}
         check(len(clock) == 6 and all(len(v) == 4 and clock[s[:-1]+"0"] == clock[s[:-1]+"3"]
                                       for s,v in clock.items()), "rail choices")
+    elif label == "pad_reset":
+        check(expected.keys() == {"p23_rst_0_0","p23_rst_1_1"} and
+              expected["p23_rst_0_0"] == expected["p23_rst_1_1"] and
+              len(values) == sum(values.values()) == 1, "reset alternatives")
     elif label == "arcs":
         check(len(expected) == len(values) == sum(values.values()) == 14, "arc count")
     elif label == "ingress":
@@ -397,6 +403,31 @@ def arcs(graph, case):
         a,b = sorted(actual)[:2]
         result["rejected"] = reject("changed switch owner", identity, actual | {a:actual[b],b:actual[a]})
         identity(actual)
+    return result
+
+
+def pad_reset(graph, root, fields):
+    old = load("/prior-edges.toml")
+    labels = ("p23_rst_0_0", "p23_rst_1_1")
+    original = {s["name"]:s for s in old["switches"] if s["name"] in labels}
+    first, second = (original[k] for k in labels)
+    check(first["to"] == second["to"] and first["from"] != second["from"], "pad alternatives")
+    check(all(({**s,"writes":[w for w in s["writes"] if w["bit"] not in fields]} == original[s["name"]])
+              for s in graph["switches"] if s["name"] in labels), "changed pad predecessor")
+    table = json.loads((root/"report.json").read_bytes())["device_bindings"]
+    layout = json.loads((root/"layout.json").read_bytes())
+    names = {(s["from"],s["index"]):s["name"] for s in table["switches"]}
+    routes = [{names[tuple(h)] for h in path} for path in layout["routes"].values()]
+    owners = [path & set(labels) for path in routes if path.intersection(labels)]
+
+    def verify(uses):
+        check(uses == [{labels[0]}], "wrong active branch")
+    result = dict(checked=2, active=len(owners))
+    verify(owners)
+    if root.name == "base":
+        result["rejected"] = [reject("wrong active branch", verify, [{labels[1]}]),
+                              reject("wrong active branch", verify, [set(labels)])]
+        verify(owners)
     return result
 
 
