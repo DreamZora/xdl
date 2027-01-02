@@ -1,0 +1,125 @@
+{
+  "clocked": {
+    "simple-23": {
+      "controlled": false,
+      "checked": 10
+    },
+    "simple-27": {
+      "controlled": false,
+      "checked": 6
+    },
+    "reset-23": {
+      "controlled": true,
+      "checked": 10
+    },
+    "reset-27": {
+      "controlled": true,
+      "checked": 6
+    }
+  },
+  "revision": "b8f04b7f200c143107c438f57d84cf327f44d7a753a3f26c6f08b3200cfb8757",
+  "board": "not_run",
+  "timing": "not_verified",
+  "independent_matches": 6,
+  "cases": {
+    "base": {
+      "before": 4205,
+      "added": {
+        "P23": 4,
+        "led": 6
+      },
+      "added_ones": 6,
+      "covered": 4215,
+      "remaining_ones": 43,
+      "writes_checked": true,
+      "changed": 0
+    },
+    "zero": {
+      "before": 4205,
+      "added": {
+        "P23": 4,
+        "led": 6
+      },
+      "added_ones": 6,
+      "covered": 4215,
+      "remaining_ones": 43,
+      "writes_checked": true,
+      "changed": 2
+    },
+    "clock": {
+      "before": 4205,
+      "added": {
+        "P23": 4,
+        "led": 6
+      },
+      "added_ones": 6,
+      "covered": 4215,
+      "remaining_ones": 43,
+      "writes_checked": true,
+      "changed": 49
+    },
+    "both": {
+      "before": 4205,
+      "added": {
+        "P23": 4,
+        "led": 6
+      },
+      "added_ones": 6,
+      "covered": 4215,
+      "remaining_ones": 43,
+      "writes_checked": true,
+      "changed": 51
+    },
+    "one": {
+      "before": 4205,
+      "added": {
+        "P23": 4,
+        "led": 6
+      },
+      "added_ones": 6,
+      "covered": 4215,
+      "remaining_ones": 43,
+      "writes_checked": true,
+      "changed": 51
+    },
+    "single": {
+      "before": 4205,
+      "added": {
+        "P23": 4,
+        "led": 6
+      },
+      "added_ones": 6,
+      "covered": 4215,
+      "remaining_ones": 43,
+      "writes_checked": true,
+      "changed": 2
+    },
+    "restore": {
+      "before": 4205,
+      "added": {
+        "P23": 4,
+        "led": 6
+      },
+      "added_ones": 6,
+      "covered": 4215,
+      "remaining_ones": 43,
+      "writes_checked": true,
+      "changed": 0
+    }
+  },
+  "faults": [
+    "duplicate group",
+    "same-value claims",
+    "opposite claims",
+    "existing field reclaimed",
+    "lost previous field",
+    "wrong or missing new write",
+    "wrong reference prediction",
+    "old fields changed",
+    "missing or wrong field",
+    "unassigned data added",
+    "frame geometry"
+  ],
+  "restored": true,
+  "conflict": "E_IMPLEMENT"
+}
