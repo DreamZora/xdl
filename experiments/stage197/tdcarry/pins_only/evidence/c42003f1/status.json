@@ -1,0 +1,26 @@
+{
+  "original": {
+    "open": "E_IMPLEMENT",
+    "missing": "E_IMPLEMENT",
+    "stale": "E_IMPLEMENT",
+    "base": "delivered",
+    "zero": "delivered",
+    "clock": "delivered",
+    "both": "delivered",
+    "one": "delivered",
+    "single": "delivered",
+    "restore": "delivered"
+  },
+  "three": {
+    "open": "E_IMPLEMENT",
+    "missing": "E_IMPLEMENT",
+    "stale": "E_IMPLEMENT",
+    "base": "delivered",
+    "zero": "delivered",
+    "clock": "delivered",
+    "both": "delivered",
+    "one": "delivered",
+    "single": "delivered",
+    "restore": "delivered"
+  }
+}
