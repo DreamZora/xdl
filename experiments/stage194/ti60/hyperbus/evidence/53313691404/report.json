@@ -1,0 +1,321 @@
+{
+  "checkout": "b8f04b7f200c143107c438f57d84cf327f44d7a753a3f26c6f08b3200cfb8757",
+  "compiler": "xumi 0.1.0-alpha.1",
+  "iverilog": "Icarus Verilog version 12.0 (stable) ()",
+  "board_test": "not_run",
+  "efinity": "not_run",
+  "sta": "not_run",
+  "native_image": "not_run",
+  "connections": {
+    "part": "Ti60F225C4",
+    "pins": {
+      "ck": "B7",
+      "ck_n": "A7",
+      "cs_n": "A8",
+      "reset_n": "D5",
+      "dq": [
+        "B6",
+        "C6",
+        "A5",
+        "A6",
+        "F7",
+        "F8",
+        "E7",
+        "D7",
+        "B9",
+        "A9",
+        "F9",
+        "E9",
+        "C10",
+        "D10",
+        "A10",
+        "B10"
+      ],
+      "rwds": [
+        "B8",
+        "C8"
+      ]
+    },
+    "regions": {
+      "T0": [
+        "ck",
+        "ck_n",
+        "cs_n",
+        "reset_n",
+        "dq[0]",
+        "dq[1]",
+        "dq[2]",
+        "dq[3]",
+        "dq[4]",
+        "dq[5]",
+        "dq[6]",
+        "dq[7]",
+        "rwds[0]"
+      ],
+      "T1": [
+        "dq[8]",
+        "dq[9]",
+        "dq[10]",
+        "dq[11]",
+        "dq[12]",
+        "dq[13]",
+        "dq[14]",
+        "dq[15]",
+        "rwds[1]"
+      ]
+    },
+    "direction": {
+      "ck": "out",
+      "ck_n": "out",
+      "cs_n": "out",
+      "reset_n": "out",
+      "dq": "inout",
+      "rwds": "inout"
+    },
+    "checked": 22,
+    "upstream_part": "Ti60F225C3",
+    "sources": [
+      "https://www.efinixinc.com/docs/ti60f225-dev-board-schematics-v1.4.pdf#page=11",
+      "https://www.efinixinc.com/docs/ti60f225-devkit-ug-v2.6.pdf#page=7",
+      "https://www.efinixinc.com/docs/ti60_pinout-v1.1.xlsx",
+      "https://raw.githubusercontent.com/litex-hub/litex-boards/a32bc4da10e4eaf23ca2434d95d466533dfa0131/litex_boards/platforms/efinix_ti60_f225_dev_kit.py"
+    ],
+    "rejected": [
+      {
+        "field": "part",
+        "actual": "Ti60F225C3",
+        "expected": "Ti60F225C4"
+      },
+      {
+        "field": "ck_n",
+        "actual": [
+          "GPIOT_N_08_CLK5_N",
+          "BANK2A",
+          "T0",
+          null
+        ],
+        "expected": [
+          "GPIOT_N_06",
+          "BANK2A",
+          "T0",
+          null
+        ]
+      },
+      {
+        "field": "ck_n",
+        "actual": null,
+        "expected": [
+          "GPIOT_N_06",
+          "BANK2A",
+          "T0",
+          null
+        ]
+      },
+      {
+        "field": "conflict",
+        "actual": "C10",
+        "expected": null
+      },
+      {
+        "field": "package",
+        "actual": "FBGA256",
+        "expected": "FBGA225"
+      },
+      {
+        "field": "standard",
+        "actual": "1.5_V_LVCMOS",
+        "expected": "1.8_V_LVCMOS"
+      },
+      {
+        "field": "clock",
+        "actual": "single",
+        "expected": "differential"
+      },
+      {
+        "field": "BANK2A mV",
+        "actual": 1500,
+        "expected": 1800
+      },
+      {
+        "field": "BANK2B mV",
+        "actual": 1500,
+        "expected": 1800
+      },
+      {
+        "field": "directions",
+        "actual": {
+          "ck": "out",
+          "ck_n": "out",
+          "cs_n": "out",
+          "reset_n": "out",
+          "dq": "out",
+          "rwds": "inout"
+        },
+        "expected": {
+          "ck": "out",
+          "ck_n": "out",
+          "cs_n": "out",
+          "reset_n": "out",
+          "dq": "inout",
+          "rwds": "inout"
+        }
+      },
+      {
+        "field": "directions",
+        "actual": {
+          "ck": "out",
+          "ck_n": "out",
+          "cs_n": "out",
+          "reset_n": "out",
+          "dq": "inout",
+          "rwds": "in"
+        },
+        "expected": {
+          "ck": "out",
+          "ck_n": "out",
+          "cs_n": "out",
+          "reset_n": "out",
+          "dq": "inout",
+          "rwds": "inout"
+        }
+      },
+      {
+        "field": "directions",
+        "actual": {
+          "ck": "out",
+          "ck_n": "out",
+          "cs_n": "out",
+          "reset_n": "in",
+          "dq": "inout",
+          "rwds": "inout"
+        },
+        "expected": {
+          "ck": "out",
+          "ck_n": "out",
+          "cs_n": "out",
+          "reset_n": "out",
+          "dq": "inout",
+          "rwds": "inout"
+        }
+      },
+      {
+        "field": "CK#",
+        "actual": null,
+        "expected": "A7"
+      },
+      {
+        "field": "CK#",
+        "actual": "B7",
+        "expected": "A7"
+      },
+      {
+        "field": "cs_n",
+        "actual": [
+          "GPIOT_N_00",
+          "BANK2A",
+          "T0",
+          null
+        ],
+        "expected": [
+          "GPIOT_N_07_CLK4_N",
+          "BANK2A",
+          "T0",
+          null
+        ]
+      },
+      {
+        "field": "DQ width",
+        "actual": 15,
+        "expected": 16
+      },
+      {
+        "field": "RWDS width",
+        "actual": 1,
+        "expected": 2
+      },
+      {
+        "field": "conflict",
+        "actual": "B8",
+        "expected": null
+      },
+      {
+        "field": "rwds[0]",
+        "actual": [
+          "GPIOT_P_10_CLK7_P",
+          "BANK2B",
+          "T1",
+          null
+        ],
+        "expected": [
+          "GPIOT_P_07_CLK4_P",
+          "BANK2A",
+          "T0",
+          null
+        ]
+      },
+      {
+        "field": "dq[0]",
+        "actual": [
+          "GPIOT_N_01",
+          "BANK2A",
+          "T0",
+          null
+        ],
+        "expected": [
+          "GPIOT_P_01",
+          "BANK2A",
+          "T0",
+          null
+        ]
+      },
+      {
+        "field": "dq[0]",
+        "actual": [
+          "GPIOT_P_11",
+          "BANK2B",
+          "T1",
+          null
+        ],
+        "expected": [
+          "GPIOT_P_01",
+          "BANK2A",
+          "T0",
+          null
+        ]
+      }
+    ],
+    "restored": true
+  },
+  "native": {
+    "trace": {
+      "checked": 32815,
+      "engine": "interpreter",
+      "samples": 32815,
+      "status": "ok"
+    },
+    "reconfigurations": 2,
+    "completions": 36,
+    "rejected_transfers": 3,
+    "rejected": {
+      "single": "single.xum:86:35: E_MISMATCH: sample 15036 phase=after signal=dq_o expected=129 actual=193 inputs={\"addr\":0,\"dq_i\":0,\"enable\":0,\"rst\":0,\"rwds_i\":0,\"valid\":1,\"wdata\":0,\"wr\":1} in hyperbus {} (end column 36)",
+      "swapped": "swapped.xum:80:50: E_MISMATCH: sample 30295 phase=after signal=rdata expected=2124754136 actual=752385701 inputs={\"addr\":1,\"dq_i\":0,\"enable\":15,\"rst\":0,\"rwds_i\":0,\"valid\":0,\"wdata\":0,\"wr\":1} in hyperbus {} (end column 51)"
+    },
+    "verified": [
+      "map",
+      "v"
+    ]
+  },
+  "wire": {
+    "reconfigurations": 2,
+    "transfers": 4,
+    "rejected": {
+      "missing_ck_n": "FATAL: /home/runner/work/xumi/xumi/experiments/stage194/ti60/hyperbus/wire.sv:27: CK# complement",
+      "dq_swap": "FATAL: /home/runner/work/xumi/xumi/experiments/stage194/ti60/hyperbus/wire.sv:138: CR1 byte 3: got 0100",
+      "rwds_swap": "FATAL: /home/runner/work/xumi/xumi/experiments/stage194/ti60/hyperbus/wire.sv:94: RWDS byte mask: n=65",
+      "contention": "FATAL: /home/runner/work/xumi/xumi/experiments/stage194/ti60/hyperbus/wire.sv:31: RWDS owner",
+      "halfwords": "FATAL: /home/runner/work/xumi/xumi/experiments/stage194/ti60/hyperbus/wire.sv:104: read payload: want deadbeef got beefdead",
+      "single": "FATAL: /home/runner/work/xumi/xumi/experiments/stage194/ti60/hyperbus/wire.sv:138: CR1 byte 8: got 00c1"
+    },
+    "restored": true
+  }
+}
