@@ -1,0 +1,170 @@
+{
+  "changes": {
+    "first": {
+      "base": 0,
+      "mi5": 2,
+      "mi7": 2,
+      "mi3": 2,
+      "data": 2,
+      "s6": 2,
+      "m3": 0,
+      "m7": 0,
+      "m5": 0,
+      "clock2": 0,
+      "endpoint2": 0,
+      "reset2": 0,
+      "source2": 2,
+      "output2": 0,
+      "clock3": 0,
+      "endpoint3": 0,
+      "reset3": 0,
+      "source3": 2,
+      "output3": 0,
+      "restore": 0
+    },
+    "later": {
+      "base": 0,
+      "ce": 2,
+      "w6": 2,
+      "horizontal": 2,
+      "restore": 0
+    },
+    "middle": {
+      "base": 0,
+      "local": 2,
+      "horizontal": 2,
+      "north": 2,
+      "restore": 0
+    },
+    "other": {
+      "base": 0,
+      "south": 2,
+      "east": 2,
+      "restore": 0
+    },
+    "bottom": {
+      "base": 0,
+      "long": 2,
+      "restore": 0
+    },
+    "upper": {
+      "base": 0,
+      "long": 2,
+      "restore": 0
+    },
+    "alternate": {
+      "base": 0,
+      "mi5": 2,
+      "mi3": 2,
+      "restore": 0
+    },
+    "gate": {
+      "base": 0,
+      "input": 2,
+      "restore": 0
+    },
+    "top": {
+      "base": 0,
+      "input": 2,
+      "restore": 0
+    }
+  },
+  "paired": {
+    "hop115": {
+      "changed": 2,
+      "included": 1,
+      "added": 1
+    },
+    "hop67": {
+      "changed": 2,
+      "included": 1,
+      "added": 1
+    },
+    "hop3": {
+      "changed": 2,
+      "included": 1,
+      "added": 1
+    },
+    "hop_union_26": {
+      "changed": 2,
+      "included": 1,
+      "added": 1
+    },
+    "hop_union_28": {
+      "changed": 2,
+      "included": 1,
+      "added": 1
+    },
+    "p23_d_0_1": {
+      "changed": 2,
+      "included": 1,
+      "added": 1
+    },
+    "p23_ce_0_2": {
+      "changed": 2,
+      "included": 1,
+      "added": 1
+    },
+    "reset34": {
+      "changed": 2,
+      "included": 2,
+      "added": 0
+    },
+    "reset33": {
+      "changed": 2,
+      "included": 1,
+      "added": 1
+    },
+    "reset29": {
+      "changed": 2,
+      "included": 1,
+      "added": 1
+    },
+    "reset11": {
+      "changed": 2,
+      "included": 2,
+      "added": 0
+    },
+    "p23_reset_entry": {
+      "changed": 2,
+      "included": 2,
+      "added": 0
+    },
+    "reset9": {
+      "changed": 2,
+      "included": 2,
+      "added": 0
+    },
+    "hop_union_10": {
+      "changed": 2,
+      "included": 1,
+      "added": 1
+    },
+    "hop_union_49": {
+      "changed": 2,
+      "included": 1,
+      "added": 1
+    },
+    "hop_union_7": {
+      "changed": 2,
+      "included": 1,
+      "added": 1
+    },
+    "hop244": {
+      "changed": 2,
+      "included": 1,
+      "added": 1
+    },
+    "hop135": {
+      "changed": 2,
+      "included": 1,
+      "added": 1
+    }
+  },
+  "faults": [
+    "conflicting use",
+    "overlapping use",
+    "empty word"
+  ],
+  "added": 14
+}

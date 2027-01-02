@@ -1,0 +1,70 @@
+{
+  "matched": {
+    "clock": 6,
+    "active": 14,
+    "reset": 1,
+    "sites": 4
+  },
+  "groups": {
+    "seen": {
+      "files": 2,
+      "constant_L": 9,
+      "wrong": 0,
+      "bits": 135,
+      "clock_M": 13,
+      "edge": 21,
+      "pad_reset": 1
+    },
+    "early": {
+      "files": 52,
+      "constant_L": 395,
+      "wrong": 0,
+      "bits": 4391,
+      "clock_M": 532,
+      "edge": 271,
+      "pad_reset": 4
+    },
+    "middle": {
+      "files": 108,
+      "constant_L": 937,
+      "wrong": 0,
+      "bits": 9916,
+      "clock_M": 1262,
+      "edge": 397,
+      "pad_reset": 1
+    },
+    "late": {
+      "files": 72,
+      "constant_L": 520,
+      "wrong": 0,
+      "bits": 6036,
+      "clock_M": 718,
+      "edge": 436,
+      "pad_reset": 14
+    }
+  },
+  "fault": "wrong value",
+  "totals": {
+    "constant_L": {
+      "requests": 1861,
+      "bits": 5583,
+      "wrong": 0
+    },
+    "clock_M": {
+      "requests": 2525,
+      "bits": 12625,
+      "wrong": 0
+    },
+    "edge": {
+      "requests": 1125,
+      "bits": 2250,
+      "wrong": 0
+    },
+    "pad_reset": {
+      "requests": 20,
+      "bits": 20,
+      "wrong": 0
+    }
+  },
+  "covered": 25
+}

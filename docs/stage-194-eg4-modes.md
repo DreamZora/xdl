@@ -41,3 +41,22 @@
 四位联合判定未漏掉 624 次接地，也未把 61 次非地或 567,715 次闲置误作接地。在这些样本中，单独使用两位差分也能区分地与非地；仍保留原三位的核对，不据此宣称能区分所有来源。旧九位在这些布局上同样未误认，却在每处 E7 少写一个实际变化的位，说明从已发出的镜像辨认接法与正确产生配置是不同的检查。
 
 联合使用时，每个 E7 的六个同址位只计一次。三处共扣除 18 个重复地址，再补 3 个不同的新地址。**七稿的 3,002 位只含原 2,927 位与模式选择**；接地合图另计。这些数字不代表全片布线、时序签核或实板结果，不能据此下载。
+
+## 七稿差分看不见的 25 个设置
+
+[第九份合包](stage-194-eg4-whole.md)用 [Actions 的 `b8f04b7f`](https://github.com/DreamZora/xumi/actions/runs/53313691404) 核对 4,205 个位置，仍缺 49 个一。旧网格能命中其中六处。[其余 43 处](../experiments/stage197/tdcarry/modes/outside/evidence/8ed542aa2/baseline.json)中，两处归入片内 SRMUX、十处在 234 份归档中未变、六处与 P23 同现，这三组另行复核。本组完成 195 份受控重载，对最后 **25 处** 提供不借用待验灯位流的新增声明，四组没有重复地址。[预登记与复跑](../experiments/stage197/tdcarry/modes/outside/README.md)
+
+| 控制 | 受控变化 | 相对第九份合包新增 |
+| --- | --- | ---: |
+| [M 半块钟入口](../experiments/stage197/tdcarry/modes/outside/evidence/01bb89d8b/clock.json) | 同轨保留 L 用户，断开 M 的入口或整支各改三位，仅断后两段不变。两轨合计五位，原先只核实四位 | 6 |
+| [MI、逻辑、长线与输出接入](../experiments/stage197/tdcarry/modes/outside/evidence/fdd5bcb7c/controls.json) | 在其他工程只断接入，各改两位。18 个匹配开关中四个原本已含全部变化，另十四个各漏一位 | 14 |
+| [P23 复位接入](../experiments/stage197/tdcarry/modes/outside/evidence/a68e31df7/pad.json) | 两个工程中的直接接入和一个 local6 入口各改两位，两路共用一个位置 | 1 |
+| [L 片恒使能](../experiments/stage197/tdcarry/modes/outside/evidence/63e64a3d0/enable.json) | 没有外部 CE 线时，撤销 CEMUX=1 清三位，在同类未使用触发器的片上单加此属性置同样三位。原先两位未覆盖完整响应 | 4 |
+
+**三个容易误判的地方：**
+
+- 有七个候选与 M 时钟同时出现，但物理上只有六个入口。[按七个入口估算的检查失败](../experiments/stage197/tdcarry/modes/outside/evidence/a5bddbb33/rejected.json)。多出的一处来自同址 MI，断开对应来源才消失。P23 处相反，[首次估算](../experiments/stage197/tdcarry/modes/outside/evidence/9b2bb5d3d/rejected.json)把另一整段的三个一也当成只有一个一，须把原有段写入和真正受此次断开影响的值分开。
+- L 片在接了外部 CE 的探针上切换恒使能，与根本没接这根线的灯不同。不能把两者间的差集当成完整码。去掉 CLK、Q 等末端连接或只省略触发器属性，没有解释剩余四位。[另 36 次撤销端点的对照](../experiments/stage197/tdcarry/modes/outside/evidence/25742ed6e/near-misses.json)有 20 次引发诊断并改变导线，未作独立设置证据。按接线未变且能正反重现的实验，四片各补一位，16 个寄存器站点备选按片共用。
+- 实测的两位差集只说明这一路接入的变化，不足以取代其他来源的完整选择字。原有的写零要求仍需保留。没有独立响应的候选、错误归属或缺失声明不能靠缩小镜像差距通过。
+
+[按同一实际来源跨布局复查](../experiments/stage197/tdcarry/modes/outside/evidence/25742ed6e/cross-layout.json)，234 份旧布局中，2,525 次 M 入口、1,125 次所测接线、20 次焊盘复位、1,861 次 L 片恒使能，共 20,478 次位值核对无差；原灯全部 25 个位置均已命中。先前的同址观察参与选题，因此这是交叉核对，不是 234 份新盲题。七稿实际合并与全片余量按[合包](stage-194-eg4-connected.md)另计。
