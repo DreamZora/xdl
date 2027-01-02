@@ -10,7 +10,7 @@ from pins import at, changes
 from predict import predictor
 from readback import payload
 from source_check import calibrate
-from access_words import study, adjust
+from access_words import study, adjust, reset_close
 from access import access
 
 
@@ -118,6 +118,7 @@ def main():
     fx = fx_controls(locate, source)
     learning, reviewed = study(locate, read)
     incoming = access(Path("/target.pnl").read_text())
+    close_offset = reset_close(locate, read)
     ledger = read("ledger")
     check(ledger["schema"] == 1 and ledger["target"] == "yadan_monitor/timing-23", "target")
     terminals = {r["id"]:r for r in ledger["rows"]}
@@ -125,7 +126,7 @@ def main():
     polarities = read("half")["polarities"]
     logic = read("logic")["functions"]
     registers, selected, writes, owners = {}, {}, {}, {}
-    clocks, floating = set(), []
+    clocks, floating, shared = set(), [], {}
     for raw in Path("/target.pnl").read_text().split("\n\tinstance ")[1:]:
         block = raw.split("\n\t}")[0]
         attrs = dict(re.findall(r"^\s+(\w+)[:=](.+)$",block,re.M))
@@ -160,6 +161,14 @@ def main():
                 check(logic[name]["output"] == (wide if values["SD"]=="FX" else f), "logic driver")
             elif mi not in terminals:
                 floating.append(name)
+            reset = book["SRMUX"]
+            if reset["SR"] == reset["0"]:
+                row = terminals[sr]
+                check(row["steps"][0]["alias"] == tile+"_n2end3" and z=="1", "unknown reset alias")
+                point = reset["SR"][0][0] + close_offset
+                shared[point] = row["sink"]
+                for mode, word in reset.items():
+                    word.append([point,int(mode=="0")])
             registers[name] = dict(q=q, clk=clk, sr=sr, ce=ce if ce in terminals else None,
                                    mi=mi if mi in terminals else None, f=f, fx=wide if "FX" in book["SD"] else None,
                                    fields=book)
@@ -170,12 +179,15 @@ def main():
                 if key=="CLKMUX":
                     check(word == [polarities[terminals[clk]["sink"]]], "clock ownership")
                     continue
+                word = [[p,v] for p,v in word if not (key=="SRMUX" and p in shared)]
                 owner = name if key in ("SD","REGSET") else site
                 for p,v in word:
                     check(owners.setdefault(p,(owner,key,v)) == (owner,key,v), "state field overlap")
                 assignments.extend(word)
     check(len(clocks) == 46 and len(registers) == 72, "state inventory")
     check(floating == ["x35y23z1q0"], "unconnected MI")
+    check(len(shared)==1 and owners.keys().isdisjoint(shared), "reset ownership")
+    save("shared", shared)
     save("book",dict(schema=1, target=ledger["target"], registers=registers,pad=pad))
     save("extra",dict(sites=writes))
     save("choices",selected)

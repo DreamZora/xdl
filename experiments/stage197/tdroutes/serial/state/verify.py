@@ -4,7 +4,7 @@ from itertools import product
 from pathlib import Path
 import json
 
-from frames import parse, check, Difference
+from frames import parse, check
 from pins import at
 from whole import projection, flip, PAYLOAD_BITS, reject
 
@@ -42,6 +42,13 @@ def settings(requested, registers):
                 check(p not in bound and values[p]==w["value"] and
                       owners[p].intersection(record["pins"].values()), "wrong physical owner")
                 bound.add(p)
+    switches = {(s["from"],s["index"]):s for s in report["device_bindings"]["switches"]}
+    wires = report["device_bindings"]["wires"]
+    active = [switches[tuple(hop)] for path in layout["routes"].values() for hop in path]
+    for bit, sink in read("shared").items():
+        owner, = [s for s in active if any(w["bit"] == int(bit) for w in s["writes"])]
+        check(wires[owner["to"]] == sink and dict(bit=int(bit), value=False) in owner["writes"],
+              "reset switch binding")
     check(bound == values.keys(), "missing settings")
     return values
 
@@ -99,7 +106,29 @@ def main():
         if all(len(choices)==1 for choices in actual.values()):
             tested += 1
             points += events({k:v[0] for k,v in actual.items()},wanted)
+    check(tested == len(cases) and not ambiguous, "non-unique state mode")
+    check(len(all_positions) == 498 and len(values) == 442, "field inventory")
     failures = []
+    missing = dict(book["pad"]["fields"]["REGSET"])
+    del missing[expected["pad"]["REGSET"]]
+    reject("unknown REGSET", decode, {"REGSET":missing}, lambda p:at(image,p))
+    failures.append("missing pad preset")
+    shared, = map(int,read("shared"))
+    affected = []
+    for name, r in book["registers"].items():
+        words = r["fields"]["SRMUX"]
+        if shared not in dict(words["SR"]):
+            continue
+        affected.append(name)
+        prior = {key:[[p,v] for p,v in pairs if p != shared] for key,pairs in words.items()}
+        old = decode({"SRMUX":prior}, lambda p:at(image,p))
+        check(set(old["SRMUX"]) == {"0","SR"}, "previous ambiguity")
+        corrupt = projection(flip(raw,shared))
+        altered = decode(r["fields"], lambda p:corrupt >> (PAYLOAD_BITS-1-p) & 1)
+        check(altered["SRMUX"] == ["0"], "wrong constant reset")
+        reject("sampling mismatch", events, {k:v[0] for k,v in altered.items()}, expected[name])
+    check(len(affected) == 2, "missed shared reset")
+    failures.append("shared reset disabled")
     for key,p in changed.items():
         reject("wrong state field", verify_values, values, projection(flip(raw,p)))
         failures.append(key)
