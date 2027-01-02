@@ -140,7 +140,7 @@ jobs:
     if: github.event_name == 'workflow_dispatch' && inputs.validation == 'pir'
     name: Physical implementation and device contracts
     runs-on: ubuntu-26.04
-    timeout-minutes: 30
+    timeout-minutes: 40
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
         with:
@@ -185,6 +185,14 @@ jobs:
         run: |
           python3 -B -m experiments.stage194.targets.xc7_bank target/release/xumi "$RUNNER_TEMP/hardware/xc7-bank"
           python3 -B -m experiments.stage194.targets.xc7_combined target/release/xumi "$RUNNER_TEMP/hardware/xc7-combined"
+          python3 -B -m experiments.stage194.targets.xc7_transport target/release/xumi "$RUNNER_TEMP/hardware/xc7-transport"
+      - name: Read the unmodified packets with upstream bitread
+        run: |
+          sudo apt-get install -y --no-install-recommends build-essential cmake ninja-build libabsl-dev libyaml-cpp-dev libgflags-dev
+          bash experiments/stage194/targets/xray/check.sh "$RUNNER_TEMP/hardware/xc7-transport" "$RUNNER_TEMP/xray"
+      - name: Route four CPG236 balls through a logic table
+        if: "!cancelled() && steps.profiles.outcome == 'success'"
+        run: python3 -B -m experiments.stage194.targets.xc7_io target/release/xumi "$RUNNER_TEMP/hardware/xc7-io"
       - name: Check the two-stage Cyclone V sector clock selectors
         if: "!cancelled() && steps.profiles.outcome == 'success'"
         run: |
@@ -195,6 +203,10 @@ jobs:
           python3 -B -m experiments.stage194.targets.cv_window \
             --xumi target/release/xumi --compiled "$RUNNER_TEMP/cvpack/device.pir.json" --report "$RUNNER_TEMP/hardware/cv-window.json"
           python3 -B -m experiments.stage194.targets.cv_bank target/release/xumi "$RUNNER_TEMP/hardware/cv-bank"
+          python3 -B -m experiments.stage194.targets.cv_transport target/release/xumi "$RUNNER_TEMP/hardware/cv-transport"
+      - name: Compare simultaneous logic passes and shared branches
+        if: "!cancelled() && steps.profiles.outcome == 'success'"
+        run: python3 -B -m experiments.stage188.pass_lut target/release/xumi "$RUNNER_TEMP/hardware/pass-lut"
       - name: Verify the public EG4 local resource graph
         if: "!cancelled() && steps.profiles.outcome == 'success'"
         run: |
