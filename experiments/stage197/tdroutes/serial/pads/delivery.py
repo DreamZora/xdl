@@ -43,7 +43,7 @@ def native(archive, prepared, out):
     save_report(out/"status.json",json.dumps(outcomes)+"\n")
 
 
-def deliver(args,archive,out):
+def deliver(args,archive,out,layouts):
     if args.action=="produce":
         return native(archive,args.samples.resolve(strict=True),out)
     cmd = inspector()
@@ -65,6 +65,8 @@ def deliver(args,archive,out):
         mount(cmd,HERE/"inspect.py","inspect_pads.py")
         mount(cmd,HERE/"calibrate.py","calibrate.py")
         mount(cmd,args.paths,"paths")
+        for name,folder in layouts.items():
+            mount(cmd,archive/"tddata"/folder/"td/design.pnl",name+".pnl")
         script = "/verify.py"
     proc = run([*cmd,"--bind",out/"data","/out","/usr/bin/python3","-SB",script],out/"log.txt")
     if proc.stdout:

@@ -24,7 +24,9 @@ def decode(image,selected,mirrors):
         code = [at(image,p) for p in record["positions"]]
         check(record["codes"].count(code)==1,"unknown selector")
         if "parallel" in record:
-            alias, = [key for key,word in record["parallel"].items() if code==word]
+            aliases = [key for key,word in record["parallel"].items() if code==word]
+            check(len(aliases)==1,"wrong input")
+            alias, = aliases
             check((dst in mirrors)==(record["alias"]!=alias),"wrong tap")
         else:
             alias = record["alias"]
@@ -41,7 +43,7 @@ def decode(image,selected,mirrors):
     return bits,taps
 
 
-def endpoints(folder,taps):
+def endpoints(folder,taps,selected,bits):
     receipt = json.loads((folder/"report.json").read_bytes())
     graph = receipt["device_bindings"]
     cells = json.loads((folder/"circuit.json").read_bytes())["cells"]
@@ -50,6 +52,13 @@ def endpoints(folder,taps):
           receipt["timing"]=="not_verified" and receipt["switches"]==5,"scope")
     ports = INPUTS | OUTPUTS
     nets = {}
+    written = {}
+    def record(element,positions):
+        entries = element["writes"]
+        check({w["bit"] for w in entries}==set(positions),"wrong write location")
+        for w in entries:
+            check(w["bit"] not in written,"duplicate write")
+            written[w["bit"]] = int(w["value"])
     for cell,index in zip(cells,layout["sites"],strict=True):
         name = cell["name"]
         site = graph["sites"][index]
@@ -57,6 +66,8 @@ def endpoints(folder,taps):
         x,y = map(int,re.match(r"x(\d+)y(\d+)_",wire).groups())
         check(name not in nets and site["pad"]==name and site["pins"]["p"]==wire and
               (site["x"],site["y"])==(x,y),"physical pad")
+        writes = selected["pads"].get(wire,[]) if name in INPUTS or name=="tx_data" else []
+        record(site,[p for p,v in writes])
         if cell["kind"]=="input":
             check(name in INPUTS,"wrong input")
             nets[name] = cell["outputs"]["O"]
@@ -72,8 +83,11 @@ def endpoints(folder,taps):
             src,dst = (graph["wires"][edge[side]] for side in ("from","to"))
             check(dst not in control and not edge["invert"] and
                   (src,edge["name"])==taps[dst],"wiring")
+            check(edge["name"] not in receipt["disabled_switches"],"blocked tap")
+            record(edge,selected["links"][dst]["positions"])
             control[dst] = int(net)
     check(control.keys()==taps.keys(),"wrong terminals")
+    check(written==bits,"missing explicit writes")
     for name,out,root in zip(INPUTS,OUTPUTS,ROOTS+CONTACTS,strict=True):
         check(nets[name]==nets[out],"swapped roots")
         dst = OUTPUTS[out]
@@ -93,6 +107,9 @@ def reference():
     ordinary(text)
     for name in ("clk x14y0_2 pb14c","key_n x40y14_3 pr14d","rx x40y35_1 pr35b","tx x40y20_1 pr20b"):
         check(name+";" in text,"pin identity")
+    for pair in ("x14y0.inck_2,x14y0.gclkiob_5","x40y14.pad[3].di,x40y13.q0",
+                 "x40y35.pad[1].di,x40y35.q1"):
+        check(text.count(pair+";")==1,"root link")
     for src,dst in (("e1end3","a1"),("e2mid6","local5"),("local5","ce1"),("e2mid2","local6"),
                     ("local6","sr1"),("a1","pad[1].do[0]"),("ce1","pad[1].ce"),("sr1","pad[1].rst")):
         check(text.count(f"x40y20.{src},x40y20.{dst};")==1,"terminal link")
@@ -129,12 +146,16 @@ def compare(stats):
         delta = set().union(*(shifts[k] for k in mirrors))
         check({p for p,v in bits.items() if at(vendor,p)!=v}==delta,"difference from TD")
         check(sum(int.from_bytes(b,"big").bit_count() for b in image)==sum(bits.values()),"other writes")
-        endpoints(folder,taps)
+        endpoints(folder,taps,selected,bits)
         if name=="base":
             baseline = raw
             wrong = deepcopy(normal)
             wrong["x40y20_a1"] = ("wrong",wrong["x40y20_a1"][1])
-            stats["faults"] = [reject("wiring",endpoints,folder,wrong)]
+            stats["faults"] = [reject("wiring",endpoints,folder,wrong,selected,bits)]
+            zero = next(p for p,v in bits.items() if not v)
+            omitted = bits.copy()
+            del omitted[zero]
+            stats["faults"].append(reject("missing explicit writes",endpoints,folder,taps,selected,omitted))
             for dst,row in selected["links"].items():
                 stats["faults"].append(reject("unknown selector",decode,
                     flip(raw,row["positions"][0]),selected,()))

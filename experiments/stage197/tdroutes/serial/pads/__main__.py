@@ -34,7 +34,7 @@ def main():
     (out/"data").mkdir()
     if args.action in ("package","produce","verify"):
         from .delivery import deliver
-        return deliver(args,archive,out)
+        return deliver(args,archive,out,LAYOUTS)
     cmd = inspector()
     for k,folder in LAYOUTS.items():
         mount(cmd,archive/"tddata"/folder/"td/design.pnl",k+".pnl")
