@@ -60,3 +60,12 @@ taskset -c 3 python3 -B -m experiments.stage197.tdcarry.whole.increments \
 `0597c382` 在 `--routes 2 --modes 1 --combined 5=reset,ties,output,routes,modes` 触发 `same-value claims`，第一次汇总失败。固定输入原包和模式原包都在第 1、3、5 段各要求六个相同位置为 1。两边都写 1 不能说明它们能独立控制。单改模式时保持了布线，接线训练则没有分离这些控制。故这 18 个共用位置以模式站点为归属，不能计作线网的独立选择。其余接地位能否唯一解码仍需另验。
 
 在 `1de4e0b7` 后追加复查：分别以两个未经修改的原包检查它们各自的**完整**请求。默认仍拒绝重叠。仅显式 `--mode-ownership` 时，要求两个原包和合包在这三个站点的同一位置、同一电平各写且只写一次，控制来自经异址及真实进位实验核过的 13 个站点；要求每站重合 6 位且为完整的 6 个置一控制。按模式优先只做归属重分配，不忽略其他重合，不改输入或输出。另测同值移到错站点、异值、漏字段和重复，拒绝后还原。
+
+```sh
+taskset -c 3 python3 -B -m experiments.stage197.tdcarry.whole.increments \
+    --archive "$ARCHIVE" --out "$ARCHIVE/tdcarry/whole-union87-new" \
+    --routes 2 --modes 1 --mode-ownership \
+    --combined 6=reset,ties,output,routes,modes,helper
+```
+
+这里对照 `modes-verify-1`、`modes-model-1`、`modes-prod-1` 及第 6 份合包。去掉 `--mode-ownership` 将按原条件在同址处拒绝，不能用开关跳过冲突检查。只有三处原站点上的这组控制允许重分配，三组之外的同值覆盖仍拒绝。
