@@ -1,0 +1,167 @@
+//! Inspect actual control nets as well as normalized mode keys. No LUT is
+//! available in the fixture, so a false hold cannot survive as a logic cone.
+use xumi::{
+    fabric::{description::compile, synth::alternatives, Circuit, Device, Site},
+    ir::Design,
+};
+
+const PART: &str = include_str!("../experiments/stage190/reset/controls/device.toml");
+const CAPTURE: &str = include_str!("../experiments/stage190/reset/controls/capture.xum");
+const RELEASE: &str = include_str!("../experiments/stage190/reset/controls/release.xum");
+
+fn design(source: &str) -> Design {
+    xumi::compile("control.xum", source, &Default::default()).unwrap()
+}
+
+fn direct(device: &Device, text: &str, kind: &str, reset: Option<&str>) {
+    let choices = alternatives(&design(text), device).unwrap();
+    let Circuit { cells } = &choices[0].1;
+    let cell = |name: &str| cells.iter().find(|c| c.name == name).unwrap();
+    let reg = cell("held");
+    assert_eq!(reg.kind, kind);
+    assert_eq!(cells.len(), 5 + usize::from(reset.is_some()));
+    assert_eq!(reg.inputs.len(), 3 + usize::from(reset.is_some()));
+    for (pin, port) in [("D", "d"), ("CLK", "clk"), ("EN", "en")] {
+        assert_eq!(reg.inputs[pin], cell(port).outputs["O"]);
+    }
+    if let Some(pin) = reset {
+        assert_eq!(reg.inputs[pin], cell("rst").outputs["O"]);
+    }
+    assert_eq!(reg.outputs["Q"], cell("q").inputs["I"]);
+}
+
+#[test]
+fn dedicated_inputs_follow_the_selected_update_not_the_mux_spelling() {
+    let data = compile(PART).unwrap();
+    let sync = "sdff_high_0_ce_high";
+    let asynchronous = "adff_low_1_ce_low_falling";
+    for text in [
+        CAPTURE.to_string(),
+        CAPTURE.replace("en ? d : held", "!en ? held : d"),
+        CAPTURE.replace(
+            "next held = en ? d : held",
+            "let update = en ? d : held\n        next held = update",
+        ),
+    ] {
+        direct(&data.device, &text, sync, Some("SRST"));
+    }
+    for text in [
+        RELEASE.to_string(),
+        RELEASE.replace("!en ? d : held", "en ? held : d"),
+        RELEASE.replace(
+            "next held = !en",
+            "let take = !en\n        next held = take",
+        ),
+    ] {
+        direct(&data.device, &text, asynchronous, Some("ARST"));
+    }
+    for text in [
+        RELEASE.replace("!en ? d : held", "en ? d : held"),
+        RELEASE.replace("!en ? d : held", "!en ? d : en"),
+        RELEASE.replace("falling(clk)", "rising(clk)"),
+        RELEASE.replace("low(rst)", "high(rst)"),
+        CAPTURE.replace("en ? d : held", "en ? d : !held"),
+        CAPTURE.replace("reg held: bit = 0", "reg held: bit = 1"),
+    ] {
+        assert!(
+            alternatives(&design(&text), &data.device).is_err(),
+            "{text}"
+        );
+    }
+    direct(&data.device, CAPTURE, sync, Some("SRST"));
+}
+
+#[test]
+fn enable_only_keeps_an_ordinary_multiplexer_candidate_when_available() {
+    let text = "module retain(in clk: clock, in en: bit @p, in d: bit @p, out q: bit @p) {
+        domain p = rising(clk) reset none
+        sync p {
+            reg held: bit
+            next held = en ? d : held
+            drive q = held
+        }
+    }";
+    // Supply only the cell kinds for this mapping test, not a physical layout.
+    let mut device = compile(PART).unwrap().device;
+    device.sites.push(Site {
+        kind: "dff_ce_high".into(),
+        ..Site::default()
+    });
+    direct(&device, text, "dff_ce_high", None);
+    let other = text.replace(
+        "next held = en ? d : held",
+        "reg other: bit\n            next other = d\n            next held = en ? d : other",
+    );
+    assert!(alternatives(&design(&other), &device).is_err());
+
+    device.sites.push(Site {
+        kind: "dff".into(),
+        ..Site::default()
+    });
+    device.sites.push(Site {
+        kind: "lut".into(),
+        params: vec![vec![1]; 8],
+        ..Site::default()
+    });
+    let regular = |c: &Circuit| {
+        c.cells.iter().any(|s| s.kind == "dff") && c.cells.iter().any(|s| s.kind == "lut")
+    };
+    let choices = alternatives(&design(text), &device).unwrap();
+    assert!(choices.iter().any(|(_, c)| regular(c)));
+    assert!(choices
+        .iter()
+        .any(|(_, c)| c.cells.iter().any(|s| s.kind == "dff_ce_high")));
+    let sync = alternatives(&design(CAPTURE), &device).unwrap();
+    assert!(sync.iter().any(|(_, c)| regular(c)));
+    let wrong_hold = alternatives(&design(&other), &device).unwrap();
+    assert!(wrong_hold
+        .iter()
+        .all(|(_, c)| c.cells.iter().all(|s| !s.inputs.contains_key("EN"))));
+}
+
+#[test]
+fn declaration_errors_are_not_implicit_control_defaults() {
+    let priority = "priority = \"reset\"";
+    let polarity = "active_high=true, value=false";
+    for (from, to, reason) in [
+        (priority, "", "priority"),
+        (priority, "priority = \"enable\"", "priority"),
+        ("pin=\"gate\"", "pin=\"word\"", "duplicate pin"),
+        (polarity, "active_high=true", "value"),
+        (polarity, "value=false", "active_high"),
+        (
+            "sync_reset =",
+            "async_reset = {pin=\"async\", active_high=true, value=false}\nsync_reset =",
+            "cannot combine",
+        ),
+        (
+            "bit=5,value=false",
+            "bit=5,value=true",
+            "distinguishing selector",
+        ),
+        (
+            "negative.removal.force",
+            "negative.removal.gate",
+            "timing pin",
+        ),
+        (
+            "positive.setup = {word=15",
+            "positive.setup = {tick=15",
+            "timing pin",
+        ),
+    ] {
+        let bad = PART.replacen(from, to, 1);
+        assert_ne!(bad, PART);
+        let error = compile(&bad).unwrap_err();
+        assert!(error.contains(reason), "{from}: {error}");
+    }
+    let original = compile(PART).unwrap();
+    assert_eq!(
+        original.bindings["modes"]["positive"]["ports"]["SRST"],
+        "force"
+    );
+    assert_eq!(
+        original.bindings["modes"]["negative"]["ports"]["ARST"],
+        "force"
+    );
+}

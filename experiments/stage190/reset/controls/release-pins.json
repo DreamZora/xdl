@@ -1,0 +1,8 @@
+{
+  "part": "controls",
+  "package": "five",
+  "pins": {"clk": "1", "d": "2", "en": "3", "rst": "4", "q": "5"},
+  "clock_plan": {
+    "releases": {"rst": {"clock": "clk", "rising": true, "min_ps": 15, "max_ps": 55}}
+  }
+}

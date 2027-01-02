@@ -1,0 +1,85 @@
+# One synthetic site, two mutually exclusive physical capture modes.
+schema = 2
+part = "controls"
+package = "five"
+revision = "register-controls-r1"
+requires = ["routing", "register", "scenarios"]
+bits = 8
+wires = ["clock", "data", "enable", "reset", "out", "c", "d", "e", "r", "q"]
+resources = ["p1", "p2", "p3", "p4", "p5", "state"]
+sites = [
+    {name="reference", mode="ref", x=0, y=0, resources=["p1"], pad="1", pins={drive="clock"}},
+    {name="word", mode="read", x=0, y=1, resources=["p2"], pad="2", pins={drive="data"}},
+    {name="strobe", mode="read", x=0, y=2, resources=["p3"], pad="3", pins={drive="enable"}},
+    {name="button", mode="read", x=0, y=3, resources=["p4"], pad="4", pins={drive="reset"}},
+    {name="status", mode="show", x=2, y=1, resources=["p5"], pad="5", pins={sense="out"}},
+    {name="clear", mode="positive", x=1, y=1, resources=["state"], pins={tick="c",word="d",gate="e",force="r",result="q"}, writes=[{bit=5,value=false}]},
+    {name="preset", mode="negative", x=1, y=1, resources=["state"], pins={tick="c",word="d",gate="e",force="r",result="q"}, writes=[{bit=5,value=true}]}
+]
+switches = [
+    {name="tree", from="clock", to="c", writes=[{bit=0,value=true}]},
+    {name="entry", from="data", to="d", writes=[{bit=1,value=true}]},
+    {name="run", from="enable", to="e", writes=[{bit=2,value=true}]},
+    {name="control", from="reset", to="r", writes=[{bit=3,value=true}]},
+    {name="exit", from="q", to="out", writes=[{bit=4,value=true}]}
+]
+
+[recipe]
+order = "lsb"
+crc = "x25"
+frames = [{source=[0,1]}]
+
+[modes.ref]
+role = "clock"
+output = "drive"
+
+[modes.read]
+role = "input"
+output = "drive"
+
+[modes.show]
+role = "output"
+input = "sense"
+
+[modes.positive]
+role = "register"
+input = "word"
+clock = "tick"
+output = "result"
+edge = "rising"
+enable = {pin="gate", active_high=true}
+sync_reset = {pin="force", active_high=true, value=false}
+priority = "reset"
+
+[modes.negative]
+role = "register"
+input = "word"
+clock = "tick"
+output = "result"
+edge = "falling"
+enable = {pin="gate", active_high=false}
+async_reset = {pin="force", active_high=false, value=true}
+priority = "reset"
+
+[scenarios]
+source = "hand-characterized control paths in ps"
+hold_scale_ps = 10
+pulse_scale_ps = 10
+
+[scenarios.corners.nominal]
+switches = {tree=[2,3], entry=[6,9], run=[5,11], control=[8,12], exit=[5,11]}
+
+[scenarios.corners.nominal.cells]
+ref.comb.PAD.drive = [4,7]
+read.comb.PAD.drive = [3,5]
+show.comb.sense.PAD = [4,8]
+positive.tcq.result = [7,18]
+positive.pulse.tick = [20,30]
+positive.setup = {word=15, gate=13, force=17}
+positive.hold = {word=4, gate=3, force=5}
+negative.tcq.result = [7,18]
+negative.pulse.tick = [20,30]
+negative.setup = {word=15, gate=13}
+negative.hold = {word=4, gate=3}
+negative.recovery.force = 18
+negative.removal.force = 6
