@@ -1,0 +1,263 @@
+{
+  "original": 59,
+  "extra": 9,
+  "verified_pairs": 18,
+  "original_masks": {
+    "1": 51,
+    "2": 8
+  },
+  "extra_masks": {
+    "1": 9
+  },
+  "trials": {
+    "cal0": {
+      "pads": "5324",
+      "differences": 0,
+      "outside": 0,
+      "absolute_errors": 0,
+      "changed": 22,
+      "matched": true
+    },
+    "hold0": {
+      "pads": "2345",
+      "differences": 0,
+      "outside": 0,
+      "absolute_errors": 0,
+      "changed": 6,
+      "matched": true
+    },
+    "cal1": {
+      "pads": "5324",
+      "differences": 0,
+      "outside": 0,
+      "absolute_errors": 0,
+      "changed": 20,
+      "matched": true
+    },
+    "hold1": {
+      "pads": "2354",
+      "differences": 0,
+      "outside": 0,
+      "absolute_errors": 0,
+      "changed": 14,
+      "matched": true
+    },
+    "cal2": {
+      "pads": "5432",
+      "differences": 0,
+      "outside": 0,
+      "absolute_errors": 0,
+      "changed": 34,
+      "matched": true
+    },
+    "hold2": {
+      "pads": "2435",
+      "differences": 0,
+      "outside": 0,
+      "absolute_errors": 0,
+      "changed": 8,
+      "matched": true
+    },
+    "cal3": {
+      "pads": "5432",
+      "differences": 0,
+      "outside": 0,
+      "absolute_errors": 0,
+      "changed": 36,
+      "matched": true
+    },
+    "hold3": {
+      "pads": "2435",
+      "differences": 0,
+      "outside": 0,
+      "absolute_errors": 0,
+      "changed": 12,
+      "matched": true
+    },
+    "cal4": {
+      "pads": "4523",
+      "differences": 0,
+      "outside": 0,
+      "absolute_errors": 0,
+      "changed": 26,
+      "matched": true
+    },
+    "hold4": {
+      "pads": "2345",
+      "differences": 0,
+      "outside": 0,
+      "absolute_errors": 0,
+      "changed": 10,
+      "matched": true
+    },
+    "cal5": {
+      "pads": "5432",
+      "differences": 0,
+      "outside": 0,
+      "absolute_errors": 0,
+      "changed": 30,
+      "matched": true
+    },
+    "hold5": {
+      "pads": "2435",
+      "differences": 0,
+      "outside": 0,
+      "absolute_errors": 0,
+      "changed": 6,
+      "matched": true
+    },
+    "cal6": {
+      "pads": "5423",
+      "differences": 0,
+      "outside": 0,
+      "absolute_errors": 0,
+      "changed": 30,
+      "matched": true
+    },
+    "hold6": {
+      "pads": "2345",
+      "differences": 0,
+      "outside": 0,
+      "absolute_errors": 0,
+      "changed": 10,
+      "matched": true
+    },
+    "join00": {
+      "pads": "5324",
+      "differences": 0,
+      "outside": 0,
+      "absolute_errors": 0,
+      "changed": 34,
+      "matched": true
+    },
+    "join01": {
+      "pads": "5324",
+      "differences": 0,
+      "outside": 0,
+      "absolute_errors": 0,
+      "changed": 36,
+      "matched": true
+    },
+    "join02": {
+      "pads": "5324",
+      "differences": 0,
+      "outside": 0,
+      "absolute_errors": 0,
+      "changed": 28,
+      "matched": true
+    },
+    "join03": {
+      "pads": "5324",
+      "differences": 0,
+      "outside": 0,
+      "absolute_errors": 0,
+      "changed": 30,
+      "matched": true
+    },
+    "join04": {
+      "pads": "4325",
+      "differences": 0,
+      "outside": 0,
+      "absolute_errors": 0,
+      "changed": 32,
+      "matched": true
+    },
+    "join05": {
+      "pads": "4325",
+      "differences": 0,
+      "outside": 0,
+      "absolute_errors": 0,
+      "changed": 36,
+      "matched": true
+    },
+    "join06": {
+      "pads": "4325",
+      "differences": 0,
+      "outside": 0,
+      "absolute_errors": 0,
+      "changed": 26,
+      "matched": true
+    },
+    "join07": {
+      "pads": "4325",
+      "differences": 0,
+      "outside": 0,
+      "absolute_errors": 0,
+      "changed": 30,
+      "matched": true
+    },
+    "join08": {
+      "pads": "2354",
+      "differences": 0,
+      "outside": 0,
+      "absolute_errors": 0,
+      "changed": 28,
+      "matched": true
+    },
+    "join09": {
+      "pads": "2354",
+      "differences": 0,
+      "outside": 0,
+      "absolute_errors": 0,
+      "changed": 30,
+      "matched": true
+    },
+    "join10": {
+      "pads": "2345",
+      "differences": 0,
+      "outside": 0,
+      "absolute_errors": 0,
+      "changed": 26,
+      "matched": true
+    },
+    "join11": {
+      "pads": "2345",
+      "differences": 0,
+      "outside": 0,
+      "absolute_errors": 0,
+      "changed": 30,
+      "matched": true
+    },
+    "join12": {
+      "pads": "2354",
+      "differences": 0,
+      "outside": 0,
+      "absolute_errors": 0,
+      "changed": 22,
+      "matched": true
+    },
+    "join13": {
+      "pads": "2354",
+      "differences": 0,
+      "outside": 0,
+      "absolute_errors": 0,
+      "changed": 24,
+      "matched": true
+    },
+    "join14": {
+      "pads": "2345",
+      "differences": 0,
+      "outside": 0,
+      "absolute_errors": 0,
+      "changed": 20,
+      "matched": true
+    },
+    "join15": {
+      "pads": "2345",
+      "differences": 0,
+      "outside": 0,
+      "absolute_errors": 0,
+      "changed": 24,
+      "matched": true
+    },
+    "restore": {
+      "pads": "2345",
+      "differences": 0,
+      "outside": 0,
+      "absolute_errors": 0,
+      "changed": 0,
+      "matched": true
+    }
+  },
+  "verified": true
+}
