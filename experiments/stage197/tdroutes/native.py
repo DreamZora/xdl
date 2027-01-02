@@ -203,4 +203,9 @@ def check_native(train, fields, logic, pads, fabric):
         images[name] = raw
         results[name] = dict(status="replayed", same_paths=len(same), unseen_paths=len(unseen),
                              differing_fields=len(diff & fields.keys()), frame_delta_errors=len(residual))
+        if Path("/export").exists() or Path("/reencoded").exists():
+            import same as replay
+            text = replay.replace_routes(name, order, decoded, train, wires)
+            if Path("/reencoded").exists():
+                results[name]["matched_route"] = replay.audit(name, text, data, cases[BASE], reference_data)
     return dict(samples=results, corruptions=controls)

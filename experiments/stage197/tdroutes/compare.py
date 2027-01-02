@@ -56,11 +56,17 @@ def main():
     cli.add_argument("--held", type=Path)
     cli.add_argument("--edit", type=Path)
     cli.add_argument("--kit", type=Path)
+    cli.add_argument("--prior", type=Path)
+    cli.add_argument("--reencoded", type=Path)
     args = cli.parse_args()
     if bool(args.held) != bool(args.edit):
         cli.error("supply both --held and --edit or neither")
     if args.kit and (not args.held or (args.kit / "revision.txt").read_text().strip() != REVISION):
         cli.error("native replay needs held, edit and the pinned kit")
+    if args.prior and (args.kit or not args.held):
+        cli.error("use --prior instead of --kit with --held and --edit")
+    if args.reencoded and not args.prior:
+        cli.error("provide --prior for same-route comparison")
     os.umask(0o077)
     args.out.mkdir()
     src = Path(__file__).resolve().parent.parent
@@ -68,6 +74,7 @@ def main():
               "--symlink", "usr/lib", "/lib", "--symlink", "usr/lib64", "/lib64",
               "--ro-bind", src / "tdroutes/audit.py", "/audit.py",
               "--ro-bind", src / "tdroutes/native.py", "/native.py",
+              "--ro-bind", src / "tdroutes/same.py", "/same.py",
               "--ro-bind", src / "tdpins/readback.py", "/pins.py",
               "--ro-bind", src / "tddata/check.py", "/check.py",
               "--ro-bind", src / "tddata/compare.py", "/projection.py",
@@ -86,6 +93,14 @@ def main():
     if args.kit:
         directory = implementations(args, reader, src)
         reader.extend(["--ro-bind", directory, "/native"])
+    if args.prior:
+        reader.extend(["--ro-bind", args.prior.resolve() / "runs", "/native"])
+        if args.reencoded:
+            reader.extend(["--ro-bind", args.reencoded.resolve(), "/reencoded"])
+        else:
+            destination = args.out.resolve() / "sources"
+            destination.mkdir()
+            reader.extend(["--bind", destination, "/export"])
     if args.held:
         reader.extend(["--ro-bind", args.held.resolve(), "/held",
                        "--ro-bind", args.edit.resolve(), "/edit"])

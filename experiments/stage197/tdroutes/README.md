@@ -38,3 +38,27 @@
 ## 仅复核传输，不冒充 DRC
 
 上一项仍未通过。TD 本机 `write_pnl -help` 的导出选项不含恢复路由阶段状态的选项。另固定 `--mode encode`：直接读入 PNL 和原 ADC，导出 PNL 后重新 bitgen，不运行会丢失常零网的 ECO，也不作时序或 DRC 已通过的结论。先在原始未改接稿上确认无错误、原始六网全部保留、除时间戳、大小写及工具本地 ID 外导出一致，整份负载相同。再按 Xumi 镜像恢复的 29 份输入走线对照；只允许取用各校准路径原始 PNL 的有序导线名，不允许改门、参数、接脚或网的端点。核实不同走线能否解释全部 1,259 个主帧差异；报错、丢网、更换路线和任何多余配置必须保留并单列。额外检出一个不再相同的路径和一个错误的主帧位。
+
+## 复跑投影和同路径对照
+
+仅在获准的 TD 主机做。使用 [tdpins](../tdpins/README.md#复跑) 对照已有的 `GRAPH`、`PACKAGE`、`PLANES`、`FIRST`（calibration）、`SECOND`（validation），`KIT` 改用 [Actions 53230644447](https://github.com/DreamZora/xumi/actions/runs/53230644447) 的 `pir-linux-x86_64`。在私有归档分配全新 `PRIVATE`，从仓库根用 Bash 执行：
+
+```bash
+set -eu
+umask 077
+mkdir "$PRIVATE"
+td=(--td-root "$TD_ROOT" --license-dir "$TD_LICENSE_DIR")
+for g in train held edit; do
+    python3 -B -m experiments.stage197.tdroutes "$g" "${td[@]}" --out "$PRIVATE/$g"
+done
+compare=(python3 -B -m experiments.stage197.tdroutes.compare
+    --first "$FIRST" --second "$SECOND" --graph "$GRAPH" --package "$PACKAGE"
+    --planes "$PLANES" --train "$PRIVATE/train" --held "$PRIVATE/held" --edit "$PRIVATE/edit")
+"${compare[@]}" --kit "$KIT" --out "$PRIVATE/native"
+"${compare[@]}" --prior "$PRIVATE/native" --out "$PRIVATE/prepared"
+python3 -B -m experiments.stage197.tdroutes.reencode "${td[@]}" --mode encode \
+    --inputs "$PRIVATE/prepared/sources" --out "$PRIVATE/td-check"
+"${compare[@]}" --prior "$PRIVATE/native" --reencoded "$PRIVATE/td-check" --out "$PRIVATE/result"
+```
+
+单独复查重载故障时，`--inputs` 指定 `$PRIVATE/train/2345/td/design.pnl`，改用独立的输出目录及上述四个诊断模式。原生生产不挂载 TD 或读回程序。另一个隔离进程才根据已交付文件生成 TD 比对输入。最终只取 `result/report.json` 的统计，检查每次交付的原路比对与同路比对，不能只看命令退出码。
