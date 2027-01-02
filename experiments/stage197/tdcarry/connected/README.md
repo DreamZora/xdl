@@ -6,7 +6,12 @@
 
 ## 本机复跑
 
-A 是获准的私有 through197 归档根。使用 [Actions 53313691404](https://github.com/DreamZora/xumi/actions/runs/53313691404) 的 b8f04b7f。需保留 tdcarry 下的 join-1、tieoffs-model-2、union-prepare-4、modes-model-1、modes-taps-check-1、whole-fields-1、whole-switches-1、modes-ingress-analysis-2、modes-arc-fields-1、modes-reset-2、modes-enable-fields-2、edge-fx-3、transport-policies-2、transport-inv-train-2、connected-7、connected-8、connected-9、helper-three-1、helper-candidate-1、join-td-1 和 tdpads/plan-2。指定新目录，不覆盖上轮。原始材料、日志和整套输出都只存本机。
+A 是获准的私有 through197 归档根。使用 [Actions 53313691404](https://github.com/DreamZora/xumi/actions/runs/53313691404) 的 b8f04b7f。指定新目录，不覆盖上轮。原始材料、日志和整套输出都只存本机。当前修订需要以下私有输入：
+
+- 垫和控制：tdpads 下的 plan-2、activation-1。
+- 以下均在 tdcarry 下。制包：join-1、tieoffs-model-2、union-prepare-4、helper-three-1、whole-fields-1、whole-switches-1、edge-fx-3、transport-policies-2、transport-inv-train-2。
+- 模式校准：modes-model-1、modes-taps-check-1、modes-ingress-analysis-2、modes-arc-fields-1、modes-reset-2、modes-enable-fields-2。
+- 独立核查：helper-candidate-1、join-td-1、connected-7、connected-8、connected-9 以及 connected-11 至 connected-15。上述历次交付只挂入复查进程。
 
 ```bash
 taskset -c 3 python3 -B -m experiments.stage197.tdcarry.connected \
