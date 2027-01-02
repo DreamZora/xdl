@@ -83,6 +83,14 @@ pub struct Cell {
     pub params: Vec<u8>,
 }
 
+// Both programmable and fixed cuts receive temporary names before repacking.
+fn anonymous_cut(kind: &str, name: &str) -> bool {
+    (kind == "lut" || kind.starts_with("truth:"))
+        && name
+            .strip_prefix("$lut")
+            .is_some_and(|suffix| !suffix.is_empty() && suffix.bytes().all(|c| c.is_ascii_digit()))
+}
+
 #[derive(Debug, Clone, Serialize, Deserialize)]
 #[serde(deny_unknown_fields)]
 pub struct Device {

@@ -644,3 +644,129 @@ fn a_compiled_span_still_tracks_each_independently_reset_packet() {
     assert_eq!(original, fs::read(root.join("undo/image.bit")).unwrap());
     fs::remove_dir_all(root).unwrap();
 }
+
+#[test]
+fn mixed_cuts_follow_named_endpoints_across_parameter_edits() {
+    let root = fixture("mixed-cuts");
+    fs::write(
+        root.join("part/device.toml"),
+        include_str!("../experiments/stage187/logic/scarce/feedback/device.toml"),
+    )
+    .unwrap();
+    fs::write(
+        root.join("pins.json"),
+        include_str!("../experiments/stage190/reset/output_shadow/divider.json"),
+    )
+    .unwrap();
+    fs::write(
+        root.join("divider.xum"),
+        include_str!("../experiments/stage190/reset/output_shadow/divider.xum"),
+    )
+    .unwrap();
+    let keys = [3, 0, 2, 1, 3];
+    let edits = keys
+        .iter()
+        .enumerate()
+        .map(|(i, key)| {
+            request(
+                "divider.xum",
+                &format!("hot{i}"),
+                &["-P", &format!("KEY={key}"), "--checkpoint"],
+            )
+        })
+        .collect::<Vec<_>>();
+    let replies = session(&root, &edits);
+    let mut prior = Vec::new();
+    let mut renamed = false;
+    for (i, key) in keys.into_iter().enumerate() {
+        let param = format!("KEY={key}");
+        let clean = format!("clean{i}");
+        let reference = once(&root, request("divider.xum", &clean, &["-P", &param]), None);
+        let read = |out: &str, file: &str| fs::read(root.join(out).join(file)).unwrap();
+        assert_eq!(read(&clean, "image.bit"), (1u16 << key).to_le_bytes());
+        let circuit: xumi::fabric::Circuit =
+            serde_json::from_slice(&read(&clean, "circuit.json")).unwrap();
+        let fixed = circuit
+            .cells
+            .into_iter()
+            .filter(|c| c.kind.starts_with("truth:") && c.name.starts_with("$lut"))
+            .map(|c| c.name)
+            .collect::<Vec<_>>();
+        assert_eq!(replies[i]["status"], "ok", "{}", replies[i]);
+        if i > 0 {
+            renamed |= fixed != prior;
+            let disk = format!("disk{i}");
+            let path = format!("hot{}/checkpoint.json", i - 1);
+            let resumed = once(
+                &root,
+                request("divider.xum", &disk, &["-P", &param, "--resume", &path]),
+                None,
+            );
+            for (out, receipt) in [(format!("hot{i}"), &replies[i]), (disk, &resumed)] {
+                let work = &receipt["incremental"];
+                assert_eq!(work["action"], "reuse", "{out}: {work}");
+                assert_eq!(work["reused_sites"], 56);
+                assert_eq!(work["rewired_sinks"], json!([]));
+                let changes = work["changed_parameter_bits"].as_object().unwrap();
+                assert_eq!(changes.len(), 1);
+                assert_eq!(changes.values().next().unwrap(), 2);
+                for file in ["circuit.json", "layout.json", "image.bit"] {
+                    assert_eq!(read(&out, file), read(&clean, file), "{out}: {file}");
+                }
+                assert_eq!(receipt["timing_analysis"], reference["timing_analysis"]);
+            }
+        }
+        prior = fixed;
+    }
+    assert!(renamed);
+
+    let original: Value =
+        serde_json::from_slice(&fs::read(root.join("hot0/checkpoint.json")).unwrap()).unwrap();
+    for fault in ["state", "function", "fanout"] {
+        let mut bad = original.clone();
+        let cells = bad["payload"]["state"]["proposal"]["cells"]
+            .as_object_mut()
+            .unwrap();
+        match fault {
+            "state" => {
+                let state = cells.remove("lit").unwrap();
+                cells.insert("other".into(), state);
+            }
+            "function" => {
+                let gate = cells
+                    .values_mut()
+                    .find(|cell| cell["site"] == "terminal")
+                    .unwrap();
+                gate["kind"] = json!("truth:0000");
+            }
+            _ => {
+                let toggle = cells
+                    .iter()
+                    .find(|(_, cell)| cell["site"] == "toggle")
+                    .unwrap()
+                    .0
+                    .clone();
+                cells.get_mut("lit$output_shadow").unwrap()["inputs"]["EN"] = json!([toggle, "O"]);
+            }
+        }
+        bad["sha256"] = json!(checksum(bad["payload"].to_string()));
+        fs::write(root.join("bad.json"), bad.to_string()).unwrap();
+        let resume = ["-P", "KEY=3", "--resume", "bad.json"];
+        once(
+            &root,
+            request("divider.xum", "failed", &resume),
+            Some("E_CHECKPOINT"),
+        );
+        let changed = once(
+            &root,
+            request(
+                "divider.xum",
+                fault,
+                &["-P", "KEY=0", "--resume", "bad.json"],
+            ),
+            None,
+        );
+        assert_eq!(changed["incremental"]["action"], "rebuild");
+    }
+    fs::remove_dir_all(root).unwrap();
+}

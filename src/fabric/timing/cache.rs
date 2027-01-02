@@ -36,11 +36,6 @@ impl TimingCache {
         if prior.len() != cells.len() {
             return None;
         }
-        let anonymous = |name: &str| {
-            name.strip_prefix("$lut").is_some_and(|suffix| {
-                !suffix.is_empty() && suffix.bytes().all(|c| c.is_ascii_digit())
-            })
-        };
         let mut renamed = BTreeMap::new();
         for (a, b) in prior.iter().zip(cells) {
             if a.kind != b.kind
@@ -51,7 +46,9 @@ impl TimingCache {
                 return None;
             }
             if a.name != b.name {
-                if a.kind != "lut" || !anonymous(&a.name) || !anonymous(&b.name) {
+                if !crate::fabric::anonymous_cut(&a.kind, &a.name)
+                    || !crate::fabric::anonymous_cut(&b.kind, &b.name)
+                {
                     return None;
                 }
                 renamed.insert(b.name.as_str(), a.name.as_str());

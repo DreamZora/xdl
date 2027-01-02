@@ -2,6 +2,7 @@
 //! owns the concrete cells, parameters and net IDs, including after restart.
 use super::{selection, Algorithm, Checks, Delivery, Fabric, Mapping, Synthesis};
 use crate::fabric::{
+    anonymous_cut,
     encode::FrameCache,
     pnr::BranchRouter,
     profile::Profile,
@@ -10,7 +11,7 @@ use crate::fabric::{
 };
 use serde::{Deserialize, Serialize};
 use serde_json::{json, Value};
-use std::collections::BTreeMap;
+use std::collections::{BTreeMap, BTreeSet};
 
 #[derive(Serialize, Deserialize)]
 #[serde(deny_unknown_fields)]
@@ -84,7 +85,60 @@ fn drivers(circuit: &Circuit) -> BTreeMap<Net, Endpoint> {
     names
 }
 
+enum Rebind {
+    Current(Option<(Algorithm, u64)>),
+    ParameterEdit,
+}
+
 impl Proposal {
+    // A checkpoint has no ordered circuit. Start at every named consumer and
+    // follow each formal input backwards. A shared cone must agree at every
+    // load; never choose between lookalike gates or guess a state identity.
+    fn cut_renames<'a>(&'a self, circuit: &'a Circuit) -> Option<BTreeMap<&'a str, &'a str>> {
+        let mut drivers = BTreeMap::new();
+        let mut pending = Vec::new();
+        for cell in &circuit.cells {
+            for (pin, net) in &cell.outputs {
+                drivers.insert(*net, (cell, pin));
+            }
+            if !anonymous_cut(&cell.kind, &cell.name) {
+                pending.push((cell, cell.name.as_str()));
+            }
+        }
+        let mut names = BTreeMap::new();
+        let mut used = BTreeSet::new();
+        while let Some((cell, name)) = pending.pop() {
+            if let Some(other) = names.insert(cell.name.as_str(), name) {
+                if other != name {
+                    return None;
+                }
+                continue;
+            }
+            let old = self.cells.get(name)?;
+            if !used.insert(name)
+                || cell.kind != old.kind
+                || !old.inputs.keys().eq(cell.inputs.keys())
+                || (cell.name != name
+                    && !(anonymous_cut(&cell.kind, &cell.name) && anonymous_cut(&old.kind, name)))
+            {
+                return None;
+            }
+            for (pin, net) in &cell.inputs {
+                let (driver, output) = drivers[net];
+                let (prior, port) = &old.inputs[pin];
+                if output != port {
+                    return None;
+                }
+                pending.push((driver, prior.as_str()));
+            }
+        }
+        if names.len() != circuit.cells.len() {
+            return None;
+        }
+        names.retain(|current, prior| *current != *prior);
+        Some(names)
+    }
+
     /// The CLI calls this only on a delivery that passed the shared checker.
     pub fn capture(fabric: &Fabric<'_>, delivery: &mut Delivery) -> Result<Self, String> {
         let circuit = &delivery.circuit;
@@ -154,9 +208,14 @@ impl Proposal {
         let checks = Checks::new(fabric, bindings)?;
         let mut candidates = selection::alternatives(view, fabric, pins, Some(bindings))?;
         if self.ranked.as_ref() == Some(&candidates) {
-            if let Some((mut delivery, work)) =
-                self.rebind(view, fabric, &checks, pins, None, &mut candidates.direct)?
-            {
+            if let Some((mut delivery, work)) = self.rebind(
+                view,
+                fabric,
+                &checks,
+                pins,
+                Rebind::Current(None),
+                &mut candidates.direct,
+            )? {
                 delivery.ranked = Some(candidates);
                 return Ok((delivery, Some(work)));
             }
@@ -183,6 +242,29 @@ impl Proposal {
         pins: &PinMap,
         repair: Option<(Algorithm, u64)>,
     ) -> Result<Option<(Delivery, Value)>, String> {
+        self.reconsider_with(view, fabric, bindings, pins, Rebind::Current(repair))
+    }
+
+    /// Resume an unranked checkpoint after changing only design parameters.
+    /// For the original design, use reconsider to require exact endpoint names.
+    pub fn resume_parameters(
+        &self,
+        view: &Synthesis<'_>,
+        fabric: &Fabric<'_>,
+        bindings: &Value,
+        pins: &PinMap,
+    ) -> Result<Option<(Delivery, Value)>, String> {
+        self.reconsider_with(view, fabric, bindings, pins, Rebind::ParameterEdit)
+    }
+
+    fn reconsider_with(
+        &self,
+        view: &Synthesis<'_>,
+        fabric: &Fabric<'_>,
+        bindings: &Value,
+        pins: &PinMap,
+        mode: Rebind,
+    ) -> Result<Option<(Delivery, Value)>, String> {
         let checks = Checks::new(fabric, bindings)?;
         let timed = self.ranked.is_some() || self.mapping.contains("-arrival");
         let mut candidates =
@@ -197,8 +279,7 @@ impl Proposal {
         {
             return Ok(None);
         }
-        let mut outcome =
-            self.rebind(view, fabric, &checks, pins, repair, &mut candidates.direct)?;
+        let mut outcome = self.rebind(view, fabric, &checks, pins, mode, &mut candidates.direct)?;
         if let Some((delivery, _)) = &mut outcome {
             delivery.ranked = self.ranked.is_some().then_some(candidates);
         }
@@ -211,7 +292,7 @@ impl Proposal {
         fabric: &Fabric<'_>,
         checks: &Checks<'_>,
         pins: &PinMap,
-        repair: Option<(Algorithm, u64)>,
+        mode: Rebind,
         direct: &mut Vec<(String, Circuit)>,
     ) -> Result<Option<(Delivery, Value)>, String> {
         let circuit = if let Some(id) = direct.iter().position(|(name, _)| *name == self.mapping) {
@@ -233,15 +314,15 @@ impl Proposal {
         if circuit.cells.len() != self.cells.len() {
             return Ok(None);
         }
-        // A gate absorbed into a table can shift its temporary $lut number.
-        // Only the last live delivery has an ordered circuit for comparison;
-        // a checkpoint must still match the actual names.
-        let renames = self
-            .timing
-            .as_ref()
-            .filter(|_| fabric.device.schema == 2 && self.ranked.is_none())
-            .and_then(|cache| cache.lut_renames(&circuit))
-            .unwrap_or_default();
+        let renames = if fabric.device.schema != 2 || self.ranked.is_some() {
+            BTreeMap::new()
+        } else if let Some(cache) = &self.timing {
+            cache.lut_renames(&circuit).unwrap_or_default()
+        } else if matches!(mode, Rebind::ParameterEdit) {
+            self.cut_renames(&circuit).unwrap_or_default()
+        } else {
+            BTreeMap::new()
+        };
         let mut drivers = drivers(&circuit);
         if !renames.is_empty() {
             for (name, _) in drivers.values_mut() {
@@ -307,7 +388,7 @@ impl Proposal {
         let mut layout = Layout { sites, routes };
         let mut router = None;
         if !rewired.is_empty() {
-            let Some((Algorithm::Branch { threads }, seed)) = repair else {
+            let Rebind::Current(Some((Algorithm::Branch { threads }, seed))) = mode else {
                 return Ok(None);
             };
             let (repaired, stats) = BranchRouter { threads }.repair(&problem, &layout, seed)?;
