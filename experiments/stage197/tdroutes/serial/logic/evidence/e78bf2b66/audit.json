@@ -1,0 +1,33 @@
+{
+  "revision": "b8f04b7f200c143107c438f57d84cf327f44d7a753a3f26c6f08b3200cfb8757",
+  "board": "not_run",
+  "timing": "not_verified",
+  "bits": 2497,
+  "ones": 967,
+  "physical_rows": 6064,
+  "reversed_physical_rows": 2252,
+  "reversed_reachable_rows": 122,
+  "native": {
+    "cells": 475,
+    "inputs": 299,
+    "outputs": 88,
+    "rows": 1264,
+    "mapping": "compact"
+  },
+  "conflict": "E_IMPLEMENT",
+  "rejections": [
+    "physical pin order",
+    "physical pin order",
+    "missing function",
+    "missing or overlapping declaration",
+    "outlet selector",
+    "incorrect configuration ownership"
+  ],
+  "bad_rows": 149,
+  "restored": true,
+  "other_layouts": {
+    "count": 93,
+    "ripple": 70,
+    "carry_wires": 70
+  }
+}
