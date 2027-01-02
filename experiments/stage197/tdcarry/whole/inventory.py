@@ -17,6 +17,8 @@ def alias(owners):
         return "direct"
     if set(owners) == {("site","led"),("group","unused_pullup")}:
         return "trigger"
+    if set(owners) == {("site","clk"),("group","persistent_pins")}:
+        return "trigger"
     if all(kind == "site" for kind,_ in owners):
         pair = [re.fullmatch(r"(x\d+y\d+z[0-3])q([01])_(clear|load|raw)", name) for _, name in owners]
         check(len(pair) == 2 and all(pair) and pair[0][1] == pair[1][1] and pair[0][2] != pair[1][2],
@@ -65,7 +67,7 @@ def count_writes(graph, root, case, written, actual, reference):
             for p in graph["modes"]["ten"]["nodes"][0]["offsets"]:
                 owners[p].append(("lut","ten"))
     for group in table["groups"]:
-        check(group["triggers"] == ["led"], "group binding")
+        check(group["triggers"] == (["led"] if group["name"] == "unused_pullup" else ["clk"]), "group binding")
         for member in group["members"]:
             owners[member["bit"]].append(("group", group["name"]))
     expected = footprint(graph)
@@ -75,9 +77,9 @@ def count_writes(graph, root, case, written, actual, reference):
         check(data.keys() == written.keys() == expected-unused, "missing or unowned request")
         shape = Counter(alias(v) for v in data.values())
         direct = shape.pop("direct")
-        check(shape == dict(trigger=1, paired=68, d=10, ce=12, clk=7), "unexpected sharing")
+        check(shape == dict(trigger=len(table["groups"]), paired=68, d=10, ce=12, clk=7), "unexpected sharing")
         total = sum(map(len,data.values()))
-        check(total == len(data)+124 and direct+98 == len(data), "request census")
+        check(total == len(data)+123+len(table["groups"]) and direct+97+len(table["groups"]) == len(data), "request census")
         return total, shape
 
     total, overlap = valid(owners)

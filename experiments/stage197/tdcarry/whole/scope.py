@@ -96,8 +96,8 @@ def active(graph, root, key):
         selected = [graph["sites"][i] for i in layout["sites"]]
         pads = {s["name"]:s["pad"] for s in selected if "pad" in s}
         check(pads == report["pins"] == dict(clk="34", key_n="50", led="23"), "active pads")
-        check(len(groups) == 1 and groups[0]["triggers"] == ["led"], "unused triggers")
-        switches.append(dict(writes=groups[0]["members"]))
+        check([g["triggers"] for g in groups] in ([["led"]], [["led"],["clk"]]), "unused triggers")
+        switches.extend(dict(writes=g["members"]) for g in groups)
     for owner in switches:
         for write in owner.get("writes", ()):
             p,v = write["bit"], write["value"]

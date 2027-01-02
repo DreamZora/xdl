@@ -53,8 +53,11 @@ def main():
     if args.combined:
         run_id, _, combined = args.combined.partition("=")
         requested = set(combined.split(","))
-        optional = {"taps","enables","leaves","fx","unused","ingress"}
+        optional = {"taps","enables","leaves","fx","unused","ingress","boundary"}
         require(run_id.isdecimal() and requested <= (sources.keys() - {"original"}) | optional, "groups")
+        if "boundary" in requested:
+            mount(shared, carry/"transport-inv-train-2/data/fields.json", "boundary.json")
+            mount(shared, pads/"activation-1/data/extra.json", "activation.json")
         if "taps" in requested:
             mount(shared, carry/"modes-taps-check-1/data/extra.json", "taps.json")
         if "enables" in requested:
