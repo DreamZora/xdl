@@ -1,6 +1,6 @@
 //! Route a register's enable and reset directly when its declared mode
 //! matches. The original feedback equation remains a separate candidate.
-use super::{Cell, Clock, Design, Net, Op, ResetPin, Word, HIGH};
+use super::{memory, Cell, Circuit, Clock, Design, Device, Net, Network, Op, ResetPin, Word, HIGH};
 use crate::fabric::{register_kind, ResetControl};
 use std::collections::HashMap;
 
@@ -61,6 +61,7 @@ impl Feedback {
     }
 }
 
+#[derive(Clone, Copy)]
 pub(super) struct Request {
     pub clock: Clock,
     pub control: Option<ResetPin>,
@@ -105,5 +106,130 @@ impl Request {
             return Some(cell);
         }
         None
+    }
+}
+
+type Dedicated = (usize, Cell, Request);
+
+pub(super) fn covers(
+    logic: Network,
+    device: &Device,
+    modes: &HashMap<&str, usize>,
+    banks: Vec<memory::Direct>,
+    dedicated: Vec<Dedicated>,
+) -> Result<Vec<(String, Circuit)>, String> {
+    if dedicated.is_empty() {
+        return memory::control_covers(logic, device, banks);
+    }
+    let supplied = |circuit: &Circuit| {
+        circuit
+            .cells
+            .iter()
+            .all(|c| modes.contains_key(c.kind.as_str()))
+    };
+    let map = |variant: Network, suffix: &str| {
+        let mut covers = memory::control_covers(variant, device, banks.clone()).unwrap_or_default();
+        covers.retain(|(_, circuit)| supplied(circuit));
+        for (name, _) in &mut covers {
+            name.push_str(suffix);
+        }
+        covers
+    };
+    let mut mixed = Vec::new();
+    allocate(&logic, &dedicated, modes, |variant, suffix| {
+        mixed.extend(map(variant, suffix));
+    });
+
+    // Preserve both original covers and their order, including diagnostics
+    // from ordinary lowering if no supported pin cover exists.
+    let mut direct = logic.fork_for_cover();
+    for (index, cell, _) in dedicated {
+        direct.cells[index] = cell;
+    }
+    let mut pins = map(direct, "-control-pins");
+    let ordinary = memory::control_covers(logic, device, banks);
+    if pins.is_empty() && mixed.is_empty() {
+        return ordinary;
+    }
+    if let Ok(others) = ordinary {
+        pins.extend(others.into_iter().filter(|(_, c)| supplied(c)));
+    }
+    pins.extend(mixed);
+    Ok(pins)
+}
+
+// Each mode key already distinguishes edge, reset, init and CE polarity.
+// Count by that key, not by net: even a shared enable needs one pin per bit.
+// Try both ends of each oversubscribed group, never a powerset of registers.
+// These are supply hints only; shared resources and reachability are checked
+// by the normal placer and router on the resulting live circuits.
+fn allocate(
+    logic: &Network,
+    dedicated: &[Dedicated],
+    modes: &HashMap<&str, usize>,
+    mut visit: impl FnMut(Network, &str),
+) {
+    let mut demand = HashMap::new();
+    let scarce =
+        |counts: &HashMap<&str, usize>| counts.iter().any(|(&kind, &count)| count > modes[kind]);
+    for (_, cell, _) in dedicated {
+        if cell.inputs.contains_key("EN") {
+            *demand.entry(cell.kind.as_str()).or_default() += 1;
+        }
+    }
+    if !scarce(&demand) {
+        return;
+    }
+    let live = logic.live_cells();
+    for (index, cell, _) in dedicated {
+        if !live[*index] && cell.inputs.contains_key("EN") {
+            *demand.get_mut(cell.kind.as_str()).unwrap() -= 1;
+        }
+    }
+    if !scarce(&demand) {
+        return;
+    }
+
+    for (first, suffix) in [(true, "-mixed-first"), (false, "-mixed-last")] {
+        let mut variant = logic.fork_for_cover();
+        let mut used = HashMap::<&str, usize>::new();
+        let mut reset_only = Vec::new();
+        for (index, cell, request) in dedicated {
+            if !live[*index] {
+                continue;
+            }
+            let kind = cell.kind.as_str();
+            if cell.inputs.contains_key("EN") {
+                let rank = used.entry(kind).or_default();
+                *rank += 1;
+                let priority = if first {
+                    *rank
+                } else {
+                    demand[kind] + 1 - *rank
+                };
+                if priority > modes[kind] {
+                    // Leave feedback on D. If present, retain a separate
+                    // synchronous reset before also trying the original D
+                    // equation. Async reset always stays on ARST.
+                    let fallback = Request {
+                        enable: None,
+                        ..*request
+                    };
+                    if let Some(reset) = fallback.direct(&logic.cells[*index], modes) {
+                        reset_only.push((*index, reset));
+                    }
+                    continue;
+                }
+            }
+            variant.cells[*index] = cell.clone();
+        }
+        if !reset_only.is_empty() {
+            let mut reset = variant.fork_for_cover();
+            for (index, cell) in reset_only {
+                reset.cells[index] = cell;
+            }
+            visit(reset, &format!("{suffix}-reset"));
+        }
+        visit(variant, suffix);
     }
 }

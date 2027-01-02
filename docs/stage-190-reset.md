@@ -69,3 +69,18 @@ priority = "reset"
 把同步复位建立余量压到 0 ps 仍能交付；再压 1 ps 就拒绝。使能保持与异步恢复为 −1 ps、缺使能保持或异步移除弧也拒绝。两例分别反写六个控制或通路位，最迟第三次观察就有差异。九种错误声明或接线均未交付，改用原编制包恢复。
 
 表中时间来自[合成器件](../experiments/stage190/reset/controls/device.toml)。[EG4 对照](stage-194-eg4-registers.md)另以 40 份原生交付验证了 240 个实际控制值和相对改动，不用这张表的数值给实物器件定频。
+
+### 两位同时保持，只有一个使能脚
+
+在[双状态示例](../experiments/stage190/reset/mixed/README.md)中，允许更新时一位翻转，另一位采样外部输入：
+
+```xumi
+next toggle = en ? !toggle : toggle
+next saved = en ? d : saved
+```
+
+两个方程各自都能使用专用使能脚，但器件只提供一个。把它留给 `saved` 后，原有的组合逻辑割可以把 `toggle` 的 D 端收成二输入异或。反过来，`saved` 的数据选择需要同时读取 en、d 和旧值，在同一张二输入表上放不下。两位的同步复位均独立接入，关闭使能也要清零。
+
+[综合器](../src/fabric/synth/controls.rs)保留原来的控制脚方案和普通数据方案及两者顺序。按采样沿、复位行为和使能极性分组，只数能影响输出的状态位。某种使能的需求超过同型站点数时，再从展开顺序的两端分别分配，超出的位保留原反馈。若有匹配的独立同步复位脚，另试保留该脚的方案；异步复位始终接异步脚。每份输入至多增加四种控制分配，仍按原逻辑割、资源冲突、接线和时序判据筛选。这不是穷举；供给数相同的共享位置也可能互斥。
+
+[完整分频反馈](../experiments/stage190/reset/mixed.md)另查两级异步断言同步释放和固定门竞争。手动 Actions 选 `pir` 复跑 `fabric_register_controls`、`fabric_scarce_divider` 与 `fabric_mixed_control_timing`。选 `physical-kits` 从两套程序交付的字节核对实际更新、接线故障、两角检查及撤回。
