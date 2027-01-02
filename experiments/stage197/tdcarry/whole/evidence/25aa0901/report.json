@@ -1,0 +1,261 @@
+{
+  "revision": "d1bfd340b15ad125eb5839a5dc7c19a94eb9c9af30af8b0e79e520d569beb5aa",
+  "python": "3.14.4",
+  "frames": 1259,
+  "payload_bits": 4915136,
+  "projection_bytes": 624470,
+  "td_file_bytes": 629639,
+  "board": "not_run",
+  "timing": "not_verified",
+  "whole_device": "incomplete",
+  "window": {
+    "bits": 2927,
+    "frames": 113
+  },
+  "groups": {
+    "fixed": 868,
+    "editable": 16,
+    "clock": 52,
+    "pads": 18,
+    "sources": 26,
+    "data": 1947
+  },
+  "cases": {
+    "base": {
+      "changed": {
+        "bits": 0,
+        "frames": 0
+      },
+      "inactive_clock": 8,
+      "explicit": 2919,
+      "window_ones": 782,
+      "unknown_ones": 398,
+      "mismatches": 398
+    },
+    "zero": {
+      "changed": {
+        "bits": 2,
+        "frames": 2
+      },
+      "inactive_clock": 8,
+      "explicit": 2919,
+      "window_ones": 782,
+      "unknown_ones": 398,
+      "mismatches": 398
+    },
+    "clock": {
+      "changed": {
+        "bits": 49,
+        "frames": 24
+      },
+      "inactive_clock": 3,
+      "explicit": 2924,
+      "window_ones": 787,
+      "unknown_ones": 398,
+      "mismatches": 398
+    },
+    "both": {
+      "changed": {
+        "bits": 51,
+        "frames": 25
+      },
+      "inactive_clock": 3,
+      "explicit": 2924,
+      "window_ones": 785,
+      "unknown_ones": 398,
+      "mismatches": 398
+    },
+    "one": {
+      "changed": {
+        "bits": 51,
+        "frames": 24
+      },
+      "inactive_clock": 3,
+      "explicit": 2924,
+      "window_ones": 785,
+      "unknown_ones": 398,
+      "mismatches": 398
+    },
+    "single": {
+      "changed": {
+        "bits": 2,
+        "frames": 1
+      },
+      "inactive_clock": 8,
+      "explicit": 2919,
+      "window_ones": 782,
+      "unknown_ones": 398,
+      "mismatches": 398
+    },
+    "restore": {
+      "changed": {
+        "bits": 0,
+        "frames": 0
+      },
+      "inactive_clock": 8,
+      "explicit": 2919,
+      "window_ones": 782,
+      "unknown_ones": 398,
+      "mismatches": 398
+    }
+  },
+  "faults": {
+    "alias": "ownership collision",
+    "moved": "wrong owner or missing declaration",
+    "opposite": "wrong owner or missing declaration",
+    "omit_zero": "wrong owner or missing declaration",
+    "row": "wrong logical row addresses",
+    "preset": "unowned initialization",
+    "constant": "unowned fixed setting",
+    "prefix": "transport changed",
+    "truncated": "wrong projection",
+    "tool_output": "wrong projection",
+    "truth": "wrong field value",
+    "copied_one": "unowned set bit",
+    "unexpected": "unattributed change"
+  },
+  "varying_union": {
+    "bits": 52,
+    "frames": 25
+  },
+  "outside": {
+    "total": {
+      "bits": 4912209,
+      "frames": 1259
+    },
+    "base_one": {
+      "bits": 398,
+      "frames": 92
+    },
+    "base_zero": {
+      "bits": 4911811,
+      "frames": 1259
+    }
+  },
+  "history": {
+    "groups": {
+      "yadan_blink": {
+        "samples": 12,
+        "seen": {
+          "total": {
+            "bits": 2089,
+            "frames": 205
+          },
+          "base_one": {
+            "bits": 346,
+            "frames": 76
+          },
+          "base_zero": {
+            "bits": 1743,
+            "frames": 187
+          }
+        },
+        "new": {
+          "total": {
+            "bits": 2089,
+            "frames": 205
+          },
+          "base_one": {
+            "bits": 346,
+            "frames": 76
+          },
+          "base_zero": {
+            "bits": 1743,
+            "frames": 187
+          }
+        }
+      },
+      "hand_blink": {
+        "samples": 12,
+        "seen": {
+          "total": {
+            "bits": 2479,
+            "frames": 237
+          },
+          "base_one": {
+            "bits": 355,
+            "frames": 76
+          },
+          "base_zero": {
+            "bits": 2124,
+            "frames": 219
+          }
+        },
+        "new": {
+          "total": {
+            "bits": 1056,
+            "frames": 162
+          },
+          "base_one": {
+            "bits": 11,
+            "frames": 6
+          },
+          "base_zero": {
+            "bits": 1045,
+            "frames": 162
+          }
+        }
+      },
+      "yadan_monitor": {
+        "samples": 12,
+        "seen": {
+          "total": {
+            "bits": 30432,
+            "frames": 776
+          },
+          "base_one": {
+            "bits": 388,
+            "frames": 86
+          },
+          "base_zero": {
+            "bits": 30044,
+            "frames": 698
+          }
+        },
+        "new": {
+          "total": {
+            "bits": 30074,
+            "frames": 710
+          },
+          "base_one": {
+            "bits": 31,
+            "frames": 18
+          },
+          "base_zero": {
+            "bits": 30043,
+            "frames": 698
+          }
+        }
+      }
+    },
+    "variable": {
+      "total": {
+        "bits": 33219,
+        "frames": 917
+      },
+      "base_one": {
+        "bits": 388,
+        "frames": 86
+      },
+      "base_zero": {
+        "bits": 32831,
+        "frames": 897
+      }
+    },
+    "not_distinguished": {
+      "total": {
+        "bits": 4878990,
+        "frames": 1259
+      },
+      "base_one": {
+        "bits": 10,
+        "frames": 6
+      },
+      "base_zero": {
+        "bits": 4878980,
+        "frames": 1259
+      }
+    }
+  },
+  "restored": true
+}
