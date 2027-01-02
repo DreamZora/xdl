@@ -1,0 +1,12 @@
+{
+  "verified": {
+    "reverse": 5,
+    "switches": 5,
+    "positions": 45,
+    "high": 12,
+    "wrong_code": 10,
+    "extra_source": 5,
+    "wrong_shift": 5,
+    "restored": 5
+  }
+}

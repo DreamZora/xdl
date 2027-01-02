@@ -1,0 +1,75 @@
+{
+  "files": 161,
+  "align": {
+    "checked": 6867,
+    "found": 1,
+    "known": 1446,
+    "wrong_original": 278,
+    "off_by_one": 451
+  },
+  "w2beg0": {
+    "known": 9,
+    "possible": 0,
+    "excluded": 0,
+    "total": 9,
+    "source": 58,
+    "selected": 5,
+    "unstable": 0,
+    "sources": 26,
+    "active": 2,
+    "matches": 1,
+    "idle_wrong": 0,
+    "matching_ones": 8,
+    "unique_additional": 6
+  },
+  "e6beg1": {
+    "known": 0,
+    "possible": 22,
+    "excluded": 2,
+    "total": 8,
+    "source": 26,
+    "selected": 16,
+    "unstable": 0,
+    "sources": 10,
+    "active": 2,
+    "matches": 1,
+    "idle_wrong": 0,
+    "matching_ones": 2,
+    "unique_additional": 0
+  },
+  "s6beg1": {
+    "known": 4,
+    "possible": 8,
+    "excluded": 0,
+    "total": 6,
+    "source": 36,
+    "selected": 28,
+    "unstable": 0,
+    "sources": 8,
+    "active": 2,
+    "matches": 1,
+    "idle_wrong": 0,
+    "matching_ones": 2,
+    "unique_additional": 0
+  },
+  "e7": {
+    "known": 0,
+    "possible": 48,
+    "total": 18,
+    "source": 3,
+    "unstable": 0,
+    "sources": 23,
+    "active": 2,
+    "matches": 1
+  },
+  "clk0": {
+    "known": 0,
+    "possible": 11,
+    "total": 11,
+    "source": 2,
+    "unstable": 0,
+    "sources": 5,
+    "active": 4,
+    "matches": 1
+  }
+}
