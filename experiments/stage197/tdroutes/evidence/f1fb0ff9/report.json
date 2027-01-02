@@ -1,0 +1,1141 @@
+{
+  "total": {
+    "explicit": 157150,
+    "site": 42203,
+    "outside_grid": 5113,
+    "destinations": 109834,
+    "duplicates": 0
+  },
+  "gaps": {
+    "unseen": 6560,
+    "not_site_output": 20921,
+    "no_field": 25699
+  },
+  "drivers": {
+    "registered": 7184,
+    "mux_or_unspecified": 1726,
+    "non_logic": 1580,
+    "known_table": 848
+  },
+  "controls": [
+    "channel",
+    "channel",
+    "table rows"
+  ],
+  "cases": {
+    "yadan_monitor/default-4": {
+      "unseen": 74,
+      "no_field": 264,
+      "predicted": 740,
+      "known_table": 9
+    },
+    "yadan_monitor/default-5": {
+      "no_field": 267,
+      "predicted": 773,
+      "unseen": 43,
+      "known_table": 10
+    },
+    "yadan_monitor/default-6": {
+      "no_field": 261,
+      "predicted": 738,
+      "unseen": 58,
+      "known_table": 8
+    },
+    "yadan_monitor/default-8": {
+      "predicted": 721,
+      "no_field": 241,
+      "unseen": 66,
+      "known_table": 11
+    },
+    "yadan_monitor/default-9": {
+      "predicted": 792,
+      "no_field": 264,
+      "unseen": 49,
+      "known_table": 8
+    },
+    "yadan_monitor/default-10": {
+      "no_field": 257,
+      "predicted": 750,
+      "unseen": 58,
+      "known_table": 10
+    },
+    "yadan_monitor/area-4": {
+      "unseen": 72,
+      "no_field": 273,
+      "predicted": 781,
+      "known_table": 8
+    },
+    "yadan_monitor/area-5": {
+      "predicted": 760,
+      "no_field": 263,
+      "unseen": 61,
+      "known_table": 9
+    },
+    "yadan_monitor/area-6": {
+      "predicted": 782,
+      "no_field": 252,
+      "unseen": 77,
+      "known_table": 10
+    },
+    "yadan_monitor/area-8": {
+      "predicted": 741,
+      "no_field": 252,
+      "unseen": 59,
+      "known_table": 6
+    },
+    "yadan_monitor/area-9": {
+      "no_field": 243,
+      "predicted": 775,
+      "unseen": 47,
+      "known_table": 7
+    },
+    "yadan_monitor/area-10": {
+      "no_field": 268,
+      "predicted": 795,
+      "unseen": 55,
+      "known_table": 5
+    },
+    "yadan_monitor/timing-4": {
+      "no_field": 252,
+      "predicted": 801,
+      "unseen": 71,
+      "known_table": 9
+    },
+    "yadan_monitor/timing-5": {
+      "no_field": 247,
+      "predicted": 811,
+      "unseen": 94,
+      "known_table": 12
+    },
+    "yadan_monitor/timing-6": {
+      "predicted": 798,
+      "no_field": 239,
+      "unseen": 90,
+      "known_table": 11
+    },
+    "yadan_monitor/timing-8": {
+      "no_field": 268,
+      "predicted": 843,
+      "unseen": 70,
+      "known_table": 5
+    },
+    "yadan_monitor/timing-9": {
+      "no_field": 258,
+      "predicted": 809,
+      "unseen": 65,
+      "known_table": 9
+    },
+    "yadan_monitor/timing-10": {
+      "unseen": 132,
+      "no_field": 243,
+      "predicted": 787,
+      "known_table": 9
+    },
+    "yadan_monitor/runtime-4": {
+      "no_field": 265,
+      "predicted": 749,
+      "unseen": 56,
+      "known_table": 10
+    },
+    "yadan_monitor/runtime-5": {
+      "no_field": 260,
+      "predicted": 774,
+      "unseen": 51,
+      "known_table": 9
+    },
+    "yadan_monitor/runtime-6": {
+      "predicted": 781,
+      "no_field": 273,
+      "unseen": 56,
+      "known_table": 7
+    },
+    "yadan_monitor/runtime-8": {
+      "no_field": 251,
+      "predicted": 744,
+      "unseen": 50,
+      "known_table": 7
+    },
+    "yadan_monitor/runtime-9": {
+      "no_field": 267,
+      "predicted": 772,
+      "unseen": 69,
+      "known_table": 10
+    },
+    "yadan_monitor/runtime-10": {
+      "no_field": 264,
+      "predicted": 775,
+      "unseen": 58,
+      "known_table": 8
+    },
+    "hand_blink/default-11": {
+      "predicted": 275,
+      "unseen": 29,
+      "no_field": 87,
+      "known_table": 4
+    },
+    "hand_blink/default-12": {
+      "predicted": 279,
+      "no_field": 94,
+      "unseen": 18,
+      "known_table": 4
+    },
+    "hand_blink/default-13": {
+      "predicted": 282,
+      "no_field": 96,
+      "unseen": 33,
+      "known_table": 4
+    },
+    "hand_blink/area-11": {
+      "predicted": 275,
+      "unseen": 29,
+      "no_field": 87,
+      "known_table": 4
+    },
+    "hand_blink/area-12": {
+      "predicted": 279,
+      "no_field": 94,
+      "unseen": 18,
+      "known_table": 4
+    },
+    "hand_blink/area-13": {
+      "predicted": 282,
+      "no_field": 96,
+      "unseen": 33,
+      "known_table": 4
+    },
+    "hand_blink/timing-11": {
+      "predicted": 271,
+      "unseen": 36,
+      "no_field": 86,
+      "known_table": 5
+    },
+    "hand_blink/timing-12": {
+      "predicted": 288,
+      "no_field": 99,
+      "unseen": 21,
+      "known_table": 4
+    },
+    "hand_blink/timing-13": {
+      "predicted": 295,
+      "unseen": 23,
+      "no_field": 90,
+      "known_table": 4
+    },
+    "hand_blink/runtime-11": {
+      "predicted": 291,
+      "no_field": 91,
+      "unseen": 18,
+      "known_table": 4
+    },
+    "hand_blink/runtime-12": {
+      "predicted": 284,
+      "no_field": 98,
+      "known_table": 4,
+      "unseen": 21
+    },
+    "hand_blink/runtime-13": {
+      "predicted": 274,
+      "no_field": 92,
+      "known_table": 2,
+      "unseen": 22
+    },
+    "yadan_blink/default-11": {
+      "predicted": 286,
+      "unseen": 19,
+      "no_field": 95,
+      "known_table": 2
+    },
+    "yadan_blink/default-12": {
+      "predicted": 289,
+      "no_field": 93,
+      "unseen": 15,
+      "known_table": 2
+    },
+    "yadan_blink/default-13": {
+      "predicted": 303,
+      "no_field": 89,
+      "known_table": 5,
+      "unseen": 14
+    },
+    "yadan_blink/area-11": {
+      "predicted": 286,
+      "unseen": 19,
+      "no_field": 95,
+      "known_table": 2
+    },
+    "yadan_blink/area-12": {
+      "predicted": 289,
+      "no_field": 93,
+      "unseen": 15,
+      "known_table": 2
+    },
+    "yadan_blink/area-13": {
+      "predicted": 303,
+      "no_field": 89,
+      "known_table": 5,
+      "unseen": 14
+    },
+    "yadan_blink/timing-11": {
+      "predicted": 282,
+      "unseen": 21,
+      "no_field": 90,
+      "known_table": 4
+    },
+    "yadan_blink/timing-12": {
+      "predicted": 284,
+      "unseen": 22,
+      "no_field": 90,
+      "known_table": 4
+    },
+    "yadan_blink/timing-13": {
+      "predicted": 293,
+      "no_field": 92,
+      "unseen": 13,
+      "known_table": 2
+    },
+    "yadan_blink/runtime-11": {
+      "predicted": 291,
+      "no_field": 92,
+      "unseen": 18,
+      "known_table": 2
+    },
+    "yadan_blink/runtime-12": {
+      "predicted": 283,
+      "unseen": 27,
+      "no_field": 91,
+      "known_table": 4
+    },
+    "yadan_blink/runtime-13": {
+      "predicted": 281,
+      "no_field": 90,
+      "unseen": 24,
+      "known_table": 2
+    },
+    "yadan_monitor/default-11": {
+      "no_field": 279,
+      "predicted": 778,
+      "unseen": 60,
+      "known_table": 10
+    },
+    "yadan_monitor/default-12": {
+      "no_field": 264,
+      "predicted": 768,
+      "known_table": 9,
+      "unseen": 49
+    },
+    "yadan_monitor/default-13": {
+      "no_field": 241,
+      "predicted": 714,
+      "unseen": 75,
+      "known_table": 9
+    },
+    "yadan_monitor/area-11": {
+      "predicted": 758,
+      "unseen": 59,
+      "no_field": 267,
+      "known_table": 11
+    },
+    "yadan_monitor/area-12": {
+      "predicted": 742,
+      "no_field": 255,
+      "unseen": 58,
+      "known_table": 8
+    },
+    "yadan_monitor/area-13": {
+      "predicted": 765,
+      "unseen": 74,
+      "no_field": 272,
+      "known_table": 9
+    },
+    "yadan_monitor/timing-11": {
+      "no_field": 242,
+      "predicted": 848,
+      "unseen": 76,
+      "known_table": 9
+    },
+    "yadan_monitor/timing-12": {
+      "no_field": 235,
+      "predicted": 782,
+      "known_table": 9,
+      "unseen": 116
+    },
+    "yadan_monitor/timing-13": {
+      "no_field": 260,
+      "predicted": 796,
+      "unseen": 93,
+      "known_table": 10
+    },
+    "yadan_monitor/runtime-11": {
+      "no_field": 272,
+      "predicted": 788,
+      "unseen": 54,
+      "known_table": 10
+    },
+    "yadan_monitor/runtime-12": {
+      "no_field": 276,
+      "predicted": 788,
+      "unseen": 63,
+      "known_table": 7
+    },
+    "yadan_monitor/runtime-13": {
+      "predicted": 753,
+      "no_field": 270,
+      "unseen": 73,
+      "known_table": 8
+    },
+    "hand_blink/default-14": {
+      "predicted": 283,
+      "no_field": 99,
+      "unseen": 21,
+      "known_table": 2
+    },
+    "hand_blink/default-15": {
+      "predicted": 290,
+      "no_field": 95,
+      "unseen": 20,
+      "known_table": 2
+    },
+    "hand_blink/area-14": {
+      "predicted": 283,
+      "no_field": 99,
+      "unseen": 21,
+      "known_table": 2
+    },
+    "hand_blink/area-15": {
+      "predicted": 290,
+      "no_field": 95,
+      "unseen": 20,
+      "known_table": 2
+    },
+    "hand_blink/timing-14": {
+      "predicted": 277,
+      "no_field": 88,
+      "unseen": 12,
+      "known_table": 2
+    },
+    "hand_blink/timing-15": {
+      "unseen": 23,
+      "predicted": 301,
+      "no_field": 102,
+      "known_table": 4
+    },
+    "hand_blink/runtime-14": {
+      "predicted": 285,
+      "unseen": 27,
+      "no_field": 96,
+      "known_table": 1
+    },
+    "hand_blink/runtime-15": {
+      "unseen": 15,
+      "predicted": 283,
+      "no_field": 90,
+      "known_table": 4
+    },
+    "yadan_blink/default-14": {
+      "predicted": 287,
+      "no_field": 92,
+      "unseen": 23,
+      "known_table": 3
+    },
+    "yadan_blink/default-15": {
+      "predicted": 288,
+      "unseen": 14,
+      "no_field": 93,
+      "known_table": 3
+    },
+    "yadan_blink/area-14": {
+      "predicted": 287,
+      "no_field": 92,
+      "unseen": 23,
+      "known_table": 3
+    },
+    "yadan_blink/area-15": {
+      "predicted": 288,
+      "unseen": 14,
+      "no_field": 93,
+      "known_table": 3
+    },
+    "yadan_blink/timing-14": {
+      "predicted": 305,
+      "unseen": 19,
+      "no_field": 90,
+      "known_table": 4
+    },
+    "yadan_blink/timing-15": {
+      "predicted": 287,
+      "no_field": 90,
+      "known_table": 4,
+      "unseen": 23
+    },
+    "yadan_blink/runtime-14": {
+      "predicted": 278,
+      "no_field": 90,
+      "unseen": 15,
+      "known_table": 1
+    },
+    "yadan_blink/runtime-15": {
+      "predicted": 265,
+      "unseen": 26,
+      "no_field": 88,
+      "known_table": 4
+    },
+    "yadan_monitor/default-14": {
+      "no_field": 236,
+      "unseen": 64,
+      "predicted": 709,
+      "known_table": 8
+    },
+    "yadan_monitor/default-15": {
+      "predicted": 715,
+      "no_field": 243,
+      "unseen": 57,
+      "known_table": 8
+    },
+    "yadan_monitor/area-14": {
+      "no_field": 244,
+      "predicted": 723,
+      "unseen": 58,
+      "known_table": 9
+    },
+    "yadan_monitor/area-15": {
+      "predicted": 760,
+      "unseen": 49,
+      "no_field": 259,
+      "known_table": 9
+    },
+    "yadan_monitor/timing-14": {
+      "no_field": 279,
+      "predicted": 866,
+      "unseen": 99,
+      "known_table": 9
+    },
+    "yadan_monitor/timing-15": {
+      "no_field": 252,
+      "unseen": 94,
+      "predicted": 830,
+      "known_table": 10
+    },
+    "yadan_monitor/runtime-14": {
+      "predicted": 756,
+      "no_field": 265,
+      "unseen": 54,
+      "known_table": 9
+    },
+    "yadan_monitor/runtime-15": {
+      "predicted": 774,
+      "no_field": 268,
+      "unseen": 70,
+      "known_table": 8
+    },
+    "hand_blink/default-16": {
+      "predicted": 287,
+      "no_field": 93,
+      "unseen": 25,
+      "known_table": 1
+    },
+    "hand_blink/default-17": {
+      "unseen": 23,
+      "predicted": 295,
+      "no_field": 96,
+      "known_table": 4
+    },
+    "hand_blink/area-16": {
+      "predicted": 287,
+      "no_field": 93,
+      "unseen": 25,
+      "known_table": 1
+    },
+    "hand_blink/area-17": {
+      "unseen": 23,
+      "predicted": 295,
+      "no_field": 96,
+      "known_table": 4
+    },
+    "hand_blink/timing-16": {
+      "unseen": 23,
+      "predicted": 279,
+      "no_field": 92,
+      "known_table": 4
+    },
+    "hand_blink/timing-17": {
+      "predicted": 269,
+      "unseen": 18,
+      "no_field": 87,
+      "known_table": 3
+    },
+    "hand_blink/runtime-16": {
+      "predicted": 275,
+      "no_field": 91,
+      "unseen": 16,
+      "known_table": 2
+    },
+    "hand_blink/runtime-17": {
+      "predicted": 290,
+      "no_field": 101,
+      "unseen": 19,
+      "known_table": 2
+    },
+    "yadan_blink/default-16": {
+      "predicted": 283,
+      "no_field": 87,
+      "known_table": 5,
+      "unseen": 25
+    },
+    "yadan_blink/default-17": {
+      "predicted": 290,
+      "unseen": 21,
+      "no_field": 89,
+      "known_table": 2
+    },
+    "yadan_blink/area-16": {
+      "predicted": 283,
+      "no_field": 87,
+      "known_table": 5,
+      "unseen": 25
+    },
+    "yadan_blink/area-17": {
+      "predicted": 290,
+      "unseen": 21,
+      "no_field": 89,
+      "known_table": 2
+    },
+    "yadan_blink/timing-16": {
+      "predicted": 276,
+      "no_field": 93,
+      "unseen": 23,
+      "known_table": 4
+    },
+    "yadan_blink/timing-17": {
+      "predicted": 274,
+      "no_field": 94,
+      "unseen": 25,
+      "known_table": 4
+    },
+    "yadan_blink/runtime-16": {
+      "predicted": 282,
+      "no_field": 90,
+      "known_table": 4,
+      "unseen": 21
+    },
+    "yadan_blink/runtime-17": {
+      "predicted": 285,
+      "unseen": 31,
+      "no_field": 92,
+      "known_table": 4
+    },
+    "yadan_monitor/default-16": {
+      "predicted": 791,
+      "no_field": 283,
+      "unseen": 61,
+      "known_table": 11
+    },
+    "yadan_monitor/default-17": {
+      "predicted": 751,
+      "no_field": 270,
+      "unseen": 58,
+      "known_table": 8
+    },
+    "yadan_monitor/area-16": {
+      "predicted": 782,
+      "no_field": 267,
+      "unseen": 65,
+      "known_table": 7
+    },
+    "yadan_monitor/area-17": {
+      "predicted": 742,
+      "no_field": 246,
+      "unseen": 50,
+      "known_table": 5
+    },
+    "yadan_monitor/timing-16": {
+      "no_field": 266,
+      "predicted": 781,
+      "unseen": 111,
+      "known_table": 7
+    },
+    "yadan_monitor/timing-17": {
+      "unseen": 82,
+      "no_field": 265,
+      "predicted": 827,
+      "known_table": 10
+    },
+    "yadan_monitor/runtime-16": {
+      "no_field": 273,
+      "predicted": 764,
+      "unseen": 78,
+      "known_table": 9
+    },
+    "yadan_monitor/runtime-17": {
+      "unseen": 75,
+      "predicted": 705,
+      "no_field": 233,
+      "known_table": 10
+    },
+    "hand_blink/default-18": {
+      "predicted": 282,
+      "no_field": 89,
+      "known_table": 4,
+      "unseen": 28
+    },
+    "hand_blink/default-19": {
+      "predicted": 292,
+      "no_field": 89,
+      "known_table": 4,
+      "unseen": 27
+    },
+    "hand_blink/area-18": {
+      "predicted": 282,
+      "no_field": 89,
+      "known_table": 4,
+      "unseen": 28
+    },
+    "hand_blink/area-19": {
+      "predicted": 292,
+      "no_field": 89,
+      "known_table": 4,
+      "unseen": 27
+    },
+    "hand_blink/timing-18": {
+      "predicted": 295,
+      "unseen": 23,
+      "no_field": 97,
+      "known_table": 1
+    },
+    "hand_blink/timing-19": {
+      "predicted": 278,
+      "no_field": 92,
+      "known_table": 4,
+      "unseen": 27
+    },
+    "hand_blink/runtime-18": {
+      "predicted": 283,
+      "no_field": 92,
+      "known_table": 4,
+      "unseen": 18
+    },
+    "hand_blink/runtime-19": {
+      "predicted": 271,
+      "unseen": 26,
+      "no_field": 95,
+      "known_table": 4
+    },
+    "yadan_blink/default-18": {
+      "predicted": 298,
+      "unseen": 15,
+      "no_field": 90,
+      "known_table": 2
+    },
+    "yadan_blink/default-19": {
+      "predicted": 281,
+      "unseen": 19,
+      "no_field": 90,
+      "known_table": 2
+    },
+    "yadan_blink/area-18": {
+      "predicted": 298,
+      "unseen": 15,
+      "no_field": 90,
+      "known_table": 2
+    },
+    "yadan_blink/area-19": {
+      "predicted": 281,
+      "unseen": 19,
+      "no_field": 90,
+      "known_table": 2
+    },
+    "yadan_blink/timing-18": {
+      "predicted": 284,
+      "no_field": 100,
+      "unseen": 27,
+      "known_table": 4
+    },
+    "yadan_blink/timing-19": {
+      "predicted": 293,
+      "no_field": 95,
+      "unseen": 24,
+      "known_table": 3
+    },
+    "yadan_blink/runtime-18": {
+      "predicted": 293,
+      "no_field": 94,
+      "known_table": 3,
+      "unseen": 16
+    },
+    "yadan_blink/runtime-19": {
+      "predicted": 283,
+      "unseen": 25,
+      "no_field": 93,
+      "known_table": 4
+    },
+    "yadan_monitor/default-18": {
+      "predicted": 763,
+      "no_field": 267,
+      "unseen": 53,
+      "known_table": 7
+    },
+    "yadan_monitor/default-19": {
+      "unseen": 54,
+      "predicted": 766,
+      "no_field": 274,
+      "known_table": 8
+    },
+    "yadan_monitor/area-18": {
+      "no_field": 252,
+      "predicted": 760,
+      "unseen": 68,
+      "known_table": 5
+    },
+    "yadan_monitor/area-19": {
+      "no_field": 261,
+      "predicted": 776,
+      "unseen": 50,
+      "known_table": 6
+    },
+    "yadan_monitor/timing-18": {
+      "no_field": 255,
+      "predicted": 793,
+      "unseen": 79,
+      "known_table": 6
+    },
+    "yadan_monitor/timing-19": {
+      "no_field": 253,
+      "unseen": 69,
+      "predicted": 802,
+      "known_table": 6
+    },
+    "yadan_monitor/runtime-18": {
+      "no_field": 273,
+      "predicted": 771,
+      "known_table": 9,
+      "unseen": 49
+    },
+    "yadan_monitor/runtime-19": {
+      "no_field": 263,
+      "predicted": 767,
+      "unseen": 62,
+      "known_table": 8
+    },
+    "hand_blink/default-20": {
+      "predicted": 286,
+      "no_field": 88,
+      "known_table": 4,
+      "unseen": 20
+    },
+    "hand_blink/default-21": {
+      "unseen": 23,
+      "predicted": 285,
+      "no_field": 85,
+      "known_table": 2
+    },
+    "hand_blink/area-20": {
+      "predicted": 286,
+      "no_field": 88,
+      "known_table": 4,
+      "unseen": 20
+    },
+    "hand_blink/area-21": {
+      "unseen": 23,
+      "predicted": 285,
+      "no_field": 85,
+      "known_table": 2
+    },
+    "hand_blink/timing-20": {
+      "predicted": 282,
+      "no_field": 89,
+      "known_table": 4,
+      "unseen": 23
+    },
+    "hand_blink/timing-21": {
+      "predicted": 280,
+      "no_field": 93,
+      "unseen": 27,
+      "known_table": 4
+    },
+    "hand_blink/runtime-20": {
+      "predicted": 275,
+      "no_field": 92,
+      "unseen": 16,
+      "known_table": 1
+    },
+    "hand_blink/runtime-21": {
+      "unseen": 25,
+      "predicted": 287,
+      "no_field": 100,
+      "known_table": 5
+    },
+    "yadan_blink/default-20": {
+      "predicted": 279,
+      "unseen": 21,
+      "no_field": 89,
+      "known_table": 1
+    },
+    "yadan_blink/default-21": {
+      "unseen": 14,
+      "predicted": 295,
+      "no_field": 89,
+      "known_table": 4
+    },
+    "yadan_blink/area-20": {
+      "predicted": 279,
+      "unseen": 21,
+      "no_field": 89,
+      "known_table": 1
+    },
+    "yadan_blink/area-21": {
+      "unseen": 14,
+      "predicted": 295,
+      "no_field": 89,
+      "known_table": 4
+    },
+    "yadan_blink/timing-20": {
+      "predicted": 284,
+      "unseen": 17,
+      "no_field": 89,
+      "known_table": 1
+    },
+    "yadan_blink/timing-21": {
+      "predicted": 301,
+      "no_field": 88,
+      "unseen": 12,
+      "known_table": 1
+    },
+    "yadan_blink/runtime-20": {
+      "predicted": 269,
+      "no_field": 92,
+      "unseen": 22,
+      "known_table": 4
+    },
+    "yadan_blink/runtime-21": {
+      "predicted": 293,
+      "no_field": 93,
+      "unseen": 19,
+      "known_table": 2
+    },
+    "yadan_monitor/default-20": {
+      "no_field": 269,
+      "predicted": 747,
+      "unseen": 78,
+      "known_table": 9
+    },
+    "yadan_monitor/default-21": {
+      "no_field": 259,
+      "predicted": 730,
+      "unseen": 65,
+      "known_table": 9
+    },
+    "yadan_monitor/area-20": {
+      "no_field": 236,
+      "predicted": 741,
+      "unseen": 63,
+      "known_table": 9
+    },
+    "yadan_monitor/area-21": {
+      "no_field": 257,
+      "predicted": 744,
+      "unseen": 74,
+      "known_table": 5
+    },
+    "yadan_monitor/timing-20": {
+      "predicted": 809,
+      "no_field": 243,
+      "unseen": 111,
+      "known_table": 10
+    },
+    "yadan_monitor/timing-21": {
+      "no_field": 250,
+      "predicted": 793,
+      "unseen": 120,
+      "known_table": 8
+    },
+    "yadan_monitor/runtime-20": {
+      "no_field": 264,
+      "predicted": 768,
+      "unseen": 71,
+      "known_table": 8
+    },
+    "yadan_monitor/runtime-21": {
+      "predicted": 788,
+      "no_field": 266,
+      "unseen": 55,
+      "known_table": 9
+    }
+  },
+  "adjacency": {
+    "multiple": 9260,
+    "no_predecessor": 15120,
+    "single": 7789,
+    "repeated_pair": 90
+  },
+  "destinations": {
+    "unseen": {
+      "w2beg3": 155,
+      "mi4": 136,
+      "b5": 108,
+      "c2": 108,
+      "w2beg1": 106,
+      "w1beg1": 96,
+      "mi2": 96,
+      "w2beg2": 93,
+      "d4": 92,
+      "s2beg4": 89,
+      "w2beg6": 87,
+      "a7": 85,
+      "c0": 84,
+      "e2beg1": 83,
+      "n2beg2": 83,
+      "n1beg3": 83,
+      "c1": 82,
+      "e2beg2": 81,
+      "b4": 79,
+      "n2beg3": 78,
+      "w2beg0": 76,
+      "e1beg1": 75,
+      "c7": 75,
+      "n2beg1": 75,
+      "a6": 74,
+      "b2": 74,
+      "d1": 73,
+      "d7": 73,
+      "w2beg4": 73,
+      "b3": 72,
+      "e4": 72,
+      "mi0": 72,
+      "s2beg6": 69,
+      "a1": 68,
+      "d6": 68,
+      "c5": 67,
+      "n1beg0": 66,
+      "s2beg3": 66,
+      "n2beg0": 65,
+      "e1beg0": 65,
+      "w6beg3": 65,
+      "mi6": 64,
+      "s2beg5": 64,
+      "a2": 64,
+      "c4": 64,
+      "n2beg4": 63,
+      "e6": 62,
+      "c3": 62,
+      "e1beg3": 62,
+      "d5": 61,
+      "s2beg1": 59,
+      "w2beg5": 59,
+      "d3": 59,
+      "c6": 59,
+      "e2beg0": 59,
+      "d2": 59,
+      "w1beg0": 59,
+      "a5": 57,
+      "mi7": 56,
+      "ce0": 56,
+      "b7": 56,
+      "s2beg7": 54,
+      "local5": 53,
+      "e2beg3": 53,
+      "n2beg6": 53,
+      "w1beg3": 51,
+      "s2beg0": 51,
+      "s1beg2": 51,
+      "w1beg2": 50,
+      "n2beg5": 50,
+      "b6": 49,
+      "n6beg1": 48,
+      "e5": 48,
+      "a0": 47,
+      "mi5": 47,
+      "a3": 47,
+      "s2beg2": 47,
+      "local7": 45,
+      "e2beg6": 45,
+      "local4": 44,
+      "a4": 44,
+      "n1beg2": 43,
+      "s1beg1": 43,
+      "ce3": 42,
+      "e2beg7": 42,
+      "e1beg2": 41,
+      "ce1": 41,
+      "b1": 41,
+      "w6beg1": 40,
+      "n1beg1": 39,
+      "s6beg1": 36,
+      "b0": 33,
+      "s1beg3": 33,
+      "w6beg0": 33,
+      "e2beg4": 32,
+      "s6beg0": 32,
+      "d0": 29,
+      "e2beg5": 28,
+      "sr1": 27,
+      "local6": 27,
+      "n2beg7": 27,
+      "sr0": 26,
+      "s6beg2": 26,
+      "ce2": 23,
+      "w2beg7": 23,
+      "s6beg3": 21,
+      "clk1": 18,
+      "e6beg0": 18,
+      "s1beg0": 18,
+      "w6beg4": 18,
+      "local3": 17,
+      "e6beg2": 17,
+      "mi3": 15,
+      "local2": 14,
+      "s6beg5": 10,
+      "local1": 9,
+      "sr3": 7,
+      "sr2": 3
+    },
+    "no_field": {
+      "gclk3": 2251,
+      "clk0": 1750,
+      "clk_s1": 1242,
+      "q2": 1242,
+      "clk_s0": 1191,
+      "q0": 1140,
+      "f5": 1092,
+      "f6": 1085,
+      "clk_s2": 1013,
+      "q4": 969,
+      "f7": 956,
+      "f4": 934,
+      "q3": 874,
+      "q5": 829,
+      "clk_s3": 804,
+      "q1": 790,
+      "q6": 732,
+      "f1": 718,
+      "f0": 699,
+      "f3": 652,
+      "f2": 636,
+      "q7": 608,
+      "vpbx3t": 508,
+      "e7": 461,
+      "vpbx3b": 416,
+      "ce_s0": 400,
+      "ce_s1": 355,
+      "ce_s2": 290,
+      "ce_s3": 243,
+      "fx2": 134,
+      "fx0": 106,
+      "mi1": 98,
+      "e6beg1": 63,
+      "w6beg6": 47,
+      "w6beg5": 46,
+      "w6beg2": 45,
+      "s6beg6": 44,
+      "e6beg3": 41,
+      "s6beg4": 41,
+      "n6beg3": 31,
+      "s6beg7": 24,
+      "w6beg7": 24,
+      "n6beg2": 16,
+      "e6beg5": 15,
+      "e6beg6": 13,
+      "n6beg0": 13,
+      "e6beg4": 12,
+      "e6beg7": 6
+    }
+  }
+}
