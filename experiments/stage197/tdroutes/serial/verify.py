@@ -126,6 +126,10 @@ def records(root):
             check(at(image,p)==v and values.setdefault(p,v)==v, "inconsistent commitment")
     for idx in layout["sites"]:
         confirm(table["sites"][idx])
+    triggers = {table["sites"][idx]["name"] for idx in layout["sites"]}
+    for group in table.get("groups",[]):
+        if triggers.intersection(group["triggers"]):
+            confirm(dict(writes=group["members"]))
     for group in layout["routes"].values():
         for src,idx in group:
             step = selectors[src,idx]
@@ -161,6 +165,50 @@ def prior(folder,locate):
     check(changes(image,reference)=={p for p in extra if current[p]}, "extra frame difference")
     return dict(retained=len(before), previously_checked=len(old), excluded=len(excluded), additional=len(extra),
                 ones=sum(current[p] for p in extra))
+
+
+def peripheral(model,folder,ports,raw,reference):
+    controls = model["peripheral"]
+    graph = json.loads((folder/"report.json").read_bytes())["device_bindings"]
+    trigger = ports[controls["trigger"]]
+    group, = graph["groups"]
+    check(group["triggers"]==[trigger],"changed peripheral trigger")
+    selected, = [s for s in graph["sites"] if s["name"]==trigger]
+    placement = json.loads((folder/"layout.json").read_bytes())["sites"]
+    check(selected["name"] in {graph["sites"][i]["name"] for i in placement},"inactive group")
+    committed = {w["bit"]:int(w["value"]) for w in group["members"]}
+    expected = controls["device"] | controls["unused"]
+    check(expected.items()<=committed.items(),"missing applied controls")
+    def members(entries):
+        for owner in ("device","unused"):
+            actual = {entry["bit"]:int(entry["value"]) for entry in entries if entry.get("resource")==owner}
+            check(actual==controls[owner],"missing resource control")
+    members(group["members"])
+    rejected = 0
+    for m in group["members"]:
+        if m.get("resource")=="unused":
+            reject("missing resource control",members,[v for v in group["members"] if v != m])
+            reject("peripheral setting",check_level,corrupt_record(raw,m["bit"]),m["bit"],0)
+            rejected+=1
+    check(rejected==len(controls["unused"])==124,"inactive extent")
+    for wire, fields in controls["clock"].items():
+        row, = [e for e in graph["switches"] if graph["wires"][e["to"]]==wire]
+        check(fields.items()<={v["bit"]:int(v["value"]) for v in row["writes"]}.items(),"trunk assignment")
+    if Path("/contact.json").exists():
+        additional = json.loads(Path("/contact.json").read_bytes())["clock"]
+        for wire, fields in additional.items():
+            for p,v in fields:
+                reject("peripheral setting",check_level,corrupt_record(raw,p),p,v)
+    image = frames(raw)
+    return dict(explicit_resets=rejected, member_omissions=rejected, corruption=rejected,
+                missing=sum((int.from_bytes(a,"big") & ~int.from_bytes(b,"big")).bit_count()
+                    for a,b in zip(reference,image,strict=True)),
+                excess=sum((int.from_bytes(b,"big") & ~int.from_bytes(a,"big")).bit_count()
+                    for a,b in zip(reference,image,strict=True)))
+
+
+def check_level(image,bit,level):
+    check(at(image,bit)==level,"peripheral setting")
 
 
 def corrupt_record(raw, p):
@@ -269,6 +317,12 @@ def verify(stats, plan, evidence, binding, dropped):
             row["prior"] = prior(folder,evidence[1])
         if Path("/explicit").exists():
             row["commitments"] = explicit_sites(model,folder,raw,evidence)
+        if "peripheral" in model:
+            row["peripheral"] = peripheral(model,folder,ports,raw,reference)
+            if Path("/contact.json").exists():
+                expected = {p for p,v in removed.items() if v} if name=="prune" else set()
+                check(changes(reference,image)==expected,"unexpected frame residue")
+                row["frame_differences"] = len(expected)
         if name=="base":
             initial, baseline, key = raw,image,identity
             stats["faults"] = controls(model,raw,evidence,dropped)

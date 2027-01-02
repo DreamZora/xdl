@@ -232,3 +232,30 @@ constant=(--constant "$CASES/one.json")
 ```
 
 固定输出的真值和物理表的 16 个写入必须一致，表行须保持原生声明的物理位置顺序。先比较厂家原件和独立变体的完整主帧，只允许新表和新线出现变化，再检查实际原生镜像和交付图。首轮读回的局部变量遮盖了接线核对入口，保留出错记录，改名后使用同一份实际交付。
+
+### 先对照新增开关，再检查全局要求与最后一个输出时钟分支
+
+从前述第八次交付的 `inputs` 出发，每步继续使用同一原生程序。前两轮必须保留实际余差。最后一轮对原稿及撤回要求完整的 1,259 帧无差异；删叶稿的变化必须恰好是删除分支上的置一位。
+
+```bash
+round() {
+    id=$1
+    result=$2
+    previous=$((id-1))
+    "${serial[@]}" --out "$p/serial-integrate-$id" prepare "${inputs[@]}"
+    "${serial[@]}" --out "$p/serial-integrated-native-$id" produce --prepared "$p/serial-integrate-$id"
+    "${serial[@]}" --out "$p/serial-integrated-check-$result" verify "${inputs[@]}" \
+      --production "$p/serial-integrated-native-$id" --previous "$p/serial-integrated-native-$previous"
+}
+inputs+=(--extra "$p/serial-residual-upgrade-1/private/upgrade.json")
+round 9 11
+inputs+=(--extra "$p/serial-source-augment-1/data/upgrade.json"
+         --periphery "$p/serial-periphery-train-1/data/extra.json")
+round 10 14
+inputs+=(--shared-wire "$ARCHIVE/tdpads/serial-common-2/data/extra.json")
+round 11 16
+```
+
+第十次交付特意把 124 个未用脚设置的初值全部置一，再由 `serial_board` 配置组显式清零。用主时钟焊盘为触发站点，保留设备和未用脚的资源身份。只在实际布点选中触发站点时把组成员计入。第一次检查漏看组成员而停止；第二次发现扩大字段后，检查器不再拒绝移除原来的同码证明。现逐项保留原先的唯一性与改码后的全字段判据，未改变原编制包。干线和输出垫分支的配置随实际使用该导体触发，不能把二者分别当作独立可选弧。最后一项配置只由输出垫时钟分支使用。
+
+`214` 个增量目的与 `29` 个扩大字段有交集，`selected` 仅计不同目的。`fixed` 表示没有独立可验证的选码值且仅在本子图通过受限直连验证，不能以此推断器件固有的电气连接。
