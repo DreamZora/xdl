@@ -1,0 +1,20 @@
+{
+  "short": {
+    "training": 37,
+    "validation": 25,
+    "matched": 9
+  },
+  "tail": {
+    "matched": 8,
+    "unique": true
+  },
+  "sweep": {
+    "same": 1,
+    "files": 232,
+    "records": 82,
+    "kinds": 7,
+    "possible": 12,
+    "eligible": 4,
+    "hot": 1
+  }
+}
