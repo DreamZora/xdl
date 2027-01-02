@@ -44,3 +44,12 @@ priority = "reset"
 ```
 
 检查 `circuit.json`：`sdff_high_0_ce_high` 的 `EN` 接 en，`SRST` 接原始高有效复位，D 直接接 data。使能关闭、复位有效时下一拍仍必须清零。写 `en ? held : data` 需要低有效使能；把 held 换成另一状态位不能用使能脚替代。异步置位用 `async_reset` 替换 `sync_reset`，不能同时声明。用实际计时报告区分建立保持与恢复移除。
+
+两个状态共用 `en` 但只有一处带使能脚，仍可分别写 `next toggle = en ? !toggle : toggle` 和 `next saved = en ? d : saved`。在[双状态示例](../../../../experiments/stage190/reset/mixed/README.md)目录运行：
+
+```sh
+xumi implement mixed.xum --device-data . --pins pins.json --seed 1 --opt area-3 --out small
+xumi implement mixed.xum --device-data . --pins pins.json --seed 1 --opt timing-3 --out fast
+```
+
+预期镜像分别是 `d6`、`e6`。查 `mapping` 中的 `mixed-first` 或 `mixed-last`：`toggle` 的 D 由异或表反馈，`saved.EN` 接原使能，两者的同步复位都必须有效。专用脚不足时只试从两端优先分配，不保证穷举所有组合。
