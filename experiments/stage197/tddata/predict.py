@@ -4,7 +4,6 @@ import json
 import os
 from pathlib import Path
 import re
-import subprocess
 
 if __package__:
     from .sites import TRAIN, TEST, SAMPLES
@@ -172,7 +171,6 @@ def compare(wires):
 def main():
     from ...evidence_output import save_report
     from ...stage133bind.sandbox import libs
-    from ..td.__main__ import BOX
     from ..tdpins.compare import run
     parser = argparse.ArgumentParser(description=__doc__)
     for name in ("kit", "out", "training", "package", "planes"):
@@ -192,7 +190,7 @@ def main():
         reader.extend(["--ro-bind", (here/(src+".py")).resolve(), "/"+key+".py"])
     command = ["/usr/bin/python3", "-SB", "/predict.py"]
     if args.validation:
-        result = run([*BOX, *reader, "--ro-bind", args.validation.resolve(), "/validation",
+        result = run([*reader, "--ro-bind", args.validation.resolve(), "/validation",
                       "--ro-bind", out/"native", "/native",
                       "--ro-bind", out/"prediction.json", "/prediction.json",
                       "--ro-bind", out/"tables.json", "/tables.json", *command, "verify"], out/"verify.log")
@@ -204,7 +202,7 @@ def main():
     save_report(out/"tables.json", json.dumps(LABELS)+"\n")
     for name in ("first", *(f"plane{i}" for i in range(5))):
         reader.extend(["--ro-bind", (args.planes/name).resolve(), "/planes/"+name])
-    result = run([*BOX, *reader, "--ro-bind", args.training.resolve(), "/training",
+    result = run([*reader, "--ro-bind", args.training.resolve(), "/training",
                   "--ro-bind", out/"tables.json", "/tables.json",
                   "--ro-bind", here/"window.toml", "/window.toml",
                   "--bind", dest, "/model", *command, "calibrate"], out/"calibrate.log")
@@ -212,7 +210,7 @@ def main():
         return result.returncode
     save_report(out/"prediction.json", result.stdout)
     exe = (args.kit/"xumi").resolve(strict=True)
-    producer = [*BOX, "--ro-bind", exe, "/xumi", *libs([exe]),
+    producer = ["--ro-bind", exe, "/xumi", *libs([exe]),
                 "--ro-bind", here/"truth_probe.xum", "/truth_probe.xum",
                 "--ro-bind", here/"pins.json", "/pins.json"]
     for site in TEST:
