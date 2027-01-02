@@ -8,3 +8,17 @@
 2. 对每个候选检验 59 位的校准假设，在收集新结果前冻结模型。逐一记录原先多个解释中有多少被新走线否决；一个解释也没有时保留原失败。数出未知来源、同一目标多种竞争解释、预测错误和超出已知区域的变化。旧的 29 份自动选路结果单独保留。
 3. 给[冻结的 Xumi](https://github.com/DreamZora/xumi/actions/runs/53230644447)同一器件图的副本，按实际线路切断未选中的其他开关，单独核对这套数据能否表达每条指定路径。输入为 Xumi 表和焊盘，不读取本轮 TD 结果来生成器件字段。原始无剪枝选路不被此实验替代。不接受在位归属未决时默认填零冒充已核验。按所有主帧相对 `2345` 的差分核对，读回端另核对输出行为和改路。故意断开一条通路、把未选中的路径当目标、覆盖无关位及回退分别检出。重选、未完成和精确命中分列。
 4. 新位假设若需修订，按原定失败保留，不重算首次成功。即使所有传输正确，仍缺独立路由 DRC、真实早晚时延和完整配置，不能下载。
+
+## 复跑
+
+在本机完成[上一组原生交付](README.md#复跑投影和同路径对照)后，沿用该处的 Bash 数组和原件目录：
+
+```bash
+"${compare[@]}" --prepare-branches --kit "$KIT" --prior "$PRIVATE/native" --out "$PRIVATE/branches"
+python3 -B -m experiments.stage197.tdroutes.reencode "${td[@]}" --mode encode \
+    --inputs "$PRIVATE/branches/inputs" --out "$PRIVATE/encoded-branches"
+"${compare[@]}" --prior "$PRIVATE/native" --branches "$PRIVATE/branches" \
+    --reencoded "$PRIVATE/encoded-branches" --out "$PRIVATE/branch-check"
+```
+
+上游拓扑与首次读回的来源相同。只在授权的本机断网环境运行，不执行程序下载。生产进程只接收所对应的静态子图与工程接脚。命令输出 `report.json` 中的 `native_delta` 表示相对未改稿、跨所有主帧的位差是否吻合；`measured_differences` 比较 59 个实测位置的绝对值，`extra` 为 59 位之外的实际变化。候选数只在本图中有意义。

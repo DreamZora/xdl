@@ -23,19 +23,24 @@ def implementations(args, reader, src):
     if setup.returncode:
         raise ValueError("private data preparation failed")
     save_report(out / "calibration.json", setup.stdout)
-    exe = (args.kit / "xumi").resolve(strict=True)
-    producer = ["--ro-bind", exe, "/xumi", *libs([exe]),
-                "--ro-bind", src / "tddata/truth_probe.xum", "/probe.xum"]
     jobs = [(k, k, "2402") for k in sorted(TRAIN + list(HELD))]
     jobs.extend(("edit-"+k, k, "35171") for k in HELD)
     jobs.extend([("cut", "2345", "2402"), ("restore", "2345", "2402")])
+    produce(args.kit, src, native, jobs, lambda name: model / ("cut" if name == "cut" else "full"))
+    return native
+
+
+def produce(kit, src, native, jobs, data):
+    exe = (kit / "xumi").resolve(strict=True)
+    producer = ["--ro-bind", exe, "/xumi", *libs([exe]),
+                "--ro-bind", src / "tddata/truth_probe.xum", "/probe.xum"]
     for name, order, table in jobs:
         folder = native / name
         folder.mkdir()
         pins = dict(zip("abcdy", (*order, "10"), strict=True))
         binding = dict(part="observed_table", package="local_window", pins=pins)
         save_report(folder / "pins.json", json.dumps(binding)+"\n")
-        package = model / ("cut" if name == "cut" else "full")
+        package = data(name)
         result = run([*producer, "--ro-bind", package, "/data", "--bind", folder, "/work",
                       "--chdir", "/work", "/xumi", "implement", "/probe.xum", "-P", "T="+table,
                       "--device-data", "/data", "--pins", "pins.json", "--seed", "1",
@@ -46,7 +51,31 @@ def implementations(args, reader, src):
                 raise ValueError("unexpected native failure: "+name)
         elif name == "cut" or json.loads(result.stdout)["implementation"] != "native":
             raise ValueError("invalid delivery: "+name)
-    return native
+
+def branches(args, reader, src):
+    out = args.out.resolve()
+    reader.extend(["--ro-bind", src/"tdroutes/branches.py", "/branches.py",
+                   "--ro-bind", args.held.resolve(), "/held"])
+    if args.reencoded:
+        reader.extend(["--ro-bind", args.reencoded.resolve(), "/reencoded",
+                       "--ro-bind", args.branches.resolve()/"inputs", "/prepared",
+                       "--ro-bind", args.branches.resolve()/"runs", "/native",
+                       "--ro-bind", args.prior.resolve()/"runs/2345/delivery", "/original"])
+    else:
+        inputs = out / "inputs"
+        inputs.mkdir()
+        reader.extend(["--bind", inputs, "/out", "--ro-bind",
+                       args.prior.resolve()/"compiled/full/device.toml", "/device.toml"])
+    audit = run([*reader, "/usr/bin/python3", "-SB", "/branches.py"], out / "audit.log")
+    if audit.returncode:
+        raise ValueError("branch audit failed")
+    save_report(out / "report.json", audit.stdout)
+    if not args.reencoded:
+        rows = json.loads(audit.stdout)["cases"]
+        jobs = [(label, values["pads"], "2402") for label, values in rows.items()]
+        jobs.extend((name, rows["c00"]["pads"], "2402") for name in ("cut", "restore"))
+        (out/"runs").mkdir()
+        produce(args.kit, src, out/"runs", jobs, lambda name: inputs/name)
 
 
 def main():
@@ -58,12 +87,18 @@ def main():
     cli.add_argument("--kit", type=Path)
     cli.add_argument("--prior", type=Path)
     cli.add_argument("--reencoded", type=Path)
+    cli.add_argument("--prepare-branches", action="store_true")
+    cli.add_argument("--branches", type=Path)
     args = cli.parse_args()
     if bool(args.held) != bool(args.edit):
         cli.error("supply both --held and --edit or neither")
     if args.kit and (not args.held or (args.kit / "revision.txt").read_text().strip() != REVISION):
         cli.error("native replay needs held, edit and the pinned kit")
-    if args.prior and (args.kit or not args.held):
+    if args.prepare_branches and (not args.prior or not args.kit or args.reencoded or args.branches):
+        cli.error("branch preparation needs --prior, --kit and no regenerated data")
+    if args.branches and not args.reencoded:
+        cli.error("supply --reencoded with --branches")
+    if args.prior and ((args.kit and not args.prepare_branches) or not args.held):
         cli.error("use --prior instead of --kit with --held and --edit")
     if args.reencoded and not args.prior:
         cli.error("provide --prior for same-route comparison")
@@ -90,6 +125,8 @@ def main():
     for name in ("first", "ab", "cd", "both"):
         source = args.second if name == "both" else args.first
         reader.extend(["--ro-bind", (source/name).resolve(), "/controls/"+name])
+    if args.prepare_branches or args.branches:
+        return branches(args, reader, src)
     if args.kit:
         directory = implementations(args, reader, src)
         reader.extend(["--ro-bind", directory, "/native"])
