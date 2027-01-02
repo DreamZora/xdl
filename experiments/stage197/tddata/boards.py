@@ -16,18 +16,22 @@ OTHERS = tuple(f"{design}/default-{seed}" for design in ("hand_blink", "yadan_bl
 RESERVE = tuple(f"{design}/{mode}-{seed}" for design in ("hand_blink", "yadan_blink", "yadan_monitor")
                 for mode in ("area", "runtime", "timing") for seed in (1,7,41)
                 if design != "yadan_monitor" or seed != 1)
+FRESH = tuple(f"{design}/{mode}-{seed}" for design in ("hand_blink", "yadan_blink", "yadan_monitor")
+              for mode in ("area", "runtime", "timing") for seed in (2,3))
 
 
 def collect(args, name):
-    reference = args.history/name
-    source = reference/"inputs"
     design, strategy = name.split("/")
     strategy, seed = strategy.split("-")
+    source_seed = "1" if name in FRESH else seed
+    reference = args.history/design/(strategy+"-"+source_seed)
+    source = reference/"inputs"
     syn, phy = STRATEGIES[strategy]
     case = dict(design=design, top="yadan_monitor" if design == "yadan_monitor" else "yadan_blink",
                 device="EG4S20NG88", grade="NA", seed=int(seed), syn=syn, phy=phy, strategy=strategy)
     record = json.loads((reference/"sample.json").read_bytes())
-    require(record["status"] == "collected" and case.items() <= record["case"].items(), "archive identity")
+    require(record["status"] == "collected" and
+            (case | {"seed":int(source_seed)}).items() <= record["case"].items(), "archive identity")
     if design != "hand_blink":
         require(record["case"]["xumi_revision"] ==
                 "4bfa49e7faaea1857c523a912c7eda316569f1c60b09ae7fb6b8f4a50299ca6e", "exporter")
@@ -56,7 +60,10 @@ def collect(args, name):
     phases(work, sample)
     inspect(work, sample, pins, (root/"td.log").read_text(errors="replace"))
     require((work/"design.pnl").stat().st_size > 0, "PNL")
-    for key in ("build", "gate_sync_cells", "resources", "io", "route_input", "sta"):
+    same = ("build", "gate_sync_cells", "io")
+    if name not in FRESH:
+        same += ("resources", "route_input", "sta")
+    for key in same:
         require(sample[key] == record[key], "changed "+key)
     save_report(root/"sample.json", json.dumps(sample, indent=2)+"\n")
 
@@ -65,7 +72,7 @@ def main():
     cli = argparse.ArgumentParser(description=__doc__)
     for name in ("td-root", "license-dir", "history", "out"):
         cli.add_argument("--"+name, type=Path, required=True)
-    groups = dict(pilot=PILOT, others=OTHERS, reserve=RESERVE)
+    groups = dict(pilot=PILOT, others=OTHERS, reserve=RESERVE, fresh=FRESH)
     cli.add_argument("--group", required=True, choices=groups)
     args = cli.parse_args()
     if any(args.out.resolve().is_relative_to(p.resolve()) for p in (args.td_root, args.license_dir, args.history)):
