@@ -51,9 +51,8 @@ def drivers(text):
     return sources
 
 
-def classify(missing, profiles, locate, td, text, plan):
+def grid_candidates(missing, profiles, locate):
     local = grid(profiles, locate)
-    sources = drivers(text)
     aliases = defaultdict(list)
     for x in range(1,40):
         for y in range(1,71):
@@ -63,6 +62,12 @@ def classify(missing, profiles, locate, td, text, plan):
             for p in missing:
                 for kind,label in local.get(p-base, ()):
                     aliases[p].append((x,y,base,kind,label))
+    return aliases
+
+
+def classify(missing, profiles, locate, td, text, plan):
+    aliases = grid_candidates(missing, profiles, locate)
+    sources = drivers(text)
     summary = Counter()
     by_wire = defaultdict(Counter)
     for p in sorted(missing):
