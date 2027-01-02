@@ -1,0 +1,18 @@
+{
+  "revision": "d1bfd340b15ad125eb5839a5dc7c19a94eb9c9af30af8b0e79e520d569beb5aa",
+  "results": {
+    "implicit": "E_IMPLEMENT",
+    "split-source": "E_IMPLEMENT",
+    "base": "delivered",
+    "zero": "delivered",
+    "clock": "delivered",
+    "both": "delivered",
+    "one": "delivered",
+    "single": "delivered",
+    "restore": "delivered",
+    "no_seed": "E_IMPLEMENT",
+    "no_helper": "E_IMPLEMENT",
+    "busy": "E_IMPLEMENT",
+    "opposed": "E_IMPLEMENT"
+  }
+}
