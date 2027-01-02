@@ -22,3 +22,17 @@ python3 -B -m experiments.stage197.tddata.boards --history "$HISTORY" \
 ```
 
 没有满足条件接法的布局在原生查询中记作 `unobserved`，不能计作通过。只在本机保存 `alignment.json` 和逐项预期，不将厂商材料带到公共仓库。
+
+## 同一程序只加位置数据
+
+沿用[同图回放](network.md)的 Bash 数组。原生程序仍用 `5d18ae94`。新网络从钟脊上下的普通接线、专列的唯一位移、逐点有向邻接推导，不读取八处待测 PNL。在验收进程拿已交付的完整路径再和 TD 旧稿逐跳比较。原先不一致的走线只在与重载后的全部网络一致时复用同路传输，否则按前次方法另取新目录重编码。
+
+```bash
+data=("${common[@]}" --special "$PRIVATE/special-cal")
+"${net[@]}" prepare "${data[@]}" --kit "$FIXED" --out "$PRIVATE/column"
+joined=("${data[@]}" --production "$PRIVATE/column" --controls "$PRIVATE/two-td" "$PRIVATE/grid-td")
+"${net[@]}" match "${joined[@]}" --out "$PRIVATE/spans"
+"${net[@]}" compare "${joined[@]}" --reencoded "$PRIVATE/transfers" --out "$PRIVATE/column-comparison"
+```
+
+查 `across` 的 `special_hops` 和 `ordinary_same`；错误复查另去掉每一处特殊列的所有候选导入边，应在相同位置失去唯一前驱，恢复后反向读取结果不变。

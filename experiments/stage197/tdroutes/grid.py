@@ -14,6 +14,10 @@ from readback import reject
 
 
 TILES = {f"x{x}y{y}":(x,y) for x in (*range(2,8),9,10) for y in range(51,56)}
+ROUTING = dict(TILES)
+ALIGNMENT = Path("/alignment.json")
+if ALIGNMENT.exists():
+    ROUTING.update({f"x8y{y}":(8,y) for y in range(51,56)})
 CASES = json.loads(Path("/cases.json").read_text())
 TARGET = re.compile(r"(?:[nesw][12]beg[0-9]+|[ab]2)")
 
@@ -27,7 +31,7 @@ def lookup(profiles):
     # Only resolve explicit observed exits. An alias can only represent
     # a conductor in its own net and on a unique incoming physical edge.
     names = {name for name in profiles if TARGET.fullmatch(name)}
-    targets = {tile+"_"+name for tile in TILES for name in names}
+    targets = {tile+"_"+name for tile in ROUTING for name in names}
     samples = []
     plans = sorted(Path("/training-plans").glob("*/*"))
     check(len(plans) == 54, "training layouts")
@@ -74,10 +78,13 @@ def inventory(locate, profiles):
     incoming, aliases = lookup(profiles)
     counts = Counter()
     edges = {}
-    for tile,(x,y) in TILES.items():
+    for tile,(x,y) in ROUTING.items():
+        special = tile not in TILES
         base = locate(tile+"z0")[0]
+        if special:
+            base += json.loads(ALIGNMENT.read_bytes())["shift"]
         for dest,choices in sorted(profiles.items()):
-            if not TARGET.fullmatch(dest):
+            if not TARGET.fullmatch(dest) or (special and "beg" not in dest):
                 continue
             node = tile+"_"+dest
             for (dx,dy,label),writes in sorted(choices.items()):
@@ -86,7 +93,7 @@ def inventory(locate, profiles):
                 for a,b,name in sorted(candidates):
                     origin = f"x{x+a}y{y+b}"
                     key = origin+"_"+name
-                    if origin in TILES:
+                    if origin in ROUTING and (origin in TILES or "beg" in name):
                         sources.extend([key]*incoming[node].count(key))
                 if not sources:
                     continue
@@ -102,6 +109,10 @@ def inventory(locate, profiles):
                 local = f"x{x+dx}y{y+dy}."+label
                 entry = edges.setdefault((src,node),(local,values))
                 check(entry == (local,values), "inconsistent physical edge")
+    if ALIGNMENT.exists():
+        added = [(a,b) for a,b in edges if a.startswith("x8y") or b.startswith("x8y")]
+        check(len(edges)-len(added)==7791, "old graph lost edges")
+        counts["special_edges"] = len(added)
     return edges, counts
 
 
@@ -178,7 +189,7 @@ def emit(locate, edges, counts):
         with (top/"bindings"/(name+".json")).open("x") as f:
             json.dump(dict(part="grid",package="observation",pins=binding),f)
         distances[name] = reach(edges,*endpoint(name))
-    return dict(tiles=len(TILES), tables=2*len(TILES), sites=len(resources), wires=len(all_wires),
+    return dict(tiles=len(TILES), routing_tiles=len(ROUTING), tables=2*len(TILES), sites=len(resources), wires=len(all_wires),
                 edges=len(edges), excluded=counts, shortest=distances)
 
 
@@ -316,6 +327,15 @@ def review(locate, edges):
                 check(raw == baseline[0], "restore")
             rows[case] = dict(steps=len(path), shortest=shortest, vectors=128, fields=len(fields),
                               changed=len(delta))
+            if ALIGNMENT.exists():
+                rows[case]["special_hops"] = sum(b.startswith("x8y") for _, b, _ in path)
+                if name == "across":
+                    for _, b, _ in path:
+                        if b.startswith("x8y"):
+                            broken = defaultdict(list, incoming)
+                            broken[b] = []
+                            reject("no unique predecessor",trace,data,name,broken)
+                            check(trace(data,name,incoming)==path,"column restore")
             if Path("/controls-td").exists():
                 row = rows[case]
                 image, identity = compare_route(name, case, path, edges, row)

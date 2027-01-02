@@ -84,6 +84,7 @@ def main():
         for param in ("training","owners", "kit" if action=="prepare" else "production"):
             s.add_argument("--"+param, required=True, type=Path)
         s.add_argument("--lessons", type=Path, nargs=4, required=True)
+        s.add_argument("--special", type=Path)
         if action in ("match","compare"):
             s.add_argument("--controls", type=Path, nargs=2, required=True)
         if action == "compare":
@@ -101,6 +102,8 @@ def main():
         return native(args, args.out, args.original.resolve())
     src = Path(__file__).resolve().parent.parent
     reader = calibration(args, src)
+    if args.special:
+        reader.extend(["--ro-bind", args.special.resolve()/"model/alignment.json", "/alignment.json"])
     for key, code in [("sites","tddata/sites"),("predict","tddata/predict"),("chain","tdroutes/cascade"),
                       ("audit_chain","tdroutes/cascade_check"),("grid","tdroutes/grid")]:
         reader.extend(["--ro-bind", src/(code+".py"), "/"+key+".py"])
@@ -126,7 +129,8 @@ def main():
         save_report(args.out/"report.json", result.stdout)
     require(result.returncode == 0, "see private grid audit.log")
     if args.action == "prepare":
-        require((args.kit/"revision.txt").read_text().strip() == REVISION, "revision")
+        require((args.kit/"revision.txt").read_text().strip() == (RECOVERY if args.special else REVISION),
+                "revision")
         native(args, args.out)
 
 
