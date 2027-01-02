@@ -29,11 +29,26 @@ def audit(report):
     transfer = raw.partition(b"\n\n")[2][148:148+624470]
     check(frames(transfer)==golden,"full transfer")
     stats = report["verified"] = Counter()
+    # Re-read the graph independently, including the opposite arc.
+    candidates = links.keys() | set(expected.values())
+    directed = Counter()
+    with Path("/full.dmp").open() as f:
+        for line in f:
+            src,sep,outs = line.partition(":")
+            if sep and src in candidates:
+                directed.update((src,dst) for dst in outs.split() if dst in candidates)
+
+    def require_arc(src,dst):
+        check(directed[src,dst]==1, "unknown physical choice")
+
     occupied = set()
     for dst,ref in links.items():
         check(ref["positions"]==[p for p,_ in ref["writes"]] and occupied.isdisjoint(ref["positions"]),
               "unowned write")
         occupied.update(ref["positions"])
+        require_arc(expected[dst], dst)
+        reject("unknown physical choice", require_arc, dst, expected[dst])
+        stats["reverse"] += 1
         check(decode(golden,ref)==expected[dst],"different predecessor")
         stats["switches"]+=1
         stats["positions"]+=len(ref["positions"])

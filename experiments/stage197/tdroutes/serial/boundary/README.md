@@ -20,3 +20,31 @@
 对另外两类位置，先用普通区重复来源和闲置码筛候选。E7 有 18 处，其中六处是已证实共现的模式位置，另有一处只在一个站点出现，先剔除以上七处。其余 11 位要求各自在三个位置以上能观察到变化；用不同时期的三份布局复现目标来源，再保持手写接线的实际源和接收脚不变，以另两种已知来源替换入口。普通数据占用 `clk0` 的候选有 11 位，目标拼写原只见两处，须用局部驱动替代另一种局部驱动，以及另做的三份同类出口改道复查。检查已有全局来源的值，但不得直接把数据线的 11 位解释成完整时钟字段。
 
 在固定输入与接收实际导体的网络上分别改动 KEY、RX 第一段、第二段，固定表脚的数据入口和中间的局部驱动。用另行隔离重载的原稿与恢复稿、主帧完整变化集合、位置错误和反向故障核实。保留所有被拒绝的实际变化及原因；重载若未保持线路，不能计作路径通过。
+
+## 在获准主机复跑
+
+`ARCHIVE` 指向原 TD 归档根，`TD_ROOT` 和 `TD_LICENSE_DIR` 仅作为授权主机离线重载参数。安装资料不入库。保留 [串口数据](../README.md) 的 `serial-inventory-1`、`serial-review-1`，[取样](../../divider/README.md)的 `source-offsite-5`、[接地训练](../../tieoffs/e7/README.md)的 `tieoffs-e7-train-2` 和[单改校准](../../../tdcarry/modes/README.md)的 `modes-taps-check-1`。另用普通入口来源单改 `serial-source-vendor-1/c37-{1,2,3}` 的三份非目标接线和输出，复验局部驱动到单步线，不拿它们拟合字段。每次新建独占目录，保留所有失败。
+
+```bash
+set -eu
+umask 077
+p="$ARCHIVE/tdcarry/serial-boundary"
+edge=(taskset -c 3 python3 -B -m experiments.stage197.tdroutes.serial.boundary --archive "$ARCHIVE")
+"${edge[@]}" --out "$p-net" inventory
+"${edge[@]}" --out "$p-train" learn
+"${edge[@]}" --out "$p-test" review --candidate "$p-train"
+for leg in detours pin; do
+  "${edge[@]}" --out "$p-$leg" "$leg"
+  flock -x "$ARCHIVE/.td-session.lock" taskset -c 3 \
+    python3 -B -m experiments.stage197.tdroutes.reencode --mode encode \
+    --td-root "$TD_ROOT" --license-dir "$TD_LICENSE_DIR" \
+    --inputs "$p-$leg/data" --out "$p-td-$leg"
+done
+"${edge[@]}" --out "$p-choices" all --candidate "$p-train" --review "$p-test" \
+  --vendor "$p-td-detours" --pins "$p-td-pin"
+"${edge[@]}" --out "$p-read" recover --proposal "$p-choices"
+```
+
+前两轮拟合因外围外推地址和原窗口范围各越界一次被拒绝；交集按所有被测普通块实际帧范围裁定，边界另排除不可写位置。首次检查非目标改道发现宏属性含斜杠，局部的单词折叠只消除了路径前段的大小写差异。改用[既有整机比较器](../../../tdclock/system_check.py)同时排除宏名冲突并统一整行属性，仍核对所有线路、属性、端点及恢复主帧。
+
+`all` 的 `data/links.json` 是唯一完整接续项；`right` 可只复核三处边界候选。只有 `recover` 加载目标传输；比较失败不向提案回写位置或码值。对照范围为五个受测选择；须再与原逐点图和其余接法联合，完整支路由联合生成与独立读回核定。
