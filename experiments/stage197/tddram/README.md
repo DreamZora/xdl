@@ -42,3 +42,31 @@
 `3dd6e626` 的内容与占用对照通过。额外从 TD 首稿镜像按已核对的四张表提取 16 个字，仅用于**验收预期**，原生仿真仍传入自有逻辑初值。第一拍仅将 previous 置零，初始输出不比较。依次读取全部 16 个字，再向第 3 行写 5、第 11 行写 9。两次连续写及写后第一个空闲读拍保持原第 15 行；第二个空闲拍交付 9，再读全部地址。去掉 previous 保护的稿必须提前一拍改变输出，恢复后通过。这里运行的是外部捕获合同，不运行厂商原语仿真，不推断裸口冲突值。普通映射下只有空位这一项仍须在冲突对照中拒绝。
 
 `c2b51e50` 首版在首次上升沿就以未知 previous 决定读使能，解释器正确拒绝 `E_UNINITIALIZED`。改用第一拍写第 0 行原值、第二拍空闲，这样控制已知且内容不变；独立预期取第 5 号电平起的可见输出。连续写后的第一个空闲拍在第 41 号电平保持原第 15 行的 A，下一拍交付 9。故意取消历史保护的稿在受检区应首次于 41 号提前交付 9；保留原非法预热输入为另一拒绝反例。
+
+## 离线复跑
+
+[实测结果](../../../docs/stage-194-eg4-dram.md) · [原址校准](../tddata/README.md#离线复跑) · [位置位移](../tddata/sites.md#复跑) · [独立子表](../tdhalves/README.md)。用对应三组的私有原件：ORIGINAL 含 `train/`、`planes/` 和 `resources/inventory/`，FIELDS 指向 `prepared/fields.json`。KIT 使用 [53226184791](https://github.com/DreamZora/xumi/actions/runs/53226184791) 的 `pir-linux-x86_64`（`82d32371`）。在已获准的受控本机，给 RUN 指定新目录，TD_ROOT 与 TD_LICENSE_DIR 分别指向 TD 安装与已配置授权的目录。所有命令从仓库根执行。
+
+```bash
+set -eu
+umask 077
+mkdir "$RUN"
+acquire() {
+    taskset -c 6 python3 -B -m experiments.stage197.tddram \
+        --td-root "$TD_ROOT" --license-dir "$TD_LICENSE_DIR" \
+        --group "$1" --out "$RUN/$1"
+}
+acquire first
+acquire labels
+compare=(taskset -c 6 python3 -B -m experiments.stage197.tddram.compare
+         --kit "$KIT" --package "$ORIGINAL/resources/inventory" --training "$ORIGINAL/train"
+         --planes "$ORIGINAL/planes" --fields "$FIELDS"
+         --first "$RUN/first" --labels "$RUN/labels" --out "$RUN/prepared")
+"${compare[@]}"
+for group in checks free placement controls second unseen; do acquire "$group"; done
+"${compare[@]}" --checks "$RUN/checks" --free "$RUN/free/free" \
+    --placement "$RUN/placement" --controls "$RUN/controls" --second "$RUN/second" \
+    --unseen "$RUN/unseen" --report "$RUN/audit"
+```
+
+`free` 指未直接被 RAM 占用的逻辑位置，预期 TD 拒绝。`placement`、`controls`、`second` 也含预期失败；只有核对实际错误类别、无交付及相邻位置恢复以后，才能判断通过。用 `prepared/training.json` 和 `audit/report.json` 对照 [校准](evidence/6086127c/training.json) 和 [验证](evidence/6086127c/report.json)。位址、原始报告、试验镜像和模型只保存在私有目录。首次失败和修订顺序以正文为准；以上为修正后的复跑顺序。
