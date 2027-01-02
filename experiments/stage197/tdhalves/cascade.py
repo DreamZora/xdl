@@ -43,10 +43,14 @@ def main():
                   for index,pin in enumerate(("e","f","g","other"),11))
     adc += "set_inst_assignment {left} {location = x3y54z2;}\n"
     adc += "set_inst_assignment {right} {location = x3y54z3;}\n"
+    failed = 0
     for z in (2,3):
-        for name in ("cascade","control"):
-            build(args, args.out/f"z{z}"/name, control(z, name=="control"), adc, True)
-    return 0
+        for name in ("cascade","control","same","restore"):
+            source = control(z, name=="control")
+            if name == "same":
+                source = source.replace('"FUNC7"', '"LUTG"')
+            failed += int(build(args, args.out/f"z{z}"/name, source, adc, True) != 0)
+    return int(failed != 0)
 
 
 if __name__ == "__main__":
