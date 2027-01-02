@@ -55,4 +55,4 @@ python3 -B -m experiments.stage192.queue --build "$RUNNER_TEMP/pir192-queue" \
 
 ## 双向记录的访问位置
 
-[同一状态的正反向距离](locality.md)由 `target_scope=locality` 单独消融。A、R 保留 `b7b966bc` 的紧凑记录，不换成早期二元堆或宽记录。B 使用本轮搜索。两族都跑与工作区相同的 162 次完整交付、162 次分段探针及六份不同镜像的独立回放；另核对同一状态两端相遇、超出短记录范围与轮号回绕时的恢复。
+[同一状态的正反向距离](locality.md)在 [`188e1bb7`](https://github.com/DreamZora/xumi/tree/188e1bb744984c819c7879732e16e94e89c901cc7f81b982434972e3094e9c07) 由 `target_scope=locality` 单独消融。该候选[未采用](../../../docs/stage-192-queue.md#配对正反向标签保留原来的分向存储)，在原修订复跑。A、R 保留 `b7b966bc` 的紧凑记录，不换成早期二元堆或宽记录。B 使用本轮搜索。两族都跑与工作区相同的 162 次完整交付、162 次分段探针及六份不同镜像的独立回放；另核对同一状态两端相遇、超出短记录范围与轮号回绕时的恢复。
