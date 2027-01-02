@@ -37,6 +37,17 @@ bash experiments/through197/kits/images.sh gatemate
 
 第 23 组 `features/adders.json` 分开核对[完整进位、回绕和加一](../../stage187/adder/README.md)。从 77、27 和 7b 三份镜像还原段间接线和末端开关，逐项检查 2,080 组输入。校验通过但初始进位写错的交付必须在输入全零时被独立读回拒绝。
 
+### 加法和配置帧复验 · 53271307621
+
+[Actions 53271307621](https://github.com/DreamZora/xumi/actions/runs/53271307621/job/164972353487) · [受测修订 `10315696`](evidence/53271307621/revision.txt) · 2027-01-02 UTC。普通版与静态 ORC 版的 [23 组结果](evidence/53271307621/physical.tar.xz)逐组相同。[加法回放](evidence/53271307621/physical/features/adders.json)中每套的 `77`、`27`、`7b` 分别通过 1,024、1,024、32 组输入。禁用段间或末端开关均使完整和无法交付；仅禁用末端开关仍可交付回绕结果。初始进位错写为 1 时，首差为 `full_sum(0,0): 1 != 0`，撤回后恢复 `77`。
+
+第 191 阶段的两份报告（[普通](evidence/53271307621/physical/models/default/report.json)、[静态 ORC](evidence/53271307621/physical/models/static-orc/report.json)）还核对了两种容易漏掉的配置：
+
+- `frames.group_resources`：九档都能触发[不可放置的控制行](../../stage191/group-resources.md)。激活时位 7、8 实发 0、1，切至另一组后位 7 回到默认值 1。错误的资源名被拒绝，恢复后原字节一致。
+- `frames.modbus`：在[普通帧示例](../../../docs/stage-191-modbus.md)前另加 `123456789` 和校验 `37 4b`，共 5 帧、218 字节。两段固定命令分别得到 `5d 01`、`60 44`。四份坏镜像均被拒绝，改载荷再撤回得到原文件。
+
+两套程序分别通过[解释器技能](evidence/53271307621/skill-default.log)和[静态 ORC 技能](evidence/53271307621/skill-static-orc.log)的八组示例；[启动记录](../../stage136delivery/README.md#逐次追踪复验--53271307621)保留每次调用。每套另有 [30 份 iCE40](evidence/53271307621/physical/ice40/paired.json) 和 [18 份 GateMate](evidence/53271307621/physical/gatemate/paired.json) 镜像通过无板回放。两套的电路、布局、镜像和报告逐份相同，时序未签核。
+
 ## 工程禁用具名开关
 
 查看 `physical/features/disabled.json`。按[禁用与恢复判据](../../stage188/disabled.md)，在[一字节异或电路](../../stage184/description/README.md)上固定一张图：`east → south` 有两条同向平行边，配置地址 4、7 分别开启 `a`、`bypass`。另有 `west → tap` 旁支 `watch`，地址 4 为零时导通。位序为高位先发，地址 0～3 是异或四行，5、6 是另一输入和输出。

@@ -55,3 +55,14 @@ jq -c 'select(.error) | {offset,args,status,error,raw}' exec-static-orc.jsonl
 ```
 
 旧版只有 `exec.log` 时，可核对启动链及其顺序，但无法还原每条命令的边界。
+
+### 逐次追踪复验 · 53271307621
+
+[Actions 53271307621](https://github.com/DreamZora/xumi/actions/runs/53271307621/job/164972353487) 使用 [`10315696`](../through197/kits/evidence/53271307621/revision.txt)。两套验收包各覆盖 40 个公开组件和 14 个工程，调用记录与各自的 `isolated_invocations` 一致。
+
+| 解包程序 | 隔离调用 | 退出码 0 | 按预期返回 1 | 启动链异常 |
+| --- | ---: | ---: | ---: | ---: |
+| [普通版](../through197/kits/evidence/53271307621/kit-default.json) · [原始记录](../through197/kits/evidence/53271307621/exec-default.jsonl.xz) | 152 | 134 | 18 | 0 |
+| [静态 ORC](../through197/kits/evidence/53271307621/kit-static-orc.json) · [原始记录](../through197/kits/evidence/53271307621/exec-static-orc.jsonl.xz) | 167 | 148 | 19 | 0 |
+
+319 次调用各执行一次 `/usr/bin/bwrap` 和一次 `/xumi`。退出码 1 属于预期拒绝或故障检测，两个程序均已成功启动。本次实测没有拆行，拆行仅由格式回归覆盖。旧作业未保留原始记录，仍不能确定当时为何报错。
