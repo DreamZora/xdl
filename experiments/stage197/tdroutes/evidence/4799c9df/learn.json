@@ -1,0 +1,58 @@
+{
+  "scope": {
+    "edge_excluded": 26,
+    "local_bits": 42,
+    "selectors": 10,
+    "observed_drivers": 28
+  },
+  "observations": {
+    "outside_grid": 113,
+    "duplicates": 0,
+    "other": 2901,
+    "original": 393
+  },
+  "distinct": {
+    "added": 198,
+    "one_location": 32
+  },
+  "by_destination": {
+    "a0": {
+      "added": 12,
+      "one_location": 7
+    },
+    "b0": {
+      "added": 14,
+      "one_location": 6
+    },
+    "c0": {
+      "added": 22,
+      "one_location": 4
+    },
+    "d0": {
+      "one_location": 5,
+      "added": 19
+    },
+    "local0": {
+      "added": 23
+    },
+    "local1": {
+      "added": 20,
+      "one_location": 1
+    },
+    "local2": {
+      "added": 22
+    },
+    "local3": {
+      "added": 19,
+      "one_location": 1
+    },
+    "s1beg0": {
+      "added": 26,
+      "one_location": 1
+    },
+    "s1beg3": {
+      "one_location": 7,
+      "added": 21
+    }
+  }
+}
