@@ -1,0 +1,47 @@
+{
+  "yadan_blink": {
+    "endpoints": 15,
+    "taps": 9,
+    "connections": 58,
+    "pad_clocks": 1,
+    "checks": {
+      "clean": true,
+      "pnl": false,
+      "clocks": true,
+      "counts": true,
+      "frames": true
+    },
+    "passed": false,
+    "changed": 0
+  },
+  "hand_blink": {
+    "endpoints": 16,
+    "taps": 11,
+    "connections": 67,
+    "pad_clocks": 1,
+    "checks": {
+      "clean": true,
+      "pnl": false,
+      "clocks": true,
+      "counts": true,
+      "frames": true
+    },
+    "passed": false,
+    "changed": 0
+  },
+  "yadan_monitor": {
+    "endpoints": 43,
+    "taps": 38,
+    "connections": 166,
+    "pad_clocks": 1,
+    "checks": {
+      "clean": true,
+      "pnl": false,
+      "clocks": true,
+      "counts": true,
+      "frames": true
+    },
+    "passed": false,
+    "changed": 0
+  }
+}
