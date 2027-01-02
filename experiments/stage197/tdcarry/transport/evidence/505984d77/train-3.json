@@ -1,0 +1,281 @@
+{
+  "simple": {
+    "base": {
+      "exit": 0,
+      "exact_body": true,
+      "changed_commands": [],
+      "payload_delta": 0,
+      "status": "read_back"
+    },
+    "done": {
+      "exit": 0,
+      "exact_body": true,
+      "changed_commands": [
+        "C1"
+      ],
+      "payload_delta": 1,
+      "status": "read_back"
+    },
+    "init": {
+      "exit": 0,
+      "exact_body": true,
+      "changed_commands": [
+        "C1"
+      ],
+      "payload_delta": 1,
+      "status": "read_back"
+    },
+    "both": {
+      "exit": 0,
+      "exact_body": true,
+      "changed_commands": [
+        "C1"
+      ],
+      "payload_delta": 2,
+      "status": "read_back"
+    },
+    "restore": {
+      "exit": 0,
+      "exact_body": true,
+      "changed_commands": [],
+      "payload_delta": 0,
+      "status": "read_back"
+    }
+  },
+  "hand": {
+    "base": {
+      "exit": 0,
+      "exact_body": true,
+      "changed_commands": [],
+      "payload_delta": 0,
+      "status": "read_back"
+    },
+    "done": {
+      "exit": 0,
+      "exact_body": true,
+      "changed_commands": [
+        "C1"
+      ],
+      "payload_delta": 1,
+      "status": "read_back"
+    },
+    "init": {
+      "exit": 0,
+      "exact_body": true,
+      "changed_commands": [
+        "C1"
+      ],
+      "payload_delta": 1,
+      "status": "read_back"
+    },
+    "both": {
+      "exit": 0,
+      "exact_body": true,
+      "changed_commands": [
+        "C1"
+      ],
+      "payload_delta": 2,
+      "status": "read_back"
+    },
+    "clk_without_net": {
+      "exit": 0,
+      "exact_body": false,
+      "changed_commands": [
+        "C1"
+      ],
+      "payload_delta": 51,
+      "status": "read_back"
+    },
+    "clk_absent": {
+      "exit": 0,
+      "exact_body": false,
+      "changed_commands": [
+        "C1"
+      ],
+      "payload_delta": 53,
+      "status": "read_back"
+    },
+    "key_n_without_net": {
+      "exit": 0,
+      "exact_body": false,
+      "changed_commands": [
+        "C1"
+      ],
+      "payload_delta": 20,
+      "status": "read_back"
+    },
+    "key_n_absent": {
+      "exit": 0,
+      "exact_body": false,
+      "changed_commands": [
+        "C1"
+      ],
+      "payload_delta": 22,
+      "status": "read_back"
+    },
+    "edge0": {
+      "exit": 0,
+      "exact_body": true,
+      "changed_commands": [],
+      "payload_delta": 0,
+      "status": "read_back"
+    },
+    "edge1": {
+      "exit": 0,
+      "exact_body": true,
+      "changed_commands": [
+        "C1"
+      ],
+      "payload_delta": 1,
+      "status": "read_back"
+    },
+    "edge2": {
+      "exit": 0,
+      "exact_body": true,
+      "changed_commands": [],
+      "payload_delta": 0,
+      "status": "read_back"
+    },
+    "edge3": {
+      "exit": 0,
+      "exact_body": true,
+      "changed_commands": [
+        "C1"
+      ],
+      "payload_delta": 3,
+      "status": "read_back"
+    },
+    "edge4": {
+      "exit": 0,
+      "exact_body": true,
+      "changed_commands": [],
+      "payload_delta": 0,
+      "status": "read_back"
+    },
+    "restore": {
+      "exit": 0,
+      "exact_body": true,
+      "changed_commands": [],
+      "payload_delta": 0,
+      "status": "read_back"
+    }
+  },
+  "serial": {
+    "base": {
+      "exit": 0,
+      "exact_body": true,
+      "changed_commands": [],
+      "payload_delta": 0,
+      "status": "read_back"
+    },
+    "done": {
+      "exit": 0,
+      "exact_body": true,
+      "changed_commands": [
+        "C1"
+      ],
+      "payload_delta": 1,
+      "status": "read_back"
+    },
+    "init": {
+      "exit": 0,
+      "exact_body": true,
+      "changed_commands": [
+        "C1"
+      ],
+      "payload_delta": 1,
+      "status": "read_back"
+    },
+    "both": {
+      "exit": 0,
+      "exact_body": true,
+      "changed_commands": [
+        "C1"
+      ],
+      "payload_delta": 2,
+      "status": "read_back"
+    },
+    "clk_without_net": {
+      "exit": 0,
+      "exact_body": false,
+      "changed_commands": [
+        "C1"
+      ],
+      "payload_delta": 135,
+      "status": "read_back"
+    },
+    "clk_absent": {
+      "exit": 0,
+      "exact_body": false,
+      "changed_commands": [
+        "C1"
+      ],
+      "payload_delta": 137,
+      "status": "read_back"
+    },
+    "key_n_without_net": {
+      "exit": 0,
+      "exact_body": false,
+      "changed_commands": [
+        "C1"
+      ],
+      "payload_delta": 12,
+      "status": "read_back"
+    },
+    "key_n_absent": {
+      "exit": 0,
+      "exact_body": false,
+      "changed_commands": [
+        "C1"
+      ],
+      "payload_delta": 14,
+      "status": "read_back"
+    },
+    "edge0": {
+      "exit": 0,
+      "exact_body": true,
+      "changed_commands": [],
+      "payload_delta": 0,
+      "status": "read_back"
+    },
+    "edge1": {
+      "exit": 0,
+      "exact_body": true,
+      "changed_commands": [
+        "C1"
+      ],
+      "payload_delta": 1,
+      "status": "read_back"
+    },
+    "edge2": {
+      "exit": 0,
+      "exact_body": true,
+      "changed_commands": [],
+      "payload_delta": 0,
+      "status": "read_back"
+    },
+    "edge3": {
+      "exit": 0,
+      "exact_body": true,
+      "changed_commands": [
+        "C1"
+      ],
+      "payload_delta": 3,
+      "status": "read_back"
+    },
+    "edge4": {
+      "exit": 0,
+      "exact_body": true,
+      "changed_commands": [],
+      "payload_delta": 0,
+      "status": "read_back"
+    },
+    "restore": {
+      "exit": 0,
+      "exact_body": true,
+      "changed_commands": [],
+      "payload_delta": 0,
+      "status": "read_back"
+    }
+  }
+}
