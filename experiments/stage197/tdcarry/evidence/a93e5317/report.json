@@ -1,0 +1,100 @@
+{
+  "python": "3.14.4",
+  "board": "not_run",
+  "timing": "not_checked",
+  "hand": {
+    "tables": {
+      "RIPPLE": 24,
+      "LOGIC": 24
+    },
+    "bits": 768,
+    "frames": 1259,
+    "terminals": 226,
+    "segments": 6,
+    "links": 5,
+    "direct": 12,
+    "via_table": [
+      0,
+      7,
+      8,
+      10,
+      11,
+      15,
+      16,
+      17,
+      19,
+      20,
+      22
+    ],
+    "states": 16777216,
+    "mismatches": 0
+  },
+  "target": {
+    "tables": {
+      "RIPPLE": 24,
+      "LOGIC": 27
+    },
+    "bits": 816,
+    "frames": 1259,
+    "terminals": 225,
+    "segments": 6,
+    "links": 5,
+    "direct": 12,
+    "via_table": [
+      0,
+      7,
+      8,
+      10,
+      11,
+      15,
+      16,
+      17,
+      19,
+      20,
+      22
+    ],
+    "states": 16777216,
+    "mismatches": 0
+  },
+  "faults": {
+    "lost_wire": "carry predecessor",
+    "carry_crc_valid": "unrecognized carry signature",
+    "swap_inputs": {
+      "count[1]": 2,
+      "count[2]": 2
+    },
+    "swap_outputs": {
+      "count[1]": 1,
+      "count[2]": 1
+    },
+    "invert_low": {
+      "count[0]": 0
+    },
+    "early_tick": {
+      "count[7]": 5999999,
+      "count[8]": 5999998,
+      "count[10]": 5999998,
+      "count[11]": 5999998,
+      "count[15]": 5999998,
+      "count[16]": 5999998,
+      "count[17]": 5999998,
+      "count[19]": 5999998,
+      "count[20]": 5999998,
+      "count[22]": 5999998,
+      "enable": 5999998,
+      "internal": 5999998,
+      "pad": 5999998
+    },
+    "no_top_clear": {
+      "count[22]": 5999999
+    },
+    "pad_ce": {
+      "enable": 5999999,
+      "pad": 5999999
+    },
+    "pad_data": {
+      "pad": 5999999
+    }
+  },
+  "restored": true
+}
