@@ -109,3 +109,22 @@ taskset -c 3 python3 -B -m experiments.stage197.tdhalves.wide_check \
 `6053a3f7` 的两次 FUNC7 和两次 FUNC6 直出均正常退出，PNL 和物理属性均保留目标。前两份 SDF 比后两份少 12 条 INTERCONNECT 和 11 条 IOPATH。改变输出脚本身也会改变路由，不能据此认定 FUNC7 引起时延漏项。追加同脚对照：`fx[1]` 和其他接线不动，只把 LSFXMUX1 从 FUNC7 改成手册给出的 LUTG，再恢复 FUNC7；检查所有有序路线、属性、主帧位差和时延，区分功能选择变化、端口相关漏项和另行改道。若只改参数且实际连接不变，预期其他表内容相同，主帧至少存在一个不同位。结果仍不能证明远端来源、选择极性或默认状态。
 
 `6643eaa9` 两片实际观测到 FUNC7 与 LUTG 之间恰好一位不同，两个角色的 PNL 排除头部时间和该字段后完全一致，SDF 排除日期后也相同。再验证两个同时存在的假说：该位是仅限当前条件的局部关联位，且与相应 L 的 LUT4 行有同样的位移。使用在另一列组、两条时钟脊之外的 x38y4，先按先前确定的相对位移预测，再收一套相同八稿。正确时要求随移动保持同一对应、极性、地址不落在已核十二张表内、恢复不改任何负载。另查两位置两角色中用 FX0 替换 FX1 时关联或路由是否相同。错取另一片、把换脚差分当作模式位、同脚撤回未清除均须拒绝。该关联即使通过也不是级联逻辑或实际传播的证据。
+
+### 复查固定出口和模式差分
+
+用 `cascade` 采集第一处，调用 `cascade_check` 生成受控的位置预测。再指定 `--remote` 采集第二处，`--proposal` 仅传入先前的受控预测。报告只公布数量，不导出地址和厂商材料。
+
+```bash
+td=(--td-root "$TD_ROOT" --license-dir "$TD_LICENSE_DIR")
+model=(--prepared "$PRIVATE/prepared" --predictions "$PREDICTIONS" --training "$TRAINING")
+taskset -c 3 python3 -B -m experiments.stage197.tdhalves.cascade \
+    "${td[@]}" --out "$PRIVATE/near"
+taskset -c 3 python3 -B -m experiments.stage197.tdhalves.cascade_check \
+    "${model[@]}" --samples "$PRIVATE/near" --out "$PRIVATE/prediction"
+taskset -c 3 python3 -B -m experiments.stage197.tdhalves.cascade \
+    "${td[@]}" --remote --out "$PRIVATE/far"
+taskset -c 3 python3 -B -m experiments.stage197.tdhalves.cascade_check \
+    "${model[@]}" --proposal "$PRIVATE/prediction" --samples "$PRIVATE/far" --out "$PRIVATE/checked"
+```
+
+注意 `remote_dependency=not_verified`：TD 保留属性与位差，不提供从远侧半表到汇合点的独立数字行为证据。
