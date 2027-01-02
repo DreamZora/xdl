@@ -32,3 +32,7 @@ serial=(taskset -c 3 python3 -B -m experiments.stage197.tdroutes.serial --archiv
 "${serial[@]}" --out "$p/serial-native-2" produce --prepared "$p/serial-prepare-3"
 "${serial[@]}" --out "$p/serial-verify-2" verify --production "$p/serial-native-2" --review "$p/serial-review-1"
 ```
+
+## 消除由等价拼写引起的退回
+
+以 `cfc509f2f` 的 323 个新增来源为准，保留全部选码，只对同一码的**整组**拼写判断可否还原到同一个物理前驱。与[分频器等价类](../alias/README.md)的组别不同：这里原 54、训练 108、排除目标后的 71 份分别验证，不改旧见证报告及其组数。每个拼写必须在三组中独立见过，在这个实际位置恰有一个可能的物理前驱，与目标网导体相同，且不得有平行重复。若拼写本身是物理节点，还要核实直接有向边。借表、零码、边界和缺来源不能借用此方法。检查撤回某个等价类后是否拒绝、入边重排与前驱重复的不同结论、重新接回原来撤退的接脚以及尚未恢复的原因。
