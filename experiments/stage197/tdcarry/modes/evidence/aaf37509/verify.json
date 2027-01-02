@@ -1,0 +1,309 @@
+{
+  "remote": {
+    "2": {
+      "base": {
+        "changed": 0,
+        "missed": 0,
+        "extra": 0,
+        "absolute": 12,
+        "wrong": 0
+      },
+      "both": {
+        "changed": 2,
+        "missed": 0,
+        "extra": 0,
+        "absolute": 12,
+        "wrong": 0
+      },
+      "outputs": {
+        "changed": 4,
+        "missed": 0,
+        "extra": 0,
+        "absolute": 12,
+        "wrong": 0
+      },
+      "paired": {
+        "changed": 4,
+        "missed": 0,
+        "extra": 0,
+        "absolute": 12,
+        "wrong": 0
+      },
+      "carry": {
+        "changed": 8,
+        "missed": 0,
+        "extra": 0,
+        "absolute": 12,
+        "wrong": 0
+      },
+      "wide": {
+        "changed": 4,
+        "missed": 0,
+        "extra": 0,
+        "absolute": 12,
+        "wrong": 0
+      },
+      "restore": {
+        "changed": 0,
+        "missed": 0,
+        "extra": 0,
+        "absolute": 12,
+        "wrong": 0
+      }
+    },
+    "3": {
+      "base": {
+        "changed": 0,
+        "missed": 0,
+        "extra": 0,
+        "absolute": 12,
+        "wrong": 0
+      },
+      "both": {
+        "changed": 2,
+        "missed": 0,
+        "extra": 0,
+        "absolute": 12,
+        "wrong": 0
+      },
+      "outputs": {
+        "changed": 4,
+        "missed": 0,
+        "extra": 0,
+        "absolute": 12,
+        "wrong": 0
+      },
+      "paired": {
+        "changed": 4,
+        "missed": 0,
+        "extra": 0,
+        "absolute": 12,
+        "wrong": 0
+      },
+      "carry": {
+        "changed": 8,
+        "missed": 0,
+        "extra": 0,
+        "absolute": 12,
+        "wrong": 0
+      },
+      "wide": {
+        "changed": 4,
+        "missed": 0,
+        "extra": 0,
+        "absolute": 12,
+        "wrong": 0
+      },
+      "restore": {
+        "changed": 0,
+        "missed": 0,
+        "extra": 0,
+        "absolute": 12,
+        "wrong": 0
+      }
+    }
+  },
+  "chain": {
+    "base": {
+      "changed": 0,
+      "missed": 0,
+      "extra": 0,
+      "absolute": 20,
+      "wrong": 0
+    },
+    "z2_MODE": {
+      "changed": 2,
+      "missed": 0,
+      "extra": 0,
+      "absolute": 20,
+      "wrong": 0
+    },
+    "z2_LSFMUX0": {
+      "changed": 0,
+      "missed": 0,
+      "extra": 0,
+      "absolute": 20,
+      "wrong": 0
+    },
+    "z2_LSFMUX1": {
+      "changed": 0,
+      "missed": 0,
+      "extra": 0,
+      "absolute": 20,
+      "wrong": 0
+    },
+    "z2_LSFXMUX0": {
+      "changed": 2,
+      "missed": 0,
+      "extra": 0,
+      "absolute": 20,
+      "wrong": 0
+    },
+    "z2_LSFXMUX1": {
+      "changed": 2,
+      "missed": 0,
+      "extra": 0,
+      "absolute": 20,
+      "wrong": 0
+    },
+    "z2_DEMUX0": {
+      "changed": 0,
+      "missed": 0,
+      "extra": 0,
+      "absolute": 20,
+      "wrong": 0
+    },
+    "z2_DEMUX1": {
+      "changed": 0,
+      "missed": 0,
+      "extra": 0,
+      "absolute": 20,
+      "wrong": 0
+    },
+    "z2_logic": {
+      "changed": 8,
+      "missed": 0,
+      "extra": 0,
+      "absolute": 20,
+      "wrong": 0
+    },
+    "z3_MODE": {
+      "changed": 2,
+      "missed": 0,
+      "extra": 0,
+      "absolute": 20,
+      "wrong": 0
+    },
+    "z3_LSFMUX0": {
+      "changed": 0,
+      "missed": 0,
+      "extra": 0,
+      "absolute": 20,
+      "wrong": 0
+    },
+    "z3_LSFMUX1": {
+      "changed": 0,
+      "missed": 0,
+      "extra": 0,
+      "absolute": 20,
+      "wrong": 0
+    },
+    "z3_LSFXMUX0": {
+      "changed": 2,
+      "missed": 0,
+      "extra": 0,
+      "absolute": 20,
+      "wrong": 0
+    },
+    "z3_LSFXMUX1": {
+      "changed": 2,
+      "missed": 0,
+      "extra": 0,
+      "absolute": 20,
+      "wrong": 0
+    },
+    "z3_DEMUX0": {
+      "changed": 0,
+      "missed": 0,
+      "extra": 0,
+      "absolute": 20,
+      "wrong": 0
+    },
+    "z3_DEMUX1": {
+      "changed": 0,
+      "missed": 0,
+      "extra": 0,
+      "absolute": 20,
+      "wrong": 0
+    },
+    "z3_logic": {
+      "changed": 8,
+      "missed": 0,
+      "extra": 0,
+      "absolute": 20,
+      "wrong": 0
+    },
+    "restore": {
+      "changed": 0,
+      "missed": 0,
+      "extra": 0,
+      "absolute": 20,
+      "wrong": 0
+    }
+  },
+  "ripple_forces_E": {
+    "z2_DEMUX0": {
+      "force": {
+        "changed": 0,
+        "missed": 0,
+        "extra": 0,
+        "absolute": 20,
+        "wrong": 0
+      },
+      "independent": {
+        "changed": 0,
+        "missed": 1,
+        "extra": 0,
+        "absolute": 20,
+        "wrong": 1
+      }
+    },
+    "z2_DEMUX1": {
+      "force": {
+        "changed": 0,
+        "missed": 0,
+        "extra": 0,
+        "absolute": 20,
+        "wrong": 0
+      },
+      "independent": {
+        "changed": 0,
+        "missed": 1,
+        "extra": 0,
+        "absolute": 20,
+        "wrong": 1
+      }
+    },
+    "z3_DEMUX0": {
+      "force": {
+        "changed": 0,
+        "missed": 0,
+        "extra": 0,
+        "absolute": 20,
+        "wrong": 0
+      },
+      "independent": {
+        "changed": 0,
+        "missed": 1,
+        "extra": 0,
+        "absolute": 20,
+        "wrong": 1
+      }
+    },
+    "z3_DEMUX1": {
+      "force": {
+        "changed": 0,
+        "missed": 0,
+        "extra": 0,
+        "absolute": 20,
+        "wrong": 0
+      },
+      "independent": {
+        "changed": 0,
+        "missed": 1,
+        "extra": 0,
+        "absolute": 20,
+        "wrong": 1
+      }
+    }
+  },
+  "dedicated_links": {
+    "cut0": 0,
+    "cut1": 0,
+    "cut2": 0,
+    "cut3": 0,
+    "cut4": 0,
+    "none": 0
+  },
+  "valid": true
+}

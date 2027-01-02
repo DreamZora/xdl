@@ -1,0 +1,111 @@
+{
+  "hand": {
+    "base": 0,
+    "a": 2,
+    "b": 2,
+    "c": 2,
+    "all": 6,
+    "restore": 0
+  },
+  "other": {
+    "base": 0,
+    "a": 2,
+    "b": 2,
+    "c": 2,
+    "all": 6,
+    "restore": 0
+  },
+  "bits": {
+    "previous": 9,
+    "partial": 3,
+    "measured": 2,
+    "union": 4
+  },
+  "other_locations": 3,
+  "overlap": 0,
+  "middle": {
+    "layouts": 108,
+    "contacts": 316,
+    "inactive": 264284,
+    "ground": 285,
+    "checks": {
+      "previous": {
+        "false_ground": 0,
+        "missed_ground": 0,
+        "false_idle": 0
+      },
+      "partial": {
+        "false_ground": 3,
+        "missed_ground": 0,
+        "false_idle": 0
+      },
+      "measured": {
+        "false_ground": 0,
+        "missed_ground": 0,
+        "false_idle": 0
+      },
+      "union": {
+        "false_ground": 0,
+        "missed_ground": 0,
+        "false_idle": 0
+      }
+    }
+  },
+  "late": {
+    "layouts": 72,
+    "contacts": 216,
+    "inactive": 176184,
+    "ground": 198,
+    "checks": {
+      "previous": {
+        "false_ground": 0,
+        "missed_ground": 0,
+        "false_idle": 0
+      },
+      "partial": {
+        "false_ground": 3,
+        "missed_ground": 0,
+        "false_idle": 0
+      },
+      "measured": {
+        "false_ground": 0,
+        "missed_ground": 0,
+        "false_idle": 0
+      },
+      "union": {
+        "false_ground": 0,
+        "missed_ground": 0,
+        "false_idle": 0
+      }
+    }
+  },
+  "early": {
+    "layouts": 52,
+    "contacts": 153,
+    "inactive": 127247,
+    "ground": 141,
+    "checks": {
+      "previous": {
+        "false_ground": 0,
+        "missed_ground": 0,
+        "false_idle": 0
+      },
+      "partial": {
+        "false_ground": 0,
+        "missed_ground": 0,
+        "false_idle": 0
+      },
+      "measured": {
+        "false_ground": 0,
+        "missed_ground": 0,
+        "false_idle": 0
+      },
+      "union": {
+        "false_ground": 0,
+        "missed_ground": 0,
+        "false_idle": 0
+      }
+    }
+  },
+  "unique_observed_ground": true
+}

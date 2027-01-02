@@ -1,0 +1,40 @@
+{
+  "overlap": {
+    "LSFXMUX1": 1,
+    "MODE": 2,
+    "DEMUX1": 1,
+    "LSFXMUX0": 1,
+    "DEMUX0": 1
+  },
+  "single_edits": 5,
+  "changed_without_rerouting": 6,
+  "duplicate_positions": 18,
+  "faults": [
+    "different assignment"
+  ],
+  "retained": 3,
+  "training_sources": 3,
+  "inactive_is_ground": false,
+  "middle": {
+    "inactive": 264284,
+    "wrong_idle": 0,
+    "contacts": 316,
+    "ground": 285,
+    "false_ground": 3,
+    "checked": 294,
+    "wrong": 0,
+    "layouts": 108,
+    "sources": 20
+  },
+  "late": {
+    "inactive": 176184,
+    "wrong_idle": 0,
+    "contacts": 216,
+    "ground": 198,
+    "false_ground": 3,
+    "checked": 202,
+    "wrong": 0,
+    "layouts": 72,
+    "sources": 11
+  }
+}
