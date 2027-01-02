@@ -3,9 +3,10 @@
 import argparse
 import json
 from pathlib import Path
-import shutil
 
-from experiments.iteration.standalone import MEMBERS, PUBLIC, RUNTIME, examples, exercise, isolated_run
+from experiments.iteration.standalone import (
+    MEMBERS, PUBLIC, RUNTIME, examples, exercise, isolated_run, trace_launches,
+)
 from experiments.stage72 import archive, dependencies, digest, encode, install, read_members, require
 from experiments.stage84bom import check_tree
 
@@ -63,13 +64,24 @@ def catalog(run):
 
 
 def launches(path):
-    """Only bubblewrap and the installed program may run in the traced command chain."""
-    lines = path.read_text().splitlines()
-    expected = (shutil.which("bwrap"), "/xumi")
-    require(lines and len(lines) % 2 == 0, "incomplete process record")
-    for i, line in enumerate(lines):
-        require(f'execve("{expected[i % 2]}",' in line and line.endswith("= 0"), line)
-    return len(lines) // 2
+    """Reconcile every command with its original strace span before counting it."""
+    raw = path.read_bytes()
+    log = path.with_suffix(".jsonl")
+    if not log.exists():
+        # Older logs have no command boundaries; only the chains can be checked.
+        return trace_launches(raw.decode("utf-8", "surrogateescape"))
+    offset = count = 0
+    with log.open(encoding="utf-8") as stream:
+        for count, line in enumerate(stream, 1):
+            entry = json.loads(line)
+            require("error" not in entry, f"invocation {count}: {entry.get('error')}")
+            chunk = entry["raw"].encode("utf-8", "surrogateescape")
+            require(entry["offset"] == offset and raw.startswith(chunk, offset),
+                    f"invocation {count}: trace mismatch at byte {offset}")
+            require(trace_launches(entry["raw"]) == 1, f"invocation {count}: extra exec chain")
+            offset += len(chunk)
+    require(count and offset == len(raw), f"incomplete invocation log: covered {offset}/{len(raw)} bytes")
+    return count
 
 
 def build(compiler, out, static_orc):

@@ -17,6 +17,7 @@ sudo apt-get install -y --no-install-recommends "${deps[@]}"
 evidence="${RUNNER_TEMP:?}/evidence"
 mkdir -p "$evidence"
 git rev-parse HEAD > "$evidence/revision.txt"
+python3 -B -m unittest experiments.stage136delivery.test_trace
 
 # Paired system checks consume both programs on this runner. Keep each build's
 # flags private and run the two linkers sequentially rather than publishing kits.
@@ -35,7 +36,14 @@ for flavor in "${flavors[@]}"; do
             accept+=(--static-orc)
         fi
         cargo build "${build[@]}"
-        python3 -B -m experiments.stage136delivery --compiler "$exe" --out "$work" "${accept[@]}"
+        status=0
+        python3 -B -m experiments.stage136delivery --compiler "$exe" --out "$work" "${accept[@]}" || status=$?
+        # Keep the failed call as well as the preceding raw exec records in paired jobs.
+        if [[ -f "$work/exec.jsonl" ]]; then
+            cp "$work/exec.jsonl" "$evidence/exec-$flavor.jsonl"
+        fi
+        if (( status )); then exit "$status"; fi
+        test -s "$evidence/exec-$flavor.jsonl"
         report=kit.json
         if [[ $1 == paired ]]; then report="kit-$flavor.json"; fi
         cp "$work/report.json" "$evidence/$report"
