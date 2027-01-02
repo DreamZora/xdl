@@ -26,14 +26,18 @@ def requests():
     return wanted
 
 
-def cases():
+def cases(group="all"):
     names = read("/labels.json")
     check(names==read("/archive.json") and len(names)==len(set(names))==233, "labels")
     for i,name in enumerate(names):
         if name=="yadan_monitor/timing-23":
             continue
-        data = Path("/samples",str(i)).read_bytes()
-        check(len(data)==1259*488,"payload")
+        if (group=="learn" and i>=161) or (group=="review" and i<161):
+            continue
+        data = None
+        if group!="all":
+            data = Path("/samples",str(i)).read_bytes()
+            check(len(data)==1259*488,"payload")
         yield i,name,edges(Path("/history",str(i)).read_text()),data
 
 
@@ -94,6 +98,16 @@ def inventory(report):
 if __name__=="__main__":
     report = {}
     try:
-        inventory(report)
+        if sys.argv[1] in ("detours","pin"):
+            from detours import write
+            write(report,sys.argv[1]=="pin")
+        elif sys.argv[1] in ("right","all"):
+            from links import join
+            join(report,sys.argv[1])
+        elif sys.argv[1]=="inventory":
+            inventory(report)
+        else:
+            from evaluate import study
+            study(sys.argv[1],report)
     finally:
         print(json.dumps(report,indent=2))
