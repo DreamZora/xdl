@@ -106,7 +106,7 @@ def audit():
         claims, report["shared"] = reconcile(raw, packages, merged.split(","))
     else:
         claims = claim(raw.items())
-    for name in ("taps", "enables"):
+    for name in ("taps", "enables", "l_enable"):
         if name in merged.split(","):
             claims[name] = site_additions(name, packages["combined"])
     for name in ("leaves","fx","ingress","arcs","pad_reset"):
@@ -155,7 +155,7 @@ def audit():
                     report.setdefault("clock_entry", {})[case] = verify_entry(graph, Path("/combined",case))
                 report.setdefault("ingress", {})[case] = ingress(Path("/combined", case), case, groups["ingress"])
                 report.setdefault("inventory", {})[case] = count_writes(
-                    graph, Path("/combined", case), case, chosen, after, ref)
+                    graph, Path("/combined", case), case, chosen, after, ref, groups.get("l_enable", {}))
             groups_checked.update(groups)
             outputs[name] = dict(covered=result["covered"], remaining_ones=result["remaining_ones"],
                                  new_writes=len(added))
@@ -183,9 +183,9 @@ def site_additions(label, package):
     effects = {}
     for site, items in rows.items():
         check(len(dict(items)) == len(items), "repeated position in site")
-        if label == "enables":
+        if label in ("enables","l_enable"):
             owner, sep, _ = site.partition("q")
-            check(sep and len(items) in (2,3), "enable control width")
+            check(sep and len(items) in ((2,3) if label == "enables" else (1,)), "enable control width")
         else:
             owner = site
             check(owner in ("segment1", "segment3", "segment5") and len(items) == 1, "tap owner")
@@ -194,6 +194,13 @@ def site_additions(label, package):
     values = {p:v for group in effects.values() for p,v in group.items()}
     if label == "enables":
         check((len(rows),len(effects),len(values)) == (49,14,38), "enable inventory")
+    elif label == "l_enable":
+        old = json.loads(Path("/enables.json").read_bytes())
+        check({k for k,v in old.items() if len(v) == 2} == rows.keys(), "previous L controls")
+        check((len(rows),len(effects),len(values),sum(values.values())) == (16,4,4,4), "L controls")
+        for section in effects:
+            check(section[-1] in "23" and all(f"{section}q{i}_{mode}" in rows
+                  for i in (0,1) for mode in ("clear","load")), "slice variants")
     else:
         check(len(values) == 3, "tap inventory")
     actual = {}

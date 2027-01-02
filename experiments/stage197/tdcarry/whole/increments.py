@@ -51,10 +51,13 @@ def main():
         mount(shared, carry/"modes-verify-1/report.json", "verified.json")
     combined = ""
     if args.combined:
+        require(args.combined.count("=") == 1, "expected RUN=GROUP,...")
         run_id, _, combined = args.combined.partition("=")
         requested = set(combined.split(","))
-        optional = {"taps","enables","leaves","fx","unused","ingress","boundary","arcs","pad_reset"}
+        optional = {"taps","enables","leaves","fx","unused","ingress","boundary","arcs","pad_reset","l_enable"}
         require(run_id.isdecimal() and requested <= (sources.keys() - {"original"}) | optional, "groups")
+        for key,required in (("pad_reset","arcs"), ("l_enable","enables"), ("boundary","unused")):
+            require(key not in requested or required in requested, f"{key} requires {required}")
         if "arcs" in requested:
             mount(shared, carry/"connected-13/data/device.toml", "prior-edges.toml")
             for case in CASES:
@@ -71,6 +74,7 @@ def main():
                               ("fx","edge-fx-3/private/exits.json"),
                               ("arcs","modes-arc-fields-1/data/switches.json"),
                               ("pad_reset","modes-reset-2/data/switches.json"),
+                              ("l_enable","modes-enable-fields-2/data/sites.json"),
                               ("ingress","modes-ingress-analysis-2/data/extra.json"),
                               ("unused","transport-policies-2/fields.json")):
             if label in requested:
