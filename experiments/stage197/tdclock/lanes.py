@@ -24,7 +24,7 @@ def main():
     collect = sub.add_parser("collect")
     for field in ("out","td-root","license-dir"):
         collect.add_argument("--"+field,type=Path,required=True)
-    collect.add_argument("--group", choices=("initial","more"),required=True)
+    collect.add_argument("--group", choices=("initial","more","fixed"),required=True)
     for key in ("prepare","check"):
         task = sub.add_parser(key)
         task.add_argument("--out",type=Path,required=True)
@@ -41,9 +41,10 @@ def main():
     args.out.mkdir()
     if args.action == "collect":
         from .__main__ import build
-        for tile,z,mask in positions(args.group):
+        for tile,z,mask in positions("initial" if args.group == "fixed" else args.group):
             site = tile+"z"+str(z)
-            if build(args, args.out/site/str(mask), source(z,mask), fixture(site),z>=2):
+            extra = "set_inst_assignment {spine} {location = x15y1z0;}\n" if args.group == "fixed" else ""
+            if build(args, args.out/site/str(mask), source(z,mask), fixture(site)+extra,z>=2):
                 return 1
         return 0
     import json
