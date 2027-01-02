@@ -36,3 +36,12 @@
 - [独立测试台](../experiments/stage181/masked_bank_tb.v)每次检查 4,125 个样本、13 次有效写、30 个实际写入位。每个复位沿核对写屏蔽，每个沿后都查所选存储字和两级输出。
 - [故障记录](../experiments/stage197/quality/evidence/53220348850/faults.json)：调换掩码 0、1，B 和 P2 都在第 2,050 号样本首笔单比特写被拒绝。破坏 CRC 后解包失败，恢复原件后回放通过。首字从 `017` 改为 `016`，新预期通过，旧预期在第 0 号样本就检出存储内容不同；撤回后镜像逐字节相同。
 - [首轮原件](../experiments/stage197/quality/evidence/53220348850/ram.tar.xz)保留主机恢复的 Verilog、解包记录、镜像和生产报告。查看种子 1 的首个未计时输出，可读取 `ram-197/P2-1/report.json` 中 `timing_analysis.routes[44].missing`。
+
+## 从源头制包后复测
+
+[Actions 53221792082](https://github.com/DreamZora/xumi/actions/runs/53221792082/job/164813950994) 使用 [Xumi 6d59e2eb](../experiments/stage197/quality/evidence/53221792082/revision)，在没有工程输入的[制包器](../experiments/stage187/gm/pack.py)中同时升级 `…-tree-2` 和 `…-tree-sampled-2`。原包 B 仍按 schema 1 交付。用新包时不需修改 Xumi 源码、约束或 RAM 初值。可直接运行[技能示例](../.agents/skills/xumi/references/logic-gm.md#同一包还要放掩码-ram)。
+
+- [本轮九份存储交付](../experiments/stage197/quality/evidence/53221792082/summary.json)直接使用三份器件数据。两种树形包的 32 处存储站点配置、引脚、资源及 33 处建立、10 处时钟至输出弧均与 B 对应。上表三个种子的槽数、开关数、镜像字节数及最长同域路径均复现，时序缺项也复现。
+- 另交付种子 1 的纯树形包，恢复 11 处独立 FF、11 个 LUT、13 棵树及 40 个桥槽，共 75 个槽，1,390 条开关，47,064 字节。同域最长 11.784 ns，仍有 49 条输入缺延迟和 20 条输出无约束。种子 1 的 77 → 75 → 65 对比，表明这例的主要节省来自表内采样；纯树形包的其他种子没有参加这个存储试验。
+- [仅改回存储签名的错稿](../experiments/stage197/quality/evidence/53221792082/missing-polarity.json)重现原报错。[掩码、初值、校验和撤回](../experiments/stage197/quality/evidence/53221792082/faults.json)均按原判据检出并恢复。已有[计数器](../experiments/stage197/quality/evidence/53221792082/counter-197.json)和[树形逻辑](../experiments/stage197/quality/evidence/53221792082/tree-187.json)对照分别维持 29 → 17 → 14、5 → 3 槽。
+- 复查[全部存储交付](../experiments/stage197/quality/evidence/53221792082/ram.tar.xz)和[逻辑交付](../experiments/stage197/quality/evidence/53221792082/logic.tar.xz)时，按[器件来源](../experiments/stage197/quality/evidence/53221792082/SOURCES)、[参考模型](../experiments/stage197/quality/evidence/53221792082/model-source)与[工具版本](../experiments/stage197/quality/evidence/53221792082/packages.tsv)区分环境。本轮无板卡，只对本工程和固定种子的资源与行为负责，不换算厂商速度。
