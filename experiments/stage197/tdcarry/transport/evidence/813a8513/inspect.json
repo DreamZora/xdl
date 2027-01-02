@@ -1,0 +1,58 @@
+{
+  "base": {
+    "key": 3,
+    "packets": 1273,
+    "bytes": 629447
+  },
+  "zero": {
+    "key": 0,
+    "packets": 1273,
+    "bytes": 629447
+  },
+  "clock": {
+    "key": 0,
+    "packets": 1273,
+    "bytes": 629447
+  },
+  "both": {
+    "key": 0,
+    "packets": 1273,
+    "bytes": 629447
+  },
+  "one": {
+    "key": 1,
+    "packets": 1273,
+    "bytes": 629447
+  },
+  "single": {
+    "key": 1,
+    "packets": 1273,
+    "bytes": 629447
+  },
+  "restore": {
+    "key": 3,
+    "packets": 1273,
+    "bytes": 629447
+  },
+  "alternate": {
+    "key": 3,
+    "packets": 1273,
+    "bytes": 629447
+  },
+  "fault-00": "E_DEVICE_INSPECT",
+  "fault-01": "E_DEVICE_INSPECT",
+  "fault-02": "E_DEVICE_INSPECT",
+  "fault-03": "E_DEVICE_INSPECT",
+  "fault-04": "E_DEVICE_INSPECT",
+  "fault-05": "E_DEVICE_INSPECT",
+  "fault-06": "E_DEVICE_INSPECT",
+  "fault-07": "E_DEVICE_INSPECT",
+  "fault-08": "E_DEVICE_INSPECT",
+  "fault-09": "E_DEVICE_INSPECT",
+  "fault-10": "E_DEVICE_INSPECT",
+  "again": {
+    "key": 3,
+    "packets": 1273,
+    "bytes": 629447
+  }
+}
