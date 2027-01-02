@@ -1,0 +1,76 @@
+"""Recreate the frozen YADAN controls with a post-bitgen placement report."""
+import argparse
+import json
+import os
+from pathlib import Path
+from time import monotonic_ns
+
+from ...evidence_output import save_report
+from ..td.__main__ import HERE, STRATEGIES, execute
+from ..td.reports import phases, inspect, require
+
+PILOT = ("yadan_blink/default-1", "yadan_monitor/default-1")
+OTHERS = tuple(f"{design}/default-{seed}" for design in ("hand_blink", "yadan_blink", "yadan_monitor")
+               for seed in (1, 7, 41) if design == "hand_blink" or seed != 1) + tuple(
+                   f"yadan_monitor/{mode}-1" for mode in ("area", "runtime", "timing"))
+
+
+def collect(args, name):
+    reference = args.history/name
+    source = reference/"inputs"
+    design, strategy = name.split("/")
+    strategy, seed = strategy.split("-")
+    syn, phy = STRATEGIES[strategy]
+    case = dict(design=design, top="yadan_monitor" if design == "yadan_monitor" else "yadan_blink",
+                device="EG4S20NG88", grade="NA", seed=int(seed), syn=syn, phy=phy, strategy=strategy)
+    record = json.loads((reference/"sample.json").read_bytes())
+    require(record["status"] == "collected" and case.items() <= record["case"].items(), "archive identity")
+    if design != "hand_blink":
+        require(record["case"]["xumi_revision"] ==
+                "4bfa49e7faaea1857c523a912c7eda316569f1c60b09ae7fb6b8f4a50299ca6e", "exporter")
+    pins = {p["name"]: (p["direction"], p["pin"], p["standard"]) for p in record["io"]}
+    flow = (HERE/"flow.tcl").read_text()
+    require((source/"flow.tcl").read_text() == flow, "different archived flow")
+    root = args.out/name
+    work = root/"td"
+    work.mkdir(parents=True)
+    save_report(root/"flow.tcl", flow + "\nwrite_pnl design.pnl -cro -v\n")
+    mounts = ["--bind", work, "/work", "--chdir", "/work",
+              "--ro-bind", "/usr/bin", "/usr/bin", "--ro-bind", "/usr/lib", "/usr/lib",
+              "--ro-bind", "/usr/lib64", "/usr/lib64", "--symlink", "usr/bin", "/bin",
+              "--symlink", "usr/lib", "/lib", "--symlink", "usr/lib64", "/lib64",
+              "--ro-bind", args.td_root, "/opt/td", "--ro-bind", args.license_dir, "/opt/td/license",
+              "--ro-bind", root/"flow.tcl", "/work/flow.tcl"]
+    for ext in ("v", "sdc", "adc"):
+        mounts.extend(["--ro-bind", source/("top."+ext), "/work/top."+ext])
+    for key in ("grade", "seed", "syn", "phy", "top"):
+        mounts.extend(["--setenv", "MODEL" if key == "top" else key.upper(), str(case[key])])
+    sample = dict(case=case, steps=[])
+    code = execute(root, sample, "td", mounts, ["/opt/td/bin/td.sh", "-b", "flow.tcl"],
+                   monotonic_ns() + 180_000_000_000)
+    print(name, "TD exit", code, flush=True)
+    require(code == 0, "TD rerun")
+    phases(work, sample)
+    inspect(work, sample, pins, (root/"td.log").read_text(errors="replace"))
+    require((work/"design.pnl").stat().st_size > 0, "PNL")
+    for key in ("build", "gate_sync_cells", "resources", "io", "route_input", "sta"):
+        require(sample[key] == record[key], "changed "+key)
+    save_report(root/"sample.json", json.dumps(sample, indent=2)+"\n")
+
+
+def main():
+    cli = argparse.ArgumentParser(description=__doc__)
+    for name in ("td-root", "license-dir", "history", "out"):
+        cli.add_argument("--"+name, type=Path, required=True)
+    cli.add_argument("--group", required=True, choices=("pilot", "others"))
+    args = cli.parse_args()
+    if any(args.out.resolve().is_relative_to(p.resolve()) for p in (args.td_root, args.license_dir, args.history)):
+        cli.error("keep outputs apart from TD and historical records")
+    os.umask(0o077)
+    args.out.mkdir()
+    for name in PILOT if args.group == "pilot" else OTHERS:
+        collect(args, name)
+
+
+if __name__ == "__main__":
+    main()
