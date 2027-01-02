@@ -55,6 +55,8 @@ def coverage(args, reader, src, out):
     inputs = mount(args, reader, src, out, groups, folders)
     reader.extend(["--ro-bind", candidate.resolve()/"model", "/profiles"])
     if args.gaps:
+        if args.taps:
+            return clock_taps(args, reader, src, out, folders, inputs)
         for folder, cases in folders:
             for design in cases:
                 inputs.extend(["--ro-bind", (folder/design/"sample.json").resolve(), "/stats/"+design])
@@ -85,3 +87,37 @@ def coverage(args, reader, src, out):
     save_report(out/"report.json", result.stdout)
     inspect(args.kit, out, [(folder, case) for folder, group in folders for case in group],
             json.loads(result.stdout)["total"])
+
+
+def clock_taps(args, reader, src, out, folders, inputs):
+    from ..tdclock.lanes import pairs
+    primary, rest = args.taps
+    for name, module in dict(trees="tdroutes/trees", mesh="tdclock/mesh_check",
+                             taps="tdclock/taps").items():
+        reader.extend(["--ro-bind", src/(module+".py"), "/"+name+".py"])
+    for key, (tile, pair) in pairs().items():
+        if pair == "12":
+            root = primary if key == "pair" else rest
+            for mask in range(4):
+                path = (root/f"{key}-{mask}"/"td").resolve(strict=True)
+                for name in ("check.pnl", "design.bit"):
+                    reader.extend(["--ro-bind", path/name, f"/samples/{tile}/{mask}/{name}"])
+    for folder in sorted(args.trees.glob("*/*/td")):
+        name = str(folder.parent.relative_to(args.trees))
+        reader.extend(["--ro-bind", (folder/"design.pnl").resolve(), "/buffers/"+name])
+        inputs.extend(["--ro-bind", (folder/"design.bit").resolve(), "/controls-bit/"+name])
+    predicted, inspected = out/"predicted", out/"inspected"
+    predicted.mkdir()
+    inspected.mkdir()
+    cmd = ["/usr/bin/python3", "-SB", "/taps.py"]
+    planning = run([*reader, "--bind", predicted, "/predict", *cmd], out/"predict.log")
+    if planning.stdout:
+        save_report(out/"plan.json", planning.stdout)
+    require(planning.returncode == 0, "tap prediction failed")
+    verify = run([*reader, *inputs, "--ro-bind", predicted, "/predict",
+                  "--bind", inspected, "/inspect", *cmd], out/"audit.log")
+    if verify.stdout:
+        save_report(out/"report.json", verify.stdout)
+    require(verify.returncode == 0, "tap comparison failed")
+    inspect(args.kit, out, [(folder, name) for folder, group in folders for name in group],
+            json.loads(verify.stdout)["boards"])

@@ -32,7 +32,7 @@ def switch(name, source, dest, values):
     return f'{{name="{name}",from="{source}",to="{dest}",writes=[{writes}]}}'
 
 
-def prepare(tile):
+def responses(tile):
     samples = [load(tile, "12", mask)[0] for mask in range(4)]
     toggles = [changes(sample, samples[0]) for sample in samples[1:]]
     groups = defaultdict(list)
@@ -40,6 +40,11 @@ def prepare(tile):
         code = sum(1 << i for i, changed in enumerate(toggles) if addr in changed)
         groups[code].append((addr, at(samples[0], addr)))
     check({k: len(v) for k, v in groups.items()} == {5: 4, 6: 4, 4: 6, 7: 6}, "tap response")
+    return groups
+
+
+def prepare(tile):
+    groups = responses(tile)
     # Group 4 changes only once both taps leave 0. Group 7 changes at
     # the first user of 3. Idle levels are not device-wide reset values.
     ones = [p for p, level in groups[4] if not level] + [p for p, level in groups[7] if level]

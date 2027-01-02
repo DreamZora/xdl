@@ -35,6 +35,7 @@ def main():
     cli.add_argument("--review", type=Path, nargs=2, metavar=("ORIGINAL", "HELD"))
     cli.add_argument("--gaps", action="store_true")
     cli.add_argument("--trees", type=Path, help="fixed clock comparison directory")
+    cli.add_argument("--taps", nargs=2, type=Path, metavar=("PRIMARY", "REST"))
     cli.add_argument("--columns", type=Path, help="prior physical field model")
     cli.add_argument("--alignment", type=Path, nargs=2, metavar=("FIT","NEW"))
     args = cli.parse_args()
@@ -79,6 +80,8 @@ def main():
         cli.error("gaps requires the 156 original placement controls")
     if args.trees and not (args.gaps and not args.columns):
         cli.error("trees requires the original gaps comparison")
+    if args.taps and not args.trees:
+        cli.error("taps requires the 156 original layouts and 40 buffered controls")
     if args.columns and not (args.coverage and (args.learn or (args.review and args.alignment))):
         cli.error("columns requires calibration or the full coverage group with alignment")
     if args.alignment and not (args.columns and args.review):
