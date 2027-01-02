@@ -1,0 +1,1668 @@
+{
+  "device_revision": "peppercorn-1.15-worst_spd-composite-1",
+  "entry": "xumi::fabric::timing::analyze_bound",
+  "package": "fbga324",
+  "part": "ccgm1a1",
+  "revision": "7113d354bc663a86008763b8b1fbbead100fb85c8a9c8362d09dca1b04a6220e",
+  "runs": [
+    {
+      "case": "pulse_count",
+      "corners": {
+        "best_spd": {
+          "all_missing_checks": {
+            "hold": 12,
+            "pulse_high": 4,
+            "pulse_low": 4,
+            "setup": 12
+          },
+          "clock_checks": 8,
+          "internal": [
+            {
+              "check": "setup",
+              "missing": false,
+              "pin": "D",
+              "to": 7,
+              "worst_ps": 94018
+            },
+            {
+              "check": "setup",
+              "missing": false,
+              "pin": "D",
+              "to": 8,
+              "worst_ps": 91116
+            },
+            {
+              "check": "setup",
+              "missing": false,
+              "pin": "D",
+              "to": 9,
+              "worst_ps": 89266
+            },
+            {
+              "check": "setup",
+              "missing": false,
+              "pin": "D",
+              "to": 10,
+              "worst_ps": 85273
+            },
+            {
+              "check": "hold",
+              "missing": false,
+              "pin": "D",
+              "to": 7,
+              "worst_ps": 4106
+            },
+            {
+              "check": "hold",
+              "missing": false,
+              "pin": "D",
+              "to": 8,
+              "worst_ps": 5264
+            },
+            {
+              "check": "hold",
+              "missing": false,
+              "pin": "D",
+              "to": 9,
+              "worst_ps": 4875
+            },
+            {
+              "check": "hold",
+              "missing": false,
+              "pin": "D",
+              "to": 10,
+              "worst_ps": 4880
+            }
+          ],
+          "summary": {
+            "hold": {
+              "known": 4,
+              "missing": 0,
+              "negative": 0,
+              "worst_known_ps": 4106
+            },
+            "setup": {
+              "known": 4,
+              "missing": 0,
+              "negative": 0,
+              "worst_known_ps": 85273
+            }
+          },
+          "total_checks": 40
+        },
+        "worst_spd": {
+          "all_missing_checks": {
+            "hold": 12,
+            "pulse_high": 4,
+            "pulse_low": 4,
+            "setup": 12
+          },
+          "clock_checks": 8,
+          "internal": [
+            {
+              "check": "setup",
+              "missing": false,
+              "pin": "D",
+              "to": 7,
+              "worst_ps": 88778
+            },
+            {
+              "check": "setup",
+              "missing": false,
+              "pin": "D",
+              "to": 8,
+              "worst_ps": 84051
+            },
+            {
+              "check": "setup",
+              "missing": false,
+              "pin": "D",
+              "to": 9,
+              "worst_ps": 81226
+            },
+            {
+              "check": "setup",
+              "missing": false,
+              "pin": "D",
+              "to": 10,
+              "worst_ps": 75692
+            },
+            {
+              "check": "hold",
+              "missing": false,
+              "pin": "D",
+              "to": 7,
+              "worst_ps": 7366
+            },
+            {
+              "check": "hold",
+              "missing": false,
+              "pin": "D",
+              "to": 8,
+              "worst_ps": 8973
+            },
+            {
+              "check": "hold",
+              "missing": false,
+              "pin": "D",
+              "to": 9,
+              "worst_ps": 8634
+            },
+            {
+              "check": "hold",
+              "missing": false,
+              "pin": "D",
+              "to": 10,
+              "worst_ps": 8404
+            }
+          ],
+          "summary": {
+            "hold": {
+              "known": 4,
+              "missing": 0,
+              "negative": 0,
+              "worst_known_ps": 7366
+            },
+            "setup": {
+              "known": 4,
+              "missing": 0,
+              "negative": 0,
+              "worst_known_ps": 75692
+            }
+          },
+          "total_checks": 40
+        }
+      },
+      "hold_fault": {
+        "detected": true,
+        "pin": "D",
+        "restored": true,
+        "site": "X104Y91/CPE_FF_L"
+      },
+      "image_sha256": "dbf09d3bfe16154dc67d3bba73714865eb96eda9b51263f96c717b78a8d4011d",
+      "layout_sha256": "8bfc6b8db9b0a4d11584bdcaae54a1afee12b7a14d1469411d6ce803757d049b",
+      "seed": 1
+    },
+    {
+      "case": "pulse_count",
+      "corners": {
+        "best_spd": {
+          "all_missing_checks": {
+            "hold": 12,
+            "pulse_high": 4,
+            "pulse_low": 4,
+            "setup": 12
+          },
+          "clock_checks": 8,
+          "internal": [
+            {
+              "check": "setup",
+              "missing": false,
+              "pin": "D",
+              "to": 7,
+              "worst_ps": 92130
+            },
+            {
+              "check": "setup",
+              "missing": false,
+              "pin": "D",
+              "to": 8,
+              "worst_ps": 91737
+            },
+            {
+              "check": "setup",
+              "missing": false,
+              "pin": "D",
+              "to": 9,
+              "worst_ps": 90499
+            },
+            {
+              "check": "setup",
+              "missing": false,
+              "pin": "D",
+              "to": 10,
+              "worst_ps": 88338
+            },
+            {
+              "check": "hold",
+              "missing": false,
+              "pin": "D",
+              "to": 7,
+              "worst_ps": 4779
+            },
+            {
+              "check": "hold",
+              "missing": false,
+              "pin": "D",
+              "to": 8,
+              "worst_ps": 4567
+            },
+            {
+              "check": "hold",
+              "missing": false,
+              "pin": "D",
+              "to": 9,
+              "worst_ps": 4874
+            },
+            {
+              "check": "hold",
+              "missing": false,
+              "pin": "D",
+              "to": 10,
+              "worst_ps": 5257
+            }
+          ],
+          "summary": {
+            "hold": {
+              "known": 4,
+              "missing": 0,
+              "negative": 0,
+              "worst_known_ps": 4567
+            },
+            "setup": {
+              "known": 4,
+              "missing": 0,
+              "negative": 0,
+              "worst_known_ps": 88338
+            }
+          },
+          "total_checks": 40
+        },
+        "worst_spd": {
+          "all_missing_checks": {
+            "hold": 12,
+            "pulse_high": 4,
+            "pulse_low": 4,
+            "setup": 12
+          },
+          "clock_checks": 8,
+          "internal": [
+            {
+              "check": "setup",
+              "missing": false,
+              "pin": "D",
+              "to": 7,
+              "worst_ps": 86308
+            },
+            {
+              "check": "setup",
+              "missing": false,
+              "pin": "D",
+              "to": 8,
+              "worst_ps": 85248
+            },
+            {
+              "check": "setup",
+              "missing": false,
+              "pin": "D",
+              "to": 9,
+              "worst_ps": 82450
+            },
+            {
+              "check": "setup",
+              "missing": false,
+              "pin": "D",
+              "to": 10,
+              "worst_ps": 79718
+            },
+            {
+              "check": "hold",
+              "missing": false,
+              "pin": "D",
+              "to": 7,
+              "worst_ps": 8220
+            },
+            {
+              "check": "hold",
+              "missing": false,
+              "pin": "D",
+              "to": 8,
+              "worst_ps": 8035
+            },
+            {
+              "check": "hold",
+              "missing": false,
+              "pin": "D",
+              "to": 9,
+              "worst_ps": 8602
+            },
+            {
+              "check": "hold",
+              "missing": false,
+              "pin": "D",
+              "to": 10,
+              "worst_ps": 9029
+            }
+          ],
+          "summary": {
+            "hold": {
+              "known": 4,
+              "missing": 0,
+              "negative": 0,
+              "worst_known_ps": 8035
+            },
+            "setup": {
+              "known": 4,
+              "missing": 0,
+              "negative": 0,
+              "worst_known_ps": 79718
+            }
+          },
+          "total_checks": 40
+        }
+      },
+      "hold_fault": {
+        "detected": true,
+        "pin": "D",
+        "restored": true,
+        "site": "X102Y91/CPE_FF_L"
+      },
+      "image_sha256": "fc8051045e8204c7de573ccf26ca78c7ba603011c805b78ecc2cb0a7a6d488b2",
+      "layout_sha256": "338addaabc27928736663ed5122458607581b15a2021a07178066888e75f80f4",
+      "seed": 7
+    },
+    {
+      "case": "pulse_count",
+      "corners": {
+        "best_spd": {
+          "all_missing_checks": {
+            "hold": 12,
+            "pulse_high": 4,
+            "pulse_low": 4,
+            "setup": 12
+          },
+          "clock_checks": 8,
+          "internal": [
+            {
+              "check": "setup",
+              "missing": false,
+              "pin": "D",
+              "to": 7,
+              "worst_ps": 93033
+            },
+            {
+              "check": "setup",
+              "missing": false,
+              "pin": "D",
+              "to": 8,
+              "worst_ps": 91353
+            },
+            {
+              "check": "setup",
+              "missing": false,
+              "pin": "D",
+              "to": 9,
+              "worst_ps": 90517
+            },
+            {
+              "check": "setup",
+              "missing": false,
+              "pin": "D",
+              "to": 10,
+              "worst_ps": 89592
+            },
+            {
+              "check": "hold",
+              "missing": false,
+              "pin": "D",
+              "to": 7,
+              "worst_ps": 4743
+            },
+            {
+              "check": "hold",
+              "missing": false,
+              "pin": "D",
+              "to": 8,
+              "worst_ps": 4839
+            },
+            {
+              "check": "hold",
+              "missing": false,
+              "pin": "D",
+              "to": 9,
+              "worst_ps": 5285
+            },
+            {
+              "check": "hold",
+              "missing": false,
+              "pin": "D",
+              "to": 10,
+              "worst_ps": 4279
+            }
+          ],
+          "summary": {
+            "hold": {
+              "known": 4,
+              "missing": 0,
+              "negative": 0,
+              "worst_known_ps": 4279
+            },
+            "setup": {
+              "known": 4,
+              "missing": 0,
+              "negative": 0,
+              "worst_known_ps": 89592
+            }
+          },
+          "total_checks": 40
+        },
+        "worst_spd": {
+          "all_missing_checks": {
+            "hold": 12,
+            "pulse_high": 4,
+            "pulse_low": 4,
+            "setup": 12
+          },
+          "clock_checks": 8,
+          "internal": [
+            {
+              "check": "setup",
+              "missing": false,
+              "pin": "D",
+              "to": 7,
+              "worst_ps": 87264
+            },
+            {
+              "check": "setup",
+              "missing": false,
+              "pin": "D",
+              "to": 8,
+              "worst_ps": 84711
+            },
+            {
+              "check": "setup",
+              "missing": false,
+              "pin": "D",
+              "to": 9,
+              "worst_ps": 82939
+            },
+            {
+              "check": "setup",
+              "missing": false,
+              "pin": "D",
+              "to": 10,
+              "worst_ps": 80967
+            },
+            {
+              "check": "hold",
+              "missing": false,
+              "pin": "D",
+              "to": 7,
+              "worst_ps": 8219
+            },
+            {
+              "check": "hold",
+              "missing": false,
+              "pin": "D",
+              "to": 8,
+              "worst_ps": 8394
+            },
+            {
+              "check": "hold",
+              "missing": false,
+              "pin": "D",
+              "to": 9,
+              "worst_ps": 9267
+            },
+            {
+              "check": "hold",
+              "missing": false,
+              "pin": "D",
+              "to": 10,
+              "worst_ps": 7617
+            }
+          ],
+          "summary": {
+            "hold": {
+              "known": 4,
+              "missing": 0,
+              "negative": 0,
+              "worst_known_ps": 7617
+            },
+            "setup": {
+              "known": 4,
+              "missing": 0,
+              "negative": 0,
+              "worst_known_ps": 80967
+            }
+          },
+          "total_checks": 40
+        }
+      },
+      "hold_fault": {
+        "detected": true,
+        "pin": "D",
+        "restored": true,
+        "site": "X103Y90/CPE_FF_L"
+      },
+      "image_sha256": "2b121d143e4f50c1bb98274013b7aa85befd395999772ca788a6cdf771b353ef",
+      "layout_sha256": "81351ee14ad0c388fdbd74234621d52de885065c847913e7dd74b079a7ea089a",
+      "seed": 41
+    },
+    {
+      "case": "masked_bank",
+      "corners": {
+        "best_spd": {
+          "all_missing_checks": {
+            "hold": 89,
+            "pulse_high": 12,
+            "pulse_low": 12,
+            "setup": 89
+          },
+          "clock_checks": 24,
+          "internal": [
+            {
+              "check": "setup",
+              "missing": false,
+              "pin": "D",
+              "to": 35,
+              "worst_ps": 93444
+            },
+            {
+              "check": "setup",
+              "missing": true,
+              "pin": "D",
+              "to": 57,
+              "worst_ps": 93794
+            },
+            {
+              "check": "setup",
+              "missing": true,
+              "pin": "D",
+              "to": 58,
+              "worst_ps": 94162
+            },
+            {
+              "check": "setup",
+              "missing": true,
+              "pin": "D",
+              "to": 59,
+              "worst_ps": 94390
+            },
+            {
+              "check": "setup",
+              "missing": true,
+              "pin": "D",
+              "to": 60,
+              "worst_ps": 93699
+            },
+            {
+              "check": "setup",
+              "missing": true,
+              "pin": "D",
+              "to": 61,
+              "worst_ps": 94067
+            },
+            {
+              "check": "setup",
+              "missing": true,
+              "pin": "D",
+              "to": 62,
+              "worst_ps": 93346
+            },
+            {
+              "check": "setup",
+              "missing": true,
+              "pin": "D",
+              "to": 63,
+              "worst_ps": 93155
+            },
+            {
+              "check": "setup",
+              "missing": true,
+              "pin": "D",
+              "to": 64,
+              "worst_ps": 93044
+            },
+            {
+              "check": "setup",
+              "missing": true,
+              "pin": "D",
+              "to": 65,
+              "worst_ps": 93703
+            },
+            {
+              "check": "setup",
+              "missing": true,
+              "pin": "D",
+              "to": 66,
+              "worst_ps": 93610
+            },
+            {
+              "check": "hold",
+              "missing": false,
+              "pin": "D",
+              "to": 35,
+              "worst_ps": 4568
+            },
+            {
+              "check": "hold",
+              "missing": true,
+              "pin": "D",
+              "to": 57,
+              "worst_ps": 4522
+            },
+            {
+              "check": "hold",
+              "missing": true,
+              "pin": "D",
+              "to": 58,
+              "worst_ps": 4165
+            },
+            {
+              "check": "hold",
+              "missing": true,
+              "pin": "D",
+              "to": 59,
+              "worst_ps": 3975
+            },
+            {
+              "check": "hold",
+              "missing": true,
+              "pin": "D",
+              "to": 60,
+              "worst_ps": 4528
+            },
+            {
+              "check": "hold",
+              "missing": true,
+              "pin": "D",
+              "to": 61,
+              "worst_ps": 4244
+            },
+            {
+              "check": "hold",
+              "missing": true,
+              "pin": "D",
+              "to": 62,
+              "worst_ps": 4962
+            },
+            {
+              "check": "hold",
+              "missing": true,
+              "pin": "D",
+              "to": 63,
+              "worst_ps": 4882
+            },
+            {
+              "check": "hold",
+              "missing": true,
+              "pin": "D",
+              "to": 64,
+              "worst_ps": 5046
+            },
+            {
+              "check": "hold",
+              "missing": true,
+              "pin": "D",
+              "to": 65,
+              "worst_ps": 4479
+            },
+            {
+              "check": "hold",
+              "missing": true,
+              "pin": "D",
+              "to": 66,
+              "worst_ps": 4586
+            }
+          ],
+          "summary": {
+            "hold": {
+              "known": 11,
+              "missing": 10,
+              "negative": 0,
+              "worst_known_ps": 3975
+            },
+            "setup": {
+              "known": 11,
+              "missing": 10,
+              "negative": 0,
+              "worst_known_ps": 93044
+            }
+          },
+          "total_checks": 224
+        },
+        "worst_spd": {
+          "all_missing_checks": {
+            "hold": 89,
+            "pulse_high": 12,
+            "pulse_low": 12,
+            "setup": 89
+          },
+          "clock_checks": 24,
+          "internal": [
+            {
+              "check": "setup",
+              "missing": false,
+              "pin": "D",
+              "to": 35,
+              "worst_ps": 88524
+            },
+            {
+              "check": "setup",
+              "missing": true,
+              "pin": "D",
+              "to": 57,
+              "worst_ps": 88212
+            },
+            {
+              "check": "setup",
+              "missing": true,
+              "pin": "D",
+              "to": 58,
+              "worst_ps": 88731
+            },
+            {
+              "check": "setup",
+              "missing": true,
+              "pin": "D",
+              "to": 59,
+              "worst_ps": 89262
+            },
+            {
+              "check": "setup",
+              "missing": true,
+              "pin": "D",
+              "to": 60,
+              "worst_ps": 88350
+            },
+            {
+              "check": "setup",
+              "missing": true,
+              "pin": "D",
+              "to": 61,
+              "worst_ps": 88957
+            },
+            {
+              "check": "setup",
+              "missing": true,
+              "pin": "D",
+              "to": 62,
+              "worst_ps": 87401
+            },
+            {
+              "check": "setup",
+              "missing": true,
+              "pin": "D",
+              "to": 63,
+              "worst_ps": 87140
+            },
+            {
+              "check": "setup",
+              "missing": true,
+              "pin": "D",
+              "to": 64,
+              "worst_ps": 86924
+            },
+            {
+              "check": "setup",
+              "missing": true,
+              "pin": "D",
+              "to": 65,
+              "worst_ps": 88211
+            },
+            {
+              "check": "setup",
+              "missing": true,
+              "pin": "D",
+              "to": 66,
+              "worst_ps": 87916
+            },
+            {
+              "check": "hold",
+              "missing": false,
+              "pin": "D",
+              "to": 35,
+              "worst_ps": 7749
+            },
+            {
+              "check": "hold",
+              "missing": true,
+              "pin": "D",
+              "to": 57,
+              "worst_ps": 8233
+            },
+            {
+              "check": "hold",
+              "missing": true,
+              "pin": "D",
+              "to": 58,
+              "worst_ps": 7605
+            },
+            {
+              "check": "hold",
+              "missing": true,
+              "pin": "D",
+              "to": 59,
+              "worst_ps": 6979
+            },
+            {
+              "check": "hold",
+              "missing": true,
+              "pin": "D",
+              "to": 60,
+              "worst_ps": 7884
+            },
+            {
+              "check": "hold",
+              "missing": true,
+              "pin": "D",
+              "to": 61,
+              "worst_ps": 7531
+            },
+            {
+              "check": "hold",
+              "missing": true,
+              "pin": "D",
+              "to": 62,
+              "worst_ps": 8815
+            },
+            {
+              "check": "hold",
+              "missing": true,
+              "pin": "D",
+              "to": 63,
+              "worst_ps": 8590
+            },
+            {
+              "check": "hold",
+              "missing": true,
+              "pin": "D",
+              "to": 64,
+              "worst_ps": 8865
+            },
+            {
+              "check": "hold",
+              "missing": true,
+              "pin": "D",
+              "to": 65,
+              "worst_ps": 7832
+            },
+            {
+              "check": "hold",
+              "missing": true,
+              "pin": "D",
+              "to": 66,
+              "worst_ps": 8066
+            }
+          ],
+          "summary": {
+            "hold": {
+              "known": 11,
+              "missing": 10,
+              "negative": 0,
+              "worst_known_ps": 6979
+            },
+            "setup": {
+              "known": 11,
+              "missing": 10,
+              "negative": 0,
+              "worst_known_ps": 86924
+            }
+          },
+          "total_checks": 224
+        }
+      },
+      "hold_fault": {
+        "detected": true,
+        "pin": "D",
+        "restored": true,
+        "site": "X84Y57/CPE_FF_L"
+      },
+      "image_sha256": "679d42dc15944e89ea8711a0c5644ea5c2c4bf418b9656dcc4449154e897d9cf",
+      "layout_sha256": "af9379159f6ba69fbe8abc492e8255d80a9c7fd6058fbf0422f0ebb51f37f3d6",
+      "seed": 1
+    },
+    {
+      "case": "masked_bank",
+      "corners": {
+        "best_spd": {
+          "all_missing_checks": {
+            "hold": 89,
+            "pulse_high": 12,
+            "pulse_low": 12,
+            "setup": 89
+          },
+          "clock_checks": 24,
+          "internal": [
+            {
+              "check": "setup",
+              "missing": false,
+              "pin": "D",
+              "to": 35,
+              "worst_ps": 93931
+            },
+            {
+              "check": "setup",
+              "missing": true,
+              "pin": "D",
+              "to": 57,
+              "worst_ps": 93546
+            },
+            {
+              "check": "setup",
+              "missing": true,
+              "pin": "D",
+              "to": 58,
+              "worst_ps": 93425
+            },
+            {
+              "check": "setup",
+              "missing": true,
+              "pin": "D",
+              "to": 59,
+              "worst_ps": 91978
+            },
+            {
+              "check": "setup",
+              "missing": true,
+              "pin": "D",
+              "to": 60,
+              "worst_ps": 93165
+            },
+            {
+              "check": "setup",
+              "missing": true,
+              "pin": "D",
+              "to": 61,
+              "worst_ps": 93268
+            },
+            {
+              "check": "setup",
+              "missing": true,
+              "pin": "D",
+              "to": 62,
+              "worst_ps": 92820
+            },
+            {
+              "check": "setup",
+              "missing": true,
+              "pin": "D",
+              "to": 63,
+              "worst_ps": 93292
+            },
+            {
+              "check": "setup",
+              "missing": true,
+              "pin": "D",
+              "to": 64,
+              "worst_ps": 94486
+            },
+            {
+              "check": "setup",
+              "missing": true,
+              "pin": "D",
+              "to": 65,
+              "worst_ps": 92574
+            },
+            {
+              "check": "setup",
+              "missing": true,
+              "pin": "D",
+              "to": 66,
+              "worst_ps": 91630
+            },
+            {
+              "check": "hold",
+              "missing": false,
+              "pin": "D",
+              "to": 35,
+              "worst_ps": 3998
+            },
+            {
+              "check": "hold",
+              "missing": true,
+              "pin": "D",
+              "to": 57,
+              "worst_ps": 4587
+            },
+            {
+              "check": "hold",
+              "missing": true,
+              "pin": "D",
+              "to": 58,
+              "worst_ps": 4642
+            },
+            {
+              "check": "hold",
+              "missing": true,
+              "pin": "D",
+              "to": 59,
+              "worst_ps": 5877
+            },
+            {
+              "check": "hold",
+              "missing": true,
+              "pin": "D",
+              "to": 60,
+              "worst_ps": 4828
+            },
+            {
+              "check": "hold",
+              "missing": true,
+              "pin": "D",
+              "to": 61,
+              "worst_ps": 4862
+            },
+            {
+              "check": "hold",
+              "missing": true,
+              "pin": "D",
+              "to": 62,
+              "worst_ps": 5376
+            },
+            {
+              "check": "hold",
+              "missing": true,
+              "pin": "D",
+              "to": 63,
+              "worst_ps": 4919
+            },
+            {
+              "check": "hold",
+              "missing": true,
+              "pin": "D",
+              "to": 64,
+              "worst_ps": 3676
+            },
+            {
+              "check": "hold",
+              "missing": true,
+              "pin": "D",
+              "to": 65,
+              "worst_ps": 5602
+            },
+            {
+              "check": "hold",
+              "missing": true,
+              "pin": "D",
+              "to": 66,
+              "worst_ps": 6002
+            }
+          ],
+          "summary": {
+            "hold": {
+              "known": 11,
+              "missing": 10,
+              "negative": 0,
+              "worst_known_ps": 3676
+            },
+            "setup": {
+              "known": 11,
+              "missing": 10,
+              "negative": 0,
+              "worst_known_ps": 91630
+            }
+          },
+          "total_checks": 224
+        },
+        "worst_spd": {
+          "all_missing_checks": {
+            "hold": 89,
+            "pulse_high": 12,
+            "pulse_low": 12,
+            "setup": 89
+          },
+          "clock_checks": 24,
+          "internal": [
+            {
+              "check": "setup",
+              "missing": false,
+              "pin": "D",
+              "to": 35,
+              "worst_ps": 89319
+            },
+            {
+              "check": "setup",
+              "missing": true,
+              "pin": "D",
+              "to": 57,
+              "worst_ps": 88209
+            },
+            {
+              "check": "setup",
+              "missing": true,
+              "pin": "D",
+              "to": 58,
+              "worst_ps": 87747
+            },
+            {
+              "check": "setup",
+              "missing": true,
+              "pin": "D",
+              "to": 59,
+              "worst_ps": 85274
+            },
+            {
+              "check": "setup",
+              "missing": true,
+              "pin": "D",
+              "to": 60,
+              "worst_ps": 87449
+            },
+            {
+              "check": "setup",
+              "missing": true,
+              "pin": "D",
+              "to": 61,
+              "worst_ps": 87745
+            },
+            {
+              "check": "setup",
+              "missing": true,
+              "pin": "D",
+              "to": 62,
+              "worst_ps": 86654
+            },
+            {
+              "check": "setup",
+              "missing": true,
+              "pin": "D",
+              "to": 63,
+              "worst_ps": 87394
+            },
+            {
+              "check": "setup",
+              "missing": true,
+              "pin": "D",
+              "to": 64,
+              "worst_ps": 89422
+            },
+            {
+              "check": "setup",
+              "missing": true,
+              "pin": "D",
+              "to": 65,
+              "worst_ps": 85924
+            },
+            {
+              "check": "setup",
+              "missing": true,
+              "pin": "D",
+              "to": 66,
+              "worst_ps": 84994
+            },
+            {
+              "check": "hold",
+              "missing": false,
+              "pin": "D",
+              "to": 35,
+              "worst_ps": 6951
+            },
+            {
+              "check": "hold",
+              "missing": true,
+              "pin": "D",
+              "to": 57,
+              "worst_ps": 7944
+            },
+            {
+              "check": "hold",
+              "missing": true,
+              "pin": "D",
+              "to": 58,
+              "worst_ps": 8102
+            },
+            {
+              "check": "hold",
+              "missing": true,
+              "pin": "D",
+              "to": 59,
+              "worst_ps": 10244
+            },
+            {
+              "check": "hold",
+              "missing": true,
+              "pin": "D",
+              "to": 60,
+              "worst_ps": 8396
+            },
+            {
+              "check": "hold",
+              "missing": true,
+              "pin": "D",
+              "to": 61,
+              "worst_ps": 8455
+            },
+            {
+              "check": "hold",
+              "missing": true,
+              "pin": "D",
+              "to": 62,
+              "worst_ps": 9533
+            },
+            {
+              "check": "hold",
+              "missing": true,
+              "pin": "D",
+              "to": 63,
+              "worst_ps": 8893
+            },
+            {
+              "check": "hold",
+              "missing": true,
+              "pin": "D",
+              "to": 64,
+              "worst_ps": 6735
+            },
+            {
+              "check": "hold",
+              "missing": true,
+              "pin": "D",
+              "to": 65,
+              "worst_ps": 9843
+            },
+            {
+              "check": "hold",
+              "missing": true,
+              "pin": "D",
+              "to": 66,
+              "worst_ps": 10573
+            }
+          ],
+          "summary": {
+            "hold": {
+              "known": 11,
+              "missing": 10,
+              "negative": 0,
+              "worst_known_ps": 6735
+            },
+            "setup": {
+              "known": 11,
+              "missing": 10,
+              "negative": 0,
+              "worst_known_ps": 84994
+            }
+          },
+          "total_checks": 224
+        }
+      },
+      "hold_fault": {
+        "detected": true,
+        "pin": "D",
+        "restored": true,
+        "site": "X85Y57/CPE_FF_U"
+      },
+      "image_sha256": "b4a19245263face32d8c3c5e3107a62dc64ac42097cec0f4940814fe1491f0f7",
+      "layout_sha256": "c411a25f4068e4ec410668e49ade9af4da929f25ffbc70617227047986d28677",
+      "seed": 7
+    },
+    {
+      "case": "masked_bank",
+      "corners": {
+        "best_spd": {
+          "all_missing_checks": {
+            "hold": 89,
+            "pulse_high": 12,
+            "pulse_low": 12,
+            "setup": 89
+          },
+          "clock_checks": 24,
+          "internal": [
+            {
+              "check": "setup",
+              "missing": false,
+              "pin": "D",
+              "to": 35,
+              "worst_ps": 94022
+            },
+            {
+              "check": "setup",
+              "missing": true,
+              "pin": "D",
+              "to": 57,
+              "worst_ps": 93559
+            },
+            {
+              "check": "setup",
+              "missing": true,
+              "pin": "D",
+              "to": 58,
+              "worst_ps": 93644
+            },
+            {
+              "check": "setup",
+              "missing": true,
+              "pin": "D",
+              "to": 59,
+              "worst_ps": 92186
+            },
+            {
+              "check": "setup",
+              "missing": true,
+              "pin": "D",
+              "to": 60,
+              "worst_ps": 94268
+            },
+            {
+              "check": "setup",
+              "missing": true,
+              "pin": "D",
+              "to": 61,
+              "worst_ps": 93026
+            },
+            {
+              "check": "setup",
+              "missing": true,
+              "pin": "D",
+              "to": 62,
+              "worst_ps": 91716
+            },
+            {
+              "check": "setup",
+              "missing": true,
+              "pin": "D",
+              "to": 63,
+              "worst_ps": 94231
+            },
+            {
+              "check": "setup",
+              "missing": true,
+              "pin": "D",
+              "to": 64,
+              "worst_ps": 93891
+            },
+            {
+              "check": "setup",
+              "missing": true,
+              "pin": "D",
+              "to": 65,
+              "worst_ps": 93426
+            },
+            {
+              "check": "setup",
+              "missing": true,
+              "pin": "D",
+              "to": 66,
+              "worst_ps": 94033
+            },
+            {
+              "check": "hold",
+              "missing": false,
+              "pin": "D",
+              "to": 35,
+              "worst_ps": 4224
+            },
+            {
+              "check": "hold",
+              "missing": true,
+              "pin": "D",
+              "to": 57,
+              "worst_ps": 4454
+            },
+            {
+              "check": "hold",
+              "missing": true,
+              "pin": "D",
+              "to": 58,
+              "worst_ps": 4687
+            },
+            {
+              "check": "hold",
+              "missing": true,
+              "pin": "D",
+              "to": 59,
+              "worst_ps": 5884
+            },
+            {
+              "check": "hold",
+              "missing": true,
+              "pin": "D",
+              "to": 60,
+              "worst_ps": 3824
+            },
+            {
+              "check": "hold",
+              "missing": true,
+              "pin": "D",
+              "to": 61,
+              "worst_ps": 5110
+            },
+            {
+              "check": "hold",
+              "missing": true,
+              "pin": "D",
+              "to": 62,
+              "worst_ps": 6076
+            },
+            {
+              "check": "hold",
+              "missing": true,
+              "pin": "D",
+              "to": 63,
+              "worst_ps": 3940
+            },
+            {
+              "check": "hold",
+              "missing": true,
+              "pin": "D",
+              "to": 64,
+              "worst_ps": 4569
+            },
+            {
+              "check": "hold",
+              "missing": true,
+              "pin": "D",
+              "to": 65,
+              "worst_ps": 4506
+            },
+            {
+              "check": "hold",
+              "missing": true,
+              "pin": "D",
+              "to": 66,
+              "worst_ps": 4211
+            }
+          ],
+          "summary": {
+            "hold": {
+              "known": 11,
+              "missing": 10,
+              "negative": 0,
+              "worst_known_ps": 3824
+            },
+            "setup": {
+              "known": 11,
+              "missing": 10,
+              "negative": 0,
+              "worst_known_ps": 91716
+            }
+          },
+          "total_checks": 224
+        },
+        "worst_spd": {
+          "all_missing_checks": {
+            "hold": 89,
+            "pulse_high": 12,
+            "pulse_low": 12,
+            "setup": 89
+          },
+          "clock_checks": 24,
+          "internal": [
+            {
+              "check": "setup",
+              "missing": false,
+              "pin": "D",
+              "to": 35,
+              "worst_ps": 89215
+            },
+            {
+              "check": "setup",
+              "missing": true,
+              "pin": "D",
+              "to": 57,
+              "worst_ps": 88454
+            },
+            {
+              "check": "setup",
+              "missing": true,
+              "pin": "D",
+              "to": 58,
+              "worst_ps": 87979
+            },
+            {
+              "check": "setup",
+              "missing": true,
+              "pin": "D",
+              "to": 59,
+              "worst_ps": 85899
+            },
+            {
+              "check": "setup",
+              "missing": true,
+              "pin": "D",
+              "to": 60,
+              "worst_ps": 89497
+            },
+            {
+              "check": "setup",
+              "missing": true,
+              "pin": "D",
+              "to": 61,
+              "worst_ps": 87456
+            },
+            {
+              "check": "setup",
+              "missing": true,
+              "pin": "D",
+              "to": 62,
+              "worst_ps": 85614
+            },
+            {
+              "check": "setup",
+              "missing": true,
+              "pin": "D",
+              "to": 63,
+              "worst_ps": 89345
+            },
+            {
+              "check": "setup",
+              "missing": true,
+              "pin": "D",
+              "to": 64,
+              "worst_ps": 88580
+            },
+            {
+              "check": "setup",
+              "missing": true,
+              "pin": "D",
+              "to": 65,
+              "worst_ps": 87962
+            },
+            {
+              "check": "setup",
+              "missing": true,
+              "pin": "D",
+              "to": 66,
+              "worst_ps": 88728
+            },
+            {
+              "check": "hold",
+              "missing": false,
+              "pin": "D",
+              "to": 35,
+              "worst_ps": 7244
+            },
+            {
+              "check": "hold",
+              "missing": true,
+              "pin": "D",
+              "to": 57,
+              "worst_ps": 7597
+            },
+            {
+              "check": "hold",
+              "missing": true,
+              "pin": "D",
+              "to": 58,
+              "worst_ps": 8258
+            },
+            {
+              "check": "hold",
+              "missing": true,
+              "pin": "D",
+              "to": 59,
+              "worst_ps": 10263
+            },
+            {
+              "check": "hold",
+              "missing": true,
+              "pin": "D",
+              "to": 60,
+              "worst_ps": 6673
+            },
+            {
+              "check": "hold",
+              "missing": true,
+              "pin": "D",
+              "to": 61,
+              "worst_ps": 8940
+            },
+            {
+              "check": "hold",
+              "missing": true,
+              "pin": "D",
+              "to": 62,
+              "worst_ps": 10400
+            },
+            {
+              "check": "hold",
+              "missing": true,
+              "pin": "D",
+              "to": 63,
+              "worst_ps": 6934
+            },
+            {
+              "check": "hold",
+              "missing": true,
+              "pin": "D",
+              "to": 64,
+              "worst_ps": 8121
+            },
+            {
+              "check": "hold",
+              "missing": true,
+              "pin": "D",
+              "to": 65,
+              "worst_ps": 7981
+            },
+            {
+              "check": "hold",
+              "missing": true,
+              "pin": "D",
+              "to": 66,
+              "worst_ps": 7474
+            }
+          ],
+          "summary": {
+            "hold": {
+              "known": 11,
+              "missing": 10,
+              "negative": 0,
+              "worst_known_ps": 6673
+            },
+            "setup": {
+              "known": 11,
+              "missing": 10,
+              "negative": 0,
+              "worst_known_ps": 85614
+            }
+          },
+          "total_checks": 224
+        }
+      },
+      "hold_fault": {
+        "detected": true,
+        "pin": "D",
+        "restored": true,
+        "site": "X84Y57/CPE_FF_L"
+      },
+      "image_sha256": "a4f3c4822c7725fe4435231edb012eb4faf2927595dd8e66445c95ede25c8166",
+      "layout_sha256": "2c4bd06e5895485f192924ff0a1b20166a6971eabcf7cd133ac43bf425e70d59",
+      "seed": 41
+    }
+  ],
+  "scope": "placed sink paths",
+  "signoff": "not_verified",
+  "status": "incomplete"
+}
