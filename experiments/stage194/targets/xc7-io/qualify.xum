@@ -1,0 +1,8 @@
+module qualify[CHANGE: bool = false](in a: bit, in b: bit, out q: bit) {
+    if CHANGE {
+        let result = a ^ b
+    } else {
+        let result = a & !b
+    }
+    drive q = result
+}

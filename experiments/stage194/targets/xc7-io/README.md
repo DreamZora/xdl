@@ -1,0 +1,23 @@
+# K17、L17 经过一张表，输出可从 M19 换到 M18
+
+这里给的是 XC7A35T-1、CPG236 的四个真实焊球。取 `a=0,b=1`：默认输出 `a & !b` 为 0；静态设置 `CHANGE=true` 后，异或输出为 1。输入交换时保持同一逻辑函数，焊球上的含义随之交换。
+
+从仓库根运行。只给单个 Xumi 和显式器件描述，不依赖提取脚本、其他 EDA 或已完成的布线：
+
+```sh
+d=experiments/stage194/targets/xc7-io
+out=$(mktemp -d)
+xumi device compile "$d" --out "$out/pack"
+xumi implement "$d/qualify.xum" --device-data "$out/pack" --pins "$d/pins.json" \
+    --seed 1 --out "$out/base"
+sed 's/M19/M18/' "$d/pins.json" > "$out/other.json"
+xumi implement "$d/qualify.xum" --device-data "$out/pack" --pins "$out/other.json" \
+    --seed 1 --out "$out/moved"
+xumi device inspect "$out/pack" --image "$out/moved/image.bit" --bit 9278972 --bit 9282184
+```
+
+输出脚的 T1 非反相位：原稿 `0,1`，换到 M18 后 `1,0`。读回还要核实 HARD0 到 T 的整条使能路径，不能把位是否传输当作值。更换逻辑时另加 `-P CHANGE=true` 并另选输出目录。四个焊球按单端 LVCMOS33 数据用途建模，不推论实际电路板接法。
+
+[路径和反例](../xc7-io-plan.md)采用 [Project X-Ray DB 0a0addedd73e7e4139d52a6d8db4258763e0f1f3](https://github.com/f4pga/prjxray-db/tree/0a0addedd73e7e4139d52a6d8db4258763e0f1f3/artix7)（[CC0](https://github.com/f4pga/prjxray-db/blob/0a0addedd73e7e4139d52a6d8db4258763e0f1f3/LICENSE)）中的料号表、网格、相邻线对、站点、位表和固定连接。位址是扣除每帧 13 位 ECC 后的配置地址；主帧顺序沿用[全地址示例](../xc7-bank/README.md)。输入输出的模式、固定资源及选择位在 [device.toml](device.toml) 中声明，未选的其他区域留白。物理输入 A3、A5 放在逻辑参数的低两位，表访问仍按 A1 到 A6 的物理顺序。另四个脚未接入信号，要求其全部电平组合得到相同的逻辑结果。
+
+每份文件仅是 2,189,680 字节的 FDRI 数据。未覆盖其余焊球、模式、启动命令和完整 −1 时序，不能据此判定未配置的电路处于安全状态。**不可烧写。**
