@@ -1,0 +1,250 @@
+{
+  "revision": "d1bfd340b15ad125eb5839a5dc7c19a94eb9c9af30af8b0e79e520d569beb5aa",
+  "board": "not_run",
+  "timing": "not_verified",
+  "pins": {
+    "clk": "34",
+    "key_n": "50",
+    "led": "23"
+  },
+  "cases": {
+    "base": {
+      "original": {
+        "cells": 56,
+        "registers": 27,
+        "switches": 198,
+        "absolute": 2927,
+        "changed": 0,
+        "wrong": 0,
+        "states": 16777216,
+        "clock": "base",
+        "key": 3,
+        "init": 0,
+        "mapping": "adder-0-exact-direct-cut-2-control-pins"
+      },
+      "three": {
+        "cells": 56,
+        "registers": 27,
+        "switches": 198,
+        "absolute": 2927,
+        "changed": 0,
+        "wrong": 0,
+        "states": 16777216,
+        "clock": "base",
+        "key": 3,
+        "init": 0,
+        "mapping": "adder-0-exact-direct-cut-2-control-pins"
+      }
+    },
+    "zero": {
+      "original": {
+        "cells": 56,
+        "registers": 27,
+        "switches": 198,
+        "absolute": 2927,
+        "changed": 2,
+        "wrong": 0,
+        "states": 16777216,
+        "clock": "base",
+        "key": 0,
+        "init": 0,
+        "mapping": "adder-0-exact-direct-cut-2-control-pins"
+      },
+      "three": {
+        "cells": 56,
+        "registers": 27,
+        "switches": 198,
+        "absolute": 2927,
+        "changed": 2,
+        "wrong": 0,
+        "states": 16777216,
+        "clock": "base",
+        "key": 0,
+        "init": 0,
+        "mapping": "adder-0-exact-direct-cut-2-control-pins"
+      }
+    },
+    "clock": {
+      "original": {
+        "cells": 56,
+        "registers": 27,
+        "switches": 199,
+        "absolute": 2927,
+        "changed": 49,
+        "wrong": 0,
+        "states": 16777216,
+        "clock": "all",
+        "key": 0,
+        "init": 0,
+        "mapping": "adder-0-exact-direct-cut-2-control-pins"
+      },
+      "three": {
+        "cells": 56,
+        "registers": 27,
+        "switches": 199,
+        "absolute": 2927,
+        "changed": 49,
+        "wrong": 0,
+        "states": 16777216,
+        "clock": "all",
+        "key": 0,
+        "init": 0,
+        "mapping": "adder-0-exact-direct-cut-2-control-pins"
+      }
+    },
+    "both": {
+      "original": {
+        "cells": 56,
+        "registers": 27,
+        "switches": 199,
+        "absolute": 2927,
+        "changed": 51,
+        "wrong": 0,
+        "states": 16777216,
+        "clock": "all",
+        "key": 0,
+        "init": 4194305,
+        "mapping": "adder-0-exact-direct-cut-2-control-pins"
+      },
+      "three": {
+        "cells": 56,
+        "registers": 27,
+        "switches": 199,
+        "absolute": 2927,
+        "changed": 51,
+        "wrong": 0,
+        "states": 16777216,
+        "clock": "all",
+        "key": 0,
+        "init": 4194305,
+        "mapping": "adder-0-exact-direct-cut-2-control-pins"
+      }
+    },
+    "one": {
+      "original": {
+        "cells": 56,
+        "registers": 27,
+        "switches": 199,
+        "absolute": 2927,
+        "changed": 51,
+        "wrong": 0,
+        "states": 16777216,
+        "clock": "all",
+        "key": 1,
+        "init": 4194305,
+        "mapping": "adder-0-exact-direct-cut-2-control-pins"
+      },
+      "three": {
+        "cells": 56,
+        "registers": 27,
+        "switches": 199,
+        "absolute": 2927,
+        "changed": 51,
+        "wrong": 0,
+        "states": 16777216,
+        "clock": "all",
+        "key": 1,
+        "init": 4194305,
+        "mapping": "adder-0-exact-direct-cut-2-control-pins"
+      }
+    },
+    "single": {
+      "original": {
+        "cells": 56,
+        "registers": 27,
+        "switches": 198,
+        "absolute": 2927,
+        "changed": 2,
+        "wrong": 0,
+        "states": 16777216,
+        "clock": "base",
+        "key": 1,
+        "init": 0,
+        "mapping": "adder-0-exact-direct-cut-2-control-pins"
+      },
+      "three": {
+        "cells": 56,
+        "registers": 27,
+        "switches": 198,
+        "absolute": 2927,
+        "changed": 2,
+        "wrong": 0,
+        "states": 16777216,
+        "clock": "base",
+        "key": 1,
+        "init": 0,
+        "mapping": "adder-0-exact-direct-cut-2-control-pins"
+      }
+    },
+    "restore": {
+      "original": {
+        "cells": 56,
+        "registers": 27,
+        "switches": 198,
+        "absolute": 2927,
+        "changed": 0,
+        "wrong": 0,
+        "states": 16777216,
+        "clock": "restore",
+        "key": 3,
+        "init": 0,
+        "mapping": "adder-0-exact-direct-cut-2-control-pins"
+      },
+      "three": {
+        "cells": 56,
+        "registers": 27,
+        "switches": 198,
+        "absolute": 2927,
+        "changed": 0,
+        "wrong": 0,
+        "states": 16777216,
+        "clock": "restore",
+        "key": 3,
+        "init": 0,
+        "mapping": "adder-0-exact-direct-cut-2-control-pins"
+      }
+    }
+  },
+  "faults": {
+    "original": [
+      "data source",
+      "top-level pins"
+    ],
+    "three": [
+      "data source",
+      "top-level pins"
+    ]
+  },
+  "restored": true,
+  "variants": {
+    "conditional": {
+      "status": "E_IMPLEMENT",
+      "budget": true,
+      "control_pin_candidate": true
+    },
+    "one_copy": {
+      "status": "E_IMPLEMENT",
+      "budget": true,
+      "control_pin_candidate": false
+    },
+    "comparison": {
+      "status": "E_IMPLEMENT",
+      "budget": true,
+      "control_pin_candidate": true
+    },
+    "word_clear": {
+      "status": "E_IMPLEMENT",
+      "budget": true,
+      "control_pin_candidate": true
+    },
+    "original": {
+      "status": "E_IMPLEMENT",
+      "budget": true,
+      "control_pin_candidate": true
+    },
+    "restored": {
+      "status": "delivered",
+      "mapping": "adder-0-exact-direct-cut-2-control-pins"
+    }
+  }
+}
