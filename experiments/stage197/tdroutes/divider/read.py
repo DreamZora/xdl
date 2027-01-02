@@ -10,7 +10,7 @@ import gaps
 import logic
 from fanout import flip
 from frames import check, parse
-from paths import analyze
+from paths import analyze, extend
 from pins import at, changes
 from projection import frames
 from readback import reject
@@ -147,6 +147,9 @@ def compare(result):
         check(len(plan["paths"]) == 71 and inventory["routed_passes"] == 12, "expanded endpoint scope")
         result["pass_tables_read"] = len(plan["passes"])
         result["retained"] = len(pilot["paths"])
+    if Path("/extended.json").exists():
+        plan, result["scope"] = extend(table, text, profiles, locate, plan)
+        result["retained"] = result["scope"]["expansion"]["retained"]
     hand, _, _ = feedback.read("hand", locate, fields)
     signature = [c.tables for c in feedback.chain(hand)]
     check(len(controls) == 936 and len(reference) == 1259, "control scope")
@@ -169,7 +172,7 @@ def compare(result):
         check(decode(plan,vendor_data,profiles,locate) == (connections, values), "different TD route")
         previous = frames(Path("/before-runs", case, "delivery/image.bit").read_bytes())
         new_fields = set(values)
-        check(len(values) == (1902 if expanded else 1307) and controls.isdisjoint(new_fields), "field alias")
+        check(len(values) == result["scope"]["selected_bits"] and controls.isdisjoint(new_fields), "field alias")
         check(changes(image,previous) == {p for p,v in values.items() if v}, "extra or missing write")
         row.update(new_fields=len(values), new_ones=sum(values.values()), steps=len(connections),
                    absolute=len(controls | new_fields), wrong=sum(

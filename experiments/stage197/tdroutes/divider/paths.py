@@ -10,6 +10,7 @@ import conductors
 from frames import check
 import feedback
 import gaps
+import learn
 from model import toml
 from tiles import split, tile
 from trees import edges
@@ -289,6 +290,22 @@ def analyze(table, text, profiles, locate, bridge=False):
                     for path in paths.values()))
 
 
+def extend(table, text, profiles, locate, previous):
+    original = {name: len(codes) for name,codes in profiles.items()}
+    learn.extend(profiles)
+    plan, result = analyze(table, text, profiles, locate, True)
+    before = previous["paths"]
+    after = plan["paths"]
+    common = before.keys() & after.keys()
+    check(all(before[k] == after[k] for k in common), "changed previous path")
+    check(all(previous["active"][k] == plan["active"][k] for k in
+              previous["active"].keys() & plan["active"].keys()), "changed previous field")
+    result["expansion"] = dict(codes=sum(len(options)-original[name] for name,options in profiles.items()),
+                                added=len(after.keys()-before.keys()), withdrawn=len(before.keys()-after.keys()),
+                                retained=len(common))
+    return plan, result
+
+
 def emit(table, plan):
     paths = plan["paths"]
     signals = plan["signals"]
@@ -300,6 +317,8 @@ def emit(table, plan):
                 check(site["pins"][pin] == wire, "wrong wire")
                 site["pins"][pin] = dst
     table["revision"] = "routed-observation-2" if plan["passes"] else "routed-observation-1"
+    if Path("/extended.json").exists():
+        table["revision"] = "routed-observation-3"
     table["wires"].extend(sorted(plan["active"]))
     added = []
     for dst, options in plan["choices"].items():
@@ -345,6 +364,9 @@ if __name__ == "__main__":
     profiles, locate = gaps.install()
     check(sum(len(next(iter(code.values()))) for code in profiles.values()) == 1042, "wrong calibration")
     table = tomllib.loads(Path("/before/device.toml").read_text())
-    plan, result = analyze(table, Path("/divider.pnl").read_text(), profiles, locate, "--passes" in sys.argv)
+    text = Path("/divider.pnl").read_text()
+    plan, result = analyze(table, text, profiles, locate, "--passes" in sys.argv)
+    if Path("/extended.json").exists():
+        plan, result = extend(table, text, profiles, locate, plan)
     emit(table, plan)
     print(json.dumps(result, indent=2))

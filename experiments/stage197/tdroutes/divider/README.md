@@ -49,3 +49,18 @@ run=(taskset -c 3 python3 -B -m experiments.stage197.tdroutes.divider --archive 
 - 第一批 108 份：SERIAL、SWITCHES、SELECTORS、BOUNDARY，种子 4、5、6、8…17。读取其中所有相同目的及相对来源的逻辑区记录。只要不同位置的同一来源出现冲突就停止使用新解释。新接法须在至少三个位置及至少两个工程文件中出现，不能靠重复运行同一处凑数。原有 54 份校准只提供已冻结的地址和已有来源编号。
 - 先保存候选，再检查此前未用于本轮候选的 72 份：ROUTING、OWNERSHIP、SPECIAL，种子 18…23。同一接法至少在两份文件、两个位置复现才可接入，记录未验证、相反值、同码冲突。先核对照明与串口的原有接法，再检查所有新接法；不因新增的成功而忽略原有反例。调换实际值或翻转选源码中的一位，必须被校准核对器检出。两批目录相互隔离。
 - 沿用 `10315696`，在原 71 端点的报告上逐一检查新接法是否使旧来源不再唯一。不能把同码强制拆成两个可用开关。仅在同网有唯一实际前驱、且完整路径能反查时，把新增接收脚接入原生图。原稿、全部片内换轨、恢复和拒绝条件保持；保留旧结果和实际分母变化。如新接法暴露歧义，须明确报告，只说明原有结果在旧校准范围有效，不能仍声称在扩大后的编码表中唯一。
+
+### 两批归档交叉检查与原生生成
+
+108 份与 72 份来自原[公开分组](../../tddata/boards.py)，程序只在断网区逐批挂载对应 PNL 和普通传输。不同时给出两批镜像；复查仅额外读取上一批的候选代码及文件名列表。按原设置用相同程序交付，不依赖额外的器件插件。
+
+```bash
+"${run[@]}" --out "$p/routing-train" learn
+"${run[@]}" --out "$p/routing-check-codes" learn --candidate "$p/routing-train"
+extended=(--passes --extended "$p/routing-check-codes")
+"${run[@]}" --out "$p/routing-expanded" prepare "${extended[@]}"
+"${run[@]}" --out "$p/routing-new" produce --prepared "$p/routing-expanded"
+"${run[@]}" --out "$p/routing-final" compare "${extended[@]}" --production "$p/routing-new"
+```
+
+两份 `learn.json` 的 `contacts` 按目的出现次数计，`outcomes` 按接法计，`verified.bits` 按复查通过的所有出现位置乘以各自字段宽度计。只有 `data/extended.json` 中的交叉核实部分可以作为新选源码。最终的 `scope.expansion` 记录上一批接入的端点有多少保留、撤回和新增；与旧记录分开判定范围。
