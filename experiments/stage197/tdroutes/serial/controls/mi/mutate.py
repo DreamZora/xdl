@@ -6,6 +6,36 @@ if not __package__:
     from frames import check
 
 TRIALS = ("timing-14", "runtime-17", "area-1")
+RESET = {"timing-6":(36,26), "timing-41":(34,30), "timing-20":(37,25), "area-12":(33,23)}
+LOCAL = {"timing-13":(31,27,0), "timing-6":(36,20,6)}
+
+
+def local(text, case, kind):
+    x,y,lane = LOCAL[case]
+    site = f"x{x}y{y}"
+    for z in range(4):
+        check(f"{site}.local{lane},{site}.sr{z};" in text, "local tap")
+        part, = [b.split("\n\t}")[0] for b in text.split("\n\tinstance ")[1:]
+                 if f"location {site}_{z};" in b.split("\n\t}")[0]]
+        check("SRMUX:SR\n" in part and "SRMODE:ASYNC" in part, "original enable")
+        if kind in ("INV","0"):
+            text = text.replace(part,part.replace("SRMUX:SR\n","SRMUX:"+kind+"\n"))
+    return text
+
+
+def reset(text, case, kind):
+    x,y = RESET[case]
+    tag = f"x{x}y{y}"
+    alias = f"x{x}y{y-1}.n2mid3" if case=="area-12" else tag+".n2end3"
+    check(alias+","+tag+".sr1;" in text and tag+".sr1,"+tag+".slice[1].sr;" in text, "SR1")
+    cell, = [p.split("\n\t}")[0] for p in text.split("\n\tinstance ")[1:]
+             if "location "+tag+"_1;" in p.split("\n\t}")[0]]
+    check("SRMUX:SR\n" in cell and "SRMODE:ASYNC\n" in cell and "model mslice;" in cell,
+          "original reset")
+    if case=="area-12":
+        check("REG0_SD:F\n" in cell and "REG1_SD:F\n" in cell,"F pair")
+    mode = "SR" if kind=="restore" else kind
+    return text.replace(cell,cell.replace("SRMUX:SR\n","SRMUX:"+mode+"\n"))
 
 
 def identity(text):
@@ -46,4 +76,12 @@ def generate():
 
 
 if __name__=="__main__":
-    generate()
+    if Path("/plans/timing-6").exists():
+        group = LOCAL if Path("/plans/timing-13").exists() else RESET
+        modify = local if group is LOCAL else reset
+        for case in group:
+            for kind in ("SR","INV","0","restore"):
+                with Path("/out",case+"-"+kind+".pnl").open("x") as f:
+                    f.write(modify(Path("/plans",case).read_text(),case,kind))
+    else:
+        generate()
