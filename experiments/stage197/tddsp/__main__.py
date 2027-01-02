@@ -7,7 +7,7 @@ from time import monotonic_ns
 
 from ...evidence_output import save_report
 from ..td.__main__ import execute
-from .fixtures import CASES, pins, rtl
+from .fixtures import CASES, pins, rtl, physical
 
 
 def collect(args, name):
@@ -15,7 +15,11 @@ def collect(args, name):
     work = root/"td"
     work.mkdir(parents=True)
     signs, mode = CASES[name]
-    save_report(root/"probe.v", rtl(signs, mode))
+    source = physical(name) if name.startswith(("raw_", "full_")) else rtl(signs, mode)
+    if name.startswith("global_"):
+        source = source.replace(".clk(clk)", ".clk(global_clk)").replace(
+            ";\n", ";\n    wire global_clk;\n    EG_LOGIC_BUFG spine (.i(clk), .o(global_clk));\n", 1)
+    save_report(root/"probe.v", source)
     adc = "".join(f"set_pin_assignment {{{key}}} {{LOCATION=P{pad}; IOSTANDARD=LVCMOS33;}}\n"
                   for key, pad in pins(mode).items())
     save_report(root/"probe.adc", adc)
@@ -46,7 +50,7 @@ def main():
     cli = ArgumentParser(description=__doc__)
     for field in ("td-root", "license-dir", "out"):
         cli.add_argument("--"+field, type=Path, required=True)
-    cli.add_argument("--cases", nargs="+", choices=CASES, default=list(CASES))
+    cli.add_argument("--cases", nargs="+", choices=CASES, required=True)
     args = cli.parse_args()
     if any(args.out.resolve().is_relative_to(p.resolve()) for p in (args.td_root, args.license_dir)):
         cli.error("keep outputs separate from TD and license")

@@ -50,3 +50,20 @@ def rtl(signs, mode):
         .rstan(1'b1), .rstbn(1'b1), .rstpdn(1'b1)
     );""")
     return "\n".join(lines)+"\nendmodule\n"
+
+CASES.update(global_pair=("ss","both"), global_first=("ss","first"),
+             global_opposite=("ss","opposite"))
+CASES.update({name: (name,"none") for name in ("raw_00","raw_10","raw_01","raw_11",
+                                             "full_00","full_10","full_01","full_11","raw_restore")})
+
+
+def physical(case):
+    width = 18 if case.startswith("full") else 9
+    sa, sb = case[-2:] if case != "raw_restore" else "00"
+    return f"""module truth_probe(input [8:0] x, y, b, output [35:0] q);
+    EG_PHY_MULT18 #(
+        .INPUTREGA("DISABLE"), .INPUTREGB("DISABLE"), .OUTPUTREG("DISABLE"),
+        .MODE("MULT{width}X{width}C"), .SIGNEDAMUX("{sa}"), .SIGNEDBMUX("{sb}")
+    ) left_syn_2 (.a({{y,x}}), .b({{b,b}}), .p(q));
+endmodule
+"""
