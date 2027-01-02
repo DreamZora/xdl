@@ -6,10 +6,8 @@ import re
 from xml.etree import ElementTree
 
 from frames import check, parse
-from gaps import install
 from readback import payload, reject
 import pins
-import tiles
 
 
 def edges(net):
@@ -92,6 +90,7 @@ def polarity(image, address, base, setting):
 
 
 def scan(text, image, fields, locate, profiles, board, report, actual):
+    import tiles
     rows, terminals, nets = endpoints(text,board)
     paths = connect(rows, terminals)
     check(paths == connect(reversed(rows),terminals), "ordering")
@@ -160,6 +159,7 @@ def scan(text, image, fields, locate, profiles, board, report, actual):
 
 
 def main():
+    from gaps import install
     profiles, locate = install()
     fields = json.loads(Path("/controls.json").read_bytes())
     report = dict(boards=Counter(),buffered=Counter(),controls=[],graph=Counter())
