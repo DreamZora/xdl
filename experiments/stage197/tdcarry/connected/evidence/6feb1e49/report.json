@@ -1,0 +1,69 @@
+{
+  "groups": {
+    "data": 440,
+    "original": 2927,
+    "reset": 238,
+    "output": 42,
+    "ties": 386,
+    "modes": 57
+  },
+  "revision": "d1bfd340b15ad125eb5839a5dc7c19a94eb9c9af30af8b0e79e520d569beb5aa",
+  "cases": {
+    "base": {
+      "changed": 0,
+      "switches": 294,
+      "added": 96,
+      "written": 4082,
+      "missed": 106,
+      "extra": 0
+    },
+    "zero": {
+      "changed": 2,
+      "switches": 294,
+      "added": 96,
+      "written": 4082,
+      "missed": 106,
+      "extra": 0
+    },
+    "clock": {
+      "changed": 49,
+      "switches": 295,
+      "added": 96,
+      "written": 4087,
+      "missed": 106,
+      "extra": 0
+    },
+    "both": {
+      "changed": 51,
+      "switches": 295,
+      "added": 96,
+      "written": 4087,
+      "missed": 106,
+      "extra": 0
+    },
+    "one": {
+      "changed": 51,
+      "switches": 295,
+      "added": 96,
+      "written": 4087,
+      "missed": 106,
+      "extra": 0
+    },
+    "single": {
+      "changed": 2,
+      "switches": 294,
+      "added": 96,
+      "written": 4082,
+      "missed": 106,
+      "extra": 0
+    },
+    "restore": {
+      "changed": 0,
+      "switches": 294,
+      "added": 96,
+      "written": 4082,
+      "missed": 106,
+      "extra": 0
+    }
+  }
+}

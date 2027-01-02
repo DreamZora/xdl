@@ -1,0 +1,67 @@
+{
+  "groups": {
+    "original": 2927,
+    "reset": 238,
+    "output": 42,
+    "ties": 386
+  },
+  "revision": "d1bfd340b15ad125eb5839a5dc7c19a94eb9c9af30af8b0e79e520d569beb5aa",
+  "cases": {
+    "base": {
+      "changed": 0,
+      "switches": 245,
+      "added": 47,
+      "written": 3585,
+      "missed": 230,
+      "extra": 0
+    },
+    "zero": {
+      "changed": 2,
+      "switches": 245,
+      "added": 47,
+      "written": 3585,
+      "missed": 230,
+      "extra": 0
+    },
+    "clock": {
+      "changed": 49,
+      "switches": 246,
+      "added": 47,
+      "written": 3590,
+      "missed": 230,
+      "extra": 0
+    },
+    "both": {
+      "changed": 51,
+      "switches": 246,
+      "added": 47,
+      "written": 3590,
+      "missed": 230,
+      "extra": 0
+    },
+    "one": {
+      "changed": 51,
+      "switches": 246,
+      "added": 47,
+      "written": 3590,
+      "missed": 230,
+      "extra": 0
+    },
+    "single": {
+      "changed": 2,
+      "switches": 245,
+      "added": 47,
+      "written": 3585,
+      "missed": 230,
+      "extra": 0
+    },
+    "restore": {
+      "changed": 0,
+      "switches": 245,
+      "added": 47,
+      "written": 3585,
+      "missed": 230,
+      "extra": 0
+    }
+  }
+}
