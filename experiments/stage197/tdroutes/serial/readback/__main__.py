@@ -102,6 +102,12 @@ def main():
         report = json.loads(result.stdout)
         require(report["complete"] and report["receivers"] == 461 and report["auxiliary_luts"] == 1,
                 "no explicit MI drive")
+        control = root/"tdcarry/serial-control-mi-explicit-td-1/zero/td/design.bit"
+        mount(cmd, control, "control.bit")
+        mount(cmd, HERE/"vendor.py", "vendor.py")
+        comparison = run([*cmd, "/usr/bin/python3", "-SB", "/vendor.py"], out/"control.log")
+        save_report(out/"control.json", comparison.stdout)
+        return comparison.returncode
     return result.returncode
 
 

@@ -13,7 +13,7 @@ CLOCK = "@clk"
 
 
 class Readback:
-    def __init__(self, arch, data):
+    def __init__(self, arch, data, *, projection=True):
         self.arch = arch
         self.data = data
         self.used = set()
@@ -31,7 +31,8 @@ class Readback:
         self.states()
         check(set(self.constants) == {self.roots[w] for w in self.input_routes}, "unused local constant")
         check(self.pins.keys() == self.roots.keys(), "unused or lost input")
-        check(sum(self.bit(p) for p in self.used) == sum(v.bit_count() for v in data), "unaccounted one")
+        if projection:
+            check(sum(self.bit(p) for p in self.used) == sum(v.bit_count() for v in data), "unaccounted one")
 
     def bit(self, n):
         check(0 <= n < len(self.data)*8, "address")

@@ -43,3 +43,5 @@ flock -x "$A/.td-session.lock" taskset -c 6 python3 -B -m experiments.stage197.t
 flock -x "$A/.td-session.lock" taskset -c 6 python3 -B -m experiments.stage197.tdroutes.serial.readback \
     --archive "$A" --explicit 1 8 --out "$A/tdcarry/serial-readback-explicit"
 ```
+
+读回完成后另起核对进程，额外挂入 `serial-control-mi-explicit-td-1/zero/td/design.bit`，即 TD 对完全相同接线、仅改表为全零的实际对照。检查原生窗口中的差异恰为该表全部 16 行，不忽略原生窗口内的零。TD 完整主帧中的窗口外置一数量单列，既不套用原生投影的留白条件，也不作为匹配。结果保存在 `control.json`。
