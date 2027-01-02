@@ -19,6 +19,7 @@ def main():
     cli.add_argument("--archive", type=Path, required=True)
     cli.add_argument("--out", type=Path, required=True)
     cli.add_argument("--vendor", type=Path)
+    cli.add_argument("--survey", type=Path)
     args = cli.parse_args()
     os.umask(0o077)
     args.out = args.out.resolve()
@@ -35,6 +36,10 @@ def main():
         cmd = mounts(args)
         cmd.extend(["--ro-bind", args.vendor.resolve(strict=True), "/vendor",
                     "--ro-bind", HERE/"alias.py", "/alias.py"])
+    if args.survey:
+        require(args.vendor is not None, "TD controls required")
+        cmd.extend(["--ro-bind", (args.survey/"all.json").resolve(strict=True), "/all.json",
+                    "--ro-bind", HERE/"witness.py", "/witness.py", "--bind", args.out, "/resolved"])
     for name,(folder, key) in CONTROLS.items():
         origin = args.archive/"tddata"/folder/"hand_blink"/key/"td"
         cmd.extend(["--ro-bind", origin/"design.pnl", "/"+name+".pnl"])
@@ -44,7 +49,7 @@ def main():
             cmd.extend(["--ro-bind", source, "/"+name+".adc"])
         else:
             cmd.extend(["--ro-bind", origin/"design.bit", "/"+name+".bit"])
-    cmd.extend(["--ro-bind", HERE/"turn.py", "/turn.py", "/usr/bin/python3", "-SB", "/turn.py",
+    cmd.extend(["--ro-bind", HERE/"turn.py", "/reflect.py", "/usr/bin/python3", "-SB", "/reflect.py",
                 "read" if args.vendor else "inputs"])
     result = run(cmd, args.out/"check.log")
     save_report(args.out/"report.json", result.stdout)

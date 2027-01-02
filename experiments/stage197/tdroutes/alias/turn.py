@@ -89,6 +89,52 @@ def inspect(report):
                   "uncertain equivalent spelling")
         else:
             check(case["exit"] or not case["equal"] and case["exact"], "wrong predecessor undetected")
+    if Path("/all.json").exists():
+        check(all(not report[name]["exit"] for name in CASES), "control did not encode")
+        # A reflected substitution is evidence only in its own geometry. Do
+        # not add an extra origin for any of the earlier interior witnesses.
+        from witness import resolves
+        from tiles import split
+        records = json.loads(Path("/all.json").read_bytes())
+        proven = {}
+        for proof in records:
+            target = proof["target"]
+            _, y, name = split(target)
+            physical = proof["physical"]
+            codes = profiles[name]
+            row = proof["incoming"]
+            observed = dict(proof["code"])
+            if not resolves(proof, target, physical, codes, observed, row):
+                check(y == 1 and target in incident and row == incident[target], "unexpected unresolved arc")
+                item, = [s for s in proof["spellings"] if s["key"] == [0,-1,"n2mid4"]]
+                controls = {}
+                for group, col in COLUMNS.items():
+                    plan = Path("/vendor", "td-"+group+"mid", "design/td/check.pnl").read_text()
+                    dst = f"x{col}y1_local1"
+                    net, = [n for n in wires(plan) if dst in n]
+                    start, = [node for node in incident[dst] if node in net]
+                    u, v, tag = split(start)
+                    check(net[dst] == f"x{col}y0_n2mid4", "unseen revision")
+                    location = [u-col,v-1,tag]
+                    check(not any(pos == location for pos, _ in item["evidence"][group]), "repeated calibration")
+                    item["evidence"][group].append([location, 1])
+                    controls[group] = dict(column=col, source=location, payload_changes=report[group+"mid"]["changed"])
+                item["supplemental"] = controls
+            check(resolves(proof, target, physical, codes, observed, row), "no definite driver")
+            check(not resolves(proof, target, physical, codes, observed, row+[physical]), "parallel edge")
+            check(not resolves(proof, target, physical, codes, observed, [p for p in row if p != physical]), "missing edge")
+            check(not resolves(proof, physical, target, codes, observed, row), "reversed")
+            other = next(p for p in row if p != physical)
+            check(not resolves(proof, target, other, codes, observed, row), "different driver")
+            check(not resolves(proof, target, physical, codes | {(0,0,"wrong"):observed}, observed, row),
+                  "new spelling")
+            check(resolves(proof, target, physical, dict(reversed(codes.items())), observed, row[::-1]),
+                  "order sensitivity")
+            proven[target] = proof
+        check(len(proven) == 4, "incomplete aliases")
+        with Path("/resolved/witness.json").open("x") as out:
+            json.dump(proven, out, indent=2)
+        report["proofs"] = dict(earlier=3, reflected=1, rejected=5*len(proven), restored=len(proven))
 
 
 if __name__ == "__main__":

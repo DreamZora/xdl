@@ -41,3 +41,16 @@ bash experiments/stage197/tdroutes/alias/reload.sh "$ARCHIVE" "$NEW/plan" "$NEW/
 ## 在有独立依据的短段上核对原生开关
 
 完整路径的上游还有边界和缺码位置，不能把同码解释的改进直接加到旧 73 个端点。在有界读回中，把输入放在同码的物理前驱，把输出放在实际终端，保持中间所有边与所有显式配置位。单个 Xumi 只接收这份数据、四位以下的直通模块和观测脚，先做原稿、同一编制包禁用一个必经开关、相反写冲突、恢复。另一进程将真实物理路径的每个目的取值从 TD 与原生传输反查到前驱和真值，核对全部差集、已写入的零、实际有向接线与所有二态输入。原 73 条路径、整机复位和时钟改稿另由完整图验收，不把局部路径算成整灯改稿。
+
+### 折返导体的读回与交接
+
+使用与前三组相同的私有目录和 TD 环境。第一轮未记录折返中段的自然导体证据，保留原 `prepared/witness.json`。补验时逐稿交给 TD 正常重新编码，同步保留负例。三份手写灯的 PNL 和接线证据独立于目标灯；不能据此排除硬件中未登记的其他开关。
+
+```bash
+turn=(taskset -c 3 python3 -B -m experiments.stage197.tdroutes.alias.controls --archive "$ARCHIVE")
+"${turn[@]}" --out "$NEW/turn-plan"
+bash experiments/stage197/tdroutes/alias/reload.sh "$ARCHIVE" "$NEW/turn-plan" "$NEW/turn-reload" turn
+"${turn[@]}" --vendor "$NEW/turn-reload" --survey "$NEW/prepared" --out "$NEW/resolved"
+```
+
+查看 `resolved/report.json` 的全部九次重载，`resolved/witness.json` 只在全部判据满足时生成。不同位置上的输入别名不做全局合并，追加的 `supplemental` 只作用在本次核对的目的位置。新来源导致同码集合有变时须重新查证。
