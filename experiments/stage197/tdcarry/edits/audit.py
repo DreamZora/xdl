@@ -67,10 +67,35 @@ def key_change(before, after):
     return dict(before=before, after=after, fixed_renamed=fixed, changed_tables=table, same_layout=True)
 
 
+def rebind(report, baseline):
+    prior = {row["label"]:row for row in baseline["samples"]}
+    current = {row["label"]:row for row in report["samples"]}
+    check(current.keys() == prior.keys() and report["key_changes"] == baseline["key_changes"],
+          "changed experiment")
+    for name, old in prior.items():
+        check(current[name]["case"] == old["case"] and current[name]["outcome"] == old["outcome"],
+              "changed outcome "+name)
+    report["rebound"] = []
+    for name in ("zero", "one", "restore", "resume"):
+        row, old = current[name], prior[name]
+        origin = "checkpoint" if name == "resume" else "session"
+        check(old["origin"] == origin and old["action"] == "rebuild" and
+              old["invalidated"] == ["topology"] and old["sites"] == old["edges"] == 0,
+              "missing old rejection")
+        receipt = read(ROOT, name)
+        edit = receipt["incremental"]
+        check(row["origin"] == origin and row["action"] == "reuse" and
+              not row["invalidated"] and row["sites"] == 57 and row["edges"] == receipt["switches"]
+              and edit["rewired_sinks"] == [], "unexpected rebind "+name)
+        check(list(edit["changed_parameter_bits"].values()) == [2], "table edits "+name)
+        report["rebound"].append(name)
+
+
 def main():
     report = read(ROOT, "samples")
     graph = load("/verified/data/device.toml")
-    check(report["revision"] == Path("/verified/revision.txt").read_text().strip(), "binary")
+    baseline_revision = Path("/verified/revision.txt").read_text().strip()
+    candidate = report["revision"] != baseline_revision
     refs = {case:reference(case) for case in CASES}
     report["td_wall_ns"] = {k:v[2] for k,v in refs.items()}
     for case, (_, payload, _) in refs.items():
@@ -124,6 +149,10 @@ def main():
     saved = read(ROOT/"session/save", "checkpoint")
     check(saved["format"] == "xumi.physical" and saved["version"] == 1, "checkpoint format")
     check(saved["payload"]["state"].keys() == {"controls","design","proposal"}, "checkpoint cache")
+    if candidate:
+        baseline = read(Path("/"), "baseline")
+        check(baseline["revision"] == baseline_revision, "baseline binary")
+        rebind(report, baseline)
     print(json.dumps(report))
 
 
