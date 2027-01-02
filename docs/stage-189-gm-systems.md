@@ -40,3 +40,28 @@ bash experiments/stage189/coverage/gm_systems.sh "$d/systems195" "$d/gm-systems"
 - [sta.json](../experiments/stage189/coverage/sta.py)：从物理弧建早晚 Liberty，焊盘单独建输出缓冲。只取寄存器发射的路径；`measured`、`stressed` 为 100 ns、1 ns 结果。原计数器和 RAM 走 `target_scope=native`，不传 `--systems`。
 
 [时钟抽头核对](../experiments/stage189/coverage/gm_clock.py)只覆盖 GLB0 到大交换盒的 1,776 个方向与平面组合、162 个 IOSEL 和 32 个 RAM 时钟入口，另核对表 2.76 的 64 个 CPE 位置。[上游直连写法仅见注释](https://github.com/YosysHQ/prjpeppercorn/blob/c9fbd13c7d671a41285d2cc176842a601611ea3e/gatemate/die.py#L4292-L4305)。现有[内存接线](https://github.com/YosysHQ/prjpeppercorn/blob/c9fbd13c7d671a41285d2cc176842a601611ea3e/gatemate/die.py#L4405-L4413)分别给出 GLB0 → RAM.CLOCK1 和 RAM.CLOCKA[1]/CLOCKB[1] → CPE.RAM_I1/I2。后者的桥接时延不能当作前者的抽头时延，也不能凭目的位置推断中间段。其他边缘选择器不在此清单内。
+
+## 复跑结果：不能把 IOES 记作 0 ps
+
+2027-01-02 UTC，[修订 `7113d354`](https://github.com/DreamZora/xumi/tree/7113d354bc663a86008763b8b1fbbead100fb85c8a9c8362d09dca1b04a6220e) 的 [195 作业](https://github.com/DreamZora/xumi/actions/runs/53282127025/job/165007022441)先完成[整机回放](../experiments/stage189/coverage/evidence/53282127025/gatemate/systems195/summary.json)，再复核其中 12 份[正例镜像、接线及输入](../experiments/stage189/coverage/evidence/53282127025/gatemate/deliveries.tar.xz)。每份 187 周期、373 次观察。恢复用的另两份、两份故障、18 次九档拒绝不重复计入时序样本。
+
+**已知 432 项，仍缺 864 项。** 在 1,296 项[原生计算](../experiments/stage189/coverage/evidence/53282127025/gatemate/gm-systems/bound.json)里，192 项同域、240 项输出可与[独立遍历](../experiments/stage189/coverage/evidence/53282127025/gatemate/gm-systems/coverage.json)和 [OpenSTA 2.0.17](../experiments/stage189/coverage/evidence/53282127025/gatemate/gm-systems/sta.json)逐项对照。前两者一致，OpenSTA 最大绝对差约 0.01343 ps。以下是每个工程六份镜像中，各类已知余量的最小值，单位 ps。不同列可能来自不同种子或方程。
+
+| 工程 | 角 | 同域建立 | 同域保持 | 输出建立 | 输出保持 |
+| --- | --- | ---: | ---: | ---: | ---: |
+| 闸机 | best_spd | 88,859 | 2,907 | 89,892 | 6,060 |
+| 闸机 | worst_spd | 80,155 | 4,935 | 82,758 | 10,540 |
+| 告警 | best_spd | 88,148 | 3,356 | 89,950 | 5,968 |
+| 告警 | worst_spd | 78,981 | 6,102 | 83,170 | 10,317 |
+
+缩至 1 ns 后，216 项建立均为负，余量从 −20,019 到 −5,433 ps；216 项保持未变。恢复 100 ns 后全部复现。每份镜像各删一次最佳角保持要求，另一角不变，删改处失去数值，恢复后报告相同。独热和 IOES 误选每份各检出一次。
+
+**保持风险来自输入短路径。** 624 项输入及 48 项直通检查缺余量。114 条从实际输入出发的物理接收支路里，100 条来自 IN1，14 条来自 IN2。按每份镜像的选择位合并，再分角统计，118 组中有 44 组要求未计入部分贡献正的最小延时，涉及全部 12 份镜像。不能靠拉长周期解决同沿保持。
+
+以闸机默认方程、种子 7、`worst_spd` 为例，`rst` 从 `IO_EB_B0` 经 IN1 选中位 4,822,360。到 `box.kind.D` 的已知数据为 3,996..4,962 ps，捕获时钟为 7,281..8,067 ps，保持要求 −226 ps。按工程输入最早 50 ps 算，余下最小延时至少要 **8,067 − 226 − 3,996 − 50 = 3,795 ps**。同位到 `box.full.D` 还约束了最迟增加量，合并后上限 98,677 ps。若将未知段置零，第一条路径保持余量就是 −3,795 ps。这里算出的是缺失模型需要满足的条件，尚不能断定实物是否违例；仍需确认 IOES 与缓冲、延迟链的计费边界，以及实际输入相对板级时钟的窗口。
+
+另外 192 项缺高低脉宽要求。大交换盒、IOSEL 的两个类别本轮恰好都为 130 / 220 ps（最佳 / 最坏），RAM 到 CPE 桥接为 118 / 200 ps。错平面及三种误借时延均被拒绝并恢复。32 个 RAM 时钟入口仍缺时延数据，不能套用这些数值。两工程的时序均为 `incomplete`，没有获得九档时序资格。
+
+### 原组保持原判据
+
+同修订的 [native 作业](https://github.com/DreamZora/xumi/actions/runs/53282131031/job/165007034030)用[六份计数器和 RAM 交付](../experiments/stage189/coverage/evidence/53282131031/gatemate/deliveries.tar.xz)复验。[覆盖记录](../experiments/stage189/coverage/evidence/53282131031/gatemate/stage189-coverage.json)、[原生分析](../experiments/stage189/coverage/evidence/53282131031/gatemate/stage189-bound.json)与 [OpenSTA 结果](../experiments/stage189/coverage/evidence/53282131031/gatemate/stage189-sta.json)除顶层 `revision` 外分别与[上轮原件](../experiments/stage189/coverage/evidence/53184742594/gatemate)一致。180 项已知余量最大绝对差 0.01467 ps；其中 120 项同时保留缺失支路。不能将同一接收脚上另一条已知支路的数值当作跨 RAM 路径的余量。
