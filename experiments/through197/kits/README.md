@@ -322,3 +322,9 @@ bash experiments/through197/kits/images.sh gatemate
 [双构建 53316125342](https://github.com/DreamZora/xumi/actions/runs/53316125342) 的[修订 `27f29b90d`](evidence/53316125342/revision.txt)在两套程序上均通过 27 组检查。[双状态](evidence/53316125342/physical/features/mixed_controls.json)中三个面积档均为 `d6`，另六档为 `e6`，缺弧或慢线超限时改用快线。[三脚分频器](evidence/53316125342/physical/features/output_shadow.json)用显式异或，每稿 76 组输入通过，移除独占寄存器或反相器均拒绝。两份程序各完成八个技能示例和[两族 48 份无板回放](evidence/53316125342/physical.tar.xz)。
 
 同一修订的 [PIR 53316120914](https://github.com/DreamZora/xumi/actions/runs/53316120914) 在更大的分频器上改用条件翻转时失败。这个失败没有被前述两组分别检出，故另用[未改源码](../../stage190/reset/output_shadow/README.md#四种简写必须在同一份电路成立)检查所有修改同时生效。
+
+### 整体计时不等于缺弧按零处理
+
+[双构建 53317997931](https://github.com/DreamZora/xumi/actions/runs/53317997931)用 [`b1e01e9ed`](evidence/53317997931/revision.txt) 在普通和静态 ORC 上各通过 28 组。[同导体输出](evidence/53317997931/physical/features/egress.json)的镜像是 `0b`。慢角输出建立 / 保持余量为 4,857 / 4,990 ps，快角为 4,882 / 4,982 ps。只去掉慢角的早界时恰好缺一项。两套程序还各完成八组技能复验和[两族 48 份无板回放](evidence/53317997931/physical.tar.xz)。
+
+同版 [PIR 回归](https://github.com/DreamZora/xumi/actions/runs/53317993283)的行为检查通过，测试夹具的固定大小分组未通过静态检查。[后续修订](https://github.com/DreamZora/xumi/actions/runs/53318443495)改用五元素数组切片并断言没有剩余输入。真实 P23 的[输出路径复核](../../../docs/stage-194-eg4-timing.md#垫延迟只计一次)仍保留缺失的外部窗口。

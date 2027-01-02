@@ -1,0 +1,380 @@
+{
+  "default": {
+    "changes": {
+      "after": {
+        "config": null,
+        "coverage": {
+          "arcs": 6,
+          "classes": {
+            "feedthrough": 2
+          },
+          "covered_steps": 0,
+          "missing_arcs": 0,
+          "missing_paths": 0,
+          "missing_routes": 0,
+          "negative_slack": 0,
+          "paths": 2,
+          "routes": 3,
+          "unconstrained": 0
+        },
+        "image_sha256": "590947d648bfd8b687beab57cadcac81191242cc27c7350346486c1f8c9b797d",
+        "mapping": "compact",
+        "package": "pads_4",
+        "part": "tracks_lanes",
+        "pins": {
+          "a": "1",
+          "b": "2",
+          "clk": "3",
+          "q": "4"
+        },
+        "profile": "timing-3",
+        "resources": {
+          "clock": 1,
+          "input": 2,
+          "lut": 1,
+          "output": 1
+        },
+        "revision": "r1",
+        "scenarios": "met",
+        "seed": 1,
+        "status": "implemented",
+        "switches": 3,
+        "timing": "not_verified",
+        "top": "lanes",
+        "worst_known": {
+          "corner": "bench",
+          "slack_ps": "25",
+          "target": "[\"bench\",\"clk\",\"q\",\"I\",\"hold\",true,true]"
+        }
+      },
+      "before": {
+        "config": null,
+        "coverage": {
+          "arcs": 6,
+          "classes": {
+            "feedthrough": 2
+          },
+          "covered_steps": 0,
+          "missing_arcs": 0,
+          "missing_paths": 0,
+          "missing_routes": 0,
+          "negative_slack": 0,
+          "paths": 2,
+          "routes": 3,
+          "unconstrained": 0
+        },
+        "image_sha256": "268636f058e1dd7abf5eb77b734e58f6ad54cf9ace4611b4456bebd354a6f4a4",
+        "mapping": "compact",
+        "package": "pads_4",
+        "part": "tracks_lanes",
+        "pins": {
+          "a": "1",
+          "b": "2",
+          "clk": "3",
+          "q": "4"
+        },
+        "profile": "area-3",
+        "resources": {
+          "clock": 1,
+          "input": 2,
+          "lut": 1,
+          "output": 1
+        },
+        "revision": "r1",
+        "scenarios": "met",
+        "seed": 1,
+        "status": "implemented",
+        "switches": 3,
+        "timing": "not_verified",
+        "top": "lanes",
+        "worst_known": {
+          "corner": "bench",
+          "slack_ps": "10",
+          "target": "[\"bench\",\"clk\",\"q\",\"I\",\"setup\",true,true]"
+        }
+      },
+      "cells": [
+        {
+          "after": {
+            "kind": "input",
+            "site": "pad_a",
+            "site_id": 0
+          },
+          "before": {
+            "kind": "input",
+            "site": "pad_a",
+            "site_id": 0
+          },
+          "changed": false,
+          "name": "a"
+        },
+        {
+          "after": {
+            "kind": "input",
+            "site": "pad_b",
+            "site_id": 1
+          },
+          "before": {
+            "kind": "input",
+            "site": "pad_b",
+            "site_id": 1
+          },
+          "changed": false,
+          "name": "b"
+        },
+        {
+          "after": {
+            "kind": "clock",
+            "site": "pad_clk",
+            "site_id": 2
+          },
+          "before": {
+            "kind": "clock",
+            "site": "pad_clk",
+            "site_id": 2
+          },
+          "changed": false,
+          "name": "clk"
+        },
+        {
+          "after": {
+            "kind": "output",
+            "site": "pad_q",
+            "site_id": 3
+          },
+          "before": {
+            "kind": "output",
+            "site": "pad_q",
+            "site_id": 3
+          },
+          "changed": false,
+          "name": "q"
+        }
+      ],
+      "image": {
+        "after_bytes": 9,
+        "before_bytes": 9,
+        "changed_bytes": 2
+      },
+      "instance": null,
+      "scope": "physical",
+      "sites": [
+        {
+          "after": null,
+          "before": "$lut5",
+          "changed_parameter_bits": null,
+          "site": "lane1"
+        },
+        {
+          "after": "$lut5",
+          "before": null,
+          "changed_parameter_bits": null,
+          "site": "lane4"
+        }
+      ],
+      "status": "ok",
+      "switches": {
+        "added": [
+          "a4",
+          "b4",
+          "q4"
+        ],
+        "removed": [
+          "a1",
+          "b1",
+          "q1"
+        ]
+      }
+    },
+    "rejected": "E_DEVICE_DIFF: before: layout.json does not match layout_sha256"
+  },
+  "static-orc": {
+    "changes": {
+      "after": {
+        "config": null,
+        "coverage": {
+          "arcs": 6,
+          "classes": {
+            "feedthrough": 2
+          },
+          "covered_steps": 0,
+          "missing_arcs": 0,
+          "missing_paths": 0,
+          "missing_routes": 0,
+          "negative_slack": 0,
+          "paths": 2,
+          "routes": 3,
+          "unconstrained": 0
+        },
+        "image_sha256": "590947d648bfd8b687beab57cadcac81191242cc27c7350346486c1f8c9b797d",
+        "mapping": "compact",
+        "package": "pads_4",
+        "part": "tracks_lanes",
+        "pins": {
+          "a": "1",
+          "b": "2",
+          "clk": "3",
+          "q": "4"
+        },
+        "profile": "timing-3",
+        "resources": {
+          "clock": 1,
+          "input": 2,
+          "lut": 1,
+          "output": 1
+        },
+        "revision": "r1",
+        "scenarios": "met",
+        "seed": 1,
+        "status": "implemented",
+        "switches": 3,
+        "timing": "not_verified",
+        "top": "lanes",
+        "worst_known": {
+          "corner": "bench",
+          "slack_ps": "25",
+          "target": "[\"bench\",\"clk\",\"q\",\"I\",\"hold\",true,true]"
+        }
+      },
+      "before": {
+        "config": null,
+        "coverage": {
+          "arcs": 6,
+          "classes": {
+            "feedthrough": 2
+          },
+          "covered_steps": 0,
+          "missing_arcs": 0,
+          "missing_paths": 0,
+          "missing_routes": 0,
+          "negative_slack": 0,
+          "paths": 2,
+          "routes": 3,
+          "unconstrained": 0
+        },
+        "image_sha256": "268636f058e1dd7abf5eb77b734e58f6ad54cf9ace4611b4456bebd354a6f4a4",
+        "mapping": "compact",
+        "package": "pads_4",
+        "part": "tracks_lanes",
+        "pins": {
+          "a": "1",
+          "b": "2",
+          "clk": "3",
+          "q": "4"
+        },
+        "profile": "area-3",
+        "resources": {
+          "clock": 1,
+          "input": 2,
+          "lut": 1,
+          "output": 1
+        },
+        "revision": "r1",
+        "scenarios": "met",
+        "seed": 1,
+        "status": "implemented",
+        "switches": 3,
+        "timing": "not_verified",
+        "top": "lanes",
+        "worst_known": {
+          "corner": "bench",
+          "slack_ps": "10",
+          "target": "[\"bench\",\"clk\",\"q\",\"I\",\"setup\",true,true]"
+        }
+      },
+      "cells": [
+        {
+          "after": {
+            "kind": "input",
+            "site": "pad_a",
+            "site_id": 0
+          },
+          "before": {
+            "kind": "input",
+            "site": "pad_a",
+            "site_id": 0
+          },
+          "changed": false,
+          "name": "a"
+        },
+        {
+          "after": {
+            "kind": "input",
+            "site": "pad_b",
+            "site_id": 1
+          },
+          "before": {
+            "kind": "input",
+            "site": "pad_b",
+            "site_id": 1
+          },
+          "changed": false,
+          "name": "b"
+        },
+        {
+          "after": {
+            "kind": "clock",
+            "site": "pad_clk",
+            "site_id": 2
+          },
+          "before": {
+            "kind": "clock",
+            "site": "pad_clk",
+            "site_id": 2
+          },
+          "changed": false,
+          "name": "clk"
+        },
+        {
+          "after": {
+            "kind": "output",
+            "site": "pad_q",
+            "site_id": 3
+          },
+          "before": {
+            "kind": "output",
+            "site": "pad_q",
+            "site_id": 3
+          },
+          "changed": false,
+          "name": "q"
+        }
+      ],
+      "image": {
+        "after_bytes": 9,
+        "before_bytes": 9,
+        "changed_bytes": 2
+      },
+      "instance": null,
+      "scope": "physical",
+      "sites": [
+        {
+          "after": null,
+          "before": "$lut5",
+          "changed_parameter_bits": null,
+          "site": "lane1"
+        },
+        {
+          "after": "$lut5",
+          "before": null,
+          "changed_parameter_bits": null,
+          "site": "lane4"
+        }
+      ],
+      "status": "ok",
+      "switches": {
+        "added": [
+          "a4",
+          "b4",
+          "q4"
+        ],
+        "removed": [
+          "a1",
+          "b1",
+          "q1"
+        ]
+      }
+    },
+    "rejected": "E_DEVICE_DIFF: before: layout.json does not match layout_sha256"
+  }
+}
