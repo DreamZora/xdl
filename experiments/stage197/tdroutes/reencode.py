@@ -11,7 +11,7 @@ from ..td.__main__ import execute
 
 def main():
     cli = argparse.ArgumentParser(description=__doc__)
-    cli.add_argument("--mode", choices=("raw", "pins", "route", "place"), required=True)
+    cli.add_argument("--mode", choices=("raw", "pins", "route", "place", "encode"), required=True)
     for field in ("td-root", "license-dir", "out", "inputs"):
         cli.add_argument("--" + field, type=Path, required=True)
     args = cli.parse_args()
@@ -34,10 +34,12 @@ def main():
             steps.append("place -eco")
         if args.mode in ("place", "route"):
             steps.append("route -eco")
+        if args.mode != "encode":
+            steps.append("report_route_status -drc")
         save_report(root / "flow.tcl", """import_device eagle_s20.db -package EG4S20NG88 -speed NA
 set_param flow thread 1
 read_pnl ./original.pnl
-""" + "".join(cmd+"\n" for cmd in steps) + """report_route_status -drc
+""" + "".join(cmd+"\n" for cmd in steps) + """
 write_pnl ./check.pnl -cro -v
 bitgen -bit ./design.bit
 """)
