@@ -2,11 +2,13 @@
 from argparse import ArgumentParser
 import json
 import os
+import subprocess
 from pathlib import Path
 
 from ....evidence_output import save_report
 from ....stage133bind.sandbox import libs
 from ...td.reports import require
+from ...td.__main__ import BOX
 from ...tdcarry.change import REVISION
 from ...tdcarry.joint import CASES, mount
 from ...tddata.boards import ROUTING, OWNERSHIP, SPECIAL
@@ -53,7 +55,13 @@ def reader(args):
                 mount(cmd, sample/name, f"vendor/{case}/{name}")
             mount(cmd, prior/"expanded"/case/"delivery", "prior/"+case)
         mount(cmd, args.production, "actual")
-    proc = run([*cmd, "/usr/bin/python3", "-SB", "/review.py", args.action], args.out/"audit.log")
+    # CPU 3 also hosts other offline comparisons. Keep the compute cap,
+    # but do not count time waiting for that CPU as verification work.
+    proc = subprocess.run(["prlimit", "--cpu=180", "--", *BOX, *cmd,
+                           "/usr/bin/python3", "-SB", "/review.py", args.action],
+                          stdin=subprocess.DEVNULL, env={"PATH":"/usr/bin:/bin"},
+                          capture_output=True, text=True, timeout=900)
+    save_report(args.out/"audit.log", proc.stderr)
     save_report(args.out/"report.json", proc.stdout)
     require(proc.returncode == 0, args.action)
 
