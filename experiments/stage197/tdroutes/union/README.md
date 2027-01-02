@@ -53,4 +53,18 @@ records=(--edge "$p/edge-prepare-1/private/extra.json"
          --turns "$p/edge-long-1/private/short.json")
 ```
 
-[分项结果与余项](../../../../docs/stage-194-eg4-union.md)
+### 覆盖 88 个普通数据接收脚
+
+长线来源补齐以后，重查所有接脚、所有已选字段和全部原有备选。沿用上述 `audit` 与 `p`：
+
+```bash
+records=(--edge "$p/edge-prepare-1/private/extra.json"
+         --aliases "$p/alias-resolved-1/witness.json"
+         --targeted "$p/source-read-1/data/targeted.json"
+         --turns "$p/edge-review-2/private/turns.json")
+"${audit[@]}" --out "$p/union-prepare-3" prepare "${records[@]}"
+"${audit[@]}" --out "$p/union-native-3" produce --prepared "$p/union-prepare-3"
+"${audit[@]}" --out "$p/union-check-3" verify "${records[@]}" --production "$p/union-native-3"
+```
+
+用[第三批独立记录](evidence/e05ba350/88/report.json)核对 `after` 的 88 个接收脚、239 个已选目的与 126 个备选、13 处借表、4 处同码和 8 处下边界。七稿每份都要有 54 张网、2,428 位接线和 3,408 位完整窗口，`wrong` 和 `unresolved` 都必须为零。[分项结果和范围](../../../../docs/stage-194-eg4-union.md)。
