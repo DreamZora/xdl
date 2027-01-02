@@ -1,0 +1,62 @@
+{
+  "groups": {
+    "serial": {
+      "old_bits": 2062,
+      "old_wrong": 0,
+      "old_fields": 370,
+      "old_unique": 312,
+      "added_bits": 8562,
+      "added_wrong": 0,
+      "added_fields": 2311,
+      "added_ambiguous": 1946,
+      "added_unique": 365,
+      "old_ambiguous": 58
+    },
+    "hand": {
+      "added_bits": 1395,
+      "added_wrong": 0,
+      "added_fields": 362,
+      "added_ambiguous": 314,
+      "old_bits": 235,
+      "old_wrong": 0,
+      "old_fields": 39,
+      "old_unique": 33,
+      "added_unique": 48,
+      "old_ambiguous": 6
+    },
+    "blink": {
+      "added_bits": 1315,
+      "added_wrong": 0,
+      "added_fields": 360,
+      "added_ambiguous": 316,
+      "old_bits": 182,
+      "old_wrong": 0,
+      "old_fields": 27,
+      "old_unique": 25,
+      "added_unique": 44,
+      "old_ambiguous": 2
+    },
+    "monitor": {
+      "added_bits": 4275,
+      "added_wrong": 0,
+      "added_fields": 1158,
+      "added_ambiguous": 975,
+      "added_unique": 183,
+      "old_bits": 1027,
+      "old_wrong": 0,
+      "old_fields": 189,
+      "old_unique": 159,
+      "old_ambiguous": 30
+    }
+  },
+  "first": {},
+  "controls": [
+    "field value",
+    "field value",
+    "field width"
+  ],
+  "total": {
+    "bits": 19053,
+    "wrong": 0
+  }
+}
