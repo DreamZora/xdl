@@ -109,6 +109,35 @@ def passive(binary, root, deliver, reference, profiles):
     return dict(profiles=len(profiles), inactive=bit, active=[zero, one], restored=True)
 
 
+def fixed_checks(binary, root, deliver):
+    from .words import modbus
+    device = (ORIGINAL.parent/"device.toml").read_text().replace("ccitt_false", "modbus")
+    device = device.replace("frames = [{source = [0, 1]}]", """frames = [
+    {prefix=[49,50,51,52,53,54,55,56,57],checksum=true},
+    {source=[0,1], reset=true, checksum=true},
+    {reset=true, data=[0xec,0x64], zero_pad=188},
+    {checksum=true},
+    {reset=true, data=[0xae,0xfb,0,0,0,0,0,0,0,0], checksum=true},
+]""")
+    source = (ORIGINAL/"demo.xum").read_text()
+    pins = (ORIGINAL/"pins.json").read_text()
+    fixed = [b"123456789", bytes.fromhex("ec64")+bytes(188), bytes.fromhex("aefb")+bytes(8)]
+    require([modbus(v).hex() for v in fixed] == ["374b", "5d01", "6044"], "wire checks")
+    for name, word in (("original", 0x6e), ("changed", 0x1e), ("undo", 0x6e)):
+        design = source.replace("a ^ b", "a & b") if name == "changed" else source
+        image = deliver("modbus-"+name, device=device, source="demo.xum", pins=pins, design=design)
+        expected = b"".join(v+modbus(v) for v in (fixed[0], bytes([word]), *fixed[1:]))
+        require(image == expected, "fixed commands or payload changed")
+        if name == "original":
+            baseline = image
+            for index in (9, 11, 204, 217):
+                readback.inspect(binary, root/"part/device.toml", readback.flip(image, index),
+                                 "--bit", "1", reject=True)
+    require(image == baseline, "payload recovery")
+    info = readback.bits(binary, root/"part/device.toml", image, {1: (1, True), 7: (0, True)})
+    return dict(**info, rejected=4, restored=True)
+
+
 def run(binary, root):
     prefix = isolate(binary, root) + ["/xumi", "implement"]
     (root / "part").mkdir()
@@ -183,6 +212,7 @@ members = [{site="first",bit=8,value=false}]
     return {"bytes": len(reference), "profiles": profiles, "image_controls": detected,
             "device_controls": list(faults), "restored": True, "group_resources": resources,
             "bank_ranges": {"bytes": len(ranged), "rejected": list(spans), "restored": True},
+            "modbus": fixed_checks(binary, root, deliver),
             "words": words.exercise(binary, deliver, ORIGINAL),
             "blocks": exercise(deliver, ORIGINAL), "initialization": initialization.exercise(deliver),
             "span": span.exercise(deliver, ORIGINAL), "image_only": readback.exercise(binary, root)}

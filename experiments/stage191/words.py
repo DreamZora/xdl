@@ -27,11 +27,15 @@ def column(data, address, mark):
             mix = ((word >> i) ^ (plane >> 31)) & 1
             plane = ((plane << 1) & 0xffffffff) ^ (0xf4acfb13 if mix else 0)
     body = header + data + pack("<IH", 0 if address == 4 else plane, 0)
+    return body + modbus(body)
+
+
+def modbus(body):
     state = 0xffff
     for byte in body:
         for i in range(8):
             state = (state >> 1) ^ (0xa001 if (state ^ (byte >> i)) & 1 else 0)
-    return body + pack("<H", state)
+    return pack("<H", state)
 
 
 def exercise(binary, deliver, original):

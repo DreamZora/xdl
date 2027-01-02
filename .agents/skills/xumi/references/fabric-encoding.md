@@ -32,6 +32,8 @@ xumi implement "$d/timed.xum" --pins "$d/pins.json" --device-data "$d" --out fra
 
 ## 需要在局部校验之外写长度吗？
 
+普通帧若按 CRC-16/MODBUS 低字节在前校验，设 `[recipe]` 下的 `crc="modbus"`。例如 `{reset=true,data=[49,50,51,52,53,54,55,56,57],checksum=true}` 应在九个字节后发 `37 4b`。独立命令各自 `reset=true`，否则沿用上帧状态。若要让尾部零也计入本次校验，写在 `data` 内或用[下一帧追加校验](../../../../docs/stage-191-modbus.md)；`zero_pad` 在本帧校验之后。逐记录的 `crc16_modbus` 独立于普通帧。
+
 `length` 在块内写负载的字节数；`[recipe]` 的 `block_length=2` 则在每个实发块前写两字节大端**位数**，覆盖整块但不含长度本身。`crc="umts"` 选择初值 0 的局部校验，帧用 `reset=true` 重新开始。`zero_pad=4` 在尾部加四个零字节，计入位数和扫描预算。
 
 [完整数据](../../../../experiments/stage191/blocks/device.toml)的 `header` 按顺序组合 `{text="lane:"}` 和 `{crc32_mpeg2="blocks"}` 或 `{crc32_mpeg2="transfer"}`。两种校验都输出低位在前的 32 位二进制文本，只有后者把外部长度也计入。文件头不参与校验。

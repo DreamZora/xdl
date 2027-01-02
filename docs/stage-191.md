@@ -31,7 +31,7 @@ xumi implement "$d/timed.xum" --device-data "$d" --pins "$d/pins.json" \
 
 ## 帧长、纠错和发送次序
 
-[原帧语法](../experiments/fabric/encoding.md)继续支持连续块、条件、裁零和两种 CRC。具名描述的 `requires` 可列 `groups`、`frames`。schema 2 中，有 `source` 且使用 `when` 或 `trim` 时须以根字段 `zero_reset` 标明硬件复位到零的依据。工具检查声明存在且非空；内容须由器件作者核实。CRC 的 `reset=true` 不是硬件复位。schema 1 仍按原包合同读取。
+[原帧语法](../experiments/fabric/encoding.md)继续支持连续块、条件及裁零。普通帧可选 `ccitt_false`、`x25`、`umts` 或 [`modbus`](stage-191-modbus.md)。具名描述的 `requires` 可列 `groups`、`frames`。schema 2 中，有 `source` 且使用 `when` 或 `trim` 时须以根字段 `zero_reset` 标明硬件复位到零的依据。工具检查声明存在且非空；内容须由器件作者核实。CRC 的 `reset=true` 不是硬件复位。schema 1 仍按原包合同读取。
 
 一个 `[[recipe.frames]]` 里的 `bank` 代替 `source`，不可再指定 `source`、`when` 或 `trim`。原有静态 `data` 在帧组之前，外层长度计算整个负载。前缀、头部校验、负载校验和尾部顺序不变。
 
