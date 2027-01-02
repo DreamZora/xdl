@@ -1,0 +1,97 @@
+{
+  "revision": "c029a582f0a8ba0d7c4ff12b25ca41d78895678c301a91621ab1ef458a782856",
+  "behavioral": {
+    "A6C50962": {
+      "f_low_errors": 0,
+      "g_low_errors": 22
+    },
+    "0962A6C5": {
+      "f_low_errors": 0,
+      "g_low_errors": 22
+    }
+  },
+  "changed_rows": {
+    "z2_0": {
+      "first": [
+        0,
+        0
+      ],
+      "low": [
+        1,
+        0
+      ],
+      "high": [
+        0,
+        6
+      ],
+      "restore": [
+        1,
+        6
+      ]
+    },
+    "z2_1": {
+      "first": [
+        0,
+        0
+      ],
+      "low": [
+        1,
+        0
+      ],
+      "high": [
+        0,
+        6
+      ],
+      "restore": [
+        1,
+        6
+      ]
+    },
+    "z3_0": {
+      "first": [
+        0,
+        0
+      ],
+      "low": [
+        1,
+        0
+      ],
+      "high": [
+        0,
+        6
+      ],
+      "restore": [
+        1,
+        6
+      ]
+    },
+    "z3_1": {
+      "first": [
+        0,
+        0
+      ],
+      "low": [
+        1,
+        0
+      ],
+      "high": [
+        0,
+        6
+      ],
+      "restore": [
+        1,
+        6
+      ]
+    }
+  },
+  "controls": 16,
+  "native": 16,
+  "rows": 32,
+  "rejected": [
+    "logical row",
+    "logical row",
+    "logical row",
+    "extra payload"
+  ],
+  "restored": true
+}

@@ -44,4 +44,21 @@ taskset -c 3 python3 -B -m experiments.stage197.tdhalves.compare verify \
 
 ### 独立 RTL 的初次定位
 
-`01f2be11` 的两份 [RTL](logic5.v) 均生成一个 AL_MAP_LUT5，布线后均为 L 的第 0 组 `LSFMUX0=FUNC5`。A 至 E 脚与原序相同。检查器应从实际 `INIT` 和 `INIT_LUTF0/G0` 分别恢复；假设 E=0 选 F、E=1 选 G，独立 32 行的输出需全部一致。保留颠倒半表试验。两稿另将利用已校准的片内地址读取实际主帧。**不利用这两份输入拟合位址。** 后四处显式组合的地址按 F 后接 G 的行序冻结；E 必须来自 P11，另四脚和 P10 不动。增加低半半表原稿和双侧改动的撤回，核对恢复后的完整主帧负载。
+`01f2be11` 的两份 [RTL](logic5.v) 均生成一个 AL_MAP_LUT5，布线后均为 L 的第 0 组 `LSFMUX0=FUNC5`。A 至 E 脚与原序相同。检查器应从实际 `INIT` 和 `INIT_LUTF0/G0` 分别恢复；假设 E=0 选 F、E=1 选 G，独立 32 行的输出需全部一致。保留颠倒半表试验。两稿另将利用已校准的片内地址读取实际主帧。**不利用这两份输入拟合位址。** 后四处显式组合的地址按 F 后接 G 的行序冻结；E 必须来自 P11，另四脚和 P10 不动。增加两半表均有改动后的撤回，核对恢复后的完整主帧负载。
+
+### 用既有字段复核五输入组合
+
+沿用前节的目录和 `collect`。ORIGIN 为[单表五稿](../tdtruth/README.md)含 first、inverse 的目录，用它与五对训练样本的下一行求原步长，恢复行为 RTL 经 TD 自行选择的位置。该步骤发生于核对侧。
+
+```bash
+collect logic5
+taskset -c 3 python3 -B -m experiments.stage197.tdhalves.five project \
+    --kit "$KIT" --prepared "$PRIVATE/prepared" --out "$PRIVATE/project5"
+collect func5
+taskset -c 3 python3 -B -m experiments.stage197.tdhalves.five verify \
+    --logic "$PRIVATE/logic5" --func "$PRIVATE/func5" --native "$PRIVATE/project5/native" \
+    --prepared "$PRIVATE/prepared" --origin "$ORIGIN" --down "$TRAINING/x1y55z0" \
+    --out "$PRIVATE/verification5"
+```
+
+[实际变化](evidence/c0c1d7c1/report.json)以相邻两稿为准，按 F、G 分列。缺失路径仍须报告为未知。
