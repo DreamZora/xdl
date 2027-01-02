@@ -109,11 +109,13 @@ def audit():
     for name in ("taps", "enables"):
         if name in merged.split(","):
             claims[name] = site_additions(name, packages["combined"])
-    for name in ("leaves","fx","ingress"):
+    for name in ("leaves","fx","ingress","arcs"):
         if name in merged.split(","):
             claims[name] = switches(name, packages["combined"])
     if "unused" in merged.split(","):
         claims["unused"], report["unused_checks"] = pads(packages["combined"])
+    if "boundary" in merged.split(","):
+        claims["boundary"], report["boundary_checks"] = boundary(packages["combined"])
     claim(claims.items())
     report["groups"] = {k:dict(bits=len(g),ones=sum(g.values())) for k,g in claims.items()}
     selected = {k:{k:g} for k,g in raw.items()}
@@ -143,6 +145,10 @@ def audit():
             added = additions(old, chosen, previous, footprint(graph))
             result = audit_expansion(before, after, ref, previous, groups, committed=added)
             if name == "combined" and "ingress" in groups:
+                if "arcs" in groups:
+                    report.setdefault("arc_activation", {})[case] = arcs(graph, case)
+                if "boundary" in groups:
+                    report.setdefault("clock_entry", {})[case] = verify_entry(graph, Path("/combined",case))
                 report.setdefault("ingress", {})[case] = ingress(Path("/combined", case), case, groups["ingress"])
                 report.setdefault("inventory", {})[case] = count_writes(
                     graph, Path("/combined", case), case, chosen, after, ref)
@@ -210,6 +216,8 @@ def switches(label, package):
         clock = {s:v for s,v in expected.items() if not s.startswith("reset")}
         check(len(clock) == 6 and all(len(v) == 4 and clock[s[:-1]+"0"] == clock[s[:-1]+"3"]
                                       for s,v in clock.items()), "rail choices")
+    elif label == "arcs":
+        check(len(expected) == len(values) == sum(values.values()) == 14, "arc count")
     elif label == "ingress":
         check(len(expected) == 12 and len(values) == 6 and sum(values.values()) == 6, "ingress count")
         check(all(len(v) == 1 and expected[s[:-1]+"0"] == expected[s[:-1]+"3"]
@@ -240,7 +248,7 @@ def pads(package):
         check(len(groups) == 1 and groups[0]["name"] == "unused_pullup", "not a pull-up")
         check(groups[0]["triggers"] == ["led"], "wrong unused-pad trigger")
         check(groups[0]["members"] == [anchor,*expected], "unused-pad members")
-    groups = package["groups"]
+    groups = [g for g in package["groups"] if g["name"] == "unused_pullup"]
     verify(groups)
     rejected = [reject("not a pull-up", verify, []),
                 reject("wrong unused-pad trigger", verify, [dict(groups[0],triggers=["clk"])]),
@@ -289,6 +297,104 @@ def ingress(root, case, fields):
                               reject("wrong ingress request", validate, actual | {key:(name,1-level)}),
                               reject("wrong ingress request", validate, {k:v for k,v in actual.items() if k != key})]
         validate(actual)
+    return result
+
+
+def boundary(graph):
+    fields = json.loads(Path("/boundary.json").read_bytes())
+    outputs = json.loads(Path("/activation.json").read_bytes())
+    expected = {k:dict(v) for k,v in (outputs | fields["sites"] | fields["switches"]).items()}
+    expected["persistent_pins"] = dict(fields["config"])
+    claim(expected.items())
+    check({k:len(v) for k,v in expected.items()} == dict(clk=2, key_n=2, global_in=1, global_mux=3,
+          P23=4, led=6, persistent_pins=2), "calibrated positions")
+    values = {p:v for entries in expected.values() for p,v in entries.items()}
+    sites = {s["name"]:s for s in graph["sites"]}
+    actual = {}
+    for s in graph["sites"]+graph["switches"]:
+        selected = {w["bit"]:w["value"] for w in s.get("writes",[]) if w["bit"] in values}
+        if selected:
+            actual[s["name"]] = selected
+    check(len(graph["groups"]) == 2, "group inventory")
+    group = graph["groups"][1]
+    anchor, *members = group["members"]
+    check(anchor == dict(site="clk",**sites["clk"]["writes"][0]) and group["triggers"] == ["clk"],
+          "control trigger")
+    check(all(s["resource"] == "persistent_control" for s in members), "control resource")
+    actual[group["name"]] = {w["bit"]:w["value"] for w in members}
+
+    def verify(row):
+        check(row == expected, "boundary control")
+
+    verify(actual)
+    omitted = actual | {"persistent_pins":dict(list(actual["persistent_pins"].items())[1:])}
+    rejected = [reject("boundary control", verify, omitted)]
+    verify(actual)
+    return values, rejected
+
+
+def verify_entry(graph, root):
+    layout = json.loads((root/"layout.json").read_bytes())
+    table = json.loads((root/"report.json").read_bytes())["device_bindings"]
+    edges = {(s["from"],s["index"]):s["name"] for s in table["switches"]}
+    nets = {edges[tuple(hop)]:net for net,path in layout["routes"].items() for hop in path}
+    clk, = [graph["sites"][i] for i in layout["sites"] if graph["sites"][i]["name"] == "clk"]
+
+    def trace(origin, used):
+        check(origin == "clock_pad_out", "old clock entry")
+        chain = [s for s in graph["switches"] if s["from"] in (origin,"clock_global")]
+        check({s["name"]:(s["from"],s["to"]) for s in chain} == {
+            "global_in":(origin,"clock_global"),"global_mux":("clock_global","source")}, "clock chain")
+        check(used["global_in"] == used["global_mux"] == used["spine3"], "different clock net")
+        if "spine0" in used:
+            check(used["spine0"] == used["spine3"], "split clock net")
+
+    origin = clk["pins"]["p"]
+    trace(origin,nets)
+    rejected = []
+    if root.name == "base":
+        rejected = [reject("old clock entry", trace, "source", nets),
+                    reject("different clock net", trace, origin, nets | {"global_in":"other"})]
+        trace(origin,nets)
+    return dict(rails=1+int("spine0" in nets), rejected=rejected)
+
+
+def arcs(graph, case):
+    old = load("/prior-edges.toml")
+    record = json.loads(Path("/arcs.json").read_bytes())
+    wanted = {name:dict(pairs) for name,pairs in record.items()}
+
+    def selected(root):
+        layout = json.loads((root/"layout.json").read_bytes())
+        table = json.loads((root/"report.json").read_bytes())["device_bindings"]
+        edges = {(s["from"],s["index"]):s["name"] for s in table["switches"]}
+        return {edges[tuple(hop)]:net for net,path in layout["routes"].items() for hop in path}
+
+    def identity(values):
+        check(values == wanted, "changed switch owner")
+
+    previous = {s["name"]:s for s in old["switches"]}
+    before = selected(Path("/old",case))
+    after = selected(Path("/combined",case))
+    check(wanted.keys() <= before.keys() & after.keys(), "not selected")
+    actual = {}
+    for s in graph["switches"]:
+        name = s["name"]
+        if name not in wanted:
+            continue
+        old_edge = previous[name]
+        check(before[name] == after[name] and all(s[k] == old_edge[k] for k in ("from","to")),
+              "switch identity")
+        prior = {w["bit"]:w["value"] for w in old_edge["writes"]}
+        settings = {w["bit"]:w["value"] for w in s["writes"]}
+        check(prior.items() <= settings.items(), "old selector settings")
+        actual[name] = {p:v for p,v in settings.items() if p not in prior}
+    identity(actual)
+    result = dict(selected=len(actual), edges=len(after), assigned=sum(map(len,actual.values())))
+    if case == "base":
+        a,b = sorted(actual)[:2]
+        result["rejected"] = reject("changed switch owner", identity, actual | {a:actual[b],b:actual[a]})
+        identity(actual)
     return result
 
 
