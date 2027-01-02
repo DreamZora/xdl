@@ -154,3 +154,41 @@ python3 -B -m experiments.stage191 "$xumi"
 [配置值直接按位存储](stage-186-packed.md)：对照已经使用导线分页的 `30ade7c0`，两族四组工作负载从复查到完整文件关闭节省 21.84%～41.00%。原来按位返回字节的接口仍可用，独立重编码与 PIR 实际交付完全相同。整条命令没有稳定提速。
 
 [EG4 的局部复查](stage-197-tddata.md)按实际样本逐帧比较改表负载；[原脚未动时的改道](stage-194-eg4-pins.md)说明换脚引起的差分不能简单叠加。观察模型故意留白的外围与真实芯片的默认配置须分开。
+
+## 校验按数据字还是按位平面计算
+
+`bank` 除原有 `fields`、`records` 和 `ecc` 外，可以二选一增加以下字段。两种写法都以传输的实际字节为准，保持配置位址不变。用 `xumi device inspect DIR --image FILE --bit N` 检查输入和字节后，另查预期功能。[算例与反例](../experiments/stage191/word-checks.md)也覆盖非字节对齐的来源、重叠的来源和增量修改。
+
+### 一次连续写入，校验每个字及其地址标签
+
+```toml
+[recipe.frames.bank.tagged_words]
+tag_shift = 4
+tag_bits = 3
+setup = [{command=0x31, value=0x41627394}]
+idle = [0x1234]
+port = 0x47
+count_prefix = 0x80000000
+count_bits = 12
+crc32c_header = 1
+```
+
+- 只用于 32 位字，不带逐条 `fields`。按 `bank.endian` 写出每一对 `command, value`，再写可选的 `idle` 字、`port`、字数头、帧数据、`crc32c_header` 和校验。字数头是 `count_prefix` 低 `count_bits` 位填入**含补帧和 ECC 的实发数据字数**。示例发送 6 个字时为 `0x80000006`。头尾开销共计最多 256 字节。
+- 每个数据字先按低位到高位送入 32 位，再按相同顺序送入对应命令从 `tag_shift` 开始的 `tag_bits` 位。例中首个写值标签为 3，帧数据每个字标签为 4。CRC-32C 右移，初值和末异或均为 0；不将命令头、空操作或外层前后缀当作写值。
+
+### 每条记录有自己的两种校验
+
+```toml
+[recipe.frames.bank.record_checks]
+prefix_bytes = 3
+first = [65]
+last = [90]
+gap_bytes = 2
+crc16_modbus = true
+plane_crc32 = {polynomial=0xf4acfb13, initial=1, zero_ranges=[[4,4]]}
+```
+
+首尾记录在定长前导左侧写 `first`、`last`，前导其余字节为零。之后依次为原 `fields`、帧内容、可选的平面校验、`gap_bytes` 个零、可选的 CRC16/MODBUS。前导、间隙分别最多 256 字节。只有一条记录时不要指定相互矛盾的标志。
+
+- `plane_crc32` 仅对帧内容生效。按指定端序解释 32 位字，先遍历所有字的第 31 位，再遍历第 30 位，依次到第 0 位。按 `initial` 和指定的奇数生成多项式左移，结果按同一端序发送，不作末异或。`zero_ranges` 按**记录地址**递增给出闭区间，不可重叠；这些地址仍占 4 字节校验槽，槽值为零。
+- `crc16_modbus` 从每条记录的第一个前导字节算到间隙末尾，包含任何前置校验，低字节先发。区末补帧不套用逐条记录的头尾。复用缓存时，只有来源不变且整份配方相同才能复用这条记录的完整字节。

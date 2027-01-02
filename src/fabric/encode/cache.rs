@@ -101,7 +101,8 @@ impl Transfer {
         if let Some(bank) = &frame.bank {
             // The recipe is identical and banks cannot be trimmed. A record
             // therefore has the same payload offset even if a previous packet
-            // changed length. Recheck all headers, padding, ranges and budget.
+            // changed length. Record-local checks travel with the bytes;
+            // bank-wide checks, ranges, padding and budgets are reevaluated.
             let saved = old.map(|(packet, bits)| (packet.payload(frame), bits));
             bank.append(
                 config,

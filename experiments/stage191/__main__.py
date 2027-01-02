@@ -9,7 +9,7 @@ import subprocess
 from tempfile import TemporaryDirectory
 
 from experiments.stage133bind.sandbox import isolate
-from experiments.stage191 import initialization, readback, span
+from experiments.stage191 import initialization, readback, span, words
 from experiments.stage191.transport import exercise
 
 
@@ -156,6 +156,7 @@ members = [{site="first",bit=8,value=false}]
     return {"bytes": len(reference), "profiles": profiles, "image_controls": detected,
             "device_controls": list(faults), "restored": True,
             "bank_ranges": {"bytes": len(ranged), "rejected": list(spans), "restored": True},
+            "words": words.exercise(binary, deliver, ORIGINAL),
             "blocks": exercise(deliver, ORIGINAL), "initialization": initialization.exercise(deliver),
             "span": span.exercise(deliver, ORIGINAL), "image_only": readback.exercise(binary, root)}
 

@@ -56,3 +56,9 @@ checksum = true
 `count` 包括第一帧。连续取数时省略 `stride_bits`。只移动来源，`when` 的位址固定；`reset` 在每次实际发送前生效。首帧须续算命令时把首帧单列。[长帧示例](../../../../experiments/stage191/span/README.md)用三条声明输出一个命令和 1,259 个数据块，合成镜像第 312,233 字节（零起）为 `6e`。独立封装每帧用 `repeat`，整组只写一次长度则用 `bank`。
 
 位址按逻辑位计，不必按编译器内部字节布局重排。改传输位序后，先用 `device inspect DIR --bit 0` 核对原站点和参数，再按 `recipe.order` 查输出字节；[独立位图接口](../../../../docs/stage-191.md#从已复查的位表到传输)仍使用每位一个字节的 0 或 1。
+
+## 从实发字节验证地址和两层校验
+
+整段共享一次校验用 [`bank.tagged_words`](../../../../docs/stage-191.md#一次连续写入校验每个字及其地址标签)。`port=0x47, tag_shift=4, tag_bits=3` 的数据标签是 4。字数含区末补帧，不含头。若每个记录都独立校验，用 [`bank.record_checks`](../../../../docs/stage-191.md#每条记录有自己的两种校验)：`plane_crc32` 先读所有字的最高位；`crc16_modbus=true` 再覆盖前导、数据、平面校验及间隙。`zero_ranges=[[4,4]]` 保留地址 4 的四字节校验槽并填零，不能删列。两者不要混用。
+
+先跑 `xumi device check DIR`，用 `xumi device inspect DIR --image FILE --bit 0` 从交付复查。实际传输按[独立算例](../../../../experiments/stage191/words.py)核对；若只是改一位，要同时查相应校验和相邻记录，不能只查文件长度。

@@ -5,6 +5,9 @@ use serde::{Deserialize, Serialize};
 use std::collections::HashSet;
 use std::ops::Range;
 
+mod checks;
+mod words;
+
 #[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
 #[serde(deny_unknown_fields)]
 pub struct Bank {
@@ -16,6 +19,10 @@ pub struct Bank {
     fields: Vec<Field>,
     pub(in crate::fabric) records: Vec<Record>,
     ecc: Option<Ecc>,
+    #[serde(skip_serializing_if = "Option::is_none")]
+    record_checks: Option<checks::RecordChecks>,
+    #[serde(skip_serializing_if = "Option::is_none")]
+    tagged_words: Option<words::TaggedWords>,
 }
 
 #[derive(Debug, Clone, PartialEq, Eq, Copy, Serialize, Deserialize)]
@@ -153,13 +160,24 @@ impl Ecc {
     }
 }
 
+struct Geometry {
+    data_bits: usize,
+    prefix: usize,
+    suffix: usize,
+    record_bytes: usize,
+    pad_bits: usize,
+    burst_bytes: usize,
+}
+
+impl Geometry {
+    fn check(&self, config: &mut Config, start: usize) -> Result<(), String> {
+        config.cover(start, self.data_bits, true)?;
+        config.charge(self.record_bytes * 8 - self.data_bits)
+    }
+}
+
 impl Bank {
     pub(in crate::fabric) fn data_bits(&self) -> Result<usize, String> {
-        let (size, _, width, _) = self.geometry()?;
-        Ok(size - width)
-    }
-
-    fn geometry(&self) -> Result<(usize, usize, usize, usize), String> {
         if self.records.is_empty()
             || self.frame_bytes == 0
             || self.word_bytes == 0
@@ -171,14 +189,19 @@ impl Bank {
             .frame_bytes
             .checked_mul(8)
             .ok_or("frame size overflow")?;
-        let pad = self
-            .padding
-            .checked_mul(bits)
-            .ok_or("padding size overflow")?;
         let width = match &self.ecc {
             Some(ecc) => ecc.width(bits)?,
             None => 0,
         };
+        Ok(bits - width)
+    }
+
+    fn geometry(&self) -> Result<Geometry, String> {
+        let data_bits = self.data_bits()?;
+        let pad = self
+            .padding
+            .checked_mul(self.frame_bytes * 8)
+            .ok_or("padding size overflow")?;
         let mut header = 0;
         for field in &self.fields {
             if field.bytes == 0 || field.bytes > 256 - header {
@@ -186,7 +209,26 @@ impl Bank {
             }
             header += field.bytes;
         }
-        Ok((bits, pad, width, header))
+        let (prefix, suffix) = self
+            .record_checks
+            .as_ref()
+            .map_or(Ok((0, 0)), |envelope| envelope.geometry(self))?;
+        let burst_bytes = self
+            .tagged_words
+            .as_ref()
+            .map_or(Ok(0), |tag| tag.geometry(self))?;
+        let record_bytes = header + prefix + self.frame_bytes + suffix;
+        if record_bytes > usize::MAX / 8 {
+            return Err("record size overflow".into());
+        }
+        Ok(Geometry {
+            data_bits,
+            prefix: header + prefix,
+            suffix,
+            record_bytes,
+            pad_bits: pad,
+            burst_bytes,
+        })
     }
 
     fn ends_region(&self, index: usize) -> bool {
@@ -203,15 +245,21 @@ impl Bank {
         order: Order,
         bits: &mut super::decode::Readback,
     ) -> Result<(), String> {
-        let (size, pad, width, header) = self.geometry()?;
+        let shape = self.geometry()?;
+        if self.tagged_words.is_some() {
+            *input = input
+                .get(shape.burst_bytes - 8..)
+                .ok_or("truncated word header")?;
+        }
         for (i, record) in self.records.iter().enumerate() {
             let start = record.source;
-            let frame = input
-                .get(header..)
-                .and_then(|s| s.get(..self.frame_bytes))
+            let record = input
+                .get(..shape.record_bytes)
                 .ok_or_else(|| format!("truncated bank record {i}"))?;
-            let gap = self.ecc.as_ref().map_or(size, |ecc| ecc.at);
-            for data in 0..size - width {
+            let frame = &record[shape.prefix..shape.record_bytes - shape.suffix];
+            let gap = self.ecc.as_ref().map_or(shape.data_bits, |ecc| ecc.at);
+            let width = self.frame_bytes * 8 - shape.data_bits;
+            for data in 0..shape.data_bits {
                 let physical = if data < gap { data } else { data + width };
                 let index = physical / 8;
                 let byte = match self.endian {
@@ -223,24 +271,29 @@ impl Bank {
                 };
                 bits.write(start + data, order, frame[byte], physical % 8)?;
             }
-            *input = &input[header + self.frame_bytes..];
+            *input = &input[shape.record_bytes..];
             if self.ends_region(i) {
-                *input = input.get(pad / 8..).ok_or("truncated region padding")?;
+                *input = input
+                    .get(shape.pad_bits / 8..)
+                    .ok_or("truncated region padding")?;
             }
+        }
+        if self.tagged_words.is_some() {
+            *input = input.get(8..).ok_or("truncated burst check")?;
         }
         Ok(())
     }
 
     pub(super) fn validate_read(&self, config: &mut Config) -> Result<usize, String> {
-        let (size, pad, width, header) = self.geometry()?;
-        let mut total = 0usize;
+        let shape = self.geometry()?;
+        let mut total = shape.burst_bytes;
+        config.charge(total * 8)?;
         for (i, record) in self.records.iter().enumerate() {
-            config.cover(record.source, size - width, true)?;
-            config.charge(header * 8 + width)?;
-            total += header + self.frame_bytes;
+            shape.check(config, record.source)?;
+            total += shape.record_bytes;
             if self.ends_region(i) {
-                config.charge(pad)?;
-                total += pad / 8;
+                config.charge(shape.pad_bits)?;
+                total += shape.pad_bits / 8;
             }
         }
         Ok(total)
@@ -253,7 +306,12 @@ impl Bank {
         out: &mut Vec<u8>,
         mut reuse: impl FnMut(&Config, Range<usize>, usize, &mut Vec<u8>) -> bool,
     ) -> Result<(), String> {
-        let (bits, pad, width, header) = self.geometry()?;
+        let shape = self.geometry()?;
+        config.charge(shape.burst_bytes * 8)?;
+        if let Some(tag) = &self.tagged_words {
+            tag.start(self.endian, out);
+        }
+        let payload = out.len();
         let mut seen = HashSet::new();
         for (i, record) in self.records.iter().enumerate() {
             if !seen.insert((record.region, record.address)) {
@@ -262,21 +320,29 @@ impl Bank {
                     record.address, record.region
                 ));
             }
-            config
-                .cover(record.source, bits - width, true)
+            shape
+                .check(config, record.source)
                 .map_err(|e| format!("record {i}: {e}"))?;
-            config.charge(header * 8 + width)?;
-            for field in &self.fields {
-                field
-                    .append(self, record, out)
-                    .map_err(|e| format!("record {i}: {e}"))?;
-            }
-            let source = record.source..record.source + (bits - width);
-            if !reuse(config, source, self.frame_bytes, out) {
+            let source = record.source..record.source + shape.data_bits;
+            if !reuse(config, source, shape.record_bytes, out) {
+                let mark = out.len();
+                if let Some(checks) = &self.record_checks {
+                    checks.start(i, self.records.len(), out);
+                }
+                for field in &self.fields {
+                    field
+                        .append(self, record, out)
+                        .map_err(|e| format!("record {i}: {e}"))?;
+                }
                 let start = out.len();
                 if let Some(ecc) = &self.ecc {
                     out.resize(start + self.frame_bytes, 0);
-                    ecc.fill(config, record.source, width, &mut out[start..]);
+                    ecc.fill(
+                        config,
+                        record.source,
+                        self.frame_bytes * 8 - shape.data_bits,
+                        &mut out[start..],
+                    );
                 } else {
                     config.append(record.source, self.frame_bytes, out);
                 }
@@ -290,11 +356,17 @@ impl Bank {
                         word.reverse();
                     }
                 }
+                if let Some(checks) = &self.record_checks {
+                    checks.finish(mark, record.address, self, out);
+                }
             }
             if self.ends_region(i) {
-                config.charge(pad)?;
-                out.resize(out.len() + pad / 8, 0);
+                config.charge(shape.pad_bits)?;
+                out.resize(out.len() + shape.pad_bits / 8, 0);
             }
+        }
+        if let Some(tag) = &self.tagged_words {
+            tag.finish(self.endian, payload, out)?;
         }
         Ok(())
     }
