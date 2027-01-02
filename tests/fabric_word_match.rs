@@ -29,7 +29,9 @@ fn device() -> (String, PinMap) {
     // 125 independent inputs, in three levels of fixed five-input gates.
     for x in 1..=3 {
         let mut next = Vec::new();
-        for (y, group) in level.chunks_exact(5).enumerate() {
+        let (groups, remainder) = level.as_chunks::<5>();
+        assert!(remainder.is_empty(), "every bit must reach the next level");
+        for (y, group) in groups.iter().enumerate() {
             let name = format!("f{x}_{y}");
             let mut inputs: Vec<_> = ["a", "b", "c", "d", "e"]
                 .into_iter()
