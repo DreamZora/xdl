@@ -8,15 +8,15 @@
 
 ## 隔离采集
 
-需要 Bash、CPU 3、bubblewrap、GNU time、timeout、Python 3.11 以上和维护者授权的 TD 2026.2_SP1 断网环境。沿用[原 36 份归档](../../../docs/stage-197-td.md#怎样读原件)的目录结构，ARCHIVE 指向原 `20270101-066b90fb`，包含 `yadan_blink/default-1/inputs`。TD_ROOT 与 TD_LICENSE_DIR 为已配置的安装及许可目录。WORK 为新的私有目录，所有路径均使用绝对路径。
+需要 Bash、CPU 3、bubblewrap、GNU time、timeout、Python 3.11 以上和维护者授权的 TD 2026.2_SP1 断网环境。沿用[原 36 份归档](../../../docs/stage-197-td.md#怎样读原件)的目录结构，ARCHIVE 指向原 `20270101-066b90fb`，包含 `yadan_blink/default-1/inputs`。TD_LOCK 为本机所有 TD 调用共用的锁文件，TD_ROOT 与 TD_LICENSE_DIR 为已配置的安装及许可目录。WORK 为新的私有目录，所有路径均使用绝对路径。
 
 ```bash
-td=(taskset -c 3 python3 -B -m experiments.stage197.tdtiming.collect
+td=(flock -x "$TD_LOCK" taskset -c 3 python3 -B -m experiments.stage197.tdtiming.collect
     --archive "$ARCHIVE" --td-root "$TD_ROOT" --license-dir "$TD_LICENSE_DIR")
 "${td[@]}" --step inventory --out "$WORK/inventory"
 ```
 
-以 `XUMI_COMMAND` 标记分隔用户命令帮助。查询后只从成功产生的报告提取聚合指标，原始帮助、时序与位流均留在本机。采集时间不用于性能比较。
+在 `XUMI_COMMAND` 后检查当前可用的命令，再读 `help` 返回的参数表。查询后只从成功产生的报告提取聚合指标，原始帮助、时序与位流均留在本机。采集时间不用于性能比较。
 
 原报告与本次采集的内容对照在另一进程中完成。PILOT 是原 `pilot-eede0e55`。先核对两个对照的物理指标和全部主帧，再检查 PNL 的所有位置和连线。
 
@@ -35,3 +35,17 @@ verify=(taskset -c 3 python3 -B -m experiments.stage197.tdtiming.verify
 ```
 
 `3a10a580` 的 `-ep_num 128 -path_num 128` 恰给出 128 条最大和 128 条最小路径。最大路径只有 setup、无 recovery，已知缺项。追加将两个上限都扩大至 1,024 和 2,048，核对路径多重集及最差端点，不以受检行数相等推断路径对应。单角也检查同一上限的目录。保留原来每端 1 条的端点报告。若扩大后仍达到上限，只报实际取得的路径，不声明穷尽。
+
+```bash
+"${verify[@]}" --sample "$WORK/detailed" --out "$WORK/check"
+```
+
+[逐路径读取器](paths.py)从两个单角的 SDF 枚举实际寄存器发射到检查脚的有序路径，再用 `SLOW-2048.rpt` 和 `FAST-2048.rpt` 核实真实路径的每一级时延、末段与有符号要求的组合、发射和捕获插入差、不确定度和修正项。程序同时检查 SDF 与 PNL 每个动态端口的归属。独立角的晚到界与 STA 所列时钟延迟不一致，原始差值保留在 `clock_segments_minus_sta_ps`，依次是发射垫、发射网、捕获垫、捕获网。SDF 不读取厂商余量，也不通过屏蔽某个角消除差异。
+
+原生程序单独参见[两级启动与完整分频灯](native/README.md)。没有额外的 TD 采集依赖，只消费同次布线的用户 SDF 和实际接线。
+
+## 本轮采集与结果
+
+采集入口 `f7723013`，检查入口 `f7074f63`。[聚合记录](evidence/f7074f63/report.json)分列原始 STA、SDF 保守边界、时钟分段偏差、修正开关及八个故障。参见[实际数值和原生余量的区别](../../../docs/stage-194-eg4-timing.md)。每角 1,160 条路径在 1,024 和 2,048 限制下完全相同；与 SDF 的独立枚举也一致。原摘要的最小侧 0.468 ns 是异步移除，不是数据保持。
+
+同一份详细采集可用于三种原生观察对照。复跑上面的 detailed 采集和独立检查后，设 `SAMPLE="$WORK/detailed"`，按[原生入口](native/README.md#同机复跑)执行。正式采集不依赖 inventory 先成功；主机已确认命令可用时无需重复帮助查询。留存记录不含厂家原报告、原模型、私有表或位流。

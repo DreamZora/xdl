@@ -23,6 +23,7 @@ def main():
         cmd.extend(["--ro-bind", src.resolve(strict=True), "/"+dst])
 
     mount(here/"read.py", "read.py")
+    mount(here/"paths.py", "paths.py")
     mount(here.parent/"td/reports.py", "reports.py")
     for folder, fields in (("archive", ("sample.json", "td/design.bit")),
                            ("pilot", ("sample.json", "td/design.bit", "td/design.pnl"))):

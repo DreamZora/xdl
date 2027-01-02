@@ -1,22 +1,13 @@
 """Read user timing exports, cross-check against frozen samples and publish only aggregates."""
 from collections import Counter
-from decimal import Decimal
 import json
 from pathlib import Path
 import re
 
 from frames import check, parse
-from readback import reject
 from reports import inspect, phases
 
 ROOT = Path("/new/td")
-PERIOD = 41666
-
-
-def ps(number):
-    ticks = Decimal(number)*1000
-    check(ticks == int(ticks), "sub-ps resolution")
-    return int(ticks)
 
 
 def identity(result):
@@ -59,5 +50,8 @@ if __name__ == "__main__":
     try:
         identity(result)
         result["default"] = timing((ROOT/"final.rpt").read_text())
+        if json.loads(Path("/new/sample.json").read_text())["step"] == "detailed":
+            from paths import audit
+            audit(result)
     finally:
         print(json.dumps(result, indent=2))
