@@ -139,6 +139,9 @@ def train(groups):
             counts["added" if src in profiles.get(name, {}) else "uncovered"] += len(rows)
     with Path("/model/inferred.json").open("x") as f:
         json.dump(extra, f)
+    if Path("/idle.py").exists():
+        import idle
+        report["idle"] = idle.measure(groups, extra, observations, locate)
     return report
 
 

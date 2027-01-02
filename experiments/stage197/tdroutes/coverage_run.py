@@ -17,6 +17,8 @@ def coverage(args, reader, src, out):
                    "--ro-bind", constants.resolve(), "/constants.json"])
     cmd = ["/usr/bin/python3", "-SB", "/coverage.py"]
     if args.learn:
+        if args.idle:
+            reader.extend(["--ro-bind", src/"tdroutes/idle.py", "/idle.py"])
         groups = dict(training=PILOT+OTHERS+RESERVE+FRESH)
         inputs = mount(args, reader, src, out, groups, zip(
             args.learn, (PILOT, OTHERS, RESERVE, FRESH), strict=True))
