@@ -1,0 +1,59 @@
+{
+  "changes": {
+    "near_base": {
+      "changes": 0,
+      "expected": 0,
+      "missing": 0,
+      "unexpected": 0
+    },
+    "near_input": {
+      "changes": 2,
+      "expected": 2,
+      "missing": 0,
+      "unexpected": 0
+    },
+    "near_terminal": {
+      "changes": 0,
+      "expected": 0,
+      "missing": 0,
+      "unexpected": 0
+    },
+    "near_restore": {
+      "changes": 0,
+      "expected": 0,
+      "missing": 0,
+      "unexpected": 0
+    },
+    "far_base": {
+      "changes": 0,
+      "expected": 0,
+      "missing": 0,
+      "unexpected": 0
+    },
+    "far_input": {
+      "changes": 2,
+      "expected": 2,
+      "missing": 0,
+      "unexpected": 0
+    },
+    "far_terminal": {
+      "changes": 0,
+      "expected": 0,
+      "missing": 0,
+      "unexpected": 0
+    },
+    "far_restore": {
+      "changes": 0,
+      "expected": 0,
+      "missing": 0,
+      "unexpected": 0
+    }
+  },
+  "selection": {
+    "known": 4,
+    "active_sources": 8,
+    "previous": 3,
+    "positions": 4,
+    "matches": 1
+  }
+}

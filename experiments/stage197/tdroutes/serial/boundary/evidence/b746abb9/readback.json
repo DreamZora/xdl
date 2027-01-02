@@ -1,0 +1,26 @@
+{
+  "rejected": {
+    "changed MI3": 5,
+    "pass disabled": 20,
+    "pass truth": 40
+  },
+  "cases": {
+    "base": {
+      "read": 174,
+      "active_exits": 10,
+      "mi3": true
+    },
+    "prune": {
+      "read": 174,
+      "active_exits": 10,
+      "mi3": true
+    },
+    "restore": {
+      "read": 174,
+      "active_exits": 10,
+      "mi3": true
+    }
+  },
+  "additional": 11,
+  "restored": true
+}
