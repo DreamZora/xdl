@@ -12,6 +12,7 @@ from ...tdpads.selection import ALL as PAD_CASES
 from ...tdclock.mesh import inspector
 from ...tdpins.compare import run
 from ..joint import CASES, REVISION, mount
+from .options import VERSIONS
 
 HERE = Path(__file__).resolve().parent
 
@@ -22,6 +23,14 @@ def produce(args):
     out = args.out/"device"
     out.mkdir()
     cmd = inspector()
+    if args.version_series:
+        tags = {f"v{k:02x}": (bytes([k])+b"UMI").hex() for k in VERSIONS}
+        samples = dict.fromkeys(tags, CASES["base"])
+    else:
+        tags = {"base": b"XUMI".hex(), "alternate": b"XUMJ".hex()}
+        samples = CASES | {"alternate": CASES["base"]}
+    save_report(args.out/"tags.json", json.dumps(tags)+"\n")
+    mount(cmd, args.out/"tags.json", "tags.json")
     mount(cmd, args.model/"device.toml", "device.toml")
     for name in ("recipe.toml", "prepare.py"):
         mount(cmd, HERE/name, name)
@@ -30,14 +39,15 @@ def produce(args):
     require(task.returncode == 0, "prepare")
     exe = (args.kit/"xumi").resolve(strict=True)
     tool = ["--ro-bind", exe, "/xumi", *libs([exe]), "--chdir", "/work"]
-    for label in ("base", "alternate"):
+    for label in tags:
         work = args.out/("pack-"+label)
         work.mkdir()
         task = run(["--bind", work, "/work", *tool, "--ro-bind", out/(label+".toml"), "/part/device.toml",
                     "/xumi", "device", "compile", "/part", "--out", "pack"], work/"compile.log")
         require(task.returncode == 0, "compile "+label)
-    for name, (key, init, clock, _) in (CASES | {"alternate":CASES["base"]}).items():
-        pack = args.out/("pack-alternate" if name == "alternate" else "pack-base")/"pack"
+    for name, (key, init, clock, _) in samples.items():
+        label = name if name in tags else "base"
+        pack = args.out/("pack-"+label)/"pack"
         work = args.out/name
         work.mkdir()
         task = run(["--bind", work, "/work", *tool, "--ro-bind", pack, "/part",
@@ -115,6 +125,8 @@ def main():
     for action, names in ((produce, ("kit", "model")), (audit, ("production", "previous", "vendor", "history", "pads")),
                           (inspect, ("kit", "production", "audit"))):
         sub = steps.add_parser(action.__name__)
+        if action is produce:
+            sub.add_argument("--version-series", action="store_true")
         sub.set_defaults(action=action)
         for name in names:
             sub.add_argument("--"+name, type=Path, required=True)

@@ -10,7 +10,6 @@ from pins import changes
 from projection import frames
 from readback import reject
 
-CASES = json.loads(Path("/cases.json").read_bytes())
 SLOTS = dict(F0=3, C2=4, C3=5, C7=6, C8=7, C1=8, CA=9, C4=10, F1=11, F7=-7)
 MARK = b"# Xumi observation only - no sync or startup settings"
 CHECKS = ("Bitstream CRC", "Transfer CRC")
@@ -175,7 +174,8 @@ def same_hardware(root, reference):
 def exercise(output):
     results = output["cases"] = {}
     control = {}
-    for case, (_, _, _, expected) in CASES.items():
+    cases = json.loads(Path("/cases.json").read_bytes())
+    for case, (_, _, _, expected) in cases.items():
         reference = Path("/prior", case)
         delivery = Path("/runs", case)
         identity = same_hardware(delivery, reference)
