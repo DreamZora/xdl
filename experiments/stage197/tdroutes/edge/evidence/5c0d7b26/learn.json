@@ -1,0 +1,114 @@
+{
+  "calibration": {
+    "files": 108,
+    "total": 296,
+    "nonempty": 55,
+    "missing": 99,
+    "known": 197
+  },
+  "per_destination": [
+    {
+      "bits": 10,
+      "raw": 0,
+      "minimum": 0,
+      "candidates": 8
+    },
+    {
+      "bits": 10,
+      "raw": 0,
+      "minimum": 0,
+      "candidates": 3
+    },
+    {
+      "bits": 20,
+      "raw": 0,
+      "minimum": 0,
+      "candidates": 1
+    },
+    {
+      "bits": 380,
+      "raw": 0,
+      "minimum": 0,
+      "candidates": 2
+    },
+    {
+      "bits": 18,
+      "raw": 0,
+      "minimum": 0,
+      "candidates": 1
+    },
+    {
+      "bits": 16,
+      "raw": 0,
+      "minimum": 0,
+      "candidates": 1
+    },
+    {
+      "bits": 36,
+      "raw": 0,
+      "minimum": 0,
+      "candidates": 1
+    },
+    {
+      "bits": 24,
+      "raw": 0,
+      "minimum": 0,
+      "candidates": 1
+    },
+    {
+      "bits": 9,
+      "raw": 0,
+      "minimum": 0,
+      "candidates": 7
+    },
+    {
+      "bits": 261,
+      "raw": 0,
+      "minimum": 0,
+      "candidates": 1
+    },
+    {
+      "bits": 72,
+      "raw": 0,
+      "minimum": 0,
+      "candidates": 1
+    },
+    {
+      "bits": 333,
+      "raw": 0,
+      "minimum": 0,
+      "candidates": 4
+    },
+    {
+      "bits": 400,
+      "raw": 0,
+      "minimum": 0,
+      "candidates": 3
+    },
+    {
+      "bits": 160,
+      "raw": 0,
+      "minimum": 0,
+      "candidates": 2
+    },
+    {
+      "bits": 10,
+      "raw": 0,
+      "minimum": 0,
+      "candidates": 8
+    },
+    {
+      "bits": 18,
+      "raw": 0,
+      "minimum": 0,
+      "candidates": 1
+    }
+  ],
+  "all": {
+    "bits": 1777,
+    "raw": 0,
+    "minimum": 0,
+    "candidates": 1
+  },
+  "shifts": 6867
+}

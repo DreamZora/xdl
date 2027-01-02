@@ -1,0 +1,17 @@
+{
+  "known": {
+    "files": 72,
+    "total": 251,
+    "nonempty": 46,
+    "bits": 1645,
+    "wrong": 0,
+    "off_by_one": 537,
+    "off_by_frame": 622,
+    "matches": 182,
+    "unknown": 64
+  },
+  "scope": {
+    "unseen": 41,
+    "repeat": 14
+  }
+}
