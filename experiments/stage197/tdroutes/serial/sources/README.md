@@ -42,3 +42,13 @@ e5=(--e5 "$p/serial-probe-1")
 
 1. 按 54+108 份筛查候选附加位。检查 2,450 处锚点，排除已有表、常量、时钟、选择字段及彼此间的重叠。只保留固定选源下不变化、不同选源有区别、未用时电平一致的字段。
 2. 补位后须重新验证 71 份未参与扩域的布局及定向对照原件。在新位上如来源漂移、存在跨位置干扰或仍然同码，保留失败。证据只支撑复核过的相对字段和接法。交接时另列已覆盖但仍在旧域上的目标，避免混用。
+
+```bash
+"${probe[@]}" --out "$p/serial-source-fit" widen "${history[@]}" "${e5[@]}"
+"${probe[@]}" --out "$p/serial-source-a0" widen "${history[@]}" "${e5[@]}" \
+    --candidate "$p/serial-source-fit"
+"${probe[@]}" --out "$p/serial-source-final" review "${history[@]}" "${e5[@]}" \
+    --plans "$p/serial-source-plans" --vendor "$p/serial-source-vendor" --widened "$p/serial-source-a0"
+```
+
+已选目的原字段必须仍是扩展字段的真子集，所有旧位保持原值。`data/links.json` 仅列新增来源；`data/upgrade.json` 的 `upgrades` 另列同类端点的原写入及补充位，不能将其计作新接法。两个文件都只用于目标窗口的受控对照。

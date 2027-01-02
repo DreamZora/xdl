@@ -37,32 +37,36 @@ def history_codes(index, wanted, profiles, locate):
     """Keep *all* measured words, including unsupported/rare ones, for collision checks."""
     codes = defaultdict(lambda:defaultdict(set))
     fields = index["positions"]
-    e5 = json.loads(Path("/e5.json").read_bytes())
-    check(len(e5["fields"])==17 and set(fields["e5"]) < set(e5["fields"]), "E5 width")
-    old = [e5["fields"].index(d) for d in fields["e5"]]
-    fields["e5"] = e5["fields"]
+    wider = {p.stem:json.loads(p.read_bytes()) for p in (Path("/e5.json"),Path("/a0.json")) if p.exists()}
+    check(len(wider["e5"]["fields"])==17, "E5 width")
     for name in {item["name"] for item in wanted}:
-        if name != "e5":
+        if name in wider:
+            added = wider[name]["fields"]
+            check(set(fields[name]) < set(added), "new selector bits missing")
+            old = [added.index(d) for d in fields[name]]
+            fields[name] = added
+        else:
             for source, values in profiles[name].items():
                 codes[name][source].add(tuple(values[d] for d in fields[name]))
         for source,i,net,dst,word in index["rows"][name]:
-            if name=="e5":
+            if name in wider:
                 data = Path("/archive",f"{i}.bin").read_bytes()
                 addresses = [base(locate,dst)+d for d in fields[name]]
                 bits = [(data[a//8] >> (7-a%8)) & 1 for a in addresses]
-                check([bits[i] for i in old] == word, "E5 projection")
+                check([bits[i] for i in old] == word, "previous projection")
                 word = bits
                 for item in wanted:
                     if name==item["name"] and tuple(source)==item["key"] and dst in item["sites"]:
                         record, = [s for s in item["sites"][dst] if s[:2]==[i,net]]
                         record[2] = bits
             codes[name][tuple(source)].add(tuple(word))
-    for source,word in e5["observed"]:
-        check(codes["e5"][tuple(source)]=={tuple(word)}, "E5 prior")
-    for source, word in profiles["e5"].items():
-        check(source in codes["e5"] and all(
-            [value[i] for i in old]==[word[d] for d in sorted(word)] for value in codes["e5"][source]),
-            "E5 known choices")
+        if name in wider:
+            for source,word in wider[name]["observed"]:
+                check(codes[name][tuple(source)]=={tuple(word)}, "new observations")
+            for source, word in profiles[name].items():
+                check(source in codes[name] and all(
+                    [value[i] for i in old]==[word[d] for d in sorted(word)] for value in codes[name][source]),
+                    "known choices")
     return codes
 
 
@@ -206,7 +210,7 @@ def verify(result):
             counters[reason]+=1
             if dst not in links:
                 issues[dst]=reason
-    collisions = {}
+    collisions, upgrades = {}, {}
     for row in json.loads(Path("/ledger.json").read_bytes())["rows"]:
         for step in row["steps"]:
             dst,src = step["dst"],step["src"]
@@ -217,10 +221,21 @@ def verify(result):
             words = codes[owner][k]
             if len(words)!=1 or table.count(next(iter(words)))!=1:
                 collisions[dst]=src
+            elif owner=="a0" and Path("/a0.json").exists():
+                word, = words
+                check(mapping.get(word)==src and any(word), "old driver lost")
+                positions = [base(locate,dst)+d for d in index["positions"][owner]]
+                upgrades[dst] = dict(src=src,writes=list(zip(positions,word,strict=True)),
+                                     positions=positions,codes=table)
     result.update(links=len(links), bits=sum(len(v["writes"]) for v in links.values()),
                   conflicts_with_previous=len(collisions))
     with Path("/out/links.json").open("x") as dst:
         json.dump(dict(links=links),dst)
+    if Path("/a0.json").exists():
+        check(len(upgrades)==5 and not collisions and len(links)==53,"upgraded scope")
+        result.update(migrated=len(upgrades), extra_bits=sum(len(v["writes"])-10 for v in upgrades.values()))
+        with Path("/out/upgrade.json").open("x") as dst:
+            json.dump(dict(upgrades=upgrades),dst)
     with Path("/out/audit.json").open("x") as dst:
         json.dump(dict(evidence=audit,issues=issues,collisions=collisions),dst)
 

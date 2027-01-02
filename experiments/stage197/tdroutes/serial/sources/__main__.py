@@ -65,6 +65,26 @@ def survey(args):
     require(proc.returncode == 0, "known sources")
 
 
+def widen(args):
+    cmd = base(args)
+    for path,name in ((ROUTES/"tieoffs/e7/audit.py", "e7.py"),
+                      (args.archive/"tdclock/5db6a3ee/training.json", "controls.json"),
+                      (args.archive/"tdclock/217761e7/constants.json", "constants.json"),
+                      (args.e5/"data/candidate.json", "e5.json"), (HERE/"widen.py", "widen.py")):
+        mount(cmd,path,name)
+    indices = range(162,233) if args.candidate else range(162)
+    for i in indices:
+        mount(cmd,args.history/f"data/{i}.bin",f"archive/{i}.bin")
+        case = list(CASES)[i]
+        mount(cmd,args.original/CASES[case]/case/"td/design.pnl",f"cases/{i}.pnl")
+    if args.candidate:
+        mount(cmd,args.candidate/"data/candidate.json","candidate.json")
+    proc = run([*cmd,"--bind",args.out/"data","/out","/usr/bin/python3","-SB","/widen.py"],
+               args.out/"check.log")
+    save_report(args.out/"report.json",proc.stdout)
+    require(proc.returncode == 0, "added selector bits")
+
+
 def review(args):
     cmd = base(args)
     for path, name in (
@@ -87,6 +107,8 @@ def review(args):
         require(args.plans is not None, "requested detours")
         mount(cmd, args.plans/"data", "requested")
         mount(cmd, args.vendor, "vendor")
+    if args.widened:
+        mount(cmd,args.widened/"data/verified.json","a0.json")
     proc = run([*cmd, "--bind", args.out/"data", "/out", "/usr/bin/python3", "-SB", "/review.py"],
                args.out/"review.log")
     save_report(args.out/"report.json", proc.stdout)
@@ -105,8 +127,12 @@ def main():
         s.add_argument("--history", type=Path, required=True)
     r = sub.add_parser("review")
     r.set_defaults(action=review)
-    for key in ("history","e5","plans","vendor"):
+    for key in ("history","e5","plans","vendor","widened"):
         r.add_argument("--"+key, type=Path, required=key in ("history","e5"))
+    w = sub.add_parser("widen")
+    w.set_defaults(action=widen)
+    for key in ("history","e5","candidate"):
+        w.add_argument("--"+key, type=Path, required=key!="candidate")
     args = cli.parse_args()
     os.umask(0o077)
     args.archive = args.archive.resolve(strict=True)
