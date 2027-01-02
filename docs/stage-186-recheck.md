@@ -50,3 +50,7 @@
 - 原来相差约 2 ms 的 GateMate 单表三种子，本次 18 次复查均在 2.441～2.530 ms，**快的那组也变慢了**。[分配记录](../experiments/stage186/recheck/evidence/53210855022/gatemate/recheck/allocations.jsonl)中默认分配器下三种子的位值数组均有 1,351～1,352 次缺页。只还原写标记的[第二次消融](../experiments/stage186/recheck/evidence/53210855022/gatemate/recheck/summary.json)仍测得打包可节省 12.26% / 10.86% 的复查时间；这次计至文件关闭只节省 3.66% / 2.61%，未过线。
 - [原四器件回归](stage-186-bench.md)的 [252 次 iCE40](../experiments/stage186/recheck/evidence/53210855022/ice40/bench/rows.jsonl)与 [108 次 GateMate](../experiments/stage186/recheck/evidence/53210855022/gatemate/bench/rows.jsonl)交付均保持网表、布局与镜像，包含原 48 份复杂电路。相对起点 `f2976c1e` 的单表整程两窗各款分别节省 14.81%～31.88%，不限于本次修改。另有 [54 次 HX8K 原稿](../experiments/stage186/recheck/evidence/53210855022/ice40/bench/audit/summary.json)通过，未计入 252 次。
 - [初次专项](https://github.com/DreamZora/xumi/actions/runs/53210694695)在 Clippy 检查时提示显式说明共享初始化；单独命名空白页后的 [472814ed](https://github.com/DreamZora/xumi/actions/runs/53210992237/job/164779557651) 通过。逐页写满、回退、默认开关、共享冲突及多线程支路结果均按原预期检查。上述计时只对应默认整网，未测常驻、热编辑、板上或厂家速度。
+
+## 把位值本身也按位存储
+
+[同机对照 `30ade7c0` → `1be9b520`](stage-186-packed.md)保留分页和写标记，改由 PIR 直接交接紧凑值表。两族单表和两项复杂负载从复查到文件关闭节省 21.84%～41.00%；完整 CLI 未证实提速。新对照从生产路径的物理复查开始，旧探针继续测公开的逐位字节接口。
