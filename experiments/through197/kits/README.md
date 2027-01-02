@@ -33,6 +33,10 @@ bash experiments/through197/kits/images.sh gatemate
 - `{ice40,gatemate}/paired.json`：各 30、18 份每套。先用[既有配对入口](../../through183/images.py)核对审计稿的旧回执，再用本次的每份镜像重新解码和回放。首次错配在第 5 拍检出。独立观测与生产图对账分列。
 - 两族各自的 `{default,static-orc}/evidence/`：`native/多级路径` 下有交付和故障摘要，`timing.json` 保留旧包缺弧与未签核项。单项失败看对应步骤的首个异常与已上传材料；缺报告不能按通过处理。
 
+## 固定门之间的一张表
+
+第 24 组 `features/scarce.json` 只给[七位置比较器](../../stage187/logic/scarce/README.md)的四位窗口提供可编程表。KEY 依次为 3、0、2、1、4、3，检查六份两字节镜像、四根实际输入和首尾交付。故意接错消费端，须拒绝；恢复原线后再查原稿。此处不含分频灯的清零条件。
+
 ## 两段加法和出口
 
 第 23 组 `features/adders.json` 分开核对[完整进位、回绕和加一](../../stage187/adder/README.md)。从 77、27 和 7b 三份镜像还原段间接线和末端开关，逐项检查 2,080 组输入。校验通过但初始进位写错的交付必须在输入全零时被独立读回拒绝。

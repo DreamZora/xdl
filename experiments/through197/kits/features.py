@@ -43,6 +43,34 @@ def build(exe, files, *flags, error=None):
     return receipt, products
 
 
+def scarce(exe):
+    d = EXPERIMENTS / "stage187/logic/scarce"
+    test = inputs(d, "compare.xum")
+    first = None
+    cases = []
+    for key in (3, 0, 2, 1, 4, 3):
+        report, files = build(exe, test, "-P", f"KEY={key}", "--seed", "1")
+        image = files["image.bit"]
+        require(len(image) == 2 and int.from_bytes(image, "little") == 1 << key, (key, image))
+        cells = json.loads(files["circuit.json"])["cells"]
+        layout = json.loads(files["layout.json"])
+        sites = report["device_bindings"]["sites"]
+        bound = {sites[i]["name"]: c for i, c in zip(layout["sites"], cells, strict=True)}
+        require(len(bound) == len(cells) == 31 and not any(layout["routes"].values()), key)
+        require(bound["ten"]["kind"] == "lut" and report["resources"]["lut"] == 1, key)
+        require(bound["ten"]["inputs"] == {f"I{i}": bound[f"q{i+10}"]["outputs"]["O"]
+                                            for i in range(4)}, key)
+        if first is None:
+            first = files
+        elif key == 3:
+            require(files == first, "restoration")
+        cases.append(dict(key=key, image=image.hex(), mapping=report["mapping"]))
+    broken = changed(test, DEVICE, b',e="ten"', b',e="nibble"')
+    build(exe, broken, error="E_IMPLEMENT")
+    require(build(exe, test, "-P", "KEY=3", "--seed", "1")[1] == first, "wiring recovery")
+    return dict(cases=cases, wrong_source="E_IMPLEMENT", restored=True)
+
+
 def fracture(exe):
     d = EXPERIMENTS / "stage187/fracture"
     shared = inputs(d, "shared.xum", part="part/device.toml")
@@ -920,7 +948,7 @@ def main():
     errors = []
     for check in (fracture, pfb, reset, feedback, truncated, banks, enabled, power_up, asymmetric, noncolliding,
                   interfaces, routing, edits, inspect, placement, frame_axes, comparison, edges, register_controls,
-                  reachable, repair, disabled, adders):
+                  reachable, repair, disabled, adders, scarce):
         results = {}
         for name, exe in (("default", args.default), ("static-orc", args.static)):
             print(check.__name__, name, flush=True)
