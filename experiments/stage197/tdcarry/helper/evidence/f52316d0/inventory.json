@@ -1,0 +1,39 @@
+{
+  "seed": [
+    {
+      "predecessors": 1,
+      "codes": 24,
+      "matches": 1,
+      "bits": 12
+    },
+    {
+      "predecessors": 1,
+      "codes": 28,
+      "matches": 1,
+      "bits": 10
+    }
+  ],
+  "helper": [
+    {
+      "predecessors": 1,
+      "codes": 23,
+      "matches": 1,
+      "bits": 12
+    },
+    {
+      "predecessors": 1,
+      "codes": 23,
+      "matches": 1,
+      "bits": 10
+    },
+    {
+      "predecessors": 1,
+      "codes": 21,
+      "matches": 1,
+      "bits": 10
+    }
+  ],
+  "new": 32,
+  "asserted": 6,
+  "prior": 2927
+}
