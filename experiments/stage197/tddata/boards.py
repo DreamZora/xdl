@@ -13,6 +13,9 @@ PILOT = ("yadan_blink/default-1", "yadan_monitor/default-1")
 OTHERS = tuple(f"{design}/default-{seed}" for design in ("hand_blink", "yadan_blink", "yadan_monitor")
                for seed in (1, 7, 41) if design == "hand_blink" or seed != 1) + tuple(
                    f"yadan_monitor/{mode}-1" for mode in ("area", "runtime", "timing"))
+RESERVE = tuple(f"{design}/{mode}-{seed}" for design in ("hand_blink", "yadan_blink", "yadan_monitor")
+                for mode in ("area", "runtime", "timing") for seed in (1,7,41)
+                if design != "yadan_monitor" or seed != 1)
 
 
 def collect(args, name):
@@ -62,13 +65,14 @@ def main():
     cli = argparse.ArgumentParser(description=__doc__)
     for name in ("td-root", "license-dir", "history", "out"):
         cli.add_argument("--"+name, type=Path, required=True)
-    cli.add_argument("--group", required=True, choices=("pilot", "others"))
+    groups = dict(pilot=PILOT, others=OTHERS, reserve=RESERVE)
+    cli.add_argument("--group", required=True, choices=groups)
     args = cli.parse_args()
     if any(args.out.resolve().is_relative_to(p.resolve()) for p in (args.td_root, args.license_dir, args.history)):
         cli.error("keep outputs apart from TD and historical records")
     os.umask(0o077)
     args.out.mkdir()
-    for name in PILOT if args.group == "pilot" else OTHERS:
+    for name in groups[args.group]:
         collect(args, name)
 
 
