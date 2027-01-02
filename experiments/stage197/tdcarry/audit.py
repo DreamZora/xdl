@@ -50,7 +50,7 @@ def add(pairs, signals, chain):
     check(offset == feedback.BITS and carry is None, "chain extent")
 
 
-def full(pairs, chain, init):
+def full(pairs, chain, init, terminal=feedback.TERMINAL):
     cells = {cell["name"]: cell for cell, _ in pairs.values()}
     clock = cells["clk"]["outputs"]["O"]
     reset = cells["key_n"]["outputs"]["O"]
@@ -74,7 +74,7 @@ def full(pairs, chain, init):
     add(pairs, q, chain)
     for lamp in (0, feedback.MASK):
         signals = {**q, lit["outputs"]["Q"]: lamp, pad["outputs"]["Q"]: lamp}
-        pending = [c for c in cells.values() if c["kind"].startswith("truth:")]
+        pending = [c for c in cells.values() if c["kind"].startswith("truth:") or c["kind"] == "lut"]
         check(len(pending) == 20, "combinational coverage")
         while pending:
             prior = len(pending)
@@ -83,15 +83,16 @@ def full(pairs, chain, init):
                 if not all(net in signals for net in inputs.values()):
                     continue
                 order = [signals[inputs[f"I{i}"]] for i in range(len(inputs))]
-                truth = cell["kind"].split(":")[1]
-                check(len(truth) == 1 << len(order), "fixed function shape")
+                truth = ("".join(map(str, cell["params"])) if cell["kind"] == "lut"
+                         else cell["kind"].split(":")[1])
+                check(len(truth) == 1 << len(order), "function shape")
                 signals[cell["outputs"]["O"]] = feedback.lut(int(truth[::-1], 2), order)
                 pending.remove(cell)
             check(len(pending) < prior, "undriven feedback")
-        check([signals[r["inputs"]["D"]] for r in regs] == feedback.WANT, "feedback next")
+        check([signals[r["inputs"]["D"]] for r in regs] == feedback.expected(terminal), "feedback next")
         ce = signals[pad["inputs"]["EN"]]
         d = signals[pad["inputs"]["D"]]
-        check(ce == 1 << feedback.TERMINAL and (d & ce | lamp & ~ce) == lamp ^ ce
+        check(ce == 1 << terminal and (d & ce | lamp & ~ce) == lamp ^ ce
               and signals[lit["inputs"]["D"]] == lamp ^ ce, "same-edge LED")
 
 

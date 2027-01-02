@@ -184,8 +184,12 @@ def vector(bit):
 
 
 INPUT = [vector(i) for i in range(BITS)]
+
+
 # A right shift reads plane[count+1]; the zero introduced at the top is wraparound.
-WANT = [(plane >> 1) & ~(1 << TERMINAL) for plane in INPUT]
+def expected(terminal):
+    clear = ~(1 << terminal)
+    return [(plane >> 1) & clear for plane in INPUT]
 
 
 def lut(table, args):
@@ -204,7 +208,7 @@ def lut(table, args):
     return false ^ (args[-1] & (false ^ lut(high, args[:-1])))
 
 
-def replay(cells, bus, release, signature, lamp):
+def replay(cells, bus, release, signature, lamp, terminal=TERMINAL):
     pad, regs = states(cells, bus, release)
     nets = {f"{bus}[{i}]": plane for i, plane in enumerate(INPUT)}
     nets.update({ZERO: 0, LAMP: MASK if lamp else 0})
@@ -259,11 +263,11 @@ def replay(cells, bus, release, signature, lamp):
     data = nets[pad.pins["do[0]"]]
     pad_next = (enable & data) | (~enable & nets[LAMP])
     errors = {}
-    for n, (got, want) in enumerate(zip(following, WANT, strict=True)):
+    for n, (got, want) in enumerate(zip(following, expected(terminal), strict=True)):
         errors[f"count[{n}]"] = got ^ want
-    errors["enable"] = enable ^ (1 << TERMINAL)
-    errors["internal"] = sample(LAMP) ^ nets[LAMP] ^ (1 << TERMINAL)
-    errors["pad"] = pad_next ^ nets[LAMP] ^ (1 << TERMINAL)
+    errors["enable"] = enable ^ (1 << terminal)
+    errors["internal"] = sample(LAMP) ^ nets[LAMP] ^ (1 << terminal)
+    errors["pad"] = pad_next ^ nets[LAMP] ^ (1 << terminal)
     return {name: (v & -v).bit_length()-1 for name, v in errors.items() if v}
 
 
