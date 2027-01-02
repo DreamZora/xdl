@@ -12,7 +12,7 @@
 
 ## 手动测量入口
 
-当前表内寄存包的修订为 `peppercorn-1.15-worst_spd-tree-sampled-2`。追加的[掩码 RAM 对照](ram.md)只验硬件，使用 `target_scope=187`。下方 98 份计时仍然只在计数器比较 B、P，不把 RAM 试验混入计时。复跑旧版 P 的历史结果需使用当次整个源码修订，包括制包、测量程序与原工程，如 [53217019566](https://github.com/DreamZora/xumi/tree/1be9b520b06217aa9139716c774ce9fdb3f6404a82eccce8db91db3093f4abe2/experiments/stage197/quality)。
+当前表内寄存包的修订为 `peppercorn-1.15-worst_spd-tree-sampled-2`。追加的[掩码 RAM 对照](ram.md)只验硬件，使用 `target_scope=187`。旧轮 98 份计时只在计数器比较 B、P。当前 [112 份计时](#在两种工程上验证同一个升级包)按两份工程重做全部四臂，另产出 `bank-audit.json`，不把 187 的硬件回放算作计时。复跑旧版 P 的历史结果需使用当次整个源码修订，包括制包、测量程序与原工程，如 [53217019566](https://github.com/DreamZora/xumi/tree/1be9b520b06217aa9139716c774ce9fdb3f6404a82eccce8db91db3093f4abe2/experiments/stage197/quality)。
 
 手动选择 `validation=targets`、`target_scope=quality`。使用 Ubuntu 26.04 x86-64 Actions 主机，按 [native](../../../.github/targets/README.md) 的 GateMate 步骤准备数据、独立原始器件连接、gmunpack、Icarus 及数字模型，构建当前提交的 release Xumi。保持 `XUMI_GM_ROOT` 只供检查器使用。保留 `$RUNNER_TEMP/database` 供试用包的独立制包器读取；开始前 `$DATA_ROOT/ccgm1a1-fbga324-tree-sampled` 必须不存在。
 

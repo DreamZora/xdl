@@ -39,9 +39,8 @@ def cases(cpus):
     for spec in schedule(cpus):
         rotation = spec["trial"] - 1 + (spec["window"] - 1) * 3
         order = list(orders[rotation % len(orders)])
-        if spec["design"] == "pulse_count":
-            # Preserve the relative order of every original triplet.
-            order.insert((spec["trial"] + 3 - spec["window"]) % 4, "P")
+        # Preserve the relative order of every original triplet.
+        order.insert((spec["trial"] + 3 - spec["window"]) % 4, "P")
         for arm in order:
             yield spec | dict(arm=arm)
 
@@ -187,7 +186,7 @@ def run_one(programs, work, row):
 def validate(cpus, programs, rows):
     expected = list(cases(cpus))
     require(len(rows) == len(expected), "missing row")
-    counters = defaultdict(dict)
+    groups = defaultdict(dict)
     for spec, row in zip(expected, rows, strict=True):
         require(row["case"] == spec and row["status"] == "ok", "failed trial")
         require(row["recovery"]["routing"] == "independent"
@@ -197,14 +196,18 @@ def validate(cpus, programs, rows):
                 "invalid delivery")
         require(row["through_replay_ns"] >= row["wall_ns"] + row["decode_ns"], "truncated replay")
         arm = spec["arm"]
-        if spec["design"] == "pulse_count":
-            counters[spec["window"], spec["trial"]][arm] = row
+        groups[spec["design"], spec["window"], spec["trial"]][arm] = row
         if arm in NATIVE:
             native = row["native"]
             require((native["data"], native["revision"]) == NATIVE[arm], "wrong native package")
             if spec["design"] == "pulse_count":
                 require(native["roles"] == COUNTER_ROLES[arm]
                         and sum(native["roles"].values()) == row["recovery"]["cpe_slots"], "counter occupancy")
+            else:
+                observed = row["recovery"]
+                require(observed["cpe_slots"] == {"B": 77, "P": 65}[arm] and observed["pins"] == 55
+                        and observed["counts"]["ff"] == 11 and observed["counts"]["ram"] == 1
+                        and native["same_clock_endpoints"] == 11, "RAM occupancy")
             if arm == "P":
                 selection = row["selection"]
                 require(selection["mapping"] and selection["mapping"] == native["mapping"]
@@ -216,7 +219,7 @@ def validate(cpus, programs, rows):
                 step = row["steps"][name]
                 require(step["argv"] == list(map(str, args)) and step["exit_code"] == 0
                         and step["timeout"] is False and step["wall_ns"] > 0, "wrong tool or arguments")
-    for pair in counters.values():
+    for pair in groups.values():
         slots = {arm: row["recovery"]["cpe_slots"] for arm, row in pair.items()}
         require(slots["P"] <= min(slots["A"], slots["R"]), ("CPE budget", slots))
         require(pair["P"]["native"]["critical_ps"] < pair["B"]["native"]["critical_ps"],
@@ -276,7 +279,11 @@ def negative(out, images, pins):
 
 def reject_records(cpus, programs, rows, out):
     detected = []
-    packed = next(i for i, row in enumerate(rows) if row["case"]["arm"] == "P")
+    def packed_trial(design):
+        return next(i for i, row in enumerate(rows)
+                    if row["case"]["arm"] == "P" and row["case"]["design"] == design)
+    packed = packed_trial("pulse_count")
+    bank = packed_trial("masked_bank")
     for reason, mutate in (
         ("missing row", lambda r: r.pop()),
         ("failed trial", lambda r: r[0].update(status="failed")),
@@ -284,6 +291,7 @@ def reject_records(cpus, programs, rows, out):
         ("wrong tool or arguments", lambda r: r[0]["steps"]["pnr_sta"]["argv"].append("--no-tmdriv")),
         ("wrong native package", lambda r: r[packed]["native"].update(revision=NATIVE["B"][1])),
         ("counter occupancy", lambda r: r[packed]["recovery"].update(cpe_slots=13)),
+        ("RAM occupancy", lambda r: r[bank]["recovery"].update(cpe_slots=64)),
         ("wrong chosen cover", lambda r: r[packed]["native"].update(mapping="wrong")),
     ):
         bad = deepcopy(rows)
@@ -342,6 +350,41 @@ def audit_counters(out, data):
     save(out / "counter-audit.json", results)
 
 
+def audit_banks(out, data):
+    """Check the decoded structures of the same images used in the timed trials."""
+    from . import ram
+    pins = out / "inputs/masked_bank/pins.json"
+    swapped = check.read(pins)
+    ports = swapped["pins"]
+    ports["mask[0]"], ports["mask[1]"] = ports["mask[1]"], ports["mask[0]"]
+    save(out / "swap-mask.json", swapped)
+    results = {}
+    for arm, (directory, _) in NATIVE.items():
+        part = data / directory
+        kind = ram.OLD if arm == "B" else ram.HIGH
+        device = check.read(part / "device.json")
+        ram.ram_contract(device, kind)
+        layouts = {seed: check.read(out / f"masked_bank-{seed}-{arm}/design/layout.json") for seed in SEEDS}
+        edges = audit_timing.selected_switches(part / "switches.bin", layouts.values(), device)
+        for seed, layout in layouts.items():
+            key = f"masked_bank-{seed}-{arm}"
+            folder = out / key
+            chip = folder / "design"
+            obs = ram.recover(folder, pins, kind, False)
+            report = check.read(chip / "report.json")
+            proof = audit_timing.audit(chip, "masked_bank", seed, device, layout, edges)
+            require(proof["same_clock_estimated"] == 11 and not proof["same_clock_missing"]
+                    and not proof["same_clock_negative_slack"], "incomplete RAM setup audit")
+            graph = ram.audit(part, chip, report, [*obs["halves"], obs["ram"]], full_tree=False)
+            results[key] = dict(graph=graph, timing=proof, **obs)
+        del device, edges
+    image = out / "masked_bank-1-P/design/image.bit"
+    wrong = decode(image, out / "swap-mask.json", "masked_bank", out / "wrong-mask",
+                   reject="RAM write mask at 2050")
+    restored = decode(image, pins, "masked_bank", out / "restore-mask")
+    save(out / "bank-audit.json", dict(cases=results, rejected=wrong["result"], restored=restored["result"]))
+
+
 def main():
     xumi, data, suite, out = map(Path, sys.argv[1:])
     cpus = sorted(os.sched_getaffinity(0))
@@ -398,6 +441,7 @@ def main():
     require(set(images) == set("ARBP"), "missing fault samples")
     save(out / "rejected.json", reject_records(cpus, programs, rows, out))
     audit_counters(out, data)
+    audit_banks(out, data)
 
 
 if __name__ == "__main__":
