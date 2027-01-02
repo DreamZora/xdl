@@ -4,6 +4,7 @@
 mod adders;
 mod controls;
 pub(super) mod equality;
+mod guarded;
 mod heterogeneous;
 mod lut;
 mod memory;
@@ -209,12 +210,30 @@ fn lower_banks(
     plan: WordPlan<'_>,
     chains: &adders::Plan<'_>,
 ) -> Result<Vec<(String, Circuit)>, String> {
+    let guarded = if device.schema == 2 {
+        guarded::analyze(design, bindings)
+    } else {
+        guarded::Plan::new()
+    };
+    let lower = |modes, banks: &[memory::Plan], proof: &guarded::Plan| {
+        lower_plan(
+            design,
+            device,
+            modes,
+            bindings,
+            plan,
+            (banks, chains, proof),
+        )
+    };
     if device.schema == 2 && !design.memories.is_empty() {
         return memory::covers(design, bindings, &modes, |banks| {
-            lower_plan(design, device, modes.clone(), bindings, plan, banks, chains)
+            guarded::covers(&guarded, |proof| lower(modes.clone(), banks, proof))
         });
     }
-    lower_plan(design, device, modes, bindings, plan, &[], chains)
+    if guarded.is_empty() {
+        return lower(modes, &[], &guarded);
+    }
+    guarded::covers(&guarded, |proof| lower(modes.clone(), &[], proof))
 }
 
 fn lower_plan<'d>(
@@ -223,8 +242,7 @@ fn lower_plan<'d>(
     mut modes: HashMap<&'d str, usize>,
     bindings: &HashMap<&str, usize>,
     plan: WordPlan<'_>,
-    memories: &[memory::Plan],
-    chains: &adders::Plan<'_>,
+    (memories, chains, guarded): (&[memory::Plan], &adders::Plan<'_>, &guarded::Plan),
 ) -> Result<Vec<(String, Circuit)>, String> {
     let mut logic = if device.schema == 2 {
         Network::gates()
@@ -371,11 +389,21 @@ fn lower_plan<'d>(
             Op::Const(n) => (0..width).map(|i| usize::from(n.bit(i as u64))).collect(),
             Op::Slice { value, low } => values[*value][*low..*low + width].to_vec(),
             Op::Not(a) => values[*a].iter().map(|&n| logic.invert(n)).collect(),
-            Op::Mux(c, t, f) => values[*t]
-                .iter()
-                .zip(&values[*f])
-                .map(|(&yes, &no)| logic.choose(values[*c][0], yes, no))
-                .collect(),
+            Op::Mux(c, t, f) => {
+                let bypass = guarded.get(&id);
+                values[*t]
+                    .iter()
+                    .zip(&values[*f])
+                    .enumerate()
+                    .map(|(i, (&yes, &no))| {
+                        if let Some(proof) = bypass.filter(|entry| entry.lanes[i]) {
+                            values[proof.data][i]
+                        } else {
+                            logic.choose(values[*c][0], yes, no)
+                        }
+                    })
+                    .collect()
+            }
             Op::Binary(op, a, b) => {
                 let (left, right) = (&values[*a], &values[*b]);
                 let hard =
