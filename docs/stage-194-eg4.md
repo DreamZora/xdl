@@ -4,6 +4,12 @@
 
 **灯与串口通过主机数字验证，YADAN 实板未测。** [Actions 53167709465](https://github.com/DreamZora/xumi/actions/runs/53167709465) 的 [EG4 作业](https://github.com/DreamZora/xumi/blob/4bfa49e7faaea1857c523a912c7eda316569f1c60b09ae7fb6b8f4a50299ca6e/.github/workflows/ci.yml#L67-L98)在 Ubuntu 26.04 用 Rust 1.99.0 构建 [Xumi 0.1.0-alpha.1，修订 `4bfa49e7`](https://github.com/DreamZora/xumi/tree/4bfa49e7faaea1857c523a912c7eda316569f1c60b09ae7fb6b8f4a50299ca6e)。[本次原始报告](../experiments/stage194/evidence/actions-53167709465/yadan.json)将原生器件镜像、独立器件回读、STA 和实板均记为 `not_run`。第 194 阶段 EG4 迁移尚未完成。
 
+## 从数字灯到物理接线
+
+- 先读[三脚版本](stage-194-eg4-pins-only.md)与[同一器件包的七次交付](stage-194-eg4-connected.md)。从计数器最低位可跟到[反相与进位](stage-194-eg4-helper.md)、[取数](stage-194-eg4-registers.md)、[接地与模式共用控制](stage-194-eg4-modes.md)、[普通网换路](stage-194-eg4-union.md)、[复位](stage-194-eg4-reset-paths.md)和[输出垫](stage-194-eg4-pads.md)。
+- 判定能否使用时，先看[主帧还有哪些不同](stage-194-eg4-whole.md)，再查[命令与两层文件校验](stage-194-eg4-transport.md)和[传播时钟下的两角检查](stage-194-eg4-timing.md)。局部写位正确仍不足以给板卡配置。
+- 推广到其他电路，需重新检查[公开位置图](stage-194-eg4-public.md)、[全域邻接](stage-194-eg4-graph.md)、[异地时钟](stage-194-eg4-clock.md)和[不同接法的物理响应](stage-194-eg4-routing.md)。[分布式存储](stage-194-eg4-dram.md)、[双路乘法](stage-194-eg4-dsp.md)、[块 RAM 初始化](stage-197-init.md)和[写极性](stage-197-tdram.md)各有独立的输入与限制。
+
 ## 从故障首差到恢复
 
 [四个故障](../experiments/stage194/evidence/actions-53167709465/yadan.json#L10-L58)的首差均命中[预登记](https://github.com/DreamZora/xumi/blob/593f8f479e5507cc6876faafa558133865d75a8ec3a918d36caaf071b01b8e8f/experiments/stage194/eg4/oracle.md)。灯反相在复位 tick 0 已错；提前一拍在 tick 12,000,003 首错，均应灭却亮。串口每位多一拍在 tick 59,257 首错，漏报 RX 告警在 tick 109,757 首错，均应高却低。tick 从 0 计，一个时钟周期占两个 tick，停钟断言单计。
