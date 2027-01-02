@@ -9,7 +9,8 @@ import boundary
 from frames import Difference, check, parse
 from literal import declaration
 from prepare import PINS, Q
-from whole import CASES, bitmap, index, match_bindings, positions, projection, separate
+from whole import (CASES, FRAMES, HEAD, PACKET, PAYLOAD_BITS, bitmap, check_image, flip,
+                   index, match_bindings, positions, projection, reject, separate)
 
 
 def load(path):
@@ -129,6 +130,22 @@ def pad_reset(graph):
     return fields.keys(), fields[direct][0][0]
 
 
+def complete_enables(enable):
+    extension = read(Path("/"), "extension")
+    check(len(extension) == 16 and extension.keys() <= enable.keys(), "L enable owners")
+    # Group by the original two-bit field. All four alternatives in each
+    # physical group must gain the very same third setting.
+    mapping = {}
+    for owner, ((bit, value),) in extension.items():
+        old = frozenset(p for p,v in enable[owner])
+        check(len(old) == 2 and value == 1 and mapping.setdefault(old, bit) == bit, "L field")
+    check(len(mapping) == len(set(mapping.values())) == 4, "L field aliases")
+    for old in mapping:
+        owners = {name for name,pairs in enable.items() if frozenset(p for p,v in pairs) == old}
+        check(len(owners) == 4 and owners <= extension.keys(), "incomplete L alternatives")
+    return extension, set(mapping.values())
+
+
 def unused_group(led):
     fields = read(Path("/"), "unused")
     check(fields["pins"] == PINS and len(fields["none"]) == len(fields["keeper"]) == 63, "unused pins")
@@ -188,10 +205,11 @@ def merge():
     terminals, groups["terminals"] = terminal_fields()
     alternatives, shared = pad_reset(graph)
     groups["reset_input"] = {shared}
+    extension, groups["enable_extra"] = complete_enables(enable)
     sizes = {k:len(v) for k,v in groups.items()}
     check(sizes == dict(original=2927, reset=238, output=42, ties=368, data=482, taps=3,
                         modes=75, low=32, enable=38, controls=26, fx=3, unused=126, ingress=6,
-                        inputs=4, global_clock=4, persistence=2, output_control=10, terminals=14, reset_input=1), "group sizes")
+                        inputs=4, global_clock=4, persistence=2, output_control=10, terminals=14, reset_input=1, enable_extra=4), "group sizes")
     separate(groups)
     check(all(edge["name"].startswith("hop_union_") for edge in hops), "data path")
     graph["switches"].extend(extra + hops + aux)
@@ -252,7 +270,9 @@ def merge():
         switches[owner]["writes"].append(dict(bit=bit, value=bool(value)))
     for owner in alternatives:
         switches[owner]["writes"].append(dict(bit=shared, value=True))
-    graph["revision"] = "connected-12"
+    for owner, ((bit, value),) in extension.items():
+        sites[owner]["writes"].append(dict(bit=bit, value=bool(value)))
+    graph["revision"] = "connected-13"
     store("device.toml", declaration(graph))
     for name in ("base", "all", "restore", "rst"):
         board = json.loads(Path("/pads", name+".json").read_bytes())
@@ -344,6 +364,27 @@ def independent_requirements():
     return constants, modes
 
 
+def frame_records(reference):
+    # parse() already verified TD record boundaries, lengths, CRCs and trailer.
+    # Skip the two prologue blocks, sync and nine commands, not any main frames.
+    body = reference.partition(b"\n\n")[2]
+    offset = 0
+    for _ in range(12):
+        offset += 2 + int.from_bytes(body[offset:offset+2], "big") // 8
+    records = body[offset:offset+len(HEAD)+FRAMES*PACKET]
+    check(records.startswith(HEAD), "main frame boundary")
+    return records
+
+
+def corruptions(raw, native, scope, extra):
+    unused = next(p for p in range(PAYLOAD_BITS) if p not in scope)
+    footprint = bitmap(scope)
+    tests = [reject("unowned set bit", check_image, projection(flip(raw, unused)), native, footprint)]
+    for p in sorted(extra):
+        tests.append(reject("wrong field value", check_image, projection(flip(raw, p)), native, footprint))
+    return tests
+
+
 def audit():
     out = Path("/out")
     graph = load(out/"data/device.toml")
@@ -356,13 +397,14 @@ def audit():
     fixed, pad, boundary_bits = boundary.calibrated()
     terminals, terminal_bits = terminal_fields()
     alternatives, shared = pad_reset(graph)
-    check(len(scope) == 4401, "footprint")
+    check(len(scope) == 4405, "footprint")
     before = load("/before.toml")
     taps = {p for group in read(Path("/"), "taps").values() for p,v in group}
     enable = read(Path("/"), "enable")
+    extension, l_bits = complete_enables(enable)
     enabled = {p for group in enable.values() for p,v in group}
     added = positions(graph["switches"]) - positions(before["switches"]) - levels.keys() - m_bits - boundary_bits.keys() - terminal_bits - {shared}
-    check(len(added) == 1 and positions(graph["sites"]) - positions(before["sites"]) - boundary_bits.keys() == taps | enabled,
+    check(len(added) == 1 and positions(graph["sites"]) - positions(before["sites"]) - boundary_bits.keys() == taps | enabled | l_bits,
           "new switch and E7 positions")
     delta = bitmap(taps | added)
     enable_delta = bitmap(enabled)
@@ -370,6 +412,7 @@ def audit():
                 if not (s["name"].startswith("p23_") and "_1_" in s["name"])}
     check(len(expected) == 106, "new routes")
     report = dict(groups=read(out, "inventory"), revision=(out/"revision.txt").read_text().strip(), cases={})
+    report["unmodeled_zeroes"] = PAYLOAD_BITS - len(scope)
     constants, modes = independent_requirements()
     report["requirements"] = dict(constants=len(constants), modes=len(modes), shared=18, new_taps=len(taps),
                                   old_missing=4, enable_groups=14, active_enable_sites=26)
@@ -419,7 +462,16 @@ def audit():
             check(dict(bit=bit, value=bool(value)) in declared[owner]["writes"], "wrong terminal owner")
         terminal_image = projection(Path("/terminal", name, "image.bit").read_bytes())
         check(used & alternatives == {"p23_rst_0_0"} and settings[shared], "direct reset")
-        check(terminal_image ^ native == bitmap([shared]) and not terminal_image & bitmap([shared]),
+        reset_root = Path("/reset", name)
+        reset_image = projection((reset_root/"image.bit").read_bytes())
+        check(read(root, "layout") == read(reset_root, "layout"), "L routing changed")
+        active_l = active & extension.keys()
+        check(len(active_l) == 8 and {extension[k][0][0] for k in active_l} == l_bits, "active L controls")
+        site_owners = index(graph["sites"])
+        for owner, ((bit, value),) in extension.items():
+            check(dict(bit=bit, value=bool(value)) in site_owners[owner]["writes"], "L binding")
+        check(reset_image ^ native == bitmap(l_bits) and not reset_image & bitmap(l_bits), "L enable delta")
+        check(terminal_image ^ reset_image == bitmap([shared]) and not terminal_image & bitmap([shared]),
               "missing reset setting")
         check(previous_boundary ^ terminal_image == bitmap(terminal_bits) and not previous_boundary & bitmap(terminal_bits),
               "terminal delta")
@@ -429,13 +481,20 @@ def audit():
         check(enabled_image ^ selector_image == switch_delta and enabled_image & switch_delta == 0, "switch delta")
         check(previous_image ^ enabled_image == enable_delta and previous_image & enable_delta == 0, "enable delta")
         check(old_image ^ previous_image == delta and old_image & delta == 0, "old missing ones")
-        vendor = int.from_bytes(b"".join(parse(Path("/"+name+".bit").read_bytes(), "yadan_blink")), "big")
-        check(not ((vendor ^ native) & bitmap(scope)), "window mismatch")
+        reference = Path("/"+name+".bit").read_bytes()
+        vendor = int.from_bytes(b"".join(parse(reference, "yadan_blink")), "big")
+        check(native == vendor, "full payload mismatch")
+        check(raw == frame_records(reference), "main record mismatch")
+        check(not (vendor & ~bitmap(scope)), "set bit outside measured fields")
+        check(not (vendor & bitmap(scope - settings.keys())), "unselected setting")
         if name == "base":
             first, initial, package, original = native, vendor, identity, raw
+            report["rejected"] = corruptions(raw, native, scope, l_bits)
         check(package == identity, "device changed")
         check(native ^ first == vendor ^ initial and (native ^ first).bit_count() == count, "edit")
         report["cases"][name] = dict(changed=count, switches=len(used), added=len(expected),
+                                    matched_record_bytes=len(raw), unselected=len(scope-settings.keys()),
+                                    ones=native.bit_count(),
                                     written=len(settings), missed=(vendor & ~native).bit_count(),
                                     extra=(native & ~vendor).bit_count())
     alternate = out/"rst/delivery"

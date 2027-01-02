@@ -6,7 +6,7 @@
 
 ## 本机复跑
 
-A 是获准的私有 through197 归档根。使用 [Actions 53313691404](https://github.com/DreamZora/xumi/actions/runs/53313691404) 的 b8f04b7f。需保留 tdcarry 下的 join-1、tieoffs-model-2、union-prepare-4、modes-model-1、modes-taps-check-1、whole-fields-1、whole-switches-1、modes-ingress-analysis-2、modes-arc-fields-1、modes-reset-2、edge-fx-3、transport-policies-2、transport-inv-train-2、connected-7、connected-8、connected-9、helper-three-1、helper-candidate-1、join-td-1 和 tdpads/plan-2。指定新目录，不覆盖上轮。原始材料、日志和整套输出都只存本机。
+A 是获准的私有 through197 归档根。使用 [Actions 53313691404](https://github.com/DreamZora/xumi/actions/runs/53313691404) 的 b8f04b7f。需保留 tdcarry 下的 join-1、tieoffs-model-2、union-prepare-4、modes-model-1、modes-taps-check-1、whole-fields-1、whole-switches-1、modes-ingress-analysis-2、modes-arc-fields-1、modes-reset-2、modes-enable-fields-2、edge-fx-3、transport-policies-2、transport-inv-train-2、connected-7、connected-8、connected-9、helper-three-1、helper-candidate-1、join-td-1 和 tdpads/plan-2。指定新目录，不覆盖上轮。原始材料、日志和整套输出都只存本机。
 
 ```bash
 taskset -c 3 python3 -B -m experiments.stage197.tdcarry.connected \
@@ -62,3 +62,5 @@ taskset -c 3 python3 -B -m experiments.stage197.tdcarry.connected \
 ## 完整主帧判据
 
 4,401 位的合图之后，若独立校准表明余下设置属于共享使能，则按同一物理位置的所有候选寄存器分别补足选择字；不能添加无触发的四个 1。核查未使用的时钟选择与声明范围外的零，另用帧校验正确的单点错误检查能否拒绝新字段漏写和范围外多写。七稿逐一比较 1,259 个主帧的载荷、长度、帧校验、填充及主帧计数记录。相同的必要条件是逐字节相等，不由校验和相同推断。额外绕行稿没有整帧 TD 对照，不列入七稿。
+
+第十三组在同一使能字段上复核 modes-enable-fields-2 的独立单改。按原两位的地址分出四个 L 组，每组四个候选站点都要声明同一新增位置，并在实际选择中重新核对。只在复查阶段挂入前一组七份交付：布点、走线不变，每稿仅在这四个位置新增 1。另在内存逐位破坏这四项和一个未建模位置，保留正确帧校验，检查错误来自值或归属。对齐主帧段时按长度跳过参考文件的起始记录、同步及九条命令，比较原始字节，不生成参考外围。
