@@ -34,7 +34,7 @@ e5=(--e5 "$p/serial-probe-1")
     --plans "$p/serial-source-plans" --vendor "$p/serial-source-vendor"
 ```
 
-`--e5` 用联合复核的 17 位表替换原有 5 位，前 5 位投影仍须逐项相符。每处先在原数据中核对已有字段，再从所有样本补齐候选码，含没有达到计数门槛的干扰项；新增接法必须唯一。审计文件逐项保留记录，`data/links.json` 只交已确认接法。单网改道时物理图中存在同网另一个分支可以驱动该目的，不能取最先出现者；仍须三组独立出口见证各自收窄到同一物理来源。
+`--e5` 用联合复核的 17 位表替换原有 5 位，原 5 位投影仍须逐项相符。每处先在原数据中核对已有字段，再从所有样本补齐候选码，含没有达到计数门槛的干扰项；新增接法必须唯一。审计文件逐项保留记录，`data/links.json` 只交已确认接法。单网改道时物理图中存在同网另一个分支可以驱动该目的，不能取最先出现者；仍须三组独立出口见证各自收窄到同一物理来源。
 
 ## 不同来源误用同码
 
@@ -64,4 +64,15 @@ flock -x "$ARCHIVE/.td-session.lock" taskset -c 3 python3 -B -m experiments.stag
     --out "$p/serial-source-alt"
 "${probe[@]}" --out "$p/serial-source-compare" check-pairs "${history[@]}" "${e5[@]}" \
     --plans "$p/serial-source-pairs" --vendor "$p/serial-source-alt" --widened "$p/serial-source-a0"
+```
+
+[首次结果、原同码反例与补位后的独立对照](../../../../../docs/stage-194-eg4-serial-sources.md)。
+
+## 核对与模式控制位的交集
+
+`review` 交出原始观测值，联合图再按[独立模式对照](../../../tdcarry/modes/README.md)裁去 E5 中的 6 个模式位。A0 12 位不得与已测模式位置交叠。下面另验两类选择的全部锚点，检查本次所有 53 处和升级的 5 处，移除模式位后每个值仍必须唯一。
+
+```bash
+"${probe[@]}" --out "$p/serial-source-ownership" ownership --final "$p/serial-source-final" \
+    "${e5[@]}" --widened "$p/serial-source-a0"
 ```

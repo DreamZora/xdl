@@ -85,6 +85,20 @@ def widen(args):
     require(proc.returncode == 0, "added selector bits")
 
 
+def ownership(args):
+    cmd = base(args)
+    for path,name in ((args.archive/"tdcarry/modes-cal-2/data/controls.json","modes.json"),
+                      (args.widened/"data/verified.json","a0.json"),
+                      (args.e5/"data/candidate.json","e5.json"),
+                      (args.final/"data/links.json","links.json"),
+                      (args.final/"data/upgrade.json","upgrades.json"),
+                      (HERE/"ownership.py","check_ownership.py")):
+        mount(cmd,path,name)
+    proc = run([*cmd,"/usr/bin/python3","-SB","/check_ownership.py"],args.out/"check.log")
+    save_report(args.out/"report.json",proc.stdout)
+    require(proc.returncode == 0,"A0/E5 mode ownership")
+
+
 def review(args):
     cmd = base(args)
     for path, name in (
@@ -133,6 +147,10 @@ def main():
     p.set_defaults(action=review)
     for key in ("history","e5","plans","vendor","widened"):
         p.add_argument("--"+key, type=Path, required=True)
+    o = sub.add_parser("ownership")
+    o.set_defaults(action=ownership)
+    for key in ("final","e5","widened"):
+        o.add_argument("--"+key, type=Path, required=True)
     w = sub.add_parser("widen")
     w.set_defaults(action=widen)
     for key in ("history","e5","candidate"):
