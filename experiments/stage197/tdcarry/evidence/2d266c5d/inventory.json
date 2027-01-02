@@ -1,0 +1,16 @@
+{
+  "increment": {
+    "sites": 52,
+    "wires": 51,
+    "tables": 25,
+    "absolute": 400,
+    "requests": 1
+  },
+  "divider": {
+    "sites": 102,
+    "wires": 94,
+    "tables": 51,
+    "absolute": 936,
+    "requests": 6
+  }
+}

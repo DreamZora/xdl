@@ -13,7 +13,7 @@ next pad = tick ? !lit : pad
 
 [Xumi `11df2ab2`](https://github.com/DreamZora/xumi/actions/runs/53263409507) 将 14 处片内 CLK、一个垫时钟、两级低有效异步置位和业务高有效清零放入同一份观察包。用[实际位置和接线](../experiments/stage197/tdclock/registers.md)核实每个状态位，同片共享时钟沿、SR 模式和极性，故 14 × 3 + 26 = 68 个寄存控制位，加上 52 个时钟选择位。[十份交付](../experiments/stage197/tdclock/evidence/72ced3c7/report.json)共 1,200 个绝对值均相符。换轨仍为 0、10、23、41、47、0 位变化；只改计数第 0 位、两端、最高位、撤回则为 1、2、1、0。每份变化集合均与实际 TD 主帧相同。
 
-[观察设计](../experiments/stage197/tdclock/state.xum)直接给出下拍计数值和 `tick`。它核对了时钟、复位与输出副本，不包含加法器、普通信号布线、垫内专有位和装载设置。此前只用输入输出核对两只寄存器的对照如下。
+[观察设计](../experiments/stage197/tdclock/state.xum)直接给出下拍计数值和 `tick`。它核对了时钟、复位与输出副本，不包含加法器、普通信号布线、垫内专有位和装载设置。[加入六段进位和反馈后](stage-194-eg4-carry.md)，只需时钟和按键即可驱动计数和灯状态。
 
 ## 单片双寄存器
 

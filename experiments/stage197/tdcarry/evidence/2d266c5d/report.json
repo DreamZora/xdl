@@ -1,0 +1,112 @@
+{
+  "revision": "103156963ea85acaf46eb492008dd5d15bc0d395166e5f54ef0b8e1a93efcf0f",
+  "board": "not_run",
+  "timing": "not_verified",
+  "increment": {
+    "states": 8388608,
+    "segments": 6,
+    "links": 5,
+    "absolute": 400,
+    "wrong": 0
+  },
+  "divider": {
+    "base": {
+      "absolute": 936,
+      "wrong": 0,
+      "frames": 1259,
+      "changed": 0,
+      "mapping": "adder-0-cut-2-control-pins",
+      "init": 0,
+      "circuit_states": 16777216
+    },
+    "half": {
+      "absolute": 936,
+      "wrong": 0,
+      "frames": 1259,
+      "changed": 10,
+      "mapping": "adder-0-cut-2-control-pins",
+      "init": 0,
+      "circuit_states": 16777216
+    },
+    "column": {
+      "absolute": 936,
+      "wrong": 0,
+      "frames": 1259,
+      "changed": 23,
+      "mapping": "adder-0-cut-2-control-pins",
+      "init": 0,
+      "circuit_states": 16777216
+    },
+    "two": {
+      "absolute": 936,
+      "wrong": 0,
+      "frames": 1259,
+      "changed": 41,
+      "mapping": "adder-0-cut-2-control-pins",
+      "init": 0,
+      "circuit_states": 16777216
+    },
+    "all": {
+      "absolute": 936,
+      "wrong": 0,
+      "frames": 1259,
+      "changed": 47,
+      "mapping": "adder-0-cut-2-control-pins",
+      "init": 0,
+      "circuit_states": 16777216
+    },
+    "restore": {
+      "absolute": 936,
+      "wrong": 0,
+      "frames": 1259,
+      "changed": 0,
+      "mapping": "adder-0-cut-2-control-pins",
+      "init": 0,
+      "circuit_states": 16777216
+    },
+    "low": {
+      "absolute": 936,
+      "wrong": 0,
+      "frames": 1259,
+      "changed": 1,
+      "mapping": "adder-0-cut-2-control-pins",
+      "init": 1,
+      "circuit_states": 16777216
+    },
+    "both": {
+      "absolute": 936,
+      "wrong": 0,
+      "frames": 1259,
+      "changed": 2,
+      "mapping": "adder-0-cut-2-control-pins",
+      "init": 4194305,
+      "circuit_states": 16777216
+    },
+    "high": {
+      "absolute": 936,
+      "wrong": 0,
+      "frames": 1259,
+      "changed": 1,
+      "mapping": "adder-0-cut-2-control-pins",
+      "init": 4194304,
+      "circuit_states": 16777216
+    },
+    "undo": {
+      "absolute": 936,
+      "wrong": 0,
+      "frames": 1259,
+      "changed": 0,
+      "mapping": "adder-0-cut-2-control-pins",
+      "init": 0,
+      "circuit_states": 16777216
+    }
+  },
+  "rejections": [
+    "carry endpoint",
+    "input order",
+    "declaration differs from image",
+    "declaration differs from image"
+  ],
+  "image_states": 16777216,
+  "restored": true
+}
