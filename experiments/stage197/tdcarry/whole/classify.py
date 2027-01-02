@@ -109,6 +109,9 @@ def audit():
     text = Path("/divider.pnl").read_text()
     original = load("/before/device.toml")
     pilot, expanded = load("/pilot.toml"), load("/expanded.toml")
+    # The first route model predates pass-through pools; the bound set must be empty.
+    check(not pilot.get("pools"), "pilot pools")
+    pilot["pools"] = {}
     previous = footprint(pilot)
     current = footprint(expanded)
     profiles, locate = gaps.install()
