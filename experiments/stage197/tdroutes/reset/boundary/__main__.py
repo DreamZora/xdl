@@ -32,11 +32,16 @@ def main():
     args.fields = args.archive/"tdhalves/d057b06b/fields.json"
     args.hand = args.original/"others-eede0e55/hand_blink/default-1/td"
     cmd = calibration(args)
+    # No hand-lamp control is needed to recover the original table geometry.
+    for name in ("/hand.pnl", "/hand.bit"):
+        pos = cmd.index(name)
+        del cmd[pos-2:pos+1]
 
     def mount(source, dest):
         cmd.extend(["--ro-bind", source.resolve(strict=True), "/"+dest])
 
     mount(Path(__file__).with_name("fit.py"), "fit.py")
+    mount(Path(__file__).with_name("review.py"), "review.py")
     for name, path in (("inferred.json","tdroutes/grid-own-99b982b4/model/inferred.json"),
                        ("extended.json","tdcarry/routing-verify-1/data/extended.json"),
                        ("full.dmp","tdgraph/b919edc3/td/x0y0_x40y71_dr_object.dmp"),

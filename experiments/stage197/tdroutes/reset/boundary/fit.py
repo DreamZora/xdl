@@ -3,10 +3,10 @@ from collections import Counter, defaultdict
 import json
 from pathlib import Path
 import re
-import tomllib
 
 import check as reference
 from frames import check, parse
+from readback import reject
 from predict import predictor
 from trees import edges
 
@@ -33,16 +33,23 @@ def fields():
 
 
 def graph():
-    def link(a,b):
-        return a.replace(".","_",1), b.replace(".","_",1)
-    requested = {link(SOURCE,TARGET), link(TARGET,SOURCE)}
+    forward = (SOURCE.replace(".", "_"), TARGET.replace(".", "_"))
+    reverse = forward[::-1]
     links = Counter()
     with Path("/full.dmp").open() as stream:
         for line in stream:
             src, colon, row = line.partition(":")
-            if colon and src in {link(SOURCE,TARGET)[0], link(TARGET,SOURCE)[0]}:
-                links.update((src, dst) for dst in row.split() if (src,dst) in requested)
-    check(links[link(SOURCE,TARGET)] == 1 and links[link(TARGET,SOURCE)] == 0, "directed adjacency")
+            if colon and src in forward:
+                links.update((src, dst) for dst in row.split() if dst in forward)
+
+    def validate(entries):
+        check(entries[forward] == 1 and entries[reverse] == 0, "directed adjacency")
+
+    validate(links)
+    reject("directed adjacency", validate, Counter({reverse: 1}))
+    reject("directed adjacency", validate, links + Counter({forward: 1}))
+    validate(links)
+    return ["reversed", "parallel", "restored"]
 
 
 def at(data, p):
@@ -65,13 +72,28 @@ def mask(bits):
 
 def collect(names, options, locate, report):
     images, records = [], defaultdict(int)
+    sites = []
     all_data = defaultdict(list)
+    check(len(names) == len(set(names)) and not any(n.startswith("yadan_blink/") and n.endswith("-1") for n in names),
+          "target overlap")
     for i, name in enumerate(names):
         text = Path("/"+name+".pnl").read_text()
         wires = edges(text)
         check(wires.count((ORIGIN,SOURCE)) == 1 and "LOCATION:P50" in text, "P50")
         image = b"".join(parse(Path("/"+name+".bit").read_bytes(),name.split("/")[0]))
         active = (SOURCE,TARGET) in wires
+        seen = set()
+        direct = set()
+        for src, dst in wires:
+            if not dst.endswith(".w6beg0"):
+                continue
+            node = ROW.fullmatch(dst)
+            x, y = int(node[1]), int(node[2])
+            if x % 8 and 1 <= y <= 70:
+                seen.add((x,y))
+                if src == f"x{x}y{y}.q0":
+                    direct.add((x,y))
+        sites.append((seen,direct))
         images.append((active, image))
         for src, dst in wires:
             records[src,dst] |= 1 << i
@@ -92,7 +114,7 @@ def collect(names, options, locate, report):
                   known_choices=len(all_data), observed=sum(map(len,all_data.values())))
     check(active and len(images)>active, "comparison absent")
     store("coactive.json", [key for key, v in records.items() if v == usage])
-    return images, all_data
+    return images, all_data, sites
 
 
 def scan(images, observations, locate, report):
@@ -132,17 +154,18 @@ def scan(images, observations, locate, report):
 
 def main(report):
     names = json.loads(Path("/cases.json").read_bytes())
+    check(len(names) == (114 if Path("/candidate.json").exists() else 116), "missing designs")
     profiles = fields()
-    graph()
+    report["direction"] = graph()
     locate = predictor(reference.pads(Path("/package/td.log").read_text(errors="replace")))
-    images, observations = collect(names, profiles, locate, report)
+    images, observations, sites = collect(names, profiles, locate, report)
+    if Path("/candidate.json").exists():
+        from review import verify
+        verify(SOURCE, TARGET, images, sites, json.loads(Path("/candidate.json").read_bytes()), observations, profiles, locate, report)
+        return
     info = scan(images, observations, locate, report)
-    anchor = locate("x40y13z0")[0]
-    expected = profiles[PIN[0]][PIN[1]]
-    info["relative"] = {p-anchor: p for p in info["positive"]}
-    info["anchor"] = anchor
-    info["expected"] = expected
-    info["matches"] = {str(shift):{anchor+shift+p:v for p,v in expected.items()} for shift in info["shifts"]}
+    check(report["coactive"] == 0 and report["minimum_errors"] == 0 and
+          report["best"] == 1 and not info["negative"], "unstable calibration")
     store("candidate.json", info)
 
 
