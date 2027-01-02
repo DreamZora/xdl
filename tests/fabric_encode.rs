@@ -341,3 +341,62 @@ fn dense_distinct_conditionals_keep_a_unique_readback_within_budget() {
     image[12286] ^= 1;
     assert_eq!(decode(&device, &image).unwrap().packets, 4096);
 }
+
+#[test]
+fn a_coordinate_match_cannot_skip_another_valid_interpretation() {
+    use xumi::fabric::{description::compile, encode::decode};
+    let mut device = compile(include_str!(
+        "../experiments/stage184/description/device.toml"
+    ))
+    .unwrap()
+    .device;
+    device.bits = 24;
+    // In one interpretation 02 is a length, in the other it is fixed data.
+    device.recipe = msb(json!([
+        {"when":[0,8], "prefix":[65], "length":1, "data":[153], "source":[0,1]},
+        {"when":[8,16], "prefix":[65], "data":[2], "source":[8,2]}
+    ]));
+    let error = decode(&device, &[65, 2, 153, 66]).unwrap_err();
+    assert_eq!(error, "ambiguous conditional image");
+
+    device.bits = 16;
+    device.recipe = msb(json!([
+        {"when":[0,8], "prefix":[1], "length":1, "data":[2,0], "trim":true},
+        {"when":[0,8], "prefix":[3], "source":[0,1]},
+        {"when":[8,8], "prefix":[1], "length":1, "data":[2], "trim":true},
+        {"when":[8,8], "prefix":[3], "source":[8,1]}
+    ]));
+    let error = decode(&device, &[1, 1, 2, 3, 128]).unwrap_err();
+    assert_eq!(error, "ambiguous conditional image");
+
+    // A mandatory frame can consume the bytes of a seemingly valid tag.
+    device.recipe = msb(json!([
+        {"when":[0,8], "prefix":[16], "source":[0,1]},
+        {"prefix":[16,128], "source":[8,1]}
+    ]));
+    let read = decode(&device, &[16, 128, 1]).unwrap();
+    assert_eq!((read.packets, read.skipped), (1, 1));
+    assert!(!read.sent(0) && read.sent(8));
+}
+
+#[test]
+fn search_still_rejects_excessive_indistinguishable_trials() {
+    use xumi::fabric::{description::compile, encode::decode};
+    let mut device = compile(include_str!(
+        "../experiments/stage184/description/device.toml"
+    ))
+    .unwrap()
+    .device;
+    // No tag can distinguish these 16 choices. Zero contradicts every
+    // possible enabled group, so no early success or ambiguity can end it.
+    device.bits = 128;
+    device.recipe = msb(Value::Array(
+        (0..16)
+            .map(|i| json!({"source":[8*i,1],"when":[8*i,8]}))
+            .collect(),
+    ));
+    assert_eq!(
+        decode(&device, &[0; 8]).unwrap_err(),
+        "conditional packet search budget exceeded"
+    );
+}
