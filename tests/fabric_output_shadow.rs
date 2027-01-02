@@ -225,6 +225,25 @@ fn decline_mismatched_controls_or_another_observation_but_keep_direct_delivery()
         let result = implement(&part, &explicit, &observed).unwrap();
         assert!(!result.mapping.contains("output-shadow"));
     }
+    // Changing only a declaration, even an unused one, can invalidate
+    // isolation. The package pin alone cannot constrain an alternate site.
+    for (other, wire) in [("O", "r"), ("unbound", "out")] {
+        let alternate = format!(
+            r#"{{name="alternate",mode="put",x=5,y=3,resources=["pad"],pad="{other}",pins={{p="{wire}"}}}},"#
+        );
+        let ambiguous = PART.replace("sites=[", &format!("sites=[\n{alternate}"));
+        assert!(implement(&ambiguous, TOGGLE, &pins()).is_err());
+    }
+    for (from, to) in [("out", "r"), ("r", "out")] {
+        let switched = PART.replace(
+            "[modes]",
+            &format!(
+                r#"switches=[{{name="tap",from="{from}",to="{to}",writes=[{{bit=3,value=true}}]}}]
+[modes]"#
+            ),
+        );
+        assert!(implement(&switched, TOGGLE, &pins()).is_err());
+    }
     let direct = PART.replace("pins={p=\"out\"}", "pins={p=\"local\"}");
     let result = implement(&direct, TOGGLE, &pins()).unwrap();
     assert_eq!(result.image, [0]);
