@@ -1,0 +1,354 @@
+{
+  "revision": "b8f04b7f200c143107c438f57d84cf327f44d7a753a3f26c6f08b3200cfb8757",
+  "status": "pass",
+  "inputs": [
+    "https://raw.githubusercontent.com/Ravenslofty/mistral/665cb3c249458018d34f9edac6fdccd43fe797c4/libmistral/cvd-sx120f.cc",
+    "https://raw.githubusercontent.com/Ravenslofty/mistral/665cb3c249458018d34f9edac6fdccd43fe797c4/libmistral/cv-files.cc",
+    "https://raw.githubusercontent.com/Ravenslofty/mistral/665cb3c249458018d34f9edac6fdccd43fe797c4/libmistral/cvd-sx120f.cc",
+    "https://raw.githubusercontent.com/Ravenslofty/mistral/665cb3c249458018d34f9edac6fdccd43fe797c4/data/sx120f-pram.txt",
+    "https://raw.githubusercontent.com/Ravenslofty/mistral/665cb3c249458018d34f9edac6fdccd43fe797c4/data/sx120f-pkg.txt",
+    "https://raw.githubusercontent.com/Ravenslofty/mistral/665cb3c249458018d34f9edac6fdccd43fe797c4/data/sx120f-p2p.txt",
+    "https://raw.githubusercontent.com/Ravenslofty/mistral/665cb3c249458018d34f9edac6fdccd43fe797c4/data/sx120f-cmux.txt",
+    "https://raw.githubusercontent.com/Ravenslofty/mistral/665cb3c249458018d34f9edac6fdccd43fe797c4/data/sx120f-p2r.txt",
+    "https://raw.githubusercontent.com/Ravenslofty/mistral/665cb3c249458018d34f9edac6fdccd43fe797c4/docs/gendoc/cmuxcr-dp2r.rst",
+    "https://raw.githubusercontent.com/Ravenslofty/mistral/665cb3c249458018d34f9edac6fdccd43fe797c4/docs/gendoc/cmuxcr-links.rst",
+    "https://raw.githubusercontent.com/Ravenslofty/mistral/665cb3c249458018d34f9edac6fdccd43fe797c4/data/cmuxc-mux.txt"
+  ],
+  "rejections": [
+    {
+      "field": "missing GPIO bits",
+      "actual": 1697,
+      "expected": 0
+    },
+    {
+      "field": "missing GPIO bits",
+      "actual": 1,
+      "expected": 0
+    },
+    {
+      "field": "missing GPIO bits",
+      "actual": 1,
+      "expected": 0
+    },
+    {
+      "field": "corner sources",
+      "actual": {
+        "0": "V11",
+        "1": "V11",
+        "2": "V12",
+        "3": "V11",
+        "4": "V11",
+        "5": "V11"
+      },
+      "expected": {
+        "0": "V11",
+        "1": "V11",
+        "2": "V11",
+        "3": "V11",
+        "4": "V11",
+        "5": "V11"
+      }
+    },
+    {
+      "field": "corner sources",
+      "actual": {
+        "0": "V11",
+        "1": "V11",
+        "2": "Y13",
+        "3": "V11",
+        "4": "V11",
+        "5": "V11"
+      },
+      "expected": {
+        "0": "V11",
+        "1": "V11",
+        "2": "V11",
+        "3": "V11",
+        "4": "V11",
+        "5": "V11"
+      }
+    },
+    {
+      "field": "corner sources",
+      "actual": {
+        "0": "Y15",
+        "1": "Y15",
+        "2": "Y15",
+        "3": "V12",
+        "4": "Y15",
+        "5": "Y15"
+      },
+      "expected": {
+        "0": "Y15",
+        "1": "Y15",
+        "2": "Y15",
+        "3": "Y15",
+        "4": "Y15",
+        "5": "Y15"
+      }
+    },
+    {
+      "field": "corner sources",
+      "actual": {
+        "0": "AA15",
+        "1": "AA15",
+        "2": "AA15",
+        "3": "W12",
+        "4": "AA15",
+        "5": "AA15"
+      },
+      "expected": {
+        "0": "AA15",
+        "1": "AA15",
+        "2": "AA15",
+        "3": "AA15",
+        "4": "AA15",
+        "5": "AA15"
+      }
+    },
+    {
+      "field": "OEIN V11",
+      "actual": [
+        1,
+        1
+      ],
+      "expected": [
+        0,
+        1
+      ]
+    }
+  ],
+  "upstream": "665cb3c249458018d34f9edac6fdccd43fe797c4",
+  "board": "not_run",
+  "timing": "not_verified",
+  "complete_device": "not_run",
+  "gpio": {
+    "groups": 118,
+    "slots": 472,
+    "bonded": 315,
+    "unbonded": 157,
+    "hps_tagged": 170,
+    "defined": 19306,
+    "undefined": 3232,
+    "idle_ones": 1697,
+    "low_variant": [
+      "089.043",
+      "089.066"
+    ]
+  },
+  "compile": {
+    "bits": 53852832,
+    "data_sha256": {
+      "device.pir.json": "bb31c87dd843aba05a3352bded21e40efdbe685f0e8882b800b5247a0e183d2f",
+      "device.toml": "59639ffe997d2a1a08c0bae201f4d2a9c11343bf9ea386d3035f02a93d9f6858"
+    },
+    "fabric_sha256": "59639ffe997d2a1a08c0bae201f4d2a9c11343bf9ea386d3035f02a93d9f6858",
+    "package": "U23-gpio-window",
+    "part": "5CSEBA6U23I7-observation",
+    "revision": "mistral-665cb3c2-gpio-1",
+    "schema": 2,
+    "sites": 61,
+    "status": "ok",
+    "switches": 79,
+    "wires": 71
+  },
+  "native_rejections": {
+    "wrong-part": "E_DEVICE_DATA: target part/package mismatch: pins require 5CSEBA4U23I7-U23-gpio-window, data describes 5CSEBA6U23I7-observation-U23-gpio-window",
+    "wrong-package": "E_DEVICE_DATA: target part/package mismatch: pins require 5CSEBA6U23I7-observation-F31, data describes 5CSEBA6U23I7-observation-U23-gpio-window",
+    "cut": "E_IMPLEMENT: no verified implementation: compact: joint search budget exhausted: net 0: no compatible path from wire 0 to wire 11 with positive polarity; disabled_switches: switch \"V11_to_sel3\" is unavailable; net 0: no path to wire 1; net "
+  },
+  "deliveries": [
+    {
+      "name": "V11",
+      "bytes": 7007204,
+      "sources": {
+        "0": "V11",
+        "1": "V11",
+        "2": "V11",
+        "3": "V11",
+        "4": "V11",
+        "5": "V11"
+      },
+      "gpio_ones": 1696,
+      "samples": 256,
+      "compared_bits": 22666
+    },
+    {
+      "name": "V12",
+      "bytes": 7007204,
+      "sources": {
+        "0": "V12",
+        "1": "V12",
+        "2": "V12",
+        "3": "V12",
+        "4": "V12",
+        "5": "V12"
+      },
+      "gpio_ones": 1696,
+      "samples": 256,
+      "compared_bits": 22666
+    },
+    {
+      "name": "Y13",
+      "bytes": 7007204,
+      "sources": {
+        "0": "Y13",
+        "1": "Y13",
+        "2": "Y13",
+        "3": "Y13",
+        "4": "Y13",
+        "5": "Y13"
+      },
+      "gpio_ones": 1696,
+      "samples": 256,
+      "compared_bits": 22666
+    },
+    {
+      "name": "Y15",
+      "bytes": 7007204,
+      "sources": {
+        "0": "Y15",
+        "1": "Y15",
+        "2": "Y15",
+        "3": "Y15",
+        "4": "Y15",
+        "5": "Y15"
+      },
+      "gpio_ones": 1696,
+      "samples": 256,
+      "compared_bits": 22666
+    },
+    {
+      "name": "W11",
+      "bytes": 7007204,
+      "sources": {
+        "0": "W11",
+        "1": "W11",
+        "2": "W11",
+        "3": "W11",
+        "4": "W11",
+        "5": "W11"
+      },
+      "gpio_ones": 1696,
+      "samples": 256,
+      "compared_bits": 22666
+    },
+    {
+      "name": "W12",
+      "bytes": 7007204,
+      "sources": {
+        "0": "W12",
+        "1": "W12",
+        "2": "W12",
+        "3": "W12",
+        "4": "W12",
+        "5": "W12"
+      },
+      "gpio_ones": 1696,
+      "samples": 256,
+      "compared_bits": 22666
+    },
+    {
+      "name": "AA13",
+      "bytes": 7007204,
+      "sources": {
+        "0": "AA13",
+        "1": "AA13",
+        "2": "AA13",
+        "3": "AA13",
+        "4": "AA13",
+        "5": "AA13"
+      },
+      "gpio_ones": 1696,
+      "samples": 256,
+      "compared_bits": 22666
+    },
+    {
+      "name": "AA15",
+      "bytes": 7007204,
+      "sources": {
+        "0": "AA15",
+        "1": "AA15",
+        "2": "AA15",
+        "3": "AA15",
+        "4": "AA15",
+        "5": "AA15"
+      },
+      "gpio_ones": 1696,
+      "samples": 256,
+      "compared_bits": 22666
+    },
+    {
+      "name": "dual",
+      "bytes": 7007204,
+      "sources": {
+        "2": "V11",
+        "5": "Y13"
+      },
+      "gpio_ones": 1695,
+      "samples": 256,
+      "compared_bits": 22666
+    },
+    {
+      "name": "swap",
+      "bytes": 7007204,
+      "sources": {
+        "2": "Y13",
+        "5": "V11"
+      },
+      "gpio_ones": 1695,
+      "samples": 256,
+      "compared_bits": 22666
+    },
+    {
+      "name": "idle",
+      "bytes": 7007204,
+      "sources": {},
+      "gpio_ones": 1697,
+      "samples": 64,
+      "compared_bits": 22666
+    },
+    {
+      "name": "restore",
+      "bytes": 7007204,
+      "sources": {
+        "0": "V11",
+        "1": "V11",
+        "2": "V11",
+        "3": "V11",
+        "4": "V11",
+        "5": "V11"
+      },
+      "gpio_ones": 1696,
+      "samples": 256,
+      "compared_bits": 22666
+    }
+  ],
+  "diff": {
+    "dual-swap": [
+      "pram 00.00020: 0 -> 1",
+      "pram 00.00056: 1 -> 0"
+    ],
+    "Y15-AA15": [
+      "pram 00.00001: 1 -> 0",
+      "pram 00.00003: 0 -> 1",
+      "pram 00.00005: 1 -> 0",
+      "pram 00.00013: 0 -> 1",
+      "pram 00.00021: 1 -> 0",
+      "pram 00.00023: 0 -> 1",
+      "pram 00.00026: 0 -> 1",
+      "pram 00.00027: 0 -> 1",
+      "pram 00.00031: 0 -> 1",
+      "pram 00.00034: 0 -> 1",
+      "pram 00.00038: 0 -> 1",
+      "pram 00.00041: 0 -> 1",
+      "pram 00.00051: 0 -> 1",
+      "pram 00.00053: 1 -> 0",
+      "pram 00.00057: 1 -> 0",
+      "pram 00.00064: 0 -> 1",
+      "pram 02.03843: 1 -> 0",
+      "pram 02.03969: 0 -> 1"
+    ]
+  },
+  "restored": true
+}
