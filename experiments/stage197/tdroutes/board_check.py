@@ -106,7 +106,8 @@ def extend(args, reader, src, out):
                        "--ro-bind", score.resolve()/"predicted", "/frozen",
                        "--ro-bind", score.resolve()/"inspected", "/checked",
                        "--ro-bind", src/"tdroutes/conductors.py", "/conductors.py"])
-        result = run([*reader, "/usr/bin/python3", "-SB", "/conductors.py"], out/"conductors.log")
+        result = run([*reader, "--bind", out, "/diagnosis", "/usr/bin/python3", "-SB", "/conductors.py"],
+                     out/"conductors.log")
         require(result.returncode == 0, "conductor audit failed")
         save_report(out/"report.json", result.stdout)
         return

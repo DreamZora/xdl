@@ -10,10 +10,12 @@ import sources
 import tiles
 
 
-def edges(text, profiles):
+def edges(text, profiles, *, reverse=False):
     for net in text.split("\n\tnet ")[1:]:
         pairs = [(s.replace(".", "_", 1), d.replace(".", "_", 1))
                  for s, d in re.findall(r"^\s+(x\d+y\d+\.[^,\s]+),(x\d+y\d+\.[^;\s]+);$", net, re.M)]
+        if reverse:
+            pairs.reverse()
         targets = {d for _, d in pairs}
         for src, dst in pairs:
             x, y, name = tiles.split(dst)
@@ -30,7 +32,11 @@ def inventory(groups, profiles):
     for group in groups.values():
         for design in group:
             text = (Path("/plans")/design).read_text()
-            for _, (_, dst, _) in edges(text, profiles):
+            for _, (src, dst, _) in edges(text, profiles):
+                requested.update((src, dst))
+    for template in [Path("/train"), Path("/inputs/calibrate")]:
+        for plan in template.glob("*/td/design.pnl" if template.name == "train" else "*.pnl"):
+            for _, (_, dst, _) in edges(plan.read_text(), profiles):
                 requested.add(dst)
     names = set()
     incoming = defaultdict(list)
@@ -55,6 +61,7 @@ def observations(group, profiles, names, incoming, counters, controls):
     for design in group:
         text = (Path("/plans")/design).read_text()
         lookup = dict(edges(text, profiles))
+        check(lookup == dict(edges(text, profiles, reverse=True)), "branch order")
         for x, y, name, source in tiles.endpoints(text, profiles, Counter()):
             if source not in profiles[name]:
                 continue
@@ -67,9 +74,9 @@ def observations(group, profiles, names, incoming, counters, controls):
                 node, = choices
                 at, bt, label = tiles.split(node)
                 value = (at-x, bt-y, label)
-                if not controls and src == node and dst not in row:
+                if not controls and src == node and dst not in incoming[node]:
                     check(possible(src, targets-{node}, names, row) == [], "deleted driver")
-                    check(possible(src, targets, names, incoming[node]) == [], "reverse")
+                    check(possible(dst, targets, names, incoming[node]) == [], "reverse")
                     check(possible(src, targets, names, row+[node]) == [node, node], "parallel")
                     check(possible(src, set(reversed(sorted(targets))), names, row) == choices, "restore")
                     controls.extend(["deleted", "reversed", "parallel", "restored"])
@@ -124,6 +131,7 @@ def main():
     sources.extend(profiles)
     names, incoming = inventory(groups, profiles)
     report = dict(controls=[], same_code_pairs=Counter())
+    details = []
     known = fit(groups, profiles, names, incoming, report)
     seen = 0
     for group, expected, ambiguous in (("held",4816,819), ("fresh",1412,215)):
@@ -134,7 +142,7 @@ def main():
             bits = json.loads((Path("/checked")/f"{seen}.json").read_bytes())
             seen += 1
             image = {p: level for p, _, level in bits}
-            for (_, _, name, src, observed), (_, dst, pos, _, choices, _) in zip(records, fields, strict=True):
+            for (_, (x, y), name, src, observed), (_, dst, pos, _, choices, _) in zip(records, fields, strict=True):
                 check(name == dst, "destination")
                 actual = [image[p] for p in pos]
                 matches = [key for key, code in zip(profiles[name], choices, strict=True) if code == actual]
@@ -145,6 +153,12 @@ def main():
                     counters["unresolved"] += 1
                 elif observed != predicted:
                     counters["contradiction"] += 1
+                    def count(node):
+                        a, b, label = node
+                        return incoming[f"x{x}y{y}_{name}"].count(f"x{x+a}y{y+b}_{label}")
+                    details.append(dict(design=design, tile=(x, y), target=name, source=src,
+                                        actual=observed, predicted=predicted, actual_edges=count(observed),
+                                        predicted_edges=count(predicted)))
                 if len(matches) == 1:
                     continue
                 counters["ambiguous"] += 1
@@ -157,6 +171,8 @@ def main():
                     counters["still_distinct"] += 1
         check(counters["compared"] == expected and counters["ambiguous"] == ambiguous, "original scope")
     check(report["controls"] and seen == 84, "coverage")
+    with Path("/diagnosis/details.json").open("x") as f:
+        json.dump(details, f)
     print(json.dumps(report, indent=2))
 
 
