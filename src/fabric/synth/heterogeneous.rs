@@ -168,6 +168,7 @@ enum Frontier {
     Exact,
     Reserved,
     Direct,
+    Feedback,
 }
 
 struct Search<'d> {
@@ -283,7 +284,7 @@ impl<'d> Search<'d> {
                 };
                 // If only primary, state and hard outputs reach a LUT, it
                 // cannot absorb a cut that still depends on another gate.
-                let table = self.frontier != Frontier::Direct
+                let table = !matches!(self.frontier, Frontier::Direct | Frontier::Feedback)
                     || cut.pins.iter().all(|&pin| self.choices[pin].is_empty());
                 let mut estimate = Estimate {
                     blocked: trees.is_empty()
@@ -562,7 +563,12 @@ pub(super) fn covers(logic: Network, device: &Device) -> Result<Vec<(String, Cir
     let Some(size) = smallest.filter(|_| !library.fixed.is_empty()) else {
         return Ok(covers);
     };
-    for frontier in [Frontier::Exact, Frontier::Reserved, Frontier::Direct] {
+    for frontier in [
+        Frontier::Exact,
+        Frontier::Reserved,
+        Frontier::Direct,
+        Frontier::Feedback,
+    ] {
         search.frontier = frontier;
         if covers.len() == MAX_COVERS || search.rows == 0 {
             break;
@@ -570,13 +576,48 @@ pub(super) fn covers(logic: Network, device: &Device) -> Result<Vec<(String, Cir
         if frontier == Frontier::Reserved && !library.fixed_sizes.iter().any(|&n| n < size) {
             continue;
         }
-        let consumers = (frontier != Frontier::Exact).then(|| {
+        if frontier == Frontier::Feedback
+            && !device.sites.iter().any(|s| s.kind.contains("_ce_high"))
+        {
+            continue;
+        }
+        let mut consumers = (frontier != Frontier::Exact).then(|| {
             let mut requested = vec![false; gates.len()];
             for net in cells.iter().flat_map(|c| c.inputs.values()) {
                 requested[*net] = true;
             }
             requested
         });
+        // The enable of q' = q XOR e may be internal until a physical
+        // output register is selected. Also try keeping that boundary as
+        // a consumer, *after* the original direct and reserved covers.
+        if frontier == Frontier::Feedback {
+            let requested = consumers.as_mut().unwrap();
+            let outputs = cells
+                .iter()
+                .filter(|c| c.kind == "output")
+                .map(|c| c.inputs["I"])
+                .collect::<BTreeSet<_>>();
+            let mut changed = false;
+            for cell in &cells {
+                if !cell.kind.starts_with("adff_high_") || cell.inputs.contains_key("EN") {
+                    continue;
+                }
+                let Some(cut) = &gates[cell.inputs["D"]] else {
+                    continue;
+                };
+                let q = cell.outputs["Q"];
+                if outputs.contains(&q) && cut.table == [0, 1, 1, 0] && cut.pins.contains(&q) {
+                    for &input in &cut.pins {
+                        changed |= !requested[input];
+                        requested[input] = true;
+                    }
+                }
+            }
+            if !changed {
+                continue;
+            }
+        }
         search = search.enumerate(
             &gates,
             &library,
@@ -599,6 +640,7 @@ pub(super) fn covers(logic: Network, device: &Device) -> Result<Vec<(String, Cir
                     let strategy = match frontier {
                         Frontier::Reserved => "exact-reserved",
                         Frontier::Direct => "exact-direct",
+                        Frontier::Feedback => "exact-feedback",
                         _ => "exact",
                     };
                     covers.push((format!("{strategy}-{}{suffix}", pref.label()), candidate));
