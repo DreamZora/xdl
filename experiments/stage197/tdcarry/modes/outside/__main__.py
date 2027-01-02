@@ -168,12 +168,22 @@ def reset(args):
     return cmd
 
 
+def enable(args):
+    cmd = inspector()
+    for key in ("first", "middle"):
+        name = key+"_base"
+        base = args.archive/"tdcarry/modes-arcs-runs-1/arcs"/name/name/"td"
+        mount(cmd, base/"check.pnl", key+".pnl")
+        mount(cmd, args.archive/"tdroutes/clk-full-again-1/second/hand_blink.adc", key+".adc")
+    return cmd
+
+
 def main():
     cli = ArgumentParser(description=__doc__)
     for key in ("archive", "out"):
         cli.add_argument("--"+key, type=Path, required=True)
     actions = dict(probes=probes, census=census, ingress=ingress, arcs=arcs, arc_fields=arc_fields,
-                   storage=storage, omissions=omissions, reset=reset, pins=omissions)
+                   storage=storage, omissions=omissions, reset=reset, pins=omissions, enable=enable)
     cli.add_argument("action", choices=actions)
     args = cli.parse_args()
     args.archive = args.archive.resolve(strict=True)
