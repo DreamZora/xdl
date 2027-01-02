@@ -1,0 +1,17 @@
+// Keep the divider's register controls, with direct next-count observation pins.
+module state_probe[INIT: nat = 0](
+    in clk: clock, in key_n: reset, in tick: bit @sys,
+    in d: uint[23] @sys, out q: uint[23] @sys, out led: bit @sys
+) {
+    domain sys = rising(clk) reset async_sync low(key_n)
+    sync sys {
+        reg count: uint[23] = INIT
+        reg lit: bit = 0
+        reg pad: bit = 0
+        next count = d
+        next lit = tick ^ lit
+        next pad = tick ? !lit : pad
+        drive q = count
+        drive led = pad
+    }
+}
