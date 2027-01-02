@@ -186,6 +186,7 @@ def predict(groups):
 
 def verify(groups):
     import transport
+    diagnostics = []
     template = transport.template((Path("/images")/groups["original"][0]).read_bytes())
     report = dict(groups={}, first={}, controls=[], total=Counter(bits=0, wrong=0), errors=Counter())
     index = 0
@@ -210,6 +211,10 @@ def verify(groups):
                     report["errors"][name] += errors
                     report["first"].setdefault(group, dict(design=design, destination=name,
                                                            kind=origin, wrong_bits=errors))
+                    for n, (a, b) in enumerate(zip(actual, expected, strict=True)):
+                        if a != b:
+                            diagnostics.append(dict(design=design, destination=name, bit=pos[n],
+                                                    column=n, width=len(actual), actual=a, expected=b))
                     continue
                 stats[origin+"_matches"] += 1
                 if matches == 1:
@@ -227,11 +232,13 @@ def verify(groups):
                 json.dump(points, f)
             with (Path("/inspect")/f"{index}.toml").open("x") as f:
                 f.write(Path("/part").read_text()+"\n"+transport.envelope(raw, template, top))
-            if design == groups["original"][len(groups["original"])-36]:
+            if project == "hand_blink" and not Path("/inspect/wrong-top.toml").exists():
                 with Path("/inspect/wrong-top.toml").open("x") as f:
                     f.write(Path("/part").read_text()+"\n"+transport.envelope(raw, template, project))
             index += 1
     check(report["controls"] and index in (108, 132), "counterexamples")
+    with Path("/inspect/differences.json").open("x") as f:
+        json.dump(diagnostics, f)
     return report
 
 

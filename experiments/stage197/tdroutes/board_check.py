@@ -58,30 +58,34 @@ def inspect(kit, out, cases, totals):
         if not expected:
             summary["cases"][case] = dict(status="unobserved")
             continue
-        options = [item for bit, _, _ in expected for item in ("--bit", str(bit))]
         image = (folder/case/"td/design.bit").resolve(strict=True)
 
-        def query(model, label):
+        def query(model, label, points):
+            options = [item for bit, _, _ in points for item in ("--bit", str(bit))]
             return run([*tool, "--ro-bind", inspected/model, "/data/device.toml",
                         "--ro-bind", image, "/image.bit", "/xumi", "device", "inspect",
                         "/data", "--image", "/image.bit", *options], out/(label+".log"))
 
         if case.startswith("hand_blink/") and "wrong_top" not in summary:
-            bad = query("wrong-top.toml", "wrong-top")
+            bad = query("wrong-top.toml", "wrong-top", expected[:1])
             require(bad.returncode == 1 and not bad.stdout and
                     "E_DEVICE_INSPECT: /image.bit: invalid or truncated frame 0 at byte 301"
                     in bad.stderr, "lost top mismatch")
             summary["wrong_top"] = case
-        result = query(f"{i}.toml", f"native-{i}")
-        require(result.returncode == 0, "inspection failed")
-        receipt = json.loads(result.stdout)
-        require(receipt["image"] == dict(bytes=image.stat().st_size, packets=1280, skipped=0,
-                                         trimmed_bytes=0), "transport mismatch")
         errors = 0
-        for (bit, value, actual), item in zip(expected, receipt["matches"], strict=True):
-            require(item["bit"] == bit and item["sent"] and type(item["value"]) is bool, "bit query")
-            require(item["value"] == actual, "independent decoder mismatch")
-            errors += item["value"] != value
+        # Two arguments per bit. Keep every bwrap invocation below its
+        # argument cap, including the executable and all mount arguments.
+        for start in range(0, len(expected), 3000):
+            points = expected[start:start+3000]
+            result = query(f"{i}.toml", f"native-{i}-{start}", points)
+            require(result.returncode == 0, "inspection failed")
+            receipt = json.loads(result.stdout)
+            require(receipt["image"] == dict(bytes=image.stat().st_size, packets=1280, skipped=0,
+                                             trimmed_bytes=0), "transport mismatch")
+            for (bit, value, actual), item in zip(points, receipt["matches"], strict=True):
+                require(item["bit"] == bit and item["sent"] and type(item["value"]) is bool, "bit query")
+                require(item["value"] == actual, "independent decoder mismatch")
+                errors += item["value"] != value
         summary["cases"][case] = dict(checked=len(expected), wrong=errors)
         summary["checked"] += len(expected)
     summary["wrong"] = sum(r.get("wrong", 0) for r in summary["cases"].values())

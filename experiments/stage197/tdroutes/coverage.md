@@ -25,3 +25,11 @@ score=("${coverage[@]}" --challenge "$PRIVATE/grid" "$SERIAL" "$PRIVATE/switches
 [首次独立读回](evidence/c12d9068/report.json)在 492,904 个查询中有 8 个相反值，涉及三种目标。另有独立的[隔离启动失败](evidence/c12d9068/native-0.log)：第一份稿件需 6,500 个位置，每项两个参数，超过 bwrap 的 9,000 参数上限。改为每批最多 3,000 位，仍对每批核验传输与全部接脚，分母、原始镜像、位置和预期不变。用旧输出直接复核，不重做校准。保留所有相反观察及原生读回是否相同。
 
 按冻结的 888 位先跑 18、19 两个新种子。另行诊断每个反例是否来自受影响输入本身：把位置、方向与逻辑块类别和该位置的其他端点逐项核对，受另一条线控制的位不能当成当前选择。不能用输出纠正分母或覆盖失败报告。
+
+从第一次冻结的模型复核，连同最初 108 份原始输入一起读取；每次原生查询最多 3,000 个位置。所有来源、原始错误地址与私有字段均保留在本地。
+
+```bash
+python3 -B -m experiments.stage197.tddata.boards --history "$HISTORY" \
+    --td-root "$TD_ROOT" --license-dir "$TD_LICENSE_DIR" --group routing --out "$PRIVATE/routing"
+"${score[@]}" --new-designs "$PRIVATE/routing" --out "$PRIVATE/grid-total"
+```
