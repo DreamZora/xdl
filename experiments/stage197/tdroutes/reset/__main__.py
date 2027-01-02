@@ -58,7 +58,7 @@ def inspect(args):
     mount(command, HERE/"sr.py", "sr.py")
     mount(command, args.archive/"tdcarry/join-1/model/expanded", "part")
     mount(command, args.archive/"tdroutes/special-cal-28e455b1/model/alignment.json", "alignment.json")
-    if args.action in ("train", "verify"):
+    if args.action in ("train", "verify", "keytrain", "keyverify"):
         mount(command, HERE/"corner.py", "corner.py")
         groups = (("others-eede0e55", OTHERS), ("reserve-7c96323e", RESERVE),
                   ("switches-b1f8e2f2", SWITCHES), ("fresh-8c07a164", FRESH),
@@ -71,16 +71,31 @@ def inspect(args):
                     continue
                 if i < 3 and design == "yadan_blink" and label.endswith("-1"):
                     continue
-                if (design == "hand_blink" and i < 3) != (args.action == "train"):
+                if (design == "hand_blink" and i < 3) != args.action.endswith("train"):
                     continue
                 sample = args.original/folder/case/"td"
                 for ext in ("pnl", "bit"):
                     mount(command, sample/("design."+ext), f"observations/{case}.{ext}")
-    if args.action == "verify":
+    if args.action.endswith("verify"):
         mount(command, args.candidate/"data/turn.json", "turn.json")
-    if args.action == "plan":
+    if args.action in ("plan", "read"):
         mount(command, args.candidate/"data/turn.json", "turn.json")
         mount(command, HERE/"route.py", "route.py")
+        if args.key:
+            mount(command, args.key/"data/turn.json", "key.json")
+        if args.edge:
+            mount(command, args.edge, "edge.json")
+    if args.action == "read":
+        require((args.production/"revision.txt").read_text().strip() == REVISION, "production revision")
+        save_report(args.out/"cases.json", json.dumps(CASES)+"\n")
+        for file in ("compare", "events"):
+            mount(command, HERE/(file+".py"), file+".py")
+        mount(command, args.out/"cases.json", "cases.json")
+        mount(command, args.production, "native")
+        mount(command, args.archive/"tdcarry/join-prod-1/expanded", "prior")
+        for name in CASES:
+            for file in ("check.pnl", "design.bit"):
+                mount(command, args.archive/"tdcarry/join-td-1"/name/"td"/file, f"td/{name}/{file}")
     directory = args.out/"data"
     directory.mkdir()
     proc = run([*command, "--bind", directory, "/out", "/usr/bin/python3", "-SB", "/sr.py", args.action],
@@ -93,9 +108,18 @@ def main():
     cli = ArgumentParser(description=__doc__)
     for name in ("archive", "out"):
         cli.add_argument("--"+name, required=True, type=Path)
-    cli.add_argument("action", choices=("inspect", "train", "verify", "plan", "produce"))
-    cli.add_argument("--candidate", type=Path)
-    cli.add_argument("--prepared", type=Path)
+    steps = cli.add_subparsers(dest="action", required=True)
+    for name in ("inspect","train","keytrain"):
+        steps.add_parser(name)
+    for name in ("verify","keyverify","plan","read"):
+        step = steps.add_parser(name)
+        step.add_argument("--candidate", required=True, type=Path)
+        if name in ("plan","read"):
+            step.add_argument("--key", type=Path)
+            step.add_argument("--edge", type=Path)
+        if name == "read":
+            step.add_argument("--production", required=True, type=Path)
+    steps.add_parser("produce").add_argument("--prepared", required=True, type=Path)
     args = cli.parse_args()
     os.umask(0o077)
     args.out = args.out.resolve()

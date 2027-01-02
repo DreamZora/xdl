@@ -132,6 +132,9 @@ if __name__ == "__main__":
     try:
         if sys.argv[1] == "inspect":
             inspect(result)
+        elif sys.argv[1] == "read":
+            import compare
+            compare.audit(result)
         elif sys.argv[1] == "plan":
             import route
             route.make(result)

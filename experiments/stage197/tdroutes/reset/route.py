@@ -15,13 +15,15 @@ from tiles import split, tile
 
 
 def source_rows(name, point, options):
-    if point == "x9y2_w6beg3":
+    if point == "x9y2_w6beg3" or (point == "x16y13_s2beg0" and Path("/key.json").exists()):
         options = options.copy()
-        values = json.loads(Path("/turn.json").read_bytes())
+        release = point == "x9y2_w6beg3"
+        values = json.loads(Path("/turn.json" if release else "/key.json").read_bytes())
         mask = sorted(next(iter(options.values())))
         row = dict(zip(mask, values, strict=True))
-        key = (0, 0, "s6end3")
-        check(name == "w6beg3" and key not in options and any(values) and row not in options.values(),
+        key = (0, 0, "s6end3" if release else "w6end0")
+        check(name == ("w6beg3" if release else "s2beg0") and key not in options
+              and any(values) and row not in options.values(),
               "bad additional code")
         options[key] = row
     return options
@@ -40,9 +42,17 @@ def prepare(text, out):
     for point, row in detail.items():
         x, y, name = split(point)
         local = row["key"]
-        label = row["source"]
         predecessor, = row["possible"]
         options = source_rows(name, point, profiles[name])
+        if x == 40 and Path("/edge.json").exists():
+            edge = json.loads(Path("/edge.json").read_bytes())
+            check(predecessor == edge["source"] and point == edge["target"], "unexpected pad edge")
+            values = dict(edge["fields"])
+            check(len(values) == len(edge["fields"]) and set(values.values()) <= {0,1}
+                  and any(values.values()), "pad code")
+            selectors[point] = predecessor, values, frozenset((tuple(sorted(values.items())),))
+            counters["edge"] += 1
+            continue
         if tile(x,y):
             offset = 0
         elif x == 16 and re.fullmatch(r"[nesw][12]beg\d+", name):
@@ -67,7 +77,8 @@ def prepare(text, out):
             continue
         origin = locate(f"x{x}y{y}z0")[0]+offset
         values = {origin+p:v for p,v in code.items()}
-        selectors[point] = predecessor, values, (options, origin, local)
+        choices = {tuple(sorted((origin+p, v) for p,v in r.items())) for r in options.values()}
+        selectors[point] = predecessor, values, choices
         counters["special" if offset else "ordinary"] += 1
     by_source = {}
     for source in ("release", "key_n"):
@@ -77,6 +88,9 @@ def prepare(text, out):
                                  switches=len(selected), usable=len(selected & selectors.keys()),
                                  unresolved=Counter(unknown[d] for d in selected if d in unknown))
     out.update(groups=by_source, choices=counters)
+    complete = Path("/edge.json").exists()
+    if complete:
+        check(len(selectors) == 35 and not unknown, "incomplete key route")
     return selectors, trails, users
 
 
@@ -122,7 +136,7 @@ def make(report):
         part["switches"].append(dict(name=label, to=dst, writes=[dict(bit=p, value=bool(v))
                                                                for p,v in sorted(values.items())],
                                      **{"from":roots.get(prior, prior)}))
-    part["revision"] = "reset-inputs-1"
+    part["revision"] = "reset-inputs-"+str(len(active))
 
     def store(file):
         with Path("/out",file).open("x") as dst:

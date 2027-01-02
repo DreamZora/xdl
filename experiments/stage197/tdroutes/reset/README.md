@@ -35,3 +35,18 @@ reset=(taskset -c 3 python3 -B -m experiments.stage197.tdroutes.reset --archive 
 
 - 复用既有专列位移。另一个转弯（从六格西线转为两格南线）也使用手写灯同址校准，选源相对位置不变。训练取手写灯种子 41、11，验证另取其余手写和导出灯布局，目标灯种子 1 排除。同址样本数必须至少 3，覆盖至少两个不同种子；出现相反值、别名或零码均不采用。旧两格南线到单格西线的接法不重新拟合。不可用时继续保留按键尾段，不跨过未测转弯。
 - 只对活跃位置叠加，无预制传输。每稿先从实发字节反查全部新增位，再核对实际选线、驱动、共享、故障与恢复。断路不能交付。输出垫复位由其他试验处理，不计作片内 SR。按[独立事件判据](events.md)检查 27 位状态和缺失断言。
+
+## 接入按键路径
+
+专列第二处长线转弯在手写灯 5 稿上冻结、另 31 份同址稿上逐项复查。配合另行校准的[右侧边界](boundary/README.md)，原按键路径从内部出口起的十个选择应全部可查；第一处边界绝对位数按校准文件 5 个位置，首个专列转弯 9 个位置，另外三个既有长线各 4 个位置。合计比原先新增 26 个，应增至 238 个复位选择位、3,165 位总计。若位址相交或实际不符，不得统计为通过。原始输入垫到第一根内部导体、每处 SR 到片内触发器之间的站点内部连接仍按已知端点观察，不能据此推断其他未见的站点模式。
+
+```bash
+"${reset[@]}" --out "$NEW/keytrain" keytrain
+"${reset[@]}" --out "$NEW/keyverify" keyverify --candidate "$NEW/keytrain"
+extended=(--candidate "$NEW/verify" --key "$NEW/keyverify" --edge "$EDGE/data/selection.json")
+"${reset[@]}" --out "$NEW/plan" plan "${extended[@]}"
+"${reset[@]}" --out "$NEW/production" produce --prepared "$NEW/plan"
+"${reset[@]}" --out "$NEW/review" read "${extended[@]}" --production "$NEW/production"
+```
+
+`EDGE` 是右侧边界的独立复核目录。只复查第一次原生 30 段接入时，`extended` 只传 `--candidate "$NEW/verify"`。不能删除首个失败或把新包检查当成旧包。完整包在 `plan/data`，只读回时才挂载本批 TD 的 7 个对照，实际路径由原始 PNL 和先前的独立选择码及导体图推导。CPU 3 的离线任务需避开同机高负荷校准；未完成步骤均不计。
