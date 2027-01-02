@@ -41,3 +41,33 @@ tool=(taskset -c 3 python3 -B -m experiments.stage197.tdcarry.transport)
 ```
 
 [准备步骤](prepare.py)只在原始器件描述上替换一段[手写协议](recipe.toml)。Xumi 编制时只挂载该声明，交付时只给一个编制包、源码、引脚和本次参数。生成不依赖 TD、Python、任何旧镜像或其他工程。[独立读回](audit.py)先验证原生片段，再比较原联合对照和厂商传输；最后的原生 `inspect` 仅凭编制包、待检文件复查。看 `checked/report.json` 及 `inspected/inspect.json`。故障副本仅对应无法装载的原生片段，保存在独立私有目录中。
+
+## 限已获许可的 TD 生成参数复核
+
+以下命令仅在 TD 获准隔离的主机执行，不属于上面协议片段的生产依赖。另备一份私有空目录 NEW；INPUTS 是[七稿用户对照](../joint.md)的 `plans/inputs`，TD 与 LICENSE_DIR 是已获许可的本机安装目录与许可目录，LOCK 为同机共用的 `.td-session.lock`。每个选项单开工作目录，只在原来的 `base.pnl`、`base.adc` 上执行批处理，不连接设备。
+
+```bash
+for group in help version pads; do
+    flock -x "$LOCK" taskset -c 3 python3 -B -m experiments.stage197.tdcarry.transport.options \
+        "$group" --td-root "$TD" --license-dir "$LICENSE_DIR" --inputs "$INPUTS" --out "$NEW/$group"
+done
+```
+
+CPU 亲和性只含核 3，且设置 `flow thread 1`；这不保证 TD 的 bitgen 只建立一个软件线程。不同稿中的错误须看 `sample.json`、`td.log`、实际选项回执和是否生成完整结果，不把退出码为 0 单独当作确认。
+
+### 版号的独立原生对照
+
+在 `dc07ec23` 的初读中，版号只改变 C1 高字节；未用脚选项还改变了主帧。按上面的原判据先完整核对 TD 每一稿，不能因退出成功就认定新值已生效。原生对照沿用 12 个不同的版号参数，低三字节一律自选 ASCII `UMI`，不读取 TD 输出。逐稿相对显式 0 检查：
+
+1. Xumi 的硬件、主帧和其他块应不动；C1 整块含局部校验的异或差必须逐字节等于 TD 对应的版号变化。
+2. 两项整文件校验分别从各自的后缀长度独立预测。Xumi 省去的 CA、C4 在 C1 之后，两类后缀相比 TD 应分别缩短 20、24 字节；不能直接套用 TD 的校验差。以错误的后缀长度和错误版号作负例。
+3. 单查未用脚改动是否触及原 2,927 位窗口，不把窗口外的变化当作可写的物理字段。原实验片段和板级隔离规则保持不变。
+
+```bash
+"${tool[@]}" --out "$NEW/versions-native" produce --version-series --kit "$KIT" --model "$MODEL"
+taskset -c 3 python3 -B -m experiments.stage197.tdcarry.transport.properties \
+    --out "$NEW/matched" --original "$VENDOR/base" --native "$NEW/versions-native" \
+    --version "$NEW/version" --pads "$NEW/pads"
+```
+
+第一步不装载厂家任何输出。第二步才在断网环境合读各方的实际交付，检查选项与工具回执、完整 PNL 正文、两项文件校验和每帧。输出摘要见 `matched/report.json`；任何缺件、选项没有生效或回执不符都报错。
