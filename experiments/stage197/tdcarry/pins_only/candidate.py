@@ -20,12 +20,13 @@ SOURCE = Path("experiments/stage197")
 FROZEN = "4b2d7deda360d062b3fada65614d0b22797e47a923d65a0c4100c41ccb2f855b"
 CONNECTED = "72dd4fbbe82bd54829614cd4ad613037a093064cb14f0fa869ae1e7402ed1d25"
 SPLIT = "bb2f4931bfb028e76d30b1411a700d262a13520f618e48b69386b81c047f4819"
+COMPLETE = "eb1ccbaa2dc3b9d730458208fb257503dabde522f2772e4c7eb12eda5d263055"
 SPLIT_INPUT = "b8f04b7f200c143107c438f57d84cf327f44d7a753a3f26c6f08b3200cfb8757"
 PACKAGES = {"three": ("pinless-prepared-1/data", "pinless-produced-1/three"),
             "connected": ("connected-3/data", "connected-3")}
 
 
-def designs():
+def designs(complete):
     folder = SOURCE/"tdcarry/pins_only"
     require((HERE/"variants.py").read_bytes() == read_bytes(FROZEN, folder/"variants.py"), "variant derivation")
     source = read_bytes(FROZEN, folder/"divider.xum").decode()
@@ -37,11 +38,14 @@ def designs():
     for label, snippet in snippets.items():
         status = "delivered" if label == "restored" else "E_IMPLEMENT"
         require(expected[label]["status"] == status, "historical result")
+        name = "yadan_blink.xum" if label == "original" else "divider.xum"
         if label == "restored":
+            if complete:
+                name, snippet = "yadan_blink.xum", original
             wrong, edits = re.subn(r"\bled\b", "led_other", snippet)
             require(edits == 2, "missing port negative control")
-            yield "wrong_port", "divider.xum", wrong
-        yield label, "yadan_blink.xum" if label == "original" else "divider.xum", snippet
+            yield "wrong_port", name, wrong
+        yield label, name, snippet
 
 
 def produce(args, kit, carry, cases, identity):
@@ -94,7 +98,7 @@ def compare(args, carry, cases, identity):
                    paths="tdroutes/divider/paths", routes="tdroutes/divider/read", learn="tdroutes/divider/learn")
     modules.update({name:"tdroutes/"+name for name in ("coverage","tiles","conductors","gaps","sources","separate")})
     modules.update({name:"tdcarry/"+name for name in ("edit","joined","model")})
-    if args.split:
+    if args.branch:
         modules["boundary"] = "tdcarry/connected/boundary"
         mount(cmd, carry/"transport-policies-2/fields.json", "unused.json")
         mount(cmd, carry/"transport-inv-train-2/data/fields.json", "fixed.json")
@@ -112,25 +116,33 @@ def compare(args, carry, cases, identity):
     mount(cmd, carry/"join-td-1/base/td/design.bit", "reference.bit")
     mount(cmd, carry/"join-td-1/base/td/check.pnl", "reference.pnl")
     mount(cmd, carry/"pinless-short-1/revision.txt", "old/revision.txt")
-    if args.split:
-        frozen = read_bytes(SPLIT, SOURCE/"tdcarry/connected/evidence/c00fe240/report.json")
+    if args.branch:
+        root = carry/args.packages[args.branch][1]
+        if args.branch == "complete":
+            mount(cmd, carry/"modes-reset-2/data/switches.json", "reset.json")
+            mount(cmd, carry/"modes-enable-fields-2/data/sites.json", "extension.json")
+            mount(cmd, carry/"whole-fields-1/extra.json", "enable.json")
+        entry = "08cc15e4" if args.branch == "complete" else "c00fe240"
+        frozen = read_bytes(identity["connected"], SOURCE/"tdcarry/connected/evidence"/entry/"report.json")
         save_report(readers/"baseline.json", frozen.decode())
         mount(cmd, readers/"baseline.json", "baseline.json")
-        mount(cmd, carry/"connected-14/revision.txt", "split/revision.txt")
-        mount(cmd, carry/"connected-14/report.json", "split/report.json")
+        mount(cmd, root/"revision.txt", "branch/revision.txt")
+        mount(cmd, root/"report.json", "branch/report.json")
     else:
         mount(cmd, carry/"pinless-produced-1/revision.txt", "three/revision.txt")
         mount(cmd, carry/"connected-3/report.json", "connected/report.json")
     for label, name, _ in cases:
         if label != "wrong_port":
-            mount(cmd, carry/"pinless-short-1"/label/name, "old/"+label+"/"+name)
+            historical = "original" if name == "yadan_blink.xum" else label
+            mount(cmd, carry/"pinless-short-1"/historical/name, "old/"+label+"/"+name)
     for package, (data, baseline) in args.packages.items():
         mount(cmd, carry/data/"device.toml", package+"/device.toml")
         mount(cmd, carry/data/"base.json", package+"/pins.json")
         mount(cmd, carry/baseline/"base/delivery", package+"/prior")
         mount(cmd, raw/package, "candidate/"+package)
     mount(cmd, raw/"production.json", "candidate/production.json")
-    checked = run([*cmd, "/usr/bin/python3", "-SB", "/candidate_check.py"], args.out/"audit.log")
+    checked = run([*cmd, "/usr/bin/python3", "-SB", "/candidate_check.py", args.branch or "initial"],
+                  args.out/"audit.log")
     save_report(args.out/"report.json", checked.stdout)
     require(checked.returncode == 0, "audit failed; see private audit.log")
     return 0 if json.loads(checked.stdout)["passed"] else 1
@@ -142,7 +154,11 @@ def main():
     cli.add_argument("--out", type=Path, required=True)
     cli.add_argument("--revision", required=True)
     cli.add_argument("--run", type=int, required=True)
-    cli.add_argument("--split", action="store_true", help="separate 57-cell split-entry graph trial")
+    branch = cli.add_mutually_exclusive_group()
+    branch.add_argument("--split", action="store_const", const="split", dest="branch",
+                        help="separate 57-cell split-entry graph trial")
+    branch.add_argument("--complete", action="store_const", const="complete", dest="branch",
+                        help="original lamp with all main-frame records, including rollback")
     cli.add_argument("--production", type=Path, help="audit an existing production directory without re-running Xumi")
     args = cli.parse_args()
     args.archive = args.archive.resolve(strict=True)
@@ -155,13 +171,15 @@ def main():
             (kit/"revision.txt").read_text().strip() == args.revision, "Actions revision")
     os.umask(0o077)
     args.out.mkdir()
-    cases = list(designs())
+    cases = list(designs(args.branch == "complete"))
     args.packages = PACKAGES
-    if args.split:
-        args.packages = {"split": ("connected-14/data", "connected-14")}
+    reader = CONNECTED
+    if args.branch:
+        folder, reader = ("connected-16", COMPLETE) if args.branch == "complete" else ("connected-14", SPLIT)
+        args.packages = {args.branch: (folder+"/data", folder)}
         cases = [row for row in cases if row[0] in ("original", "wrong_port", "restored")]
-    identity = dict(run=args.run, revision=args.revision, baseline=SPLIT_INPUT if args.split else REVISION,
-                    inputs=FROZEN, connected=SPLIT if args.split else CONNECTED)
+    identity = dict(run=args.run, revision=args.revision, baseline=SPLIT_INPUT if args.branch else REVISION,
+                    inputs=FROZEN, connected=reader)
     if not args.production:
         produce(args, kit, carry, cases, identity)
     return compare(args, carry, cases, identity)
