@@ -47,7 +47,7 @@ def main():
     cli = ArgumentParser(description=__doc__)
     for name in ("td-root", "license-dir", "out"):
         cli.add_argument("--"+name, type=Path, required=True)
-    cli.add_argument("--group", choices=("first", "train", "test", "behavior", "unpacked"), required=True)
+    cli.add_argument("--group", choices=("first", "train", "test", "behavior", "unpacked", "constant", "both"), required=True)
     args = cli.parse_args()
     if any(args.out.resolve().is_relative_to(p.resolve()) for p in (args.td_root, args.license_dir)):
         cli.error("keep results outside TD")
@@ -58,6 +58,19 @@ def main():
         for mask in INFER:
             if build(args, args.out/str(mask), ordinary(mask), pins, False):
                 return 1
+        return 0
+    if args.group in ("constant","both"):
+        tile = "x1y56" if args.group == "constant" else "x3y54"
+        for z in range(4):
+            site = tile+"z"+str(z)
+            for word in ((1, 2) if args.group == "constant" else (3,)):
+                verilog = source(z, 0)
+                if word & 1:
+                    verilog = verilog.replace('.CEMUX("CE")','.CEMUX("1")')
+                if word & 2:
+                    verilog = verilog.replace('.SRMUX("SR")','.SRMUX("0")')
+                if build(args, args.out/site/str(word), verilog, fixture(site), z >= 2):
+                    return 1
         return 0
     sites = ("x1y56",) if args.group != "test" else ("x3y54","x38y4")
     cases = TEST if args.group == "test" else (TRAIN[:1] if args.group == "first" else TRAIN[1:])
