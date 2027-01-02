@@ -1,0 +1,27 @@
+{
+  "rejections": {
+    "parallel_code": "ambiguous predecessor",
+    "matching_site": "ambiguous predecessor",
+    "hard_wire": "ambiguous predecessor",
+    "carry": "no predecessor",
+    "inverter": "no predecessor",
+    "reset": "no predecessor",
+    "clock": "no predecessor",
+    "helper_truth": "no predecessor",
+    "explicit_zero": "incorrect setting",
+    "outside": "unexplained one",
+    "enable_polarity": "pad priority",
+    "no_match": "comparison row count",
+    "wrong_clear": "count[12] at 6001023"
+  },
+  "reordered": true,
+  "renamed": true,
+  "restored": true,
+  "new_word": {
+    "initial": 132,
+    "key": 2,
+    "terminal": 5998975,
+    "states": 16777216,
+    "mismatches": 0
+  }
+}
