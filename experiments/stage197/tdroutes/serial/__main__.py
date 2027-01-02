@@ -9,12 +9,38 @@ from ....stage133bind.sandbox import libs
 from ...td.reports import require
 from ...tdcarry.joint import mount
 from ...tddata.boards import PILOT, OTHERS, RESERVE, FRESH, SERIAL, SWITCHES, SELECTORS, BOUNDARY, SPECIAL
+from ...tddata.boards import ROUTING, OWNERSHIP
 from ...tdpins.compare import run
-from ..divider.__main__ import mounts
+from ..alias.__main__ import GROUPS
+from ..divider.__main__ import mounts, learn
 
 HERE = Path(__file__).resolve().parent
 REVISION = "b8f04b7f200c143107c438f57d84cf327f44d7a753a3f26c6f08b3200cfb8757"
 TARGET = "yadan_monitor/timing-23"
+
+
+def extend(args):
+    args.action = learn
+    cmd = mounts(args)
+    names = []
+    for group, cases in (("routing-c12d9068",ROUTING),("ownership-99b982b4",OWNERSHIP),
+                         ("special-28e455b1",SPECIAL)):
+        for name in cases:
+            if name == TARGET:
+                continue
+            names.append(name)
+            td = args.original/group/name/"td"
+            mount(cmd, td/"design.pnl","plans/"+name)
+            mount(cmd, td/"design.bit","images/"+name)
+    save_report(args.out/"files.json", json.dumps(names)+"\n")
+    mount(cmd, args.out/"files.json","files.json")
+    mount(cmd, args.candidate/"data/candidate.json","candidate.json")
+    mount(cmd, HERE/"training.py","training.py")
+    (args.out/"data").mkdir()
+    proc = run([*cmd,"--bind",args.out/"data","/out","/usr/bin/python3","-SB","/training.py"],
+               args.out/"worker.log")
+    save_report(args.out/"report.json",proc.stdout)
+    require(proc.returncode==0,"source review")
 
 
 def worker(args):
@@ -22,10 +48,24 @@ def worker(args):
             "training membership")
     args.action = worker
     cmd = mounts(args)
+    if args.review:
+        mount(cmd, args.review/"data/extended.json","extended.json")
+    if args.aliases:
+        require(args.review is not None, "review first")
+        for i,(folder,cases) in enumerate(GROUPS):
+            for name in cases:
+                if name != TARGET:
+                    group = "fit" if i<4 else "review"
+                    mount(cmd,args.original/folder/name/"td/design.pnl",group+"/"+name)
+        mount(cmd,HERE.parent/"alias/alias.py","alias.py")
+        mount(cmd,HERE.parent/"alias/witness.py","divider_witness.py")
+        mount(cmd,HERE/"aliases.py","witness.py")
+    else:
+        mount(cmd,HERE.parent/"alias/witness.py","witness.py")
     target = args.archive/"tddata/special-28e455b1"/TARGET
     for path, name in ((target/"td/design.pnl","serial.pnl"), (target/"sample.json","sample.json"),
                        (HERE.parent/"union/combine.py","combine.py"), (HERE.parent/"union/decode.py","decode.py"),
-                       (HERE.parent/"alias/witness.py","witness.py"), (HERE.parent/"divider/read.py","routes.py"),
+                       (HERE.parent/"divider/read.py","routes.py"),
                        (HERE/"branches.py","serial.py"), (HERE.parent.parent/"tddata/window.toml","window.toml")):
         mount(cmd,path,name)
     if args.step == "verify":
@@ -77,15 +117,20 @@ def main():
     cli.add_argument("--archive", type=Path, required=True)
     cli.add_argument("--out", type=Path, required=True)
     steps = cli.add_subparsers(required=True,dest="step")
-    steps.add_parser("prepare")
+    steps.add_parser("review").add_argument("--candidate", type=Path, required=True)
+    prepare = steps.add_parser("prepare")
     steps.add_parser("produce").add_argument("--prepared", type=Path, required=True)
-    steps.add_parser("verify").add_argument("--production", type=Path, required=True)
+    verify = steps.add_parser("verify")
+    verify.add_argument("--production", type=Path, required=True)
+    for step in (prepare,verify):
+        step.add_argument("--review", type=Path)
+        step.add_argument("--aliases", action="store_true")
     args = cli.parse_args()
     args.archive = args.archive.resolve(strict=True)
     args.out = args.out.resolve()
     os.umask(0o077)
     args.out.mkdir()
-    (produce if args.step == "produce" else worker)(args)
+    {"produce":produce, "review":extend, "prepare":worker, "verify":worker}[args.step](args)
 
 
 if __name__ == "__main__":

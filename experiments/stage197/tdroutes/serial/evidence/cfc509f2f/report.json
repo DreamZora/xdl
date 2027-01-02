@@ -1,0 +1,174 @@
+{
+  "input": "timing-23",
+  "calibration": 54,
+  "borrowed": 38,
+  "terminals": {
+    "logic_input": 329,
+    "clock": 47,
+    "enable": 20,
+    "direct_data": 15,
+    "reset": 46,
+    "pad": 3
+  },
+  "networks": {
+    "register": 72,
+    "logic": 32,
+    "external": 2,
+    "ground": 1
+  },
+  "nonclock": 413,
+  "review": {
+    "codes": 323,
+    "retained": 223,
+    "added": 26,
+    "withdrawn": 9
+  },
+  "coverage": {
+    "connected": 249,
+    "distinct_nets": 85,
+    "complete_nets": 62,
+    "total_nets": 107,
+    "causes": {
+      "missing_field": 34,
+      "unknown_source": 70,
+      "ambiguous_code": 55,
+      "outside": 3,
+      "zero_code": 1,
+      "constant": 1
+    },
+    "length": {
+      "1": 18,
+      "5": 17,
+      "4": 47,
+      "3": 118,
+      "2": 47,
+      "6": 2
+    },
+    "switches": 584,
+    "visits": 751,
+    "shared": 106,
+    "bits": 6289,
+    "borrowed": 32
+  },
+  "by_source": {
+    "external": {
+      "total": 2,
+      "connected": 0,
+      "reasons": {
+        "ambiguous_code": 2
+      }
+    },
+    "ground": {
+      "total": 1,
+      "connected": 0,
+      "reasons": {
+        "constant": 1
+      }
+    },
+    "logic": {
+      "total": 122,
+      "connected": 60,
+      "reasons": {
+        "unknown_source": 35,
+        "missing_field": 20,
+        "outside": 2,
+        "zero_code": 1,
+        "ambiguous_code": 4
+      }
+    },
+    "register": {
+      "total": 288,
+      "connected": 189,
+      "reasons": {
+        "unknown_source": 35,
+        "ambiguous_code": 49,
+        "missing_field": 14,
+        "outside": 1
+      }
+    }
+  },
+  "by_target": {
+    "direct_data": {
+      "total": 15,
+      "connected": 11,
+      "reasons": {
+        "ambiguous_code": 1,
+        "unknown_source": 2,
+        "constant": 1
+      }
+    },
+    "enable": {
+      "total": 20,
+      "connected": 0,
+      "reasons": {
+        "missing_field": 20
+      }
+    },
+    "logic_input": {
+      "total": 329,
+      "connected": 238,
+      "reasons": {
+        "unknown_source": 57,
+        "ambiguous_code": 32,
+        "missing_field": 1,
+        "zero_code": 1
+      }
+    },
+    "pad": {
+      "total": 3,
+      "connected": 0,
+      "reasons": {
+        "outside": 3
+      }
+    },
+    "reset": {
+      "total": 46,
+      "connected": 0,
+      "reasons": {
+        "unknown_source": 11,
+        "ambiguous_code": 22,
+        "missing_field": 13
+      }
+    }
+  },
+  "revision": "b8f04b7f200c143107c438f57d84cf327f44d7a753a3f26c6f08b3200cfb8757",
+  "board": "not_run",
+  "timing": "not_verified",
+  "frames": 1259,
+  "cases": {
+    "base": {
+      "switches": 584,
+      "terminals": 249,
+      "nets": 85,
+      "bits": 6289,
+      "wrong": 0
+    },
+    "prune": {
+      "switches": 583,
+      "terminals": 248,
+      "nets": 85,
+      "bits": 6277,
+      "wrong": 0,
+      "removed": 12,
+      "changed": 2
+    },
+    "restore": {
+      "switches": 584,
+      "terminals": 249,
+      "nets": 85,
+      "bits": 6289,
+      "wrong": 0
+    }
+  },
+  "faults": {
+    "rejected": [
+      "unrecognized or duplicate selector",
+      "insufficient evidence",
+      "wrong electrode",
+      "unrecognized or duplicate selector",
+      "wrong branch"
+    ],
+    "borrowed_faults": 32
+  },
+  "restored": true
+}

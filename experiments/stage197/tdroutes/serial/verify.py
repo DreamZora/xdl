@@ -71,8 +71,19 @@ def controls(plan, raw, evidence, dropped):
     for dst in borrowed:
         p = next(iter(plan["active"][dst][1]))
         reject("pass truth",decode,plan,flip(raw,p),evidence)
+    proven = plan["active"].keys() & proofs.keys()
+    for dst in proven:
+        missing = proofs.copy()
+        del missing[dst]
+        reject("insufficient evidence",decode,plan,image,(profiles,locate,links,missing,boundary))
+        duplicate = links | {dst:links[dst]+[plan["active"][dst][0]]}
+        reject("insufficient evidence",decode,plan,image,(profiles,locate,duplicate,proofs,boundary))
+    if proven:
+        rev = {k:list(reversed(v)) for k,v in links.items()}
+        check(decode(plan,image,evidence)==decode(plan,image,(profiles,locate,rev,proofs,boundary)),
+              "branch ordering")
     check(decode(plan,frames(raw),evidence)==decode(plan,image,evidence),"recovery")
-    return dict(rejected=errors,borrowed_faults=len(borrowed))
+    return dict(rejected=errors,borrowed_faults=len(borrowed),removed_proofs=len(proven),duplicate_arcs=len(proven))
 
 
 def prune(plan, dropped):

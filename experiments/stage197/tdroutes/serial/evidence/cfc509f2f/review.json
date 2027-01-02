@@ -1,0 +1,23 @@
+{
+  "layouts": 71,
+  "contacts": {
+    "explicit": 63733,
+    "site": 17018,
+    "outside_grid": 2317,
+    "destinations": 44398,
+    "duplicates": 0,
+    "checked": 31501,
+    "checked_bits": 296549,
+    "no_field": 10328,
+    "other": 2569
+  },
+  "old_mismatch": 0,
+  "fault": "selector mismatch",
+  "excluded": "yadan_monitor/timing-23",
+  "proposals": 564,
+  "outcomes": {
+    "absent": 108,
+    "insufficient": 133,
+    "repeated": 323
+  }
+}
