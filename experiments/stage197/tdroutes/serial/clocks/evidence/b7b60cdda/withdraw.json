@@ -1,0 +1,38 @@
+{
+  "revision": "b8f04b7f200c143107c438f57d84cf327f44d7a753a3f26c6f08b3200cfb8757",
+  "base": {
+    "terminals": 364,
+    "edges": 853,
+    "positions": 8140
+  },
+  "changes": {
+    "shared": {
+      "terminal_count": 363,
+      "active_clock_edges": 111,
+      "retained": 8139,
+      "withdrawn": 1,
+      "deleted_switches": 1,
+      "changed": 0,
+      "unaffected_nets": 98
+    },
+    "last": {
+      "terminal_count": 363,
+      "active_clock_edges": 110,
+      "retained": 8134,
+      "withdrawn": 6,
+      "deleted_switches": 2,
+      "changed": 3,
+      "unaffected_nets": 98
+    }
+  },
+  "rejected": [
+    "retained branch moved",
+    "retained branch moved",
+    "leaf_cut",
+    "tap_cut",
+    "fixed_cut"
+  ],
+  "board": "not_run",
+  "timing": "not_verified",
+  "restored": true
+}

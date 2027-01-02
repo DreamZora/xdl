@@ -1,0 +1,41 @@
+{
+  "target": "timing-23",
+  "graph": {
+    "direct": 79,
+    "dedicated": 14,
+    "scoped": 19
+  },
+  "requested": 47,
+  "visits": 517,
+  "distinct": 112,
+  "shared": 41,
+  "fixed": 23,
+  "ordinary": {
+    "bits": 7016,
+    "overlap": 0,
+    "shared_electrodes": 0,
+    "possible_other_inputs": {
+      "1": 6,
+      "3": 10,
+      "4": 6,
+      "2": 5,
+      "0": 4
+    }
+  },
+  "positions": 265,
+  "frames": 1259,
+  "wrong": {},
+  "rejected": [
+    "missing branch",
+    "wrong polarity",
+    "wrong predecessor",
+    "ambiguous source",
+    "wrong scoped predecessor",
+    "wrong scoped predecessor",
+    "wrong scoped predecessor"
+  ],
+  "rejected_levels": 265,
+  "restored": true,
+  "timing": "not_verified",
+  "board": "not_run"
+}

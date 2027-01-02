@@ -1,0 +1,19 @@
+{
+  "checked": {
+    "L": 2080,
+    "M": 2510
+  },
+  "relays": {
+    "L": 38,
+    "M": 20
+  },
+  "wrong": {},
+  "relay_sources": [
+    4,
+    4
+  ],
+  "code_counts": [
+    6,
+    8
+  ]
+}
