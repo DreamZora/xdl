@@ -18,8 +18,9 @@ def main():
     cli = ArgumentParser(description=__doc__)
     cli.add_argument("--archive",type=Path,required=True)
     cli.add_argument("--out",type=Path,required=True)
-    cli.add_argument("action",choices=("classify","audit","survey"))
+    cli.add_argument("action",choices=("classify","audit","survey","series"))
     cli.add_argument("--classification",type=Path)
+    cli.add_argument("--last",type=int,choices=(8,9,10))
     args = cli.parse_args()
     archive = args.archive.resolve(strict=True)
     carry = archive/"tdcarry"
@@ -62,6 +63,25 @@ def main():
         for name in ("base","prune","restore"):
             for file in ("report.json","layout.json","circuit.json","image.bit"):
                 mount(cmd,programs/name/"delivery"/file,name+"/"+file)
+    if args.action=="series":
+        require(args.last is not None, "specify last merged observation")
+        mount(cmd,HERE/"audit.py","serial_audit.py")
+        for src,label in (("serial-boundary-exits-2/data/exits.json","exits"),
+                          ("serial-boundary-mi-verify-1/data/extra.json","MI"),
+                          ("serial-state-8/data/shared.json","shared")):
+            mount(cmd,carry/src,label+".json")
+        if args.last>=9:
+            mount(cmd,carry/"serial-residual-upgrade-1/private/upgrade.json","expanded.json")
+        if args.last>=10:
+            mount(cmd,carry/"serial-source-augment-1/data/upgrade.json","ordinary.json")
+            mount(cmd,carry/"serial-periphery-train-1/data/extra.json","peripheral.json")
+        for number in range(8,args.last+1):
+            mount(cmd,carry/f"serial-integrate-{number}/data/device.toml",f"model-{number}.toml")
+            run_dir = carry/f"serial-integrated-native-{number}"
+            mount(cmd,run_dir/"revision.txt",f"r{number}/revision.txt")
+            for name in ("base","prune","restore"):
+                for file in ("report.json","layout.json","circuit.json","image.bit"):
+                    mount(cmd,run_dir/name/"delivery"/file,f"r{number}/{name}/{file}")
     private = out/"private"
     private.mkdir()
     proc = run([*cmd,"--bind",private,"/out","/usr/bin/python3","-SB","/subject.py",REVISION],

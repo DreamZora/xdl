@@ -107,8 +107,9 @@ def placement(rows):
         check(plan[row["id"]]==(row["sink"],row["net"]),"wrong terminal")
 
 
-def emitted(model, case, rows):
-    result = read(case+"/report")
+def emitted(model, case, rows, prefix=""):
+    folder=prefix+case
+    result = read(folder+"/report")
     check(result["implementation"]=="native" and result["status"]=="ok"
           and result["timing"]=="not_verified" and result["board"]=="not_run","native scope")
     table = result["device_bindings"]
@@ -121,8 +122,8 @@ def emitted(model, case, rows):
               and not t["invert"] and s.get("claims",{})==t["claims"],"compiled switch")
         arcs[t["from"],t["index"]] = s
     check(len(arcs)==len(model["switches"]),"edge identity")
-    layout = read(case+"/layout")
-    circuit = read(case+"/circuit")["cells"]
+    layout = read(folder+"/layout")
+    circuit = read(folder+"/circuit")["cells"]
     drivers = {}
     terminals = {}
     written = {}
@@ -164,7 +165,7 @@ def emitted(model, case, rows):
         check(cursor==r["root"],"incomplete route")
     check(len(terminals)==460-int(case=="prune") and len(hops)==result["switches"]
           and visits.keys()==hops.keys(),"active branch set")
-    raw = Path("/",case,"image.bit").read_bytes()
+    raw = Path("/",folder,"image.bit").read_bytes()
     image = frames(raw)
     total = sum(int.from_bytes(row,"big").bit_count() for row in image)
     check(total==sum(written.values()) and all(at(image,p)==v for p,v in written.items()),"actual writes")
