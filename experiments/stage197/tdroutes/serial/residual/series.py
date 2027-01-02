@@ -14,13 +14,19 @@ def settings(model):
         current = fixed(owner)
         check(result.keys().isdisjoint(current),"overlapping declaration")
         result.update(current)
+    for group in model.get("groups",[]):
+        for w in group["members"][1:]:
+            p = w["bit"]
+            check(p not in result,"peripheral overlap")
+            result[p]=w["value"]
     return result
 
 
-def increment(before, after, parts):
+def increment(before, after, parts, peripheral=None):
     old = {s["to"]:s for s in before["switches"]}
     new = {s["to"]:s for s in after["switches"]}
-    check(old.keys()==new.keys() and before|{"switches":[]}==after|{"switches":[]}, "graph changed")
+    base = before if not peripheral else peripheral[0]
+    check(old.keys()==new.keys() and base|{"switches":[]}==after|{"switches":[]}, "graph changed")
     expected = {k:fixed(v) for k,v in old.items()}
     registered = set()
     for packet in parts:
@@ -36,6 +42,11 @@ def increment(before, after, parts):
                   and expected[key].keys().isdisjoint(dict(pairs)), "not a new pass exit")
             expected[key].update(pairs)
             registered.add(key)
+    if peripheral:
+        for key,writes in peripheral[1].items():
+            check(key not in registered and expected[key].keys().isdisjoint(dict(writes)), "trunk collision")
+            registered.add(key)
+            expected[key].update(writes)
     for key,edge in new.items():
         check(edge|{"writes":[]}==old[key]|{"writes":[]}, "physical route changed")
         check(fixed(edge)==expected[key], "wrong or omitted setting")
@@ -69,7 +80,8 @@ def main(report):
         check(Path("/",prefix,"revision.txt").read_text().strip()==sys.argv[1],"producer")
         packets = {8:("exits","MI"), 9:("expanded",), 10:("ordinary",)}[number]
         parts = [read(n) for n in packets]
-        changed = increment(old,current,parts)
+        peripheral = perimeter(old, current, rows, report) if number == 10 else None
+        changed = increment(old,current,parts,peripheral)
         declared = settings(current)
         previous = settings(old)
         check(previous.items()<=declared.items(),"previous write lost")
@@ -90,15 +102,46 @@ def main(report):
                     for w in list(edge["writes"]):
                         if w["bit"] in extra:
                             edge["writes"].remove(w)
-                            reject("wrong or omitted setting",increment,old,current,parts)
+                            reject("wrong or omitted setting",increment,old,current,parts,peripheral)
                             errors.append(1)
                             edge["writes"].append(w)
-                increment(old,current,parts)
+                increment(old,current,parts,peripheral)
             if case=="restore":
                 check(first==raw,"changed restoration")
         detail["omissions_rejected"]=len(errors)
         old = current
     report["restored"]=True
+
+
+def perimeter(old,current,rows,report):
+    packet=read("peripheral")
+    clocks=[r for r in rows if r["kind"]=="clock"]
+    roots={r["root"] for r in clocks}
+    check(len(roots)==1 and len(clocks)==47,"clock count")
+    clock, = [s for s in old["sites"] if s["pins"]["p"] in roots]
+    trigger = clock["name"]
+    anchor = dict(site=trigger,**clock["writes"][0])
+    shared = set.intersection(*({s["dst"] for s in row["steps"]} for row in clocks))
+    check(packet["clock"].keys()<=shared and sum(map(len,packet["clock"].values()))==2,"clock trunk")
+    group = dict(name="serial_board",triggers=[trigger],members=[anchor])
+    for name,count,level in (("device",2,1),("unused",124,0)):
+        check(len(packet[name])==count and all(v==level for _,v in packet[name]),"peripheral code")
+        group["members"].extend(dict(resource=name,bit=p,value=bool(v)) for p,v in packet[name])
+    preset=sorted(p for p,v in packet["unused"])
+    base = old|dict(groups=[group],ones=preset,requires=old["requires"]+["groups"],
+                    resources=old["resources"]+["device","unused"])
+    def complete(model):
+        check(model["groups"]==[group] and model["ones"]==preset, "wrong trigger or fields")
+    complete(current)
+    rejected=[reject("wrong trigger or fields",complete,current|{"groups":[group|{"triggers":["other"]}]}),
+              reject("wrong trigger or fields",complete,current|{"ones":preset+[0]})]
+    for i in range(1,len(group["members"])):
+        members=group["members"][:i]+group["members"][i+1:]
+        reject("wrong trigger or fields",complete,current|{"groups":[group|dict(members=members)]})
+    complete(current)
+    report["peripheral"] = dict(clock_users=len(clocks),clock_fields=2,device_fields=2,unused=124,
+                               shared_trigger=1, rejected=rejected, rejected_omissions=126)
+    return base,packet["clock"]
 
 
 if __name__=="__main__":

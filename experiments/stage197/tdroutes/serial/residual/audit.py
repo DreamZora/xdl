@@ -144,6 +144,16 @@ def emitted(model, case, rows, prefix=""):
         else:
             check(cell["kind"] in ("input","truth:0"),"source kind")
             drivers[str(cell["outputs"]["O"])] = wire
+    groups = model.get("groups",[])
+    check(groups==table.get("groups",[]),"compiled groups")
+    for group in groups:
+        trigger, = group["triggers"]
+        active = {model["sites"][i]["name"] for i in layout["sites"]}
+        anchor,*members=group["members"]
+        check(trigger in active and anchor["site"]==trigger and
+              written.get(anchor["bit"])==anchor["value"],"inactive trigger")
+        assign(dict(writes=members))
+    check(all(p in written and not written[p] for p in model.get("ones",[])),"stale initialization")
     hops = {}
     check(len(drivers)==108 and layout["routes"].keys()==drivers.keys(),"active roots")
     for net,path in layout["routes"].items():
