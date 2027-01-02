@@ -104,6 +104,10 @@ def audit():
         claims, report["shared"] = reconcile(raw, packages, merged.split(","))
     else:
         claims = claim(raw.items())
+    for name in ("taps", "enables"):
+        if name in merged.split(","):
+            claims[name] = site_additions(name, packages["combined"])
+    claim(claims.items())
     report["groups"] = {k:dict(bits=len(g),ones=sum(g.values())) for k,g in claims.items()}
     selected = {k:{k:g} for k,g in raw.items()}
     selected["output"]["reset"] = raw["reset"]
@@ -150,6 +154,36 @@ def audit():
             remaining=summary(remaining & ~bitmap(computed)))
     report["restored"] = True
     print(json.dumps(report, indent=2))
+
+
+def site_additions(label, package):
+    """A shared enable is owned by a specific slice, not by a coincident value."""
+    rows = json.loads(Path("/"+label+".json").read_bytes())
+    effects = {}
+    for site, items in rows.items():
+        check(len(dict(items)) == len(items), "repeated position in site")
+        if label == "enables":
+            owner, sep, _ = site.partition("q")
+            check(sep and len(items) in (2,3), "enable control width")
+        else:
+            owner = site
+            check(owner in ("segment1", "segment3", "segment5") and len(items) == 1, "tap owner")
+        check(effects.setdefault(owner, dict(items)) == dict(items), "different settings in slice")
+    claim(effects.items())
+    values = {p:v for group in effects.values() for p,v in group.items()}
+    if label == "enables":
+        check((len(rows),len(effects),len(values)) == (49,14,38), "enable inventory")
+    else:
+        check(len(values) == 3, "tap inventory")
+    actual = {}
+    for item in package["sites"] + package["switches"]:
+        selected = [(w["bit"],w["value"]) for w in item.get("writes",[]) if w["bit"] in values]
+        if selected:
+            check("mode" in item and len(dict(selected)) == len(selected), "unexpected owner")
+            check(item["name"] not in actual, "duplicate site")
+            actual[item["name"]] = dict(selected)
+    check({k:dict(row) for k,row in rows.items()} == actual, "missing or changed site control")
+    return values
 
 
 if __name__ == "__main__":
