@@ -100,7 +100,7 @@ Xumi 是一门独立的参数化硬件描述语言。**让工程师能直接读�
 
 改逻辑割保留或固定门匹配时，用[仅有一张可编程表的比较器](experiments/stage187/logic/scarce/README.md)和使能奇偶校验复查实际脚序及不可达的接法。按 `pir` 检查 `fabric_scarce` 与 `fabric_heterogeneous`，不能以固定门替代后能放下为由跳过原可编程接线。
 
-改[整字判等](experiments/stage187/logic/word-match/README.md)或[条件直连](docs/stage-187-guarded.md)时，分开核对输入逐位覆盖、条件证明和物理接线。改[同沿输出副本](docs/stage-190-output-shadow.md)时，核对新增资源、首次复位、原反馈、输出延迟和独占导体；不得放宽任意状态复制。改[失败定位](docs/stage-196-witness.md)保留原首错与预算，分清实际声明冲突和全图无解。用 `pir` 复验相应的 `fabric_*`，`physical-kits` 从两套隔离程序读回配置。
+改[整字判等](experiments/stage187/logic/word-match/README.md)或[条件直连](docs/stage-187-guarded.md)时，分开核对输入逐位覆盖、条件证明和物理接线。直连不足时复核 `guarded-access-` 保留的选择门与原始反馈。改[同沿输出副本](docs/stage-190-output-shadow.md)时，核对新增资源、首次复位、原反馈、输出延迟和独占导体；不得放宽任意状态复制。改[输出垫整体计时](docs/stage-189-egress.md)须逐角逐侧核对直连 Q、实际发射模式、缺侧和外部窗口，禁止把未知量填零。改[失败定位](docs/stage-196-witness.md)保留原首错与预算，分清实际声明冲突和全图无解。用 `pir` 复验相应的 `fabric_*`，`physical-kits` 从两套隔离程序读回配置。
 
 改[分段加法](docs/stage-187-adder.md)时，分别核对回绕、保留进位和加一；检查物理段间接线、末位引出、超过 128 位的传播与逐输出多角时序。[低位分支](experiments/stage187/adder_entry/README.md)须同时验反相器和首段进位脚，两者各占实际资源。用 `pir` 复验 `fabric_adder`、`fabric_adder_entry` 和 `fabric_adder_timing`，`physical-kits` 从两套程序的实际镜像独立回算。对具体器件须另查每段可用入口及出口。
 

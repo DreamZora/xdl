@@ -33,6 +33,10 @@ bash experiments/through197/kits/images.sh gatemate
 - `{ice40,gatemate}/paired.json`：各 30、18 份每套。先用[既有配对入口](../../through183/images.py)核对审计稿的旧回执，再用本次的每份镜像重新解码和回放。首次错配在第 5 拍检出。独立观测与生产图对账分列。
 - 两族各自的 `{default,static-orc}/evidence/`：`native/多级路径` 下有交付和故障摘要，`timing.json` 保留旧包缺弧与未签核项。单项失败看对应步骤的首个异常与已上传材料；缺报告不能按通过处理。
 
+## 输出垫已经计入发射时间
+
+第 28 组 `features/egress.json` 从[同一导体的寄存器输出](../../../docs/stage-189-egress.md)复查双角 12 项，要求直连镜像为 `0b`。换回开关后不能借用整体测量，删除外部窗口仍报缺项；撤回后编制包必须给出相同的完整结果。
+
 ## 同沿输出副本
 
 第 27 组 `features/output_shadow.json` 从[三脚分频器](../../stage190/reset/output_shadow/README.md)核对原反馈、输出副本和唯一可写表。四种终值依次交付 `08 00`、`01 00`、`04 00`、`02 00`，撤回到 `08 00`。移除反相器或独占输出位置时必须拒绝。

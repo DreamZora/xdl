@@ -3,7 +3,7 @@ from experiments.stage175.native.verify import require
 from experiments.through197.kits.models import CLOCK, PACK, implement, invoke
 
 
-def check(exe):
+def egress(exe):
     fixture = (CLOCK / "device.toml").read_bytes()
     design = (CLOCK / "one.xum").read_bytes()
     pins = (CLOCK / "pins.json").read_bytes()

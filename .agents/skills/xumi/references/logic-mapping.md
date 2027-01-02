@@ -63,4 +63,4 @@ let tick = count == 5_999_999
 next count = tick ? 0 : count +% 1
 ```
 
-`mapping` 中的 [`word-match-`](../../../../experiments/stage187/logic/word-match/README.md) 表示根据实际接线建议了等值分组。核对比较常量每一位恰好进入一次，以及反相后对应的表行。[`guarded-`](../../../../docs/stage-187-guarded.md) 表示物理实现能证明部分选择器冗余：命中时加一得 6,000,000，只有其中为 1 的十位需要清零。分组、直连和清零分别查实际驱动；某位能省门不保证器件有直连。仿真仍按原方程处理未知位。
+`mapping` 中的 [`word-match-`](../../../../experiments/stage187/logic/word-match/README.md) 表示根据实际接线建议了等值分组。核对比较常量每一位恰好进入一次，以及反相后对应的表行。[`guarded-`](../../../../docs/stage-187-guarded.md) 表示物理实现能证明部分选择器冗余：命中时加一得 6,000,000，只有其中为 1 的十位需要清零。分组、直连和清零分别查实际驱动；某位能省门不保证器件有直连。若选中 `guarded-access-`，沿和位到寄存器 D 查保留下来的选择门，它可能是该输出唯一能走的路。仿真仍按原方程处理未知位。

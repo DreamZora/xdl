@@ -63,4 +63,4 @@ d=experiments/stage190/reset/output_shadow
 xumi implement "$d/../toggle.xum" --device-data "$d" --pins "$d/pins.json" --seed 1 --out shadow
 ```
 
-预期镜像 `06`。若 `mapping` 含 `-output-shadow`，核对 `stored$output_shadow` 与 `stored` 共用有效沿及同一条同步释放链，前者使能时采样后者旧值的反相。它多占一个寄存器和反相器，不加一拍延迟。只适用于复位先断言、单比特反馈且输出导体为专用触发器独占的接法。
+预期镜像 `06`。若 `mapping` 含 `-output-shadow`，核对 `stored$output_shadow` 与 `stored` 共用有效沿及同一条同步释放链，前者使能时采样后者旧值的反相。它多占一个寄存器和反相器，不加一拍延迟。只适用于复位先断言、单比特反馈且同一焊盘只有一个输出站点且导体由专用触发器独占的接法。

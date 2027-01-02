@@ -18,6 +18,16 @@ timing {
 
 如果器件只给出一侧传播延迟，在 `device.toml` 对应角的 `switches`、`comb`、`tcq` 或条件弧 `delay_ps` 写 `{max=17}` 或 `{min=6}`，单位 ps。完整数据写 `[6,17]`；不要写 `[17]`。用 `xumi device inspect DIR --switch entry` 查原值。把[示例](../../../../experiments/stage189/sample/device.toml)慢角的 `entry` 改成 `{max=17}`，不选档时输入建立仍余 9869 ps，输入保持未知；显式选档时没有其他合格方案，应拒绝。补回完整数据后十二项应全部恢复。
 
+当[寄存器到输出焊盘的整段测量](../../../../docs/stage-189-egress.md)已算在时钟到 Q 的延迟中，在相应角按实际模式名声明，例如：
+
+```toml
+[scenarios.corners.slow.cells]
+store.tcq.state = [5, 25]
+transmit.comb.sense.PAD = {included_in_tcq = "store"}
+```
+
+仅适用于该模式 Q 与焊盘输入同一导体、不经开关的连接。核对输出 `path.arcs`：建立用 25 ps，保持用 5 ps，垫弧的 `included_in_tcq` 应指向同一发射脚。没有测量依据不能这样写，也不能用 `[0,0]` 替代。外部输出窗口仍由工程提供。
+
 若器件声明 PLL，板级 `pins.json` 的 `clock_plan.references_hz` 按物理脚给参考频率，例如 `{"1":100000000}`。逻辑主钟仍写设计要求的频率。出现 VCO、反馈、时钟轨或 bank 错误时，先核对真实接线、允许的输出模式和接收区域。参考钟中断后，即使锁定位保持，也不能继续认定时钟有效。
 
 有共用后分频时，在器件的 `pll` 中写 `post_divider={divide=2,divide_range=[1,4],max_hz=4000000000}`，另有下限可加 `min_hz`。按[实际反馈位置](../../../../docs/stage-189.md#相同的输出频率不同的内部频率)选回路：`"post_divider"` 取共用分频之后；`{counter="tree"}` 还计入已用输出 tree 的分频值；`{tap="tree"}` 只要求接通，不乘输出除数。查 `network.controllers.<名>.sources.<脚>` 的 `vco_hz`、`post_hz`，再看输出。两级内部频率任一越界都不能交付。[合成器件例](../../../../experiments/stage189/post-divider.toml)的 100 MHz 输出不变，后分频由 2 改成 1 就会让 VCO 从 4 GHz 降到非法的 2 GHz。
