@@ -9,6 +9,7 @@ import traceback
 from experiments.evidence_output import new_report, save_report
 from experiments.stage133bind.sandbox import isolate
 from experiments.stage175.native.verify import require
+from experiments.stage189.edges.check import edges
 from .models import DEMO, EXPERIMENTS, check_bundle, invoke
 
 DEVICE = "data/device.toml"
@@ -736,7 +737,7 @@ def main():
     args.out.mkdir(parents=True)
     errors = []
     for check in (fracture, pfb, reset, feedback, truncated, banks, enabled, power_up, asymmetric, noncolliding,
-                  interfaces, routing, edits, inspect, placement, frame_axes, comparison):
+                  interfaces, routing, edits, inspect, placement, frame_axes, comparison, edges):
         results = {}
         for name, exe in (("default", args.default), ("static-orc", args.static)):
             print(check.__name__, name, flush=True)
