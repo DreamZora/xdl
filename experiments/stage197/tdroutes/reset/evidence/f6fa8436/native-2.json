@@ -1,0 +1,12 @@
+{
+  "base": "delivered",
+  "zero": "delivered",
+  "clock": "delivered",
+  "both": "delivered",
+  "one": "delivered",
+  "single": "delivered",
+  "cut": "E_IMPLEMENT",
+  "leaf": "E_IMPLEMENT",
+  "conflict": "E_IMPLEMENT",
+  "restore": "delivered"
+}

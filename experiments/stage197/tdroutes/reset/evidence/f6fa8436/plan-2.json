@@ -1,0 +1,30 @@
+{
+  "groups": {
+    "release": {
+      "ends": 13,
+      "registers": 24,
+      "switches": 25,
+      "usable": 25,
+      "unresolved": {}
+    },
+    "key_n": {
+      "ends": 1,
+      "registers": 2,
+      "switches": 10,
+      "usable": 10,
+      "unresolved": {}
+    }
+  },
+  "choices": {
+    "ordinary": 32,
+    "same_conductor": 2,
+    "special": 2,
+    "edge": 1
+  },
+  "admitted": 14,
+  "complete": 14,
+  "hops": 83,
+  "distinct": 35,
+  "new_bits": 238,
+  "total_bits": 3165
+}
