@@ -172,7 +172,9 @@ def main():
     cli = ArgumentParser(description=__doc__)
     for key in ("archive", "out"):
         cli.add_argument("--"+key, type=Path, required=True)
-    cli.add_argument("action", choices=["census", "probes", "ingress", "arcs", "arc_fields", "storage", "omissions", "reset"])
+    actions = dict(probes=probes, census=census, ingress=ingress, arcs=arcs, arc_fields=arc_fields,
+                   storage=storage, omissions=omissions, reset=reset, pins=omissions)
+    cli.add_argument("action", choices=actions)
     args = cli.parse_args()
     args.archive = args.archive.resolve(strict=True)
     args.out = args.out.resolve()
@@ -181,8 +183,8 @@ def main():
     os.umask(0o077)
     args.out.mkdir()
     module = args.action
-    command = dict(probes=probes, census=census, ingress=ingress, arcs=arcs, arc_fields=arc_fields, storage=storage, omissions=omissions, reset=reset)[module](args)
-    mount(command, HERE/(("terminals" if module == "arcs" else module)+".py"), "main.py")
+    command = actions[module](args)
+    mount(command, HERE/({"arcs":"terminals", "pins":"pin_controls"}.get(module,module)+".py"), "main.py")
     data = args.out/"data"
     data.mkdir()
     worker = run([*command, "--bind", data, "/out", "/usr/bin/python3", "-SB", "/main.py"],
