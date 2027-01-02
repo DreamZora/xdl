@@ -63,7 +63,8 @@ def footprint(graph):
     rows = graph["modes"]["ten"]["nodes"][0]["offsets"]
     check(not graph["ones"] and len(set(rows)) == len(rows) == 16, "initialization or row count")
     check({s["name"] for s in graph["sites"] if "base" in s} == {"ten"}, "unexpected table")
-    return positions(graph["sites"] + graph["switches"]) | set(rows)
+    members = {m["bit"] for group in graph.get("groups", ()) for m in group["members"]}
+    return positions(graph["sites"] + graph["switches"]) | set(rows) | members
 
 
 def load(path):
@@ -89,6 +90,14 @@ def active(graph, root, key):
             rows = graph["modes"]["ten"]["nodes"][0]["offsets"]
             values.update(zip(rows, cell["params"], strict=True))
         switches.append(site)
+    groups = graph.get("groups", [])
+    check(report["device_bindings"].get("groups", []) == groups, "compiled groups")
+    if groups:
+        selected = [graph["sites"][i] for i in layout["sites"]]
+        pads = {s["name"]:s["pad"] for s in selected if "pad" in s}
+        check(pads == report["pins"] == dict(clk="34", key_n="50", led="23"), "active pads")
+        check(len(groups) == 1 and groups[0]["triggers"] == ["led"], "unused triggers")
+        switches.append(dict(writes=groups[0]["members"]))
     for owner in switches:
         for write in owner.get("writes", ()):
             p,v = write["bit"], write["value"]

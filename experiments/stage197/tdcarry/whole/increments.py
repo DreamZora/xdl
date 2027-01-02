@@ -52,11 +52,16 @@ def main():
     if args.combined:
         run_id, _, combined = args.combined.partition("=")
         requested = set(combined.split(","))
-        require(run_id.isdecimal() and requested <= (sources.keys() - {"original"}) | {"taps","enables"}, "groups")
+        require(run_id.isdecimal() and requested <= (sources.keys() - {"original"}) | {"taps","enables","leaves","fx","unused"}, "groups")
         if "taps" in requested:
             mount(shared, carry/"modes-taps-check-1/data/extra.json", "taps.json")
         if "enables" in requested:
             mount(shared, carry/"whole-fields-1/extra.json", "enables.json")
+        for label, origin in (("leaves","whole-switches-1/extra.json"),
+                              ("fx","edge-fx-3/private/exits.json"),
+                              ("unused","transport-policies-2/fields.json")):
+            if label in requested:
+                mount(shared, carry/origin, label+".json")
         merged = carry/("connected-"+run_id)
         sources["combined"] = merged/"data", merged
     mount(shared, pads/"control-read-1/samples/codes.json", "codes.json")
