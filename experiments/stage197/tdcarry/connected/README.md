@@ -6,7 +6,7 @@
 
 ## 本机复跑
 
-A 是获准的私有 through197 归档根。使用 [Actions 53313691404](https://github.com/DreamZora/xumi/actions/runs/53313691404) 的 b8f04b7f。需保留 tdcarry 下的 join-1、tieoffs-model-2、union-prepare-3、modes-model-1、helper-three-1、helper-candidate-1、join-td-1 和 tdpads/plan-2。指定新目录，不覆盖上轮。原始材料、日志和整套输出都只存本机。
+A 是获准的私有 through197 归档根。使用 [Actions 53313691404](https://github.com/DreamZora/xumi/actions/runs/53313691404) 的 b8f04b7f。需保留 tdcarry 下的 join-1、tieoffs-model-2、union-prepare-4、modes-model-1、modes-taps-check-1、whole-fields-1、connected-7、connected-8、helper-three-1、helper-candidate-1、join-td-1 和 tdpads/plan-2。指定新目录，不覆盖上轮。原始材料、日志和整套输出都只存本机。
 
 ```bash
 taskset -c 3 python3 -B -m experiments.stage197.tdcarry.connected \
@@ -34,3 +34,11 @@ taskset -c 3 python3 -B -m experiments.stage197.tdcarry.connected \
 ## 接通最后一处普通接收端
 
 第四组使用 union-prepare-2，第五组改用 union-prepare-3；从最初的 73 个普通接收端扩至 88 个，核对 54 个新增普通开关、481 位及其相对其余组的独占性。除制包时比较触发站点和位值，核对进程还从两份独立输入重新取出常量 386 位和模式 75 位，逐稿分别查全部实际写值。E7 仍核对每处九位，不能把扣除重复项后的三位当作独立识别依据。
+
+## 补末路及 E7 后拒绝旧镜像
+
+第六组保留 b8f04b7f。用 union-prepare-4 的 482 位替代 481 位，另按 modes-taps-check-1 给出的独立声明，在 1、3、5 段的 E7 各补一位。新包须保持旧数据和模式的独立复查。只在读回时挂入第五组 connected-7 的声明和七稿传输：新增的一个开关位置、三个站点位置必须恰为旧版每稿少写的四个 1，新旧主帧其他位置应相同。这里的一个开关位置指既有选择器新增的配置位，没有增加开关数。
+
+## 寄存器使能检查
+
+第七组另取 whole-fields-1/extra.json，按站点名写入 CEMUX，不能把备选站点都当作已用。要求 49 个候选位置中实选 26 个，覆盖 14 组共享字段、38 位，各组不相交；任何共享选择必须同址同值。保持前述七稿、对账和反例，另查旧版 connected-8 与新交付只在这 38 个位置相差，其他位完全一致。

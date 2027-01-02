@@ -106,8 +106,18 @@ def merge():
     check(helper["switches"][:count] == original["switches"], "helper base")
     aux = helper["switches"][count:]
     groups["low"] = positions(aux)
+    taps = read(Path("/"), "taps")
+    check(taps.keys() == {"segment1", "segment3", "segment5"} and
+          all(len(group) == 1 and group[0][1] == 1 for group in taps.values()), "E7 sites")
+    groups["taps"] = {pair[0] for group in taps.values() for pair in group}
+    enable = read(Path("/"), "enable")
+    fields = {frozenset(bit for bit, _ in pairs) for pairs in enable.values()}
+    check(len(enable) == 49 and len(fields) == 14, "enable groups")
+    check(all(value == 1 for pairs in enable.values() for _, value in pairs), "enable polarity")
+    groups["enable"] = separate(dict(enumerate(fields)))
     sizes = {k:len(v) for k,v in groups.items()}
-    check(sizes == dict(original=2927, reset=238, output=42, ties=368, data=481, modes=75, low=32), "group sizes")
+    check(sizes == dict(original=2927, reset=238, output=42, ties=368, data=482, taps=3,
+                        modes=75, low=32, enable=38), "group sizes")
     separate(groups)
     check(all(edge["name"].startswith("hop_union_") for edge in hops), "data path")
     graph["switches"].extend(extra + hops + aux)
@@ -153,7 +163,11 @@ def merge():
         for bit, value in pairs:
             check(value in (0, 1), "mode value")
             sites[owner]["writes"].append(dict(bit=bit, value=bool(value)))
-    graph["revision"] = "connected-5"
+    for owner, ((bit, value),) in taps.items():
+        sites[owner]["writes"].append(dict(bit=bit, value=bool(value)))
+    for owner, pairs in enable.items():
+        sites[owner]["writes"].extend(dict(bit=p, value=bool(v)) for p,v in pairs)
+    graph["revision"] = "connected-7"
     store("device.toml", declaration(graph))
     for name in ("base", "all", "restore"):
         board = json.loads(Path("/pads", name+".json").read_bytes())
@@ -235,17 +249,32 @@ def audit():
     graph = load(out/"data/device.toml")
     rows = graph["modes"]["ten"]["nodes"][0]["offsets"]
     scope = positions(graph["sites"] + graph["switches"]) | set(rows)
-    check(len(scope) == 4163, "footprint")
+    check(len(scope) == 4205, "footprint")
+    before = load("/before.toml")
+    taps = {p for group in read(Path("/"), "taps").values() for p,v in group}
+    enable = read(Path("/"), "enable")
+    enabled = {p for group in enable.values() for p,v in group}
+    added = positions(graph["switches"]) - positions(before["switches"])
+    check(len(added) == 1 and positions(graph["sites"]) - positions(before["sites"]) == taps | enabled,
+          "new switch and E7 positions")
+    delta = bitmap(taps | added)
+    enable_delta = bitmap(enabled)
     expected = {s["name"] for s in graph["switches"][337:]
                 if not (s["name"].startswith("p23_") and "_1_" in s["name"])}
     check(len(expected) == 104, "new routes")
     report = dict(groups=read(out, "inventory"), revision=(out/"revision.txt").read_text().strip(), cases={})
     constants, modes = independent_requirements()
-    report["requirements"] = dict(constants=len(constants), modes=len(modes), shared=18)
+    report["requirements"] = dict(constants=len(constants), modes=len(modes), shared=18, new_taps=len(taps),
+                                  old_missing=4, enable_groups=14, active_enable_sites=26)
     for name, (key, _, _, count) in CASES.items():
         root = out/name/"delivery"
         prior = Path("/prior", name)
         settings, used, identity = actual(root, graph, key)
+        occupied = {graph["sites"][i]["name"] for i in read(root, "layout")["sites"]}
+        active = occupied & enable.keys()
+        check(len(active) == 26 and len({frozenset(p for p,v in enable[k]) for k in active}) == 14,
+              "active enable sites")
+        check(all(settings[p] == v for k in active for p,v in enable[k]), "enable settings")
         check(constants.items() <= settings.items(), "incomplete tie code")
         check(modes.items() <= settings.items(), "incomplete mode code")
         check(len(scope - settings.keys()) == (3 if name in ("clock", "both", "one") else 8),
@@ -259,6 +288,10 @@ def audit():
         raw = (root/"image.bit").read_bytes()
         native = projection(raw)
         check(native == bitmap(p for p,v in settings.items() if v), "active settings")
+        old_image = projection(Path("/before", name+".bit").read_bytes())
+        previous_image = projection(Path("/previous", name+".bit").read_bytes())
+        check(previous_image ^ native == enable_delta and previous_image & enable_delta == 0, "enable delta")
+        check(old_image ^ previous_image == delta and old_image & delta == 0, "old missing ones")
         vendor = int.from_bytes(b"".join(parse(Path("/"+name+".bit").read_bytes(), "yadan_blink")), "big")
         check(not ((vendor ^ native) & bitmap(scope)), "window mismatch")
         if name == "base":
