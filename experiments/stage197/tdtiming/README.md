@@ -17,3 +17,11 @@ td=(taskset -c 3 python3 -B -m experiments.stage197.tdtiming.collect
 ```
 
 以 `XUMI_COMMAND` 标记分隔用户命令帮助。查询后只从成功产生的报告提取聚合指标，原始帮助、时序与位流均留在本机。采集时间不用于性能比较。
+
+原报告与本次采集的内容对照在另一进程中完成。PILOT 是原 `pilot-eede0e55`。先核对两个对照的物理指标和全部主帧，再检查 PNL 的所有位置和连线。
+
+```bash
+verify=(taskset -c 3 python3 -B -m experiments.stage197.tdtiming.verify
+    --archive "$ARCHIVE" --pilot "$PILOT")
+"${verify[@]}" --sample "$WORK/inventory" --out "$WORK/identity"
+```
