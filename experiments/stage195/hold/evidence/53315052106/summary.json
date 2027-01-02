@@ -1,0 +1,1979 @@
+{
+  "revision": "b0b672f34d119c86741b005361da85fdfaf0e85d948f5a44eb75e1282764771a",
+  "signoff": "not_verified",
+  "board": "not_run",
+  "baseline": [
+    1,
+    7,
+    41
+  ],
+  "extra": [
+    2,
+    3,
+    4,
+    5,
+    6,
+    8,
+    9,
+    10,
+    11
+  ],
+  "failed": [
+    "toll-2/11/hand",
+    "alarm-2/2/hand",
+    "alarm-2/9/hand"
+  ],
+  "groups": {
+    "toll/default": {
+      "samples": [
+        {
+          "seed": 1,
+          "image_sha256": "5e6e4ec1129bec3a412925b877d74aff0070c38650790099734ec2af6314a140",
+          "known": {
+            "best_spd": {
+              "internal_setup_ps": 88859,
+              "internal_hold_ps": 3513,
+              "outputs_setup_ps": 91740,
+              "outputs_hold_ps": 6409
+            },
+            "worst_spd": {
+              "internal_setup_ps": 80155,
+              "internal_hold_ps": 6283,
+              "outputs_setup_ps": 85612,
+              "outputs_hold_ps": 11076
+            }
+          },
+          "groups": 10,
+          "positive": 5,
+          "lower_ps": 2772,
+          "upper_ps": 89460,
+          "allows_zero": false,
+          "worst": {
+            "corner": "worst_spd",
+            "bit": 4822364,
+            "path": {
+              "known_data_ps": [
+                3879,
+                4792
+              ],
+              "maximum_allowed_ps": 100987,
+              "minimum_required_ps": 2772,
+              "routes": [
+                49,
+                6
+              ],
+              "source": 1,
+              "to": 10
+            },
+            "source": "rst",
+            "sink": "box.full"
+          }
+        },
+        {
+          "seed": 7,
+          "image_sha256": "eed24117b138b17108133b1157654bb683fd256eaaa02a91329cec842bad3245",
+          "known": {
+            "best_spd": {
+              "internal_setup_ps": 90023,
+              "internal_hold_ps": 4280,
+              "outputs_setup_ps": 90107,
+              "outputs_hold_ps": 6151
+            },
+            "worst_spd": {
+              "internal_setup_ps": 81403,
+              "internal_hold_ps": 7476,
+              "outputs_setup_ps": 82855,
+              "outputs_hold_ps": 10627
+            }
+          },
+          "groups": 10,
+          "positive": 4,
+          "lower_ps": 3795,
+          "upper_ps": 89243,
+          "allows_zero": false,
+          "worst": {
+            "corner": "worst_spd",
+            "bit": 4822360,
+            "path": {
+              "known_data_ps": [
+                3996,
+                4962
+              ],
+              "maximum_allowed_ps": 101699,
+              "minimum_required_ps": 3795,
+              "routes": [
+                51,
+                8
+              ],
+              "source": 1,
+              "to": 11
+            },
+            "source": "rst",
+            "sink": "box.kind"
+          }
+        },
+        {
+          "seed": 41,
+          "image_sha256": "7c6defb7bcea6d1bb1640105c1ffb794b300bcff0d95ff04270a6507258665ec",
+          "known": {
+            "best_spd": {
+              "internal_setup_ps": 89905,
+              "internal_hold_ps": 3658,
+              "outputs_setup_ps": 91221,
+              "outputs_hold_ps": 6301
+            },
+            "worst_spd": {
+              "internal_setup_ps": 82427,
+              "internal_hold_ps": 6433,
+              "outputs_setup_ps": 84794,
+              "outputs_hold_ps": 10906
+            }
+          },
+          "groups": 12,
+          "positive": 4,
+          "lower_ps": 3116,
+          "upper_ps": 90679,
+          "allows_zero": false,
+          "worst": {
+            "corner": "worst_spd",
+            "bit": 4822348,
+            "path": {
+              "known_data_ps": [
+                4265,
+                5215
+              ],
+              "maximum_allowed_ps": 101098,
+              "minimum_required_ps": 3116,
+              "routes": [
+                53,
+                10
+              ],
+              "source": 1,
+              "to": 12
+            },
+            "source": "rst",
+            "sink": "ledger.earned[0]"
+          }
+        },
+        {
+          "seed": 2,
+          "image_sha256": "0d4614d33feadac2073a17161e1ae7d0e0c199ae30ee358cb9df6dd2c72d82e4",
+          "known": {
+            "best_spd": {
+              "internal_setup_ps": 90417,
+              "internal_hold_ps": 3499,
+              "outputs_setup_ps": 90465,
+              "outputs_hold_ps": 6409
+            },
+            "worst_spd": {
+              "internal_setup_ps": 82855,
+              "internal_hold_ps": 6356,
+              "outputs_setup_ps": 83965,
+              "outputs_hold_ps": 11076
+            }
+          },
+          "groups": 10,
+          "positive": 2,
+          "lower_ps": 3766,
+          "upper_ps": 89699,
+          "allows_zero": false,
+          "worst": {
+            "corner": "worst_spd",
+            "bit": 4822360,
+            "path": {
+              "source": 1,
+              "to": 12,
+              "routes": [
+                53,
+                10
+              ],
+              "known_data_ps": [
+                4791,
+                5989
+              ],
+              "minimum_required_ps": 3766,
+              "maximum_allowed_ps": 101202
+            },
+            "source": "rst",
+            "sink": "ledger.earned[0]"
+          }
+        },
+        {
+          "seed": 3,
+          "image_sha256": "f9768c10021667ca6bd721f1ac6f6387a17af05fd7146055959ae68343210abf",
+          "known": {
+            "best_spd": {
+              "internal_setup_ps": 88655,
+              "internal_hold_ps": 3257,
+              "outputs_setup_ps": 89514,
+              "outputs_hold_ps": 6213
+            },
+            "worst_spd": {
+              "internal_setup_ps": 79530,
+              "internal_hold_ps": 5651,
+              "outputs_setup_ps": 81810,
+              "outputs_hold_ps": 10798
+            }
+          },
+          "groups": 10,
+          "positive": 4,
+          "lower_ps": 3648,
+          "upper_ps": 89186,
+          "allows_zero": false,
+          "worst": {
+            "corner": "worst_spd",
+            "bit": 4822344,
+            "path": {
+              "source": 1,
+              "to": 10,
+              "routes": [
+                49,
+                6
+              ],
+              "known_data_ps": [
+                3003,
+                3702
+              ],
+              "minimum_required_ps": 3648,
+              "maximum_allowed_ps": 102077
+            },
+            "source": "rst",
+            "sink": "box.full"
+          }
+        },
+        {
+          "seed": 4,
+          "image_sha256": "3e1b23a7a64ecf460ae026bceec21aeed866e802c4be4ae69e6bc0963e267d65",
+          "known": {
+            "best_spd": {
+              "internal_setup_ps": 89867,
+              "internal_hold_ps": 3646,
+              "outputs_setup_ps": 90999,
+              "outputs_hold_ps": 6199
+            },
+            "worst_spd": {
+              "internal_setup_ps": 81278,
+              "internal_hold_ps": 6615,
+              "outputs_setup_ps": 84071,
+              "outputs_hold_ps": 10811
+            }
+          },
+          "groups": 8,
+          "positive": 2,
+          "lower_ps": 2046,
+          "upper_ps": 88436,
+          "allows_zero": false,
+          "worst": {
+            "corner": "worst_spd",
+            "bit": 4822371,
+            "path": {
+              "source": 1,
+              "to": 11,
+              "routes": [
+                51,
+                8
+              ],
+              "known_data_ps": [
+                4351,
+                5383
+              ],
+              "minimum_required_ps": 2046,
+              "maximum_allowed_ps": 100174
+            },
+            "source": "rst",
+            "sink": "box.kind"
+          }
+        },
+        {
+          "seed": 5,
+          "image_sha256": "b14510e09d3b5401fd2b63312ba756d3fb3545101f68ea4fc5b9cfbdb52fbb9a",
+          "known": {
+            "best_spd": {
+              "internal_setup_ps": 88814,
+              "internal_hold_ps": 3423,
+              "outputs_setup_ps": 91048,
+              "outputs_hold_ps": 6151
+            },
+            "worst_spd": {
+              "internal_setup_ps": 80676,
+              "internal_hold_ps": 6118,
+              "outputs_setup_ps": 84330,
+              "outputs_hold_ps": 10627
+            }
+          },
+          "groups": 8,
+          "positive": 2,
+          "lower_ps": 2999,
+          "upper_ps": 88347,
+          "allows_zero": false,
+          "worst": {
+            "corner": "worst_spd",
+            "bit": 4822344,
+            "path": {
+              "source": 1,
+              "to": 11,
+              "routes": [
+                51,
+                8
+              ],
+              "known_data_ps": [
+                3398,
+                4177
+              ],
+              "minimum_required_ps": 2999,
+              "maximum_allowed_ps": 101380
+            },
+            "source": "rst",
+            "sink": "box.kind"
+          }
+        },
+        {
+          "seed": 6,
+          "image_sha256": "a60a81aaac733c70c4d09cb6aed80bd9d73dcafd780912b61be2e78c1e9ea033",
+          "known": {
+            "best_spd": {
+              "internal_setup_ps": 89351,
+              "internal_hold_ps": 2705,
+              "outputs_setup_ps": 91114,
+              "outputs_hold_ps": 6199
+            },
+            "worst_spd": {
+              "internal_setup_ps": 81313,
+              "internal_hold_ps": 4885,
+              "outputs_setup_ps": 84314,
+              "outputs_hold_ps": 10811
+            }
+          },
+          "groups": 8,
+          "positive": 5,
+          "lower_ps": 2530,
+          "upper_ps": 89845,
+          "allows_zero": false,
+          "worst": {
+            "corner": "worst_spd",
+            "bit": 4822360,
+            "path": {
+              "source": 1,
+              "to": 10,
+              "routes": [
+                49,
+                6
+              ],
+              "known_data_ps": [
+                4121,
+                5093
+              ],
+              "minimum_required_ps": 2530,
+              "maximum_allowed_ps": 100686
+            },
+            "source": "rst",
+            "sink": "box.full"
+          }
+        },
+        {
+          "seed": 8,
+          "image_sha256": "b5fbee6853bb8937d341092e64bd4a552eeb87eb20c3fd6e3abaca144d35c24e",
+          "known": {
+            "best_spd": {
+              "internal_setup_ps": 90645,
+              "internal_hold_ps": 3614,
+              "outputs_setup_ps": 91740,
+              "outputs_hold_ps": 6213
+            },
+            "worst_spd": {
+              "internal_setup_ps": 82907,
+              "internal_hold_ps": 6321,
+              "outputs_setup_ps": 85530,
+              "outputs_hold_ps": 10798
+            }
+          },
+          "groups": 10,
+          "positive": 2,
+          "lower_ps": 3561,
+          "upper_ps": 90471,
+          "allows_zero": false,
+          "worst": {
+            "corner": "worst_spd",
+            "bit": 4822360,
+            "path": {
+              "source": 1,
+              "to": 13,
+              "routes": [
+                55,
+                12
+              ],
+              "known_data_ps": [
+                4535,
+                5621
+              ],
+              "minimum_required_ps": 3561,
+              "maximum_allowed_ps": 101220
+            },
+            "source": "rst",
+            "sink": "ledger.earned[1]"
+          }
+        },
+        {
+          "seed": 9,
+          "image_sha256": "2adddb3fdede10cdb59d532db639c08b7af117c8ae87f7e068448d248aa70cda",
+          "known": {
+            "best_spd": {
+              "internal_setup_ps": 89539,
+              "internal_hold_ps": 4176,
+              "outputs_setup_ps": 91573,
+              "outputs_hold_ps": 6607
+            },
+            "worst_spd": {
+              "internal_setup_ps": 81747,
+              "internal_hold_ps": 7392,
+              "outputs_setup_ps": 85160,
+              "outputs_hold_ps": 11476
+            }
+          },
+          "groups": 8,
+          "positive": 2,
+          "lower_ps": 3117,
+          "upper_ps": 88631,
+          "allows_zero": false,
+          "worst": {
+            "corner": "worst_spd",
+            "bit": 4822360,
+            "path": {
+              "source": 1,
+              "to": 11,
+              "routes": [
+                51,
+                8
+              ],
+              "known_data_ps": [
+                4236,
+                5265
+              ],
+              "minimum_required_ps": 3117,
+              "maximum_allowed_ps": 100990
+            },
+            "source": "rst",
+            "sink": "box.kind"
+          }
+        },
+        {
+          "seed": 10,
+          "image_sha256": "52a6652b657d714161278768d58fbb87964edae556897fa6a93c32e4b8d4cf8d",
+          "known": {
+            "best_spd": {
+              "internal_setup_ps": 89010,
+              "internal_hold_ps": 3345,
+              "outputs_setup_ps": 91531,
+              "outputs_hold_ps": 6199
+            },
+            "worst_spd": {
+              "internal_setup_ps": 80684,
+              "internal_hold_ps": 6008,
+              "outputs_setup_ps": 85612,
+              "outputs_hold_ps": 10811
+            }
+          },
+          "groups": 8,
+          "positive": 2,
+          "lower_ps": 2795,
+          "upper_ps": 89348,
+          "allows_zero": false,
+          "worst": {
+            "corner": "worst_spd",
+            "bit": 4822364,
+            "path": {
+              "source": 1,
+              "to": 10,
+              "routes": [
+                49,
+                6
+              ],
+              "known_data_ps": [
+                3856,
+                4775
+              ],
+              "minimum_required_ps": 2795,
+              "maximum_allowed_ps": 101004
+            },
+            "source": "rst",
+            "sink": "box.full"
+          }
+        },
+        {
+          "seed": 11,
+          "image_sha256": "d1c56037392cd86090a7f05eaeba65ec019246bb87ced5d94217369c7f75ed26",
+          "known": {
+            "best_spd": {
+              "internal_setup_ps": 88065,
+              "internal_hold_ps": 4281,
+              "outputs_setup_ps": 90079,
+              "outputs_hold_ps": 6151
+            },
+            "worst_spd": {
+              "internal_setup_ps": 80090,
+              "internal_hold_ps": 7520,
+              "outputs_setup_ps": 83459,
+              "outputs_hold_ps": 10627
+            }
+          },
+          "groups": 8,
+          "positive": 2,
+          "lower_ps": 3339,
+          "upper_ps": 89662,
+          "allows_zero": false,
+          "worst": {
+            "corner": "worst_spd",
+            "bit": 4822364,
+            "path": {
+              "source": 1,
+              "to": 12,
+              "routes": [
+                53,
+                10
+              ],
+              "known_data_ps": [
+                5558,
+                6889
+              ],
+              "minimum_required_ps": 3339,
+              "maximum_allowed_ps": 100627
+            },
+            "source": "rst",
+            "sink": "ledger.earned[0]"
+          }
+        }
+      ]
+    },
+    "toll/hand": {
+      "samples": [
+        {
+          "seed": 1,
+          "image_sha256": "6713d5e5732ec2b82f918a8abbaf1126bc38b995454f69bf0180595a6cd63ac3",
+          "known": {
+            "best_spd": {
+              "internal_setup_ps": 91078,
+              "internal_hold_ps": 2907,
+              "outputs_setup_ps": 91820,
+              "outputs_hold_ps": 6270
+            },
+            "worst_spd": {
+              "internal_setup_ps": 83729,
+              "internal_hold_ps": 4935,
+              "outputs_setup_ps": 85592,
+              "outputs_hold_ps": 10977
+            }
+          },
+          "groups": 12,
+          "positive": 8,
+          "lower_ps": 3140,
+          "upper_ps": 90289,
+          "allows_zero": false,
+          "worst": {
+            "corner": "worst_spd",
+            "bit": 4822360,
+            "path": {
+              "known_data_ps": [
+                3525,
+                4327
+              ],
+              "maximum_allowed_ps": 101431,
+              "minimum_required_ps": 3140,
+              "routes": [
+                39,
+                6
+              ],
+              "source": 1,
+              "to": 10
+            },
+            "source": "rst",
+            "sink": "box.full"
+          }
+        },
+        {
+          "seed": 7,
+          "image_sha256": "1e750f1d3366e41173247ea0f8b191a48bbbb51f74805d628e20a04d7d78a169",
+          "known": {
+            "best_spd": {
+              "internal_setup_ps": 89601,
+              "internal_hold_ps": 3090,
+              "outputs_setup_ps": 89892,
+              "outputs_hold_ps": 6060
+            },
+            "worst_spd": {
+              "internal_setup_ps": 82017,
+              "internal_hold_ps": 5453,
+              "outputs_setup_ps": 82758,
+              "outputs_hold_ps": 10540
+            }
+          },
+          "groups": 8,
+          "positive": 3,
+          "lower_ps": 3606,
+          "upper_ps": 90414,
+          "allows_zero": false,
+          "worst": {
+            "corner": "worst_spd",
+            "bit": 4822364,
+            "path": {
+              "known_data_ps": [
+                3795,
+                4604
+              ],
+              "maximum_allowed_ps": 101660,
+              "minimum_required_ps": 3606,
+              "routes": [
+                39,
+                6
+              ],
+              "source": 1,
+              "to": 10
+            },
+            "source": "rst",
+            "sink": "box.full"
+          }
+        },
+        {
+          "seed": 41,
+          "image_sha256": "f644559738a727c2abf233b7ced6ca0965e1fbbb8baf415c8541fba2499bf033",
+          "known": {
+            "best_spd": {
+              "internal_setup_ps": 89947,
+              "internal_hold_ps": 3473,
+              "outputs_setup_ps": 91987,
+              "outputs_hold_ps": 6257
+            },
+            "worst_spd": {
+              "internal_setup_ps": 82282,
+              "internal_hold_ps": 5841,
+              "outputs_setup_ps": 85682,
+              "outputs_hold_ps": 10851
+            }
+          },
+          "groups": 12,
+          "positive": 6,
+          "lower_ps": 3418,
+          "upper_ps": 89504,
+          "allows_zero": false,
+          "worst": {
+            "corner": "worst_spd",
+            "bit": 4822360,
+            "path": {
+              "known_data_ps": [
+                3488,
+                4278
+              ],
+              "maximum_allowed_ps": 101684,
+              "minimum_required_ps": 3418,
+              "routes": [
+                39,
+                6
+              ],
+              "source": 1,
+              "to": 10
+            },
+            "source": "rst",
+            "sink": "box.full"
+          }
+        },
+        {
+          "seed": 2,
+          "image_sha256": "6003ea6c25db5abd107cba0388b3d8bb697170ed0f660c9774f9f3cfd72f23bc",
+          "known": {
+            "best_spd": {
+              "internal_setup_ps": 89815,
+              "internal_hold_ps": 3379,
+              "outputs_setup_ps": 91740,
+              "outputs_hold_ps": 6196
+            },
+            "worst_spd": {
+              "internal_setup_ps": 82426,
+              "internal_hold_ps": 6188,
+              "outputs_setup_ps": 85612,
+              "outputs_hold_ps": 10781
+            }
+          },
+          "groups": 8,
+          "positive": 2,
+          "lower_ps": 2915,
+          "upper_ps": 89296,
+          "allows_zero": false,
+          "worst": {
+            "corner": "worst_spd",
+            "bit": 4822364,
+            "path": {
+              "source": 1,
+              "to": 12,
+              "routes": [
+                43,
+                10
+              ],
+              "known_data_ps": [
+                4299,
+                5351
+              ],
+              "minimum_required_ps": 2915,
+              "maximum_allowed_ps": 100870
+            },
+            "source": "rst",
+            "sink": "ledger.earned[0]"
+          }
+        },
+        {
+          "seed": 3,
+          "image_sha256": "315d3d63d38b874cbddf4e83b18caa1cc51b46b087039e79f97da1286a1637e1",
+          "known": {
+            "best_spd": {
+              "internal_setup_ps": 89977,
+              "internal_hold_ps": 2464,
+              "outputs_setup_ps": 91819,
+              "outputs_hold_ps": 5880
+            },
+            "worst_spd": {
+              "internal_setup_ps": 82263,
+              "internal_hold_ps": 4577,
+              "outputs_setup_ps": 85412,
+              "outputs_hold_ps": 10236
+            }
+          },
+          "groups": 10,
+          "positive": 2,
+          "lower_ps": 3665,
+          "upper_ps": 89782,
+          "allows_zero": false,
+          "worst": {
+            "corner": "worst_spd",
+            "bit": 4822360,
+            "path": {
+              "source": 1,
+              "to": 12,
+              "routes": [
+                43,
+                10
+              ],
+              "known_data_ps": [
+                3068,
+                3755
+              ],
+              "minimum_required_ps": 3665,
+              "maximum_allowed_ps": 102101
+            },
+            "source": "rst",
+            "sink": "ledger.earned[0]"
+          }
+        },
+        {
+          "seed": 4,
+          "image_sha256": "94f4c0dcdd91f87133a7eda508fedce18ba0e6f180301b90dd13541ad80fe069",
+          "known": {
+            "best_spd": {
+              "internal_setup_ps": 90322,
+              "internal_hold_ps": 2842,
+              "outputs_setup_ps": 91409,
+              "outputs_hold_ps": 6257
+            },
+            "worst_spd": {
+              "internal_setup_ps": 83537,
+              "internal_hold_ps": 5090,
+              "outputs_setup_ps": 84900,
+              "outputs_hold_ps": 10851
+            }
+          },
+          "groups": 10,
+          "positive": 2,
+          "lower_ps": 1848,
+          "upper_ps": 90259,
+          "allows_zero": false,
+          "worst": {
+            "corner": "worst_spd",
+            "bit": 4822371,
+            "path": {
+              "source": 1,
+              "to": 11,
+              "routes": [
+                41,
+                8
+              ],
+              "known_data_ps": [
+                4858,
+                6069
+              ],
+              "minimum_required_ps": 1848,
+              "maximum_allowed_ps": 99763
+            },
+            "source": "rst",
+            "sink": "box.kind"
+          }
+        },
+        {
+          "seed": 5,
+          "image_sha256": "55af8273b3b893212d96cf71a886658f3fda62775ab941d5f32dbfefe1abf8bd",
+          "known": {
+            "best_spd": {
+              "internal_setup_ps": 89091,
+              "internal_hold_ps": 3404,
+              "outputs_setup_ps": 90664,
+              "outputs_hold_ps": 6528
+            },
+            "worst_spd": {
+              "internal_setup_ps": 81097,
+              "internal_hold_ps": 5949,
+              "outputs_setup_ps": 84051,
+              "outputs_hold_ps": 11289
+            }
+          },
+          "groups": 10,
+          "positive": 2,
+          "lower_ps": 3484,
+          "upper_ps": 89977,
+          "allows_zero": false,
+          "worst": {
+            "corner": "worst_spd",
+            "bit": 4822361,
+            "path": {
+              "source": 1,
+              "to": 10,
+              "routes": [
+                39,
+                6
+              ],
+              "known_data_ps": [
+                3917,
+                4770
+              ],
+              "minimum_required_ps": 3484,
+              "maximum_allowed_ps": 101494
+            },
+            "source": "rst",
+            "sink": "box.full"
+          }
+        },
+        {
+          "seed": 6,
+          "image_sha256": "08a8e2ab410109d7f252b7494b48b4ddfb19ed5022199af5cfeb2134ba0b2a20",
+          "known": {
+            "best_spd": {
+              "internal_setup_ps": 91422,
+              "internal_hold_ps": 3285,
+              "outputs_setup_ps": 91858,
+              "outputs_hold_ps": 5880
+            },
+            "worst_spd": {
+              "internal_setup_ps": 84392,
+              "internal_hold_ps": 5771,
+              "outputs_setup_ps": 85598,
+              "outputs_hold_ps": 10236
+            }
+          },
+          "groups": 10,
+          "positive": 4,
+          "lower_ps": 3140,
+          "upper_ps": 90654,
+          "allows_zero": false,
+          "worst": {
+            "corner": "worst_spd",
+            "bit": 4822360,
+            "path": {
+              "source": 1,
+              "to": 10,
+              "routes": [
+                39,
+                6
+              ],
+              "known_data_ps": [
+                3525,
+                4327
+              ],
+              "minimum_required_ps": 3140,
+              "maximum_allowed_ps": 101431
+            },
+            "source": "rst",
+            "sink": "box.full"
+          }
+        },
+        {
+          "seed": 8,
+          "image_sha256": "f12ee1ffe7d4b646a1840b82b405ec56cf534cfacd897147a247e87db7348435",
+          "known": {
+            "best_spd": {
+              "internal_setup_ps": 90298,
+              "internal_hold_ps": 2667,
+              "outputs_setup_ps": 91555,
+              "outputs_hold_ps": 5746
+            },
+            "worst_spd": {
+              "internal_setup_ps": 83220,
+              "internal_hold_ps": 4822,
+              "outputs_setup_ps": 85236,
+              "outputs_hold_ps": 9959
+            }
+          },
+          "groups": 8,
+          "positive": 4,
+          "lower_ps": 2880,
+          "upper_ps": 89255,
+          "allows_zero": false,
+          "worst": {
+            "corner": "worst_spd",
+            "bit": 4822344,
+            "path": {
+              "source": 1,
+              "to": 11,
+              "routes": [
+                41,
+                8
+              ],
+              "known_data_ps": [
+                3372,
+                4123
+              ],
+              "minimum_required_ps": 2880,
+              "maximum_allowed_ps": 101368
+            },
+            "source": "rst",
+            "sink": "box.kind"
+          }
+        },
+        {
+          "seed": 9,
+          "image_sha256": "4e4f56379f41bc9649ef6c4f92b5997f90256f811da7e7810434401d8b122633",
+          "known": {
+            "best_spd": {
+              "internal_setup_ps": 90615,
+              "internal_hold_ps": 3092,
+              "outputs_setup_ps": 91625,
+              "outputs_hold_ps": 5880
+            },
+            "worst_spd": {
+              "internal_setup_ps": 82636,
+              "internal_hold_ps": 5465,
+              "outputs_setup_ps": 85236,
+              "outputs_hold_ps": 10236
+            }
+          },
+          "groups": 10,
+          "positive": 2,
+          "lower_ps": 3186,
+          "upper_ps": 90304,
+          "allows_zero": false,
+          "worst": {
+            "corner": "worst_spd",
+            "bit": 4822344,
+            "path": {
+              "source": 1,
+              "to": 12,
+              "routes": [
+                43,
+                10
+              ],
+              "known_data_ps": [
+                3279,
+                3962
+              ],
+              "minimum_required_ps": 3186,
+              "maximum_allowed_ps": 101705
+            },
+            "source": "rst",
+            "sink": "ledger.earned[0]"
+          }
+        },
+        {
+          "seed": 10,
+          "image_sha256": "00143675c081ac98244322196d9e31aabca988360377570933d3516aa645e809",
+          "known": {
+            "best_spd": {
+              "internal_setup_ps": 89242,
+              "internal_hold_ps": 3349,
+              "outputs_setup_ps": 90802,
+              "outputs_hold_ps": 6079
+            },
+            "worst_spd": {
+              "internal_setup_ps": 82180,
+              "internal_hold_ps": 6021,
+              "outputs_setup_ps": 84257,
+              "outputs_hold_ps": 10604
+            }
+          },
+          "groups": 10,
+          "positive": 2,
+          "lower_ps": 3357,
+          "upper_ps": 89376,
+          "allows_zero": false,
+          "worst": {
+            "corner": "worst_spd",
+            "bit": 4822360,
+            "path": {
+              "source": 1,
+              "to": 11,
+              "routes": [
+                41,
+                8
+              ],
+              "known_data_ps": [
+                3349,
+                4147
+              ],
+              "minimum_required_ps": 3357,
+              "maximum_allowed_ps": 101685
+            },
+            "source": "rst",
+            "sink": "box.kind"
+          }
+        }
+      ]
+    },
+    "alarm/default": {
+      "samples": [
+        {
+          "seed": 1,
+          "image_sha256": "2965002bb3c7b123bc340cf913bc59bfbe122254acfb5b436f48641d1ae93ce4",
+          "known": {
+            "best_spd": {
+              "internal_setup_ps": 90184,
+              "internal_hold_ps": 3736,
+              "outputs_setup_ps": 90843,
+              "outputs_hold_ps": 6019
+            },
+            "worst_spd": {
+              "internal_setup_ps": 82105,
+              "internal_hold_ps": 6706,
+              "outputs_setup_ps": 83657,
+              "outputs_hold_ps": 10454
+            }
+          },
+          "groups": 8,
+          "positive": 2,
+          "lower_ps": 2419,
+          "upper_ps": 85658,
+          "allows_zero": false,
+          "worst": {
+            "corner": "worst_spd",
+            "bit": 4822348,
+            "path": {
+              "known_data_ps": [
+                4595,
+                5710
+              ],
+              "maximum_allowed_ps": 100358,
+              "minimum_required_ps": 2419,
+              "routes": [
+                43,
+                6
+              ],
+              "source": 1,
+              "to": 10
+            },
+            "source": "rst",
+            "sink": "sensor.previous"
+          }
+        },
+        {
+          "seed": 7,
+          "image_sha256": "b4d9e7b05a9b2e984598376569d8d4219d5eec52274bec0fc97c68b782d663ad",
+          "known": {
+            "best_spd": {
+              "internal_setup_ps": 89410,
+              "internal_hold_ps": 3356,
+              "outputs_setup_ps": 91971,
+              "outputs_hold_ps": 6233
+            },
+            "worst_spd": {
+              "internal_setup_ps": 82277,
+              "internal_hold_ps": 6102,
+              "outputs_setup_ps": 86033,
+              "outputs_hold_ps": 10768
+            }
+          },
+          "groups": 8,
+          "positive": 2,
+          "lower_ps": 2808,
+          "upper_ps": 87052,
+          "allows_zero": false,
+          "worst": {
+            "corner": "worst_spd",
+            "bit": 4822364,
+            "path": {
+              "known_data_ps": [
+                3953,
+                4944
+              ],
+              "maximum_allowed_ps": 100920,
+              "minimum_required_ps": 2808,
+              "routes": [
+                45,
+                8
+              ],
+              "source": 1,
+              "to": 11
+            },
+            "source": "rst",
+            "sink": "sensor.raised"
+          }
+        },
+        {
+          "seed": 41,
+          "image_sha256": "3e8de008857e6f4f17a22e5e2a1014027955f8f8c83913748ffd7c761091b093",
+          "known": {
+            "best_spd": {
+              "internal_setup_ps": 88634,
+              "internal_hold_ps": 4233,
+              "outputs_setup_ps": 92286,
+              "outputs_hold_ps": 6156
+            },
+            "worst_spd": {
+              "internal_setup_ps": 81075,
+              "internal_hold_ps": 7503,
+              "outputs_setup_ps": 86492,
+              "outputs_hold_ps": 10699
+            }
+          },
+          "groups": 10,
+          "positive": 2,
+          "lower_ps": 3166,
+          "upper_ps": 86176,
+          "allows_zero": false,
+          "worst": {
+            "corner": "worst_spd",
+            "bit": 4822364,
+            "path": {
+              "known_data_ps": [
+                3650,
+                4490
+              ],
+              "maximum_allowed_ps": 101427,
+              "minimum_required_ps": 3166,
+              "routes": [
+                43,
+                6
+              ],
+              "source": 1,
+              "to": 10
+            },
+            "source": "rst",
+            "sink": "sensor.previous"
+          }
+        },
+        {
+          "seed": 2,
+          "image_sha256": "76dd9c4d25437f9846fd8ff1cfb4ef3843cf010083f74c31e759cd49f04310fb",
+          "known": {
+            "best_spd": {
+              "internal_setup_ps": 86660,
+              "internal_hold_ps": 3726,
+              "outputs_setup_ps": 91152,
+              "outputs_hold_ps": 5968
+            },
+            "worst_spd": {
+              "internal_setup_ps": 78027,
+              "internal_hold_ps": 6641,
+              "outputs_setup_ps": 85023,
+              "outputs_hold_ps": 10317
+            }
+          },
+          "groups": 8,
+          "positive": 2,
+          "lower_ps": 2515,
+          "upper_ps": 84749,
+          "allows_zero": false,
+          "worst": {
+            "corner": "worst_spd",
+            "bit": 4822364,
+            "path": {
+              "source": 1,
+              "to": 11,
+              "routes": [
+                45,
+                8
+              ],
+              "known_data_ps": [
+                3924,
+                4819
+              ],
+              "minimum_required_ps": 2515,
+              "maximum_allowed_ps": 100715
+            },
+            "source": "rst",
+            "sink": "sensor.raised"
+          }
+        },
+        {
+          "seed": 3,
+          "image_sha256": "1e78b1ddce6d706d1bccf15a4156c9308eed8dd0ac216a16bb9142fabcd69b63",
+          "known": {
+            "best_spd": {
+              "internal_setup_ps": 88876,
+              "internal_hold_ps": 3880,
+              "outputs_setup_ps": 91885,
+              "outputs_hold_ps": 5810
+            },
+            "worst_spd": {
+              "internal_setup_ps": 80352,
+              "internal_hold_ps": 6926,
+              "outputs_setup_ps": 85371,
+              "outputs_hold_ps": 10110
+            }
+          },
+          "groups": 8,
+          "positive": 2,
+          "lower_ps": 1569,
+          "upper_ps": 85356,
+          "allows_zero": false,
+          "worst": {
+            "corner": "worst_spd",
+            "bit": 4822364,
+            "path": {
+              "source": 1,
+              "to": 12,
+              "routes": [
+                47,
+                10
+              ],
+              "known_data_ps": [
+                4588,
+                5721
+              ],
+              "minimum_required_ps": 1569,
+              "maximum_allowed_ps": 99636
+            },
+            "source": "rst",
+            "sink": "recorder.samples[0]"
+          }
+        },
+        {
+          "seed": 4,
+          "image_sha256": "3cff966671077d1fa2be7b173848c56904fbac630ef29f2216d8ad66286c2510",
+          "known": {
+            "best_spd": {
+              "internal_setup_ps": 87848,
+              "internal_hold_ps": 2831,
+              "outputs_setup_ps": 91024,
+              "outputs_hold_ps": 6405
+            },
+            "worst_spd": {
+              "internal_setup_ps": 78850,
+              "internal_hold_ps": 5076,
+              "outputs_setup_ps": 84224,
+              "outputs_hold_ps": 11099
+            }
+          },
+          "groups": 12,
+          "positive": 6,
+          "lower_ps": 3430,
+          "upper_ps": 83695,
+          "allows_zero": false,
+          "worst": {
+            "corner": "worst_spd",
+            "bit": 4822360,
+            "path": {
+              "source": 1,
+              "to": 10,
+              "routes": [
+                43,
+                6
+              ],
+              "known_data_ps": [
+                3386,
+                4163
+              ],
+              "minimum_required_ps": 3430,
+              "maximum_allowed_ps": 101754
+            },
+            "source": "rst",
+            "sink": "sensor.previous"
+          }
+        },
+        {
+          "seed": 5,
+          "image_sha256": "398a42eb41c7c05799a9ebe03ef1333b4e2b31b40647ae2f2012618a5f149cfe",
+          "known": {
+            "best_spd": {
+              "internal_setup_ps": 90173,
+              "internal_hold_ps": 3484,
+              "outputs_setup_ps": 91206,
+              "outputs_hold_ps": 5810
+            },
+            "worst_spd": {
+              "internal_setup_ps": 82914,
+              "internal_hold_ps": 5943,
+              "outputs_setup_ps": 84534,
+              "outputs_hold_ps": 10110
+            }
+          },
+          "groups": 8,
+          "positive": 2,
+          "lower_ps": 2859,
+          "upper_ps": 87143,
+          "allows_zero": false,
+          "worst": {
+            "corner": "worst_spd",
+            "bit": 4822360,
+            "path": {
+              "source": 1,
+              "to": 13,
+              "routes": [
+                49,
+                12
+              ],
+              "known_data_ps": [
+                4181,
+                5222
+              ],
+              "minimum_required_ps": 2859,
+              "maximum_allowed_ps": 100861
+            },
+            "source": "rst",
+            "sink": "recorder.samples[1]"
+          }
+        },
+        {
+          "seed": 6,
+          "image_sha256": "1c910fd15f49db4b3f9b5470d369dedc44ff3bba03ca8f2f77cdecd031e377bb",
+          "known": {
+            "best_spd": {
+              "internal_setup_ps": 87423,
+              "internal_hold_ps": 3869,
+              "outputs_setup_ps": 92066,
+              "outputs_hold_ps": 5804
+            },
+            "worst_spd": {
+              "internal_setup_ps": 78795,
+              "internal_hold_ps": 6555,
+              "outputs_setup_ps": 86087,
+              "outputs_hold_ps": 10052
+            }
+          },
+          "groups": 8,
+          "positive": 2,
+          "lower_ps": 2163,
+          "upper_ps": 84600,
+          "allows_zero": false,
+          "worst": {
+            "corner": "worst_spd",
+            "bit": 4822360,
+            "path": {
+              "source": 1,
+              "to": 12,
+              "routes": [
+                47,
+                10
+              ],
+              "known_data_ps": [
+                3994,
+                4969
+              ],
+              "minimum_required_ps": 2163,
+              "maximum_allowed_ps": 100388
+            },
+            "source": "rst",
+            "sink": "recorder.samples[0]"
+          }
+        },
+        {
+          "seed": 8,
+          "image_sha256": "f5f024c9ba10ec2b75fff2d306557c07da200be1db18b9246e50dcabf72d689f",
+          "known": {
+            "best_spd": {
+              "internal_setup_ps": 87883,
+              "internal_hold_ps": 3902,
+              "outputs_setup_ps": 90765,
+              "outputs_hold_ps": 5978
+            },
+            "worst_spd": {
+              "internal_setup_ps": 78128,
+              "internal_hold_ps": 6807,
+              "outputs_setup_ps": 83538,
+              "outputs_hold_ps": 10397
+            }
+          },
+          "groups": 10,
+          "positive": 4,
+          "lower_ps": 2412,
+          "upper_ps": 86319,
+          "allows_zero": false,
+          "worst": {
+            "corner": "worst_spd",
+            "bit": 4822348,
+            "path": {
+              "source": 1,
+              "to": 12,
+              "routes": [
+                47,
+                10
+              ],
+              "known_data_ps": [
+                3745,
+                4597
+              ],
+              "minimum_required_ps": 2412,
+              "maximum_allowed_ps": 100760
+            },
+            "source": "rst",
+            "sink": "recorder.samples[0]"
+          }
+        },
+        {
+          "seed": 9,
+          "image_sha256": "3a507e7d14642a955ef70284b8c056669f31367ff95a0a5bd4048115c77b892c",
+          "known": {
+            "best_spd": {
+              "internal_setup_ps": 90180,
+              "internal_hold_ps": 3549,
+              "outputs_setup_ps": 92268,
+              "outputs_hold_ps": 6156
+            },
+            "worst_spd": {
+              "internal_setup_ps": 82072,
+              "internal_hold_ps": 6294,
+              "outputs_setup_ps": 86242,
+              "outputs_hold_ps": 10699
+            }
+          },
+          "groups": 8,
+          "positive": 2,
+          "lower_ps": 2725,
+          "upper_ps": 86388,
+          "allows_zero": false,
+          "worst": {
+            "corner": "worst_spd",
+            "bit": 4822348,
+            "path": {
+              "source": 1,
+              "to": 10,
+              "routes": [
+                43,
+                6
+              ],
+              "known_data_ps": [
+                4595,
+                5710
+              ],
+              "minimum_required_ps": 2725,
+              "maximum_allowed_ps": 100563
+            },
+            "source": "rst",
+            "sink": "sensor.previous"
+          }
+        },
+        {
+          "seed": 10,
+          "image_sha256": "afec0a0195d4ca557a40f87a827558c44f231e300604a3f6e1a7e61786de560b",
+          "known": {
+            "best_spd": {
+              "internal_setup_ps": 88877,
+              "internal_hold_ps": 3979,
+              "outputs_setup_ps": 92062,
+              "outputs_hold_ps": 5968
+            },
+            "worst_spd": {
+              "internal_setup_ps": 80204,
+              "internal_hold_ps": 7167,
+              "outputs_setup_ps": 86055,
+              "outputs_hold_ps": 10317
+            }
+          },
+          "groups": 8,
+          "positive": 2,
+          "lower_ps": 2055,
+          "upper_ps": 85549,
+          "allows_zero": false,
+          "worst": {
+            "corner": "worst_spd",
+            "bit": 4822364,
+            "path": {
+              "source": 1,
+              "to": 12,
+              "routes": [
+                47,
+                10
+              ],
+              "known_data_ps": [
+                4836,
+                5982
+              ],
+              "minimum_required_ps": 2055,
+              "maximum_allowed_ps": 99997
+            },
+            "source": "rst",
+            "sink": "recorder.samples[0]"
+          }
+        },
+        {
+          "seed": 11,
+          "image_sha256": "fe91bb640bfc55815a3068a0e7af3edfe0f2481e319b576637330a21ae44cfbf",
+          "known": {
+            "best_spd": {
+              "internal_setup_ps": 90366,
+              "internal_hold_ps": 4135,
+              "outputs_setup_ps": 91959,
+              "outputs_hold_ps": 5804
+            },
+            "worst_spd": {
+              "internal_setup_ps": 82848,
+              "internal_hold_ps": 7083,
+              "outputs_setup_ps": 86007,
+              "outputs_hold_ps": 10052
+            }
+          },
+          "groups": 8,
+          "positive": 2,
+          "lower_ps": 1529,
+          "upper_ps": 87652,
+          "allows_zero": false,
+          "worst": {
+            "corner": "worst_spd",
+            "bit": 4822364,
+            "path": {
+              "source": 1,
+              "to": 12,
+              "routes": [
+                47,
+                10
+              ],
+              "known_data_ps": [
+                5177,
+                6498
+              ],
+              "minimum_required_ps": 1529,
+              "maximum_allowed_ps": 99334
+            },
+            "source": "rst",
+            "sink": "recorder.samples[0]"
+          }
+        }
+      ]
+    },
+    "alarm/hand": {
+      "samples": [
+        {
+          "seed": 1,
+          "image_sha256": "5c0083b62ddd64ec3b5496bd935802aec19b2f4f7663e45c937b4303af5ef418",
+          "known": {
+            "best_spd": {
+              "internal_setup_ps": 89969,
+              "internal_hold_ps": 3773,
+              "outputs_setup_ps": 91153,
+              "outputs_hold_ps": 5968
+            },
+            "worst_spd": {
+              "internal_setup_ps": 81906,
+              "internal_hold_ps": 6687,
+              "outputs_setup_ps": 84243,
+              "outputs_hold_ps": 10317
+            }
+          },
+          "groups": 8,
+          "positive": 2,
+          "lower_ps": 3351,
+          "upper_ps": 87993,
+          "allows_zero": false,
+          "worst": {
+            "corner": "worst_spd",
+            "bit": 4822348,
+            "path": {
+              "known_data_ps": [
+                3540,
+                4320
+              ],
+              "maximum_allowed_ps": 101659,
+              "minimum_required_ps": 3351,
+              "routes": [
+                45,
+                10
+              ],
+              "source": 1,
+              "to": 12
+            },
+            "source": "rst",
+            "sink": "recorder.samples[0]"
+          }
+        },
+        {
+          "seed": 7,
+          "image_sha256": "c64930cf506a69d235d9e7a9c970b6d5b1b6f13aa00cab62a7ac7b36a8970c8b",
+          "known": {
+            "best_spd": {
+              "internal_setup_ps": 89129,
+              "internal_hold_ps": 4144,
+              "outputs_setup_ps": 89950,
+              "outputs_hold_ps": 6275
+            },
+            "worst_spd": {
+              "internal_setup_ps": 80684,
+              "internal_hold_ps": 7132,
+              "outputs_setup_ps": 83170,
+              "outputs_hold_ps": 10846
+            }
+          },
+          "groups": 10,
+          "positive": 4,
+          "lower_ps": 3057,
+          "upper_ps": 88980,
+          "allows_zero": false,
+          "worst": {
+            "corner": "worst_spd",
+            "bit": 4822360,
+            "path": {
+              "known_data_ps": [
+                3796,
+                4667
+              ],
+              "maximum_allowed_ps": 101180,
+              "minimum_required_ps": 3057,
+              "routes": [
+                41,
+                6
+              ],
+              "source": 1,
+              "to": 10
+            },
+            "source": "rst",
+            "sink": "sensor.previous"
+          }
+        },
+        {
+          "seed": 41,
+          "image_sha256": "50d21e10dcd3ebfb171e6b540c740f0ea0b078b5734b9b10da169acd57c1413a",
+          "known": {
+            "best_spd": {
+              "internal_setup_ps": 88148,
+              "internal_hold_ps": 3888,
+              "outputs_setup_ps": 91850,
+              "outputs_hold_ps": 6196
+            },
+            "worst_spd": {
+              "internal_setup_ps": 78981,
+              "internal_hold_ps": 6780,
+              "outputs_setup_ps": 85563,
+              "outputs_hold_ps": 10781
+            }
+          },
+          "groups": 10,
+          "positive": 2,
+          "lower_ps": 3003,
+          "upper_ps": 86613,
+          "allows_zero": false,
+          "worst": {
+            "corner": "worst_spd",
+            "bit": 4822364,
+            "path": {
+              "known_data_ps": [
+                4288,
+                5287
+              ],
+              "maximum_allowed_ps": 100963,
+              "minimum_required_ps": 3003,
+              "routes": [
+                41,
+                6
+              ],
+              "source": 1,
+              "to": 10
+            },
+            "source": "rst",
+            "sink": "sensor.previous"
+          }
+        },
+        {
+          "seed": 3,
+          "image_sha256": "797a456f4cb164e28d8c7c91b34f2d7a9784b6c06f39960fa8552c2befad24fd",
+          "known": {
+            "best_spd": {
+              "internal_setup_ps": 88652,
+              "internal_hold_ps": 3493,
+              "outputs_setup_ps": 91056,
+              "outputs_hold_ps": 6003
+            },
+            "worst_spd": {
+              "internal_setup_ps": 80309,
+              "internal_hold_ps": 6242,
+              "outputs_setup_ps": 84161,
+              "outputs_hold_ps": 10397
+            }
+          },
+          "groups": 12,
+          "positive": 4,
+          "lower_ps": 3414,
+          "upper_ps": 89079,
+          "allows_zero": false,
+          "worst": {
+            "corner": "worst_spd",
+            "bit": 4822344,
+            "path": {
+              "source": 1,
+              "to": 12,
+              "routes": [
+                45,
+                10
+              ],
+              "known_data_ps": [
+                3292,
+                4021
+              ],
+              "minimum_required_ps": 3414,
+              "maximum_allowed_ps": 101811
+            },
+            "source": "rst",
+            "sink": "recorder.samples[0]"
+          }
+        },
+        {
+          "seed": 4,
+          "image_sha256": "a47ab92782529bf531f86073c38dd08f1d0ee50f7c394374246e79c6c281bdda",
+          "known": {
+            "best_spd": {
+              "internal_setup_ps": 90298,
+              "internal_hold_ps": 3834,
+              "outputs_setup_ps": 92178,
+              "outputs_hold_ps": 5785
+            },
+            "worst_spd": {
+              "internal_setup_ps": 82163,
+              "internal_hold_ps": 6622,
+              "outputs_setup_ps": 85959,
+              "outputs_hold_ps": 10071
+            }
+          },
+          "groups": 8,
+          "positive": 2,
+          "lower_ps": 2658,
+          "upper_ps": 88581,
+          "allows_zero": false,
+          "worst": {
+            "corner": "worst_spd",
+            "bit": 4822360,
+            "path": {
+              "source": 1,
+              "to": 10,
+              "routes": [
+                41,
+                6
+              ],
+              "known_data_ps": [
+                4158,
+                5189
+              ],
+              "minimum_required_ps": 2658,
+              "maximum_allowed_ps": 100728
+            },
+            "source": "rst",
+            "sink": "sensor.previous"
+          }
+        },
+        {
+          "seed": 5,
+          "image_sha256": "ebe34b76afe65ee147338a7bc330ef6612e6b60f34177f9b90055d3b405407c4",
+          "known": {
+            "best_spd": {
+              "internal_setup_ps": 89070,
+              "internal_hold_ps": 3919,
+              "outputs_setup_ps": 91485,
+              "outputs_hold_ps": 6027
+            },
+            "worst_spd": {
+              "internal_setup_ps": 80713,
+              "internal_hold_ps": 6880,
+              "outputs_setup_ps": 84820,
+              "outputs_hold_ps": 10470
+            }
+          },
+          "groups": 8,
+          "positive": 2,
+          "lower_ps": 2804,
+          "upper_ps": 87018,
+          "allows_zero": false,
+          "worst": {
+            "corner": "worst_spd",
+            "bit": 4822364,
+            "path": {
+              "source": 1,
+              "to": 12,
+              "routes": [
+                45,
+                10
+              ],
+              "known_data_ps": [
+                4228,
+                5236
+              ],
+              "minimum_required_ps": 2804,
+              "maximum_allowed_ps": 100783
+            },
+            "source": "rst",
+            "sink": "recorder.samples[0]"
+          }
+        },
+        {
+          "seed": 6,
+          "image_sha256": "c6d14f8031202fe7ab7c3022be5b9af0b1ff4695b295ce7dc2b7054e41715200",
+          "known": {
+            "best_spd": {
+              "internal_setup_ps": 90180,
+              "internal_hold_ps": 4196,
+              "outputs_setup_ps": 91959,
+              "outputs_hold_ps": 5837
+            },
+            "worst_spd": {
+              "internal_setup_ps": 82005,
+              "internal_hold_ps": 7155,
+              "outputs_setup_ps": 86152,
+              "outputs_hold_ps": 10108
+            }
+          },
+          "groups": 8,
+          "positive": 2,
+          "lower_ps": 2864,
+          "upper_ps": 86699,
+          "allows_zero": false,
+          "worst": {
+            "corner": "worst_spd",
+            "bit": 4822364,
+            "path": {
+              "source": 1,
+              "to": 12,
+              "routes": [
+                45,
+                10
+              ],
+              "known_data_ps": [
+                3842,
+                4708
+              ],
+              "minimum_required_ps": 2864,
+              "maximum_allowed_ps": 101124
+            },
+            "source": "rst",
+            "sink": "recorder.samples[0]"
+          }
+        },
+        {
+          "seed": 8,
+          "image_sha256": "c307d8e12295ac9f271e0929dd5dd70882999b1209dd83fc8847acf6867f5540",
+          "known": {
+            "best_spd": {
+              "internal_setup_ps": 86707,
+              "internal_hold_ps": 3899,
+              "outputs_setup_ps": 90224,
+              "outputs_hold_ps": 5785
+            },
+            "worst_spd": {
+              "internal_setup_ps": 77613,
+              "internal_hold_ps": 6737,
+              "outputs_setup_ps": 83476,
+              "outputs_hold_ps": 10071
+            }
+          },
+          "groups": 8,
+          "positive": 2,
+          "lower_ps": 2754,
+          "upper_ps": 85603,
+          "allows_zero": false,
+          "worst": {
+            "corner": "worst_spd",
+            "bit": 4822360,
+            "path": {
+              "source": 1,
+              "to": 12,
+              "routes": [
+                45,
+                10
+              ],
+              "known_data_ps": [
+                3403,
+                4136
+              ],
+              "minimum_required_ps": 2754,
+              "maximum_allowed_ps": 101221
+            },
+            "source": "rst",
+            "sink": "recorder.samples[0]"
+          }
+        },
+        {
+          "seed": 10,
+          "image_sha256": "08f48fef1926e357635fbc72a554e5a01ed475797815939c07c1077fbf35c35e",
+          "known": {
+            "best_spd": {
+              "internal_setup_ps": 90513,
+              "internal_hold_ps": 3913,
+              "outputs_setup_ps": 92289,
+              "outputs_hold_ps": 5837
+            },
+            "worst_spd": {
+              "internal_setup_ps": 82938,
+              "internal_hold_ps": 6813,
+              "outputs_setup_ps": 86495,
+              "outputs_hold_ps": 10108
+            }
+          },
+          "groups": 10,
+          "positive": 4,
+          "lower_ps": 2273,
+          "upper_ps": 87985,
+          "allows_zero": false,
+          "worst": {
+            "corner": "worst_spd",
+            "bit": 4822364,
+            "path": {
+              "source": 1,
+              "to": 12,
+              "routes": [
+                45,
+                10
+              ],
+              "known_data_ps": [
+                4633,
+                5741
+              ],
+              "minimum_required_ps": 2273,
+              "maximum_allowed_ps": 100189
+            },
+            "source": "rst",
+            "sink": "recorder.samples[0]"
+          }
+        },
+        {
+          "seed": 11,
+          "image_sha256": "5e982eb54c290e96d2ce96bd9c48d087b96bf067fba131fcfb894703be45ccd1",
+          "known": {
+            "best_spd": {
+              "internal_setup_ps": 90008,
+              "internal_hold_ps": 3514,
+              "outputs_setup_ps": 92520,
+              "outputs_hold_ps": 5837
+            },
+            "worst_spd": {
+              "internal_setup_ps": 82179,
+              "internal_hold_ps": 6155,
+              "outputs_setup_ps": 86660,
+              "outputs_hold_ps": 10108
+            }
+          },
+          "groups": 10,
+          "positive": 4,
+          "lower_ps": 2905,
+          "upper_ps": 87839,
+          "allows_zero": false,
+          "worst": {
+            "corner": "worst_spd",
+            "bit": 4822364,
+            "path": {
+              "source": 1,
+              "to": 10,
+              "routes": [
+                41,
+                6
+              ],
+              "known_data_ps": [
+                3948,
+                4872
+              ],
+              "minimum_required_ps": 2905,
+              "maximum_allowed_ps": 100975
+            },
+            "source": "rst",
+            "sink": "sensor.previous"
+          }
+        }
+      ]
+    }
+  }
+}

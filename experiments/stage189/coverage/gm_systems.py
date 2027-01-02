@@ -78,10 +78,16 @@ def aperture(capture, known, setup, hold):
     return lower, upper
 
 
-def io_paths(case, design, library, routes, clocks, taps, table, edges):
+def io_paths(case, design, library, routes, clocks, taps, table, edges, feedback=None):
     by_pin = {(r["to"], r["to_pin"]): i for i, r in enumerate(routes)}
     inputs = {tap["route"]: tap for tap in taps}
-    require(set(inputs) == {i for i, r in enumerate(routes) if r["missing"]}, "unlisted delay gap")
+    branches = set(feedback["branches"]) if feedback else set()
+    for i in branches:
+        route = routes[i]
+        require(design[route["from"]]["kind"] == "dff" and route["ps"] is None
+                and route["missing"] == [[feedback["hop"], "IOES"]], ("feedback route", i))
+    require(inputs.keys() | branches == {i for i, r in enumerate(routes) if r["missing"]},
+            "unlisted delay gap")
     partial = {i: input_subtotal(routes[i], tap, table, edges) for i, tap in inputs.items()}
 
     def walk(index, pin, tail, downstream):
@@ -104,6 +110,7 @@ def io_paths(case, design, library, routes, clocks, taps, table, edges):
                     yield from walk(src, port, corners.series(arc, onward), path)
 
     groups, witnesses, outputs = set(), defaultdict(list), []
+    missing = []
     for sink, cell in enumerate(design):
         model = library[sink]
         output = cell["kind"] == "output"
@@ -118,6 +125,8 @@ def io_paths(case, design, library, routes, clocks, taps, table, edges):
         launched = []
         for src, data, path in walk(sink, pin, tail, ()):
             if src in clocks:
+                if data is None:
+                    missing.append((src, sink, path))
                 if output:
                     late, early = corners.margins(PERIOD, clocks[src], capture, data, setup, hold)
                     launched.append(dict(source=src, routes=path, setup_ps=late, hold_ps=early))
@@ -132,8 +141,12 @@ def io_paths(case, design, library, routes, clocks, taps, table, edges):
         if output:
             require(launched, ("no register to pad path", sink))
             outputs.append(dict(to=sink, to_pin=pin, paths=launched,
-                                setup_ps=min(p["setup_ps"] for p in launched),
-                                hold_ps=min(p["hold_ps"] for p in launched)))
+                                setup_ps=min((p["setup_ps"] for p in launched if p["setup_ps"] is not None),
+                                             default=None),
+                                hold_ps=min((p["hold_ps"] for p in launched if p["hold_ps"] is not None),
+                                            default=None)))
+    expected = [(p["from"], p["to"], tuple(p["routes"])) for p in feedback["paths"]] if feedback else []
+    require(sorted(missing) == sorted(expected), ("unexpected register gaps", missing, expected))
     require(len(outputs) == 5 and sum(kind == "feedthrough" for _, _, kind in groups) == 1
             and len(groups) == (12 if case == "toll" else 16), ("unexpected endpoint inventory", groups))
     require({p["routes"][0] for paths in witnesses.values() for p in paths} == inputs.keys(),
@@ -147,7 +160,7 @@ def io_paths(case, design, library, routes, clocks, taps, table, edges):
                                               for i, (early, late) in clocks.items()})
 
 
-def measure(record, report, layout, design, sites, path, edges, ioes, tables):
+def measure(record, report, layout, design, sites, path, edges, ioes, tables, *, feedback=None):
     routes = links.trace(layout, sites, design, edges)
     controls = gm_raw.image_controls(path / "image.bit", record["case"], report["pins"],
                                      design, sites, routes, ioes)
@@ -161,11 +174,14 @@ def measure(record, report, layout, design, sites, path, edges, ioes, tables):
             timed.append(dict(route, ps=window, missing=gaps))
         evidence = corners.evaluate(design, library, timed, PERIOD)
         clocks = evidence["clock_insertions_ps"]
+        gaps = {p["to"] for p in feedback["paths"] if p["class"] == "same_clock"} if feedback else set()
         require(len(clocks) == len(evidence["internal"]) == 4 and all(clocks.values())
-                and all(r["known"] == 4 and not r["missing"] for r in evidence["summary"].values()),
+                and all(r["known"] == 4 and r["missing"] == len(gaps) for r in evidence["summary"].values())
+                and all({r["to"] for r in evidence["internal"] if r["missing_" + check]} == gaps
+                        for check in ("setup", "hold")),
                 (path, corner, "missing register paths"))
         extra = io_paths(record["case"], design, library, timed, clocks,
-                         controls["input_taps"], table, edges)
+                         controls["input_taps"], table, edges, feedback)
         record["corners"][corner] = dict(evidence, cells=library, routes=timed, **extra)
 
 
