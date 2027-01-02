@@ -6,7 +6,7 @@
 
 ## 本机复跑
 
-A 是获准的私有 through197 归档根。使用 [Actions 53313691404](https://github.com/DreamZora/xumi/actions/runs/53313691404) 的 b8f04b7f。需保留 tdcarry 下的 join-1、tieoffs-model-2、union-prepare-4、modes-model-1、modes-taps-check-1、whole-fields-1、whole-switches-1、modes-ingress-analysis-2、modes-arc-fields-1、edge-fx-3、transport-policies-2、transport-inv-train-2、connected-7、connected-8、connected-9、helper-three-1、helper-candidate-1、join-td-1 和 tdpads/plan-2。指定新目录，不覆盖上轮。原始材料、日志和整套输出都只存本机。
+A 是获准的私有 through197 归档根。使用 [Actions 53313691404](https://github.com/DreamZora/xumi/actions/runs/53313691404) 的 b8f04b7f。需保留 tdcarry 下的 join-1、tieoffs-model-2、union-prepare-4、modes-model-1、modes-taps-check-1、whole-fields-1、whole-switches-1、modes-ingress-analysis-2、modes-arc-fields-1、modes-reset-2、edge-fx-3、transport-policies-2、transport-inv-train-2、connected-7、connected-8、connected-9、helper-three-1、helper-candidate-1、join-td-1 和 tdpads/plan-2。指定新目录，不覆盖上轮。原始材料、日志和整套输出都只存本机。
 
 ```bash
 taskset -c 3 python3 -B -m experiments.stage197.tdcarry.connected \
@@ -56,3 +56,5 @@ taskset -c 3 python3 -B -m experiments.stage197.tdcarry.connected \
 第九组按 modes-ingress-analysis-2 增补两个轨道的六个 M 入口。第十组按 transport-inv-train-2 增补四个输入位置、两段时钟入口及 DONE、INIT 的局部设置，按 activation-1 分别补足输出寄存和垫的 4、6 个位置。两段时钟开关位于两轨共用的上游，在原路径前串接；按网核对原有开关仍属于原来的驱动。控制组以时钟站点为触发，保留三脚占用检查，不能从控制位推断外围命令或器件启动。禁用第二段 global_mux 时要求拒绝且不留下交付目录。
 
 第十一组沿用相同接线，按 modes-arc-fields-1 的开关名逐项查实际选用、写值和归属。14 处各占一个独立位置，不能借用轨道或控制设置。增量须恰为与前组各稿相比的全部差异，布局不变。
+
+第十二组用 modes-reset-2 的同址声明，直接和绕行两种走法各自驱动 P23 复位端，均须使能同一位置。原七稿只用直接路径；另用 plan-2 中 rst.json 让本机原生交付走另一支路，按实际连接及站点设置核对字节，其他网络不变。额外一次实现不计作新的 TD 样本。

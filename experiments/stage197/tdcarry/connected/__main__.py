@@ -50,6 +50,7 @@ def main():
     mount(reader, carry/"transport-inv-train-2/data/fields.json", "fixed.json")
     mount(reader, archive/"tdpads/activation-1/data/extra.json", "output.json")
     mount(reader, carry/"modes-arc-fields-1/data/switches.json", "terminal.json")
+    mount(reader, carry/"modes-reset-2/data/switches.json", "reset.json")
     prep = reader.copy()
     mount(prep, carry/"union-prepare-4/data/device.toml", "union.toml")
     mount(prep, carry/"helper-three-1/data/device.toml", "helper.toml")
@@ -64,13 +65,13 @@ def main():
                     "/xumi", "device", "compile", "/device", "--out", "pack"], out/"compile.log")
     require(compiled.returncode == 0, "compile")
     faults = {"conflict": "E_IMPLEMENT", "pad_conflict": "E_DEVICE_DATA", "cut": "E_IMPLEMENT"}
-    extra = dict.fromkeys(("conflict", "pad_conflict", "cut", "recover"), CASES["base"])
+    extra = dict.fromkeys(("conflict", "pad_conflict", "cut", "rst", "recover"), CASES["base"])
     for name, (key, init, clock, _) in (CASES | extra).items():
         dest = out/name
         dest.mkdir()
         part = (data/(name+".toml"), "/part/device.toml") if name in ("conflict", "pad_conflict") else (out/"pack", "/part")
-        if name == "cut":
-            clock = "cut"
+        if name in ("cut", "rst"):
+            clock = name
         result = run(["--bind", dest, "/work", *tools, "--ro-bind", *part,
                       "--ro-bind", HERE.parent/"pins_only/divider.xum", "/divider.xum",
                       "--ro-bind", data/(clock+".json"), "/pins.json", "/xumi", "implement", "/divider.xum",
@@ -87,6 +88,7 @@ def main():
         mount(reader, carry/"connected-9"/name/"delivery", "enabled/"+name)
         mount(reader, carry/"connected-12"/name/"delivery", "ingress/"+name)
         mount(reader, carry/"connected-13"/name/"delivery", "boundary/"+name)
+        mount(reader, carry/"connected-14"/name/"delivery", "terminal/"+name)
         mount(reader, carry/"connected-11"/name/"delivery", "selector/"+name)
         mount(reader, carry/"connected-8"/name/"delivery/image.bit", "previous/"+name+".bit")
         mount(reader, carry/"join-td-1"/name/"td/design.bit", name+".bit")
