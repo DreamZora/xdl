@@ -1,0 +1,345 @@
+{
+  "build": "6.2.3.218141",
+  "frames": 1259,
+  "sta": {
+    "period_ns": 41.666,
+    "coverage_pct": 98.86,
+    "slack_ns": {
+      "SWNS": 36.136,
+      "STNS": 0.0,
+      "HWNS": 0.468,
+      "HTNS": 0.0
+    },
+    "checks": {
+      "no input delay": 1,
+      "no output delay": 1
+    },
+    "internal_slack_ok": true
+  },
+  "board": "not_run",
+  "signoff": "incomplete",
+  "default": {
+    "reported_per_side": 41,
+    "expanded": {
+      "setup": 10,
+      "removal": 7,
+      "hold": 3
+    }
+  },
+  "study": {
+    "slow": {
+      "sdf": {
+        "nets": 129,
+        "arcs": 168,
+        "constraints": 106,
+        "explicit_zero_links": 8,
+        "ranges": {
+          "clock_pad": {
+            "paths": 1,
+            "min_ps": [
+              1493,
+              1493
+            ],
+            "max_ps": [
+              1831,
+              1831
+            ]
+          },
+          "clock_net": {
+            "paths": 15,
+            "min_ps": [
+              1665,
+              1853
+            ],
+            "max_ps": [
+              1874,
+              2083
+            ]
+          },
+          "key_pad": {
+            "paths": 1,
+            "min_ps": [
+              1493,
+              1493
+            ],
+            "max_ps": [
+              1831,
+              1831
+            ]
+          },
+          "key_net": {
+            "paths": 1,
+            "min_ps": [
+              1769,
+              1769
+            ],
+            "max_ps": [
+              2019,
+              2019
+            ]
+          },
+          "output_tcq": {
+            "paths": 1,
+            "min_ps": [
+              4089,
+              4089
+            ],
+            "max_ps": [
+              4620,
+              4620
+            ]
+          },
+          "output_net": {
+            "paths": 1,
+            "min_ps": [
+              0,
+              0
+            ],
+            "max_ps": [
+              0,
+              0
+            ]
+          }
+        }
+      },
+      "paths": {
+        "setup": 566,
+        "recovery": 14,
+        "removal": 14,
+        "hold": 566
+      },
+      "physical_endpoints": {
+        "setup": 38,
+        "hold": 38,
+        "recovery": 14,
+        "removal": 14
+      },
+      "clock_segments_minus_sta_ps": [
+        {
+          "deltas": [
+            0,
+            0,
+            171,
+            21
+          ],
+          "paths": 580
+        },
+        {
+          "deltas": [
+            171,
+            21,
+            0,
+            0
+          ],
+          "paths": 580
+        }
+      ],
+      "propagated_segments": 8636,
+      "sdf_envelope_slack_ps": {
+        "setup": 35704,
+        "recovery": 39083,
+        "removal": 203,
+        "hold": 124
+      },
+      "reported_slack_ps": {
+        "setup": 36136,
+        "hold": 692,
+        "recovery": 39487,
+        "removal": 607
+      },
+      "uncertainty_ps": {
+        "100": 800,
+        "0": 360
+      },
+      "common_path_ps": {
+        "340": 308,
+        "312": 600,
+        "355": 134,
+        "376": 118
+      },
+      "per_endpoint": {
+        "setup": 27,
+        "recovery": 14,
+        "removal": 14,
+        "hold": 27
+      }
+    },
+    "fast": {
+      "sdf": {
+        "nets": 129,
+        "arcs": 168,
+        "constraints": 106,
+        "explicit_zero_links": 8,
+        "ranges": {
+          "clock_pad": {
+            "paths": 1,
+            "min_ps": [
+              1184,
+              1184
+            ],
+            "max_ps": [
+              1441,
+              1441
+            ]
+          },
+          "clock_net": {
+            "paths": 15,
+            "min_ps": [
+              1606,
+              1756
+            ],
+            "max_ps": [
+              1790,
+              1955
+            ]
+          },
+          "key_pad": {
+            "paths": 1,
+            "min_ps": [
+              1184,
+              1184
+            ],
+            "max_ps": [
+              1441,
+              1441
+            ]
+          },
+          "key_net": {
+            "paths": 1,
+            "min_ps": [
+              1416,
+              1416
+            ],
+            "max_ps": [
+              1592,
+              1592
+            ]
+          },
+          "output_tcq": {
+            "paths": 1,
+            "min_ps": [
+              3091,
+              3091
+            ],
+            "max_ps": [
+              3457,
+              3457
+            ]
+          },
+          "output_net": {
+            "paths": 1,
+            "min_ps": [
+              0,
+              0
+            ],
+            "max_ps": [
+              0,
+              0
+            ]
+          }
+        }
+      },
+      "paths": {
+        "setup": 566,
+        "recovery": 14,
+        "removal": 14,
+        "hold": 566
+      },
+      "physical_endpoints": {
+        "setup": 38,
+        "hold": 38,
+        "recovery": 14,
+        "removal": 14
+      },
+      "clock_segments_minus_sta_ps": [
+        {
+          "deltas": [
+            0,
+            0,
+            139,
+            25
+          ],
+          "paths": 580
+        },
+        {
+          "deltas": [
+            139,
+            25,
+            0,
+            0
+          ],
+          "paths": 580
+        }
+      ],
+      "propagated_segments": 8636,
+      "sdf_envelope_slack_ps": {
+        "setup": 36841,
+        "recovery": 39594,
+        "removal": 157,
+        "hold": 110
+      },
+      "reported_slack_ps": {
+        "setup": 37168,
+        "hold": 566,
+        "recovery": 39905,
+        "removal": 468
+      },
+      "uncertainty_ps": {
+        "100": 768,
+        "0": 392
+      },
+      "common_path_ps": {
+        "263": 308,
+        "247": 600,
+        "277": 134,
+        "292": 118
+      },
+      "per_endpoint": {
+        "setup": 27,
+        "recovery": 14,
+        "removal": 14,
+        "hold": 27
+      }
+    },
+    "combined": {
+      "reported_slack_ps": {
+        "setup": 36136,
+        "hold": 566,
+        "recovery": 39487,
+        "removal": 468
+      },
+      "per_endpoint": {
+        "setup": 27,
+        "recovery": 14,
+        "removal": 14,
+        "hold": 27
+      }
+    }
+  },
+  "crpr": {
+    "same_path": 82,
+    "changed_path": 0,
+    "disabled_slack_ps": {
+      "setup": 35796,
+      "hold": 274,
+      "recovery": 39175,
+      "removal": 221
+    },
+    "restored": true
+  },
+  "capped": {
+    "setup": 128,
+    "removal": 14,
+    "hold": 114
+  },
+  "faults": [
+    "SDF arc count",
+    "IOPATH edge",
+    "missing arc",
+    "data propagation",
+    "clock envelope",
+    "adjusted slack",
+    "check inventory",
+    "data propagation"
+  ]
+}
