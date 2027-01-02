@@ -24,3 +24,10 @@ bash experiments/stage197/tdpads/capture.sh "$P/mode-in" "$P/mode-out"
 ## 最小对照的额外预期
 
 在同名普通 HDL 上只改 y 的 P23 / P27 位置。两种静态电平分别比较；再试组合、三态、寄存、带使能异步复位输出。保留原理相同而实际接线不同的多对证据，不允许由单次换脚的全部差集推断焊盘码。只认每个测量对照中实际连接至同一引脚且位值稳定的交集。先分开动态模式、时钟、使能和多种数据路径，再考察同址 PNL 单改证据。将缺省输出与未占用或高阻区分；观察中不关心的输入不得推断为直接连接。若没有实际变化或同一控制下出现额外变化，保留否定结果。
+
+普通最小工程每次从 RTL 读入、重新放置和布线，命令如下。每个实例的 `sample.json` 单独记录输入约束、实际程序和返回码。
+
+```bash
+flock -x "$A/.td-session.lock" taskset -c 3 python3 -B -m experiments.stage197.tdpads.static \
+   --td-root "$TD" --license-dir "$LICENSE_DIR" --out "$P/static"
+```
