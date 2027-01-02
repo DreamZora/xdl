@@ -21,6 +21,8 @@ def main():
     cli.add_argument("--turns", type=Path)
     cli.add_argument("--choice", type=Path, metavar="EDIT", help="route freely; supply original TD edits")
     cli.add_argument("--reference", type=Path, help="prior specified-route 2345 native delivery")
+    cli.add_argument("--boards", type=Path, nargs=5, metavar=("PILOT", "OTHERS", "RESERVE", "FRESH", "SERIAL"))
+    cli.add_argument("--fields", type=Path, help="local LUT offsets for checking selector ownership")
     args = cli.parse_args()
     os.umask(0o077)
     out = args.out.resolve()
@@ -46,6 +48,10 @@ def main():
         reader.extend(["--ro-bind", src/"tdroutes/choice.py", "/choice.py"])
     elif args.reference:
         cli.error("reference requires choice")
+    if args.boards and not (args.turns and args.kit and args.fields and not args.choice):
+        cli.error("boards require the turn controls, kit and fields, without choice")
+    if args.fields and not args.boards:
+        cli.error("fields require boards")
     if args.calibration:
         if not args.samples or not args.relocate or bool(args.kit) == bool(args.results):
             cli.error("need samples, relocate and either a kit or prior results")
@@ -56,6 +62,9 @@ def main():
                        "--ro-bind", src/"tddata/window.toml", "/window.toml"])
         for folder, path in zip(("adjacent", "far", "boundary", "moves"), args.relocate, strict=True):
             reader.extend(["--ro-bind", path.resolve(), "/"+folder])
+    if args.boards:
+        from .board_check import compare
+        return compare(args, reader, src, out)
     if args.results:
         if not args.calibration:
             cli.error("need original calibration")
