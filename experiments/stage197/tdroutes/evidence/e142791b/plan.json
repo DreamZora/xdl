@@ -1,0 +1,46 @@
+{
+  "scope": {
+    "edge_excluded": 26,
+    "local_bits": 42,
+    "selectors": 10,
+    "observed_drivers": 28
+  },
+  "groups": {
+    "initial": {
+      "outside_grid": 24,
+      "duplicates": 0,
+      "unknown_source": 773,
+      "matches": 122,
+      "designs": 12,
+      "bits": 591,
+      "no_queries": 0
+    },
+    "reserve": {
+      "outside_grid": 51,
+      "duplicates": 0,
+      "unknown_source": 1152,
+      "matches": 142,
+      "designs": 24,
+      "bits": 809,
+      "no_queries": 0
+    },
+    "fresh": {
+      "outside_grid": 38,
+      "duplicates": 0,
+      "unknown_source": 976,
+      "matches": 129,
+      "designs": 18,
+      "bits": 742,
+      "no_queries": 0
+    },
+    "serial": {
+      "outside_grid": 48,
+      "duplicates": 0,
+      "matches": 370,
+      "unknown_source": 2394,
+      "designs": 24,
+      "bits": 2062,
+      "no_queries": 0
+    }
+  }
+}

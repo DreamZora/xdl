@@ -1,0 +1,69 @@
+{
+  "groups": {
+    "initial": {
+      "bits": 591,
+      "wrong": 0,
+      "crossing": 107,
+      "old_wrong": 46,
+      "designs": 12
+    },
+    "reserve": {
+      "bits": 809,
+      "wrong": 0,
+      "crossing": 344,
+      "old_wrong": 135,
+      "designs": 24
+    },
+    "fresh": {
+      "bits": 742,
+      "wrong": 0,
+      "crossing": 226,
+      "old_wrong": 76,
+      "designs": 18
+    },
+    "serial": {
+      "bits": 2062,
+      "wrong": 0,
+      "designs": 24,
+      "crossing": 8,
+      "old_wrong": 3
+    }
+  },
+  "first": {},
+  "by_destination": {
+    "a0": {
+      "bits": 306
+    },
+    "b0": {
+      "bits": 752
+    },
+    "c0": {
+      "bits": 894
+    },
+    "d0": {
+      "bits": 1672
+    },
+    "local0": {
+      "bits": 120
+    },
+    "local1": {
+      "bits": 87
+    },
+    "local2": {
+      "bits": 8
+    },
+    "local3": {
+      "bits": 93
+    },
+    "s1beg0": {
+      "bits": 48
+    },
+    "s1beg3": {
+      "bits": 224
+    }
+  },
+  "controls": [
+    "wrong field",
+    "two sources"
+  ]
+}

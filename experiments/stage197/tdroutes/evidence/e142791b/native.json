@@ -1,0 +1,103 @@
+{
+  "revision": "0869eb992fad9058527177e658b1eac0dd8c2dc046570b4d77310143750e3c96",
+  "cases": {
+    "yadan_monitor/default-4": {
+      "checked": 88,
+      "wrong": 0
+    },
+    "yadan_monitor/default-5": {
+      "checked": 98,
+      "wrong": 0
+    },
+    "yadan_monitor/default-6": {
+      "checked": 121,
+      "wrong": 0
+    },
+    "yadan_monitor/default-8": {
+      "checked": 68,
+      "wrong": 0
+    },
+    "yadan_monitor/default-9": {
+      "checked": 114,
+      "wrong": 0
+    },
+    "yadan_monitor/default-10": {
+      "checked": 103,
+      "wrong": 0
+    },
+    "yadan_monitor/area-4": {
+      "checked": 61,
+      "wrong": 0
+    },
+    "yadan_monitor/area-5": {
+      "checked": 132,
+      "wrong": 0
+    },
+    "yadan_monitor/area-6": {
+      "checked": 69,
+      "wrong": 0
+    },
+    "yadan_monitor/area-8": {
+      "checked": 52,
+      "wrong": 0
+    },
+    "yadan_monitor/area-9": {
+      "checked": 47,
+      "wrong": 0
+    },
+    "yadan_monitor/area-10": {
+      "checked": 100,
+      "wrong": 0
+    },
+    "yadan_monitor/timing-4": {
+      "checked": 119,
+      "wrong": 0
+    },
+    "yadan_monitor/timing-5": {
+      "checked": 87,
+      "wrong": 0
+    },
+    "yadan_monitor/timing-6": {
+      "checked": 77,
+      "wrong": 0
+    },
+    "yadan_monitor/timing-8": {
+      "checked": 83,
+      "wrong": 0
+    },
+    "yadan_monitor/timing-9": {
+      "checked": 85,
+      "wrong": 0
+    },
+    "yadan_monitor/timing-10": {
+      "checked": 127,
+      "wrong": 0
+    },
+    "yadan_monitor/runtime-4": {
+      "checked": 57,
+      "wrong": 0
+    },
+    "yadan_monitor/runtime-5": {
+      "checked": 54,
+      "wrong": 0
+    },
+    "yadan_monitor/runtime-6": {
+      "checked": 97,
+      "wrong": 0
+    },
+    "yadan_monitor/runtime-8": {
+      "checked": 82,
+      "wrong": 0
+    },
+    "yadan_monitor/runtime-9": {
+      "checked": 56,
+      "wrong": 0
+    },
+    "yadan_monitor/runtime-10": {
+      "checked": 85,
+      "wrong": 0
+    }
+  },
+  "checked": 2062,
+  "wrong": 0
+}
