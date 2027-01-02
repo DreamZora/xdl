@@ -1,0 +1,31 @@
+# A measurement fragment, not a hardware transfer. No start signature,
+# synchronization word, CFG_1, CFG_2, CA or C4. C1 is this experiment's tag.
+[recipe]
+order = "msb"
+crc = "umts"
+block_length = 2
+header = [
+    {text="# Xumi observation only - no sync or startup settings\n# USER CODE: 01011000010101010100110101001001\n# Bitstream CRC: "},
+    {crc32_mpeg2="blocks"},
+    {text="\n# Transfer CRC: "},
+    {crc32_mpeg2="transfer"},
+    {text="\n\n"}
+]
+frames = [
+    {data=[0xf0,0,0,6,6,1,0x4c,0x35], reset=true, checksum=true},
+    {data=[0xc7,0,0,6,4,235,1,232], reset=true, checksum=true},
+    {data=[0xc8,0,0,6,0,0,4,128], reset=true, checksum=true},
+    {data=[0xc1,0,0,6,0x58,0x55,0x4d,0x49], reset=true, checksum=true},
+    {data=[0xf1,0,0,4,0,0], reset=true, checksum=true},
+    {data=[0xec,0xf0,4,235], reset=true},
+    {source=[0,488], checksum=true, zero_pad=4},
+    {source=[3904,488], repeat={count=1258}, reset=true, checksum=true, zero_pad=4},
+    {zero_pad=15},
+    {data=[0xf7,0,0,4,0,0], reset=true, checksum=true},
+    {data=[255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255]},
+    {data=[255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255]},
+    {zero_pad=1162},
+    {zero_pad=1162},
+    {zero_pad=1162},
+    {zero_pad=1162},
+]
