@@ -17,7 +17,7 @@ HERE = Path(__file__).resolve().parent
 def main():
     cli = ArgumentParser(description=__doc__)
     cli.add_argument("action", choices=("prepare", "train", "audit"))
-    for field in ("archive", "out", "controls", "training"):
+    for field in ("archive", "out", "controls", "training", "first"):
         cli.add_argument("--"+field, type=Path, required=field in ("archive", "out"))
     args = cli.parse_args()
     require(os.sched_getaffinity(0) == {3}, "pin to CPU 3")
@@ -36,11 +36,16 @@ def main():
         mount(reader, path/"design.bit", label+".bit")
     for label, name in (("simple", "tdpins/single-163c60f9/first"), ("local", "tdclock/first-b4778b87/x1y56z0/0")):
         path = archive/name
-        mount(reader, path/"td/design.pnl", label+".pnl")
+        if args.first and label == "simple":
+            mount(reader, args.first/"simple/simple_base/td/check.pnl", label+".pnl")
+        else:
+            mount(reader, path/"td/design.pnl", label+".pnl")
         mount(reader, path/"truth.adc", label+".adc")
         mount(reader, path/"td/design.bit", label+".bit")
     if args.action == "train":
-        mount(reader, args.controls, "controls")
+        for key in ("simple", "hand", "serial"):
+            batch = args.first if args.first and key != "simple" else args.controls
+            mount(reader, batch/key, "controls/"+key)
     if args.action == "audit":
         root = archive/"tdcarry"
         mount(reader, args.training/"data/fields.json", "fields.json")
