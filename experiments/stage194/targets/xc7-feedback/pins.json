@@ -1,0 +1,6 @@
+{
+  "part": "xc7a35t-1-feedback",
+  "package": "cpg236",
+  "pins": {"clk": "L17", "command": "K17", "q": "M19"},
+  "disabled_switches": ["regional", "INT_L_X2Y25.IMUX_L9.EE2END0"]
+}

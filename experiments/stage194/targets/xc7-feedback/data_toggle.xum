@@ -1,0 +1,10 @@
+module data_toggle[LEVEL: nat = 0](
+    in clk: clock, in command: bit @pipe, out q: bit @pipe
+) where LEVEL <= 1 {
+    domain pipe = rising(clk) reset none
+    sync pipe {
+        reg held: bit
+        next held = command ? LEVEL : !held
+        drive q = held
+    }
+}
