@@ -1,12 +1,12 @@
 """Measure boundary projections on archived non-target layouts."""
-from collections import defaultdict, Counter
+from collections import defaultdict
 import json
 from pathlib import Path
 import re
 import sys
 
 from frames import check
-from longline import read, save, lookup, level, locations
+from longline import read, save, lookup
 from tiles import split, tile
 from trees import edges
 
@@ -64,9 +64,7 @@ def inventory(report):
     boundary = defaultdict(list)
     store = {node:0 for node in wanted}
     streams = defaultdict(int)
-    xy = {}
     for i,name,graph,raw in cases():
-        seen = {}
         for a,b in graph:
             a,b = a.replace(".","_",1),b.replace(".","_",1)
             streams[a,b] |= 1<<i

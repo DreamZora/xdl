@@ -20,9 +20,18 @@ def main():
     cli = ArgumentParser(description=__doc__)
     for option in ("archive", "out"):
         cli.add_argument("--"+option, type=Path, required=True)
-    cli.add_argument("action", choices=("inventory","learn","review","detours","pin","right","all"))
-    for option in ("candidate","review","vendor"):
-        cli.add_argument("--"+option, type=Path)
+    commands = cli.add_subparsers(required=True,dest="action")
+    for mode in ("inventory","learn","review","detours","pin","right","all","recover"):
+        sub = commands.add_parser(mode)
+        if mode=="recover":
+            sub.add_argument("--proposal",type=Path,required=True)
+        if mode in ("review","right","all"):
+            sub.add_argument("--candidate",type=Path,required=True)
+        if mode in ("right","all"):
+            sub.add_argument("--review",type=Path,required=True)
+        if mode=="all":
+            for field in ("vendor","pins"):
+                sub.add_argument("--"+field,type=Path,required=True)
     args = cli.parse_args()
     os.umask(0o077)
     args.archive = args.archive.resolve(strict=True)
@@ -35,7 +44,13 @@ def main():
     step = args.action
     args.action = learn
     command = mounts(args)
-    mount(command, HERE/"check.py", "edge_check.py")
+    if step=="recover":
+        mount(command, HERE/"recover.py", "edge_check.py")
+        mount(command,HERE.parents[2]/"tdclock/fanout_check.py","fanout.py")
+        mount(command,args.proposal/"data/links.json","links.json")
+        mount(command,args.original/"special-28e455b1"/TARGET/"td/design.bit","target.bit")
+    else:
+        mount(command, HERE/"check.py", "edge_check.py")
     mount(command, HERE/"evaluate.py", "evaluate.py")
     mount(command,HERE/"detours.py","detours.py")
     if step in ("detours","pin","all"):
@@ -48,14 +63,22 @@ def main():
         for name,src in (("learn",args.candidate),("review",args.review)):
             for f in ("w2beg0","e6beg1","s6beg1","clk0","e7","prediction"):
                 mount(command,src/"data"/(f+".json"),name+"/"+f+".json")
-        if args.vendor:
+        if step=="all":
+            mount(command,HERE/"controls.py","observe.py")
+            mount(command,HERE.parents[2]/"tdclock/system_check.py","system_check.py")
+            for i in (1,2,3):
+                mount(command,p/f"serial-source-vendor-1/c37-{i}/td/design.bit",f"c{i}.bit")
+                mount(command,p/f"serial-source-vendor-1/c37-{i}/td/check.pnl",f"c{i}.pnl")
+            for label in ("first","first_restore","pin_mid","pin_end"):
+                for filename in ("sample.json","td.log","td/design.bit","td/check.pnl"):
+                    mount(command,args.pins/label/filename,"pins/"+label+"/"+filename)
             for label in ("first","first_restore","other","other_restore","key","start","turn","local"):
                 for filename in ("sample.json","td.log","td/design.bit","td/check.pnl"):
                     mount(command,args.vendor/label/filename,"vendor/"+label+"/"+filename)
             for label,src in (("first","serial-78ce7a43/yadan_monitor/timing-6"),
                               ("other","selectors-7aa78a44/yadan_monitor/area-14")):
                 mount(command,args.original/src/"td/design.bit",label+".bit")
-    if args.candidate:
+    if step=="review":
         mount(command, args.candidate/"data/prediction.json", "prediction.json")
     mount(command, HERE.parents[1]/"edge/longline.py", "longline.py")
     mount(command, HERE.parents[1]/"columns.py", "columns.py")
@@ -70,12 +93,12 @@ def main():
     mount(command, p/"source-offsite-5/cases.json", "archive.json")
     for folder,cases in ARCHIVES:
         for case in cases:
-            if step in ("detours","pin"):
+            if step in ("detours","pin","recover"):
                 continue
             if case in ("yadan_blink/default-1", TARGET):
                 continue
             i = str(keys.index(case))
-            if (step=="learn" and int(i)>=161) or (step in ("review","right") and int(i)<161):
+            if (step=="learn" and int(i)>=161) or (step in ("review","right","all") and int(i)<161):
                 continue
             mount(command, args.original/folder/case/"td/design.pnl", "history/"+i)
             if step!="inventory":
