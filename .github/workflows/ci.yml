@@ -13,7 +13,7 @@ on:
         description: 'Boardless checks when validation is targets'
         type: choice
         default: tools
-        options: [tools, probe, data, native, '175', '179', '181', '183', all, reference, quality, load, '186', '187', '192', synthesis, queue, workspace, router, '193', series, '195']
+        options: [tools, probe, data, native, '175', '179', '181', '183', all, reference, quality, load, load-probe, '186', '187', '192', synthesis, queue, workspace, router, '193', series, '195']
       frozen_devices:
         description: 'Also compare the frozen and current XC7 and Cyclone V producers when validation is pir'
         type: boolean

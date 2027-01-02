@@ -41,6 +41,7 @@ echo "$out"
 | `series` | [连续多文件改稿](../../experiments/stage193/series/README.md)逐稿与全量实现比对，独立恢复实际接线、改价和换角结果 |
 | `195` | 在两族原包运行[闸机与告警整机](../../experiments/stage195/systems/README.md)，验证副作用、缺时序拒绝和恢复，再[按实例对照两次交付](../../experiments/stage195/compare/README.md)。HX8K 的[时钟入口与同沿偏斜预算](../../docs/stage-189-ice-global.md)见 `ice-global.json`。GateMate 的[双角传播时钟与 OpenSTA 对照](../../docs/stage-189-gm-systems.md)见 `gm-systems/` |
 | `tools` | 两种工具链、上述 HX / UP5K 独立回放和 GateMate 寄存器自检 |
+| `load-probe` | [复查两种输入块](../../experiments/stage197/load/README.md)的建图、入边索引和释放成本。只编译两个历史读包器，不测完整交付 |
 | `load` | [GateMate 装载成本](../../experiments/stage197/load/README.md)，在原包和树形寄存包上分别复核 |
 | `quality` | [GateMate 推荐工具链对照](../../experiments/stage197/quality/README.md)，两份套件与原生程序轮换，从双方输出镜像独立回放 |
 | `reference` | [GateMate 外部参考计时](../../experiments/stage197/README.md)，单独运行两窗共 28 轮。只测仓库固定的工具链，不能用来判定原生实现或厂商胜负 |

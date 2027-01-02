@@ -6,7 +6,7 @@ on:
       scope:
         type: choice
         description: Select target checks
-        options: [all, tools, probe, data, native, '175', '179', '181', '183', reference, quality, load, '186', '187', '192', synthesis, queue, workspace, router, '193', series, '195']
+        options: [all, tools, probe, data, native, '175', '179', '181', '183', reference, quality, load, load-probe, '186', '187', '192', synthesis, queue, workspace, router, '193', series, '195']
         default: all
   workflow_call:
     inputs:
@@ -29,7 +29,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        family: ${{ fromJSON((inputs.scope == '175' || inputs.scope == '179') && '["ice40"]' || (inputs.scope == '181' || inputs.scope == 'reference' || inputs.scope == 'quality' || inputs.scope == 'load') && '["gatemate"]' || '["ice40","gatemate"]') }}
+        family: ${{ fromJSON((inputs.scope == '175' || inputs.scope == '179') && '["ice40"]' || (inputs.scope == '181' || inputs.scope == 'reference' || inputs.scope == 'quality' || inputs.scope == 'load' || inputs.scope == 'load-probe') && '["gatemate"]' || '["ice40","gatemate"]') }}
     env:
       RUSTUP_TOOLCHAIN: '1.99.0'
       FAMILY: ${{ matrix.family }}
@@ -44,7 +44,7 @@ jobs:
           fetch-depth: 0
       - name: Record candidate and target scope
         run: |
-          case "$SCOPE" in all|tools|probe|data|native|175|179|181|183|reference|quality|load|186|187|192|synthesis|queue|workspace|router|193|series|195) ;; *) exit 2 ;; esac
+          case "$SCOPE" in all|tools|probe|data|native|175|179|181|183|reference|quality|load|load-probe|186|187|192|synthesis|queue|workspace|router|193|series|195) ;; *) exit 2 ;; esac
           mkdir "$RUNNER_TEMP/evidence"
           git rev-parse HEAD > "$RUNNER_TEMP/evidence/revision"
           echo "DATA_ROOT=$RUNNER_TEMP/device-data" >> "$GITHUB_ENV"
@@ -53,7 +53,7 @@ jobs:
           echo "$RUNNER_TEMP/eda-$FAMILY/bin" >> "$GITHUB_PATH"
       - name: Stage fixed database inputs
         id: sources
-        if: inputs.scope == 'data' || inputs.scope == '186' || inputs.scope == '192' || env.NATIVE_TOOLS == 'true' || inputs.scope == '183'
+        if: inputs.scope == 'load-probe' || inputs.scope == 'data' || inputs.scope == '186' || inputs.scope == '192' || env.NATIVE_TOOLS == 'true' || inputs.scope == '183'
         run: bash .github/targets/data.sh prepare
       - name: Restore data only for the exact converter and database versions
         if: steps.sources.outcome == 'success'
@@ -110,12 +110,12 @@ jobs:
           python3 -B -m experiments.stage192.placement --build "$RUNNER_TEMP/pir192-place" \
             --family "$FAMILY" --data-root "$DATA_ROOT" --out "$RUNNER_TEMP/evidence/placement"
       - name: Install independent hardware tools and model data
-        if: inputs.scope != 'data' && inputs.scope != '186' && inputs.scope != '192'
+        if: inputs.scope != 'load-probe' && inputs.scope != 'data' && inputs.scope != '186' && inputs.scope != '192'
         env:
           SCOPE: ${{ env.NATIVE_TOOLS == 'true' && 'native' || inputs.scope }}
         run: bash .github/targets/install.sh "$FAMILY"
       - name: Restore the selected third-party tools
-        if: inputs.scope != 'data' && inputs.scope != '186' && inputs.scope != '192' && env.NATIVE_TOOLS != 'true'
+        if: inputs.scope != 'load-probe' && inputs.scope != 'data' && inputs.scope != '186' && inputs.scope != '192' && env.NATIVE_TOOLS != 'true'
         uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
         id: tools
         with:
@@ -153,7 +153,7 @@ jobs:
         run: |
           jq -n --arg family "$FAMILY" --arg scope "$SCOPE" --arg source "$GITHUB_SHA" \
             '{family:$family,scope:$scope,revision:$source,reference_flow:"external_only",
-              verification:(if $scope == "data" then "device_data" elif ($scope == "186" or $scope == "192") then "native_measurement" elif ($scope == "native" or $scope == "187" or $scope == "synthesis" or $scope == "queue" or $scope == "workspace" or $scope == "load" or $scope == "router" or $scope == "193" or $scope == "series" or $scope == "195") then "native_readback"
+              verification:(if $scope == "data" then "device_data" elif ($scope == "186" or $scope == "192" or $scope == "load-probe") then "native_measurement" elif ($scope == "native" or $scope == "187" or $scope == "synthesis" or $scope == "queue" or $scope == "workspace" or $scope == "load" or $scope == "router" or $scope == "193" or $scope == "series" or $scope == "195") then "native_readback"
                             elif $scope == "quality" then "paired_readback" elif $scope == "183" then "independent_system" else "external_only" end),
               board:{programming:"not_run",power_on:"not_run",electrical:"not_run"}}' \
             > "$RUNNER_TEMP/evidence/scope.json"
@@ -174,13 +174,19 @@ jobs:
           bash experiments/stage192/queue/build.sh "$RUNNER_TEMP/pir192-queue" "$SCOPE"
           python3 -B -m experiments.stage192.queue --build "$RUNNER_TEMP/pir192-queue" \
             --family "$FAMILY" --data-root "$DATA_ROOT" --out "$RUNNER_TEMP/evidence/$SCOPE" "${flags[@]}"
+      - name: Isolate GateMate ingestion, indexing and release on the two historical readers
+        if: inputs.scope == 'load-probe'
+        run: |
+          rustup toolchain install "$RUSTUP_TOOLCHAIN" --profile minimal
+          bash experiments/stage187/gm/package.sh "$DATA_ROOT" --sampled | tee "$RUNNER_TEMP/evidence/sampled.json"
+          bash experiments/stage197/load/run.sh reuse
       - name: Measure native GateMate device loading and replay counter images
         if: inputs.scope == 'load'
         run: |
           rustup toolchain install "$RUSTUP_TOOLCHAIN" --profile minimal
           bash experiments/stage197/load/run.sh
       - name: Build Xumi for this revision
-        if: inputs.scope != 'data' && inputs.scope != '186' && inputs.scope != '192' && inputs.scope != 'synthesis' && inputs.scope != 'queue' && inputs.scope != 'workspace' && inputs.scope != 'load'
+        if: inputs.scope != 'load-probe' && inputs.scope != 'data' && inputs.scope != '186' && inputs.scope != '192' && inputs.scope != 'synthesis' && inputs.scope != 'queue' && inputs.scope != 'workspace' && inputs.scope != 'load'
         id: build
         run: |
           rustup toolchain install "$RUSTUP_TOOLCHAIN" --profile minimal
