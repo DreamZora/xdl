@@ -34,6 +34,7 @@ def main():
     cli = ArgumentParser(description=__doc__)
     for name in ("td-root","license-dir","out"):
         cli.add_argument("--"+name, type=Path, required=True)
+    cli.add_argument("--remote", action="store_true")
     args = cli.parse_args()
     if any(args.out.resolve().is_relative_to(p.resolve()) for p in (args.td_root, args.license_dir)):
         cli.error("keep results outside TD")
@@ -43,6 +44,8 @@ def main():
                   for index,pin in enumerate(("e","f","g","other"),11))
     adc += "set_inst_assignment {left} {location = x3y54z2;}\n"
     adc += "set_inst_assignment {right} {location = x3y54z3;}\n"
+    if args.remote:
+        adc = adc.replace("x3y54","x38y4")
     failed = 0
     for z in (2,3):
         for name in ("cascade","control","same","restore"):
