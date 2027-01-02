@@ -20,7 +20,7 @@ def main():
     cli = ArgumentParser(description=__doc__)
     for name in ("archive","out"):
         cli.add_argument("--"+name,type=Path,required=True)
-    cli.add_argument("action",choices=("remove","prepare","electrical","review","switches","settings"))
+    cli.add_argument("action",choices=("codes","remove","prepare","electrical","review","switches","settings"))
     cli.add_argument("--samples",type=Path)
     args = cli.parse_args()
     os.umask(0o077)
@@ -43,6 +43,12 @@ def main():
         for key,folder in LAYOUTS.items():
             mount(cmd,archive/"tddata"/folder/"td/design.bit",key+".bit")
         mount(cmd,archive/"tdroutes/clk-full-id-2/yadan_monitor/td/design.bit","serial.bit")
+    if args.action=="codes":
+        worker="codebook"
+        mount(cmd,HERE/"codebook.py","codebook.py")
+        mount(cmd,args.samples/"data/fields.json","observed.json")
+        mount(cmd,archive/"tdcarry/serial-inventory-1/data/ledger.json","ledger.json")
+        mount(cmd,archive/"tdgraph/b919edc3/td/x0y0_x40y71_dr_object.dmp","graph")
     proc = run([*cmd,"--bind",out/"data","/out","/usr/bin/python3","-SB","/"+worker+".py",args.action],
                out/"log.txt")
     if proc.stdout:
