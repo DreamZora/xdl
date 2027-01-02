@@ -1,0 +1,899 @@
+# SX120F uncompressed transport, incomplete device settings. Do not program.
+# Mistral 665cb3c249458018d34f9edac6fdccd43fe797c4 (ORAM, CMUX, PRAM, LAB and route facts).
+# BSD 3-Clause License
+#
+# Copyright (c) 2020-2021, Olivier Galibert.
+# All rights reserved.
+#
+# Redistribution and use in source and binary forms, with or without
+# modification, are permitted provided that the following conditions are met:
+#
+# 1. Redistributions of source code must retain the above copyright notice, this
+#    list of conditions and the following disclaimer.
+#
+# 2. Redistributions in binary form must reproduce the above copyright notice,
+#    this list of conditions and the following disclaimer in the documentation
+#    and/or other materials provided with the distribution.
+#
+# 3. Neither the name of the copyright holder nor the names of its
+#    contributors may be used to endorse or promote products derived from
+#    this software without specific prior written permission.
+#
+# THIS SOFTWARE IS PROVIDED BY THE COPYRIGHT HOLDERS AND CONTRIBUTORS "AS IS"
+# AND ANY EXPRESS OR IMPLIED WARRANTIES, INCLUDING, BUT NOT LIMITED TO, THE
+# IMPLIED WARRANTIES OF MERCHANTABILITY AND FITNESS FOR A PARTICULAR PURPOSE ARE
+# DISCLAIMED. IN NO EVENT SHALL THE COPYRIGHT HOLDER OR CONTRIBUTORS BE LIABLE
+# FOR ANY DIRECT, INDIRECT, INCIDENTAL, SPECIAL, EXEMPLARY, OR CONSEQUENTIAL
+# DAMAGES (INCLUDING, BUT NOT LIMITED TO, PROCUREMENT OF SUBSTITUTE GOODS OR
+# SERVICES; LOSS OF USE, DATA, OR PROFITS; OR BUSINESS INTERRUPTION) HOWEVER
+# CAUSED AND ON ANY THEORY OF LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY,
+# OR TORT (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE
+# OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
+
+# Internal observations for the FPGA portion of 5CSEBA6U23I7.
+# The SCLK/HCLK defaults below disconnect their inputs. Unmodeled bits are blank.
+schema = 2
+part = "5CSEBA6U23I7-observation"
+package = "internal-no-pads"
+revision = "mistral-665cb3c2-options-1"
+requires = ["logic", "routing", "pools", "fixed", "frames"]
+pools = { h3=2 }
+# CRAM payload first in configuration memory, ORAM first in the transfer.
+bits = 53852832
+ones = [
+    10393370, 10397659, 10373336, 10373464, 10387416, 10387544,
+    # CMUXCR defaults: six VCC enables, six idle main selections, four idle ICLKs.
+    53848352, 53848320, 53848288, 53848256, 53848224, 53848192, 53848128, 53848096,
+    53848064, 53848032, 53848000, 53847968, 53847808, 53847776, 53847744, 53847712,
+    53847680, 53847648, 53847616, 53847584, 53847552, 53847520, 53847488, 53847456,
+    53847424, 53847392, 53847360, 53847328, 53847296, 53847264, 53847232, 53847200,
+    53847168, 53847136, 53847104, 53847072, 53845888, 53845856, 53845824, 53845792,
+    53845760, 53845728, 53845696, 53845664, 53845632, 53845600, 53845568, 53845536,
+    53845504, 53845472, 53845440, 53845408, 53845376, 53845344, 53845312, 53845280,
+    # ORAM. Bit (s,b) maps to 53851552 + 32*b + (s XOR 7).
+    # 5CSEBA6U23I7, option defaults, uncompressed, 56055195 bits in length field.
+    # Strip 0 (bit 0 first)
+    53851623, 53851687, 53851751, 53851783, 53852039, 53852071, 53852231, 53852263,
+    53852295, 53852519, 53852551, 53852679, 53852743,
+    # Strip 1 (bit 0 first)
+    53851590, 53851686, 53851718, 53851878, 53851910, 53851942, 53851974, 53852102,
+    53852134, 53852166, 53852198, 53852390, 53852454, 53852646, 53852742, 53852806,
+    # Strip 2 (bit 0 first)
+    53851557, 53851589, 53851621, 53851653, 53851685, 53851717, 53851749, 53851781,
+    53851845, 53851877, 53851909, 53852037, 53852069, 53852133, 53852165, 53852197,
+    53852293, 53852325, 53852741, 53852805,
+    # Strip 3 (bit 0 first)
+    53851556, 53851588, 53851620, 53851652, 53851684, 53851716, 53851748, 53851780,
+    53851812, 53851844, 53851876, 53851908, 53851940, 53851972, 53852004, 53852036,
+    53852068, 53852100, 53852132, 53852164, 53852196, 53852228, 53852260, 53852292,
+    53852324, 53852356, 53852388, 53852420, 53852452, 53852484, 53852516, 53852548,
+    53852580, 53852612, 53852676, 53852708, 53852772,
+    # Strip 4 (bit 0 first)
+    53851555, 53851779, 53851843, 53851875, 53851907, 53851939, 53851971, 53852003,
+    53852035, 53852067, 53852099, 53852131, 53852163, 53852195, 53852227, 53852259,
+    53852291, 53852323, 53852355, 53852387, 53852419, 53852451, 53852483, 53852515,
+    53852547, 53852579, 53852611, 53852643, 53852675, 53852707, 53852739, 53852771,
+    53852803,
+    # Strip 5 (bit 0 first)
+    53851554, 53851586, 53851618, 53851650, 53851682, 53851714, 53852034, 53852066,
+    53852130, 53852162, 53852258, 53852290, 53852354, 53852418, 53852482, 53852546,
+    53852578, 53852610, 53852674, 53852738, 53852802,
+    # Strip 6 (bit 0 first)
+    53851553, 53851585, 53851617, 53851649, 53851681, 53851713, 53851745, 53851777,
+    53851841, 53851873, 53851905, 53852193, 53852641, 53852673, 53852705, 53852737,
+    53852769, 53852801,
+    # Strip 7 (bit 0 first)
+    53851584, 53851648, 53851712, 53851744, 53851808, 53851840, 53851872, 53851904,
+    53851936, 53851968, 53852000, 53852032, 53852064, 53852096, 53852128, 53852160,
+    53852192, 53852224, 53852256, 53852288, 53852320, 53852352, 53852384, 53852416,
+    53852448, 53852480, 53852512, 53852544, 53852576, 53852608, 53852640, 53852672,
+    53852704, 53852736, 53852768, 53852800,
+    # Strip 8 (bit 0 first)
+    53851567, 53851599, 53851631, 53851663, 53851695, 53851727, 53851759, 53851791,
+    53851823, 53851855, 53851887, 53851919, 53851951, 53851983, 53852015, 53852047,
+    53852079, 53852111, 53852143, 53852175, 53852207, 53852239, 53852271, 53852303,
+    53852335, 53852367, 53852399, 53852431, 53852463, 53852495, 53852527, 53852559,
+    53852591, 53852623, 53852655, 53852687, 53852719, 53852751, 53852783, 53852815,
+    # Strip 9 (bit 0 first)
+    53851566, 53851598, 53851630, 53851662, 53851694, 53851726, 53851758, 53851790,
+    53851822, 53851854, 53851886, 53851918, 53851950, 53851982, 53852014, 53852046,
+    53852078, 53852110, 53852142, 53852174, 53852206, 53852238, 53852270, 53852302,
+    53852334, 53852366, 53852398, 53852430, 53852462, 53852494, 53852526, 53852558,
+    53852590, 53852622, 53852654, 53852686, 53852718, 53852750, 53852782, 53852814,
+    # Strip 10 (bit 0 first)
+    53851565, 53851597, 53851629, 53851661, 53851693, 53851725, 53851757, 53851789,
+    53851821, 53851853, 53851885, 53851917, 53851949, 53851981, 53852013, 53852045,
+    53852077, 53852109, 53852141, 53852173, 53852205, 53852237, 53852269, 53852301,
+    53852333, 53852365, 53852397, 53852429, 53852461, 53852493, 53852525, 53852557,
+    53852589, 53852621, 53852653, 53852685, 53852717, 53852749, 53852781, 53852813,
+    # Strip 11 (bit 0 first)
+    53851564, 53851596, 53851628, 53851660, 53851692, 53851724, 53851756, 53851788,
+    53851820, 53851852, 53851884, 53851916, 53851948, 53851980, 53852012, 53852044,
+    53852076, 53852108, 53852140, 53852172, 53852204, 53852236, 53852268, 53852300,
+    53852332, 53852364, 53852396, 53852428, 53852460, 53852492, 53852524, 53852556,
+    53852588, 53852620, 53852652, 53852684, 53852716, 53852748, 53852780, 53852812,
+    # Strip 12 (bit 0 first)
+    53851595, 53851755, 53851787, 53851947, 53851979,
+    # Strip 13 (bit 0 first)
+    53851594, 53851658, 53851882, 53851914, 53852010, 53852042, 53852106, 53852138,
+    53852170, 53852330, 53852362, 53852586, 53852618, 53852682, 53852714, 53852746,
+    # Strip 14 (bit 0 first)
+    53851625, 53851689, 53851913, 53852041, 53852073, 53852169, 53852201, 53852233,
+    53852297, 53852457, 53852521, 53852649, 53852681,
+    # Strip 15 (bit 0 first)
+    53851592, 53851624, 53851656, 53851752, 53851784, 53851880, 53851944, 53852232,
+    53852296, 53852360, 53852552, 53852584, 53852616, 53852648, 53852680, 53852776,
+    53852808,
+    # Strip 16 (bit 0 first)
+    53851575, 53851607, 53851639, 53851671, 53851703, 53851735, 53851767, 53851799,
+    53851831, 53851863, 53851895, 53851927, 53851959, 53851991, 53852023, 53852055,
+    53852087, 53852119, 53852151, 53852183, 53852215, 53852247, 53852279, 53852311,
+    53852343, 53852375, 53852407, 53852439, 53852471, 53852503, 53852535, 53852567,
+    53852599, 53852631, 53852663, 53852695, 53852727, 53852759, 53852791, 53852823,
+    # Strip 17 (bit 0 first)
+    53851574, 53851606, 53851638, 53851670, 53851702, 53851734, 53851766, 53851798,
+    53851830, 53851862, 53851894, 53851926, 53851958, 53851990, 53852022, 53852054,
+    53852086, 53852118, 53852150, 53852182, 53852214, 53852246, 53852278, 53852310,
+    53852342, 53852374, 53852406, 53852438, 53852470, 53852502, 53852534, 53852566,
+    53852598, 53852630, 53852662, 53852694, 53852726, 53852758, 53852790, 53852822,
+    # Strip 18 (bit 0 first)
+    53851573, 53851605, 53851637, 53851669, 53851701, 53851733, 53851765, 53851797,
+    53851829, 53851861, 53851893, 53851925, 53851957, 53851989, 53852021, 53852053,
+    53852085, 53852117, 53852149, 53852181, 53852213, 53852245, 53852277, 53852309,
+    53852341, 53852373, 53852405, 53852437, 53852469, 53852501, 53852533, 53852565,
+    53852597, 53852629, 53852661, 53852693, 53852725, 53852757, 53852789, 53852821,
+    # Strip 19 (bit 0 first)
+    53851572, 53851604, 53851636, 53851668, 53851700, 53851732, 53851764, 53851796,
+    53851828, 53851860, 53851892, 53851924, 53851956, 53851988, 53852020, 53852052,
+    53852084, 53852116, 53852148, 53852180, 53852212, 53852244, 53852276, 53852308,
+    53852340, 53852372, 53852404, 53852436, 53852468, 53852500, 53852532, 53852564,
+    53852596, 53852628, 53852660, 53852692, 53852724, 53852756, 53852788, 53852820,
+    # Strip 20 (bit 0 first)
+    53851571, 53851603, 53851635, 53851667, 53851699, 53851731, 53851763, 53851795,
+    53851827, 53851859, 53851891, 53851923, 53851955, 53851987, 53852019, 53852051,
+    53852083, 53852115, 53852147, 53852179, 53852211, 53852243, 53852275, 53852307,
+    53852339, 53852371, 53852403, 53852435, 53852467, 53852499, 53852531, 53852563,
+    53852595, 53852627, 53852659, 53852691, 53852723, 53852755, 53852787, 53852819,
+    # Strip 21 (bit 0 first)
+    53851570, 53851602, 53851634, 53851666, 53851698, 53851730, 53851762, 53851794,
+    53851826, 53851858, 53851890, 53851922, 53851954, 53851986, 53852018, 53852050,
+    53852082, 53852114, 53852146, 53852178, 53852210, 53852242, 53852274, 53852306,
+    53852338, 53852370, 53852402, 53852434, 53852466, 53852498, 53852530, 53852562,
+    53852594, 53852626, 53852658, 53852690, 53852722, 53852754, 53852786, 53852818,
+    # Strip 22 (bit 0 first)
+    53851569, 53851601, 53851633, 53851665, 53851697, 53851729, 53851761, 53851793,
+    53851825, 53851857, 53851889, 53851921, 53851953, 53851985, 53852017, 53852049,
+    53852081, 53852113, 53852145, 53852177, 53852209, 53852241, 53852273, 53852305,
+    53852337, 53852369, 53852401, 53852433, 53852465, 53852497, 53852529, 53852561,
+    53852593, 53852625, 53852657, 53852689, 53852721, 53852753, 53852785, 53852817,
+    # Strip 23 (bit 0 first)
+    53851568, 53851600, 53851632, 53851664, 53851696, 53851728, 53851760, 53851792,
+    53851824, 53851856, 53851888, 53851920, 53851952, 53851984, 53852016, 53852048,
+    53852080, 53852112, 53852144, 53852176, 53852208, 53852240, 53852272, 53852304,
+    53852336, 53852368, 53852400, 53852432, 53852464, 53852496, 53852528, 53852560,
+    53852592, 53852624, 53852656, 53852688, 53852720, 53852752, 53852784, 53852816,
+    # Strip 24 (bit 0 first)
+    53851583, 53851615, 53851647, 53851679, 53851711, 53851743, 53851775, 53851807,
+    53851839, 53851871, 53851903, 53851935, 53851967, 53851999, 53852031, 53852063,
+    53852095, 53852127, 53852159, 53852191, 53852223, 53852255, 53852287, 53852319,
+    53852351, 53852383, 53852415, 53852447, 53852479, 53852511, 53852543, 53852575,
+    53852607, 53852639, 53852671, 53852703, 53852735, 53852767, 53852799, 53852831,
+    # Strip 25 (bit 0 first)
+    53851582, 53851614, 53851646, 53851678, 53851710, 53851742, 53851774, 53851806,
+    53851838, 53851870, 53851902, 53851934, 53851966, 53851998, 53852030, 53852062,
+    53852094, 53852126, 53852158, 53852190, 53852222, 53852254, 53852286, 53852318,
+    53852350, 53852382, 53852414, 53852446, 53852478, 53852510, 53852542, 53852574,
+    53852606, 53852638, 53852670, 53852702, 53852734, 53852766, 53852798, 53852830,
+    # Strip 26 (bit 0 first)
+    53851581, 53851613, 53851645, 53851677, 53851709, 53851741, 53851773, 53851805,
+    53851837, 53851869, 53851901, 53851933, 53851965, 53851997, 53852029, 53852061,
+    53852093, 53852125, 53852157, 53852189, 53852221, 53852253, 53852285, 53852317,
+    53852349, 53852381, 53852413, 53852445, 53852477, 53852509, 53852541, 53852573,
+    53852605, 53852637, 53852669, 53852701, 53852733, 53852765, 53852797, 53852829,
+    # Strip 27 (bit 0 first)
+    53851580, 53851612, 53851644, 53851676, 53851708, 53851740, 53851772, 53851804,
+    53851836, 53851868, 53851900, 53851932, 53851964, 53851996, 53852028, 53852060,
+    53852092, 53852124, 53852156, 53852188, 53852220, 53852252, 53852284, 53852316,
+    53852348, 53852380, 53852412, 53852444, 53852476, 53852508, 53852540, 53852572,
+    53852604, 53852636, 53852668, 53852700, 53852732, 53852764, 53852796, 53852828,
+    # Strip 28 (bit 0 first)
+    53851579, 53851611, 53851643, 53851675, 53851707, 53851739, 53851771, 53851803,
+    53851835, 53851867, 53851899, 53851931, 53851963, 53851995, 53852027, 53852059,
+    53852091, 53852123, 53852155, 53852187, 53852219, 53852251, 53852283, 53852315,
+    53852347, 53852379, 53852411, 53852443, 53852475, 53852507, 53852539, 53852571,
+    53852603, 53852635, 53852667, 53852699, 53852731, 53852763, 53852795, 53852827,
+    # Strip 29 (bit 0 first)
+    53851578, 53851610, 53851642, 53851674, 53851706, 53851738, 53851770, 53851802,
+    53851834, 53851866, 53851898, 53851930, 53851962, 53851994, 53852026, 53852058,
+    53852090, 53852122, 53852154, 53852186, 53852218, 53852250, 53852282, 53852314,
+    53852346, 53852378, 53852410, 53852442, 53852474, 53852506, 53852538, 53852570,
+    53852602, 53852634, 53852666, 53852698, 53852730, 53852762, 53852794, 53852826,
+    # Strip 30 (bit 0 first)
+    53851577, 53851609, 53851641, 53851673, 53851705, 53851737, 53851769, 53851801,
+    53851833, 53851865, 53851897, 53851929, 53851961, 53851993, 53852025, 53852057,
+    53852089, 53852121, 53852153, 53852185, 53852217, 53852249, 53852281, 53852313,
+    53852345, 53852377, 53852409, 53852441, 53852473, 53852505, 53852537, 53852569,
+    53852601, 53852633, 53852665, 53852697, 53852729, 53852761, 53852793, 53852825,
+    # Strip 31 (bit 0 first)
+    53851576, 53851608, 53851640, 53851672, 53851704, 53851736, 53851768, 53851800,
+    53851832, 53851864, 53851896, 53851928, 53851960, 53851992, 53852024, 53852056,
+    53852088, 53852120, 53852152, 53852184, 53852216, 53852248, 53852280, 53852312,
+    53852344, 53852376, 53852408, 53852440, 53852472, 53852504, 53852536, 53852568,
+    53852600, 53852632, 53852664, 53852696, 53852728, 53852760, 53852792, 53852824,
+]
+resources = [
+    "GPIO.032.000.0:COMBOUT", "GPIO.056.000.0:COMBOUT",
+    "CMUXCR.005.000:SELECT.2", "CMUXCR.005.000:SELECT.5",
+    "RCLK.000.018.0018", "RCLK.000.018.0021",
+    "TCLK.013.018.0000", "TCLK.016.018.0000", "TCLK.017.018.0000",
+    "GIN.013.018.0000", "GIN.013.018.0002", "GIN.016.018.0000", "GIN.016.018.0002",
+    "GOUT.013.018.0002", "GOUT.013.018.0004", "GOUT.017.018.0003", "GOUT.017.018.0005",
+    "GCLK.000.036.0004", "GCLKFB.022.018.0000", "GCLK.000.036.0012", "RCLK.000.018.0016",
+    "SCLK.015.000.0000", "SCLK.015.000.0001", "HCLK.000.018.0000", "HCLK.016.018.0000",
+    "0.A", "0.B", "0.C", "0.D", "0.E0", "0.F0", "0.E1", "0.F1", "0.T", "0.BT",
+    "5.A", "5.B", "5.C", "5.D", "5.E0", "5.F0", "5.E1", "5.F1", "5.T", "5.BT",
+    "0.top", "0.bottom", "5.top", "5.bottom",
+]
+wires = [
+    "GPIO.032.000.0:COMBOUT", "GPIO.056.000.0:COMBOUT",
+    "CMUXCR.005.000:SELECT.2", "CMUXCR.005.000:SELECT.5",
+    "RCLK.000.018.0018", "RCLK.000.018.0021",
+    "SCLK.015.000.0000", "SCLK.015.000.0001",
+    "SCLKB1.015.018.0000", "SCLKB1.015.018.0006",
+    "SCLKB2.015.018.0002", "SCLKB2.015.018.0008",
+    "HCLK.000.018.0000", "HCLK.016.018.0000",
+    "HCLKB.000.018.0000", "HCLKB.016.018.0000",
+    "XCLKB1.013.018.0000", "XCLKB1.016.018.0000", "XCLKB1.017.018.0000",
+    "XCLKB2A.013.018.0000", "XCLKB2A.016.018.0000", "XCLKB2A.017.018.0000",
+    "TCLK.013.018.0000", "TCLK.016.018.0000", "TCLK.017.018.0000",
+    "GIN.013.018.0000", "GIN.013.018.0002", "GIN.016.018.0000", "GIN.016.018.0002",
+    "H3.014.018.0000", "H3.014.018.0017", "TD.017.018.0033", "TD.013.018.0007",
+    "GOUT.013.018.0002", "GOUT.013.018.0004", "GOUT.017.018.0003", "GOUT.017.018.0005",
+    "GCLK.000.036.0004", "GCLKFB.022.018.0000", "GCLK.000.036.0012", "RCLK.000.018.0016",
+    "0.A", "0.B", "0.C", "0.D", "0.E0", "0.F0", "0.E1", "0.F1", "0.T", "0.BT",
+    "5.A", "5.B", "5.C", "5.D", "5.E0", "5.F0", "5.E1", "5.F1", "5.T", "5.BT",
+]
+sites = [
+    # SELECT is an observation before the uncharacterized CLKOUT driver.
+    {name="GPIO.032.000.0:COMBOUT", mode="source", pad="GPIO.032.000.0:COMBOUT", x=32, y=0, resources=["GPIO.032.000.0:COMBOUT"], pins={pin="GPIO.032.000.0:COMBOUT"}},
+    {name="GPIO.056.000.0:COMBOUT", mode="source", pad="GPIO.056.000.0:COMBOUT", x=56, y=0, resources=["GPIO.056.000.0:COMBOUT"], pins={pin="GPIO.056.000.0:COMBOUT"}},
+    {name="CMUXCR.005.000:SELECT.2", mode="observe", pad="CMUXCR.005.000:SELECT.2", x=5, y=0, resources=["CMUXCR.005.000:SELECT.2"], pins={pin="CMUXCR.005.000:SELECT.2"}},
+    {name="CMUXCR.005.000:SELECT.5", mode="observe", pad="CMUXCR.005.000:SELECT.5", x=5, y=0, resources=["CMUXCR.005.000:SELECT.5"], pins={pin="CMUXCR.005.000:SELECT.5"}},
+    {name="RCLK.000.018.0018", mode="source", pad="RCLK.000.018.0018", x=0, y=18, resources=["RCLK.000.018.0018"], pins={pin="RCLK.000.018.0018"}},
+    {name="RCLK.000.018.0021", mode="source", pad="RCLK.000.018.0021", x=0, y=18, resources=["RCLK.000.018.0021"], pins={pin="RCLK.000.018.0021"}},
+    {name="TCLK.013.018.0000", mode="observe", pad="TCLK.013.018.0000", x=13, y=18, resources=["TCLK.013.018.0000"], pins={pin="TCLK.013.018.0000"}},
+    {name="TCLK.016.018.0000", mode="observe", pad="TCLK.016.018.0000", x=16, y=18, resources=["TCLK.016.018.0000"], pins={pin="TCLK.016.018.0000"}},
+    {name="TCLK.017.018.0000", mode="observe", pad="TCLK.017.018.0000", x=17, y=18, resources=["TCLK.017.018.0000"], pins={pin="TCLK.017.018.0000"}},
+    {name="GIN.013.018.0000", mode="source", pad="GIN.013.018.0000", x=13, y=18, resources=["GIN.013.018.0000"], pins={pin="GIN.013.018.0000"}},
+    {name="GIN.013.018.0002", mode="source", pad="GIN.013.018.0002", x=13, y=18, resources=["GIN.013.018.0002"], pins={pin="GIN.013.018.0002"}},
+    {name="GIN.016.018.0000", mode="source", pad="GIN.016.018.0000", x=16, y=18, resources=["GIN.016.018.0000"], pins={pin="GIN.016.018.0000"}},
+    {name="GIN.016.018.0002", mode="source", pad="GIN.016.018.0002", x=16, y=18, resources=["GIN.016.018.0002"], pins={pin="GIN.016.018.0002"}},
+    {name="GOUT.013.018.0002", mode="observe", pad="GOUT.013.018.0002", x=13, y=18, resources=["GOUT.013.018.0002"], pins={pin="GOUT.013.018.0002"}},
+    {name="GOUT.013.018.0004", mode="observe", pad="GOUT.013.018.0004", x=13, y=18, resources=["GOUT.013.018.0004"], pins={pin="GOUT.013.018.0004"}},
+    {name="GOUT.017.018.0003", mode="observe", pad="GOUT.017.018.0003", x=17, y=18, resources=["GOUT.017.018.0003"], pins={pin="GOUT.017.018.0003"}},
+    {name="GOUT.017.018.0005", mode="observe", pad="GOUT.017.018.0005", x=17, y=18, resources=["GOUT.017.018.0005"], pins={pin="GOUT.017.018.0005"}},
+    {name="0.A", mode="address", pad="0.A", x=16, y=18, resources=["0.A"], pins={pin="0.A"}},
+    {name="0.B", mode="address", pad="0.B", x=16, y=18, resources=["0.B"], pins={pin="0.B"}},
+    {name="0.C", mode="address", pad="0.C", x=16, y=18, resources=["0.C"], pins={pin="0.C"}},
+    {name="0.D", mode="address", pad="0.D", x=16, y=18, resources=["0.D"], pins={pin="0.D"}},
+    {name="0.E0", mode="address", pad="0.E0", x=16, y=18, resources=["0.E0"], pins={pin="0.E0"}},
+    {name="0.F0", mode="address", pad="0.F0", x=16, y=18, resources=["0.F0"], pins={pin="0.F0"}},
+    {name="0.E1", mode="address", pad="0.E1", x=16, y=18, resources=["0.E1"], pins={pin="0.E1"}},
+    {name="0.F1", mode="address", pad="0.F1", x=16, y=18, resources=["0.F1"], pins={pin="0.F1"}},
+    {name="0.T", mode="result", pad="0.T", x=16, y=18, resources=["0.T"], pins={pin="0.T"}},
+    {name="0.BT", mode="result", pad="0.BT", x=16, y=18, resources=["0.BT"], pins={pin="0.BT"}},
+    {name="5.A", mode="address", pad="5.A", x=16, y=18, resources=["5.A"], pins={pin="5.A"}},
+    {name="5.B", mode="address", pad="5.B", x=16, y=18, resources=["5.B"], pins={pin="5.B"}},
+    {name="5.C", mode="address", pad="5.C", x=16, y=18, resources=["5.C"], pins={pin="5.C"}},
+    {name="5.D", mode="address", pad="5.D", x=16, y=18, resources=["5.D"], pins={pin="5.D"}},
+    {name="5.E0", mode="address", pad="5.E0", x=16, y=18, resources=["5.E0"], pins={pin="5.E0"}},
+    {name="5.F0", mode="address", pad="5.F0", x=16, y=18, resources=["5.F0"], pins={pin="5.F0"}},
+    {name="5.E1", mode="address", pad="5.E1", x=16, y=18, resources=["5.E1"], pins={pin="5.E1"}},
+    {name="5.F1", mode="address", pad="5.F1", x=16, y=18, resources=["5.F1"], pins={pin="5.F1"}},
+    {name="5.T", mode="result", pad="5.T", x=16, y=18, resources=["5.T"], pins={pin="5.T"}},
+    {name="5.BT", mode="result", pad="5.BT", x=16, y=18, resources=["5.BT"], pins={pin="5.BT"}},
+
+    # E_0 and E_1 use separate table halves, with a common ARITH_SEL = LUT.
+    {name="0.top", mode="top0", x=16, y=18, resources=["0.top"], base=0, pins={A="0.A", B="0.B", C="0.C", E0="0.E0", F0="0.F0", Q="0.T"}, writes=[
+        {bit=10563544,value=false}, {bit=10556504,value=false}, {bit=10563480,value=false}, {bit=10556440,value=false},
+        {bit=10605816,value=false}, {bit=10669144,value=true}, {bit=10612856,value=true},
+    ]},
+    {name="0.bottom", mode="bottom0", x=16, y=18, resources=["0.bottom"], base=0, pins={A="0.A", B="0.B", D="0.D", E1="0.E1", F1="0.F1", Q="0.BT"}, writes=[
+        {bit=10563416,value=false}, {bit=10556376,value=false}, {bit=10563352,value=false}, {bit=10556312,value=false},
+        {bit=10605816,value=false}, {bit=10669144,value=true}, {bit=10612856,value=true},
+    ]},
+    {name="5.top", mode="top5", x=16, y=18, resources=["5.top"], base=0, pins={A="5.A", B="5.B", C="5.C", E0="5.E0", F0="5.F0", Q="5.T"}, writes=[
+        {bit=10560888,value=false}, {bit=10553848,value=false}, {bit=10560952,value=false}, {bit=10553912,value=false},
+        {bit=10603096,value=false}, {bit=10666488,value=true}, {bit=10610136,value=true},
+    ]},
+    {name="5.bottom", mode="bottom5", x=16, y=18, resources=["5.bottom"], base=0, pins={A="5.A", B="5.B", D="5.D", E1="5.E1", F1="5.F1", Q="5.BT"}, writes=[
+        {bit=10561016,value=false}, {bit=10553976,value=false}, {bit=10561080,value=false}, {bit=10554040,value=false},
+        {bit=10603096,value=false}, {bit=10666488,value=true}, {bit=10610136,value=true},
+    ]},
+
+    # Additional input and output taps. The two RCLK edges are in the switch list.
+    {name="GCLK.000.036.0004", mode="source", x=0, y=36, resources=["GCLK.000.036.0004"], pad="GCLK.000.036.0004", pins={pin="GCLK.000.036.0004"}},
+    {name="GCLKFB.022.018.0000", mode="source", x=22, y=18, resources=["GCLKFB.022.018.0000"], pad="GCLKFB.022.018.0000", pins={pin="GCLKFB.022.018.0000"}},
+    {name="GCLK.000.036.0012", mode="source", x=0, y=36, resources=["GCLK.000.036.0012"], pad="GCLK.000.036.0012", pins={pin="GCLK.000.036.0012"}},
+    {name="RCLK.000.018.0016", mode="source", x=0, y=18, resources=["RCLK.000.018.0016"], pad="RCLK.000.018.0016", pins={pin="RCLK.000.018.0016"}},
+    {name="HCLK.000.018.0000", mode="observe", x=0, y=18, resources=["HCLK.000.018.0000"], pad="HCLK.000.018.0000", pins={pin="HCLK.000.018.0000"}},
+    {name="HCLK.016.018.0000", mode="observe", x=16, y=18, resources=["HCLK.016.018.0000"], pad="HCLK.016.018.0000", pins={pin="HCLK.016.018.0000"}},
+    {name="GCLK.000.036.0004->SCLK.015.000.0000", mode="sclk", x=15, y=0, resources=["SCLK.015.000.0000"], pins={tap="GCLK.000.036.0004", branch="SCLK.015.000.0000"}, writes=[{bit=10365210, value=true}, {bit=10372250, value=false}, {bit=10379290, value=false}, {bit=10386330, value=false}, {bit=10393370, value=false}]},
+    {name="GCLKFB.022.018.0000->SCLK.015.000.0000", mode="sclk", x=15, y=0, resources=["SCLK.015.000.0000"], pins={tap="GCLKFB.022.018.0000", branch="SCLK.015.000.0000"}, writes=[{bit=10365210, value=false}, {bit=10372250, value=false}, {bit=10379290, value=true}, {bit=10386330, value=false}, {bit=10393370, value=false}]},
+    {name="GCLK.000.036.0012->SCLK.015.000.0001", mode="sclk", x=15, y=0, resources=["SCLK.015.000.0001"], pins={tap="GCLK.000.036.0012", branch="SCLK.015.000.0001"}, writes=[{bit=10369499, value=true}, {bit=10376539, value=false}, {bit=10383579, value=false}, {bit=10390619, value=false}, {bit=10397659, value=false}]},
+    {name="RCLK.000.018.0016->SCLK.015.000.0001", mode="sclk", x=15, y=0, resources=["SCLK.015.000.0001"], pins={tap="RCLK.000.018.0016", branch="SCLK.015.000.0001"}, writes=[{bit=10369499, value=false}, {bit=10376539, value=false}, {bit=10383579, value=false}, {bit=10390619, value=true}, {bit=10397659, value=false}]},
+]
+
+[modes.source]
+role = "input"
+output = "pin"
+
+[modes.observe]
+role = "output"
+input = "pin"
+
+# Each SCLK mux selects one source and inverts its level.
+[modes.sclk]
+role = "fixed"
+inputs = ["tap"]
+output = "branch"
+truth = "10"
+
+# LAB.016.018, slots 0 and 5. Within a half, offsets follow physical mask row order.
+[modes.address]
+role = "input"
+output = "pin"
+
+[modes.result]
+role = "output"
+input = "pin"
+
+# Each half has one 16-entry and two 8-entry banks.
+[modes.top0]
+role = "logic"
+inputs = ["A", "B", "C", "E0", "F0"]
+output = "Q"
+result = "selected"
+nodes = [
+    {name="A4", op="table", address=["A","B","C","E0"], offsets=[10570456,10577496,10577528,10584568,10584536,10591576,10591608,10598648,10633848,10626808,10626776,10619736,10619768,10612728,10612696,10605656]},
+    {name="B3", op="table", address=["A","B","C"], offsets=[10640856,10647896,10647928,10654968,10654936,10661976,10662008,10669048]},
+    {name="C3", op="table", address=["A","B","C"], offsets=[10704248,10697208,10697176,10690136,10690168,10683128,10683096,10676056]},
+    {name="pair", op="mux", select="E0", low="B3", high="C3"},
+    {name="selected", op="mux", select="F0", low="A4", high="pair"},
+]
+
+[modes.bottom0]
+role = "logic"
+inputs = ["A", "B", "D", "E1", "F1"]
+output = "Q"
+result = "selected"
+nodes = [
+    {name="D4", op="table", address=["A","B","D","E1"], offsets=[10570392,10577432,10577464,10584504,10584472,10591512,10591544,10598584,10633784,10626744,10626712,10619672,10619704,10612664,10612632,10605592]},
+    {name="E3", op="table", address=["A","B","D"], offsets=[10640792,10647832,10647864,10654904,10654872,10661912,10661944,10668984]},
+    {name="F3", op="table", address=["A","B","D"], offsets=[10704184,10697144,10697112,10690072,10690104,10683064,10683032,10675992]},
+    {name="pair", op="mux", select="E1", low="E3", high="F3"},
+    {name="selected", op="mux", select="F1", low="D4", high="pair"},
+]
+
+[modes.top5]
+role = "logic"
+inputs = ["A", "B", "C", "E0", "F0"]
+output = "Q"
+result = "selected"
+nodes = [
+    {name="A4", op="table", address=["A","B","C","E0"], offsets=[10568056,10575096,10575064,10582104,10582136,10589176,10589144,10596184,10631384,10624344,10624376,10617336,10617304,10610264,10610296,10603256]},
+    {name="B3", op="table", address=["A","B","C"], offsets=[10638456,10645496,10645464,10652504,10652536,10659576,10659544,10666584]},
+    {name="C3", op="table", address=["A","B","C"], offsets=[10701784,10694744,10694776,10687736,10687704,10680664,10680696,10673656]},
+    {name="pair", op="mux", select="E0", low="B3", high="C3"},
+    {name="selected", op="mux", select="F0", low="A4", high="pair"},
+]
+
+[modes.bottom5]
+role = "logic"
+inputs = ["A", "B", "D", "E1", "F1"]
+output = "Q"
+result = "selected"
+nodes = [
+    {name="D4", op="table", address=["A","B","D","E1"], offsets=[10568120,10575160,10575128,10582168,10582200,10589240,10589208,10596248,10631448,10624408,10624440,10617400,10617368,10610328,10610360,10603320]},
+    {name="E3", op="table", address=["A","B","D"], offsets=[10638520,10645560,10645528,10652568,10652600,10659640,10659608,10666648]},
+    {name="F3", op="table", address=["A","B","D"], offsets=[10701848,10694808,10694840,10687800,10687768,10680728,10680760,10673720]},
+    {name="pair", op="mux", select="E1", low="E3", high="F3"},
+    {name="selected", op="mux", select="F1", low="D4", high="pair"},
+]
+
+# CMUXCR.005.000 per-output fields, low bit first:
+# CLKPIN_SEL_0, INPUT_SEL (8), ENABLE_REGISTER_MODE (VCC), ENABLE_REGISTER_POWER_UP (code 0).
+# No edge joins SELECT to RCLK. The two output polarities are unknown.
+[[switches]]
+name = "clkpin0_to_sel2"
+from = "GPIO.032.000.0:COMBOUT"
+to = "CMUXCR.005.000:SELECT.2"
+writes = [
+    {bit=53847936,value=false},
+    {bit=53847392,value=false}, {bit=53847584,value=false}, {bit=53847648,value=false}, {bit=53847168,value=true},
+    {bit=53848288,value=true}, {bit=53848032,value=true}, {bit=53846048,value=false},
+]
+
+[[switches]]
+name = "clkpin2_to_sel2"
+from = "GPIO.056.000.0:COMBOUT"
+to = "CMUXCR.005.000:SELECT.2"
+writes = [
+    {bit=53847936,value=true},
+    {bit=53847392,value=false}, {bit=53847584,value=false}, {bit=53847648,value=false}, {bit=53847168,value=true},
+    {bit=53848288,value=true}, {bit=53848032,value=true}, {bit=53846048,value=false},
+]
+
+[[switches]]
+name = "clkpin0_to_sel5"
+from = "GPIO.032.000.0:COMBOUT"
+to = "CMUXCR.005.000:SELECT.5"
+writes = [
+    {bit=53846784,value=false},
+    {bit=53847456,value=false}, {bit=53847712,value=false}, {bit=53847808,value=false}, {bit=53847072,value=true},
+    {bit=53847968,value=true}, {bit=53848000,value=true}, {bit=53845920,value=false},
+]
+
+[[switches]]
+name = "clkpin2_to_sel5"
+from = "GPIO.056.000.0:COMBOUT"
+to = "CMUXCR.005.000:SELECT.5"
+writes = [
+    {bit=53846784,value=true},
+    {bit=53847456,value=false}, {bit=53847712,value=false}, {bit=53847808,value=false}, {bit=53847072,value=true},
+    {bit=53847968,value=true}, {bit=53848000,value=true}, {bit=53845920,value=false},
+]
+
+# Each programmable route writes every bit of its physical selector.
+[[switches]]
+name = "RCLK.000.018.0018->SCLK.015.000.0000"
+from = "RCLK.000.018.0018"
+to = "SCLK.015.000.0000"
+invert = true
+writes = [
+    {bit=10365210,value=false}, {bit=10372250,value=true}, {bit=10379290,value=false}, {bit=10386330,value=false},
+    {bit=10393370,value=false},
+]
+
+[[switches]]
+name = "SCLK.015.000.0000->SCLKB1.015.018.0000"
+from = "SCLK.015.000.0000"
+to = "SCLKB1.015.018.0000"
+writes = []
+
+[[switches]]
+name = "SCLKB1.015.018.0000->SCLKB2.015.018.0002"
+from = "SCLKB1.015.018.0000"
+to = "SCLKB2.015.018.0002"
+invert = true
+writes = []
+
+[[switches]]
+name = "SCLKB2.015.018.0002->HCLK.000.018.0000"
+from = "SCLKB2.015.018.0002"
+to = "HCLK.000.018.0000"
+invert = true
+writes = [
+    {bit=10366328,value=false}, {bit=10366360,value=true}, {bit=10366392,value=false}, {bit=10366424,value=false},
+    {bit=10366456,value=false}, {bit=10373336,value=false}, {bit=10373368,value=false}, {bit=10373400,value=true},
+    {bit=10373432,value=false}, {bit=10373464,value=false}, {bit=10373496,value=false},
+]
+
+[[switches]]
+name = "SCLKB2.015.018.0002->HCLK.016.018.0000"
+from = "SCLKB2.015.018.0002"
+to = "HCLK.016.018.0000"
+invert = true
+writes = [
+    {bit=10380408,value=false}, {bit=10380440,value=true}, {bit=10380472,value=false}, {bit=10380504,value=false},
+    {bit=10380536,value=false}, {bit=10387416,value=false}, {bit=10387448,value=false}, {bit=10387480,value=true},
+    {bit=10387512,value=false}, {bit=10387544,value=false}, {bit=10387576,value=false},
+]
+
+[[switches]]
+name = "RCLK.000.018.0021->SCLK.015.000.0001"
+from = "RCLK.000.018.0021"
+to = "SCLK.015.000.0001"
+invert = true
+writes = [
+    {bit=10369499,value=false}, {bit=10376539,value=false}, {bit=10383579,value=true}, {bit=10390619,value=false},
+    {bit=10397659,value=false},
+]
+
+[[switches]]
+name = "SCLK.015.000.0001->SCLKB1.015.018.0006"
+from = "SCLK.015.000.0001"
+to = "SCLKB1.015.018.0006"
+writes = []
+
+[[switches]]
+name = "SCLKB1.015.018.0006->SCLKB2.015.018.0008"
+from = "SCLKB1.015.018.0006"
+to = "SCLKB2.015.018.0008"
+invert = true
+writes = []
+
+[[switches]]
+name = "SCLKB2.015.018.0008->HCLK.000.018.0000"
+from = "SCLKB2.015.018.0008"
+to = "HCLK.000.018.0000"
+invert = true
+writes = [
+    {bit=10366328,value=false}, {bit=10366360,value=true}, {bit=10366392,value=true}, {bit=10366424,value=false},
+    {bit=10366456,value=false}, {bit=10373336,value=false}, {bit=10373368,value=false}, {bit=10373400,value=false},
+    {bit=10373432,value=false}, {bit=10373464,value=false}, {bit=10373496,value=false},
+]
+
+[[switches]]
+name = "SCLKB2.015.018.0008->HCLK.016.018.0000"
+from = "SCLKB2.015.018.0008"
+to = "HCLK.016.018.0000"
+invert = true
+writes = [
+    {bit=10380408,value=false}, {bit=10380440,value=true}, {bit=10380472,value=true}, {bit=10380504,value=false},
+    {bit=10380536,value=false}, {bit=10387416,value=false}, {bit=10387448,value=false}, {bit=10387480,value=false},
+    {bit=10387512,value=false}, {bit=10387544,value=false}, {bit=10387576,value=false},
+]
+
+[[switches]]
+name = "HCLK.000.018.0000->HCLKB.000.018.0000"
+from = "HCLK.000.018.0000"
+to = "HCLKB.000.018.0000"
+writes = []
+
+[[switches]]
+name = "HCLK.016.018.0000->HCLKB.016.018.0000"
+from = "HCLK.016.018.0000"
+to = "HCLKB.016.018.0000"
+writes = []
+
+[[switches]]
+name = "HCLKB.000.018.0000->XCLKB1.013.018.0000"
+from = "HCLKB.000.018.0000"
+to = "XCLKB1.013.018.0000"
+invert = true
+writes = []
+
+[[switches]]
+name = "XCLKB1.013.018.0000->XCLKB2A.013.018.0000"
+from = "XCLKB1.013.018.0000"
+to = "XCLKB2A.013.018.0000"
+invert = true
+writes = []
+
+[[switches]]
+name = "XCLKB2A.013.018.0000->TCLK.013.018.0000"
+from = "XCLKB2A.013.018.0000"
+to = "TCLK.013.018.0000"
+invert = true
+writes = [
+    {bit=7323736,value=false}, {bit=7323768,value=false}, {bit=7323800,value=false}, {bit=7323832,value=false},
+    {bit=7323864,value=false}, {bit=7323896,value=true},
+]
+
+[[switches]]
+name = "HCLKB.016.018.0000->XCLKB1.016.018.0000"
+from = "HCLKB.016.018.0000"
+to = "XCLKB1.016.018.0000"
+invert = true
+writes = []
+
+[[switches]]
+name = "XCLKB1.016.018.0000->XCLKB2A.016.018.0000"
+from = "XCLKB1.016.018.0000"
+to = "XCLKB2A.016.018.0000"
+invert = true
+writes = []
+
+[[switches]]
+name = "XCLKB2A.016.018.0000->TCLK.016.018.0000"
+from = "XCLKB2A.016.018.0000"
+to = "TCLK.016.018.0000"
+invert = true
+writes = [
+    {bit=10400216,value=false}, {bit=10400248,value=false}, {bit=10400280,value=false}, {bit=10400312,value=false},
+    {bit=10400344,value=false}, {bit=10400376,value=true},
+]
+
+[[switches]]
+name = "HCLKB.016.018.0000->XCLKB1.017.018.0000"
+from = "HCLKB.016.018.0000"
+to = "XCLKB1.017.018.0000"
+invert = true
+writes = []
+
+[[switches]]
+name = "XCLKB1.017.018.0000->XCLKB2A.017.018.0000"
+from = "XCLKB1.017.018.0000"
+to = "XCLKB2A.017.018.0000"
+invert = true
+writes = []
+
+[[switches]]
+name = "XCLKB2A.017.018.0000->TCLK.017.018.0000"
+from = "XCLKB2A.017.018.0000"
+to = "TCLK.017.018.0000"
+invert = true
+writes = [
+    {bit=10815576,value=false}, {bit=10815608,value=false}, {bit=10815640,value=false}, {bit=10815672,value=false},
+    {bit=10815704,value=false}, {bit=10815736,value=true},
+]
+
+[[switches]]
+name = "GIN.013.018.0000->H3.014.018.0000"
+from = "GIN.013.018.0000"
+to = "H3.014.018.0000"
+claims = { h3=1 }
+writes = [
+    {bit=7754520,value=false}, {bit=7754552,value=false}, {bit=7754584,value=false}, {bit=7754616,value=false},
+    {bit=7761560,value=false}, {bit=7761592,value=false}, {bit=7761624,value=false}, {bit=7761656,value=true},
+]
+
+[[switches]]
+name = "GIN.013.018.0002->H3.014.018.0000"
+from = "GIN.013.018.0002"
+to = "H3.014.018.0000"
+claims = { h3=1 }
+writes = [
+    {bit=7754520,value=false}, {bit=7754552,value=false}, {bit=7754584,value=true}, {bit=7754616,value=false},
+    {bit=7761560,value=true}, {bit=7761592,value=false}, {bit=7761624,value=false}, {bit=7761656,value=false},
+]
+
+[[switches]]
+name = "H3.014.018.0000->TD.017.018.0033"
+from = "H3.014.018.0000"
+to = "TD.017.018.0033"
+writes = [
+    {bit=10774552,value=false}, {bit=10774584,value=true}, {bit=10774616,value=false}, {bit=10774648,value=true},
+    {bit=10781592,value=false}, {bit=10781624,value=false}, {bit=10781656,value=false}, {bit=10781688,value=false},
+]
+
+[[switches]]
+name = "GIN.016.018.0000->H3.014.018.0017"
+from = "GIN.016.018.0000"
+to = "H3.014.018.0017"
+claims = { h3=1 }
+writes = [
+    {bit=10802712,value=false}, {bit=10802744,value=true}, {bit=10802776,value=false}, {bit=10802808,value=false},
+    {bit=10809752,value=true}, {bit=10809784,value=false}, {bit=10809816,value=false}, {bit=10809848,value=false},
+]
+
+[[switches]]
+name = "GIN.016.018.0002->H3.014.018.0017"
+from = "GIN.016.018.0002"
+to = "H3.014.018.0017"
+claims = { h3=1 }
+writes = [
+    {bit=10802712,value=false}, {bit=10802744,value=false}, {bit=10802776,value=true}, {bit=10802808,value=false},
+    {bit=10809752,value=true}, {bit=10809784,value=false}, {bit=10809816,value=false}, {bit=10809848,value=false},
+]
+
+[[switches]]
+name = "H3.014.018.0017->TD.013.018.0007"
+from = "H3.014.018.0017"
+to = "TD.013.018.0007"
+writes = [
+    {bit=7739544,value=false}, {bit=7739576,value=false}, {bit=7739608,value=true}, {bit=7739640,value=false},
+    {bit=7746584,value=true}, {bit=7746616,value=false}, {bit=7746648,value=false}, {bit=7746680,value=false},
+]
+
+[[switches]]
+name = "TD.017.018.0033->GOUT.017.018.0003"
+from = "TD.017.018.0033"
+to = "GOUT.017.018.0003"
+writes = [
+    {bit=10894360,value=false}, {bit=10894392,value=false}, {bit=10901400,value=false}, {bit=10901432,value=false},
+    {bit=10929560,value=false}, {bit=10929592,value=false}, {bit=10936600,value=false}, {bit=10936632,value=false},
+    {bit=10943640,value=false}, {bit=10943672,value=true}, {bit=10957720,value=true}, {bit=10964760,value=false},
+    {bit=10964792,value=false},
+]
+
+[[switches]]
+name = "TD.017.018.0033->GOUT.017.018.0005"
+from = "TD.017.018.0033"
+to = "GOUT.017.018.0005"
+writes = [
+    {bit=10894232,value=false}, {bit=10894264,value=false}, {bit=10901272,value=false}, {bit=10901304,value=false},
+    {bit=10929432,value=false}, {bit=10929464,value=false}, {bit=10936472,value=false}, {bit=10936504,value=false},
+    {bit=10943512,value=false}, {bit=10943544,value=true}, {bit=10957592,value=true}, {bit=10964632,value=false},
+    {bit=10964664,value=false},
+]
+
+# Pattern 52: the first 12 positions occupy columns 1048..1050 and 1053..1055.
+[[switches]]
+name = "TD.013.018.0007->GOUT.013.018.0002"
+from = "TD.013.018.0007"
+to = "GOUT.013.018.0002"
+writes = [
+    {bit=7381400,value=false}, {bit=7381432,value=false}, {bit=7388440,value=false}, {bit=7388472,value=true},
+    {bit=7395480,value=false}, {bit=7395512,value=false}, {bit=7416600,value=false}, {bit=7416632,value=false},
+    {bit=7423640,value=false}, {bit=7423672,value=false}, {bit=7430680,value=false}, {bit=7430712,value=false},
+    {bit=7465944,value=false}, {bit=7472984,value=true}, {bit=7473016,value=false},
+]
+
+[[switches]]
+name = "TD.013.018.0007->GOUT.013.018.0004"
+from = "TD.013.018.0007"
+to = "GOUT.013.018.0004"
+writes = [
+    {bit=7381272,value=false}, {bit=7381304,value=false}, {bit=7388312,value=false}, {bit=7388344,value=true},
+    {bit=7395352,value=false}, {bit=7395384,value=false}, {bit=7416472,value=false}, {bit=7416504,value=false},
+    {bit=7423512,value=false}, {bit=7423544,value=false}, {bit=7430552,value=false}, {bit=7430584,value=false},
+    {bit=7465816,value=false}, {bit=7472856,value=true}, {bit=7472888,value=false},
+]
+
+# Keep the CRAM source indices unchanged. Prefix and checks consume no configuration bits.
+[recipe]
+order = "lsb"
+crc = "modbus"
+
+# Sync does not contribute to the option block checksum.
+[[recipe.frames]]
+data = [
+    0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff,
+    0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff,
+    0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff,
+    0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff,
+    0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff,
+    0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff,
+    0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff,
+    0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff,
+    0x6a, 0x6a, 0x6a, 0x6a,
+]
+
+[[recipe.frames]]
+reset = true
+source = [53851552, 160]
+
+[[recipe.frames]]
+data = [0, 0]
+checksum = true
+
+# 724 fixed fill bytes; each packet declares at most 256.
+[[recipe.frames]]
+data = [
+    0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff,
+    0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff,
+    0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff,
+    0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff,
+    0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff,
+    0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff,
+    0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff,
+    0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff,
+    0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff,
+    0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff,
+    0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff,
+    0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff,
+    0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff,
+    0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff,
+    0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff,
+    0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff,
+]
+
+[[recipe.frames]]
+data = [
+    0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff,
+    0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff,
+    0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff,
+    0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff,
+    0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff,
+    0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff,
+    0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff,
+    0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff,
+    0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff,
+    0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff,
+    0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff,
+    0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff,
+    0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff,
+    0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff,
+    0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff,
+    0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff,
+]
+
+[[recipe.frames]]
+data = [
+    0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff,
+    0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff,
+    0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff,
+    0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff,
+    0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff,
+    0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff,
+    0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff,
+    0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff,
+    0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff,
+    0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff,
+    0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff,
+    0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff,
+    0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff,
+    0xff, 0xff, 0xff, 0xff,
+]
+
+# Original PRAM pages and CRAM columns follow.
+
+[[recipe.frames]]
+[recipe.frames.bank]
+frame_bytes = 908
+word_bytes = 4
+endian = "little"
+padding = 0
+records = [{region=0, address=0, source=53539200, repeat={count=43}}]
+
+[recipe.frames.bank.record_checks]
+prefix_bytes = 4
+last = [0x2a, 0xc5, 0x01]
+gap_bytes = 2
+crc16_modbus = true
+
+[[recipe.frames]]
+[recipe.frames.bank]
+frame_bytes = 880
+word_bytes = 4
+endian = "little"
+padding = 0
+records = [{region=0, address=0, source=0, repeat={count=7605}}]
+
+[recipe.frames.bank.record_checks]
+prefix_bytes = 28
+first = [0x84, 0x3e, 0x01]
+last = [0x42, 0x9f]
+gap_bytes = 2
+crc16_modbus = true
+
+[recipe.frames.bank.record_checks.plane_crc32]
+polynomial = 0xf4acfb13
+initial = 1
+# Inclusive address pairs. The next start (7605) is a sentinel, not a column.
+zero_ranges = [
+    [318, 573], [1121, 1376], [2099, 2354],
+    [3059, 3314], [3491, 3746], [4174, 4429],
+    [4940, 5195], [5862, 6117], [6530, 6785],
+]
+
+# First postamble: 190 bytes, then an independent checksum.
+[[recipe.frames]]
+reset = true
+data = [0xec, 0x64]
+zero_pad = 188
+
+[[recipe.frames]]
+checksum = true
+
+# Final marker has its own checksum, before the 412-byte fill.
+[[recipe.frames]]
+reset = true
+data = [0xae, 0xfb, 0, 0, 0, 0, 0, 0, 0, 0]
+checksum = true
+
+[[recipe.frames]]
+data = [
+    0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff,
+    0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff,
+    0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff,
+    0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff,
+    0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff,
+    0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff,
+    0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff,
+    0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff,
+    0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff,
+    0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff,
+    0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff,
+    0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff,
+    0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff,
+    0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff,
+    0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff,
+    0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff,
+]
+
+[[recipe.frames]]
+data = [
+    0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff,
+    0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff,
+    0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff,
+    0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff,
+    0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff,
+    0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff,
+    0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff,
+    0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff,
+    0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff,
+    0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff,
+]
