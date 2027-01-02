@@ -135,10 +135,10 @@ fn source(dir: &Path) -> Result<(Description, String, String), String> {
 
 fn compact<T>(
     dir: &Path,
-    decode: impl FnOnce(Vec<u8>, &[u8]) -> Result<(Device, T, String), String>,
+    decode: impl FnOnce(Vec<u8>, &Path) -> Result<(Device, T, String), String>,
 ) -> Result<(Device, T, Value, String), String> {
     let metadata = read(dir, "device.json")?;
-    let switches = read(dir, "switches.bin")?;
+    let switches = dir.join("switches.bin");
     let (device, result, id) = decode(metadata, &switches)?;
     let data = json!({"device.json":id, "switches.bin":device.switches_sha256});
     Ok((device, result, data, id))
@@ -153,7 +153,7 @@ pub(super) fn load(dir: &Path) -> Result<(Description, Value, String), String> {
 fn load_input(dir: &Path, kind: Input) -> Result<(Description, Value, String), String> {
     match kind {
         Input::Legacy => {
-            let (device, graph, data, id) = compact(dir, Device::read_package)?;
+            let (device, graph, data, id) = compact(dir, Device::read_package_file)?;
             let desc = Description {
                 device,
                 graph,
@@ -176,7 +176,7 @@ fn load_input(dir: &Path, kind: Input) -> Result<(Description, Value, String), S
 fn check(dir: &Path) -> Result<Value, String> {
     let kind = input(dir)?;
     if matches!(kind, Input::Legacy) {
-        let (device, count, data, id) = compact(dir, Device::check_package)?;
+        let (device, count, data, id) = compact(dir, Device::check_package_file)?;
         return Ok(summary(&device, count, data, id));
     }
     let (desc, data, id) = load_input(dir, kind)?;

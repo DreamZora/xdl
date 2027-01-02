@@ -130,3 +130,92 @@ fn matching_shapes_cannot_hide_bad_pins_or_aliased_fields() {
         0
     );
 }
+
+#[test]
+fn compact_file_boundaries_preserve_order_offsets_and_error_priority() {
+    use std::fs;
+    let root = std::env::temp_dir().join(format!("xumi-compact-{}", std::process::id()));
+    fs::create_dir(&root).unwrap();
+    let path = root.join("switches.bin");
+    for error in [
+        Device::read_package_file(Vec::new(), &path).unwrap_err(),
+        Device::check_package_file(Vec::new(), &path).unwrap_err(),
+    ] {
+        assert!(error.starts_with(&format!("{}: ", path.display())));
+    }
+
+    // The second header straddles 4 MiB. Its payload alone is larger than
+    // a block and its last word differs from every preceding setting.
+    const WORDS: u32 = 4 * 1024 * 1024 / 4;
+    let mut bytes = Vec::new();
+    for (from, to, flags, count, last) in [
+        (0, 1, 3, WORDS - 5, 5),
+        (2, 3, 7, WORDS + 1, 15),
+        (0, 1, 0x8000_0011, 1, 8),
+    ] {
+        bytes.extend(
+            [from, to, flags, count]
+                .into_iter()
+                .flat_map(u32::to_le_bytes),
+        );
+        bytes.resize(bytes.len() + 4 * (count as usize - 1), 0);
+        bytes.extend(u32::to_le_bytes(last));
+    }
+    fs::write(&path, &bytes).unwrap();
+    let meta = serde_json::to_vec(&metadata(&bytes)).unwrap();
+    let (_, count, id) = Device::check_package_file(meta.clone(), &path).unwrap();
+    let (_, graph, original) = Device::read_package_file(meta.clone(), &path).unwrap();
+    let (_, borrowed, expected_id) = Device::read_package(meta, &bytes).unwrap();
+    assert_eq!(count, 3);
+    assert_eq!(original, expected_id);
+    assert_eq!(id, original);
+    assert_eq!(graph.writes, borrowed.writes);
+    assert_eq!(
+        serde_json::to_value(&graph.edges).unwrap(),
+        serde_json::to_value(borrowed.edges).unwrap()
+    );
+    assert_eq!(graph.settings(graph.edges[2][0]).last(), Some(&15));
+    let last = graph.edges[0][1];
+    assert_eq!((last.start, last.invert), (2 * WORDS - 4, true));
+    assert_eq!(graph.settings(last), [8]);
+
+    let fail = |data: Value, input: &[u8], error: &str| {
+        fs::write(&path, input).unwrap();
+        let meta = serde_json::to_vec(&data).unwrap();
+        assert_eq!(
+            Device::read_package_file(meta.clone(), &path).unwrap_err(),
+            error
+        );
+        assert_eq!(Device::check_package_file(meta, &path).unwrap_err(), error);
+    };
+    let end = bytes.len();
+    bytes[end - 4] = 18;
+    fail(
+        metadata(&bytes),
+        &bytes,
+        "switch 0 -> 1: bit 9 out of range",
+    );
+    bytes[16] = 16;
+    bytes.push(0);
+    fail(
+        metadata(&bytes),
+        &bytes,
+        "switch 0 -> 1: bit 8 out of range",
+    );
+    bytes.truncate(16);
+    bytes[12..].copy_from_slice(&u32::MAX.to_le_bytes());
+    fail(
+        metadata(&bytes),
+        &bytes,
+        "switches.bin: truncated configuration",
+    );
+    let mut invalid = metadata(&[]);
+    invalid["sites"][1]["params"][3] = json!([]);
+    fail(
+        invalid,
+        &bytes,
+        "switches.bin: integrity mismatch with device.json",
+    );
+    fs::remove_file(path).unwrap();
+    fs::remove_dir(root).unwrap();
+}

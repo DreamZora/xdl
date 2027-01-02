@@ -2,7 +2,7 @@
 
 ## 当前复验：原包 B 与表内寄存包 P2
 
-在 GitHub Actions 手动选择 CI 的 `validation=targets`、`target_scope=load`。默认比较 [`310d2fcd`](https://github.com/DreamZora/xumi/tree/310d2fcd09410567744f498b88a94664b4b589ae3097e64ff8c8633655b825d1) 与当次提交。两者分别用同一份原包 B 和修正 RAM 签名后的 P2，按[本轮判据](owned.md)考察装载和交付。两窗各九组、每组两包三臂，共 108 次检查和 108 次计数器交付。每份交付均从镜像独立回放 24 拍。
+在 GitHub Actions 手动选择 CI 的 `validation=targets`、`target_scope=load`。默认比较 [`1174888b`](https://github.com/DreamZora/xumi/tree/1174888b41472acfd27d274a590cb341ec9f2d2e413d65a69aaf3c0739890657) 与当次提交。两者分别用同一份原包 B 和修正 RAM 签名后的 P2，按[本轮判据](stream.md)考察分块读取对交付峰值和检查等待的影响。两窗各九组、每组两包三臂，共 108 次检查和 108 次计数器交付。每份交付均从镜像独立回放 24 拍。
 
 下载 `boardless-gatemate-<运行次数>`，先看 `load/environment.json`。**包名和程序名分开读**：
 
@@ -20,6 +20,8 @@
 4. 主项为 P 的 `device check` 隔离墙钟与生产峰值，另列 `implement` 整程与原包。指标各自判定：两窗配对节省均超过 5% 和同版波动、按种子重采样的 95% 区间下界为正、P95 不升才算该项改善。任一包整程或峰值两窗均增加超过 5% 和波动，或产物、错误、检查范围有差异，不能采用。保留所有缺失、失败或超时；这里只筛查新进程，不推算常驻、热编辑或厂家胜负。
 
 ## 复跑原轮次与分段探针
+
+[只计数不建图](owned.md)一轮以 `310d2fcd` 为基线，取候选修订 `1174888b` 的完整入口复跑。
 
 按历史修订整体复跑 `targets/load`，包括工作流、制包器、原始输入与判据。首次分解 [53192779290](evidence/53192779290/revision) 取 [`e32f2905`](https://github.com/DreamZora/xumi/tree/e32f29058498f5d704fb8f184ceae329217f68ba9dd023a4bb209b9e16e58c3f)；旧包计时 [53194146316](evidence/53194146316/environment.json) 取 [`3c8f29b5`](https://github.com/DreamZora/xumi/tree/3c8f29b53665ebbd47f931da0aa2096a348cabe684033a1bd0cbbc8176f576bb)，两者的基线程序均为 `9db860b7`。仅切换基线程序不会还原旧版 P 包。
 

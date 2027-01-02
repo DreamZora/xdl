@@ -6,7 +6,9 @@ use serde::{Deserialize, Deserializer};
 use sha2::{Digest, Sha256};
 use std::collections::{btree_map::Entry, BTreeMap, HashSet};
 use std::fmt;
+use std::io::Read;
 use std::marker::PhantomData;
+use std::path::Path;
 
 // A second assignment must not silently replace the first pin binding.
 pub fn unique_pins<'de, D, T>(decoder: D) -> Result<BTreeMap<String, T>, D::Error>
@@ -41,6 +43,12 @@ where
     decoder.deserialize_map(Pins(PhantomData))
 }
 
+#[derive(Default)]
+struct Cursor {
+    records: usize,
+    writes: usize,
+}
+
 impl Device {
     /// Decode once, before site selection. Bounds apply even to unreachable
     /// switches and sites so a different seed cannot expose invalid indices.
@@ -69,8 +77,97 @@ impl Device {
         switches: &[u8],
     ) -> Result<(Self, usize, String), String> {
         let (device, id) = Self::package(metadata, switches)?;
-        let count = device.scan(switches, |_, _| {}, |_| {})?;
-        Ok((device, count, id))
+        let mut cursor = Cursor::default();
+        device.scan(switches, true, &mut cursor, |_, _| {}, |_| {})?;
+        Ok((device, cursor.records, id))
+    }
+
+    /// Decode a compact package without keeping the original switch table
+    /// alive alongside the whole graph. Blocks end on record boundaries.
+    pub fn read_package_file(
+        metadata: Vec<u8>,
+        path: &Path,
+    ) -> Result<(Self, Graph, String), String> {
+        let mut blocks = Vec::new();
+        let mut rows = Vec::new();
+        let mut writes = 0;
+        let (device, id) = Self::stream(metadata, path, |device, bytes, eof| {
+            rows.resize(device.wires as usize, 0);
+            let used = Self::switch_sizes(bytes, &mut rows, &mut writes);
+            if used != 0 || eof {
+                // Keep any final partial record for the ordered decoder.
+                let tail = if eof {
+                    Vec::new()
+                } else {
+                    bytes.split_off(used)
+                };
+                blocks.push(std::mem::replace(bytes, tail));
+            }
+            Ok(())
+        })?;
+        let graph = device.materialize(rows, writes, blocks)?;
+        Ok((device, graph, id))
+    }
+
+    /// Validate the same records as read_package_file, reusing one buffer.
+    pub fn check_package_file(
+        metadata: Vec<u8>,
+        path: &Path,
+    ) -> Result<(Self, usize, String), String> {
+        let mut cursor = Cursor::default();
+        let (device, id) = Self::stream(metadata, path, |device, bytes, eof| {
+            let used = device.scan(bytes, eof, &mut cursor, |_, _| {}, |_| {})?;
+            bytes.drain(..used);
+            Ok(())
+        })?;
+        Ok((device, cursor.records, id))
+    }
+
+    // Read errors precede metadata errors, then integrity, sites and records.
+    // Defer reporting until EOF, hashing even the suffix after a bad record.
+    fn stream(
+        metadata: Vec<u8>,
+        path: &Path,
+        mut consume: impl FnMut(&Self, &mut Vec<u8>, bool) -> Result<(), String>,
+    ) -> Result<(Self, String), String> {
+        const BLOCK: usize = 4 * 1024 * 1024;
+        let io_error = |e: std::io::Error| format!("{}: {e}", path.display());
+        let mut file = std::fs::File::open(path).map_err(io_error)?;
+        let device = match Self::parse(&metadata) {
+            Ok(device) => device,
+            Err(error) => {
+                std::io::copy(&mut file, &mut std::io::sink()).map_err(io_error)?;
+                return Err(error);
+            }
+        };
+        let id = crate::dump::hex(Sha256::digest(&metadata));
+        drop(metadata);
+        let mut status = device.validate();
+        let mut hash = Sha256::new();
+        let mut bytes = Vec::new();
+        loop {
+            // Grow only with actual input, never with an untrusted count.
+            let start = bytes.len();
+            bytes.reserve(BLOCK);
+            let n = file
+                .by_ref()
+                .take(BLOCK as u64)
+                .read_to_end(&mut bytes)
+                .map_err(io_error)?;
+            hash.update(&bytes[start..]);
+            let eof = n < BLOCK;
+            if status.is_ok() {
+                status = consume(&device, &mut bytes, eof);
+            } else {
+                bytes.clear();
+            }
+            if eof {
+                break;
+            }
+        }
+        device.check_identity(crate::dump::hex(hash.finalize()))?;
+        status?;
+        Ok((device, id))
     }
 
     fn package(metadata: Vec<u8>, switches: &[u8]) -> Result<(Self, String), String> {
@@ -86,10 +183,15 @@ impl Device {
     }
 
     fn check_data(&self, switches: &[u8]) -> Result<(), String> {
-        if self.switches_sha256 != crate::dump::hex(Sha256::digest(switches)) {
+        self.check_identity(crate::dump::hex(Sha256::digest(switches)))?;
+        self.validate()
+    }
+
+    fn check_identity(&self, identity: String) -> Result<(), String> {
+        if self.switches_sha256 != identity {
             return Err("switches.bin: integrity mismatch with device.json".into());
         }
-        self.validate()
+        Ok(())
     }
 
     fn validate(&self) -> Result<(), String> {
@@ -214,32 +316,54 @@ impl Device {
     // Count complete records by source so even interleaved rows allocate
     // once. This pass only sizes buffers; the decoder reports all errors in
     // file order, including bad writes before later truncated records.
-    fn switch_sizes(&self, bytes: &[u8]) -> (Vec<usize>, usize) {
-        let mut rows = vec![0; self.wires as usize];
-        let mut writes = 0;
-        let mut words = bytes.as_chunks::<4>().0;
+    fn switch_sizes(bytes: &[u8], rows: &mut [usize], writes: &mut usize) -> usize {
+        let (mut words, suffix) = bytes.as_chunks::<4>();
         while let Some((header, rest)) = words.split_first_chunk::<4>() {
             let from = Wire::from_le_bytes(header[0]) as usize;
             let count = u32::from_le_bytes(header[3]) as usize;
-            let (Some(row), Some(tail)) = (rows.get_mut(from), rest.get(count..)) else {
+            let Some(tail) = rest.get(count..) else {
                 break;
             };
-            *row += 1;
-            writes += count;
+            if let Some(row) = rows.get_mut(from) {
+                *row += 1;
+                *writes += count;
+            }
             words = tail;
         }
-        (rows, writes)
+        bytes.len() - suffix.len() - words.len() * 4
     }
 
     fn switches(&self, bytes: &[u8]) -> Result<Graph, String> {
-        let (rows, total) = self.switch_sizes(bytes);
-        let mut edges: Vec<_> = rows.into_iter().map(Vec::with_capacity).collect();
+        let mut rows = vec![0; self.wires as usize];
+        let mut total = 0;
+        Self::switch_sizes(bytes, &mut rows, &mut total);
+        self.materialize(rows, total, [bytes])
+    }
+
+    fn materialize(
+        &self,
+        rows: Vec<usize>,
+        total: usize,
+        blocks: impl IntoIterator<Item = impl AsRef<[u8]>>,
+    ) -> Result<Graph, String> {
+        let mut edges = vec![Vec::new(); self.wires as usize];
         let mut writes = Vec::with_capacity(total);
-        self.scan(
-            bytes,
-            |from, edge| edges[from].push(edge),
-            |v| writes.push(v),
-        )?;
+        let mut cursor = Cursor::default();
+        for block in blocks {
+            self.scan(
+                block.as_ref(),
+                true,
+                &mut cursor,
+                |from, edge| {
+                    let row = &mut edges[from];
+                    if row.is_empty() {
+                        row.reserve_exact(rows[from]);
+                    }
+                    row.push(edge);
+                },
+                |v| writes.push(v),
+            )?;
+        }
         Ok(Graph { edges, writes })
     }
 
@@ -248,13 +372,17 @@ impl Device {
     fn scan(
         &self,
         mut bytes: &[u8],
+        eof: bool,
+        cursor: &mut Cursor,
         mut edge: impl FnMut(usize, Edge),
         mut write: impl FnMut(u32),
     ) -> Result<usize, String> {
-        let mut records = 0;
-        let mut offset = 0usize;
+        let len = bytes.len();
         while !bytes.is_empty() {
             let Some((header, rest)) = bytes.split_first_chunk::<16>() else {
+                if !eof {
+                    break;
+                }
                 return Err("switches.bin: truncated switch header".into());
             };
             let word = |at| Wire::from_le_bytes(header[at..at + 4].try_into().unwrap());
@@ -263,11 +391,14 @@ impl Device {
                 return Err(format!("switches.bin: invalid wire {from} -> {to}"));
             }
             if count as usize > rest.len() / 4 {
+                if !eof {
+                    break;
+                }
                 return Err("switches.bin: truncated configuration".into());
             }
             let (settings, tail) = rest.split_at(count as usize * 4);
             bytes = tail;
-            let start = u32::try_from(offset).map_err(|_| "too many switch settings")?;
+            let start = u32::try_from(cursor.writes).map_err(|_| "too many switch settings")?;
             for chunk in settings.as_chunks::<4>().0 {
                 let v = u32::from_le_bytes(*chunk);
                 if v >> 1 >= self.bits {
@@ -288,10 +419,10 @@ impl Device {
                     delay_ps: flags & 0x7fff_ffff,
                 },
             );
-            records += 1;
-            offset += count as usize;
+            cursor.records += 1;
+            cursor.writes += count as usize;
         }
-        Ok(records)
+        Ok(len - bytes.len())
     }
 }
 
