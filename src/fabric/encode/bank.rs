@@ -154,13 +154,7 @@ impl Ecc {
 }
 
 impl Bank {
-    pub(super) fn append(
-        &self,
-        config: &mut Config,
-        order: Order,
-        out: &mut Vec<u8>,
-        mut reuse: impl FnMut(&Config, Range<usize>, usize, &mut Vec<u8>) -> bool,
-    ) -> Result<(), String> {
+    fn geometry(&self) -> Result<(usize, usize, usize, usize), String> {
         if self.records.is_empty()
             || self.frame_bytes == 0
             || self.word_bytes == 0
@@ -187,6 +181,74 @@ impl Bank {
             }
             header += field.bytes;
         }
+        Ok((bits, pad, width, header))
+    }
+
+    fn ends_region(&self, index: usize) -> bool {
+        self.records
+            .get(index + 1)
+            .is_none_or(|next| next.region != self.records[index].region)
+    }
+
+    // Consume only configuration bits. Header fields, ECC and region padding
+    // are derived; the final canonical comparison checks all three.
+    pub(super) fn read(
+        &self,
+        input: &mut &[u8],
+        order: Order,
+        bits: &mut super::decode::Readback,
+    ) -> Result<(), String> {
+        let (size, pad, width, header) = self.geometry()?;
+        for (i, record) in self.records.iter().enumerate() {
+            let start = record.source;
+            let frame = input
+                .get(header..)
+                .and_then(|s| s.get(..self.frame_bytes))
+                .ok_or_else(|| format!("truncated bank record {i}"))?;
+            let gap = self.ecc.as_ref().map_or(size, |ecc| ecc.at);
+            for data in 0..size - width {
+                let physical = if data < gap { data } else { data + width };
+                let index = physical / 8;
+                let byte = match self.endian {
+                    Endian::Little => index,
+                    Endian::Big => {
+                        let offset = index % self.word_bytes;
+                        index - offset + (self.word_bytes - 1 - offset)
+                    }
+                };
+                bits.write(start + data, order, frame[byte], physical % 8)?;
+            }
+            *input = &input[header + self.frame_bytes..];
+            if self.ends_region(i) {
+                *input = input.get(pad / 8..).ok_or("truncated region padding")?;
+            }
+        }
+        Ok(())
+    }
+
+    pub(super) fn validate_read(&self, config: &mut Config) -> Result<usize, String> {
+        let (size, pad, width, header) = self.geometry()?;
+        let mut total = 0usize;
+        for (i, record) in self.records.iter().enumerate() {
+            config.cover(record.source, size - width, true)?;
+            config.charge(header * 8 + width)?;
+            total += header + self.frame_bytes;
+            if self.ends_region(i) {
+                config.charge(pad)?;
+                total += pad / 8;
+            }
+        }
+        Ok(total)
+    }
+
+    pub(super) fn append(
+        &self,
+        config: &mut Config,
+        order: Order,
+        out: &mut Vec<u8>,
+        mut reuse: impl FnMut(&Config, Range<usize>, usize, &mut Vec<u8>) -> bool,
+    ) -> Result<(), String> {
+        let (bits, pad, width, header) = self.geometry()?;
         let mut seen = HashSet::new();
         for (i, record) in self.records.iter().enumerate() {
             if !seen.insert((record.region, record.address)) {
@@ -224,11 +286,7 @@ impl Bank {
                     }
                 }
             }
-            if self
-                .records
-                .get(i + 1)
-                .is_none_or(|next| next.region != record.region)
-            {
+            if self.ends_region(i) {
                 config.charge(pad)?;
                 out.resize(out.len() + pad / 8, 0);
             }

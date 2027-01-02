@@ -248,3 +248,53 @@ fn a_header_cannot_mask_an_empty_image_or_smuggle_an_unknown_field() {
     data["header"][0] = json!({"text":"a".repeat(4097)});
     assert!(encode(&[1; 8], &parse(data)).unwrap_err().contains("4096"));
 }
+
+#[test]
+fn image_only_readback_rejects_ambiguous_packets_and_conflicting_copies() {
+    use xumi::fabric::{description::compile, encode::decode};
+    let mut device = compile(include_str!(
+        "../experiments/stage184/description/device.toml"
+    ))
+    .unwrap()
+    .device;
+    device.bits = 16;
+    device.recipe = msb(json!([
+        {"source":[0,1], "when":[0,8]},
+        {"source":[8,1], "when":[8,8]}
+    ]));
+    // Both [0x80, 0] and [0, 0x80] would yield this payload.
+    assert!(decode(&device, &[0x80]).unwrap_err().contains("ambiguous"));
+    let valid = decode(&device, &[0x80, 0x01]).unwrap();
+    assert_eq!(
+        (valid.bit(0), valid.bit(15), valid.bit(16)),
+        (Some(true), Some(true), None)
+    );
+    assert!(!valid.sent(16));
+
+    // A partial match on the coordinate tag is not enough; the following
+    // command within the same conditional group must also match.
+    device.recipe = msb(json!([
+        {"when":[0,8], "prefix":[10]},
+        {"when":[0,8], "prefix":[1], "source":[0,1]},
+        {"when":[8,8], "prefix":[10]},
+        {"when":[8,8], "prefix":[2], "source":[8,1]}
+    ]));
+    let partial = decode(&device, &[10, 2, 128]).unwrap();
+    assert_eq!((partial.packets, partial.skipped), (2, 2));
+    assert!(!partial.sent(0) && partial.sent(8));
+    assert_eq!(partial.bit(8), Some(true));
+    assert!(decode(&device, &[10, 2, 0]).is_err());
+
+    device.recipe = msb(json!([{"source":[0,2]}, {"source":[1,1]}]));
+    assert!(decode(&device, &[0x80, 0x80, 0])
+        .unwrap_err()
+        .contains("bit 8"));
+    assert_eq!(
+        decode(&device, &[0x80, 0x80, 1]).unwrap().bit(8),
+        Some(true)
+    );
+    device.recipe.frames[1].source = Some((usize::MAX, 1));
+    assert!(decode(&device, &[0x80, 0x80, 1])
+        .unwrap_err()
+        .contains("range"));
+}

@@ -4,11 +4,13 @@
 use serde::{Deserialize, Serialize};
 mod bank;
 mod cache;
+mod decode;
 mod packed;
 mod transport;
 use super::configure::Packed;
 pub use bank::Bank;
 pub use cache::{encode_incremental, FrameCache};
+pub use decode::{decode, Readback};
 use packed::Config;
 use std::sync::Arc;
 pub use transport::{Header, Scope};
