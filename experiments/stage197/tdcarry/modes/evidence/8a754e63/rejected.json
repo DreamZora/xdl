@@ -1,0 +1,12 @@
+{
+  "2": {
+    "single": {
+      "MODE_RIPPLE": 4,
+      "DEMUX0_E": 1
+    },
+    "widths": {
+      "MODE": 4
+    },
+    "combinations": {}
+  }
+}

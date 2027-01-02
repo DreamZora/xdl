@@ -1,0 +1,610 @@
+{
+  "seen": {
+    "consistent": true,
+    "coverage": {
+      "compared": 101,
+      "undeclared": 79
+    },
+    "faults": {
+      "ambiguity": true,
+      "empty_skipped": true,
+      "rejected": [
+        "f0.value",
+        "selector mismatch",
+        "duplicate offset",
+        "selector conflict"
+      ],
+      "restored": true
+    },
+    "fields": {
+      "CMIMUX0": {
+        "undeclared": 20
+      },
+      "CMIMUX1": {
+        "undeclared": 20
+      },
+      "DEMUX0": {
+        "compared": 12,
+        "declared": 12,
+        "undeclared": 8
+      },
+      "DEMUX1": {
+        "compared": 12,
+        "declared": 12,
+        "undeclared": 8
+      },
+      "LSFMUX0": {
+        "compared": 18,
+        "declared": 18,
+        "undeclared": 2
+      },
+      "LSFMUX1": {
+        "compared": 17,
+        "declared": 17,
+        "undeclared": 3
+      },
+      "LSFXMUX0": {
+        "compared": 12,
+        "declared": 12,
+        "undeclared": 8
+      },
+      "LSFXMUX1": {
+        "compared": 12,
+        "declared": 12,
+        "undeclared": 8
+      },
+      "MODE": {
+        "compared": 18,
+        "declared": 18,
+        "undeclared": 2
+      }
+    },
+    "first": {},
+    "modes": {
+      "LOGIC": {
+        "compared": 17,
+        "slices": 6,
+        "values": 23
+      },
+      "RIPPLE": {
+        "compared": 84,
+        "slices": 12,
+        "values": 120
+      },
+      "undeclared": {
+        "slices": 2
+      }
+    },
+    "options": {
+      "DEMUX0:E": {
+        "compared": 12,
+        "declared": 12,
+        "positions": 12,
+        "values": 12
+      },
+      "DEMUX1:E": {
+        "compared": 12,
+        "declared": 12,
+        "positions": 12,
+        "values": 12
+      },
+      "LSFMUX0:FUNC5": {
+        "compared": 6,
+        "declared": 6,
+        "positions": 6,
+        "values": 6
+      },
+      "LSFMUX0:SUM": {
+        "ambiguous": 12,
+        "compared": 12,
+        "declared": 12,
+        "positions": 12,
+        "values": 12
+      },
+      "LSFMUX1:FUNC5": {
+        "compared": 5,
+        "declared": 5,
+        "positions": 5,
+        "values": 5
+      },
+      "LSFMUX1:SUM": {
+        "ambiguous": 12,
+        "compared": 12,
+        "declared": 12,
+        "positions": 12,
+        "values": 12
+      },
+      "LSFXMUX0:SUM": {
+        "compared": 12,
+        "declared": 12,
+        "positions": 12,
+        "values": 24
+      },
+      "LSFXMUX1:SUM": {
+        "compared": 12,
+        "declared": 12,
+        "positions": 12,
+        "values": 24
+      },
+      "MODE:LOGIC": {
+        "compared": 6,
+        "declared": 6,
+        "positions": 6,
+        "values": 12
+      },
+      "MODE:RIPPLE": {
+        "compared": 12,
+        "declared": 12,
+        "positions": 12,
+        "values": 24
+      }
+    },
+    "totals": {
+      "ambiguous": 24,
+      "columns": 2,
+      "conflicts": 0,
+      "distinct_bits": 143,
+      "layouts": 2,
+      "shared_bits": 0,
+      "slices": 20,
+      "values": 143,
+      "wrong_bits": 0
+    }
+  },
+  "early": {
+    "consistent": true,
+    "coverage": {
+      "compared": 3406,
+      "undeclared": 4055
+    },
+    "faults": {
+      "ambiguity": true,
+      "empty_skipped": true,
+      "rejected": [
+        "f0.value",
+        "selector mismatch",
+        "duplicate offset",
+        "selector conflict"
+      ],
+      "restored": true
+    },
+    "fields": {
+      "CMIMUX0": {
+        "undeclared": 829
+      },
+      "CMIMUX1": {
+        "undeclared": 829
+      },
+      "DEMUX0": {
+        "compared": 295,
+        "declared": 295,
+        "undeclared": 534
+      },
+      "DEMUX1": {
+        "compared": 295,
+        "declared": 295,
+        "undeclared": 534
+      },
+      "LSFMUX0": {
+        "compared": 762,
+        "declared": 762,
+        "undeclared": 67
+      },
+      "LSFMUX1": {
+        "compared": 702,
+        "declared": 702,
+        "undeclared": 127
+      },
+      "LSFXMUX0": {
+        "compared": 295,
+        "declared": 295,
+        "undeclared": 534
+      },
+      "LSFXMUX1": {
+        "compared": 295,
+        "declared": 295,
+        "undeclared": 534
+      },
+      "MODE": {
+        "compared": 762,
+        "declared": 762,
+        "undeclared": 67
+      }
+    },
+    "first": {},
+    "modes": {
+      "LOGIC": {
+        "compared": 1341,
+        "slices": 467,
+        "values": 1808
+      },
+      "RIPPLE": {
+        "compared": 2065,
+        "slices": 295,
+        "values": 2950
+      },
+      "undeclared": {
+        "slices": 67
+      }
+    },
+    "options": {
+      "DEMUX0:E": {
+        "compared": 295,
+        "declared": 295,
+        "positions": 88,
+        "values": 295
+      },
+      "DEMUX1:E": {
+        "compared": 295,
+        "declared": 295,
+        "positions": 88,
+        "values": 295
+      },
+      "LSFMUX0:FUNC5": {
+        "compared": 467,
+        "declared": 467,
+        "positions": 170,
+        "values": 467
+      },
+      "LSFMUX0:SUM": {
+        "ambiguous": 295,
+        "compared": 295,
+        "declared": 295,
+        "positions": 88,
+        "values": 295
+      },
+      "LSFMUX1:FUNC5": {
+        "compared": 407,
+        "declared": 407,
+        "positions": 159,
+        "values": 407
+      },
+      "LSFMUX1:SUM": {
+        "ambiguous": 295,
+        "compared": 295,
+        "declared": 295,
+        "positions": 88,
+        "values": 295
+      },
+      "LSFXMUX0:SUM": {
+        "compared": 295,
+        "declared": 295,
+        "positions": 88,
+        "values": 590
+      },
+      "LSFXMUX1:SUM": {
+        "compared": 295,
+        "declared": 295,
+        "positions": 88,
+        "values": 590
+      },
+      "MODE:LOGIC": {
+        "compared": 467,
+        "declared": 467,
+        "positions": 170,
+        "values": 934
+      },
+      "MODE:RIPPLE": {
+        "compared": 295,
+        "declared": 295,
+        "positions": 88,
+        "values": 590
+      }
+    },
+    "totals": {
+      "ambiguous": 590,
+      "columns": 28,
+      "conflicts": 0,
+      "distinct_bits": 4758,
+      "layouts": 52,
+      "shared_bits": 0,
+      "slices": 829,
+      "values": 4758,
+      "wrong_bits": 0
+    }
+  },
+  "middle": {
+    "consistent": true,
+    "coverage": {
+      "compared": 7741,
+      "undeclared": 10043
+    },
+    "faults": {
+      "ambiguity": true,
+      "empty_skipped": true,
+      "rejected": [
+        "f0.value",
+        "selector mismatch",
+        "duplicate offset",
+        "selector conflict"
+      ],
+      "restored": true
+    },
+    "fields": {
+      "CMIMUX0": {
+        "undeclared": 1976
+      },
+      "CMIMUX1": {
+        "undeclared": 1976
+      },
+      "DEMUX0": {
+        "compared": 609,
+        "declared": 609,
+        "undeclared": 1367
+      },
+      "DEMUX1": {
+        "compared": 609,
+        "declared": 609,
+        "undeclared": 1367
+      },
+      "LSFMUX0": {
+        "compared": 1819,
+        "declared": 1819,
+        "undeclared": 157
+      },
+      "LSFMUX1": {
+        "compared": 1667,
+        "declared": 1667,
+        "undeclared": 309
+      },
+      "LSFXMUX0": {
+        "compared": 609,
+        "declared": 609,
+        "undeclared": 1367
+      },
+      "LSFXMUX1": {
+        "compared": 609,
+        "declared": 609,
+        "undeclared": 1367
+      },
+      "MODE": {
+        "compared": 1819,
+        "declared": 1819,
+        "undeclared": 157
+      }
+    },
+    "first": {},
+    "modes": {
+      "LOGIC": {
+        "compared": 3478,
+        "slices": 1210,
+        "values": 4688
+      },
+      "RIPPLE": {
+        "compared": 4263,
+        "slices": 609,
+        "values": 6090
+      },
+      "undeclared": {
+        "slices": 157
+      }
+    },
+    "options": {
+      "DEMUX0:E": {
+        "compared": 609,
+        "declared": 609,
+        "positions": 184,
+        "values": 609
+      },
+      "DEMUX1:E": {
+        "compared": 609,
+        "declared": 609,
+        "positions": 184,
+        "values": 609
+      },
+      "LSFMUX0:FUNC5": {
+        "compared": 1210,
+        "declared": 1210,
+        "positions": 217,
+        "values": 1210
+      },
+      "LSFMUX0:SUM": {
+        "ambiguous": 609,
+        "compared": 609,
+        "declared": 609,
+        "positions": 184,
+        "values": 609
+      },
+      "LSFMUX1:FUNC5": {
+        "compared": 1058,
+        "declared": 1058,
+        "positions": 202,
+        "values": 1058
+      },
+      "LSFMUX1:SUM": {
+        "ambiguous": 609,
+        "compared": 609,
+        "declared": 609,
+        "positions": 184,
+        "values": 609
+      },
+      "LSFXMUX0:SUM": {
+        "compared": 609,
+        "declared": 609,
+        "positions": 184,
+        "values": 1218
+      },
+      "LSFXMUX1:SUM": {
+        "compared": 609,
+        "declared": 609,
+        "positions": 184,
+        "values": 1218
+      },
+      "MODE:LOGIC": {
+        "compared": 1210,
+        "declared": 1210,
+        "positions": 217,
+        "values": 2420
+      },
+      "MODE:RIPPLE": {
+        "compared": 609,
+        "declared": 609,
+        "positions": 184,
+        "values": 1218
+      }
+    },
+    "totals": {
+      "ambiguous": 1218,
+      "columns": 29,
+      "conflicts": 0,
+      "distinct_bits": 10778,
+      "layouts": 108,
+      "shared_bits": 0,
+      "slices": 1976,
+      "values": 10778,
+      "wrong_bits": 0
+    }
+  },
+  "late": {
+    "consistent": true,
+    "coverage": {
+      "compared": 4709,
+      "undeclared": 5569
+    },
+    "faults": {
+      "ambiguity": true,
+      "empty_skipped": true,
+      "rejected": [
+        "f0.value",
+        "selector mismatch",
+        "duplicate offset",
+        "selector conflict"
+      ],
+      "restored": true
+    },
+    "fields": {
+      "CMIMUX0": {
+        "undeclared": 1142
+      },
+      "CMIMUX1": {
+        "undeclared": 1142
+      },
+      "DEMUX0": {
+        "compared": 414,
+        "declared": 414,
+        "undeclared": 728
+      },
+      "DEMUX1": {
+        "compared": 414,
+        "declared": 414,
+        "undeclared": 728
+      },
+      "LSFMUX0": {
+        "compared": 1047,
+        "declared": 1047,
+        "undeclared": 95
+      },
+      "LSFMUX1": {
+        "compared": 959,
+        "declared": 959,
+        "undeclared": 183
+      },
+      "LSFXMUX0": {
+        "compared": 414,
+        "declared": 414,
+        "undeclared": 728
+      },
+      "LSFXMUX1": {
+        "compared": 414,
+        "declared": 414,
+        "undeclared": 728
+      },
+      "MODE": {
+        "compared": 1047,
+        "declared": 1047,
+        "undeclared": 95
+      }
+    },
+    "first": {},
+    "modes": {
+      "LOGIC": {
+        "compared": 1811,
+        "slices": 633,
+        "values": 2444
+      },
+      "RIPPLE": {
+        "compared": 2898,
+        "slices": 414,
+        "values": 4140
+      },
+      "undeclared": {
+        "slices": 95
+      }
+    },
+    "options": {
+      "DEMUX0:E": {
+        "compared": 414,
+        "declared": 414,
+        "positions": 101,
+        "values": 414
+      },
+      "DEMUX1:E": {
+        "compared": 414,
+        "declared": 414,
+        "positions": 101,
+        "values": 414
+      },
+      "LSFMUX0:FUNC5": {
+        "compared": 633,
+        "declared": 633,
+        "positions": 179,
+        "values": 633
+      },
+      "LSFMUX0:SUM": {
+        "ambiguous": 414,
+        "compared": 414,
+        "declared": 414,
+        "positions": 101,
+        "values": 414
+      },
+      "LSFMUX1:FUNC5": {
+        "compared": 545,
+        "declared": 545,
+        "positions": 167,
+        "values": 545
+      },
+      "LSFMUX1:SUM": {
+        "ambiguous": 414,
+        "compared": 414,
+        "declared": 414,
+        "positions": 101,
+        "values": 414
+      },
+      "LSFXMUX0:SUM": {
+        "compared": 414,
+        "declared": 414,
+        "positions": 101,
+        "values": 828
+      },
+      "LSFXMUX1:SUM": {
+        "compared": 414,
+        "declared": 414,
+        "positions": 101,
+        "values": 828
+      },
+      "MODE:LOGIC": {
+        "compared": 633,
+        "declared": 633,
+        "positions": 179,
+        "values": 1266
+      },
+      "MODE:RIPPLE": {
+        "compared": 414,
+        "declared": 414,
+        "positions": 101,
+        "values": 828
+      }
+    },
+    "totals": {
+      "ambiguous": 828,
+      "columns": 31,
+      "conflicts": 0,
+      "distinct_bits": 6584,
+      "layouts": 72,
+      "shared_bits": 0,
+      "slices": 1142,
+      "values": 6584,
+      "wrong_bits": 0
+    }
+  }
+}

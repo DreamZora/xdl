@@ -1,0 +1,180 @@
+{
+  "2": {
+    "single": {
+      "MODE_RIPPLE": 4,
+      "DEMUX0_E": 1,
+      "DEMUX1_E": 1,
+      "CMIMUX0_MI": 1,
+      "CMIMUX1_MI": 1,
+      "LSFMUX0_SUM": 0,
+      "LSFMUX0_FUNC5": 1,
+      "LSFMUX1_SUM": 0,
+      "LSFMUX1_FUNC5": 1,
+      "LSFXMUX0_SUM": 2,
+      "LSFXMUX0_FUNC6": 1,
+      "LSFXMUX1_SUM": 2,
+      "LSFXMUX1_FUNC7": 1
+    },
+    "widths": {
+      "MODE": 2,
+      "DEMUX0": 1,
+      "DEMUX1": 1,
+      "CMIMUX0": 1,
+      "CMIMUX1": 1,
+      "LSFMUX0": 1,
+      "LSFMUX1": 1,
+      "LSFXMUX0": 2,
+      "LSFXMUX1": 2
+    },
+    "combinations": {
+      "both": {
+        "changed": 2,
+        "missed": 0,
+        "extra": 0,
+        "absolute": 12,
+        "wrong": 0
+      },
+      "outputs": {
+        "changed": 4,
+        "missed": 0,
+        "extra": 0,
+        "absolute": 12,
+        "wrong": 0
+      },
+      "paired": {
+        "changed": 4,
+        "missed": 0,
+        "extra": 0,
+        "absolute": 12,
+        "wrong": 0
+      },
+      "carry": {
+        "changed": 8,
+        "missed": 0,
+        "extra": 0,
+        "absolute": 12,
+        "wrong": 0
+      },
+      "wide": {
+        "changed": 4,
+        "missed": 0,
+        "extra": 0,
+        "absolute": 12,
+        "wrong": 0
+      },
+      "restore": {
+        "changed": 0,
+        "missed": 0,
+        "extra": 0,
+        "absolute": 12,
+        "wrong": 0
+      }
+    },
+    "mode_input_overlap": 2,
+    "aliases": {
+      "LSFMUX0": [
+        [
+          "LUTF",
+          "SUM"
+        ]
+      ],
+      "LSFMUX1": [
+        [
+          "LUTF",
+          "SUM"
+        ]
+      ]
+    },
+    "restored": true
+  },
+  "3": {
+    "single": {
+      "MODE_RIPPLE": 4,
+      "DEMUX0_E": 1,
+      "DEMUX1_E": 1,
+      "CMIMUX0_MI": 1,
+      "CMIMUX1_MI": 1,
+      "LSFMUX0_SUM": 0,
+      "LSFMUX0_FUNC5": 1,
+      "LSFMUX1_SUM": 0,
+      "LSFMUX1_FUNC5": 1,
+      "LSFXMUX0_SUM": 2,
+      "LSFXMUX0_FUNC6": 1,
+      "LSFXMUX1_SUM": 2,
+      "LSFXMUX1_FUNC7": 1
+    },
+    "widths": {
+      "MODE": 2,
+      "DEMUX0": 1,
+      "DEMUX1": 1,
+      "CMIMUX0": 1,
+      "CMIMUX1": 1,
+      "LSFMUX0": 1,
+      "LSFMUX1": 1,
+      "LSFXMUX0": 2,
+      "LSFXMUX1": 2
+    },
+    "combinations": {
+      "both": {
+        "changed": 2,
+        "missed": 0,
+        "extra": 0,
+        "absolute": 12,
+        "wrong": 0
+      },
+      "outputs": {
+        "changed": 4,
+        "missed": 0,
+        "extra": 0,
+        "absolute": 12,
+        "wrong": 0
+      },
+      "paired": {
+        "changed": 4,
+        "missed": 0,
+        "extra": 0,
+        "absolute": 12,
+        "wrong": 0
+      },
+      "carry": {
+        "changed": 8,
+        "missed": 0,
+        "extra": 0,
+        "absolute": 12,
+        "wrong": 0
+      },
+      "wide": {
+        "changed": 4,
+        "missed": 0,
+        "extra": 0,
+        "absolute": 12,
+        "wrong": 0
+      },
+      "restore": {
+        "changed": 0,
+        "missed": 0,
+        "extra": 0,
+        "absolute": 12,
+        "wrong": 0
+      }
+    },
+    "mode_input_overlap": 2,
+    "aliases": {
+      "LSFMUX0": [
+        [
+          "LUTF",
+          "SUM"
+        ]
+      ],
+      "LSFMUX1": [
+        [
+          "LUTF",
+          "SUM"
+        ]
+      ]
+    },
+    "restored": true
+  },
+  "bits": 24,
+  "valid": true
+}

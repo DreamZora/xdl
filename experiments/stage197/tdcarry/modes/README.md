@@ -71,3 +71,22 @@ pairs=(--inputs "$NEW/plan" --captured "$NEW/reloads")
 - 新候选在 180 份已见归档上做回顾性排错。另在此前未做此次 E7 断开校准的 52 份布局核对全部 E7 端点及闲置块，分别记录三位、九位、受控差分各自的误认。单次改动只提供这一路的变化集，不据此宣布整组位就是完整开关。
 
 手写灯第一处失地使两位清零，而原三位只写一个一。为区分必要位和充分条件，另登记“未重合的三位与受控变化并集”，逐一保留受控差分、原三位、原九位和并集各自的误认数。若并集中出现未测位置，与原配置、模式和地线核对是否冲突；只有在独立复核没有误认时才能用于消歧。
+
+### 复跑 E7 重合和缺失位
+
+`CARRY` 的训练、核对和接地包来自原 36 个输入的实验，`modes-plans-1` 是本次 78 份控制请求的原目录。复跑时须让其下 `data/chain/base` 指向同一批的手写灯请求目录。第一次只读归档，预计返回非零并留下上述误判；若是其他错误先检查私有日志。第二次新建目录，普通离线 TD 只加载两列各六个请求。两次均不动第一次校准所得候选。
+
+```bash
+grounds=(--calibrated "$NEW/train" --confirmed "$CARRY/tieoffs-e7-verify-1"
+         --ties "$CARRY/tieoffs-model-2")
+"${run[@]}" --out "$NEW/three" e7 "${grounds[@]}" --captured "$NEW/reloads" \
+    --training "$CARRY/tieoffs-e7-train-2" --model "$NEW/model"
+# 保留 three/report.json。预期触发 E7 ambiguity。
+"${run[@]}" --out "$NEW/taps-plan" taps
+mkdir "$NEW/taps-runs"
+bash experiments/stage197/tdcarry/modes/capture.sh "$NEW/taps-plan" "$NEW/taps-runs" taps
+"${run[@]}" --out "$NEW/taps-check" residual "${grounds[@]}" \
+    --inputs "$NEW/taps-plan" --captured "$NEW/taps-runs"
+```
+
+`taps-check/data/combined.json` 给出可比对的四个相对位置，`extra.json` 只列分频灯原接地包缺少的三个绝对位置，按所属进位段分开。入合图前保留接地和模式两组的地址核对义务；同址同值的选项只写一次。结果见[主报告](../../../../docs/stage-194-eg4-modes.md)。
