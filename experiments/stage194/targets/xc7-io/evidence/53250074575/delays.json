@@ -1,0 +1,1311 @@
+{
+  "revision": "3335507642da90d2542b43b98f569fc9f1329fc5e96feb80e24378e3a47e1097",
+  "inputs": [
+    "https://raw.githubusercontent.com/f4pga/prjxray-db/0a0addedd73e7e4139d52a6d8db4258763e0f1f3/artix7/mapping/parts.yaml",
+    "https://raw.githubusercontent.com/f4pga/prjxray-db/0a0addedd73e7e4139d52a6d8db4258763e0f1f3/artix7/mapping/devices.yaml",
+    "https://raw.githubusercontent.com/f4pga/prjxray-db/0a0addedd73e7e4139d52a6d8db4258763e0f1f3/artix7/xc7a35tcpg236-1/part.json",
+    "https://raw.githubusercontent.com/f4pga/prjxray-db/0a0addedd73e7e4139d52a6d8db4258763e0f1f3/artix7/xc7a50t/tilegrid.json",
+    "https://raw.githubusercontent.com/f4pga/prjxray-db/0a0addedd73e7e4139d52a6d8db4258763e0f1f3/artix7/xc7a35tcpg236-1/package_pins.csv",
+    "https://raw.githubusercontent.com/f4pga/prjxray-db/0a0addedd73e7e4139d52a6d8db4258763e0f1f3/artix7/xc7a50t/tileconn.json",
+    "https://raw.githubusercontent.com/f4pga/prjxray-db/0a0addedd73e7e4139d52a6d8db4258763e0f1f3/artix7/tile_type_LIOB33.json",
+    "https://raw.githubusercontent.com/f4pga/prjxray-db/0a0addedd73e7e4139d52a6d8db4258763e0f1f3/artix7/tile_type_LIOI3.json",
+    "https://raw.githubusercontent.com/f4pga/prjxray-db/0a0addedd73e7e4139d52a6d8db4258763e0f1f3/artix7/ppips_lioi3.db",
+    "https://raw.githubusercontent.com/f4pga/prjxray-db/0a0addedd73e7e4139d52a6d8db4258763e0f1f3/artix7/tile_type_IO_INT_INTERFACE_L.json",
+    "https://raw.githubusercontent.com/f4pga/prjxray-db/0a0addedd73e7e4139d52a6d8db4258763e0f1f3/artix7/ppips_io_int_interface_l.db",
+    "https://raw.githubusercontent.com/f4pga/prjxray-db/0a0addedd73e7e4139d52a6d8db4258763e0f1f3/artix7/tile_type_INT_L.json",
+    "https://raw.githubusercontent.com/f4pga/prjxray-db/0a0addedd73e7e4139d52a6d8db4258763e0f1f3/artix7/ppips_int_l.db",
+    "https://raw.githubusercontent.com/f4pga/prjxray-db/0a0addedd73e7e4139d52a6d8db4258763e0f1f3/artix7/tile_type_CLBLL_L.json",
+    "https://raw.githubusercontent.com/f4pga/prjxray-db/0a0addedd73e7e4139d52a6d8db4258763e0f1f3/artix7/ppips_clbll_l.db",
+    "https://raw.githubusercontent.com/f4pga/prjxray-db/0a0addedd73e7e4139d52a6d8db4258763e0f1f3/artix7/xc7a35tcpg236-1/part.json",
+    "https://raw.githubusercontent.com/f4pga/prjxray-db/0a0addedd73e7e4139d52a6d8db4258763e0f1f3/artix7/segbits_liob33.db",
+    "https://raw.githubusercontent.com/f4pga/prjxray-db/0a0addedd73e7e4139d52a6d8db4258763e0f1f3/artix7/segbits_lioi3.db",
+    "https://raw.githubusercontent.com/f4pga/prjxray-db/0a0addedd73e7e4139d52a6d8db4258763e0f1f3/artix7/segbits_int_l.db",
+    "https://raw.githubusercontent.com/f4pga/prjxray-db/0a0addedd73e7e4139d52a6d8db4258763e0f1f3/artix7/segbits_clbll_l.db",
+    "https://raw.githubusercontent.com/f4pga/prjxray-db/0a0addedd73e7e4139d52a6d8db4258763e0f1f3/artix7/timings/CLBLL_L.sdf",
+    "https://raw.githubusercontent.com/f4pga/prjxray-db/0a0addedd73e7e4139d52a6d8db4258763e0f1f3/artix7/tile_type_INT_R.json",
+    "https://raw.githubusercontent.com/f4pga/prjxray-db/0a0addedd73e7e4139d52a6d8db4258763e0f1f3/artix7/tile_type_INT_INTERFACE_R.json",
+    "https://raw.githubusercontent.com/f4pga/prjxray-db/0a0addedd73e7e4139d52a6d8db4258763e0f1f3/artix7/tile_type_CMT_FIFO_R.json",
+    "https://raw.githubusercontent.com/f4pga/prjxray-db/0a0addedd73e7e4139d52a6d8db4258763e0f1f3/artix7/tile_type_CMT_TOP_R_UPPER_B.json",
+    "https://raw.githubusercontent.com/f4pga/prjxray-db/0a0addedd73e7e4139d52a6d8db4258763e0f1f3/artix7/tile_type_VBRK.json"
+  ],
+  "rejections": [
+    {
+      "field": "K17 site",
+      "actual": "IOB_X0Y26",
+      "expected": "IOB_X0Y25"
+    },
+    {
+      "field": "LIOB33_X0Y25.IOB_IBUF1 = LIOI3_X0Y25.LIOI_IBUF0",
+      "actual": 0,
+      "expected": 1
+    },
+    {
+      "field": "a3 route",
+      "actual": "K17",
+      "expected": "L17"
+    },
+    {
+      "field": "SDF timescale",
+      "actual": "1ps",
+      "expected": "1ns"
+    },
+    {
+      "field": "A5 O6 SDF",
+      "actual": [
+        55,
+        56,
+        100,
+        124
+      ],
+      "expected": [
+        45,
+        56,
+        100,
+        124
+      ]
+    },
+    {
+      "field": "CLBLL_L_X2Y25.CLBLL_IMUX0 -> CLBLL_L_A3 absent",
+      "actual": [
+        "0.000",
+        "0.000",
+        "0.000",
+        "0.000"
+      ],
+      "expected": null
+    },
+    {
+      "field": "A5 pin",
+      "actual": [
+        107,
+        133,
+        278,
+        344
+      ],
+      "expected": [
+        33,
+        42,
+        91,
+        112
+      ]
+    },
+    {
+      "field": "K17 RC rows",
+      "actual": 2,
+      "expected": 3
+    },
+    {
+      "field": "M19 known",
+      "actual": [
+        491,
+        574,
+        1300,
+        1516
+      ],
+      "expected": [
+        241,
+        502,
+        1341,
+        1570
+      ]
+    }
+  ],
+  "status": "pass",
+  "deliveries": {
+    "direct": {
+      "init": "0000f0f00000f0f0",
+      "segments": {
+        "K17": "K17-A3",
+        "L17": "L17-A5",
+        "data": "M19",
+        "enable": "M19-enable"
+      }
+    },
+    "restore": {
+      "init": "0000f0f00000f0f0",
+      "segments": {
+        "K17": "K17-A3",
+        "L17": "L17-A5",
+        "data": "M19",
+        "enable": "M19-enable"
+      }
+    },
+    "force-swap": {
+      "init": "0f0f00000f0f0000",
+      "segments": {
+        "K17": "K17-A5",
+        "L17": "L17-A3",
+        "data": "M19",
+        "enable": "M19-enable"
+      }
+    },
+    "K17-M19": {
+      "init": "0000f0f00000f0f0",
+      "segments": {
+        "K17": "K17-A3",
+        "L17": "L17-A5",
+        "data": "M19",
+        "enable": "M19-enable"
+      }
+    },
+    "K17-M19-changed": {
+      "init": "0f0ff0f00f0ff0f0",
+      "segments": {
+        "K17": "K17-A3",
+        "L17": "L17-A5",
+        "data": "M19",
+        "enable": "M19-enable"
+      }
+    },
+    "K17-M18": {
+      "init": "0000f0f00000f0f0",
+      "segments": {
+        "K17": "K17-A3",
+        "L17": "L17-A5",
+        "data": "M18",
+        "enable": "M18-enable"
+      }
+    },
+    "K17-M18-changed": {
+      "init": "0f0ff0f00f0ff0f0",
+      "segments": {
+        "K17": "K17-A3",
+        "L17": "L17-A5",
+        "data": "M18",
+        "enable": "M18-enable"
+      }
+    },
+    "L17-M19": {
+      "init": "0000f0f00000f0f0",
+      "segments": {
+        "K17": "K17-A5",
+        "L17": "L17-A3",
+        "data": "M19",
+        "enable": "M19-enable"
+      }
+    },
+    "L17-M19-changed": {
+      "init": "0f0ff0f00f0ff0f0",
+      "segments": {
+        "K17": "K17-A5",
+        "L17": "L17-A3",
+        "data": "M19",
+        "enable": "M19-enable"
+      }
+    },
+    "L17-M18": {
+      "init": "0000f0f00000f0f0",
+      "segments": {
+        "K17": "K17-A5",
+        "L17": "L17-A3",
+        "data": "M18",
+        "enable": "M18-enable"
+      }
+    },
+    "L17-M18-changed": {
+      "init": "0f0ff0f00f0ff0f0",
+      "segments": {
+        "K17": "K17-A5",
+        "L17": "L17-A3",
+        "data": "M18",
+        "enable": "M18-enable"
+      }
+    }
+  },
+  "segments": {
+    "K17-A3": {
+      "path": [
+        "IOB_X0Y25.I",
+        "LIOI3_X0Y25.LIOI_IBUF1 -> LIOI_I1",
+        "LIOI3_X0Y25.LIOI_I1 -> LIOI_ILOGIC1_D",
+        "ILOGIC_X0Y25.D",
+        "LIOI3_X0Y25.LIOI_ILOGIC1_D -> IOI_ILOGIC1_O",
+        "ILOGIC_X0Y25.O",
+        "LIOI3_X0Y25.IOI_ILOGIC1_O -> IOI_LOGIC_OUTS18_0",
+        "IO_INT_INTERFACE_L_X0Y25.INT_INTERFACE_LOGIC_OUTS_L_B18 -> INT_INTERFACE_LOGIC_OUTS_L18",
+        "INT_L_X0Y25.LOGIC_OUTS_L18 -> EE2BEG0",
+        "INT_L_X2Y25.EE2END0 -> IMUX_L0",
+        "CLBLL_L_X2Y25.CLBLL_IMUX0 -> CLBLL_L_A3",
+        "SLICE_X1Y25.A3",
+        "CLBLL_L_X2Y25.CLBLL_L_A3 -> CLBLL_L_A"
+      ],
+      "known_ps": [
+        348,
+        436,
+        900,
+        1090
+      ],
+      "missing": [
+        "LIOI3_X0Y25.LIOI_IBUF1 -> LIOI_I1",
+        "LIOI3_X0Y25.LIOI_I1 -> LIOI_ILOGIC1_D",
+        "CLBLL_L_X2Y25.CLBLL_IMUX0 -> CLBLL_L_A3"
+      ]
+    },
+    "L17-A5": {
+      "path": [
+        "IOB_X0Y26.I",
+        "LIOI3_X0Y25.LIOI_IBUF0 -> LIOI_I0",
+        "LIOI3_X0Y25.LIOI_I0 -> LIOI_ILOGIC0_D",
+        "ILOGIC_X0Y26.D",
+        "LIOI3_X0Y25.LIOI_ILOGIC0_D -> IOI_ILOGIC0_O",
+        "ILOGIC_X0Y26.O",
+        "LIOI3_X0Y25.IOI_ILOGIC0_O -> IOI_LOGIC_OUTS18_1",
+        "IO_INT_INTERFACE_L_X0Y26.INT_INTERFACE_LOGIC_OUTS_L_B18 -> INT_INTERFACE_LOGIC_OUTS_L18",
+        "INT_L_X0Y26.LOGIC_OUTS_L18 -> EE2BEG0",
+        "INT_L_X2Y26.EE2END0 -> SL1BEG0",
+        "INT_L_X2Y25.SL1END0 -> IMUX_L9",
+        "CLBLL_L_X2Y25.CLBLL_IMUX9 -> CLBLL_L_A5",
+        "SLICE_X1Y25.A5",
+        "CLBLL_L_X2Y25.CLBLL_L_A5 -> CLBLL_L_A"
+      ],
+      "known_ps": [
+        318,
+        399,
+        821,
+        989
+      ],
+      "missing": [
+        "LIOI3_X0Y25.LIOI_IBUF0 -> LIOI_I0",
+        "LIOI3_X0Y25.LIOI_I0 -> LIOI_ILOGIC0_D",
+        "CLBLL_L_X2Y25.CLBLL_IMUX9 -> CLBLL_L_A5"
+      ]
+    },
+    "M19": {
+      "path": [
+        "SLICE_X1Y25.A",
+        "CLBLL_L_X2Y25.CLBLL_L_A -> CLBLL_LOGIC_OUTS8",
+        "INT_L_X2Y25.LOGIC_OUTS_L8 -> WW2BEG0",
+        "INT_L_X0Y25.WW2END0 -> NN2BEG1",
+        "INT_L_X0Y27.NN2END1 -> IMUX_L34",
+        "LIOI3_X0Y27.IOI_IMUX34_0 -> IOI_OLOGIC1_D1",
+        "OLOGIC_X0Y27.D1",
+        "LIOI3_X0Y27.IOI_OLOGIC1_D1 -> LIOI_OLOGIC1_OQ",
+        "OLOGIC_X0Y27.OQ",
+        "LIOI3_X0Y27.LIOI_OLOGIC1_OQ -> LIOI_O1",
+        "IOB_X0Y27.O"
+      ],
+      "known_ps": [
+        241,
+        502,
+        1341,
+        1570
+      ],
+      "missing": [
+        "CLBLL_L_X2Y25.CLBLL_L_A -> CLBLL_LOGIC_OUTS8",
+        "LIOI3_X0Y27.IOI_IMUX34_0 -> IOI_OLOGIC1_D1"
+      ]
+    },
+    "M19-enable": {
+      "path": [
+        "TIEOFF_X0Y27.HARD0",
+        "INT_L_X0Y27.GND_WIRE -> GFAN1",
+        "INT_L_X0Y27.GFAN1 -> IMUX_L15",
+        "LIOI3_X0Y27.IOI_IMUX15_0 -> IOI_OLOGIC1_T1",
+        "OLOGIC_X0Y27.T1",
+        "LIOI3_X0Y27.IOI_OLOGIC1_T1 -> LIOI_OLOGIC1_TQ",
+        "OLOGIC_X0Y27.TQ",
+        "LIOI3_X0Y27.LIOI_OLOGIC1_TQ -> LIOI_T1",
+        "IOB_X0Y27.T"
+      ],
+      "known_ps": [
+        448,
+        523,
+        1214,
+        1411
+      ],
+      "missing": [
+        "LIOI3_X0Y27.IOI_IMUX15_0 -> IOI_OLOGIC1_T1"
+      ]
+    },
+    "K17-A5": {
+      "path": [
+        "IOB_X0Y25.I",
+        "LIOI3_X0Y25.LIOI_IBUF1 -> LIOI_I1",
+        "LIOI3_X0Y25.LIOI_I1 -> LIOI_ILOGIC1_D",
+        "ILOGIC_X0Y25.D",
+        "LIOI3_X0Y25.LIOI_ILOGIC1_D -> IOI_ILOGIC1_O",
+        "ILOGIC_X0Y25.O",
+        "LIOI3_X0Y25.IOI_ILOGIC1_O -> IOI_LOGIC_OUTS18_0",
+        "IO_INT_INTERFACE_L_X0Y25.INT_INTERFACE_LOGIC_OUTS_L_B18 -> INT_INTERFACE_LOGIC_OUTS_L18",
+        "INT_L_X0Y25.LOGIC_OUTS_L18 -> EE2BEG0",
+        "INT_L_X2Y25.EE2END0 -> IMUX_L9",
+        "CLBLL_L_X2Y25.CLBLL_IMUX9 -> CLBLL_L_A5",
+        "SLICE_X1Y25.A5",
+        "CLBLL_L_X2Y25.CLBLL_L_A5 -> CLBLL_L_A"
+      ],
+      "known_ps": [
+        274,
+        345,
+        713,
+        858
+      ],
+      "missing": [
+        "LIOI3_X0Y25.LIOI_IBUF1 -> LIOI_I1",
+        "LIOI3_X0Y25.LIOI_I1 -> LIOI_ILOGIC1_D",
+        "CLBLL_L_X2Y25.CLBLL_IMUX9 -> CLBLL_L_A5"
+      ]
+    },
+    "L17-A3": {
+      "path": [
+        "IOB_X0Y26.I",
+        "LIOI3_X0Y25.LIOI_IBUF0 -> LIOI_I0",
+        "LIOI3_X0Y25.LIOI_I0 -> LIOI_ILOGIC0_D",
+        "ILOGIC_X0Y26.D",
+        "LIOI3_X0Y25.LIOI_ILOGIC0_D -> IOI_ILOGIC0_O",
+        "ILOGIC_X0Y26.O",
+        "LIOI3_X0Y25.IOI_ILOGIC0_O -> IOI_LOGIC_OUTS18_1",
+        "IO_INT_INTERFACE_L_X0Y26.INT_INTERFACE_LOGIC_OUTS_L_B18 -> INT_INTERFACE_LOGIC_OUTS_L18",
+        "INT_L_X0Y26.LOGIC_OUTS_L18 -> EE2BEG0",
+        "INT_L_X2Y26.EE2END0 -> SL1BEG0",
+        "INT_L_X2Y25.SL1END0 -> IMUX_L0",
+        "CLBLL_L_X2Y25.CLBLL_IMUX0 -> CLBLL_L_A3",
+        "SLICE_X1Y25.A3",
+        "CLBLL_L_X2Y25.CLBLL_L_A3 -> CLBLL_L_A"
+      ],
+      "known_ps": [
+        392,
+        490,
+        1008,
+        1221
+      ],
+      "missing": [
+        "LIOI3_X0Y25.LIOI_IBUF0 -> LIOI_I0",
+        "LIOI3_X0Y25.LIOI_I0 -> LIOI_ILOGIC0_D",
+        "CLBLL_L_X2Y25.CLBLL_IMUX0 -> CLBLL_L_A3"
+      ]
+    },
+    "M18": {
+      "path": [
+        "SLICE_X1Y25.A",
+        "CLBLL_L_X2Y25.CLBLL_L_A -> CLBLL_LOGIC_OUTS8",
+        "INT_L_X2Y25.LOGIC_OUTS_L8 -> WW2BEG0",
+        "INT_L_X0Y25.WW2END0 -> NN2BEG1",
+        "INT_L_X0Y27.NN2END1 -> NR1BEG1",
+        "INT_L_X0Y28.NR1END1 -> IMUX_L34",
+        "LIOI3_X0Y27.IOI_IMUX34_1 -> IOI_OLOGIC0_D1",
+        "OLOGIC_X0Y28.D1",
+        "LIOI3_X0Y27.IOI_OLOGIC0_D1 -> LIOI_OLOGIC0_OQ",
+        "OLOGIC_X0Y28.OQ",
+        "LIOI3_X0Y27.LIOI_OLOGIC0_OQ -> LIOI_O0",
+        "IOB_X0Y28.O"
+      ],
+      "known_ps": [
+        287,
+        558,
+        1450,
+        1702
+      ],
+      "missing": [
+        "CLBLL_L_X2Y25.CLBLL_L_A -> CLBLL_LOGIC_OUTS8",
+        "LIOI3_X0Y27.IOI_IMUX34_1 -> IOI_OLOGIC0_D1"
+      ]
+    },
+    "M18-enable": {
+      "path": [
+        "TIEOFF_X0Y28.HARD0",
+        "INT_L_X0Y28.GND_WIRE -> GFAN1",
+        "INT_L_X0Y28.GFAN1 -> IMUX_L15",
+        "LIOI3_X0Y27.IOI_IMUX15_1 -> IOI_OLOGIC0_T1",
+        "OLOGIC_X0Y28.T1",
+        "LIOI3_X0Y27.IOI_OLOGIC0_T1 -> LIOI_OLOGIC0_TQ",
+        "OLOGIC_X0Y28.TQ",
+        "LIOI3_X0Y27.LIOI_OLOGIC0_TQ -> LIOI_T0",
+        "IOB_X0Y28.T"
+      ],
+      "known_ps": [
+        448,
+        523,
+        1214,
+        1411
+      ],
+      "missing": [
+        "LIOI3_X0Y27.IOI_IMUX15_1 -> IOI_OLOGIC0_T1"
+      ]
+    }
+  },
+  "crossings": {
+    "K17-A3": {
+      "wires": {
+        "INT_L_X0Y25.EE2BEG0": null,
+        "INT_R_X1Y25.EE2A0": null,
+        "INT_INTERFACE_R_X1Y25.INT_INTERFACE_EE2A0": null,
+        "CMT_FIFO_R_X7Y33.CMT_FIFO_EE2A0_0": {
+          "cap": "22.067",
+          "res": "317.510"
+        },
+        "CMT_TOP_R_UPPER_B_X8Y31.CMT_TOP_EE2A0_0": {
+          "cap": "22.067",
+          "res": "317.510"
+        },
+        "VBRK_X9Y27.VBRK_EE2A0": {
+          "cap": "1.620",
+          "res": "12.110"
+        },
+        "CLBLL_L_X2Y25.CLBLL_EE2A0": null,
+        "INT_L_X2Y25.EE2END0": null
+      },
+      "driver": "INT_L_X0Y25.LOGIC_OUTS_L18 -> EE2BEG0",
+      "load": "INT_L_X2Y25.EE2END0 -> IMUX_L0",
+      "known_pi_ps": "83.1604475645625"
+    },
+    "L17-A5": {
+      "wires": {
+        "INT_L_X0Y26.EE2BEG0": null,
+        "INT_R_X1Y26.EE2A0": null,
+        "INT_INTERFACE_R_X1Y26.INT_INTERFACE_EE2A0": null,
+        "CMT_FIFO_R_X7Y33.CMT_FIFO_EE2A0_1": {
+          "cap": "22.067",
+          "res": "317.510"
+        },
+        "CMT_TOP_R_UPPER_B_X8Y31.CMT_TOP_EE2A0_1": {
+          "cap": "22.067",
+          "res": "317.510"
+        },
+        "VBRK_X9Y28.VBRK_EE2A0": {
+          "cap": "1.620",
+          "res": "12.110"
+        },
+        "CLBLL_L_X2Y26.CLBLL_EE2A0": null,
+        "INT_L_X2Y26.EE2END0": null
+      },
+      "driver": "INT_L_X0Y26.LOGIC_OUTS_L18 -> EE2BEG0",
+      "load": "INT_L_X2Y26.EE2END0 -> SL1BEG0",
+      "known_pi_ps": "84.4723376248125"
+    },
+    "M19": {
+      "wires": {
+        "INT_L_X2Y25.WW2BEG0": null,
+        "CLBLL_L_X2Y25.CLBLL_WW2A0": null,
+        "VBRK_X9Y27.VBRK_WW2A0": {
+          "cap": "1.620",
+          "res": "12.110"
+        },
+        "CMT_TOP_R_UPPER_B_X8Y31.CMT_TOP_WW2A0_0": {
+          "cap": "22.067",
+          "res": "317.510"
+        },
+        "CMT_FIFO_R_X7Y33.CMT_FIFO_WW2A0_0": {
+          "cap": "22.067",
+          "res": "317.510"
+        },
+        "INT_INTERFACE_R_X1Y25.INT_INTERFACE_WW2A0": null,
+        "INT_R_X1Y25.WW2A0": null,
+        "INT_L_X0Y25.WW2END0": null
+      },
+      "driver": "INT_L_X2Y25.LOGIC_OUTS_L8 -> WW2BEG0",
+      "load": "INT_L_X0Y25.WW2END0 -> NN2BEG1",
+      "known_pi_ps": "84.5529565670625"
+    },
+    "K17-A5": {
+      "wires": {
+        "INT_L_X0Y25.EE2BEG0": null,
+        "INT_R_X1Y25.EE2A0": null,
+        "INT_INTERFACE_R_X1Y25.INT_INTERFACE_EE2A0": null,
+        "CMT_FIFO_R_X7Y33.CMT_FIFO_EE2A0_0": {
+          "cap": "22.067",
+          "res": "317.510"
+        },
+        "CMT_TOP_R_UPPER_B_X8Y31.CMT_TOP_EE2A0_0": {
+          "cap": "22.067",
+          "res": "317.510"
+        },
+        "VBRK_X9Y27.VBRK_EE2A0": {
+          "cap": "1.620",
+          "res": "12.110"
+        },
+        "CLBLL_L_X2Y25.CLBLL_EE2A0": null,
+        "INT_L_X2Y25.EE2END0": null
+      },
+      "driver": "INT_L_X0Y25.LOGIC_OUTS_L18 -> EE2BEG0",
+      "load": "INT_L_X2Y25.EE2END0 -> IMUX_L9",
+      "known_pi_ps": "83.1604475645625"
+    },
+    "L17-A3": {
+      "wires": {
+        "INT_L_X0Y26.EE2BEG0": null,
+        "INT_R_X1Y26.EE2A0": null,
+        "INT_INTERFACE_R_X1Y26.INT_INTERFACE_EE2A0": null,
+        "CMT_FIFO_R_X7Y33.CMT_FIFO_EE2A0_1": {
+          "cap": "22.067",
+          "res": "317.510"
+        },
+        "CMT_TOP_R_UPPER_B_X8Y31.CMT_TOP_EE2A0_1": {
+          "cap": "22.067",
+          "res": "317.510"
+        },
+        "VBRK_X9Y28.VBRK_EE2A0": {
+          "cap": "1.620",
+          "res": "12.110"
+        },
+        "CLBLL_L_X2Y26.CLBLL_EE2A0": null,
+        "INT_L_X2Y26.EE2END0": null
+      },
+      "driver": "INT_L_X0Y26.LOGIC_OUTS_L18 -> EE2BEG0",
+      "load": "INT_L_X2Y26.EE2END0 -> SL1BEG0",
+      "known_pi_ps": "84.4723376248125"
+    },
+    "M18": {
+      "wires": {
+        "INT_L_X2Y25.WW2BEG0": null,
+        "CLBLL_L_X2Y25.CLBLL_WW2A0": null,
+        "VBRK_X9Y27.VBRK_WW2A0": {
+          "cap": "1.620",
+          "res": "12.110"
+        },
+        "CMT_TOP_R_UPPER_B_X8Y31.CMT_TOP_WW2A0_0": {
+          "cap": "22.067",
+          "res": "317.510"
+        },
+        "CMT_FIFO_R_X7Y33.CMT_FIFO_WW2A0_0": {
+          "cap": "22.067",
+          "res": "317.510"
+        },
+        "INT_INTERFACE_R_X1Y25.INT_INTERFACE_WW2A0": null,
+        "INT_R_X1Y25.WW2A0": null,
+        "INT_L_X0Y25.WW2END0": null
+      },
+      "driver": "INT_L_X2Y25.LOGIC_OUTS_L8 -> WW2BEG0",
+      "load": "INT_L_X0Y25.WW2END0 -> NN2BEG1",
+      "known_pi_ps": "84.5529565670625"
+    }
+  },
+  "timing": "not_verified",
+  "board": "not_run",
+  "part": "xc7a35tcpg236-1",
+  "columns": [
+    "fast_min",
+    "fast_max",
+    "slow_min",
+    "slow_max"
+  ],
+  "missing": {
+    "input": [
+      "LIOI3_X0Y25.LIOI_I0 -> LIOI_ILOGIC0_D",
+      "LIOI3_X0Y25.LIOI_I1 -> LIOI_ILOGIC1_D",
+      "LIOI3_X0Y25.LIOI_IBUF0 -> LIOI_I0",
+      "LIOI3_X0Y25.LIOI_IBUF1 -> LIOI_I1"
+    ],
+    "logic": [
+      "CLBLL_L_X2Y25.CLBLL_IMUX0 -> CLBLL_L_A3",
+      "CLBLL_L_X2Y25.CLBLL_IMUX9 -> CLBLL_L_A5",
+      "CLBLL_L_X2Y25.CLBLL_L_A -> CLBLL_LOGIC_OUTS8"
+    ],
+    "data": [
+      "LIOI3_X0Y27.IOI_IMUX34_0 -> IOI_OLOGIC1_D1",
+      "LIOI3_X0Y27.IOI_IMUX34_1 -> IOI_OLOGIC0_D1"
+    ],
+    "enable": [
+      "LIOI3_X0Y27.IOI_IMUX15_0 -> IOI_OLOGIC1_T1",
+      "LIOI3_X0Y27.IOI_IMUX15_1 -> IOI_OLOGIC0_T1"
+    ]
+  },
+  "pips": {
+    "LIOI3_X0Y25.LIOI_IBUF1 -> LIOI_I1": {
+      "ps": null,
+      "pseudo": false,
+      "pass_transistor": true,
+      "res": "0.000",
+      "in_cap": null
+    },
+    "LIOI3_X0Y25.LIOI_I1 -> LIOI_ILOGIC1_D": {
+      "ps": null,
+      "pseudo": false,
+      "pass_transistor": true,
+      "res": "0.000",
+      "in_cap": null
+    },
+    "LIOI3_X0Y25.LIOI_ILOGIC1_D -> IOI_ILOGIC1_O": {
+      "ps": [
+        47,
+        54,
+        112,
+        129
+      ],
+      "pseudo": true,
+      "pass_transistor": false,
+      "res": "0.0",
+      "in_cap": null
+    },
+    "LIOI3_X0Y25.IOI_ILOGIC1_O -> IOI_LOGIC_OUTS18_0": {
+      "ps": [
+        4,
+        15,
+        27,
+        30
+      ],
+      "pseudo": false,
+      "pass_transistor": false,
+      "res": "0.0",
+      "in_cap": "0.000"
+    },
+    "IO_INT_INTERFACE_L_X0Y25.INT_INTERFACE_LOGIC_OUTS_L_B18 -> INT_INTERFACE_LOGIC_OUTS_L18": {
+      "ps": [
+        57,
+        70,
+        154,
+        186
+      ],
+      "pseudo": false,
+      "pass_transistor": false,
+      "res": "1325.8925625",
+      "in_cap": "5.962"
+    },
+    "INT_L_X0Y25.LOGIC_OUTS_L18 -> EE2BEG0": {
+      "ps": [
+        50,
+        61,
+        115,
+        139
+      ],
+      "pseudo": false,
+      "pass_transistor": false,
+      "res": "1185.1186875",
+      "in_cap": "8.473"
+    },
+    "INT_L_X2Y25.EE2END0 -> IMUX_L0": {
+      "ps": [
+        38,
+        47,
+        114,
+        138
+      ],
+      "pseudo": false,
+      "pass_transistor": false,
+      "res": "1610.7141875",
+      "in_cap": "7.713"
+    },
+    "CLBLL_L_X2Y25.CLBLL_IMUX0 -> CLBLL_L_A3": {
+      "ps": null,
+      "pseudo": false,
+      "pass_transistor": true,
+      "res": "0.000",
+      "in_cap": null
+    },
+    "CLBLL_L_X2Y25.CLBLL_L_A3 -> CLBLL_L_A": {
+      "ps": [
+        45,
+        56,
+        100,
+        124
+      ],
+      "pseudo": true,
+      "pass_transistor": false,
+      "res": "0.0",
+      "in_cap": null
+    },
+    "LIOI3_X0Y25.LIOI_IBUF0 -> LIOI_I0": {
+      "ps": null,
+      "pseudo": false,
+      "pass_transistor": true,
+      "res": "0.000",
+      "in_cap": null
+    },
+    "LIOI3_X0Y25.LIOI_I0 -> LIOI_ILOGIC0_D": {
+      "ps": null,
+      "pseudo": false,
+      "pass_transistor": true,
+      "res": "0.000",
+      "in_cap": null
+    },
+    "LIOI3_X0Y25.LIOI_ILOGIC0_D -> IOI_ILOGIC0_O": {
+      "ps": [
+        47,
+        54,
+        112,
+        129
+      ],
+      "pseudo": true,
+      "pass_transistor": false,
+      "res": "0.0",
+      "in_cap": null
+    },
+    "LIOI3_X0Y25.IOI_ILOGIC0_O -> IOI_LOGIC_OUTS18_1": {
+      "ps": [
+        4,
+        15,
+        27,
+        30
+      ],
+      "pseudo": false,
+      "pass_transistor": false,
+      "res": "0.0",
+      "in_cap": "0.000"
+    },
+    "IO_INT_INTERFACE_L_X0Y26.INT_INTERFACE_LOGIC_OUTS_L_B18 -> INT_INTERFACE_LOGIC_OUTS_L18": {
+      "ps": [
+        57,
+        70,
+        154,
+        186
+      ],
+      "pseudo": false,
+      "pass_transistor": false,
+      "res": "1325.8925625",
+      "in_cap": "5.962"
+    },
+    "INT_L_X0Y26.LOGIC_OUTS_L18 -> EE2BEG0": {
+      "ps": [
+        50,
+        61,
+        115,
+        139
+      ],
+      "pseudo": false,
+      "pass_transistor": false,
+      "res": "1185.1186875",
+      "in_cap": "8.473"
+    },
+    "INT_L_X2Y26.EE2END0 -> SL1BEG0": {
+      "ps": [
+        44,
+        54,
+        108,
+        131
+      ],
+      "pseudo": false,
+      "pass_transistor": false,
+      "res": "1162.20225",
+      "in_cap": "8.429"
+    },
+    "INT_L_X2Y25.SL1END0 -> IMUX_L9": {
+      "ps": [
+        38,
+        47,
+        114,
+        138
+      ],
+      "pseudo": false,
+      "pass_transistor": false,
+      "res": "1610.7141875",
+      "in_cap": "7.713"
+    },
+    "CLBLL_L_X2Y25.CLBLL_IMUX9 -> CLBLL_L_A5": {
+      "ps": null,
+      "pseudo": false,
+      "pass_transistor": true,
+      "res": "0.000",
+      "in_cap": null
+    },
+    "CLBLL_L_X2Y25.CLBLL_L_A5 -> CLBLL_L_A": {
+      "ps": [
+        45,
+        56,
+        100,
+        124
+      ],
+      "pseudo": true,
+      "pass_transistor": false,
+      "res": "0.0",
+      "in_cap": null
+    },
+    "CLBLL_L_X2Y25.CLBLL_L_A -> CLBLL_LOGIC_OUTS8": {
+      "ps": null,
+      "pseudo": false,
+      "pass_transistor": true,
+      "res": "0.000",
+      "in_cap": null
+    },
+    "INT_L_X2Y25.LOGIC_OUTS_L8 -> WW2BEG0": {
+      "ps": [
+        52,
+        63,
+        118,
+        143
+      ],
+      "pseudo": false,
+      "pass_transistor": false,
+      "res": "1185.1186875",
+      "in_cap": "8.473"
+    },
+    "INT_L_X0Y25.WW2END0 -> NN2BEG1": {
+      "ps": [
+        50,
+        60,
+        109,
+        132
+      ],
+      "pseudo": false,
+      "pass_transistor": false,
+      "res": "1185.1186875",
+      "in_cap": "8.473"
+    },
+    "INT_L_X0Y27.NN2END1 -> IMUX_L34": {
+      "ps": [
+        38,
+        47,
+        114,
+        138
+      ],
+      "pseudo": false,
+      "pass_transistor": false,
+      "res": "1610.7141875",
+      "in_cap": "7.713"
+    },
+    "LIOI3_X0Y27.IOI_IMUX34_0 -> IOI_OLOGIC1_D1": {
+      "ps": null,
+      "pseudo": false,
+      "pass_transistor": true,
+      "res": "0.000",
+      "in_cap": null
+    },
+    "LIOI3_X0Y27.IOI_OLOGIC1_D1 -> LIOI_OLOGIC1_OQ": {
+      "ps": [
+        100,
+        331,
+        999,
+        1156
+      ],
+      "pseudo": true,
+      "pass_transistor": false,
+      "res": "0.0",
+      "in_cap": null
+    },
+    "LIOI3_X0Y27.LIOI_OLOGIC1_OQ -> LIOI_O1": {
+      "ps": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "pseudo": false,
+      "pass_transistor": false,
+      "res": "0.0",
+      "in_cap": "0.000"
+    },
+    "INT_L_X0Y27.GND_WIRE -> GFAN1": {
+      "ps": [
+        59,
+        72,
+        141,
+        170
+      ],
+      "pseudo": false,
+      "pass_transistor": false,
+      "res": "1643.45225",
+      "in_cap": "7.485"
+    },
+    "INT_L_X0Y27.GFAN1 -> IMUX_L15": {
+      "ps": [
+        38,
+        47,
+        114,
+        138
+      ],
+      "pseudo": false,
+      "pass_transistor": false,
+      "res": "1610.7141875",
+      "in_cap": "7.713"
+    },
+    "LIOI3_X0Y27.IOI_IMUX15_0 -> IOI_OLOGIC1_T1": {
+      "ps": null,
+      "pseudo": false,
+      "pass_transistor": true,
+      "res": "0.000",
+      "in_cap": null
+    },
+    "LIOI3_X0Y27.IOI_OLOGIC1_T1 -> LIOI_OLOGIC1_TQ": {
+      "ps": [
+        350,
+        403,
+        958,
+        1102
+      ],
+      "pseudo": true,
+      "pass_transistor": false,
+      "res": "0.0",
+      "in_cap": null
+    },
+    "LIOI3_X0Y27.LIOI_OLOGIC1_TQ -> LIOI_T1": {
+      "ps": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "pseudo": false,
+      "pass_transistor": false,
+      "res": "0.0",
+      "in_cap": "0.000"
+    },
+    "INT_L_X2Y25.SL1END0 -> IMUX_L0": {
+      "ps": [
+        38,
+        47,
+        114,
+        138
+      ],
+      "pseudo": false,
+      "pass_transistor": false,
+      "res": "1610.7141875",
+      "in_cap": "7.713"
+    },
+    "INT_L_X2Y25.EE2END0 -> IMUX_L9": {
+      "ps": [
+        38,
+        47,
+        114,
+        138
+      ],
+      "pseudo": false,
+      "pass_transistor": false,
+      "res": "1610.7141875",
+      "in_cap": "7.713"
+    },
+    "INT_L_X0Y27.NN2END1 -> NR1BEG1": {
+      "ps": [
+        46,
+        56,
+        109,
+        132
+      ],
+      "pseudo": false,
+      "pass_transistor": false,
+      "res": "1162.20225",
+      "in_cap": "8.429"
+    },
+    "INT_L_X0Y28.NR1END1 -> IMUX_L34": {
+      "ps": [
+        38,
+        47,
+        114,
+        138
+      ],
+      "pseudo": false,
+      "pass_transistor": false,
+      "res": "1610.7141875",
+      "in_cap": "7.713"
+    },
+    "LIOI3_X0Y27.IOI_IMUX34_1 -> IOI_OLOGIC0_D1": {
+      "ps": null,
+      "pseudo": false,
+      "pass_transistor": true,
+      "res": "0.000",
+      "in_cap": null
+    },
+    "LIOI3_X0Y27.IOI_OLOGIC0_D1 -> LIOI_OLOGIC0_OQ": {
+      "ps": [
+        100,
+        331,
+        999,
+        1156
+      ],
+      "pseudo": true,
+      "pass_transistor": false,
+      "res": "0.0",
+      "in_cap": null
+    },
+    "LIOI3_X0Y27.LIOI_OLOGIC0_OQ -> LIOI_O0": {
+      "ps": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "pseudo": false,
+      "pass_transistor": false,
+      "res": "0.0",
+      "in_cap": "0.000"
+    },
+    "INT_L_X0Y28.GND_WIRE -> GFAN1": {
+      "ps": [
+        59,
+        72,
+        141,
+        170
+      ],
+      "pseudo": false,
+      "pass_transistor": false,
+      "res": "1643.45225",
+      "in_cap": "7.485"
+    },
+    "INT_L_X0Y28.GFAN1 -> IMUX_L15": {
+      "ps": [
+        38,
+        47,
+        114,
+        138
+      ],
+      "pseudo": false,
+      "pass_transistor": false,
+      "res": "1610.7141875",
+      "in_cap": "7.713"
+    },
+    "LIOI3_X0Y27.IOI_IMUX15_1 -> IOI_OLOGIC0_T1": {
+      "ps": null,
+      "pseudo": false,
+      "pass_transistor": true,
+      "res": "0.000",
+      "in_cap": null
+    },
+    "LIOI3_X0Y27.IOI_OLOGIC0_T1 -> LIOI_OLOGIC0_TQ": {
+      "ps": [
+        350,
+        403,
+        958,
+        1102
+      ],
+      "pseudo": true,
+      "pass_transistor": false,
+      "res": "0.0",
+      "in_cap": null
+    },
+    "LIOI3_X0Y27.LIOI_OLOGIC0_TQ -> LIOI_T0": {
+      "ps": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "pseudo": false,
+      "pass_transistor": false,
+      "res": "0.0",
+      "in_cap": "0.000"
+    }
+  },
+  "site_pins": {
+    "IOB_X0Y25.I": {
+      "tile": "LIOB33_X0Y25",
+      "wire": "IOB_IBUF1",
+      "ps": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    "ILOGIC_X0Y25.D": {
+      "tile": "LIOI3_X0Y25",
+      "wire": "LIOI_ILOGIC1_D",
+      "ps": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    "ILOGIC_X0Y25.O": {
+      "tile": "LIOI3_X0Y25",
+      "wire": "IOI_ILOGIC1_O",
+      "ps": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    "SLICE_X1Y25.A3": {
+      "tile": "CLBLL_L_X2Y25",
+      "wire": "CLBLL_L_A3",
+      "ps": [
+        107,
+        133,
+        278,
+        344
+      ]
+    },
+    "IOB_X0Y26.I": {
+      "tile": "LIOB33_X0Y25",
+      "wire": "IOB_IBUF0",
+      "ps": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    "ILOGIC_X0Y26.D": {
+      "tile": "LIOI3_X0Y25",
+      "wire": "LIOI_ILOGIC0_D",
+      "ps": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    "ILOGIC_X0Y26.O": {
+      "tile": "LIOI3_X0Y25",
+      "wire": "IOI_ILOGIC0_O",
+      "ps": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    "SLICE_X1Y25.A5": {
+      "tile": "CLBLL_L_X2Y25",
+      "wire": "CLBLL_L_A5",
+      "ps": [
+        33,
+        42,
+        91,
+        112
+      ]
+    },
+    "SLICE_X1Y25.A": {
+      "tile": "CLBLL_L_X2Y25",
+      "wire": "CLBLL_L_A",
+      "ps": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    "OLOGIC_X0Y27.D1": {
+      "tile": "LIOI3_X0Y27",
+      "wire": "IOI_OLOGIC1_D1",
+      "ps": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    "OLOGIC_X0Y27.OQ": {
+      "tile": "LIOI3_X0Y27",
+      "wire": "LIOI_OLOGIC1_OQ",
+      "ps": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    "IOB_X0Y27.O": {
+      "tile": "LIOB33_X0Y27",
+      "wire": "IOB_O1",
+      "ps": [
+        1,
+        1,
+        1,
+        1
+      ]
+    },
+    "TIEOFF_X0Y27.HARD0": {
+      "tile": "INT_L_X0Y27",
+      "wire": "GND_WIRE",
+      "ps": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    "OLOGIC_X0Y27.T1": {
+      "tile": "LIOI3_X0Y27",
+      "wire": "IOI_OLOGIC1_T1",
+      "ps": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    "OLOGIC_X0Y27.TQ": {
+      "tile": "LIOI3_X0Y27",
+      "wire": "LIOI_OLOGIC1_TQ",
+      "ps": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    "IOB_X0Y27.T": {
+      "tile": "LIOB33_X0Y27",
+      "wire": "IOB_T1",
+      "ps": [
+        1,
+        1,
+        1,
+        1
+      ]
+    },
+    "OLOGIC_X0Y28.D1": {
+      "tile": "LIOI3_X0Y27",
+      "wire": "IOI_OLOGIC0_D1",
+      "ps": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    "OLOGIC_X0Y28.OQ": {
+      "tile": "LIOI3_X0Y27",
+      "wire": "LIOI_OLOGIC0_OQ",
+      "ps": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    "IOB_X0Y28.O": {
+      "tile": "LIOB33_X0Y27",
+      "wire": "IOB_O0",
+      "ps": [
+        1,
+        1,
+        1,
+        1
+      ]
+    },
+    "TIEOFF_X0Y28.HARD0": {
+      "tile": "INT_L_X0Y28",
+      "wire": "GND_WIRE",
+      "ps": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    "OLOGIC_X0Y28.T1": {
+      "tile": "LIOI3_X0Y27",
+      "wire": "IOI_OLOGIC0_T1",
+      "ps": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    "OLOGIC_X0Y28.TQ": {
+      "tile": "LIOI3_X0Y27",
+      "wire": "LIOI_OLOGIC0_TQ",
+      "ps": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    "IOB_X0Y28.T": {
+      "tile": "LIOB33_X0Y27",
+      "wire": "IOB_T0",
+      "ps": [
+        1,
+        1,
+        1,
+        1
+      ]
+    }
+  },
+  "sdf_ps": {
+    "A3": [
+      45,
+      56,
+      100,
+      124
+    ],
+    "A5": [
+      45,
+      56,
+      100,
+      124
+    ]
+  }
+}

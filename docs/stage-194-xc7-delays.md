@@ -48,3 +48,5 @@ python3 -B -m experiments.stage194.targets.xc7_delays "$p" "$p/delays.json"
 ```
 
 [读取器](../experiments/stage194/targets/xc7_delays.py)再次从原始镜像的实际选择位和真值确定端点。依次查 `deliveries` 的四段引用、`segments` 内逐跳顺序与缺口，再按同名键查 `site_pins`、`pips` 和 `crossings`。先以 `direct` 与 `force-swap` 核对 K17 的接收脚，再以 `K17-M19` 与 `K17-M18` 核对返回通路。检查成功只表示这些来源与交付匹配，`timing` 仍为 `not_verified`。
+
+[Actions 53250074575](https://github.com/DreamZora/xumi/actions/runs/53250074575/job/164905079612) 用 `33355076` 从[实际载荷](../experiments/stage194/targets/xc7-io/evidence/53250074575/original.tar.xz)恢复 11 份接线。[逐段结果](../experiments/stage194/targets/xc7-io/evidence/53250074575/delays.json)包含 43 条开关和功能弧、23 个站点脚。K17 换脚后，读取的接收弧由 A3 改成 A5，O6 至 M19 及使能段不变。两条输入线与返回线的已知 RC 项分别贡献 83.16、84.47、84.55 ps。错脚、SDF 单位、错误功能弧、空值填零、删除 VBRK、用使能代替数据均被检出，恢复后各段与原稿一致。原先 11 处空值均已定位，仍缺逐项物理依据。
