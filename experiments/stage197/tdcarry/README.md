@@ -37,7 +37,7 @@ train=(--original "$D" --fields "$FIELDS" --hand "$HAND" --state "$STATE")
 
 ### 复跑参数修改
 
-下例使用 [Actions 53275306876](https://github.com/DreamZora/xumi/actions/runs/53275306876) 的候选程序 `ff3082ec`。FIRST 为前述首稿 `produced/divider/base/delivery`，ADC 指向原灯默认种子 1 的 `inputs/top.adc`。两份原生结果均生成后才能向 TD 提供候选方程。TD 与 LICENSE_DIR 为许可内的本地目录，不向远端传输。
+[第一轮候选 `ff3082ec`](https://github.com/DreamZora/xumi/actions/runs/53275306876)通过独立比较器测试，但带反相支路的灯在默认参数下仍然失败，见[差异](../../stage187/logic/scarce.md)。下例使用[第二轮候选 `40bc903a`](https://github.com/DreamZora/xumi/actions/runs/53276964601)。FIRST 为前述首稿 `produced/divider/base/delivery`，ADC 指向原灯默认种子 1 的 `inputs/top.adc`。两份原生结果均生成后才能向 TD 提供候选方程。TD 与 LICENSE_DIR 为许可内的本地目录，不向远端传输。
 
 ```bash
 edit=(taskset -c 3 python3 -B -m experiments.stage197.tdcarry.change

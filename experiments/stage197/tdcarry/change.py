@@ -11,13 +11,14 @@ from ..tdpins.compare import run
 from .native import HERE, REVISION as BASELINE
 from .replay import calibration
 
-REVISION = "ff3082ec262ae83e0a6f2df2bba10a59290a2d1892fbdb5ea4fcdca13d972340"
+EXACT = "ff3082ec262ae83e0a6f2df2bba10a59290a2d1892fbdb5ea4fcdca13d972340"
+REVISION = "40bc903a3487adec105a8771c5a7de1c49c71ce5308b368967a8efcdc4ec757d"
 
 
 def generate(args):
     program = (args.kit/"xumi").resolve(strict=True)
     revision = (args.kit/"revision.txt").read_text().strip()
-    require(revision in (BASELINE, REVISION), "Actions build")
+    require(revision in (BASELINE, EXACT, REVISION), "Actions build")
     save_report(args.out/"revision.txt", revision+"\n")
     command = [*calibration(args), "--ro-bind", HERE/"model.py", "/model.py",
                "--ro-bind", HERE/"edit.py", "/edit.py", "--ro-bind", args.part.resolve(), "/before",
