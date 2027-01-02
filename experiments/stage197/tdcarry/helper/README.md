@@ -71,3 +71,13 @@ next count = cat(slice(increment, 22, 1), !bit_at(count, 0)) & keep
 1. 原图按使能开关从 Q0 正向遍历，确认只有预期分支不可达；从正常稿的实际路由另查所用末跳。要求原生失败保留搜索原因、无残缺交付，准确报告站点、逻辑端口、目的导线、禁用入边数量和正确的源线与开关。区分“引用一条例子”和“包含本工程原来所走的末跳”。首段进位有两条禁用入边，另一条不在原线上；只列后者不能算完整定位。不得把未切断的另一端误报为断开。
 2. 从争写稿与正常包的唯一差异独立定位新增写位。还原该位对应的常量开关，检查它及首段都被正常稿实际使用。提示应准确给出配置位号、首段、开关名、有向接线和双方相反的取值，不得由搜索失败推断全图无解。只公开逐项结论，不公布地址或日志。
 3. 不以提示文本不同替代正确性。旧版的两份断线诊断应完全相同，原争写也不包含位置；局部遗漏、无关位置与误导提示单列，缺一不通过。
+
+在许可内主机使用前述 `ARCHIVE`、`KIT` 和 `CANDIDATE`。另需保留 `tdcarry/helper-three-1` 的三脚数据、`helper-candidate-1` 和 `connected-9` 的原生交付与首错。两步都只在断网隔离环境操作，第二步另外读取两份原交付和三种旧诊断。
+
+```bash
+witness=(taskset -c 3 python3 -B -m experiments.stage197.tdcarry.helper.witness --archive "$ARCHIVE")
+"${witness[@]}" --out "$work/helper-witness" produce --kit "$KIT" --revision "$CANDIDATE"
+"${witness[@]}" --out "$work/helper-locations" inspect --production "$work/helper-witness"
+```
+
+`report.json` 的 `same_prefix` 比较原版与候选提示之前的全部错误文字；跨版本文字变化单列，仍要求保留失败类别和搜索预算诊断。验收另按实际线路、位置和反向写值判定。若局部未定位，保留汇总并以非零状态退出。
