@@ -1,0 +1,168 @@
+{
+  "default": {
+    "controls": {
+      "rising": {
+        "image": "0f",
+        "trace": "?111111000",
+        "slack_ps": {
+          "slow": {
+            "sampled.pulse_high": 4982,
+            "sampled.pulse_low": 4952,
+            "q.setup": 4838,
+            "sampled.setup": 9869,
+            "q.hold": 4997,
+            "sampled.hold": 38
+          },
+          "fast": {
+            "sampled.pulse_high": 4977,
+            "sampled.pulse_low": 4967,
+            "q.setup": 4874,
+            "sampled.setup": 9885,
+            "q.hold": 4985,
+            "sampled.hold": 41
+          }
+        },
+        "profiles": [
+          "area-1",
+          "area-2",
+          "area-3",
+          "balanced-1",
+          "balanced-2",
+          "balanced-3",
+          "timing-1",
+          "timing-2",
+          "timing-3"
+        ]
+      },
+      "falling": {
+        "image": "1f",
+        "trace": "???0001110",
+        "slack_ps": {
+          "slow": {
+            "sampled.pulse_high": 4982,
+            "sampled.pulse_low": 4952,
+            "q.setup": 9828,
+            "sampled.setup": 4879,
+            "q.hold": 7,
+            "sampled.hold": 5028
+          },
+          "fast": {
+            "sampled.pulse_high": 4995,
+            "sampled.pulse_low": 4949,
+            "q.setup": 9856,
+            "sampled.setup": 4903,
+            "q.hold": 3,
+            "sampled.hold": 5023
+          }
+        },
+        "profiles": [
+          "area-1",
+          "area-2",
+          "area-3",
+          "balanced-1",
+          "balanced-2",
+          "balanced-3",
+          "timing-1",
+          "timing-2",
+          "timing-3"
+        ]
+      }
+    },
+    "rejected": {
+      "both": "E_DEVICE_DATA: device.toml: line 36: mode \"fall\": unsupported register edge \"both\"; expected rising or falling",
+      "selector": "E_DEVICE_DATA: device.toml: line 80: site \"falling_cell\" has no distinguishing selector from \"bitcell\" (line 70)",
+      "missing": "E_IMPLEMENT: one: no dff_falling mode for sampled (Falling edge)",
+      "fast_hold": {
+        "rejected_ps": -15
+      },
+      "slow_setup": {
+        "rejected_ps": -1
+      }
+    },
+    "delivered": 36,
+    "restored": "1f"
+  },
+  "static-orc": {
+    "controls": {
+      "rising": {
+        "image": "0f",
+        "trace": "?111111000",
+        "slack_ps": {
+          "slow": {
+            "sampled.pulse_high": 4982,
+            "sampled.pulse_low": 4952,
+            "q.setup": 4838,
+            "sampled.setup": 9869,
+            "q.hold": 4997,
+            "sampled.hold": 38
+          },
+          "fast": {
+            "sampled.pulse_high": 4977,
+            "sampled.pulse_low": 4967,
+            "q.setup": 4874,
+            "sampled.setup": 9885,
+            "q.hold": 4985,
+            "sampled.hold": 41
+          }
+        },
+        "profiles": [
+          "area-1",
+          "area-2",
+          "area-3",
+          "balanced-1",
+          "balanced-2",
+          "balanced-3",
+          "timing-1",
+          "timing-2",
+          "timing-3"
+        ]
+      },
+      "falling": {
+        "image": "1f",
+        "trace": "???0001110",
+        "slack_ps": {
+          "slow": {
+            "sampled.pulse_high": 4982,
+            "sampled.pulse_low": 4952,
+            "q.setup": 9828,
+            "sampled.setup": 4879,
+            "q.hold": 7,
+            "sampled.hold": 5028
+          },
+          "fast": {
+            "sampled.pulse_high": 4995,
+            "sampled.pulse_low": 4949,
+            "q.setup": 9856,
+            "sampled.setup": 4903,
+            "q.hold": 3,
+            "sampled.hold": 5023
+          }
+        },
+        "profiles": [
+          "area-1",
+          "area-2",
+          "area-3",
+          "balanced-1",
+          "balanced-2",
+          "balanced-3",
+          "timing-1",
+          "timing-2",
+          "timing-3"
+        ]
+      }
+    },
+    "rejected": {
+      "both": "E_DEVICE_DATA: device.toml: line 36: mode \"fall\": unsupported register edge \"both\"; expected rising or falling",
+      "selector": "E_DEVICE_DATA: device.toml: line 80: site \"falling_cell\" has no distinguishing selector from \"bitcell\" (line 70)",
+      "missing": "E_IMPLEMENT: one: no dff_falling mode for sampled (Falling edge)",
+      "fast_hold": {
+        "rejected_ps": -15
+      },
+      "slow_setup": {
+        "rejected_ps": -1
+      }
+    },
+    "delivered": 36,
+    "restored": "1f"
+  }
+}
