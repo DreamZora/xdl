@@ -104,7 +104,7 @@ def physical(root, n, expected, locate, fixed):
         check(gate_function(gate,n) == expected, "mapped RTL")
     values = inputs(n)
     values["1'b0"] = 0
-    blocks = re.findall(r"EG_PHY_([LM])SLICE #\((.*?)\n    (\w+) \(\n(.*?)\)\);", route, re.S)
+    blocks = re.findall(r"EG_PHY_([LM])SLICE #\((.*?)\n    (\w+) \(\n(.*?)\);", route, re.S)
     expected_locs = {(3,54,z) for z in fixed} if fixed else (
         {(1,53,2),(1,46,1)} if n == 6 else {(1,50,2),(1,50,3),(1,45,0)})
     check(len(blocks) == len(expected_locs), "slice count")
