@@ -1,5 +1,7 @@
 //! Use the actual directed switch graph to assign logical inputs to the
 //! accessible subset of a physical table. No path is reserved here.
+mod constants;
+
 use super::{fracture, pins::same_cover, Fabric};
 use crate::fabric::{Cell, Circuit, Net, PinMap, Site, Wire, SAMPLED};
 use std::collections::{BTreeMap, BTreeSet, HashMap, HashSet};
@@ -185,9 +187,13 @@ impl<'a> Access<'a> {
     }
 }
 
-pub(super) fn extend(covers: &mut Vec<(String, Circuit)>, fabric: &Fabric<'_>, pins: &PinMap) {
+pub(super) fn extend(
+    covers: &mut Vec<(String, Circuit)>,
+    fabric: &Fabric<'_>,
+    pins: &PinMap,
+) -> usize {
     if fabric.device.schema != 2 || fabric.declarations.is_none() {
-        return;
+        return covers.len();
     }
     let mut access = Access::new(fabric);
     let mut storage = 1usize << 22;
@@ -223,4 +229,7 @@ pub(super) fn extend(covers: &mut Vec<(String, Circuit)>, fabric: &Fabric<'_>, p
             }
         }
     }
+    let shared = covers.len();
+    constants::extend(&mut access, covers, pins);
+    shared
 }

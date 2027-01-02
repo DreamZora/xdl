@@ -97,9 +97,50 @@ struct Occupied {
     conductors: HashMap<Wire, Net>,
     clocks: HashMap<Net, Vec<bool>>,
     pressure: HashMap<(i32, i32), usize>,
+    // Candidate roots unable to drive the current cell's bound loads.
+    blocked: HashSet<Wire>,
 }
 
 impl Occupied {
+    // Physical distance can favor the wrong island for every source.
+    // Reject only impossible roots, using the same two-phase walk as clocks.
+    fn restrict_roots(
+        &mut self,
+        net: Net,
+        candidates: &Candidates,
+        device: &Device,
+        graph: &Graph,
+        index: &super::Incoming<'_>,
+        budget: &mut usize,
+    ) {
+        let Some(left) = budget.checked_sub(self.conductors.len()) else {
+            return;
+        };
+        *budget = left;
+        let loads: Vec<_> = self
+            .conductors
+            .iter()
+            .filter_map(|(&wire, &owner)| (owner == net).then_some(wire))
+            .collect();
+        if loads.is_empty() {
+            return;
+        }
+        let cost = graph.edges.len() + index.len() + 1;
+        for &slot in &candidates.indices {
+            let Some(left) = budget.checked_sub(cost) else {
+                break;
+            };
+            *budget = left;
+            let Some(&root) = device.sites[slot].pins.get("O") else {
+                continue;
+            };
+            let seen = reachable(graph, root, Some(index));
+            if loads.iter().any(|&wire| !seen[wire as usize]) {
+                self.blocked.insert(root);
+            }
+        }
+    }
+
     fn compatible(&self, cell: &Cell, site: &Site) -> Option<Vec<Write>> {
         if site
             .resources
@@ -112,10 +153,11 @@ impl Occupied {
         let mut pins = HashMap::new();
         for (pin, &net) in cell.inputs.iter().chain(&cell.outputs) {
             let &wire = site.pins.get(pin)?;
-            if self
-                .conductors
-                .get(&wire)
-                .is_some_and(|&other| other != net)
+            if self.blocked.contains(&wire)
+                || self
+                    .conductors
+                    .get(&wire)
+                    .is_some_and(|&other| other != net)
                 || pins.insert(wire, net).is_some_and(|other| other != net)
                 || self
                     .clocks
@@ -270,6 +312,7 @@ pub(super) fn place(
     let mut order = ports;
     order.extend(movable);
     let mut previous_group = None;
+    let mut reach_budget = 1usize << 20;
     for (step, &i) in order.iter().enumerate() {
         if step >= fixed {
             // Once a scarce macro has snapped to a site, its actual position
@@ -290,8 +333,17 @@ pub(super) fn place(
             // Leave room around the high pin counts of hard blocks.
             goal = ((goal.0 + center.0) / 2.0, (goal.1 + center.1) / 2.0);
         }
+        if choices[i].demand > 1
+            && cell.inputs.is_empty()
+            && matches!(cell.kind.as_str(), "truth:0" | "truth:1")
+        {
+            if let (Some(&net), Some(index)) = (cell.outputs.get("O"), incoming) {
+                occupied.restrict_roots(net, choices[i], device, graph, index, &mut reach_budget);
+            }
+        }
         let (index, writes) =
             occupied.choose(cell, device, choices[i], goal, mix(seed ^ i as u64))?;
+        occupied.blocked.clear();
         let site = &device.sites[index];
         occupied.bind(graph, cell, site, writes, incoming);
         points[i] = position(site);
