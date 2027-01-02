@@ -19,6 +19,7 @@ NEW = {"straight": ("x3y54","x6y54"), "turn": ("x3y52","x5y54"),
        "across": ("x6y53","x10y54"), "return": ("x7y55","x3y53")}
 CASES = {k:WINDOWS[k][:2] for k in OLD} | NEW
 RECOVERY = "5d18ae94cf138028131baa84a79f0d9fd7692f345f790bcbe3478fff861e0e2c"
+SEPARATE = "2eb75652997221f930c2c45301c2797466581a9002253d86cfbf919cf41f3574"
 
 
 def td(args):
@@ -98,7 +99,9 @@ def main():
     if args.action == "td":
         return td(args)
     if args.action == "recover":
-        require((args.kit/"revision.txt").read_text().strip() == RECOVERY, "recovery revision")
+        revision = (args.kit/"revision.txt").read_text().strip()
+        require(revision in (RECOVERY, SEPARATE), "recovery revision")
+        save_report(args.out/"revision.txt", revision+"\n")
         return native(args, args.out, args.original.resolve())
     src = Path(__file__).resolve().parent.parent
     reader = calibration(args, src)

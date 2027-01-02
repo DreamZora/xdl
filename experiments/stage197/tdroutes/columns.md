@@ -36,3 +36,5 @@ joined=("${data[@]}" --production "$PRIVATE/column" --controls "$PRIVATE/two-td"
 ```
 
 查 `across` 的 `special_hops` 和 `ordinary_same`；错误复查另去掉每一处特殊列的所有候选导入边，应在相同位置失去唯一前驱，恢复后反向读取结果不变。
+
+撤回未达标的[配对搜索标签](../../../docs/stage-192-queue.md#配对正反向标签保留原来的分向存储)后，使用 [`2eb75652` 的 Actions 构建](https://github.com/DreamZora/xumi/actions/runs/53259120566) 与已编好的特殊列包，`recover --original "$PRIVATE/column" --kit "$FINAL" --out "$PRIVATE/column-final"`。将 `joined` 数组中 `--production` 的路径换成新目录，用同一批 TD 原件复核 `compare`。
