@@ -26,7 +26,7 @@ def sample(group, label, expected):
         expected, recorded = [re.sub(r"phyID=\d+", "phyID", x) for x in (expected, recorded)]
     check(recorded == expected, "placement or property drift")
     raw = (where/"td/design.bit").read_bytes()
-    return parse(raw, "hand_blink") if group in ("chain", "breaks") else payload(raw)
+    return parse(raw, "hand_blink") if group in ("chain", "breaks", "taps") else payload(raw)
 
 
 def control(group, z, options):

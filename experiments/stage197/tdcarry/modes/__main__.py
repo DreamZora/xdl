@@ -19,6 +19,13 @@ CARRY = HERE.parent
 
 def prepare(args):
     command = inspector()
+    if args.action == "taps":
+        root = args.archive/"tdcarry"
+        for name, origin in (("hand", root/"modes-plans-1/data/chain/base/base"),
+                             ("other", root/"join-plans-2/inputs/base")):
+            for ext in (".pnl", ".adc"):
+                mount(command, origin.with_suffix(ext), name+ext)
+        return command
     for label, slug in (("train", "training"), ("remote", "test")):
         for z in (2, 3):
             origin = args.archive/f"tdcarry/select-{slug}-2/z{z}-0/td"
@@ -55,16 +62,22 @@ def reader(args):
             mount(command, archive/"tdroutes/clk-full-id-2/hand_blink/td/design.bit", "old/chain.bit")
     if args.action != "train":
         mount(command, args.calibrated/"data/controls.json", "controls.json")
-    if args.action == "e7":
+    if args.action == "residual":
+        mount(command, args.captured/"taps", "td/taps")
+        mount(command, args.inputs/"data/taps", "plan/taps")
+        mount(command, args.confirmed/"data/inferred.json", "observed.json")
+    if args.action in ("e7", "residual"):
         from .history.__main__ import entries
         groups = entries()
-        for group in ("middle", "late"):
+        for group in (("early", "middle", "late") if args.action == "residual" else ("middle", "late")):
             save_report(args.out/(group+".json"), json.dumps(list(groups[group]))+"\n")
             mount(command, args.out/(group+".json"), group+".json")
             for case, folder in groups[group].items():
                 for ext in ("pnl", "bit"):
                     source = args.original/folder/case/"td"/("design."+ext)
                     mount(command, source, "samples/"+case+"."+ext)
+        if args.action == "residual":
+            return command
         for tag in ("base", "MODE_RIPPLE", "DEMUX0_E", "DEMUX1_E", "LSFXMUX0_SUM", "LSFXMUX1_SUM"):
             name = "z3_"+tag
             mount(command, args.captured/"train"/name/name/"td", "singles/"+tag)
@@ -124,7 +137,8 @@ def main():
     for name in ("archive", "out"):
         parser.add_argument("--"+name, type=Path, required=True)
     actions = parser.add_subparsers(required=True, dest="action")
-    for name, fields in dict(prepare=(), train=("inputs", "captured"), verify=("inputs", "captured", "calibrated"),
+    for name, fields in dict(prepare=(), taps=(), train=("inputs", "captured"), verify=("inputs", "captured", "calibrated"),
+                             residual=("calibrated", "captured", "inputs", "confirmed"),
                              e7=("calibrated", "captured", "training", "confirmed", "ties", "model"),
                              model=("calibrated", "verified", "part"), produce=("model",),
                              audit=("calibrated", "previous", "vendor", "production", "requests")).items():
@@ -138,11 +152,15 @@ def main():
     args.out.mkdir()
     if args.action == "produce":
         return produce(args)
-    command = prepare(args) if args.action == "prepare" else reader(args)
+    command = prepare(args) if args.action in ("prepare", "taps") else reader(args)
     modules = ["variants", "main"]
-    if args.action in ("train", "verify"):
+    if args.action in ("train", "verify", "residual"):
         modules.append("controls_check")
-    if args.action == "e7":
+    if args.action == "residual":
+        mount(command, args.captured/"taps", "td/taps")
+        mount(command, args.inputs/"data/taps", "plan/taps")
+        mount(command, args.confirmed/"data/inferred.json", "observed.json")
+    if args.action in ("e7", "residual"):
         modules.append("e7_check")
     if args.action in ("model", "audit"):
         modules.append("projection_check")

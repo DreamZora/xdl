@@ -90,3 +90,42 @@ def inputs(result):
         emit("cut"+str(n), remove_links(base, [n]), adc)
     emit("none", remove_links(base, range(5)), adc)
     result["breaks"] = 6
+
+
+TAPS = {"base": [], "a": [1], "b": [2], "c": [3], "all": [1, 2, 3], "restore": []}
+
+
+def disconnect(text, x, rows):
+    before, marker, rest = text.partition("\n\tnet _al_n0\n")
+    check(marker and text.count(marker) == 1, "single ground")
+    net, sep, others = rest.partition("\n\tnet ")
+    for y in rows:
+        tile = f"x{x}y{y}"
+        end = before.index(f"\n\t\tlocation {tile}_3;")
+        start = before.rindex("\n\tinstance ", 0, end)
+        block = before[start:end]
+        check("MODE:RIPPLE" in block and "DEMUX1:E" in block, "wrong adder site")
+        name = block.strip().splitlines()[0].split()[1]
+        for line in (f"{name}, e[1], [{x},{y}] ;",
+                     f"{tile}.gnd,{tile}.e7;", f"{tile}.e7,{tile}.slice[3].e[1];"):
+            entry = "\n\t\t\t"+line+"\n"
+            check(net.count(entry) == 1, "missing ground input")
+            net = net.replace(entry, "\n")
+    return before+marker+net+sep+others
+
+
+def taps(result):
+    root = Path("/out/taps")
+    root.mkdir()
+    for tag, x in (("hand", 2), ("other", 3)):
+        text = Path("/"+tag+".pnl").read_text()
+        adc = Path("/"+tag+".adc").read_bytes()
+        for name, rows in TAPS.items():
+            key = tag+"_"+name
+            folder = root/key
+            folder.mkdir()
+            with (folder/(key+".pnl")).open("x") as stream:
+                stream.write(disconnect(text, x, rows))
+            with (folder/(key+".adc")).open("xb") as stream:
+                stream.write(adc)
+        result[tag] = len(TAPS)
