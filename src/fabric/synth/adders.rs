@@ -1,11 +1,18 @@
 //! Word-level adder covers. Segment selection is independent of placement:
 //! both internal carries and an exported final carry are real routed nets.
-use super::{bus, Cell, Circuit, Network, Word};
+use super::{bus, Cell, Circuit, Logic, Network, Word};
 use crate::fabric::description::adder::Shape;
 use crate::ir::{Bin, Design, Id, Op};
 use std::collections::{BTreeMap, HashMap};
 
 const MAX_PLANS: usize = 16;
+
+#[derive(Clone, Copy, PartialEq, Eq)]
+enum Entry {
+    Pair,
+    One,
+    LowBit,
+}
 
 pub(super) struct Chain {
     operand: Id,
@@ -14,9 +21,21 @@ pub(super) struct Chain {
 }
 
 impl Chain {
+    fn split(&self) -> bool {
+        self.segments[0].initial.is_none()
+    }
+
     pub fn emit(&self, id: Id, wide: bool, values: &[Word], logic: &mut Network) -> Word {
         let mut word = Vec::with_capacity(values[self.operand].len() + usize::from(wide));
-        let mut carry = None;
+        // For x = 2*h + b, x+1 = 2*(h+b) + !b. Use normal logic
+        // for the low sum; the *unmodified* bit drives the high chain.
+        let mut carry = if self.split() {
+            let bit = values[self.operand][0];
+            word.push(logic.invert(bit));
+            Some(bit)
+        } else {
+            None
+        };
         for shape in &self.segments {
             let low = word.len();
             let bits = low..low + shape.width;
@@ -61,10 +80,13 @@ struct Inventory {
 }
 
 impl Inventory {
-    fn chains(&mut self, width: usize, wide: bool, a: Id, b: Id, increment: bool) -> Vec<Chain> {
+    fn chains(&mut self, width: usize, wide: bool, a: Id, b: Id, entry: Entry) -> Vec<Chain> {
         let mut paths = Vec::new();
         let mut stack: Vec<(usize, usize)> = Vec::new();
-        let mut offset = 0;
+        let mut offset = usize::from(entry == Entry::LowBit);
+        if width <= offset {
+            return paths;
+        }
         let mut cursor = 0;
         loop {
             if offset == width {
@@ -106,8 +128,8 @@ impl Inventory {
             let shape = self.shapes[i];
             if self.supply[i] == 0
                 || shape.width > width - offset
-                || shape.initial != (offset == 0).then_some(increment)
-                || shape.pair == increment
+                || shape.initial != (offset == 0).then_some(entry == Entry::One)
+                || shape.pair != (entry == Entry::Pair)
                 || (!shape.output && (wide || shape.width != width - offset))
             {
                 continue;
@@ -158,13 +180,13 @@ pub(super) fn covers(
         let width = design.nodes[a].ty.width();
         let mut chains = if one[b] || one[a] {
             let (x, y) = if one[b] { (a, b) } else { (b, a) };
-            inventory.chains(width, wide, x, y, true)
+            inventory.chains(width, wide, x, y, Entry::One)
         } else {
             Vec::new()
         };
         // Both input orders have the same logical sum but not necessarily
         // the same physical connectivity. Keep each order as one chain.
-        for chain in inventory.chains(width, wide, a, b, false) {
+        for chain in inventory.chains(width, wide, a, b, Entry::Pair) {
             let swapped = a != b && inventory.remaining >= chain.segments.len();
             if swapped {
                 inventory.remaining -= chain.segments.len();
@@ -182,12 +204,85 @@ pub(super) fn covers(
             choices.push((id, chains));
         }
     }
-    // Try mixed covers as well: two independent expressions may compete
-    // for one chain. Search can still fall back to the original gate cover.
+    // Enumerate the original combinations first. Adding another digit to
+    // the mixed-radix counter earlier could silently displace a prior plan.
     let mut results = Vec::new();
+    let (used, failure) = visit(&choices, 0, false, &mut results, &mut lower);
+    let ordinary_error = match lower(&Plan::new()) {
+        Ok(ordinary) => {
+            results.extend(ordinary);
+            None
+        }
+        Err(reason) => Some(reason),
+    };
+    let exhausted = inventory.remaining == 0;
+    if !exhausted
+        && used < MAX_PLANS
+        && inventory
+            .shapes
+            .iter()
+            .any(|s| !s.pair && s.initial.is_none())
+    {
+        // Spend only the remaining segment and plan budgets. Put the new
+        // choices first in this pass so independent increments can coexist.
+        let mut extended = false;
+        for (id, node) in design.nodes.iter().enumerate() {
+            if inventory.remaining == 0 {
+                break;
+            }
+            let Op::Binary(op @ (Bin::AddWide | Bin::AddWrap), a, b) = node.op else {
+                continue;
+            };
+            if !(one[a] || one[b]) {
+                continue;
+            }
+            let (x, y) = if one[b] { (a, b) } else { (b, a) };
+            let width = design.nodes[x].ty.width();
+            let mut extra = inventory.chains(width, op == Bin::AddWide, x, y, Entry::LowBit);
+            if !extra.is_empty() {
+                extended = true;
+                match choices.binary_search_by_key(&id, |(n, _)| *n) {
+                    Ok(i) => {
+                        extra.append(&mut choices[i].1);
+                        choices[i].1 = extra;
+                    }
+                    Err(i) => choices.insert(i, (id, extra)),
+                }
+            }
+        }
+        if extended {
+            let _ = visit(&choices, used, true, &mut results, &mut lower);
+        }
+    }
+    if let Some(reason) = ordinary_error.filter(|_| results.is_empty()) {
+        if exhausted {
+            return Err(format!(
+                "adder search budget exhausted; ordinary cover: {reason}"
+            ));
+        }
+        if inventory.remaining == 0 {
+            return Err(format!(
+                "{}; carry entry search budget exhausted",
+                failure.unwrap_or(reason)
+            ));
+        }
+        return Err(failure.unwrap_or(reason));
+    }
+    Ok(results)
+}
+
+// Each digit picks a chain or the unchanged gate decomposition. The all-gate
+// plan terminates both walks and is lowered exactly once by the caller.
+fn visit(
+    choices: &[(Id, Vec<Chain>)],
+    mut attempts: usize,
+    split: bool,
+    results: &mut Vec<(String, Circuit)>,
+    lower: &mut impl FnMut(&Plan<'_>) -> Result<Vec<(String, Circuit)>, String>,
+) -> (usize, Option<String>) {
     let mut failure = None;
     let mut indices = vec![0; choices.len()];
-    for index in 0..MAX_PLANS {
+    while attempts < MAX_PLANS {
         let selection = choices
             .iter()
             .zip(&indices)
@@ -196,45 +291,64 @@ pub(super) fn covers(
         if selection.is_empty() {
             break;
         }
-        match lower(&selection) {
-            Ok(covers) => {
-                for (name, circuit) in covers {
-                    if circuit
-                        .cells
-                        .iter()
-                        .any(|cell| cell.kind.starts_with("adder:"))
-                        && !results.iter().any(|(_, prior)| prior == &circuit)
-                    {
-                        results.push((format!("adder-{index}-{name}"), circuit));
+        if !split || selection.values().any(|chain| chain.split()) {
+            let label = if split { "adder-ci" } else { "adder" };
+            match lower(&selection) {
+                Ok(covers) => {
+                    for (name, circuit) in covers {
+                        if circuit
+                            .cells
+                            .iter()
+                            .any(|cell| cell.kind.starts_with("adder:"))
+                            && !results.iter().any(|(_, prior)| prior == &circuit)
+                        {
+                            results.push((format!("{label}-{attempts}-{name}"), circuit));
+                        }
                     }
                 }
+                Err(reason) => {
+                    failure.get_or_insert(reason);
+                }
             }
-            Err(reason) => {
-                failure.get_or_insert(reason);
-            }
+            attempts += 1;
         }
-        let mut done = true;
-        for (slot, (_, options)) in indices.iter_mut().zip(&choices) {
+        for (slot, (_, options)) in indices.iter_mut().zip(choices) {
             *slot += 1;
             if *slot <= options.len() {
-                done = false;
                 break;
             }
             *slot = 0;
         }
-        if done {
-            break;
-        }
     }
-    match lower(&Plan::new()) {
-        Ok(ordinary) => results.extend(ordinary),
-        Err(reason) if results.is_empty() && inventory.remaining == 0 => {
-            return Err(format!(
-                "adder search budget exhausted; ordinary cover: {reason}"
-            ));
-        }
-        Err(reason) if results.is_empty() => return Err(failure.unwrap_or(reason)),
-        Err(_) => (),
+    (attempts, failure)
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn preserve_existing_attempts_and_the_ordinary_diagnostic() {
+        let source = "module inc(in a:uint[3],out q:uint[3]) { drive q = a +% 1 }";
+        let design = crate::compile("inc.xum", source, &Default::default()).unwrap();
+        let mut modes = HashMap::from([("adder:2:a:in:sum", 1)]);
+        let mut attempts = Vec::new();
+        let error = covers(&design, &HashMap::new(), &modes, |plan| {
+            attempts.push(plan.values().next().map(|chain| chain.split()));
+            Err(if plan.is_empty() { "original" } else { "split" }.into())
+        })
+        .unwrap_err();
+        assert_eq!(attempts, [None, Some(true)]);
+        assert_eq!(error, "original");
+
+        modes.insert("adder:3:a:1:sum", 1);
+        attempts.clear();
+        let error = covers(&design, &HashMap::new(), &modes, |plan| {
+            attempts.push(plan.values().next().map(|chain| chain.split()));
+            Err(if plan.is_empty() { "ordinary" } else { "first" }.into())
+        })
+        .unwrap_err();
+        assert_eq!(attempts, [Some(false), None, Some(true)]);
+        assert_eq!(error, "first");
     }
-    Ok(results)
 }
