@@ -5,7 +5,7 @@ import sys
 
 from frames import check, parse
 from trees import connect, endpoints, track
-from inventory import count_writes
+from inventory import count_writes, declarations
 from readback import reject
 from prior import CASES, REVISION, bitmap, summary
 from scope import active, additions, audit_expansion, claim, faults, footprint, load
@@ -117,6 +117,8 @@ def audit():
     if "boundary" in merged.split(","):
         claims["boundary"], report["boundary_checks"] = boundary(packages["combined"])
     claim(claims.items())
+    if "arcs" in merged.split(","):
+        report["retained"] = declarations(packages)
     report["groups"] = {k:dict(bits=len(g),ones=sum(g.values())) for k,g in claims.items()}
     selected = {k:{k:g} for k,g in raw.items()}
     selected["output"]["reset"] = raw["reset"]

@@ -107,7 +107,78 @@ def count_writes(graph, root, case, written, actual, reference):
     check((target & ~payload).bit_count() == unknown_ones, "payload accounting")
     actual_file = (root/"image.bit").read_bytes()
     td_file = Path("/"+case+".bit").read_bytes()
+    result.update(transfer(td_file, actual_file))
+    check(result["ec_region_equal"] == (actual == reference), "EC consistency")
     result.update(unexplained_ones=unknown_ones, unexplained_zeroes=unknown-unknown_ones, unknown=unknown,
                   extra_high=(payload & ~target).bit_count(), payload_equal=actual == reference,
                   complete_file_equal=actual_file == td_file)
     return result
+
+
+def declarations(packages):
+    """Cross-check all old alternatives, not just the ones a delivery selected."""
+    def catalog(package):
+        book = defaultdict(set)
+        for kind in ("sites","switches"):
+            for item in package[kind]:
+                entries = item.get("writes", [])
+                check(len({w["bit"] for w in entries}) == len(entries), "repeated declaration")
+                for w in entries:
+                    book[w["bit"]].add((kind,item["name"],w["value"]))
+        return book
+
+    original = catalog(packages["original"])
+    probe = catalog(packages["helper"])
+    moved = {p for p in original if original[p] != probe[p]}
+    check(len(moved) == 16, "helper row count")
+    for p in moved:
+        check(len(original[p]) == 1, "unexpected helper alias")
+        (_,_,v), = original[p]
+        check(original[p] == {("sites","segment0",v)} and probe[p] == {("sites","helper",v)},
+              "helper rebind")
+    expected = defaultdict(set)
+    for name, source in packages.items():
+        if name == "combined":
+            continue
+        for p,owners in catalog(source).items():
+            if p in moved:
+                check(owners == original[p] or owners == probe[p], "helper attribution")
+            expected[p].update(probe[p] if p in moved else owners)
+    graph = packages["combined"]
+    actual = catalog(graph)
+    base = packages["original"]["modes"]["ten"]["nodes"][0]["offsets"]
+    check(graph["modes"]["ten"]["nodes"][0]["offsets"] == base, "changed row order")
+    check(set(base).isdisjoint(actual), "constant on table")
+    original_rows = {(p,owner) for p,owners in expected.items() for owner in owners}
+
+    def intact(selected):
+        check(original_rows == selected, "changed original declaration")
+
+    chosen = {(p,owner) for p in expected for owner in actual[p]}
+    intact(chosen)
+    alternative = next(item for item in chosen if item[1][0] == "switches" and not item[1][2]
+                       and item[1][1].startswith("p23_") and "_1_" in item[1][1])
+    smaller = chosen - {alternative}
+    p, owner = alternative
+    rejected = [reject("changed original declaration", intact, smaller),
+                reject("changed original declaration", intact, smaller | {(p,("switches","other",owner[2]))})]
+    intact(chosen)
+    return dict(declared=len(chosen), positions=len(expected), moved_to_helper=len(moved),
+                programmable=len(base), rejected=rejected)
+
+
+def transfer(td, projection):
+    """The independent file parser has validated every length, checksum and trailer."""
+    body = td.partition(b"\n\n")[2]
+    start = 0
+    for _ in range(12):
+        length = int.from_bytes(body[start:start+2],"big")
+        check(length % 8 == 0, "command alignment")
+        start += 2+length//8
+    size = 6 + (WIDTH+8)*FRAMES
+    block = body[start:start+size]
+    check(len(projection) == len(block) == size and projection[:6] == block[:6], "EC alignment")
+    matching = sum(projection[i:i+WIDTH+8] == block[i:i+WIDTH+8]
+                   for i in range(6,size,WIDTH+8))
+    return dict(frame_records_equal=matching, ec_region_equal=projection==block,
+                projection_bytes=size, td_file_bytes=len(td))
