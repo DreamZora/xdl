@@ -66,3 +66,7 @@
 两个真实来源在原十位选择码上碰撞。扩大到十二位后，除了最后一条路径要写入十二位，原来五处同类选择也各多了两位。[首个 460 脚原生结果](../experiments/stage197/tdroutes/serial/evidence/ec89ae67a/report.json)使用 `ec89ae67a`。新旧共用的 1,064 个选择的物理前驱和 9,764 个已核对位置取值均保持；新增 22 位，恰好两位置一。全部 329 个逻辑输入、15 个直接数据脚、46 个复位脚、20 个使能脚、3 个垫上输入和 47 个时钟脚同时接通。原稿与撤回各有 1,065 个不同目的，[断路拒绝，删叶后减少一个目的](../experiments/stage197/tdroutes/serial/evidence/ec89ae67a/status.json)。
 
 这批 9,786 个地址虽与 TD 全部相符，后续核对站点控制时发现，三处 E5 各有六个候选位置与已知独立模式重叠。该值是校准窗口，不能直接与站点控制位数相加。
+
+## 排除站点控制后仍有 9,768 个已核实位置
+
+[修正后的 460 脚版](../experiments/stage197/tdroutes/serial/evidence/d0963ee0e/report.json)以 `d0963ee0e` 核对。根据另一组独立的[模式单改](stage-194-eg4-modes.md)，去掉三处 E5 上与 MODE、DEMUX 和 LSFXMUX 相同的 18 个位置。三处实际选码均在余下的 11 位上保持唯一；没有更换任何导体，完整主帧变化集合为空。[关闭末端仍被拒绝](../experiments/stage197/tdroutes/serial/evidence/d0963ee0e/status.json)。算上 38 个垫控制位置，原生与 TD 已核对 9,768 个不同地址。前面的 9,786 版保留为重叠归属反例。

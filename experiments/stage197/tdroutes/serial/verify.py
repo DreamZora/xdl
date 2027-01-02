@@ -129,14 +129,30 @@ def records(root):
     return active,values,image
 
 
-def prior(folder):
+def prior(folder,locate):
     before,old,reference = records(Path("/previous",folder.parent.name,"delivery"))
     routes,current,image = records(folder)
     check(before.items() <= routes.items(), "changed physical route")
-    check(old.items() <= current.items(), "changed prior bit")
+    excluded = old.keys()-current.keys()
+    if excluded:
+        check(Path("/site-controls.json").exists() and len(excluded)==18 and all(old[p]==0 for p in excluded),
+              "lost prior bit")
+        controls = json.loads(Path("/site-controls.json").read_bytes())
+        offsets = {p for group in controls.values() for options in group.values()
+                   for choice in options.values() for p,_ in choice}
+        previous = json.loads(Path("/previous",folder.parent.name,"delivery/report.json").read_bytes())
+        table = previous["device_bindings"]
+        removed = set()
+        for s in table["switches"]:
+            x,y,name = split(table["wires"][s["to"]])
+            if name=="e5":
+                base = locate(f"x{x}y{y}z0")[0]
+                removed.update(w["bit"] for w in s["writes"] if w["bit"]-base in offsets)
+        check(removed==excluded and len(offsets)==24,"unrelated mode exclusion")
+    check(all(current.get(p)==v for p,v in old.items() if p not in excluded), "changed prior bit")
     extra = current.keys()-old.keys()
     check(changes(image,reference)=={p for p in extra if current[p]}, "extra frame difference")
-    return dict(retained=len(before), previously_checked=len(old), additional=len(extra),
+    return dict(retained=len(before), previously_checked=len(old), excluded=len(excluded), additional=len(extra),
                 ones=sum(current[p] for p in extra))
 
 
@@ -163,7 +179,7 @@ def verify(stats, plan, evidence, binding, dropped):
               "out of scope write")
         identity = actual(folder,model,ports,drivers,links)
         if Path("/previous").exists():
-            row["prior"] = prior(folder)
+            row["prior"] = prior(folder,evidence[1])
         if name=="base":
             initial, baseline, key = raw,image,identity
             stats["faults"] = controls(model,raw,evidence,dropped)

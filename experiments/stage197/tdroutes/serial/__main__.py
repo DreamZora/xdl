@@ -83,6 +83,8 @@ def worker(args):
     if args.step != "inventory" and args.extras:
         require(args.aliases, "baseline required")
         mount(cmd,HERE/"integrate.py","integrate.py")
+        if args.modes:
+            mount(cmd,args.modes,"site-controls.json")
         for i,path in enumerate(args.extras):
             mount(cmd,path,"extras/"+str(i)+".json")
     if args.review:
@@ -173,6 +175,7 @@ def main():
         step.add_argument("--review", type=Path)
         step.add_argument("--aliases", action="store_true")
         step.add_argument("--extra",type=Path,action="append",dest="extras")
+        step.add_argument("--modes",type=Path)
     args = cli.parse_args()
     args.archive = args.archive.resolve(strict=True)
     args.out = args.out.resolve()

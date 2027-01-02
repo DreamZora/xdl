@@ -31,6 +31,28 @@ def load():
     return links,pads,upgrades
 
 
+def exclude_controls(links,locate):
+    """Mode fields can track activity without belonging to a routing selector."""
+    groups = json.loads(Path("/site-controls.json").read_bytes())
+    controls = {p for group in groups.values() for options in group.values()
+                for choice in options.values() for p,_ in choice}
+    removed = 0
+    for dst,ref in links.items():
+        x,y,name = split(dst)
+        if name!="e5":
+            continue
+        base = locate(f"x{x}y{y}z0")[0]
+        positions = ref["positions"]
+        keep = [i for i,p in enumerate(positions) if p-base not in controls]
+        check(len(keep)==11 and len(positions)==17, "E5 extent")
+        ref["positions"] = [positions[i] for i in keep]
+        ref["codes"] = [[word[i] for i in keep] for word in ref["codes"]]
+        ref["writes"] = [[p,v] for p,v in ref["writes"] if p-base not in controls]
+        check(any(v for _,v in ref["writes"]), "selection no longer identifiable")
+        removed += len(positions)-len(keep)
+    return removed
+
+
 def extension(step, ref, incoming):
     dst,src = step["dst"],step["src"]
     check(ref["src"]==src and src is not None and ref.get("alias",step["alias"])==step["alias"],
@@ -70,6 +92,8 @@ def extension(step, ref, incoming):
 def expand(report, plan, evidence, rows):
     profiles, locate, incoming, proofs, _ = evidence
     links,pads,upgrades = load()
+    if Path("/site-controls.json").exists():
+        report["excluded_mode_positions"] = exclude_controls(links,locate)
     branches = {}
     requests = {}
     nets = defaultdict(list)
