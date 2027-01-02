@@ -160,8 +160,12 @@ def expand(report, plan, evidence, rows):
     signals = {plan["target"][s][2] for s in terminals}
     check(pads.keys() <= ({row["root"] for row in rows} | origin.keys()),"unknown pad")
     plan["pads"] = {k:v for k,v in pads.items() if k in terminals or k in signals}
+    if Path("/functions.json").exists():
+        from serial_sites import attach
+        report["sites"] = attach(plan,rows)
     used = set()
-    for values in [v for _,v in plan["active"].values()]+list(plan["pads"].values()):
+    for values in [v for _,v in plan["active"].values()]+[
+            v for group in ("pads","sites") for v in plan.get(group,{}).values()]:
         check(used.isdisjoint(values) and set(values.values())<={0,1},"overlapping selector or pad")
         used.update(values)
     check(len(terminals)+len(pending)==460 and len(before)==280,"coverage ledger")
@@ -216,6 +220,9 @@ def decode(plan, image, evidence):
     for fields in plan["pads"].values():
         check({p:at(image,p) for p in fields}==fields, "pad setting")
         values.update(fields)
+    for fields in plan.get("sites",{}).values():
+        check({p:at(image,p) for p in fields}==fields, "site setting")
+        values.update(fields)
     return sources,values
 
 
@@ -241,5 +248,8 @@ def faults(plan, raw, evidence):
     for fields in plan["pads"].values():
         reject("pad setting",decode,plan,flip(raw,next(iter(fields))),evidence)
         count["pads"]+=1
+    for fields in plan.get("sites",{}).values():
+        reject("site setting",decode,plan,flip(raw,next(iter(fields))),evidence)
+        count["site_outputs"]+=1
     check(decode(plan,frames(raw),evidence)==decode(plan,image,evidence),"restoration")
     return count

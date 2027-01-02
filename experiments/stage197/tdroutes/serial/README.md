@@ -154,3 +154,18 @@ inputs+=(--modes "$p/modes-cal-2/data/controls.json")
 "${serial[@]}" --out "$p/serial-integrated-check-6" verify --production "$p/serial-integrated-native-6" \
   --previous "$p/serial-integrated-native-5" "${inputs[@]}"
 ```
+
+### 加入实际函数与状态相关配置
+
+使用 460 脚版 `inputs`（含 `--modes`）。另输入同一工程的 `functions.json`（`schema=1`、`target=yadan_monitor/timing-23`，各项给出 `inputs`、`output`、`truth`、`writes`、类别与取数方向）和 `extra.json`（`sites` 按物理 Q 出口列出写位）。函数若有实际组合出口则挂在该出口；没有外出组合导线时，由已核实同位置、同通道的寄存器出口承载。以站点坐标和通道核对共享位，不以相同逻辑信号替代不同的实际脚。各站点承载的是经确认的配置，不改变原来逐分支观测的输入或输出角色。
+
+```bash
+inputs+=(--functions "$p/serial-logic-plan-1/data/functions.json"
+         --registers "$p/serial-state-2/data/extra.json")
+"${serial[@]}" --out "$p/serial-integrate-7" prepare "${inputs[@]}"
+"${serial[@]}" --out "$p/serial-integrated-native-7" produce --prepared "$p/serial-integrate-7"
+"${serial[@]}" --out "$p/serial-integrated-check-7" verify --production "$p/serial-integrated-native-7" \
+  --previous "$p/serial-integrated-native-6" "${inputs[@]}"
+```
+
+独立读回时，片内电极可从实际接收脚位置和端口序号得到。对 `slice[z]`，A 至 E、MI、Q、F 和 FX 的通道为 `2*z+k`（`k` 是脚下标）；SR、CE 和时钟接收的分区号为 `z`，实际导体分别为同块的 `sr`、`ce_s` 和 `clk_s` 加该号。垫接收和外侧根需按对应的独立垫映射。不能把底账当作未知镜像的实际选路答卷。
