@@ -14,10 +14,11 @@ HERE = Path(__file__).resolve().parent
 
 def main():
     cli = argparse.ArgumentParser(description=__doc__)
-    cli.add_argument("action",choices=("prepare","learn"))
+    cli.add_argument("action",choices=("prepare","learn","candidate"))
     for name in ("archive","out"):
         cli.add_argument("--"+name,type=Path,required=True)
     cli.add_argument("--sample",type=Path)
+    cli.add_argument("--static",type=Path)
     args = cli.parse_args()
     os.umask(0o077)
     archive = args.archive.resolve(strict=True)
@@ -36,7 +37,14 @@ def main():
     else:
         mount(cmd,original/"design.bit","original.bit")
         mount(cmd,args.sample,"sample")
-    proc = run([*cmd,"--bind",data,"/out","/usr/bin/python3","-SB","/pad_modes.py",args.action],out/"check.log")
+    worker = "pad_modes"
+    if args.action=="candidate":
+        worker = "lamp_select"
+        mount(cmd,HERE/"lamp_select.py","lamp_select.py")
+        mount(cmd,args.static,"static")
+        mount(cmd,args.sample/"data/edits.json","learn.json")
+        mount(cmd,archive/"tdcarry/connected-9/data/device.toml","before.toml")
+    proc = run([*cmd,"--bind",data,"/out","/usr/bin/python3","-SB","/"+worker+".py",args.action],out/"check.log")
     if proc.stdout:
         save_report(out/"report.json",proc.stdout)
     require(proc.returncode==0,args.action)
