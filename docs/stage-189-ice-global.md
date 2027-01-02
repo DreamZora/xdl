@@ -1,0 +1,21 @@
+# HX8K：一根专用主钟实际送到了哪里？
+
+2027-01-02 UTC · 基线 `310d2fcd` · [第 195 阶段整机](stage-195-systems.md) · [原时序范围](stage-189-coverage.md#ice40缺失的部位不是整个时钟入口)
+
+## 预登记：先核对引脚和时钟域
+
+将[第 68 阶段 HX1K 预算](stage-68models.md#时钟限制能用在哪里)的检查方法用于 HX8K-CT256 的原生镜像，但必须按具体料号、球号与真实连接重新选取限制。手写和默认两种闸机、告警工程，每种用种子 1、7、41，另各撤回一次，共 14 次正常交付。行为首差由[原生回放](../experiments/stage195/systems/physical.py)另验。故障稿和缺时序的拒绝稿不计作成功设计。
+
+- [Lattice FPGA-DS-02029-4.3 表 3.2](https://www.latticesemi.com/api/document/download?id=49312#page=12)和[表 4.26](https://www.latticesemi.com/api/document/download?id=49312#page=34)给出全局时钟的可达用途及 HX 的商业参考条件（85 °C、1.14 V）。全局缓冲上限 275 MHz，最小脉宽 880 ps，器件内全局时钟偏斜最大 300 ps。不能用 HX1K 的 727 ps、同一 I/O 组的数据偏斜 290 ps，或 PLL 的输出脉宽代替。此处仅把最小脉宽分别施加在名义高、低时间上，不把它当作每个触发器的脉宽要求。
+- [HX8K 引脚表 3.1](https://www.latticesemi.com/view_document?document_id=49386)工作表 Pinout 的 CT256 列 G31 把 J3 列为 GBIN6；[IceStorm 的专用脚映射](https://github.com/YosysHQ/icestorm/blob/3e2956fe3bb7d216d3e796a3ad5e8e122b7ae1a7/icebox/icebox.py#L2164-L2173)中，同一球位对应 (0,16,1)，选择的是内部编号 1，不是 6。按八个球位交叉核对两套编号，再由镜像还原入口、列缓冲、每个使用中[逻辑块的公共时钟、极性和四个采样脚](https://prjicestorm.readthedocs.io/en/latest/logic_tile.html#logic-block)。所有普通数据脚为未寄存模式，不适用同表 PIO 寄存器的 tCO、tSU 和 tH。
+- [nextpnr #390](https://github.com/YosysHQ/nextpnr/issues/390)报告两个派生时钟之间的路径没有受同域检查约束。[上游漏沿反例](studies/pir-regressions.md)也要求按真实沿把关。本次只给两端来自同一外部球位、同一实际全局网络的上升沿 FF 路径施加一次 300 ps 不利预算。不向异步、跨域、I/O、直通或时钟插入路径推广。统一压力值也扣减自反馈，单列同一 FF 的原始余量，不能从中推断同一时钟脚本身有偏斜。
+- 原始输入为 10 MHz，高低各 50,000 ps，脉宽相对限制各有 49,120 ps。275 MHz 边界允许，增加 1 Hz 须报超频；单独把高或低缩至 879 ps 必须分别报错，880 ps 时恢复。删专用入口、误用同号网络、关列缓冲、切换采样沿、改普通 I/O 模式、冒用其他时钟、删掉一个同域端点或篡改数据路径，都要在对应检查被检出，撤回后恢复。
+- 每份独立遍历实际 D 输入锥，按原生互连最大延迟、IceStorm 的实际输入脚、时钟到 Q 与建立约束，重算所有同域数据路径并核对原报告中四个最晚端点。种子 1 的默认闸机在[先前交付](../experiments/stage195/compare/evidence/53212983206/ice40/compare.json)的最慢同域数据路径为 5,569 ps，按 100,000 ps 周期原余量 94,431 ps，扣偏斜后为 94,131 ps。10,000 ps 周期和 9,701 ps 的数据加建立需求应令压力值变为 −1 ps。实际交付若改变布线，应按本次路径重算并报告变化，不能替换历史值。
+- `gio2CtrlBuf` 在[锁定表](https://github.com/YosysHQ/icestorm/blob/3e2956fe3bb7d216d3e796a3ad5e8e122b7ae1a7/icefuzz/timings_hx8k.txt)中只有零值，不能推断实际插入延迟。保持、传播时钟、引脚到引脚、其余工况及器件签核仍分别保留缺口；不改变原九档拒绝。不得把 300 ps 加给时钟弧、两个端点分别减一次或按各级开关重扣。
+
+在 Actions 选 `validation=targets`、`target_scope=195`。待两项工程的原生回放成功后，在同一份 IceStorm 20250207 数据及当次结果上执行：
+
+```bash
+python3 -B -m experiments.stage189.coverage.ice_global "$DATA_ROOT" \
+    "$RUNNER_TEMP/evidence/systems195" "$RUNNER_TEMP/evidence/ice-global.json"
+```
