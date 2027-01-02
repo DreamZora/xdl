@@ -17,6 +17,7 @@ from ..replay import calibration
 BUILDS = {
     "53313691404": REVISION,
     "53318443495": "e4243a6cad047836db5e8bb35f995a6b83ad393e6b5faebdf34be29eecceeac3",
+    "53319933140": "64575bfa923686d36ff9208bf513f73a3c89a1a4a75d59d095be433636910896",
 }
 
 HERE = Path(__file__).resolve().parent
