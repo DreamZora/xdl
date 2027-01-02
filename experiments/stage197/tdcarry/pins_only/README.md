@@ -36,3 +36,8 @@ original="$P/join-1/model/expanded"
 | 完整原始 [yadan_blink](../../../stage194/eg4/yadan_blink.xum) | 使用与各单改相同的三个物理脚和原始 24 MHz、2 Hz 默认参数 |
 
 每次选择均独立发起。三脚分组原稿再交付一次，要求恢复同一份输出字节。这里测试的是受限网络上相同数字意图的可实现性，不是开放器件原语的完备性。
+
+```bash
+"${probe[@]}" --out "$P/pinless-short" variants --kit "$KIT" \
+    --prepared "$P/pinless-prepared" --production "$P/pinless-produced"
+```

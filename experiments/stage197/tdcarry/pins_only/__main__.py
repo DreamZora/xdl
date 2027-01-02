@@ -10,6 +10,7 @@ from ...td.reports import require
 from ...tdclock.mesh import inspector
 from ...tdpins.compare import run
 from ..joint import CASES, REVISION, mount
+from .variants import variants
 
 HERE = Path(__file__).resolve().parent
 
@@ -74,7 +75,8 @@ def main():
     cli = ArgumentParser(description=__doc__)
     cli.add_argument("--out", type=Path, required=True)
     steps = cli.add_subparsers(required=True)
-    for action, fields in ((prepare, ("original",)), (produce, ("kit","prepared","compiled","original"))):
+    for action, fields in ((prepare, ("original",)), (produce, ("kit","prepared","compiled","original")),
+                           (variants, ("kit","prepared","production"))):
         sub = steps.add_parser(action.__name__)
         sub.set_defaults(action=action)
         for name in fields:
