@@ -19,6 +19,9 @@ SINGLES = {
     "pull_down": ("PULLMODE", "PULLDOWN"),
 }
 FIRST = {"base":(), **{k:(k,) for k in SINGLES}, "restore":()}
+HOLD = FIRST | {"bypassed": ("bypass", "rst_off", "ce_on"),
+                "electrical": ("drive16", "clamp", "pull_down"),
+                "mixed": ("tristate", "ce_on", "rst_off", "drive16", "clamp", "pull_down")}
 
 
 def edit(plan, selection):
@@ -72,7 +75,9 @@ if __name__ == "__main__":
     output = {}
     try:
         source = Path("/source.pnl").read_text()
-        if sys.argv[1]=="prepare":
+        if sys.argv[1]=="controls":
+            output = prepare(source,HOLD)
+        elif sys.argv[1]=="prepare":
             output = prepare(source,FIRST)
         else:
             observe(source,FIRST,output)

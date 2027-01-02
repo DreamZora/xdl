@@ -47,3 +47,16 @@ flock -x "$A/.td-session.lock" taskset -c 3 python3 -B -m experiments.stage197.t
 本轮的具体候选仅在授权主机保留。预期原始正向焊盘有 10 个需追加的位置，其中六位为一、四位为零。输出寄存器使用两个耦合位，复位由外部输入驱动时另有一位，使用使能脚而不是选择常开的值为零。常开输出与固定高阻相差一位。驱动 16、钳位、下拉单改分别有一个需补的零位；驱动 2 的变化都在现有字段内。另两位仅以实测换脚的共同响应预测。手写灯单改的反相位不应计作新增。
 
 另取导出灯同一接线单改并组合：旁路、输出高阻、使能常开、复位常关、三项电气一同修改；再验非反相基准下仅关闭复位、旁路和不接使能/复位的组合，以及所有独立改变同用和恢复。全主帧变化必须与单改组合的预测逐位一致。原合包 `connected-9` 占 4,205 处，预计追加到 4,215 处，七稿各余 43 个未解释的一。使用 `audit_expansion` 核对新旧图、冲突、旧接线未变和实际显式写入；不允许用目标镜像筛候选。若预期未通过，逐个追查。
+
+```bash
+"${probe[@]}" controls --out "$P/mode-controls"
+bash experiments/stage197/tdpads/capture.sh "$P/mode-controls" "$P/mode-reference"
+flock -x "$A/.td-session.lock" taskset -c 3 python3 -B -m experiments.stage197.tdpads.static \
+    --inputs --td-root "$TD" --license-dir "$LICENSE_DIR" --out "$P/mode-input"
+"${probe[@]}" confirm --out "$P/activation" --sample "$P/mode-reference" \
+    --static "$P/mode-input" --trained "$P/mode-read" --candidate "$P/candidate"
+```
+
+### 用组合前级使寄存器不再移到输入垫
+
+初稿的四个带时钟工程实际都在 P2 输入端采样，P23、P27 的输出端没有寄存器。保留原诊断。另用两个独立输入的异或作为 D，约束时钟 41.666666 ns，再验有无使能与复位。只有实际 `DO_DFFMODE=FF` 且不含时序约束告警时才可检验 P23 端寄存器的预测。单独预测五种输入和空脚负控时，两位输出共同响应均为零；P23 普通输出和三态控制两位为一。若只使用带时钟工程却未见输出寄存器，不能用它证明控制位。

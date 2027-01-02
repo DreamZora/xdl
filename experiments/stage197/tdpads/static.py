@@ -41,20 +41,24 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     for field in ("out","td-root","license-dir"):
         parser.add_argument("--"+field,required=True,type=Path)
+    parser.add_argument("--inputs",action="store_true")
     args = parser.parse_args()
     require(os.sched_getaffinity(0) == {3} and not any(args.out.resolve().is_relative_to(d.resolve())
             for d in (args.td_root,args.license_dir)), "isolated execution")
     os.umask(0o077)
     args.out.mkdir()
     failures = 0
-    for mode, body in BODIES.items():
+    cases = dict(tie="output y); assign y=1'b1;",
+                 wire="input a, output y); assign y=a;",
+                 invert="input a, output y); assign y=~a;") if args.inputs else BODIES
+    for mode, body in cases.items():
         inputs = {k:v for k,v in INPUTS.items() if k in body.split("output")[0].replace(","," ").split()}
-        for pin in (23,27):
+        for pin in ((28,) if mode=="tie" else (23,27)):
             root = args.out/f"{mode}-{pin}"
             work = root/"td"
             work.mkdir(parents=True)
             text = f"module yadan_blink({body}\nendmodule\n"
-            assignments = dict(inputs, y=pin)
+            assignments = ({"y":28} if mode=="tie" else {"a":pin,"y":28}) if args.inputs else dict(inputs,y=pin)
             adc = "".join("set_pin_assignment {"+port+"} {LOCATION=P"+str(position)+"; IOSTANDARD=LVCMOS33;}\n"
                           for port, position in assignments.items())
             mounts = ["--bind", work, "/work", "--chdir", "/work",
