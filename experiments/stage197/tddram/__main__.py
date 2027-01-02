@@ -42,7 +42,8 @@ def main():
     cli = ArgumentParser(description=__doc__)
     for field in ("td-root", "license-dir", "out"):
         cli.add_argument("--"+field, required=True, type=Path)
-    runs = {"first": ("first",), "labels": LABELS, "checks": CHECKS}
+    runs = {"first": ("first",), "labels": LABELS, "checks": CHECKS,
+            "placement": ("free", "edit", "blocked", "rollback")}
     cli.add_argument("--group", choices=runs, required=True)
     args = cli.parse_args()
     if any(args.out.resolve().is_relative_to(p.resolve()) for p in (args.td_root, args.license_dir)):
@@ -51,6 +52,20 @@ def main():
     args.out.mkdir()
     adc = "".join(f"set_pin_assignment {{{pin}}} {{LOCATION=P{pad}; IOSTANDARD=LVCMOS33;}}\n"
                   for pin, pad in PADS.items())
+    if args.group == "placement":
+        for case in runs[args.group]:
+            macros = "".join(f"`define D{i} 16'h{word:04X}\n" for i, word in enumerate(tables("first")))
+            high = "E2D9" if case == "edit" else "62D9"
+            rtl = macros + f"`define HIGH 16'h{high}\n" + (HERE/"sample.v").read_text().split("endmodule")[0]
+            rtl = rtl.replace("output y,", "input e, f, output function_q, y,") + (HERE/"coexist.v").read_text()
+            loc = "set_inst_assignment {rows_syn_1} {location=x1y19z0;}\n"
+            loc += "set_inst_assignment {logic_cell} {location=x1y19z" + ("2" if case == "blocked" else "3")+";}\n"
+            for port, number in (("e",14), ("f",16), ("function_q",32)):
+                loc += f"set_pin_assignment {{{port}}} {{LOCATION=P{number}; IOSTANDARD=LVCMOS33;}}\n"
+            status = collect(args, case, rtl, adc+loc)
+            if status and case != "blocked":
+                return 1
+        return 0
     for case in runs[args.group]:
         macros = "".join(f"`define D{i} 16'h{word:04X}\n" for i, word in enumerate(tables(case)))
         rtl = macros + (HERE/"sample.v").read_text()
