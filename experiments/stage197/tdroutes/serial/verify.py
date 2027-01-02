@@ -7,7 +7,7 @@ from decode import decode
 if Path("/extras").is_dir():
     from integrate import decode
 from fanout import flip
-from frames import check, parse
+from frames import check, parse, crc16
 from pins import at, changes
 from projection import frames
 from readback import reject
@@ -156,6 +156,74 @@ def prior(folder,locate):
                 ones=sum(current[p] for p in extra))
 
 
+def corrupt_record(raw, p):
+    # The full input was already checked. Each single-bit edit changes only
+    # this frame and its own checksum; all other validated records are reused.
+    number,bit = divmod(p,3904)
+    start = 6+number*496
+    packet = bytearray(raw[start:start+496])
+    packet[2+bit//8] ^= 128>>(bit%8)
+    prefix = raw[2:6] if number==0 else b""
+    packet[490:492] = crc16(prefix+packet[2:490]).to_bytes(2,"big")
+    check(crc16(prefix+packet[2:490])==int.from_bytes(packet[490:492],"big"),"edited frame CRC")
+    return {number:packet[2:490]}
+
+
+def explicit_sites(model, folder, raw, evidence):
+    """A blank frame cannot tell whether a zero was intentional."""
+    previous = Path("/previous",folder.parent.name,"delivery")
+    def read(directory):
+        graph = json.loads((directory/"report.json").read_bytes())["device_bindings"]
+        owners = {}
+        for site in graph["sites"]:
+            for entry in site["writes"]:
+                p = entry["bit"]
+                check(p not in owners,"multiple site owners")
+                owners[p] = (site["pins"]["p"],int(entry["value"]))
+        return owners
+
+    old = read(previous)
+    table = read(folder)
+    expected = {p:(src,v) for role in ("sites","pads") for src,bits in model[role].items()
+                for p,v in bits.items()}
+    def validate(owners):
+        check(owners==expected,"missing explicit control")
+    validate(table)
+    check(old.items() < table.items(),"prior site coverage")
+    reject("missing explicit control",validate,old)
+    additions = table.keys()-old.keys()
+    zeros = 0
+    def check_bit(image,p,level):
+        check(at(image,p)==level,"wrong site value")
+    for p in additions:
+        saved = table.pop(p)
+        reject("missing explicit control",validate,table)
+        table[p] = saved
+        reject("wrong site value",check_bit,corrupt_record(raw,p),p,saved[1])
+        zeros += int(not saved[1])
+    validate(table)
+    result = dict(additional=len(additions), explicit_zeros=zeros, older_rejected=True,
+                missing_rejected=len(additions), corrupt_rejected=len(additions),
+                same_bytes=raw==(previous/"image.bit").read_bytes())
+    if Path("/shared.json").exists():
+        shared = json.loads(Path("/shared.json").read_bytes())
+        check(len(shared)==1,"shared contacts")
+        (addr,dst), = shared.items()
+        p = int(addr)
+        check(p not in table and model["active"][dst][1][p]==0,"not a single explicit zero")
+        receipt = json.loads((folder/"report.json").read_bytes())["device_bindings"]
+        matches = [(receipt["wires"][s["to"]],int(w["value"])) for s in receipt["switches"]
+                   for w in s["writes"] if w["bit"]==p]
+        check(matches==[(dst,0)],"wrong zero owner")
+        ref = deepcopy(model)
+        del ref["choices"][dst][model["active"][dst][0]][p]
+        reason = "extra code" if dst in model["extras"] else "insufficient evidence"
+        reject(reason,decode,ref,frames(raw),evidence)
+        reject("unrecognized or duplicate selector",decode,model,flip(raw,p),evidence)
+        result["shared_zero"]=dict(owners=1, omitted_rejected=True, corrupt_rejected=True)
+    return result
+
+
 def verify(stats, plan, evidence, binding, dropped):
     native = Path("/native")
     drivers,ports = binding
@@ -180,6 +248,8 @@ def verify(stats, plan, evidence, binding, dropped):
         identity = actual(folder,model,ports,drivers,links)
         if Path("/previous").exists():
             row["prior"] = prior(folder,evidence[1])
+        if Path("/explicit").exists():
+            row["commitments"] = explicit_sites(model,folder,raw,evidence)
         if name=="base":
             initial, baseline, key = raw,image,identity
             stats["faults"] = controls(model,raw,evidence,dropped)
