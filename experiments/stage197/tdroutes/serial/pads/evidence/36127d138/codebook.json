@@ -1,0 +1,35 @@
+{
+  "destinations": {
+    "a1": {
+      "bits": 4,
+      "codes": 3,
+      "edges": 1
+    },
+    "local5": {
+      "bits": 4,
+      "codes": 3,
+      "edges": 2
+    },
+    "ce1": {
+      "bits": 3,
+      "codes": 2,
+      "edges": 1
+    },
+    "local6": {
+      "bits": 4,
+      "codes": 3,
+      "edges": 2
+    },
+    "sr1": {
+      "bits": 5,
+      "codes": 3,
+      "edges": 1
+    }
+  },
+  "faults": [
+    "selected tap",
+    "selected tap"
+  ],
+  "positions": 20,
+  "different": 5
+}

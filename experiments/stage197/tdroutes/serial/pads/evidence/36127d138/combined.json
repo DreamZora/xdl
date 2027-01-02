@@ -1,0 +1,77 @@
+{
+  "combined": {
+    "base": {
+      "measured": 0,
+      "predicted": 0,
+      "disagreement": 0
+    },
+    "output": {
+      "measured": 5,
+      "predicted": 5,
+      "disagreement": 0
+    },
+    "drive": {
+      "measured": 9,
+      "predicted": 9,
+      "disagreement": 0
+    },
+    "state": {
+      "measured": 4,
+      "predicted": 4,
+      "disagreement": 0
+    },
+    "rx": {
+      "measured": 4,
+      "predicted": 4,
+      "disagreement": 0
+    },
+    "all": {
+      "measured": 17,
+      "predicted": 17,
+      "disagreement": 0
+    },
+    "restore": {
+      "measured": 0,
+      "predicted": 0,
+      "disagreement": 0
+    }
+  },
+  "serial": {
+    "wiring": 14,
+    "contact": 2
+  },
+  "direct": {
+    "wiring": 12,
+    "contact": 2
+  },
+  "output_controls": {
+    "high": 7,
+    "low": 9,
+    "direct": 23,
+    "enable": 41
+  },
+  "common": 7,
+  "retained_on_enable": 7,
+  "new_54": 2,
+  "new_52": 2,
+  "sites": {
+    "34": {
+      "total": 5,
+      "active": 2
+    },
+    "50": {
+      "total": 5,
+      "active": 2
+    },
+    "52": {
+      "total": 22,
+      "active": 12
+    },
+    "54": {
+      "total": 6,
+      "active": 2
+    }
+  },
+  "total": 58,
+  "images": 3
+}

@@ -1,0 +1,51 @@
+{
+  "bits": 58,
+  "active": 28,
+  "frames": 1259,
+  "target": "timing-23",
+  "board": "not_run",
+  "timing": "not_verified",
+  "cases": {
+    "base": {
+      "changes": 0,
+      "predicted": 58,
+      "switches": 5
+    },
+    "ce": {
+      "changes": 2,
+      "predicted": 58,
+      "switches": 5
+    },
+    "sr": {
+      "changes": 2,
+      "predicted": 58,
+      "switches": 5
+    },
+    "both": {
+      "changes": 4,
+      "predicted": 58,
+      "switches": 5
+    },
+    "cut": "E_IMPLEMENT",
+    "restore": {
+      "changes": 0,
+      "predicted": 58,
+      "switches": 5
+    }
+  },
+  "revision": "b8f04b7f200c143107c438f57d84cf327f44d7a753a3f26c6f08b3200cfb8757",
+  "faults": [
+    "wiring",
+    "inverted data switch",
+    "missing explicit writes",
+    "unknown selector",
+    "unknown selector",
+    "unknown selector",
+    "unknown selector",
+    "unknown selector",
+    "site setting",
+    "site setting",
+    "site setting",
+    "site setting"
+  ]
+}

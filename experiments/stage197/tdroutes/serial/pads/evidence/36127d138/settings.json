@@ -1,0 +1,90 @@
+{
+  "base": {
+    "changed": 0,
+    "cleared": 0
+  },
+  "fall": {
+    "changed": 1,
+    "cleared": 0
+  },
+  "no_enable": {
+    "changed": 1,
+    "cleared": 0
+  },
+  "neg_enable": {
+    "changed": 1,
+    "cleared": 0
+  },
+  "no_reset": {
+    "changed": 1,
+    "cleared": 1
+  },
+  "neg_reset": {
+    "changed": 1,
+    "cleared": 0
+  },
+  "sync": {
+    "changed": 1,
+    "cleared": 1
+  },
+  "low": {
+    "changed": 1,
+    "cleared": 1
+  },
+  "bypass": {
+    "changed": 2,
+    "cleared": 2
+  },
+  "drv2": {
+    "changed": 3,
+    "cleared": 3
+  },
+  "drv4": {
+    "changed": 4,
+    "cleared": 2
+  },
+  "drv12": {
+    "changed": 3,
+    "cleared": 3
+  },
+  "drv16": {
+    "changed": 5,
+    "cleared": 2
+  },
+  "fast": {
+    "changed": 1,
+    "cleared": 0
+  },
+  "pullup": {
+    "changed": 1,
+    "cleared": 1
+  },
+  "pulldown": {
+    "changed": 1,
+    "cleared": 0
+  },
+  "clamp": {
+    "changed": 1,
+    "cleared": 0
+  },
+  "mute": {
+    "changed": 1,
+    "cleared": 1
+  },
+  "rx_float": {
+    "changed": 1,
+    "cleared": 0
+  },
+  "rx_hyst": {
+    "changed": 2,
+    "cleared": 0
+  },
+  "rx_clamp": {
+    "changed": 1,
+    "cleared": 0
+  },
+  "restore": {
+    "changed": 0,
+    "cleared": 0
+  }
+}

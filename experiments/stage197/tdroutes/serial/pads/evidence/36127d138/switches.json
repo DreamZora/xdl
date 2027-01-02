@@ -1,0 +1,78 @@
+{
+  "data_base": {
+    "changed": 0,
+    "cleared": 0
+  },
+  "data_d": {
+    "changed": 2,
+    "cleared": 2
+  },
+  "data_ce_other": {
+    "changed": 2,
+    "cleared": 2
+  },
+  "data_rst_other": {
+    "changed": 2,
+    "cleared": 2
+  },
+  "direct_base": {
+    "changed": 0,
+    "cleared": 0
+  },
+  "direct_sr_in": {
+    "changed": 2,
+    "cleared": 2
+  },
+  "direct_parallel": {
+    "changed": 2,
+    "cleared": 1
+  },
+  "direct_sr": {
+    "changed": 2,
+    "cleared": 2
+  },
+  "direct_ce_in_other": {
+    "changed": 2,
+    "cleared": 2
+  },
+  "direct_ce": {
+    "changed": 2,
+    "cleared": 2
+  },
+  "direct_d_other": {
+    "changed": 2,
+    "cleared": 2
+  },
+  "enable_base": {
+    "changed": 0,
+    "cleared": 0
+  },
+  "enable_ce_in": {
+    "changed": 2,
+    "cleared": 2
+  },
+  "enable_parallel": {
+    "changed": 2,
+    "cleared": 1
+  },
+  "enable_ce": {
+    "changed": 2,
+    "cleared": 2
+  },
+  "enable_sr_other": {
+    "changed": 2,
+    "cleared": 2
+  },
+  "different_base": {
+    "changed": 0,
+    "cleared": 0
+  },
+  "different_sr_in_other": {
+    "changed": 2,
+    "cleared": 2
+  },
+  "different_d_other": {
+    "changed": 2,
+    "cleared": 2
+  }
+}
