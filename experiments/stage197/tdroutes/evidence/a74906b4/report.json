@@ -1,0 +1,475 @@
+{
+  "calibration": 20,
+  "older_connections": 4,
+  "directed_hops": 37,
+  "distinct_paths": 20,
+  "inconsistent_delay": 0,
+  "varying_bits": 59,
+  "single_arc_candidates": {
+    "1": 29,
+    "3": 6,
+    "2": 8,
+    "4": 8,
+    "0": 8
+  },
+  "selector_candidates": {
+    "1": 32,
+    "2": 13,
+    "3": 6,
+    "4": 8
+  },
+  "overlap_with_lut": 0,
+  "frames_per_image": 1259,
+  "hardware": "not_run",
+  "fit": {
+    "exact": 20
+  },
+  "reserved": {
+    "2453": {
+      "unseen_arcs": 0,
+      "unseen_wires": 0,
+      "unseen_paths": 0,
+      "predicted": 59,
+      "wrong": 0,
+      "unknown": {},
+      "outside_changes": 0,
+      "delta": 26,
+      "exact": true,
+      "truth_0962": "1286",
+      "truth_8963": "9287"
+    },
+    "3524": {
+      "unseen_arcs": 0,
+      "unseen_wires": 0,
+      "unseen_paths": 0,
+      "predicted": 59,
+      "wrong": 0,
+      "unknown": {},
+      "outside_changes": 0,
+      "delta": 22,
+      "exact": true,
+      "truth_0962": "421c",
+      "truth_8963": "c21d"
+    },
+    "4235": {
+      "unseen_arcs": 0,
+      "unseen_wires": 0,
+      "unseen_paths": 0,
+      "predicted": 59,
+      "wrong": 0,
+      "unknown": {},
+      "outside_changes": 0,
+      "delta": 30,
+      "exact": true,
+      "truth_0962": "2158",
+      "truth_8963": "a159"
+    },
+    "5342": {
+      "unseen_arcs": 0,
+      "unseen_wires": 0,
+      "unseen_paths": 0,
+      "predicted": 59,
+      "wrong": 0,
+      "unknown": {},
+      "outside_changes": 0,
+      "delta": 20,
+      "exact": true,
+      "truth_0962": "1942",
+      "truth_8963": "9943"
+    }
+  },
+  "restored": true,
+  "rejected": [
+    "destination",
+    "destination",
+    "directed hop",
+    "unexplained bit",
+    "command CRC"
+  ],
+  "native": {
+    "samples": {
+      "2345": {
+        "status": "replayed",
+        "same_paths": 4,
+        "unseen_paths": 0,
+        "differing_fields": 0,
+        "frame_delta_errors": 0,
+        "matched_route": {
+          "equal": true,
+          "difference_bits": 0,
+          "changed_bits": 0,
+          "pips": 32
+        }
+      },
+      "2354": {
+        "status": "replayed",
+        "same_paths": 4,
+        "unseen_paths": 0,
+        "differing_fields": 0,
+        "frame_delta_errors": 0,
+        "matched_route": {
+          "equal": true,
+          "difference_bits": 0,
+          "changed_bits": 12,
+          "pips": 32
+        }
+      },
+      "2435": {
+        "status": "replayed",
+        "same_paths": 4,
+        "unseen_paths": 0,
+        "differing_fields": 0,
+        "frame_delta_errors": 0,
+        "matched_route": {
+          "equal": true,
+          "difference_bits": 0,
+          "changed_bits": 12,
+          "pips": 31
+        }
+      },
+      "2453": {
+        "status": "replayed",
+        "same_paths": 3,
+        "unseen_paths": 0,
+        "differing_fields": 8,
+        "frame_delta_errors": 8,
+        "matched_route": {
+          "equal": true,
+          "difference_bits": 0,
+          "changed_bits": 20,
+          "pips": 32
+        }
+      },
+      "2534": {
+        "status": "replayed",
+        "same_paths": 4,
+        "unseen_paths": 0,
+        "differing_fields": 0,
+        "frame_delta_errors": 0,
+        "matched_route": {
+          "equal": true,
+          "difference_bits": 0,
+          "changed_bits": 20,
+          "pips": 31
+        }
+      },
+      "2543": {
+        "status": "replayed",
+        "same_paths": 3,
+        "unseen_paths": 0,
+        "differing_fields": 6,
+        "frame_delta_errors": 6,
+        "matched_route": {
+          "equal": true,
+          "difference_bits": 0,
+          "changed_bits": 16,
+          "pips": 32
+        }
+      },
+      "3245": {
+        "status": "replayed",
+        "same_paths": 3,
+        "unseen_paths": 0,
+        "differing_fields": 10,
+        "frame_delta_errors": 10,
+        "matched_route": {
+          "equal": true,
+          "difference_bits": 0,
+          "changed_bits": 18,
+          "pips": 32
+        }
+      },
+      "3254": {
+        "status": "replayed",
+        "same_paths": 4,
+        "unseen_paths": 0,
+        "differing_fields": 0,
+        "frame_delta_errors": 0,
+        "matched_route": {
+          "equal": true,
+          "difference_bits": 0,
+          "changed_bits": 30,
+          "pips": 32
+        }
+      },
+      "3425": {
+        "status": "replayed",
+        "same_paths": 4,
+        "unseen_paths": 0,
+        "differing_fields": 0,
+        "frame_delta_errors": 0,
+        "matched_route": {
+          "equal": true,
+          "difference_bits": 0,
+          "changed_bits": 14,
+          "pips": 31
+        }
+      },
+      "3452": {
+        "status": "replayed",
+        "same_paths": 4,
+        "unseen_paths": 0,
+        "differing_fields": 0,
+        "frame_delta_errors": 0,
+        "matched_route": {
+          "equal": true,
+          "difference_bits": 0,
+          "changed_bits": 28,
+          "pips": 32
+        }
+      },
+      "3524": {
+        "status": "replayed",
+        "same_paths": 4,
+        "unseen_paths": 0,
+        "differing_fields": 0,
+        "frame_delta_errors": 0,
+        "matched_route": {
+          "equal": true,
+          "difference_bits": 0,
+          "changed_bits": 22,
+          "pips": 31
+        }
+      },
+      "3542": {
+        "status": "replayed",
+        "same_paths": 3,
+        "unseen_paths": 0,
+        "differing_fields": 10,
+        "frame_delta_errors": 10,
+        "matched_route": {
+          "equal": true,
+          "difference_bits": 0,
+          "changed_bits": 24,
+          "pips": 32
+        }
+      },
+      "4235": {
+        "status": "replayed",
+        "same_paths": 3,
+        "unseen_paths": 0,
+        "differing_fields": 10,
+        "frame_delta_errors": 10,
+        "matched_route": {
+          "equal": true,
+          "difference_bits": 0,
+          "changed_bits": 28,
+          "pips": 32
+        }
+      },
+      "4253": {
+        "status": "replayed",
+        "same_paths": 3,
+        "unseen_paths": 0,
+        "differing_fields": 10,
+        "frame_delta_errors": 10,
+        "matched_route": {
+          "equal": true,
+          "difference_bits": 0,
+          "changed_bits": 36,
+          "pips": 33
+        }
+      },
+      "4325": {
+        "status": "replayed",
+        "same_paths": 4,
+        "unseen_paths": 0,
+        "differing_fields": 0,
+        "frame_delta_errors": 0,
+        "matched_route": {
+          "equal": true,
+          "difference_bits": 0,
+          "changed_bits": 12,
+          "pips": 32
+        }
+      },
+      "4352": {
+        "status": "replayed",
+        "same_paths": 4,
+        "unseen_paths": 0,
+        "differing_fields": 0,
+        "frame_delta_errors": 0,
+        "matched_route": {
+          "equal": true,
+          "difference_bits": 0,
+          "changed_bits": 26,
+          "pips": 33
+        }
+      },
+      "4523": {
+        "status": "replayed",
+        "same_paths": 2,
+        "unseen_paths": 0,
+        "differing_fields": 16,
+        "frame_delta_errors": 16,
+        "matched_route": {
+          "equal": true,
+          "difference_bits": 0,
+          "changed_bits": 28,
+          "pips": 32
+        }
+      },
+      "4532": {
+        "status": "replayed",
+        "same_paths": 3,
+        "unseen_paths": 0,
+        "differing_fields": 10,
+        "frame_delta_errors": 10,
+        "matched_route": {
+          "equal": true,
+          "difference_bits": 0,
+          "changed_bits": 34,
+          "pips": 32
+        }
+      },
+      "5234": {
+        "status": "replayed",
+        "same_paths": 4,
+        "unseen_paths": 0,
+        "differing_fields": 0,
+        "frame_delta_errors": 0,
+        "matched_route": {
+          "equal": true,
+          "difference_bits": 0,
+          "changed_bits": 34,
+          "pips": 32
+        }
+      },
+      "5243": {
+        "status": "replayed",
+        "same_paths": 3,
+        "unseen_paths": 0,
+        "differing_fields": 10,
+        "frame_delta_errors": 10,
+        "matched_route": {
+          "equal": true,
+          "difference_bits": 0,
+          "changed_bits": 30,
+          "pips": 33
+        }
+      },
+      "5324": {
+        "status": "replayed",
+        "same_paths": 4,
+        "unseen_paths": 0,
+        "differing_fields": 0,
+        "frame_delta_errors": 0,
+        "matched_route": {
+          "equal": true,
+          "difference_bits": 0,
+          "changed_bits": 18,
+          "pips": 32
+        }
+      },
+      "5342": {
+        "status": "replayed",
+        "same_paths": 4,
+        "unseen_paths": 0,
+        "differing_fields": 0,
+        "frame_delta_errors": 0,
+        "matched_route": {
+          "equal": true,
+          "difference_bits": 0,
+          "changed_bits": 20,
+          "pips": 33
+        }
+      },
+      "5423": {
+        "status": "replayed",
+        "same_paths": 3,
+        "unseen_paths": 0,
+        "differing_fields": 8,
+        "frame_delta_errors": 8,
+        "matched_route": {
+          "equal": true,
+          "difference_bits": 0,
+          "changed_bits": 26,
+          "pips": 32
+        }
+      },
+      "5432": {
+        "status": "replayed",
+        "same_paths": 4,
+        "unseen_paths": 0,
+        "differing_fields": 0,
+        "frame_delta_errors": 0,
+        "matched_route": {
+          "equal": true,
+          "difference_bits": 0,
+          "changed_bits": 32,
+          "pips": 32
+        }
+      },
+      "edit-2453": {
+        "status": "replayed",
+        "same_paths": 3,
+        "unseen_paths": 0,
+        "differing_fields": 8,
+        "frame_delta_errors": 8,
+        "matched_route": {
+          "equal": true,
+          "difference_bits": 0,
+          "changed_bits": 22,
+          "pips": 32
+        }
+      },
+      "edit-3524": {
+        "status": "replayed",
+        "same_paths": 4,
+        "unseen_paths": 0,
+        "differing_fields": 0,
+        "frame_delta_errors": 0,
+        "matched_route": {
+          "equal": true,
+          "difference_bits": 0,
+          "changed_bits": 24,
+          "pips": 31
+        }
+      },
+      "edit-4235": {
+        "status": "replayed",
+        "same_paths": 3,
+        "unseen_paths": 0,
+        "differing_fields": 10,
+        "frame_delta_errors": 10,
+        "matched_route": {
+          "equal": true,
+          "difference_bits": 0,
+          "changed_bits": 30,
+          "pips": 32
+        }
+      },
+      "edit-5342": {
+        "status": "replayed",
+        "same_paths": 4,
+        "unseen_paths": 0,
+        "differing_fields": 0,
+        "frame_delta_errors": 0,
+        "matched_route": {
+          "equal": true,
+          "difference_bits": 0,
+          "changed_bits": 22,
+          "pips": 33
+        }
+      },
+      "restore": {
+        "status": "replayed",
+        "same_paths": 4,
+        "unseen_paths": 0,
+        "differing_fields": 0,
+        "frame_delta_errors": 0,
+        "matched_route": {
+          "equal": true,
+          "difference_bits": 0,
+          "changed_bits": 0,
+          "pips": 32
+        }
+      }
+    },
+    "corruptions": [
+      "truth",
+      "unexplained bit",
+      "predecessor"
+    ]
+  }
+}

@@ -1,0 +1,33 @@
+{
+  "calibration": 20,
+  "older_connections": 4,
+  "directed_hops": 37,
+  "distinct_paths": 20,
+  "inconsistent_delay": 0,
+  "varying_bits": 59,
+  "single_arc_candidates": {
+    "1": 29,
+    "3": 6,
+    "2": 8,
+    "4": 8,
+    "0": 8
+  },
+  "selector_candidates": {
+    "1": 32,
+    "2": 13,
+    "3": 6,
+    "4": 8
+  },
+  "overlap_with_lut": 0,
+  "frames_per_image": 1259,
+  "hardware": "not_run",
+  "fit": {
+    "exact": 20
+  },
+  "compiled": {
+    "wires": 25,
+    "edges": 37,
+    "idle_high": 0,
+    "required": 41
+  }
+}
