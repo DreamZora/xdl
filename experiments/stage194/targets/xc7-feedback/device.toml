@@ -1,0 +1,911 @@
+# X-Ray database 0a0addedd73e7e4139d52a6d8db4258763e0f1f3 (CC0).
+# LVCMOS18, Bank 14. No START. Unmodeled bits are blank, not reset values.
+schema = 2
+part = "xc7a35t-1-feedback"
+package = "cpg236"
+revision = "xray-0a0added-aff-1"
+requires = ["register", "logic", "routing", "pools", "groups", "frames"]
+bits = 17408352
+pools = {xc7a35t_lut6=20800}
+resources = [
+    "HCLK_IOI3_X1Y26",
+    "IOB_X0Y0", "IOB_X0Y1", "IOB_X0Y2", "IOB_X0Y3", "IOB_X0Y4", "IOB_X0Y5",
+    "IOB_X0Y6", "IOB_X0Y7", "IOB_X0Y8", "IOB_X0Y9", "IOB_X0Y10", "IOB_X0Y11",
+    "IOB_X0Y12", "IOB_X0Y13", "IOB_X0Y14", "IOB_X0Y15", "IOB_X0Y16", "IOB_X0Y17",
+    "IOB_X0Y18", "IOB_X0Y19", "IOB_X0Y20", "IOB_X0Y21", "IOB_X0Y22", "IOB_X0Y23",
+    "IOB_X0Y24", "IOB_X0Y29", "IOB_X0Y30", "IOB_X0Y31", "IOB_X0Y32", "IOB_X0Y33",
+    "IOB_X0Y34", "IOB_X0Y35", "IOB_X0Y36", "IOB_X0Y37", "IOB_X0Y38", "IOB_X0Y39",
+    "IOB_X0Y40", "IOB_X0Y41", "IOB_X0Y42", "IOB_X0Y43", "IOB_X0Y44", "IOB_X0Y45",
+    "IOB_X0Y46", "IOB_X0Y47", "IOB_X0Y48", "IOB_X0Y49",
+    "IOB_X0Y25", "IOB_X0Y26", "IOB_X0Y27", "IOB_X0Y28",
+    "ILOGIC_X0Y25", "ILOGIC_X0Y26", "OLOGIC_X0Y27", "OLOGIC_X0Y28",
+    "INT_L_X0Y27.GFAN1", "INT_L_X0Y27.IMUX_L15", "INT_L_X0Y28.GFAN1", "INT_L_X0Y28.IMUX_L15",
+    "SLICE_X1Y25.A6LUT", "SLICE_X1Y25.AFF",
+]
+# Collapse only the checked permanent edges and wire aliases between switches.
+wires = [
+    "ILOGIC_X0Y25.D", "ILOGIC_X0Y26.D",
+    "INT_L_X0Y25.LOGIC_OUTS_L18", "INT_L_X2Y25.EE2END0",
+    "HCLK_CMT_CCIO0", "CLK_HROW_CK_IN_L0", "CLK_HROW_CK_MUX_OUT_L8",
+    "CLK_BUFG_BOT_R_CK_MUXED0", "CLK_BUFG_BUFGCTRL0_I0", "CLK_BUFG_CK_GCLK0",
+    "CLK_HROW_R_CK_GCLK0", "HCLK_CK_BUFHCLK8", "GCLK_L_B6_WEST", "CLBLL_L_CLK",
+    "INT_L_X2Y25.BYP_BOUNCE1", "INT_L_X2Y25.BYP_BOUNCE4", "CLBLL_L_SR",
+    "CLBLL_L_A1", "CLBLL_L_A2", "CLBLL_L_A3", "CLBLL_L_A4", "CLBLL_L_A5", "CLBLL_L_A6",
+    "SLICE_X1Y25.O6", "INT_L_X2Y25.LOGIC_OUTS_L0", "INT_L_X0Y25.WW2END0",
+    "INT_L_X0Y27.NN2END1", "INT_L_X0Y28.NR1END1",
+    "OLOGIC_X0Y27.D1", "OLOGIC_X0Y28.D1", "IOB_X0Y27.O", "IOB_X0Y28.O",
+]
+
+[[sites]]
+name = "IOB_X0Y25"
+mode = "receive"
+pad = "K17"
+x = 0
+y = 129
+resources = ["IOB_X0Y25", "ILOGIC_X0Y25"]
+pins = {pin="ILOGIC_X0Y25.D"}
+writes = [
+    # LIOB33.IOB_Y1.IN_TERM.NONE
+    {bit=9304533, value=false}, {bit=9304535, value=false}, {bit=9307753, value=false},
+    {bit=9307755, value=false},
+    # LIOB33.IOB_Y1.PULLTYPE.NONE
+    {bit=9304563, value=false}, {bit=9307781, value=true}, {bit=9307783, value=false},
+    # LIOB33.IOB_Y1.LVCMOS12_LVCMOS15_LVCMOS18_LVCMOS25_LVCMOS33_LVDS_25_LVTTL_SSTL135_SSTL15_TMDS_33.IN_ONLY
+    {bit=9304529, value=false}, {bit=9304531, value=true}, {bit=9304537, value=true},
+    {bit=9304539, value=false}, {bit=9304543, value=true}, {bit=9304591, value=false},
+    {bit=9307749, value=false}, {bit=9307757, value=true}, {bit=9307763, value=false},
+    {bit=9307811, value=false},
+    # LIOB33.IOB_Y1.LVCMOS12_LVCMOS15_LVCMOS18.IN
+    {bit=9304569, value=false}, {bit=9304571, value=true}, {bit=9307789, value=true},
+]
+
+[[sites]]
+name = "IOB_X0Y26"
+mode = "reference"
+pad = "L17"
+x = 0
+y = 129
+resources = ["IOB_X0Y26", "ILOGIC_X0Y26"]
+pins = {pin="ILOGIC_X0Y26.D"}
+writes = [
+    # LIOB33.IOB_Y0.IN_TERM.NONE
+    {bit=9304649, value=false}, {bit=9304651, value=false}, {bit=9307869, value=false},
+    {bit=9307871, value=false},
+    # LIOB33.IOB_Y0.PULLTYPE.NONE
+    {bit=9304621, value=false}, {bit=9304623, value=true}, {bit=9307841, value=false},
+    # LIOB33.IOB_Y0.LVCMOS12_LVCMOS15_LVCMOS18_LVCMOS25_LVCMOS33_LVDS_25_LVTTL_SSTL135_SSTL15_TMDS_33.IN_ONLY
+    {bit=9304593, value=false}, {bit=9304603, value=false}, {bit=9304605, value=false},
+    {bit=9304627, value=false}, {bit=9304629, value=false}, {bit=9304631, value=false},
+    {bit=9304641, value=false}, {bit=9304647, value=true}, {bit=9304655, value=false},
+    {bit=9307813, value=false}, {bit=9307823, value=false}, {bit=9307845, value=false},
+    {bit=9307849, value=false}, {bit=9307861, value=true}, {bit=9307865, value=false},
+    {bit=9307867, value=true}, {bit=9307873, value=true}, {bit=9307875, value=false},
+    # LIOB33.IOB_Y0.LVCMOS12_LVCMOS15_LVCMOS18.IN
+    {bit=9304615, value=true}, {bit=9307833, value=true}, {bit=9307835, value=false},
+]
+
+[[sites]]
+name = "IOB_X0Y27"
+mode = "drive_pin"
+pad = "M19"
+x = 0
+y = 127
+resources = ["IOB_X0Y27", "OLOGIC_X0Y27", "INT_L_X0Y27.GFAN1", "INT_L_X0Y27.IMUX_L15"]
+pins = {pin="IOB_X0Y27.O"}
+writes = [
+    # LIOB33.IOB_Y1.PULLTYPE.NONE
+    {bit=9304691, value=false}, {bit=9307909, value=true}, {bit=9307911, value=false},
+    # LIOB33.IOB_Y1.LVCMOS12_LVCMOS15_LVCMOS18_LVCMOS25_LVCMOS33_LVTTL_SSTL135_SSTL15.SLEW.SLOW
+    {bit=9304673, value=false}, {bit=9304675, value=true}, {bit=9304677, value=false},
+    {bit=9304679, value=true}, {bit=9307893, value=true}, {bit=9307897, value=true},
+    # LIOB33.IOB_Y1.LVCMOS15_LVCMOS18_LVCMOS25.DRIVE.I4
+    {bit=9304657, value=true}, {bit=9304659, value=true}, {bit=9304665, value=false},
+    {bit=9304667, value=false}, {bit=9304671, value=true}, {bit=9304719, value=true},
+    {bit=9307877, value=false},
+    {bit=9307885, value=true}, {bit=9307891, value=true}, {bit=9307939, value=true},
+    # Enable the output: HARD0 -> GFAN1 -> IMUX_L15 -> T1 -> TQ -> T.
+    # INT_L.GFAN1.GND_WIRE
+    {bit=9182349, value=false}, {bit=9182352, value=true}, {bit=9182353, value=false},
+    {bit=9182354, value=false}, {bit=9185567, value=true},
+    # INT_L.IMUX_L15.GFAN1
+    {bit=9249992, value=true}, {bit=9253211, value=false}, {bit=9256430, value=false},
+    {bit=9259649, value=false}, {bit=9262868, value=true},
+    # LIOI3.OLOGIC_Y1.ZINV_T1
+    {bit=9282184, value=true},
+]
+
+[[sites]]
+name = "IOB_X0Y28"
+mode = "drive_pin"
+pad = "M18"
+x = 0
+y = 127
+resources = ["IOB_X0Y28", "OLOGIC_X0Y28", "INT_L_X0Y28.GFAN1", "INT_L_X0Y28.IMUX_L15"]
+pins = {pin="IOB_X0Y28.O"}
+writes = [
+    # LIOB33.IOB_Y0.PULLTYPE.NONE
+    {bit=9304749, value=false}, {bit=9304751, value=true}, {bit=9307969, value=false},
+    # LIOB33.IOB_Y0.LVCMOS12_LVCMOS15_LVCMOS18_LVCMOS25_LVCMOS33_LVTTL_SSTL135_SSTL15.SLEW.SLOW
+    {bit=9304763, value=true}, {bit=9304767, value=true}, {bit=9307981, value=true},
+    {bit=9307983, value=false}, {bit=9307985, value=true}, {bit=9307987, value=false},
+    # LIOB33.IOB_Y0.LVCMOS15_LVCMOS18_LVCMOS25.DRIVE.I4
+    {bit=9304721, value=true}, {bit=9304731, value=false}, {bit=9304733, value=false},
+    {bit=9304755, value=false}, {bit=9304757, value=false}, {bit=9304759, value=false},
+    {bit=9304769, value=true}, {bit=9304775, value=true}, {bit=9304783, value=false},
+    {bit=9307941, value=true}, {bit=9307951, value=false}, {bit=9307973, value=false},
+    {bit=9307977, value=false}, {bit=9307989, value=true}, {bit=9307993, value=false},
+    {bit=9307995, value=false},
+    {bit=9308001, value=true}, {bit=9308003, value=true},
+    # Enable the output: HARD0 -> GFAN1 -> IMUX_L15 -> T1 -> TQ -> T.
+    # INT_L.GFAN1.GND_WIRE
+    {bit=9182413, value=false}, {bit=9182416, value=true}, {bit=9182417, value=false},
+    {bit=9182418, value=false}, {bit=9185631, value=true},
+    # INT_L.IMUX_L15.GFAN1
+    {bit=9250056, value=true}, {bit=9253275, value=false}, {bit=9256494, value=false},
+    {bit=9259713, value=false}, {bit=9262932, value=true},
+    # LIOI3.OLOGIC_Y0.ZINV_T1
+    {bit=9278972, value=true},
+]
+
+[[sites]]
+name = "SLICE_X1Y25.A6LUT"
+mode = "lut6"
+x = 10
+y = 129
+resources = ["SLICE_X1Y25.A6LUT"]
+claims = {xc7a35t_lut6=1}
+base = 9497669
+pins = {I0="CLBLL_L_A1", I1="CLBLL_L_A2", I2="CLBLL_L_A3", I3="CLBLL_L_A4", I4="CLBLL_L_A5", I5="CLBLL_L_A6", O6="SLICE_X1Y25.O6"}
+
+[modes.reference]
+role = "clock"
+output = "pin"
+
+# All six variants occupy one register with the same physical pins.
+[modes.plain_rising]
+role = "register"
+input = "D"
+clock = "CLK"
+output = "Q"
+edge = "rising"
+
+[[sites]]
+name = "SLICE_X1Y25.AFF.plain_rising"
+mode = "plain_rising"
+x = 10
+y = 129
+resources = ["SLICE_X1Y25.AFF"]
+pins = {D="SLICE_X1Y25.O6", Q="INT_L_X2Y25.LOGIC_OUTS_L0", CLK="CLBLL_L_CLK"}
+writes = [
+    # SLICEL_X1.AFFMUX.O6
+    {bit=9510549, value=true}, {bit=9513764, value=false}, {bit=9513765, value=false},
+    {bit=9513766, value=false},
+    # AFF.ZINI, AFF.ZRST, FFSYNC, LATCH, CEUSEDMUX, SRUSEDMUX, CLKINV
+    {bit=9513768, value=true}, {bit=9513779, value=true}, {bit=9417225, value=true},
+    {bit=9513796, value=false}, {bit=9414011, value=false}, {bit=9414007, value=false},
+    {bit=9414027, value=false},
+]
+
+[modes.clear_rising]
+role = "register"
+input = "D"
+clock = "CLK"
+output = "Q"
+edge = "rising"
+sync_reset = {pin="SR", active_high=true, value=false}
+
+[[sites]]
+name = "SLICE_X1Y25.AFF.clear_rising"
+mode = "clear_rising"
+x = 10
+y = 129
+resources = ["SLICE_X1Y25.AFF"]
+pins = {D="SLICE_X1Y25.O6", Q="INT_L_X2Y25.LOGIC_OUTS_L0", CLK="CLBLL_L_CLK", SR="CLBLL_L_SR"}
+writes = [
+    # SLICEL_X1.AFFMUX.O6
+    {bit=9510549, value=true}, {bit=9513764, value=false}, {bit=9513765, value=false},
+    {bit=9513766, value=false},
+    # AFF.ZINI, AFF.ZRST, FFSYNC, LATCH, CEUSEDMUX, SRUSEDMUX, CLKINV
+    {bit=9513768, value=true}, {bit=9513779, value=true}, {bit=9417225, value=true},
+    {bit=9513796, value=false}, {bit=9414011, value=false}, {bit=9414007, value=true},
+    {bit=9414027, value=false},
+]
+
+[modes.preset_rising]
+role = "register"
+input = "D"
+clock = "CLK"
+output = "Q"
+edge = "rising"
+sync_reset = {pin="SR", active_high=true, value=true}
+
+[[sites]]
+name = "SLICE_X1Y25.AFF.preset_rising"
+mode = "preset_rising"
+x = 10
+y = 129
+resources = ["SLICE_X1Y25.AFF"]
+pins = {D="SLICE_X1Y25.O6", Q="INT_L_X2Y25.LOGIC_OUTS_L0", CLK="CLBLL_L_CLK", SR="CLBLL_L_SR"}
+writes = [
+    # SLICEL_X1.AFFMUX.O6
+    {bit=9510549, value=true}, {bit=9513764, value=false}, {bit=9513765, value=false},
+    {bit=9513766, value=false},
+    # AFF.ZINI, AFF.ZRST, FFSYNC, LATCH, CEUSEDMUX, SRUSEDMUX, CLKINV
+    {bit=9513768, value=false}, {bit=9513779, value=false}, {bit=9417225, value=true},
+    {bit=9513796, value=false}, {bit=9414011, value=false}, {bit=9414007, value=true},
+    {bit=9414027, value=false},
+]
+
+[modes.plain_falling]
+role = "register"
+input = "D"
+clock = "CLK"
+output = "Q"
+edge = "falling"
+
+[[sites]]
+name = "SLICE_X1Y25.AFF.plain_falling"
+mode = "plain_falling"
+x = 10
+y = 129
+resources = ["SLICE_X1Y25.AFF"]
+pins = {D="SLICE_X1Y25.O6", Q="INT_L_X2Y25.LOGIC_OUTS_L0", CLK="CLBLL_L_CLK"}
+writes = [
+    # SLICEL_X1.AFFMUX.O6
+    {bit=9510549, value=true}, {bit=9513764, value=false}, {bit=9513765, value=false},
+    {bit=9513766, value=false},
+    # AFF.ZINI, AFF.ZRST, FFSYNC, LATCH, CEUSEDMUX, SRUSEDMUX, CLKINV
+    {bit=9513768, value=true}, {bit=9513779, value=true}, {bit=9417225, value=true},
+    {bit=9513796, value=false}, {bit=9414011, value=false}, {bit=9414007, value=false},
+    {bit=9414027, value=true},
+]
+
+[modes.clear_falling]
+role = "register"
+input = "D"
+clock = "CLK"
+output = "Q"
+edge = "falling"
+sync_reset = {pin="SR", active_high=true, value=false}
+
+[[sites]]
+name = "SLICE_X1Y25.AFF.clear_falling"
+mode = "clear_falling"
+x = 10
+y = 129
+resources = ["SLICE_X1Y25.AFF"]
+pins = {D="SLICE_X1Y25.O6", Q="INT_L_X2Y25.LOGIC_OUTS_L0", CLK="CLBLL_L_CLK", SR="CLBLL_L_SR"}
+writes = [
+    # SLICEL_X1.AFFMUX.O6
+    {bit=9510549, value=true}, {bit=9513764, value=false}, {bit=9513765, value=false},
+    {bit=9513766, value=false},
+    # AFF.ZINI, AFF.ZRST, FFSYNC, LATCH, CEUSEDMUX, SRUSEDMUX, CLKINV
+    {bit=9513768, value=true}, {bit=9513779, value=true}, {bit=9417225, value=true},
+    {bit=9513796, value=false}, {bit=9414011, value=false}, {bit=9414007, value=true},
+    {bit=9414027, value=true},
+]
+
+[modes.preset_falling]
+role = "register"
+input = "D"
+clock = "CLK"
+output = "Q"
+edge = "falling"
+sync_reset = {pin="SR", active_high=true, value=true}
+
+[[sites]]
+name = "SLICE_X1Y25.AFF.preset_falling"
+mode = "preset_falling"
+x = 10
+y = 129
+resources = ["SLICE_X1Y25.AFF"]
+pins = {D="SLICE_X1Y25.O6", Q="INT_L_X2Y25.LOGIC_OUTS_L0", CLK="CLBLL_L_CLK", SR="CLBLL_L_SR"}
+writes = [
+    # SLICEL_X1.AFFMUX.O6
+    {bit=9510549, value=true}, {bit=9513764, value=false}, {bit=9513765, value=false},
+    {bit=9513766, value=false},
+    # AFF.ZINI, AFF.ZRST, FFSYNC, LATCH, CEUSEDMUX, SRUSEDMUX, CLKINV
+    {bit=9513768, value=false}, {bit=9513779, value=false}, {bit=9417225, value=true},
+    {bit=9513796, value=false}, {bit=9414011, value=false}, {bit=9414007, value=true},
+    {bit=9414027, value=true},
+]
+
+[[switches]]
+name = "ILOGIC_X0Y25.D.O"
+from = "ILOGIC_X0Y25.D"
+to = "INT_L_X0Y25.LOGIC_OUTS_L18"
+writes = [
+    # LIOI3.IDELAY_Y1.IDELAY_TYPE_FIXED
+    {bit=9291661, value=false}, {bit=9291667, value=false},
+    # LIOI3.ILOGIC_Y1.ISERDES.MODE.MASTER
+    {bit=9265922, value=false},
+    # LIOI3.ILOGIC_Y1.ISERDES.NUM_CE.N1
+    {bit=9265948, value=false},
+    # LIOI3.ILOGIC_Y1.ZINV_D
+    {bit=9272357, value=true},
+    # LIOI3.ILOGIC_Y1.IDELMUXE3.P1
+    {bit=9272365, value=false},
+]
+
+[[switches]]
+name = "ILOGIC_X0Y26.D.O"
+from = "ILOGIC_X0Y26.D"
+to = "HCLK_CMT_CCIO0"
+writes = [
+    # LIOI3.IDELAY_Y0.IDELAY_TYPE_FIXED
+    {bit=9294985, value=false}, {bit=9294991, value=false},
+    # LIOI3.ILOGIC_Y0.ISERDES.MODE.MASTER
+    {bit=9269226, value=false},
+    # LIOI3.ILOGIC_Y0.ISERDES.NUM_CE.N1
+    {bit=9269200, value=false},
+    # LIOI3.ILOGIC_Y0.ZINV_D
+    {bit=9275667, value=true},
+    # LIOI3.ILOGIC_Y0.IDELMUXE3.P1
+    {bit=9275659, value=false},
+]
+
+[[switches]]
+name = "INT_L_X0Y25.EE2BEG0.LOGIC_OUTS_L18"
+from = "INT_L_X0Y25.LOGIC_OUTS_L18"
+to = "INT_L_X2Y25.EE2END0"
+writes = [
+    # INT_L.EE2BEG0.LOGIC_OUTS_L18
+    {bit=9214403, value=true}, {bit=9230498, value=true},
+]
+
+[[switches]]
+name = "INT_L_X2Y25.IMUX_L9.EE2END0"
+from = "INT_L_X2Y25.EE2END0"
+to = "CLBLL_L_A5"
+writes = [
+    # INT_L.IMUX_L9.EE2END0
+    {bit=9475147, value=true}, {bit=9484803, value=false}, {bit=9488022, value=false},
+    {bit=9491241, value=false}, {bit=9494460, value=true},
+]
+
+[[switches]]
+name = "INT_L_X2Y25.IMUX_L0.LOGIC_OUTS_L0"
+from = "INT_L_X2Y25.LOGIC_OUTS_L0"
+to = "CLBLL_L_A3"
+writes = [
+    # INT_L.IMUX_L0.LOGIC_OUTS_L0
+    {bit=9478356, value=true}, {bit=9484794, value=false}, {bit=9488013, value=true},
+    {bit=9491232, value=true}, {bit=9494451, value=true},
+]
+
+[[switches]]
+name = "INT_L_X2Y25.WW2BEG0.LOGIC_OUTS_L0"
+from = "INT_L_X2Y25.LOGIC_OUTS_L0"
+to = "INT_L_X0Y25.WW2END0"
+writes = [
+    # INT_L.WW2BEG0.LOGIC_OUTS_L0
+    {bit=9442961, value=true}, {bit=9462274, value=true},
+]
+
+[[switches]]
+name = "INT_L_X2Y25.BYP_ALT1.EE2END0"
+from = "INT_L_X2Y25.EE2END0"
+to = "INT_L_X2Y25.BYP_BOUNCE1"
+writes = [
+    # INT_L.BYP_ALT1.EE2END0
+    {bit=9468713, value=true}, {bit=9484808, value=false}, {bit=9488027, value=false},
+    {bit=9491246, value=true}, {bit=9494465, value=false},
+]
+
+[[switches]]
+name = "INT_L_X2Y25.BYP_ALT4.BYP_BOUNCE1"
+from = "INT_L_X2Y25.BYP_BOUNCE1"
+to = "INT_L_X2Y25.BYP_BOUNCE4"
+writes = [
+    # INT_L.BYP_ALT4.BYP_BOUNCE1
+    {bit=9481597, value=true}, {bit=9484816, value=false}, {bit=9488035, value=false},
+    {bit=9491254, value=true}, {bit=9494473, value=false},
+]
+
+[[switches]]
+name = "INT_L_X2Y25.CTRL_L0.BYP_BOUNCE4"
+from = "INT_L_X2Y25.BYP_BOUNCE4"
+to = "CLBLL_L_SR"
+writes = [
+    # INT_L.CTRL_L0.BYP_BOUNCE4
+    {bit=9414010, value=false}, {bit=9414014, value=false}, {bit=9417231, value=true},
+    {bit=9417232, value=true}, {bit=9417234, value=false},
+]
+
+[[switches]]
+name = "INT_L_X2Y25.CLK_L0.GCLK_L_B6_WEST"
+from = "GCLK_L_B6_WEST"
+to = "CLBLL_L_CLK"
+writes = [
+    # INT_L.CLK_L0.GCLK_L_B6_WEST
+    {bit=9414000, value=true}, {bit=9417214, value=false}, {bit=9417215, value=false},
+    {bit=9417218, value=false}, {bit=9417222, value=true},
+]
+
+[[switches]]
+name = "cc_in"
+from = "HCLK_CMT_CCIO0"
+to = "CLK_HROW_CK_IN_L0"
+writes = [
+    # CCIO0_ACTIVE, CCIO0_USED, MUX_CLK_0.CCIO0
+    {bit=9404298, value=true}, {bit=9404296, value=true}, {bit=9404290, value=true},
+    {bit=9404292, value=true},
+    # CLK_HROW_CK_IN_L0_ACTIVE
+    {bit=11860401, value=true},
+]
+
+[[switches]]
+name = "regional"
+from = "CLK_HROW_CK_IN_L0"
+to = "CLK_HROW_CK_MUX_OUT_L8"
+writes = [
+    # CLK_HROW_CK_MUX_OUT_L8.CLK_HROW_CK_IN_L0
+    {bit=11860439, value=true}, {bit=11860443, value=true},
+]
+
+[[switches]]
+name = "global"
+from = "CLK_HROW_CK_IN_L0"
+to = "CLK_BUFG_BOT_R_CK_MUXED0"
+writes = [
+    # CLK_HROW_BOT_R_CK_BUFG_CASCO0.CLK_HROW_CK_IN_L0
+    {bit=11860164, value=true}, {bit=11860168, value=true},
+]
+
+[[switches]]
+name = "muxed"
+from = "CLK_BUFG_BOT_R_CK_MUXED0"
+to = "CLK_BUFG_BUFGCTRL0_I0"
+writes = [
+    # CLK_BUFG_BUFGCTRL0_I0.CLK_BUFG_BOT_R_CK_MUXED0
+    {bit=11861766, value=false}, {bit=11861767, value=true}, {bit=11864984, value=false},
+]
+
+[[switches]]
+name = "BUFGCTRL_X0Y0"
+from = "CLK_BUFG_BUFGCTRL0_I0"
+to = "CLK_BUFG_CK_GCLK0"
+writes = [
+    # IN_USE, INIT_OUT, IS_IGNORE{0,1}_INVERTED, ZPRESELECT_I0, PRESELECT_I1
+    {bit=11864978, value=true}, {bit=11864993, value=true}, {bit=11864991, value=false},
+    {bit=11861760, value=false}, {bit=11864990, value=true}, {bit=11861761, value=false},
+    {bit=11861771, value=false},
+    # ZINV_CE0/1, ZINV_S0/1, GCLK0, I1 from IMUX28
+    {bit=11864980, value=true}, {bit=11864989, value=false}, {bit=11864981, value=true},
+    {bit=11861770, value=false}, {bit=11864992, value=true}, {bit=11861763, value=false},
+    {bit=11861764, value=false}, {bit=11864983, value=false},
+    # INT_R.IMUX0.VCC_WIRE (default)
+    {bit=11829570, value=false}, {bit=11832789, value=false}, {bit=11836007, value=false},
+    {bit=11839226, value=false}, {bit=11842446, value=false}, {bit=11845665, value=false},
+    {bit=11848884, value=false}, {bit=11852103, value=false}, {bit=11855322, value=false},
+    {bit=11858541, value=false},
+    # INT_R.IMUX4.VCC_WIRE (default)
+    {bit=11829602, value=false}, {bit=11832821, value=false}, {bit=11836039, value=false},
+    {bit=11839258, value=false}, {bit=11842478, value=false}, {bit=11845697, value=false},
+    {bit=11848916, value=false}, {bit=11852135, value=false}, {bit=11855354, value=false},
+    {bit=11858573, value=false},
+    # INT_R.IMUX8.VCC_WIRE (default)
+    {bit=11829571, value=false}, {bit=11832790, value=false}, {bit=11836010, value=false},
+    {bit=11839229, value=false}, {bit=11842447, value=false}, {bit=11845666, value=false},
+    {bit=11848885, value=false}, {bit=11852104, value=false}, {bit=11855323, value=false},
+    {bit=11858542, value=false},
+    # INT_R.IMUX12.VCC_WIRE (default)
+    {bit=11829603, value=false}, {bit=11832822, value=false}, {bit=11836042, value=false},
+    {bit=11839261, value=false}, {bit=11842479, value=false}, {bit=11845698, value=false},
+    {bit=11848917, value=false}, {bit=11852136, value=false}, {bit=11855355, value=false},
+    {bit=11858574, value=false},
+    # INT_R.IMUX16.VCC_WIRE (default)
+    {bit=11829572, value=false}, {bit=11832791, value=false}, {bit=11836009, value=false},
+    {bit=11839228, value=false}, {bit=11842448, value=false}, {bit=11845667, value=false},
+    {bit=11848886, value=false}, {bit=11852105, value=false}, {bit=11855324, value=false},
+    {bit=11858543, value=false},
+    # INT_R.IMUX20.VCC_WIRE (default)
+    {bit=11829604, value=false}, {bit=11832823, value=false}, {bit=11836041, value=false},
+    {bit=11839260, value=false}, {bit=11842480, value=false}, {bit=11845699, value=false},
+    {bit=11848918, value=false}, {bit=11852137, value=false}, {bit=11855356, value=false},
+    {bit=11858575, value=false},
+    # INT_R.IMUX28.VCC_WIRE (default)
+    {bit=11829605, value=false}, {bit=11832824, value=false}, {bit=11836044, value=false},
+    {bit=11839263, value=false}, {bit=11842481, value=false}, {bit=11845700, value=false},
+    {bit=11848919, value=false}, {bit=11852138, value=false}, {bit=11855357, value=false},
+    {bit=11858576, value=false},
+]
+
+[[switches]]
+name = "gclk0_return"
+from = "CLK_BUFG_CK_GCLK0"
+to = "CLK_HROW_R_CK_GCLK0"
+writes = [
+    # Y13.BELOW
+    {bit=11862784, value=true},
+    # Y38.ABOVE, BELOW, TOP to BOT only
+    {bit=11864341, value=true}, {bit=11864339, value=true}, {bit=11864353, value=true},
+    {bit=11864351, value=false},
+    # Y65.ABOVE
+    {bit=2682198, value=true},
+    # CLK_HROW_R_CK_GCLK0_ACTIVE
+    {bit=11866844, value=true},
+]
+
+[[switches]]
+name = "gclk0_select"
+from = "CLK_HROW_R_CK_GCLK0"
+to = "CLK_HROW_CK_MUX_OUT_L8"
+writes = [
+    # CLK_HROW_CK_MUX_OUT_L8.CLK_HROW_R_CK_GCLK0
+    {bit=11860443, value=true}, {bit=11863661, value=true},
+]
+
+[[switches]]
+name = "BUFHCE_X0Y8"
+from = "CLK_HROW_CK_MUX_OUT_L8"
+to = "HCLK_CK_BUFHCLK8"
+writes = [
+    # CE_TYPE.ASYNC, IN_USE, INIT_OUT, ZINV_CE
+    {bit=11863656, value=false}, {bit=11863657, value=true}, {bit=11860434, value=false},
+    {bit=11863653, value=true},
+    # INT_R.IMUX2.VCC_WIRE (default)
+    {bit=11828242, value=false}, {bit=11831461, value=false}, {bit=11834679, value=false},
+    {bit=11837898, value=false}, {bit=11841118, value=false}, {bit=11844337, value=false},
+    {bit=11847556, value=false}, {bit=11850775, value=false}, {bit=11853994, value=false},
+    {bit=11857213, value=false},
+    # HCLK_CMT.CK_BUFHCLK8_USED
+    {bit=9404307, value=true},
+    # HCLK_CMT_L.CK_BUFHCLK8_USED
+    {bit=13968849, value=true},
+    # HCLK_L.ENABLE_BUFFER.HCLK_CK_BUFHCLK8
+    {bit=9413957, value=true},
+]
+
+[[switches]]
+name = "leaf"
+from = "HCLK_CK_BUFHCLK8"
+to = "GCLK_L_B6_WEST"
+writes = [
+    # HCLK_L.HCLK_LEAF_CLK_B_TOPL0.HCLK_CK_BUFHCLK8
+    {bit=9417191, value=true}, {bit=9430069, value=true},
+]
+
+[[switches]]
+name = "INT_L_X0Y25.NN2BEG1.WW2END0"
+from = "INT_L_X0Y25.WW2END0"
+to = "INT_L_X0Y27.NN2END1"
+writes = [
+    # INT_L.NN2BEG1.WW2END0
+    {bit=9214415, value=true}, {bit=9227291, value=true},
+]
+
+[[switches]]
+name = "INT_L_X0Y27.NR1BEG1.NN2END1"
+from = "INT_L_X0Y27.NN2END1"
+to = "INT_L_X0Y28.NR1END1"
+writes = [
+    # INT_L.NR1BEG1.NN2END1
+    {bit=9208109, value=true}, {bit=9230643, value=true},
+]
+
+[[switches]]
+name = "INT_L_X0Y27.IMUX_L34.NN2END1"
+from = "INT_L_X0Y27.NN2END1"
+to = "OLOGIC_X0Y27.D1"
+writes = [
+    # INT_L.IMUX_L34.NN2END1
+    {bit=9233860, value=true}, {bit=9253174, value=false}, {bit=9256393, value=false},
+    {bit=9259612, value=true}, {bit=9262831, value=false},
+]
+
+[[switches]]
+name = "OLOGIC_X0Y27.D1.OQ"
+from = "OLOGIC_X0Y27.D1"
+to = "IOB_X0Y27.O"
+writes = [
+    # LIOI3.OLOGIC_Y1.IS_D1_INVERTED = 0
+    {bit=9282154, value=false},
+    # LIOI3.OLOGIC_Y1.OMUX.D1
+    {bit=9285359, value=true},
+    # LIOI3.OLOGIC_Y1.OQUSED
+    {bit=9278946, value=true},
+    # LIOI3.OLOGIC_Y1.OSERDES.DATA_RATE_TQ.BUF
+    {bit=9285401, value=false}, {bit=9288619, value=false}, {bit=9288623, value=true},
+]
+
+[[switches]]
+name = "INT_L_X0Y28.IMUX_L34.NR1END1"
+from = "INT_L_X0Y28.NR1END1"
+to = "OLOGIC_X0Y28.D1"
+writes = [
+    # INT_L.IMUX_L34.NR1END1
+    {bit=9240361, value=true}, {bit=9253238, value=false}, {bit=9256457, value=true},
+    {bit=9259676, value=true}, {bit=9262895, value=true},
+]
+
+[[switches]]
+name = "OLOGIC_X0Y28.D1.OQ"
+from = "OLOGIC_X0Y28.D1"
+to = "IOB_X0Y28.O"
+writes = [
+    # LIOI3.OLOGIC_Y0.IS_D1_INVERTED = 0
+    {bit=9279002, value=false},
+    # LIOI3.OLOGIC_Y0.OMUX.D1
+    {bit=9288673, value=true},
+    # LIOI3.OLOGIC_Y0.OQUSED
+    {bit=9282210, value=true},
+    # LIOI3.OLOGIC_Y0.OSERDES.DATA_RATE_TQ.BUF
+    {bit=9285409, value=true}, {bit=9285413, value=false}, {bit=9288631, value=false},
+]
+
+# Four triggers. Each modeled site uses LVCMOS18. The other IOBs and
+# bank HCLK require configuration, not invented placement candidates.
+[[groups]]
+name = "bank14_stepdown"
+triggers = ["IOB_X0Y25", "IOB_X0Y26", "IOB_X0Y27", "IOB_X0Y28"]
+members = [
+    {resource="IOB_X0Y0", bit=9306160, value=true},
+    {resource="IOB_X0Y1", bit=9303006, value=true},
+    {resource="IOB_X0Y2", bit=9306288, value=true},
+    {resource="IOB_X0Y3", bit=9303134, value=true},
+    {resource="IOB_X0Y4", bit=9306416, value=true},
+    {resource="IOB_X0Y5", bit=9303262, value=true},
+    {resource="IOB_X0Y6", bit=9306544, value=true},
+    {resource="IOB_X0Y7", bit=9303390, value=true},
+    {resource="IOB_X0Y8", bit=9306672, value=true},
+    {resource="IOB_X0Y9", bit=9303518, value=true},
+    {resource="IOB_X0Y10", bit=9306800, value=true},
+    {resource="IOB_X0Y11", bit=9303646, value=true},
+    {resource="IOB_X0Y12", bit=9306928, value=true},
+    {resource="IOB_X0Y13", bit=9303774, value=true},
+    {resource="IOB_X0Y14", bit=9307056, value=true},
+    {resource="IOB_X0Y15", bit=9303902, value=true},
+    {resource="IOB_X0Y16", bit=9307184, value=true},
+    {resource="IOB_X0Y17", bit=9304030, value=true},
+    {resource="IOB_X0Y18", bit=9307312, value=true},
+    {resource="IOB_X0Y19", bit=9304158, value=true},
+    {resource="IOB_X0Y20", bit=9307440, value=true},
+    {resource="IOB_X0Y21", bit=9304286, value=true},
+    {resource="IOB_X0Y22", bit=9307568, value=true},
+    {resource="IOB_X0Y23", bit=9304414, value=true},
+    {resource="IOB_X0Y24", bit=9307696, value=true},
+    {site="IOB_X0Y25", bit=9304561, value=true},
+    {site="IOB_X0Y26", bit=9307843, value=true},
+    {site="IOB_X0Y27", bit=9304689, value=true},
+    {site="IOB_X0Y28", bit=9307971, value=true},
+    {resource="IOB_X0Y29", bit=9304817, value=true},
+    {resource="IOB_X0Y30", bit=9308099, value=true},
+    {resource="IOB_X0Y31", bit=9304945, value=true},
+    {resource="IOB_X0Y32", bit=9308227, value=true},
+    {resource="IOB_X0Y33", bit=9305073, value=true},
+    {resource="IOB_X0Y34", bit=9308355, value=true},
+    {resource="IOB_X0Y35", bit=9305201, value=true},
+    {resource="IOB_X0Y36", bit=9308483, value=true},
+    {resource="IOB_X0Y37", bit=9305329, value=true},
+    {resource="IOB_X0Y38", bit=9308611, value=true},
+    {resource="IOB_X0Y39", bit=9305457, value=true},
+    {resource="IOB_X0Y40", bit=9308739, value=true},
+    {resource="IOB_X0Y41", bit=9305585, value=true},
+    {resource="IOB_X0Y42", bit=9308867, value=true},
+    {resource="IOB_X0Y43", bit=9305713, value=true},
+    {resource="IOB_X0Y44", bit=9308995, value=true},
+    {resource="IOB_X0Y45", bit=9305841, value=true},
+    {resource="IOB_X0Y46", bit=9309123, value=true},
+    {resource="IOB_X0Y47", bit=9305969, value=true},
+    {resource="IOB_X0Y48", bit=9309251, value=true},
+    {resource="IOB_X0Y49", bit=9306097, value=true},
+    {resource="HCLK_IOI3_X1Y26", bit=9304512, value=true},
+    {resource="HCLK_IOI3_X1Y26", bit=9307730, value=true},
+    {resource="HCLK_IOI3_X1Y26", bit=9307731, value=true},
+    {resource="HCLK_IOI3_X1Y26", bit=9307732, value=true},
+]
+
+[modes.receive]
+role = "input"
+output = "pin"
+
+[modes.drive_pin]
+role = "output"
+input = "pin"
+
+# Preserve the physical A1..A6 order. Only A3 and A5 have incoming routes here.
+[modes.lut6]
+role = "logic"
+inputs = ["I0", "I1", "I2", "I3", "I4", "I5"]
+output = "O6"
+result = "init"
+
+[[modes.lut6.nodes]]
+name = "init"
+op = "table"
+address = ["I0", "I1", "I2", "I3", "I4", "I5"]
+# Four minors in the order 0, 1, 3, 2; 3219 data bits per minor.
+offsets = [
+    15, 3234, 14, 3233, 13, 3232, 12, 3231,
+    9672, 6453, 9671, 6452, 9670, 6451, 9669, 6450,
+    11, 3230, 10, 3229, 9, 3228, 8, 3227,
+    9668, 6449, 9667, 6448, 9666, 6447, 9665, 6446,
+    7, 3226, 6, 3225, 5, 3224, 4, 3223,
+    9664, 6445, 9663, 6444, 9662, 6443, 9661, 6442,
+    3, 3222, 2, 3221, 1, 3220, 0, 3219,
+    9660, 6441, 9659, 6440, 9658, 6439, 9657, 6438,
+]
+
+[recipe]
+order = "lsb"
+crc = "ccitt_false"
+
+[[recipe.frames]]
+# Sync, idle, CMD=RCRC, two idle words. No startup or board initialization.
+prefix = [
+    0xaa,0x99,0x55,0x66, 0x20,0,0,0,
+    0x30,0,0x80,1, 0,0,0,7, 0x20,0,0,0, 0x20,0,0,0,
+]
+# CMD=DESYNC, idle.
+suffix = [0x30,0,0x80,1, 0,0,0,13, 0x20,0,0,0, 0x20,0,0,0]
+
+[recipe.frames.bank]
+frame_bytes = 404
+word_bytes = 4
+endian = "big"
+padding = 2
+records = [
+    # CLB_IO_CLK, top, row 0
+    {region=0, address=0x00000000, source=0, repeat={count=42, stride_bits=3219}},
+    {region=0, address=0x00000080, source=135198, repeat={count=30, stride_bits=3219}},
+    {region=0, address=0x00000100, source=231768, repeat={count=36, stride_bits=3219}},
+    {region=0, address=0x00000180, source=347652, repeat={count=36, stride_bits=3219}},
+    {region=0, address=0x00000200, source=463536, repeat={count=36, stride_bits=3219}},
+    {region=0, address=0x00000280, source=579420, repeat={count=36, stride_bits=3219}},
+    {region=0, address=0x00000300, source=695304, repeat={count=28, stride_bits=3219}},
+    {region=0, address=0x00000380, source=785436, repeat={count=36, stride_bits=3219}},
+    {region=0, address=0x00000400, source=901320, repeat={count=36, stride_bits=3219}},
+    {region=0, address=0x00000480, source=1017204, repeat={count=28, stride_bits=3219}},
+    {region=0, address=0x00000500, source=1107336, repeat={count=36, stride_bits=3219}},
+    {region=0, address=0x00000580, source=1223220, repeat={count=36, stride_bits=3219}},
+    {region=0, address=0x00000600, source=1339104, repeat={count=36, stride_bits=3219}},
+    {region=0, address=0x00000680, source=1454988, repeat={count=36, stride_bits=3219}},
+    {region=0, address=0x00000700, source=1570872, repeat={count=36, stride_bits=3219}},
+    {region=0, address=0x00000780, source=1686756, repeat={count=36, stride_bits=3219}},
+    {region=0, address=0x00000800, source=1802640, repeat={count=36, stride_bits=3219}},
+    {region=0, address=0x00000880, source=1918524, repeat={count=36, stride_bits=3219}},
+    {region=0, address=0x00000900, source=2034408, repeat={count=30, stride_bits=3219}},
+    {region=0, address=0x00000980, source=2130978, repeat={count=36, stride_bits=3219}},
+    {region=0, address=0x00000a00, source=2246862, repeat={count=36, stride_bits=3219}},
+    {region=0, address=0x00000a80, source=2362746, repeat={count=36, stride_bits=3219}},
+    {region=0, address=0x00000b00, source=2478630, repeat={count=36, stride_bits=3219}},
+    {region=0, address=0x00000b80, source=2594514, repeat={count=30, stride_bits=3219}},
+    {region=0, address=0x00000c00, source=2691084, repeat={count=36, stride_bits=3219}},
+    {region=0, address=0x00000c80, source=2806968, repeat={count=36, stride_bits=3219}},
+    {region=0, address=0x00000d00, source=2922852, repeat={count=36, stride_bits=3219}},
+    {region=0, address=0x00000d80, source=3038736, repeat={count=36, stride_bits=3219}},
+    {region=0, address=0x00000e00, source=3154620, repeat={count=36, stride_bits=3219}},
+    {region=0, address=0x00000e80, source=3270504, repeat={count=36, stride_bits=3219}},
+    {region=0, address=0x00000f00, source=3386388, repeat={count=28, stride_bits=3219}},
+    {region=0, address=0x00000f80, source=3476520, repeat={count=36, stride_bits=3219}},
+    {region=0, address=0x00001000, source=3592404, repeat={count=36, stride_bits=3219}},
+    {region=0, address=0x00001080, source=3708288, repeat={count=36, stride_bits=3219}},
+    {region=0, address=0x00001100, source=3824172, repeat={count=28, stride_bits=3219}},
+    {region=0, address=0x00001180, source=3914304, repeat={count=36, stride_bits=3219}},
+    {region=0, address=0x00001200, source=4030188, repeat={count=36, stride_bits=3219}},
+    {region=0, address=0x00001280, source=4146072, repeat={count=28, stride_bits=3219}},
+    {region=0, address=0x00001300, source=4236204, repeat={count=36, stride_bits=3219}},
+    {region=0, address=0x00001380, source=4352088, repeat={count=36, stride_bits=3219}},
+    {region=0, address=0x00001400, source=4467972, repeat={count=36, stride_bits=3219}},
+    {region=0, address=0x00001480, source=4583856, repeat={count=36, stride_bits=3219}},
+    {region=0, address=0x00001500, source=4699740, repeat={count=30, stride_bits=3219}},
+    {region=0, address=0x00001580, source=4796310, repeat={count=42, stride_bits=3219}},
+    # CLB_IO_CLK, top, row 1
+    {region=1, address=0x00020000, source=4931508, repeat={count=42, stride_bits=3219}},
+    {region=1, address=0x00020080, source=5066706, repeat={count=30, stride_bits=3219}},
+    {region=1, address=0x00020100, source=5163276, repeat={count=36, stride_bits=3219}},
+    {region=1, address=0x00020180, source=5279160, repeat={count=36, stride_bits=3219}},
+    {region=1, address=0x00020200, source=5395044, repeat={count=36, stride_bits=3219}},
+    {region=1, address=0x00020280, source=5510928, repeat={count=36, stride_bits=3219}},
+    {region=1, address=0x00020300, source=5626812, repeat={count=28, stride_bits=3219}},
+    {region=1, address=0x00020380, source=5716944, repeat={count=36, stride_bits=3219}},
+    {region=1, address=0x00020400, source=5832828, repeat={count=36, stride_bits=3219}},
+    {region=1, address=0x00020480, source=5948712, repeat={count=28, stride_bits=3219}},
+    {region=1, address=0x00020500, source=6038844, repeat={count=36, stride_bits=3219}},
+    {region=1, address=0x00020580, source=6154728, repeat={count=36, stride_bits=3219}},
+    {region=1, address=0x00020600, source=6270612, repeat={count=36, stride_bits=3219}},
+    {region=1, address=0x00020680, source=6386496, repeat={count=36, stride_bits=3219}},
+    {region=1, address=0x00020700, source=6502380, repeat={count=36, stride_bits=3219}},
+    {region=1, address=0x00020780, source=6618264, repeat={count=36, stride_bits=3219}},
+    {region=1, address=0x00020800, source=6734148, repeat={count=36, stride_bits=3219}},
+    {region=1, address=0x00020880, source=6850032, repeat={count=36, stride_bits=3219}},
+    {region=1, address=0x00020900, source=6965916, repeat={count=30, stride_bits=3219}},
+    {region=1, address=0x00020980, source=7062486, repeat={count=36, stride_bits=3219}},
+    {region=1, address=0x00020a00, source=7178370, repeat={count=36, stride_bits=3219}},
+    {region=1, address=0x00020a80, source=7294254, repeat={count=36, stride_bits=3219}},
+    {region=1, address=0x00020b00, source=7410138, repeat={count=36, stride_bits=3219}},
+    {region=1, address=0x00020b80, source=7526022, repeat={count=30, stride_bits=3219}},
+    {region=1, address=0x00020c00, source=7622592, repeat={count=36, stride_bits=3219}},
+    {region=1, address=0x00020c80, source=7738476, repeat={count=36, stride_bits=3219}},
+    {region=1, address=0x00020d00, source=7854360, repeat={count=36, stride_bits=3219}},
+    {region=1, address=0x00020d80, source=7970244, repeat={count=36, stride_bits=3219}},
+    {region=1, address=0x00020e00, source=8086128, repeat={count=36, stride_bits=3219}},
+    {region=1, address=0x00020e80, source=8202012, repeat={count=36, stride_bits=3219}},
+    {region=1, address=0x00020f00, source=8317896, repeat={count=28, stride_bits=3219}},
+    {region=1, address=0x00020f80, source=8408028, repeat={count=36, stride_bits=3219}},
+    {region=1, address=0x00021000, source=8523912, repeat={count=36, stride_bits=3219}},
+    {region=1, address=0x00021080, source=8639796, repeat={count=36, stride_bits=3219}},
+    {region=1, address=0x00021100, source=8755680, repeat={count=28, stride_bits=3219}},
+    {region=1, address=0x00021180, source=8845812, repeat={count=36, stride_bits=3219}},
+    {region=1, address=0x00021200, source=8961696, repeat={count=36, stride_bits=3219}},
+    {region=1, address=0x00021280, source=9077580, repeat={count=32, stride_bits=3219}},
+    # CLB_IO_CLK, bottom, row 0
+    {region=2, address=0x00400000, source=9180588, repeat={count=42, stride_bits=3219}},
+    {region=2, address=0x00400080, source=9315786, repeat={count=30, stride_bits=3219}},
+    {region=2, address=0x00400100, source=9412356, repeat={count=36, stride_bits=3219}},
+    {region=2, address=0x00400180, source=9528240, repeat={count=36, stride_bits=3219}},
+    {region=2, address=0x00400200, source=9644124, repeat={count=36, stride_bits=3219}},
+    {region=2, address=0x00400280, source=9760008, repeat={count=36, stride_bits=3219}},
+    {region=2, address=0x00400300, source=9875892, repeat={count=28, stride_bits=3219}},
+    {region=2, address=0x00400380, source=9966024, repeat={count=36, stride_bits=3219}},
+    {region=2, address=0x00400400, source=10081908, repeat={count=36, stride_bits=3219}},
+    {region=2, address=0x00400480, source=10197792, repeat={count=28, stride_bits=3219}},
+    {region=2, address=0x00400500, source=10287924, repeat={count=36, stride_bits=3219}},
+    {region=2, address=0x00400580, source=10403808, repeat={count=36, stride_bits=3219}},
+    {region=2, address=0x00400600, source=10519692, repeat={count=36, stride_bits=3219}},
+    {region=2, address=0x00400680, source=10635576, repeat={count=36, stride_bits=3219}},
+    {region=2, address=0x00400700, source=10751460, repeat={count=36, stride_bits=3219}},
+    {region=2, address=0x00400780, source=10867344, repeat={count=36, stride_bits=3219}},
+    {region=2, address=0x00400800, source=10983228, repeat={count=36, stride_bits=3219}},
+    {region=2, address=0x00400880, source=11099112, repeat={count=36, stride_bits=3219}},
+    {region=2, address=0x00400900, source=11214996, repeat={count=30, stride_bits=3219}},
+    {region=2, address=0x00400980, source=11311566, repeat={count=36, stride_bits=3219}},
+    {region=2, address=0x00400a00, source=11427450, repeat={count=36, stride_bits=3219}},
+    {region=2, address=0x00400a80, source=11543334, repeat={count=36, stride_bits=3219}},
+    {region=2, address=0x00400b00, source=11659218, repeat={count=36, stride_bits=3219}},
+    {region=2, address=0x00400b80, source=11775102, repeat={count=30, stride_bits=3219}},
+    {region=2, address=0x00400c00, source=11871672, repeat={count=36, stride_bits=3219}},
+    {region=2, address=0x00400c80, source=11987556, repeat={count=36, stride_bits=3219}},
+    {region=2, address=0x00400d00, source=12103440, repeat={count=36, stride_bits=3219}},
+    {region=2, address=0x00400d80, source=12219324, repeat={count=36, stride_bits=3219}},
+    {region=2, address=0x00400e00, source=12335208, repeat={count=36, stride_bits=3219}},
+    {region=2, address=0x00400e80, source=12451092, repeat={count=36, stride_bits=3219}},
+    {region=2, address=0x00400f00, source=12566976, repeat={count=28, stride_bits=3219}},
+    {region=2, address=0x00400f80, source=12657108, repeat={count=36, stride_bits=3219}},
+    {region=2, address=0x00401000, source=12772992, repeat={count=36, stride_bits=3219}},
+    {region=2, address=0x00401080, source=12888876, repeat={count=36, stride_bits=3219}},
+    {region=2, address=0x00401100, source=13004760, repeat={count=28, stride_bits=3219}},
+    {region=2, address=0x00401180, source=13094892, repeat={count=36, stride_bits=3219}},
+    {region=2, address=0x00401200, source=13210776, repeat={count=36, stride_bits=3219}},
+    {region=2, address=0x00401280, source=13326660, repeat={count=28, stride_bits=3219}},
+    {region=2, address=0x00401300, source=13416792, repeat={count=36, stride_bits=3219}},
+    {region=2, address=0x00401380, source=13532676, repeat={count=36, stride_bits=3219}},
+    {region=2, address=0x00401400, source=13648560, repeat={count=36, stride_bits=3219}},
+    {region=2, address=0x00401480, source=13764444, repeat={count=36, stride_bits=3219}},
+    {region=2, address=0x00401500, source=13880328, repeat={count=30, stride_bits=3219}},
+    {region=2, address=0x00401580, source=13976898, repeat={count=42, stride_bits=3219}},
+    # BLOCK_RAM, top, row 0
+    {region=3, address=0x00800000, source=14112096, repeat={count=128, stride_bits=3219}},
+    {region=3, address=0x00800080, source=14524128, repeat={count=128, stride_bits=3219}},
+    {region=3, address=0x00800100, source=14936160, repeat={count=128, stride_bits=3219}},
+    # BLOCK_RAM, top, row 1
+    {region=4, address=0x00820000, source=15348192, repeat={count=128, stride_bits=3219}},
+    {region=4, address=0x00820080, source=15760224, repeat={count=128, stride_bits=3219}},
+    # BLOCK_RAM, bottom, row 0
+    {region=5, address=0x00c00000, source=16172256, repeat={count=128, stride_bits=3219}},
+    {region=5, address=0x00c00080, source=16584288, repeat={count=128, stride_bits=3219}},
+    {region=5, address=0x00c00100, source=16996320, repeat={count=128, stride_bits=3219}},
+]
+
+[recipe.frames.bank.ecc]
+at = 1600
+runs = [
+    {bits=224,  column=0x320},
+    {bits=992,  column=0x420},
+    {bits=2016, column=0x820},
+]
+
+[recipe.frames.bank.tagged_words]
+tag_shift = 13
+tag_bits = 5
+setup = [
+    {command=0x30018001, value=0x0362d093}, # IDCODE
+    {command=0x30002001, value=0},          # first FAR
+    {command=0x30008001, value=1},          # CMD: WCFG
+]
+idle = [0x20000000]
+port = 0x30004000
+count_prefix = 0x50000000
+count_bits = 27
+crc32c_header = 0x30000001
