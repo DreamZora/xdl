@@ -1,0 +1,82 @@
+{
+  "changes": {
+    "x3y54z0": [
+      0,
+      6,
+      3,
+      3,
+      0
+    ],
+    "x3y54z1": [
+      0,
+      6,
+      3,
+      3,
+      0
+    ],
+    "x3y54z2": [
+      0,
+      6,
+      3,
+      3,
+      0
+    ],
+    "x3y54z3": [
+      0,
+      6,
+      3,
+      3,
+      0
+    ],
+    "x38y4z0": [
+      0,
+      6,
+      3,
+      3,
+      0
+    ],
+    "x38y4z1": [
+      0,
+      6,
+      3,
+      3,
+      0
+    ],
+    "x38y4z2": [
+      0,
+      6,
+      3,
+      3,
+      0
+    ],
+    "x38y4z3": [
+      0,
+      6,
+      3,
+      3,
+      0
+    ]
+  },
+  "sdf": {
+    "rise_sync": 16,
+    "fall_async": 8,
+    "fall_sync": 8,
+    "rise_async": 8
+  },
+  "rejected": [
+    "clock edge",
+    "control check",
+    "missing field",
+    "control value",
+    "frame 1258 CRC",
+    "control value",
+    "control value",
+    "control value",
+    "control value",
+    "control value",
+    "control value",
+    "control value",
+    "control value"
+  ],
+  "restored": true
+}

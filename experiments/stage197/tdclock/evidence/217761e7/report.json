@@ -1,0 +1,268 @@
+{
+  "trials": {
+    "0": {
+      "first": [
+        3,
+        2,
+        5
+      ],
+      "second": [
+        3,
+        1,
+        4
+      ],
+      "wrong_positions": 1,
+      "third": [
+        3,
+        1,
+        4
+      ],
+      "extras": [
+        0,
+        0,
+        0
+      ],
+      "failures": []
+    },
+    "1": {
+      "first": [
+        3,
+        2,
+        5
+      ],
+      "second": [
+        3,
+        1,
+        4
+      ],
+      "wrong_positions": 1,
+      "third": [
+        3,
+        1,
+        4
+      ],
+      "extras": [
+        0,
+        0,
+        0
+      ],
+      "failures": []
+    },
+    "2": {
+      "first": [
+        2,
+        2,
+        4
+      ],
+      "second": [
+        3,
+        1,
+        4
+      ],
+      "wrong_positions": 2,
+      "third": [
+        2,
+        1,
+        3
+      ],
+      "extras": [
+        0,
+        0,
+        0
+      ],
+      "failures": []
+    },
+    "3": {
+      "first": [
+        2,
+        2,
+        4
+      ],
+      "second": [
+        3,
+        1,
+        4
+      ],
+      "wrong_positions": 2,
+      "third": [
+        2,
+        1,
+        3
+      ],
+      "extras": [
+        0,
+        0,
+        0
+      ],
+      "failures": []
+    }
+  },
+  "controls": {
+    "yadan_blink/default-1": {
+      "matched": {
+        "CEMUX=1": 14,
+        "SRMUX=SR": 11,
+        "SRMUX=INV": 1
+      },
+      "failed": {
+        "SRMUX=SR": 2
+      },
+      "excluded": {
+        "CEMUX=None": 6,
+        "SRMUX=None": 6
+      }
+    },
+    "yadan_monitor/default-1": {
+      "matched": {
+        "CEMUX=1": 24,
+        "SRMUX=SR": 39,
+        "SRMUX=INV": 1,
+        "CEMUX=CE": 11
+      },
+      "failed": {
+        "CEMUX=CE": 7,
+        "SRMUX=SR": 2
+      },
+      "excluded": {
+        "CEMUX=None": 12,
+        "SRMUX=None": 12
+      }
+    },
+    "hand_blink/default-1": {
+      "matched": {
+        "CEMUX=1": 15,
+        "SRMUX=INV": 15
+      },
+      "failed": {},
+      "excluded": {
+        "CEMUX=None": 6,
+        "SRMUX=None": 6
+      }
+    },
+    "hand_blink/default-7": {
+      "matched": {
+        "CEMUX=1": 15,
+        "SRMUX=INV": 15
+      },
+      "failed": {},
+      "excluded": {
+        "CEMUX=None": 5,
+        "SRMUX=None": 5
+      }
+    },
+    "hand_blink/default-41": {
+      "matched": {
+        "CEMUX=1": 15,
+        "SRMUX=INV": 13
+      },
+      "failed": {
+        "SRMUX=INV": 2
+      },
+      "excluded": {
+        "CEMUX=None": 6,
+        "SRMUX=None": 6
+      }
+    },
+    "yadan_blink/default-7": {
+      "matched": {
+        "CEMUX=1": 15,
+        "SRMUX=SR": 14,
+        "SRMUX=INV": 1
+      },
+      "failed": {},
+      "excluded": {
+        "CEMUX=None": 6,
+        "SRMUX=None": 6
+      }
+    },
+    "yadan_blink/default-41": {
+      "matched": {
+        "CEMUX=1": 15,
+        "SRMUX=SR": 14,
+        "SRMUX=INV": 1
+      },
+      "failed": {},
+      "excluded": {
+        "CEMUX=None": 6,
+        "SRMUX=None": 6
+      }
+    },
+    "yadan_monitor/default-7": {
+      "matched": {
+        "CEMUX=1": 23,
+        "SRMUX=SR": 41,
+        "CEMUX=CE": 11,
+        "SRMUX=INV": 1
+      },
+      "failed": {
+        "CEMUX=CE": 8
+      },
+      "excluded": {
+        "CEMUX=None": 12,
+        "SRMUX=None": 12
+      }
+    },
+    "yadan_monitor/default-41": {
+      "matched": {
+        "CEMUX=1": 24,
+        "SRMUX=SR": 41,
+        "SRMUX=INV": 1,
+        "CEMUX=CE": 9
+      },
+      "failed": {
+        "CEMUX=CE": 9
+      },
+      "excluded": {
+        "CEMUX=None": 11,
+        "SRMUX=None": 11
+      }
+    },
+    "yadan_monitor/area-1": {
+      "matched": {
+        "CEMUX=1": 25,
+        "SRMUX=SR": 42,
+        "SRMUX=INV": 1,
+        "CEMUX=CE": 7
+      },
+      "failed": {
+        "CEMUX=CE": 11
+      },
+      "excluded": {
+        "CEMUX=None": 11,
+        "SRMUX=None": 11
+      }
+    },
+    "yadan_monitor/runtime-1": {
+      "matched": {
+        "CEMUX=1": 23,
+        "SRMUX=SR": 40,
+        "CEMUX=CE": 11,
+        "SRMUX=INV": 1
+      },
+      "failed": {
+        "CEMUX=CE": 8,
+        "SRMUX=SR": 1
+      },
+      "excluded": {
+        "CEMUX=None": 11,
+        "SRMUX=None": 11
+      }
+    },
+    "yadan_monitor/timing-1": {
+      "matched": {
+        "CEMUX=CE": 15,
+        "SRMUX=SR": 44,
+        "CEMUX=1": 26,
+        "SRMUX=INV": 1
+      },
+      "failed": {
+        "CEMUX=CE": 4
+      },
+      "excluded": {
+        "CEMUX=None": 10,
+        "SRMUX=None": 10
+      }
+    }
+  },
+  "passed": false
+}

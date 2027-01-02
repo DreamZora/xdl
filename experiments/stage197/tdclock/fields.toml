@@ -1,0 +1,13 @@
+# Read-only observation boundary. Inputs/outputs are not a clocking model.
+schema=2
+part="captured_configuration"
+package="read_only"
+revision="clock-fields-1"
+requires=["frames"]
+bits=4915136
+wires=["probe"]
+resources=["probe"]
+sites=[{name="probe",mode="capture",x=0,y=0,resources=["probe"],pad="probe",pins={drive="probe"}}]
+[modes.capture]
+role="input"
+output="drive"

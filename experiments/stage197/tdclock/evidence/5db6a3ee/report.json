@@ -1,0 +1,7 @@
+{
+  "samples": 28,
+  "shared": 16,
+  "lane": 8,
+  "overlapping_truth": 0,
+  "positions": 8
+}
