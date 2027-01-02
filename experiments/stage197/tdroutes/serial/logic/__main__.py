@@ -95,12 +95,27 @@ def produce(args):
     save_report(out/"report.json",json.dumps(states)+"\n")
 
 
+def audit(args):
+    cmd = plan(args)
+    require((args.production/"revision.txt").read_text().strip()==REVISION, "production revision")
+    mount(cmd, args.production, "native")
+    mount(cmd, args.prepared/"data/functions.json","functions.json")
+    mount(cmd, args.archive/"tddata/special-28e455b1"/TARGET/"td/design.bit", "serial.bit")
+    mount(cmd, HERE.parents[2]/"tdclock/fanout_check.py","fanout.py")
+    for batch in entries().values():
+        for name, folder in batch.items():
+            if name.startswith("yadan_monitor/") and name!=TARGET:
+                mount(cmd, args.original/folder/name/"td/design.pnl", "serial/"+name.split("/")[1])
+    return cmd
+
+
 def main():
     cli = ArgumentParser(description=__doc__)
     for key in ("archive","out"):
         cli.add_argument("--"+key,type=Path,required=True)
     actions = dict(probes=(probes,()),calibrate=(probes,("inputs","captured")),plan=(plan,("calibrated",)),
-                   window=(window,("prepared",)),produce=(produce,("prepared",)))
+                   window=(window,("prepared",)),produce=(produce,("prepared",)),
+                   audit=(audit,("calibrated","prepared","production")))
     sub = cli.add_subparsers(dest="action",required=True)
     for label, (_, opts) in actions.items():
         step = sub.add_parser(label)
