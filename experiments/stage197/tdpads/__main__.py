@@ -14,7 +14,7 @@ HERE = Path(__file__).resolve().parent
 
 def main():
     cli = ArgumentParser(description=__doc__)
-    cli.add_argument("action", choices=("request", "train"))
+    cli.add_argument("action", choices=("request", "train", "combinations"))
     cli.add_argument("--out", required=True, type=Path)
     cli.add_argument("--stable", required=True, type=Path)
     cli.add_argument("--adc", type=Path)
@@ -25,7 +25,8 @@ def main():
     out.mkdir()
     cmd = [*inspector(), "--ro-bind", HERE/"pads.py", "/pads.py",
            "--ro-bind", (args.stable/"check.pnl").resolve(strict=True), "/plan"]
-    if args.action == "request":
+    if args.action in ("request", "combinations"):
+        cmd.extend(["--ro-bind", HERE/"selection.py", "/selection.py"])
         (out/"samples").mkdir()
         cmd.extend(["--bind", out/"samples", "/samples", "--ro-bind", args.adc.resolve(strict=True), "/adc"])
     elif args.action == "train":

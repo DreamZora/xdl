@@ -101,6 +101,9 @@ if __name__ == "__main__":
     action = sys.argv[1]
     if action == "request":
         result = request(TRAIN)
+    elif action == "combinations":
+        from selection import ALL
+        result = request(ALL)
     elif action == "train":
         result = train()
     else:

@@ -36,3 +36,12 @@ encode=(taskset -c 3 python3 -B -m experiments.stage197.tdroutes.reencode --mode
 
 - 独立交付 P23 的 32 种组合并撤回，按单改地址重放全部五位、保持及同步与异步复位。输入改变期间第一有效沿强制复位，之后分别验相反沿、禁止写入、停钟复位和复位与写使能同拍。实测字段与数字模式的对应只能证明本组接线下的映射，不证明芯片电气行为。
 - 在原分频工程上，依次比较默认、P23 驱动 4 + 快沿 + 上拉、两输入同时无上拉且有迟滞、驱动 12 + 快沿 + 按键输入迟滞、驱动 4 + 快沿 + 输出上拉 + 两输入同时无上拉与有迟滞、撤回。预期变化位数为 0、6、6、6、12、0，须逐位核对全部 954 个字段。再加一稿同址控制与电气组合，五项控制全改，电气选最后一种，预期 17 位。
+
+在生成组合参考稿前先执行 Xumi。KIT 为 [Actions 53271304150](https://github.com/DreamZora/xumi/actions/runs/53271304150) 的 `pir-linux-x86_64`，DIVIDER 是[前述原生生成](../tdcarry/README.md#原生投影与独立检查)的 `trained/model/divider`。控制稿的三个内部输入不是新增封装脚；混合稿 P50 仅用于观察输入设置，复位仍从内部端点观察。
+
+```bash
+taskset -c 3 python3 -B -m experiments.stage197.tdpads.generate --training "$PRIVATE/training" \
+    --divider "$DIVIDER" --kit "$KIT" --out "$PRIVATE/production"
+"${pads[@]}" combinations --adc "$ADC" --out "$PRIVATE/references"
+"${encode[@]}" --inputs "$PRIVATE/references/samples" --out "$PRIVATE/joint"
+```
