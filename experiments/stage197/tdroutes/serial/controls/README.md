@@ -77,3 +77,18 @@ done
 ```
 
 实际第一次跑定址时按 `--sites x1y56z1`、`--sites x3y54z1 x38y4z1` 分开，核验时 `--sites` 同时给两个目录。另一次 timing-6 的用户 PNL 重载只用于识别导出格式，最终读回以目标原始实现和重载配对，不能把第一次格式观察算作独立验收。三个串口 MI 布局分别为 timing-14、runtime-17 和 area-1；同线复位为 timing-6、timing-41、timing-20、area-12；局部线四层分别为 timing-13 和 timing-6。只提交 [9c62b9182 摘要](mi/evidence/9c62b9182/report.json)，私有 `mi.json` 记录原始语义的证据来源和匿名读回边界，`sr.json` 记录双位判断及已由路由占用的位置。
+
+## 让常一变体可以从镜像读出
+
+先取得串口 timing-23 第七版联合观察包 `serial-integrate-7`，不读取其传输。沿用上一节变量。预先生成两份改线及预测和一份原接线，随后才启动 TD；核对阶段另挂载 TD 复验结果与原目标传输。
+
+```bash
+"${control[@]}" --out "$p/serial-control-mi-explicit-1" explicit \
+    --prepared "$p/serial-integrate-7" --history "$p/serial-source-archive-1"
+"${vendor[@]}" "$mi.acquire" "${env_td[@]}" --adc "$adc" \
+    --inputs "$p/serial-control-mi-explicit-1/data" --out "$p/serial-control-mi-explicit-td-1"
+"${control[@]}" --out "$p/serial-control-mi-confirm" confirm \
+    --prepared "$p/serial-control-mi-explicit-1" --vendor "$p/serial-control-mi-explicit-td-1"
+```
+
+`explicit` 检查空位、原图已用导体、两个有向选择的唯一性、异址观测及地址冲突。由[原表行定位](../../../../../docs/stage-194-eg4-halves.md)确定 F1 的 16 个位置。私有的 `one.json` 和 `zero.json` 给联合流程用于原生交付，两个选择和全部表行分别列出。`confirm` 复查原件和修改后的物理网表，从所有 1,259 帧反查选择、表值及完整差集，以缺少接线的原稿作为反例。核对[变体记录](mi/evidence/a7715a654/report.json)。该变体不依赖原文件重载时丢失的隐式输入。
