@@ -63,3 +63,5 @@ python3 -B -m experiments.stage194.targets.xc7_stepdown target/release/xumi \
 ```
 
 本次只验固定电平标准下的组写与数字通路。未发 START，未验电气约束、时序及实板启动。
+
+[后续冻结版重放](stage-194-frozen.md)分别用 `d1bfd340` 和 `64575bfa9` 重新生成原电压对照及 16 份组写交付。两版均检出相同的 14 个独立反例，所有配对镜像逐字节一致。
