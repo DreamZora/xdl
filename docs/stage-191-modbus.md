@@ -2,6 +2,35 @@
 
 2027-01-02 UTC · 验收基线 `3459f72b`。[原有逐记录校验](stage-191.md#校验按数据字还是按位平面计算)要求有配置来源，不能用来描述不含可变位的命令。普通帧选 `crc="modbus"`，校验实发的命令或载荷，不为协议中的常量分配配置地址。基线在编制器读取 `recipe.crc` 时不接受该值。
 
+## 固定命令中的零也要参与校验
+
+在[八位示例](../experiments/stage184/description/device.toml)副本中替换 `[recipe]`：
+
+```toml
+[recipe]
+order = "msb"
+crc = "modbus"
+frames = [
+    {source=[0,1], checksum=true},
+    {reset=true, data=[0xec,0x64], zero_pad=188},
+    {checksum=true},
+    {reset=true, data=[0xae,0xfb,0,0,0,0,0,0,0,0], checksum=true},
+]
+```
+
+例中 `zero_pad` 位于本帧校验**之后**，因此在下一帧才写校验，188 个零也会被计入。未使用 `block_length`，拆分不增加外部长度。最后一条命令短，直接把八个零放进 `data` 即可。`order` 只决定配置位如何组成源字节，不能改写固定字节或校验字序。
+
+从仓库根执行，`$PART` 指向修改过的目录，两个输出目录都应未被占用：
+
+```sh
+d=experiments/stage184/description/examples
+xumi device compile "$PART" --out modbus-pack
+xumi implement "$d/demo.xum" --device-data modbus-pack --pins "$d/pins.json" --out modbus-xor
+xumi device inspect modbus-pack --image modbus-xor/image.bit --bit 1 --bit 7
+```
+
+预期 207 字节、4 个帧，地址 1 和 7 均已发送，位值分别为 1、0。Rust 对 `Crc` 的穷举匹配需处理 `Crc::Modbus`。复验使用 Actions 的 `validation=pir`，覆盖 [普通帧与读回](../tests/fabric_encode.rs)、[跨帧增量](../tests/fabric_frame_cache.rs)和[独立记录](../tests/fabric_word_checks.rs)。
+
 ## 先固定线序与失败条件
 
 - [CRC-16/MODBUS 参数与参考值](https://reveng.sourceforge.io/crc-catalogue/16.htm#crc.cat.crc-16-modbus)：初值 `ffff`，每字节低位先入，右移多项式 `a001`，不取反，低字节先发。ASCII `123456789` 得 `4b37`，实发 `37 4b`。将校验字继续送入同一寄存器后余数为零。不得沿用 X25 的末尾取反或 UMTS 的初值与字节序。

@@ -41,6 +41,7 @@ fn unmodified_packets_still_propagate_crc_until_a_reset() {
     for (order, crc, expected) in [
         ("msb", "ccitt_false", [0x29, 0xb1]),
         ("lsb", "x25", [0x6e, 0x90]),
+        ("lsb", "modbus", [0x37, 0x4b]),
     ] {
         let recipe = serde_json::from_value(json!({
             "order":order, "crc":crc, "frames":[

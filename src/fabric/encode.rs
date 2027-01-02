@@ -54,6 +54,7 @@ pub enum Crc {
     CcittFalse,
     X25,
     Umts,
+    Modbus,
 }
 
 #[derive(Debug, Clone, PartialEq, Eq, Default, Serialize, Deserialize)]
@@ -84,7 +85,7 @@ fn no_padding(bytes: &usize) -> bool {
     *bytes == 0
 }
 
-// Keep X25 reflected to avoid reversing each byte in the inner loop.
+// Generate reflected tables up front rather than reversing each input byte.
 const fn crc_table(polynomial: u16, reflected: bool) -> [u16; 256] {
     let mut table = [0; 256];
     let mut i = 0;
@@ -106,14 +107,15 @@ const fn crc_table(polynomial: u16, reflected: bool) -> [u16; 256] {
 }
 
 static NORMAL: [u16; 256] = crc_table(0x1021, false);
-static REFLECTED: [u16; 256] = crc_table(0x1021, true);
+static X25: [u16; 256] = crc_table(0x1021, true);
 static UMTS: [u16; 256] = crc_table(0x8005, false);
+static MODBUS: [u16; 256] = crc_table(0x8005, true);
 
 impl Crc {
     fn initial(self) -> u16 {
         match self {
             Crc::Umts => 0,
-            Crc::CcittFalse | Crc::X25 => u16::MAX,
+            Crc::CcittFalse | Crc::X25 | Crc::Modbus => u16::MAX,
         }
     }
 
@@ -126,14 +128,23 @@ impl Crc {
                     reg = (reg << 8) ^ table[index as usize];
                 }
             }
-            Crc::X25 => {
+            Crc::X25 | Crc::Modbus => {
+                let table = if self == Crc::X25 { &X25 } else { &MODBUS };
                 for &byte in bytes {
                     let index = reg as u8 ^ byte;
-                    reg = (reg >> 8) ^ REFLECTED[index as usize];
+                    reg = (reg >> 8) ^ table[index as usize];
                 }
             }
         }
         reg
+    }
+
+    fn check_bytes(self, reg: u16) -> [u8; 2] {
+        match self {
+            Crc::CcittFalse | Crc::Umts => reg.to_be_bytes(),
+            Crc::X25 => (!reg).to_le_bytes(),
+            Crc::Modbus => reg.to_le_bytes(),
+        }
     }
 }
 
@@ -162,10 +173,7 @@ impl Stream {
     }
 
     fn checksum(&mut self) {
-        self.write(&match self.crc {
-            Crc::CcittFalse | Crc::Umts => self.register.to_be_bytes(),
-            Crc::X25 => (!self.register).to_le_bytes(),
-        });
+        self.write(&self.crc.check_bytes(self.register));
     }
 
     fn packet(&mut self, frame: &Frame, payload: &[u8]) -> Result<(), String> {

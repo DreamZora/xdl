@@ -58,6 +58,61 @@ fn reflected_crc_chains_the_header_check_word_into_the_payload() {
 }
 
 #[test]
+fn modbus_commands_use_independent_checks_without_configuration_addresses() {
+    use xumi::fabric::{description::compile, encode::decode};
+
+    let text = include_str!("../experiments/stage184/description/device.toml")
+        .replace("ccitt_false", "modbus")
+        .replace(
+            "frames = [{source = [0, 1]}]",
+            r#"frames = [
+                {source=[0,1], checksum=true},
+                {reset=true, data=[0xec,0x64], zero_pad=188},
+                {checksum=true},
+                {reset=true, data=[0xae,0xfb,0,0,0,0,0,0,0,0], checksum=true},
+            ]"#,
+        );
+    let device = compile(&text).unwrap().device;
+    let input = bits(&[0x6e]);
+    let image = encode(&input, &device.recipe).unwrap();
+    let mut expected = vec![0x6eu8, 0x3e, 0xac, 0xec, 0x64];
+    expected.extend([0; 188]);
+    expected.extend([0x5d, 0x01, 0xae, 0xfb]);
+    expected.extend([0; 8]);
+    expected.extend([0x60, 0x44]);
+    assert_eq!(image, expected);
+
+    for (start, check) in [(0, 1), (3, 193), (195, 205)] {
+        let mut bad = image.clone();
+        bad[start] ^= 1;
+        assert!(decode(&device, &bad).is_err());
+        bad[start] ^= 1;
+        bad.swap(check, check + 1);
+        let error = decode(&device, &bad).unwrap_err();
+        assert!(error.ends_with(&format!("at byte {check}")), "{error}");
+    }
+    assert!(decode(&device, &image[..image.len() - 1]).is_err());
+    let restored = decode(&device, &image).unwrap();
+    for (i, &v) in input.iter().enumerate() {
+        assert!(restored.sent(i as u32));
+        assert_eq!(restored.bit(i as u32), Some(v != 0));
+    }
+}
+
+#[test]
+fn modbus_payload_inherits_the_zero_residue_after_a_header_check() {
+    let recipe = parse(json!({
+        "order":"msb", "crc":"modbus", "frames":[{
+            "prefix": b"123456789", "header_checksum":true, "source":[0,1], "checksum":true
+        }]
+    }));
+    assert_eq!(
+        encode(&bits(&[0x6e]), &recipe).unwrap(),
+        b"123456789\x37\x4b\x6e\x81\xec"
+    );
+}
+
+#[test]
 fn omit_unused_coordinates_and_trim_only_trailing_zeros() {
     let recipe = msb(json!([
         {"when":[0,24], "prefix":[1,2]},
