@@ -11,13 +11,8 @@ from ..tddata.sites import TRAIN
 from ..tdpins.compare import run
 
 
-def main():
-    args = ArgumentParser(description=__doc__)
-    for name in ("original", "stable", "hand", "fields", "out"):
-        args.add_argument("--"+name, type=Path, required=True)
-    opts = args.parse_args()
-    os.umask(0o077)
-    opts.out.mkdir()
+def calibration(opts):
+    """Mount training inputs only. Target design files belong to replay."""
     save_report(opts.out/"tables.json", json.dumps(LABELS)+"\n")
     command = inspector()
 
@@ -40,9 +35,20 @@ def main():
         for file in ("sample.json", "td.log", "td/design.pnl", "td/design.bit", "td/gate.area",
                      "td/route.area", "td/gate.v", "td/route.v", "td/route.sdf"):
             mount(source/file, f"/{folder}/{file}")
-    for name, root, plan in (("hand", opts.hand, "design.pnl"), ("target", opts.stable, "check.pnl")):
-        mount(root/plan, f"/{name}.pnl")
-        mount(root/"design.bit", f"/{name}.bit")
+    mount(opts.hand/"design.pnl", "/hand.pnl")
+    mount(opts.hand/"design.bit", "/hand.bit")
+    return command
+
+
+def main():
+    args = ArgumentParser(description=__doc__)
+    for name in ("original", "stable", "hand", "fields", "out"):
+        args.add_argument("--"+name, type=Path, required=True)
+    opts = args.parse_args()
+    os.umask(0o077)
+    opts.out.mkdir()
+    command = [*calibration(opts), "--ro-bind", (opts.stable/"check.pnl").resolve(), "/target.pnl",
+               "--ro-bind", (opts.stable/"design.bit").resolve(), "/target.bit"]
 
     proc = run([*command, "/usr/bin/python3", "-SB", "/feedback.py"], opts.out/"diagnostics.log")
     save_report(opts.out/"report.json", proc.stdout)

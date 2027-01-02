@@ -1,0 +1,27 @@
+// Reveal the counter as an internal observation boundary, not 23 package pins.
+module divider[INIT: nat = 0](
+    in clk: clock, in key_n: reset, out q: uint[23] @sys, out led: bit @sys
+) {
+    domain sys = rising(clk) reset async_sync low(key_n)
+    sync sys {
+        reg count: uint[23] = INIT
+        reg lit: bit = 0
+        reg pad: bit = 0
+
+        // Factor the terminal comparison along the measured five-input cones.
+        let increment = count +% 1
+        let nibble = slice(count, 5, 2) == 15
+        let middle = (slice(count, 9, 6) == 5) & (slice(count, 13, 10) == 3)
+        let bottom = bit_at(count, 0) & bit_at(count, 1) & bit_at(count, 22) & nibble & middle
+        let upper = (slice(count, 17, 14) == 14) & (slice(count, 21, 18) == 6)
+        let tick = bottom & upper
+
+        // At the terminal count only the ten set bits in 6,000,000 need clearing.
+        let keep: uint[23] = tick ? 2_388_607 : 8_388_607
+        next count = increment & keep
+        next lit = tick ^ lit
+        next pad = tick ? !lit : pad
+        drive q = count
+        drive led = pad
+    }
+}

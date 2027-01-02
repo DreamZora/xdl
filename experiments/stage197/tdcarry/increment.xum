@@ -1,0 +1,3 @@
+module increment(in count: uint[23], out result: uint[23]) {
+    drive result = count +% 1
+}
