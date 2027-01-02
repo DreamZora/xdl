@@ -2,7 +2,7 @@
 
 ## 当前复验：原包 B 与表内寄存包 P2
 
-在 GitHub Actions 手动选择 CI 的 `validation=targets`、`target_scope=load`。默认比较 [`5a77f2900`](https://github.com/DreamZora/xumi/tree/5a77f29007d5d8c472da13b7dacfd0e20d14c4101a17b7fd9ac5caad5b3f0b6e) 与当次提交。两者分别用同一份原包 B 和修正 RAM 签名后的 P2，按[本轮判据](reuse.md)检验缩小输入块能否减少 P2 交付等待并保住峰值收益。两窗各九组、每组两包三臂，共 108 次检查和 108 次计数器交付。每份交付均从镜像独立回放 24 拍。
+在 GitHub Actions 手动选择 CI 的 `validation=targets`、`target_scope=load`。默认比较 [`1174888b`](https://github.com/DreamZora/xumi/tree/1174888b41472acfd27d274a590cb341ec9f2d2e413d65a69aaf3c0739890657) 与当次提交。两者分别用同一份原包 B 和修正 RAM 签名后的 P2，按[判据](stream.md)考察 4 MiB 分块读取对交付峰值和检查等待的影响。两窗各九组、每组两包三臂，共 108 次检查和 108 次计数器交付。每份交付均从镜像独立回放 24 拍。
 
 下载 `boardless-gatemate-<运行次数>`，先看 `load/environment.json`。**包名和程序名分开读**：
 
@@ -37,7 +37,13 @@
 - `summary.json` 中 `P.windows[0].check_wall_ns` 是表内寄存包第一窗的装载命令，`P.windows[0].wall_ns` 是完整交付。时间单位 ns，峰值 KiB。`arms.baseline` 是 A/R 逐对几何均值；`change` 为负表示候选降低。
 - `checks/{B,P}.json` 是实际装载回执；`products/<包>/<种子>/design` 保存每组首次交付，其余按四文件逐字节比对；`decoded` 为独立解码，`faults.json` 为两类故障及恢复。原始反例和验证入口见[首批开关与站点检查](../../../tests/fabric_configuration.rs)。
 
+## 单独复测 64 KiB 候选的读包和建图
 
-## 在同一台机器观察读包和建图
+[未采用的 64 KiB 候选](reuse.md)取 `91dd893bc` 的完整入口复跑，基线为 `5a77f2900`。原轮次在 CLI 汇总后编译探针失败，见[结论](../../../docs/stage-197-load.md#64-kib-交付更快但超过峰值上限)。修复后的[独立探针](reuse.rs)分别用上述两份存档构建，另开新运行记录。需要完整 Git 历史、Linux /proc、两个可用 CPU、Rust 1.99.0 和 Python；`DATA_ROOT` 下已有 `ccgm1a1-fbga324` 与 `ccgm1a1-fbga324-tree-sampled`。在新的 `RUNNER_TEMP` 中执行：
 
-默认入口完成独立 CLI 交付后，才在两份源码存档中分别编译[同一探针](reuse.rs)。`load/reuse.jsonl` 两窗各六轮，每轮每包轮换基线和候选次序，共 48 条。按 `window,trial,package` 匹配两臂，比较各段 `ns` 和 `minor`（进程轻微缺页增量），`rss` 和 `peak` 为采样时的驻留和进程高水位，单位 KiB。`read` 只读元数据，`materialize` 包含元数据解析、身份与站点校验、开关读取和完整建图；`incoming` 建立入边索引，`release` 释放索引、图与器件。未包括求解、编码、独立回放。探针仅用于解释实际交付差异。
+```sh
+mkdir "$RUNNER_TEMP/evidence"
+bash experiments/stage197/load/run.sh reuse
+```
+
+该入口不制包、不运行 CLI。输出 `$RUNNER_TEMP/evidence/reuse.jsonl`， 两窗各六轮，每轮每包轮换基线和候选次序，共 48 条。按 `window,trial,package` 匹配两臂，比较各段 `ns` 和 `minor`（进程轻微缺页增量），`rss` 和 `peak` 为采样时的驻留和进程高水位，单位 KiB。`read` 只读元数据，`materialize` 包含元数据解析、身份与站点校验、开关读取和完整建图；`incoming` 建立入边索引，`release` 释放索引、图与器件。未包括求解、编码、独立回放。探针仅用于解释实际交付差异。

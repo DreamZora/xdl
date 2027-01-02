@@ -1,4 +1,4 @@
-//! Built only in the two archived source trees after CLI measurements.
+//! Built only in the two archived source trees for an independent replay.
 use serde_json::json;
 use std::{fs, path::PathBuf, time::Instant};
 use xumi::fabric::{pnr::Incoming, Device};
@@ -20,6 +20,11 @@ fn measure<T>(name: &str, run: impl FnOnce() -> T) -> T {
     let before = faults();
     let start = Instant::now();
     let value = run();
+    report(name, before, start);
+    value
+}
+
+fn report(name: &str, before: u64, start: Instant) {
     let ns = start.elapsed().as_nanos();
     let minor = faults() - before;
     let status = fs::read_to_string("/proc/self/status").unwrap();
@@ -38,7 +43,6 @@ fn measure<T>(name: &str, run: impl FnOnce() -> T) -> T {
         "{}",
         json!({"name":name,"ns":ns,"minor":minor,"rss":kib("VmRSS:"),"peak":kib("VmHWM:")})
     );
-    value
 }
 
 fn main() {
@@ -51,10 +55,12 @@ fn main() {
     println!(
         "{}",
         json!({"name":"inventory","wires":device.wires,"edges":index.len(),
-        "sites":device.sites.len(),"revision":device.revision})
+        "sites":device.sites.len(),"revision":device.revision,
+        "metadata":id,"switches":device.switches_sha256})
     );
-    measure("release", || {
-        drop(index);
-        drop((graph, device, id));
-    });
+    let before = faults();
+    let start = Instant::now();
+    drop(index);
+    drop((graph, device, id));
+    report("release", before, start);
 }

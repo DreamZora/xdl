@@ -11,6 +11,8 @@ from experiments.stage197.reference import require
 
 
 def main(program, data, report, candidate=None):
+    if candidate:
+        from experiments.stage197.load.__main__ import METADATA, SWITCHES
     cpus = sorted(os.sched_getaffinity(0))
     with new_report(report).open("x") as log:
         for window, core in enumerate((cpus[0], cpus[-1]), 1):
@@ -27,9 +29,12 @@ def main(program, data, report, candidate=None):
                     for arm, executable in programs:
                         observed = subprocess.check_output([executable, data / part], timeout=240, text=True)
                         rows = {v["name"]: v for v in map(json.loads, observed.splitlines())}
-                        require(rows.pop("inventory") == dict(
+                        inventory = dict(
                             name="inventory", revision=revision, wires=1825443,
-                            edges=7003384, sites=41320 if key == "B" else 82280), "wrong package")
+                            edges=7003384, sites=41320 if key == "B" else 82280)
+                        if candidate:
+                            inventory.update(metadata=METADATA[key], switches=SWITCHES)
+                        require(rows.pop("inventory") == inventory, "wrong package")
                         sample = dict(window=window, core=core, trial=trial, package=key,
                                       bytes=[f.stat().st_size for f in inputs], stages=rows)
                         if candidate:
