@@ -434,7 +434,7 @@ fn lower_plan<'d>(
                         };
                         let index = logic.cells.len() - 1;
                         if let Some(mapped) = request.direct(&logic.cells[index], &modes) {
-                            dedicated.push((index, mapped));
+                            dedicated.push((index, mapped, request));
                         }
                     }
                 }
@@ -458,38 +458,7 @@ fn lower_plan<'d>(
         }
     }
     let candidates = if device.schema == 2 {
-        let mut pins = Vec::new();
-        if !dedicated.is_empty() {
-            let mut variant = logic.fork_for_cover();
-            for (index, cell) in dedicated {
-                variant.cells[index] = cell;
-            }
-            if let Ok(direct) = memory::control_covers(variant, device, controls.clone()) {
-                for (name, circuit) in direct {
-                    if circuit
-                        .cells
-                        .iter()
-                        .all(|c| modes.contains_key(c.kind.as_str()))
-                    {
-                        pins.push((format!("{name}-control-pins"), circuit));
-                    }
-                }
-            }
-        }
-        let ordinary = memory::control_covers(logic, device, controls);
-        if pins.is_empty() {
-            ordinary?
-        } else {
-            if let Ok(others) = ordinary {
-                pins.extend(others.into_iter().filter(|(_, circuit)| {
-                    circuit
-                        .cells
-                        .iter()
-                        .all(|c| modes.contains_key(c.kind.as_str()))
-                }));
-            }
-            pins
-        }
+        controls::covers(logic, device, &modes, controls, dedicated)?
     } else {
         vec![("legacy".into(), logic.finish())]
     };

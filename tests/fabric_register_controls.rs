@@ -1,5 +1,6 @@
 //! Inspect actual control nets as well as normalized mode keys. No LUT is
 //! available in the fixture, so a false hold cannot survive as a logic cone.
+use std::collections::BTreeSet;
 use xumi::{
     fabric::{description::compile, synth::alternatives, Circuit, Device, Site},
     ir::Design,
@@ -163,5 +164,99 @@ fn declaration_errors_are_not_implicit_control_defaults() {
     assert_eq!(
         original.bindings["modes"]["negative"]["ports"]["ARST"],
         "force"
+    );
+}
+
+#[test]
+fn a_conditional_inversion_needs_only_one_fixed_xor_without_enable_sites() {
+    let text = "module flip(in clk: clock, in en: bit @p, out q: bit @p) {
+        domain p = rising(clk) reset none
+        sync p {
+            reg held: bit
+            next held = en ? !held : held
+            drive q = held
+        }
+    }";
+    let mut device = compile(PART).unwrap().device;
+    device.sites.retain(|s| !s.kind.contains("_ce_"));
+    for kind in ["dff", "truth:0110"] {
+        device.sites.push(Site {
+            kind: kind.into(),
+            ..Site::default()
+        });
+    }
+    for update in ["en ? !held : held", "!en ? held : !held", "en ^ held"] {
+        let source = text.replace("en ? !held : held", update);
+        let choices = alternatives(&design(&source), &device).unwrap();
+        let cells = &choices[0].1.cells;
+        assert_eq!(cells.len(), 5);
+        let reg = cells.iter().find(|c| c.name == "held").unwrap();
+        let en = cells.iter().find(|c| c.name == "en").unwrap();
+        let gate = cells.iter().find(|c| c.kind == "truth:0110").unwrap();
+        assert_eq!(reg.kind, "dff");
+        assert_eq!(reg.inputs["D"], gate.outputs["O"]);
+        assert_eq!(
+            [gate.inputs["I0"], gate.inputs["I1"]],
+            [en.outputs["O"], reg.outputs["Q"]]
+        );
+    }
+}
+
+#[test]
+fn only_live_requests_consume_matching_enables_and_original_choices_stay_first() {
+    let text = "module compete(in clk: clock, in en: bit @p, in d: uint[4] @p, out q: uint[4] @p) {
+        domain p = rising(clk) reset none
+        sync p {
+            reg unused: bit
+            reg bank: uint[4]
+            next unused = en ? bit_at(d, 0) : unused
+            next bank = en ? d : bank
+            drive q = bank
+        }
+    }";
+    let mut device = compile(PART).unwrap().device;
+    let enable = Site {
+        kind: "dff_ce_high".into(),
+        ..Site::default()
+    };
+    for _ in 0..4 {
+        device.sites.push(enable.clone());
+        device.sites.push(Site {
+            kind: "dff".into(),
+            ..Site::default()
+        });
+        device.sites.push(Site {
+            kind: "lut".into(),
+            params: vec![vec![1]; 8],
+            ..Site::default()
+        });
+    }
+    let source = design(text);
+    let complete = alternatives(&source, &device).unwrap();
+    assert!(complete.first().unwrap().0.ends_with("-control-pins"));
+    assert!(complete
+        .iter()
+        .any(|(label, _)| !label.ends_with("-control-pins")));
+    assert!(complete.iter().all(|(label, _)| !label.contains("-mixed-")));
+    device.sites.retain(|s| s.kind != enable.kind);
+    device.sites.extend([enable.clone(), enable]);
+    let scarce = alternatives(&source, &device).unwrap();
+    assert!(scarce.starts_with(&complete));
+    let mut seen = BTreeSet::new();
+    for (label, circuit) in &scarce[complete.len()..] {
+        assert!(label.contains("-mixed-"));
+        let mut bits: Vec<_> = circuit
+            .cells
+            .iter()
+            .filter(|c| c.inputs.contains_key("EN"))
+            .map(|c| c.name.as_str())
+            .collect();
+        bits.sort_unstable();
+        seen.insert(bits);
+        assert!(circuit.cells.iter().all(|c| c.name != "unused"));
+    }
+    assert_eq!(
+        seen,
+        BTreeSet::from([vec!["bank[0]", "bank[1]"], vec!["bank[2]", "bank[3]"]])
     );
 }
