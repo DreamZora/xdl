@@ -89,11 +89,10 @@ def generate(train, fabric, root):
     return targets
 
 
-def calibrate(train, pads, fabric, logic):
+def derive(train, pads, fabric, logic):
     from dataclasses import replace
     from audit import fit
     from frames import Difference
-    import native
     import transfer
 
     cases = dict(groups(train, fabric[1]))
@@ -137,10 +136,22 @@ def calibrate(train, pads, fabric, logic):
                   original_masks=dict(Counter(len(inferred[k]) for k in previous)),
                   extra_masks=dict(Counter(len(inferred[k]) for k in changed-previous)))
     if not all(inferred.values()):
-        return dict(report, blocked="unexplained bits")
+        report["blocked"] = "unexplained bits"
+        return report, cases, expanded, inferred
     if Path("/turns").exists():
         import turn
         report["turn"] = turn.discriminate(train,pads,fabric,inferred,verify)
+    return report, cases, expanded, inferred
+
+
+def calibrate(train, pads, fabric, logic):
+    import native
+
+    report, cases, expanded, inferred = derive(train, pads, fabric, logic)
+    if "blocked" in report:
+        return report
+    base = train[BASE]
+    changed = inferred.keys()
     wires, hops = native.names(expanded)
     check(len(hops) == 44, "hop inventory")
     prepare = Path("/model").exists()

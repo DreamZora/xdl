@@ -19,6 +19,8 @@ def main():
     cli.add_argument("--results", nargs=2, type=Path, metavar=("NATIVE", "VENDOR"))
     cli.add_argument("--locations", nargs=4, type=Path)
     cli.add_argument("--turns", type=Path)
+    cli.add_argument("--choice", type=Path, metavar="EDIT", help="route freely; supply original TD edits")
+    cli.add_argument("--reference", type=Path, help="prior specified-route 2345 native delivery")
     args = cli.parse_args()
     os.umask(0o077)
     out = args.out.resolve()
@@ -38,6 +40,12 @@ def main():
             reader.extend(["--ro-bind", args.turns.resolve(), "/turns"])
     if bool(args.turns) != bool(args.calibration and args.locations):
         cli.error("turns must accompany calibration and locations")
+    if args.choice:
+        if not args.turns or not args.reference:
+            cli.error("choice requires turns and the original specified route")
+        reader.extend(["--ro-bind", src/"tdroutes/choice.py", "/choice.py"])
+    elif args.reference:
+        cli.error("reference requires choice")
     if args.calibration:
         if not args.samples or not args.relocate or bool(args.kit) == bool(args.results):
             cli.error("need samples, relocate and either a kit or prior results")
@@ -54,12 +62,13 @@ def main():
         native, vendor = args.results
         reader.extend(["--ro-bind", native.resolve()/"runs", "/native",
                        "--ro-bind", vendor.resolve(), "/vendor"])
-    else:
+    elif not args.choice:
         area = out / ("model" if args.calibration else "inputs")
         area.mkdir()
         reader.extend(["--bind", area, "/model" if args.calibration else "/out"])
-    action = run([*reader, "/usr/bin/python3", "-SB", "/selection.py"],
-                 out/"audit.log")
+    if args.choice:
+        return choices(args, reader, src, out)
+    action = run([*reader, "/usr/bin/python3", "-SB", "/selection.py"], out/"audit.log")
     if action.returncode:
         raise ValueError("private selector check failed")
     save_report(out/"report.json", action.stdout)
@@ -68,6 +77,31 @@ def main():
         native.mkdir()
         jobs = [(name, value["pads"], "2402") for name,value in json.loads(action.stdout)["trials"].items()]
         produce(args.kit, src, native, jobs, lambda name: area/name)
+
+
+def choices(args, reader, src, out):
+    def audit(mounts, log):
+        result = run([*mounts, "/usr/bin/python3", "-SB", "/choice.py"], out/log)
+        if result.returncode:
+            raise ValueError("free routing audit failed; inspect " + log)
+        return result.stdout
+
+    if args.kit:
+        model = out/"model"
+        model.mkdir()
+        plan = audit([*reader, "--bind", model, "/model"], "prepare.log")
+        save_report(out/"plan.json", plan)
+        native = out/"runs"
+        native.mkdir()
+        rows = json.loads(plan)["trials"]
+        jobs = [(name, row["pads"], str(row["table"])) for name, row in rows.items()]
+        produce(args.kit, src, native, jobs, lambda name: model/rows[name]["graph"])
+        export = out/"sources"
+        export.mkdir()
+        reader.extend(["--bind", export, "/export", "--ro-bind", native, "/native"])
+    reader.extend(["--ro-bind", args.choice.resolve(), "/edit",
+                   "--ro-bind", args.reference.resolve(), "/reference"])
+    save_report(out/"report.json", audit(reader, "audit.log"))
 
 
 if __name__ == "__main__":
