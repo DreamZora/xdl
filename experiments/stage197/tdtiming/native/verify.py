@@ -58,7 +58,8 @@ def data_replay(case, name, placed, rows, cells):
 
 
 def verify(case, measurements, physical_cells):
-    data_paths = case in ("complete_paths", "no_inverter", "no_early", "no_carry")
+    board = case == "board"
+    data_paths = board or case in ("complete_paths", "no_inverter", "no_early", "no_carry")
     full = case in ("divider", "gap") or data_paths
     folder = Path("/native", case, "delivery")
     report = json.loads((folder/"report.json").read_text())
@@ -70,6 +71,11 @@ def verify(case, measurements, physical_cells):
     layout = json.loads((folder/"layout.json").read_text())
     sites = report["device_bindings"]["sites"]
     placed = {sites[s]["name"]: cell for s, cell in zip(layout["sites"], cells, strict=True)}
+    if board:
+        check(len(placed) == len(sites) == len(cells) == 56, "unexpected three-port size")
+        check({s["name"]:s["pad"] for s in sites if s["pad"]} ==
+              {"clk":"34","key_n":"50","led":"23"}, "package pins")
+        check(all(placed[pin]["name"] == pin for pin in ("clk","key_n","led")), "pad identity")
     front, back = (FRONT, BACK) if full else ("front", "back")
     check(placed["stage" if full else "a"]["name"] == front and
           placed["release" if full else "b"]["name"] == back, "flop assignment")
@@ -95,7 +101,8 @@ def verify(case, measurements, physical_cells):
             else:
                 check(key not in rows, "unexpected duplicate")
                 rows[key] = r
-        check(table["missing"] > 0 and len(rows) == (210 if full else 12), "timing rows")
+        total = 164 if board else 210 if full else 12
+        check(table["missing"] > 0 and len(rows) == total, "timing rows")
         if carry_gap:
             check({k[2] for k in extra} == {"setup","hold"}, "omitted carry witness")
         checks = {}
@@ -156,6 +163,16 @@ def verify(case, measurements, physical_cells):
         if data_paths:
             checks["data"] = data_replay(case, name, physical_cells, rows, cells)
             target += checks["data"]["known"]-2  # stage-to-stage is already counted above.
+        if board:
+            for signal in registers:
+                for kind in ("pulse_high", "pulse_low"):
+                    check("missing pulse requirement" in rows[signal, "CLK", kind]["missing"], "pulse width")
+            for kind, index in (("setup",2), ("hold",0)):
+                led = rows["led", "I", kind]
+                check("unconstrained output led" in led["missing"] and "missing comb" in led["missing"],
+                      "LED boundary")
+                check([a["delay_ps"] for a in led["path"]["arcs"]] == [registers["pad"]["tcq"][index], None]
+                      and led["path"]["launch_ps"] == insertion("pad", index), "clock to external LED")
         check(len(known) == target, "known path coverage")
         check(table["negative_slack"] == sum(int(r["slack_ps"]) < 0 for r in known), "negative count")
         check(table["missing"] == len(rows)+len(extra)-len(known), "missing check count")
@@ -165,15 +182,37 @@ def verify(case, measurements, physical_cells):
     return result
 
 
+def connections(case):
+    folder = Path("/native", case, "delivery")
+    cells = json.loads((folder/"circuit.json").read_text())["cells"]
+    sites = json.loads((folder/"report.json").read_text())["device_bindings"]["sites"]
+    indices = json.loads((folder/"layout.json").read_text())["sites"]
+    placed = {sites[s]["name"]: c for s,c in zip(indices, cells, strict=True)}
+    drivers = {wire:(site, pin) for site,c in placed.items() for pin,wire in c["outputs"].items()}
+    return {site:(c["kind"], c["params"], {pin:drivers[wire] for pin,wire in c["inputs"].items()})
+            for site,c in placed.items()}
+
+
 def main():
     placed, measurements = samples()
     summary = dict(measured_clocks=len({v[0] for v in placed.values()}), registers=len(placed),
                    sdf_failures=["wrong SDF driver", "IOPATH missing or wrong edge"])
     for case in ("original", "late", "hold", "divider", "gap", "complete_paths", "no_inverter",
-                 "no_early", "no_carry"):
+                 "no_early", "no_carry", "board"):
         summary[case] = verify(case, measurements, placed)
+    probe = connections("complete_paths")
+    for i in range(23):
+        check(probe.pop(f"q{i}") == ("output", [], {"I":(f"reg{i}","Q")}), "probe source")
+    actual = connections("board")
+    check(probe == actual, "logic or wiring changed")
+    changed = connections("changed-board")
+    check(actual.keys() == changed.keys() and [s for s in actual if actual[s] != changed[s]] == ["ten"],
+          "changed terminal")
+    check(Path("/native/changed-board/delivery/image.bit").read_bytes() == b"\x04\x00", "KEY=2")
+    summary["three_ports"] = dict(sites=len(actual), removed_probes=23, changed_row=[3,2],
+                                  measurements=summary.pop("board"))
     for case, repeated in (("original","restored"), ("divider","restored-divider"),
-                           ("complete_paths","restored-complete_paths")):
+                           ("complete_paths","restored-complete_paths"), ("board","restored-board")):
         for file in ("circuit.json", "layout.json", "image.bit", "report.json"):
             check(Path("/native", case, "delivery", file).read_bytes() ==
                   Path("/native", repeated, "delivery", file).read_bytes(), "not restored")

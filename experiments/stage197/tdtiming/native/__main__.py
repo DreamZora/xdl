@@ -14,6 +14,7 @@ REVISION = "d1bfd340b15ad125eb5839a5dc7c19a94eb9c9af30af8b0e79e520d569beb5aa"
 HERE = Path(__file__).resolve().parent
 FEEDBACK = HERE.parents[2]/"stage187/logic/scarce/feedback"
 DIVIDER = HERE.parents[1]/"tdcarry/divider.xum"
+PROFILES = [f"{name}-{level}" for name in ("area", "balanced", "timing") for level in range(1, 4)]
 
 
 def events():
@@ -38,18 +39,32 @@ def exercise(args, model):
     require(sim.returncode == 0, "event replay")
     record = json.loads(sim.stdout.splitlines()[-1])
     require(record == dict(engine="interpreter", status="ok", events=13, checked=12), "event count")
+    probe = DIVIDER.read_text()
+    for token in ("out q: uint[23] @sys, ", "        drive q = count\n"):
+        require(probe.count(token) == 1, "counter probe interface")
+        probe = probe.replace(token, "")
+    save_report(args.out/"board.xum", probe)
+    save_report(args.out/"pins.json", json.dumps(dict(part="feedback", package="p3",
+                                                     pins={"clk":"34","key_n":"50","led":"23"})))
     rejected = []
     for case in ("original", "late", "hold", "edge", "ranked", "restored",
                  "divider", "gap", "ranked-divider", "restored-divider",
                  "complete_paths", "no_inverter", "no_early", "no_carry", "ranked-complete_paths",
-                 "restored-complete_paths"):
+                 "restored-complete_paths", "board", "disconnected", "changed-board",
+                 *PROFILES, "restored-board"):
         src = case.partition("-")[2] or case
+        if case in PROFILES:
+            src = "board"
         if src in ("ranked", "restored"):
             src = "original"
         full = src not in ("original", "late", "hold", "edge")
-        ranked = case.startswith("ranked")
-        task = ["--opt", "timing-2"] if ranked else []
+        ranked = case.startswith("ranked") or case in PROFILES
+        task = ["--opt", case if case in PROFILES else "timing-2"] if ranked else []
         source, pins = (DIVIDER, FEEDBACK) if full else (HERE/"release_chain.xum", HERE)
+        if src in ("board", "disconnected"):
+            source, pins = args.out/"board.xum", args.out
+        if case == "changed-board":
+            task.extend(["-P", "KEY=2"])
         timing = ["--ro-bind", HERE/"divider.xumt", "/top.xumt"] if full else []
         if full:
             task.extend(["--timing", "/top.xumt"])
@@ -60,9 +75,25 @@ def exercise(args, model):
                       "--ro-bind", model/(src+".toml"), "/part/device.toml",
                       "/xumi", "implement", "/top.xum", "--device-data", "/part",
                       "--pins", "/pins.json", "--out", "delivery", *task], args.out/(case+".log"))
-        if case == "edge" or ranked:
+        if case in ("edge", "disconnected") or ranked:
             require(result.returncode == 1 and "E_IMPLEMENT" in result.stderr and not (work/"delivery").exists(),
                     "rejection: "+case)
+            if ranked:
+                require("no eligible candidate" in result.stderr and "missing pulse requirement" in result.stderr,
+                        "ranked rejection: "+case)
+            if case == "disconnected":
+                require(any("no path between" in line and "terminal.O" in line for line in result.stderr.split(";")),
+                        "disconnected pad enable")
+            if case in PROFILES:
+                decision = json.loads(result.stderr.partition("no eligible candidate: ")[2])
+                require(decision["winner"] is None and decision["candidates"], "ranked winners")
+                for candidate in decision["candidates"]:
+                    for name in ("slow", "fast"):
+                        reasons = [r for r in candidate["rejected"] if r.startswith(name+": ")]
+                        for message, count in (("missing pulse requirement", 54),
+                                               ("missing asynchronous release budget", 4),
+                                               ("unconstrained output led", 2)):
+                            require(sum(message in r for r in reasons) == count, "incomplete profile reasons")
             rejected.append(case)
         else:
             require(result.returncode == 0 and json.loads(result.stdout)["implementation"] == "native", case)
