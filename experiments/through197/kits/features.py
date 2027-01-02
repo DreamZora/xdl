@@ -602,6 +602,8 @@ def edits(exe):
 
 
 def inspect(exe):
+    from .models import PACK
+
     device = {DEVICE: (DEMO / "device.toml").read_bytes()}
     query = ("device", "inspect", "data")
     outside = invoke(exe, device, *query, "--bit", "8", error="bit 8 outside")
@@ -613,6 +615,66 @@ def inspect(exe):
             and owner["parameter"] == 1 and owner["value_if_one"]
             and (edge["from"], edge["to"], edge["delay_ps"]) == ("east", "south", 7),
             (site, bit, edge))
+
+    # Declare west before the second east edge. The incoming list is ordered
+    # by source wire and outgoing ordinal, not by file order or by name.
+    extra = b"""
+[[switches]]
+name="other"
+from="west"
+to="south"
+writes=[{bit=7,value=true}]
+
+[[switches]]
+name="parallel"
+from="east"
+to="south"
+invert=true
+writes=[{bit=4,value=true},{bit=7,value=false}]
+
+[[switches]]
+name="back"
+from="south"
+to="east"
+writes=[]
+"""
+    source = {DEVICE: device[DEVICE] + extra}
+    selectors = ("--wire", "south", "--wire-id", "0", "--wire-id", "2", "--wire", "west")
+    south, east, repeated, west = invoke(exe, source, *query, *selectors)["matches"]
+    require(south == repeated and (south["wire"], south["wire_id"]) == ("south", 2)
+            and east["wire"] == "east" and not west["incoming"], (south, east, west))
+    require("compatible_count" not in south and
+            all("compatible" not in e and "conflict" not in e for e in south["incoming"]), south)
+    require([(e["switch"], e["from"], e["from_id"], e["index"], e["invert"])
+             for e in south["incoming"]] == [("a", "east", 0, 0, False), ("parallel", "east", 0, 1, True),
+                                             ("other", "west", 1, 1, False)], south)
+    require(south["incoming"][0]["line"] == edge["line"] and
+            south["incoming"][1]["line"] > south["incoming"][2]["line"], south)
+    _, pack = invoke(exe, source, "device", "compile", "data", "--out", "out")
+    compiled = {f"data/{PACK}": pack[PACK]}
+    images = {}
+    read = (*query, "--image", "raw.bit", *selectors)
+    bit4 = dict(bit=4, expected=True, actual=False, sent=True)
+    bit7 = dict(bit=7, expected=True, actual=False, sent=True)
+    for raw, conflicts in (("6e", [None, None, bit7]), ("66", [bit4, bit4, bit7]),
+                           ("67", [bit4, bit4, None]),
+                           ("6f", [None, dict(bit=7, expected=False, actual=True, sent=True), None])):
+        rows = invoke(exe, {**source, "raw.bit": bytes.fromhex(raw)}, *read)["matches"]
+        dest, back, again, empty = rows
+        require(dest == again and dest["compatible_count"] == conflicts.count(None)
+                and empty["compatible_count"] == 0 and not empty["incoming"], rows)
+        for entry, base, conflict in zip(dest["incoming"], south["incoming"], conflicts, strict=True):
+            require(entry == dict(base, compatible=conflict is None, conflict=conflict), (raw, entry))
+        reverse, = back["incoming"]
+        require(back["compatible_count"] == 1 and reverse["switch"] == "back"
+                and reverse["compatible"] and reverse["conflict"] is None, back)
+        images[raw] = rows
+    rejected_wire = invoke(exe, compiled, *query, *selectors, "--wire", "absent", error="absent")
+    rejected_id = invoke(exe, compiled, *query, *selectors, "--wire-id", "6", error="E_DEVICE_INSPECT")
+    rejected_image = invoke(exe, {**compiled, "raw.bit": b""}, *read, error="E_DEVICE_INSPECT")
+    restored = invoke(exe, {**compiled, "raw.bit": b"\x6e"}, *read)["matches"]
+    require(restored == images["6e"], "wire recovery from compiled package")
+
     files = inputs(EXPERIMENTS / "stage185/hardware/lanes", "lanes.xum")
     args = ("--opt", "area-3")
     regular, products = build(exe, files, *args)
@@ -632,7 +694,9 @@ def inspect(exe):
             and selected["winner"]["occupied"]["tracks"] == 15
             and selected["runner_up"]["occupied"]["tracks"] == 17
             and selected["winner_minus_runner_up"]["occupied"]["tracks"] == -2, selected)
-    return dict(bit=owner, invalid_bit=outside, invalid_winner=rejected, winner=selected["winner"],
+    return dict(bit=owner, invalid_bit=outside, wires={k: v[0] for k, v in images.items()},
+                invalid_wire=rejected_wire, invalid_wire_id=rejected_id, truncated=rejected_image,
+                invalid_winner=rejected, winner=selected["winner"],
                 runner_up=selected["runner_up"], witness=witness["witness"])
 
 
