@@ -47,6 +47,9 @@ def main():
         mount(cmd,args.observed,"observed")
         mount(cmd,args.prepared/"private","requested")
     if stage in ("upgrade","read"):
+        for file,source in (("ordinary","serial-source-finish-1"),("control","serial-control-model-2")):
+            mount(cmd,carry/source/"data/links.json",file+".json")
+        mount(cmd,archive/"tdgraph/b919edc3/td/x0y0_x40y71_dr_object.dmp", "full.dmp")
         old = carry/"serial-integrate-7/data"
         mount(cmd,old/"device.toml","model.toml")
         mount(cmd,old/"ledger.json","ledger.json")
