@@ -35,7 +35,7 @@
 schema = 2
 part = "5CSEBA6U23I7-observation"
 package = "internal-no-pads"
-revision = "mistral-665cb3c2-columns-1"
+revision = "mistral-665cb3c2-columns-2"
 requires = ["logic", "routing", "pools", "fixed", "frames"]
 pools = { h3=2 }
 bits = 53539200
@@ -466,14 +466,15 @@ writes = [
     {bit=10964664,value=false},
 ]
 
+# Pattern 52: the first 12 positions occupy columns 1048..1050 and 1053..1055.
 [[switches]]
 name = "TD.013.018.0007->GOUT.013.018.0002"
 from = "TD.013.018.0007"
 to = "GOUT.013.018.0002"
 writes = [
     {bit=7381400,value=false}, {bit=7381432,value=false}, {bit=7388440,value=false}, {bit=7388472,value=true},
-    {bit=7395480,value=false}, {bit=7395512,value=false}, {bit=7402520,value=false}, {bit=7402552,value=false},
-    {bit=7416600,value=false}, {bit=7416632,value=false}, {bit=7423640,value=false}, {bit=7423672,value=false},
+    {bit=7395480,value=false}, {bit=7395512,value=false}, {bit=7416600,value=false}, {bit=7416632,value=false},
+    {bit=7423640,value=false}, {bit=7423672,value=false}, {bit=7430680,value=false}, {bit=7430712,value=false},
     {bit=7465944,value=false}, {bit=7472984,value=true}, {bit=7473016,value=false},
 ]
 
@@ -483,8 +484,8 @@ from = "TD.013.018.0007"
 to = "GOUT.013.018.0004"
 writes = [
     {bit=7381272,value=false}, {bit=7381304,value=false}, {bit=7388312,value=false}, {bit=7388344,value=true},
-    {bit=7395352,value=false}, {bit=7395384,value=false}, {bit=7402392,value=false}, {bit=7402424,value=false},
-    {bit=7416472,value=false}, {bit=7416504,value=false}, {bit=7423512,value=false}, {bit=7423544,value=false},
+    {bit=7395352,value=false}, {bit=7395384,value=false}, {bit=7416472,value=false}, {bit=7416504,value=false},
+    {bit=7423512,value=false}, {bit=7423544,value=false}, {bit=7430552,value=false}, {bit=7430584,value=false},
     {bit=7465816,value=false}, {bit=7472856,value=true}, {bit=7472888,value=false},
 ]
 

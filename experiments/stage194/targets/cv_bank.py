@@ -80,7 +80,19 @@ class Columns:
         report["columns"] = dict(count=width, words=words, bytes=self.size, known=len(self.addresses),
                                  defaults=sorted(self.idle), selectors=self.selectors, tables=self.physical)
 
-    def verify(self, package):
+    def check_fields(self, graph, wires):
+        # Check by destination first. Translating an unknown address into
+        # a compact index would lose the failing node and code position.
+        for src, row in zip(wires, graph["edges"], strict=True):
+            for edge in row:
+                dst = wires[edge["to"]]
+                first = edge["start"]
+                writes = graph["writes"][first:first + edge["count"]]
+                expected = sorted(self.selectors.get(dst, ()))
+                actual = sorted(w >> 1 for w in writes)
+                check(f"{src} -> {dst} physical addresses", actual, expected)
+
+    def verify(self, package, audit):
         device = package["device"]
         check("defaults", sorted(device["ones"]), sorted(self.idle))
         frames = device["recipe"]["frames"]
@@ -106,6 +118,17 @@ class Columns:
         # expected by the original independent reader. Preserve source order,
         # write polarity and duplicate edges, so its checks still apply.
         graph = package["graph"]
+        self.check_fields(graph, wires)
+        # Corrupt just one programmed zero per destination, as in the first
+        # failed projection. A blank output column cannot detect this fault.
+        for dst, y in zip(link.RECV[1], (1632, 1628), strict=True):
+            correct = bit(1053, y)
+            wrong = bit(1051, y)
+            writes = graph["writes"].copy()
+            writes[writes.index(2 * correct)] = 2 * wrong
+            expected = sorted((set(self.selectors[dst]) - {correct}) | {wrong})
+            audit.reject(f"{link.TD[1]} -> {dst} physical addresses", expected, self.check_fields,
+                         dict(graph, writes=writes), wires)
         relative = [2 * self.routes[w >> 1] + (w & 1) for w in graph["writes"]]
         self.reader.verify_pack(dict(package, graph=dict(graph, writes=relative)))
 
@@ -205,7 +228,7 @@ def exercise(kit, audit, report):
           [PART, "internal-no-pads", 57, 47, 31, 53539200])
     packed = (kit.out / "pack/work/out/device.pir.json").read_bytes()
     data = {PACK: packed}
-    reader.verify(json.loads(packed))
+    reader.verify(json.loads(packed), audit)
     runs = report["deliveries"] = []
     original = {}
 
