@@ -6,7 +6,7 @@ import re
 from frames import check, parse
 from pins import at, changes
 from readback import payload
-from variants import ALT, BASIC, COMBINED, HAND, REMOTE, RIPPLE, SINGLES, body, changed, remove_links
+from variants import ALT, BASIC, COMBINED, HAND, INPUT, REMOTE, RIPPLE, SINGLES, body, changed, remove_links
 
 
 def sample(group, label, expected):
@@ -88,12 +88,30 @@ def train(summary, locate):
                 row["single"][tag] = len(changed_bits)
                 addresses.update(changed_bits)
                 distinct[value] = images[tag]
+            if key == "MODE":
+                # A RIPPLE-only edit also sets both D/E selectors to E.
+                # Assign each shared position only once, to its input mux.
+                for k, label in INPUT.items():
+                    mux = images[k+"_"+label]
+                    shared = changes(mux, base)
+                    check(len(shared) == 1 and shared < addresses and
+                          all(at(mux, p) == at(distinct["RIPPLE"], p) for p in shared),
+                          "unexpected MODE and DEMUX coupling")
+                    addresses -= shared
+                row["mode_input_overlap"] = len(INPUT)
             check(addresses.isdisjoint(tables), "selection changed a truth row")
             check(addresses.isdisjoint(occupied), "shared selector requires a joint model")
             occupied.update(addresses)
             row["widths"][key] = len(addresses)
             modes[key] = {v:[[p-origin, at(data, p)] for p in sorted(addresses)]
                           for v, data in distinct.items()}
+        row["aliases"] = {}
+        for key, options in modes.items():
+            aliases = [[a, b] for a in options for b in options if a < b and options[a] == options[b]]
+            if aliases:
+                row["aliases"][key] = aliases
+        check(row["aliases"] == {f"LSFMUX{i}":[["LUTF", "SUM"]] for i in range(2)},
+              "unexpected selector alias")
         before = values(modes, origin, BASIC)
         for label, edits in COMBINED.items():
             row["combinations"][label] = compare(base, images[label], before, values(modes, origin, BASIC | edits))
@@ -121,6 +139,7 @@ def verify(summary, locate, book):
     baseline = parse(Path("/old/chain.bit").read_bytes(), "hand_blink")
     origin = locate("x2y2z0")[0]
     chain = summary["chain"] = {}
+    is_forced = summary["ripple_forces_E"] = {}
     for name, edits in HAND.items():
         expected = source
         before = {}
@@ -131,6 +150,14 @@ def verify(summary, locate, book):
             before.update(values(book[str(z)], origin, RIPPLE))
             new.update(values(book[str(z)], origin, RIPPLE | patch))
         image = sample("chain", name, expected)
+        if "_DEMUX" in name:
+            # Test both hypotheses on the same real, routed pair. The other
+            # transitions cannot be fitted by this check.
+            forced = compare(baseline, image, before, before)
+            independent = compare(baseline, image, before, new)
+            is_forced[name] = dict(force=forced, independent=independent)
+            if correct(forced):
+                new = before
         chain[name] = compare(baseline, image, before, new)
         if name in ("base", "restore"):
             check(image == baseline, "chain restore")
@@ -140,5 +167,6 @@ def verify(summary, locate, book):
         test = sample("breaks", name, remove_links(source, positions))
         differences[name] = len(changes(test, baseline))
     summary["valid"] = (all(correct(s) for z in remote.values() for s in z.values()) and
-                        all(correct(s) for s in chain.values()))
+                        all(correct(s) for s in chain.values()) and len(is_forced) == 4 and
+                        sum(correct(pair["force"]) for pair in is_forced.values()) in (0, 4))
     check(summary["valid"], "unexplained selector changes")
