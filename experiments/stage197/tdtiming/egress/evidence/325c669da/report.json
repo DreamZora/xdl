@@ -1,0 +1,305 @@
+{
+  "invalid_packages": [
+    "zero",
+    "unknown",
+    "not_register"
+  ],
+  "rejected_profiles": [
+    "area-1",
+    "area-2",
+    "area-3",
+    "balanced-1",
+    "balanced-2",
+    "balanced-3",
+    "timing-1",
+    "timing-2",
+    "timing-3"
+  ],
+  "cases": {
+    "board": {
+      "fast": {
+        "setup": {
+          "owned": false,
+          "tcq_available": true,
+          "slack_ps": null
+        },
+        "hold": {
+          "owned": false,
+          "tcq_available": true,
+          "slack_ps": null
+        },
+        "missing": 60
+      },
+      "slow": {
+        "setup": {
+          "owned": false,
+          "tcq_available": true,
+          "slack_ps": null
+        },
+        "hold": {
+          "owned": false,
+          "tcq_available": true,
+          "slack_ps": null
+        },
+        "missing": 60
+      }
+    },
+    "actual": {
+      "fast": {
+        "setup": {
+          "owned": true,
+          "tcq_available": true,
+          "slack_ps": null
+        },
+        "hold": {
+          "owned": true,
+          "tcq_available": true,
+          "slack_ps": null
+        },
+        "missing": 60
+      },
+      "slow": {
+        "setup": {
+          "owned": true,
+          "tcq_available": true,
+          "slack_ps": null
+        },
+        "hold": {
+          "owned": true,
+          "tcq_available": true,
+          "slack_ps": null
+        },
+        "missing": 60
+      }
+    },
+    "window": {
+      "fast": {
+        "setup": {
+          "owned": true,
+          "tcq_available": true,
+          "slack_ps": 14020
+        },
+        "hold": {
+          "owned": true,
+          "tcq_available": true,
+          "slack_ps": 26684
+        },
+        "missing": 58
+      },
+      "slow": {
+        "setup": {
+          "owned": true,
+          "tcq_available": true,
+          "slack_ps": 12383
+        },
+        "hold": {
+          "owned": true,
+          "tcq_available": true,
+          "slack_ps": 28050
+        },
+        "missing": 58
+      }
+    },
+    "tight": {
+      "fast": {
+        "setup": {
+          "owned": true,
+          "tcq_available": true,
+          "slack_ps": 1636
+        },
+        "hold": {
+          "owned": true,
+          "tcq_available": true,
+          "slack_ps": 26684
+        },
+        "missing": 58
+      },
+      "slow": {
+        "setup": {
+          "owned": true,
+          "tcq_available": true,
+          "slack_ps": -1
+        },
+        "hold": {
+          "owned": true,
+          "tcq_available": true,
+          "slack_ps": 28050
+        },
+        "missing": 58
+      }
+    },
+    "withdrawn": {
+      "fast": {
+        "setup": {
+          "owned": false,
+          "tcq_available": true,
+          "slack_ps": null
+        },
+        "hold": {
+          "owned": false,
+          "tcq_available": true,
+          "slack_ps": null
+        },
+        "missing": 60
+      },
+      "slow": {
+        "setup": {
+          "owned": false,
+          "tcq_available": true,
+          "slack_ps": null
+        },
+        "hold": {
+          "owned": false,
+          "tcq_available": true,
+          "slack_ps": null
+        },
+        "missing": 60
+      }
+    },
+    "wrong": {
+      "fast": {
+        "setup": {
+          "owned": false,
+          "tcq_available": true,
+          "slack_ps": null
+        },
+        "hold": {
+          "owned": false,
+          "tcq_available": true,
+          "slack_ps": null
+        },
+        "missing": 60
+      },
+      "slow": {
+        "setup": {
+          "owned": false,
+          "tcq_available": true,
+          "slack_ps": null
+        },
+        "hold": {
+          "owned": false,
+          "tcq_available": true,
+          "slack_ps": null
+        },
+        "missing": 60
+      }
+    },
+    "absent": {
+      "fast": {
+        "setup": {
+          "owned": false,
+          "tcq_available": false,
+          "slack_ps": null
+        },
+        "hold": {
+          "owned": false,
+          "tcq_available": false,
+          "slack_ps": null
+        },
+        "missing": 60
+      },
+      "slow": {
+        "setup": {
+          "owned": false,
+          "tcq_available": false,
+          "slack_ps": null
+        },
+        "hold": {
+          "owned": false,
+          "tcq_available": false,
+          "slack_ps": null
+        },
+        "missing": 60
+      }
+    },
+    "slow_only_min": {
+      "fast": {
+        "setup": {
+          "owned": true,
+          "tcq_available": true,
+          "slack_ps": 14020
+        },
+        "hold": {
+          "owned": true,
+          "tcq_available": true,
+          "slack_ps": 26684
+        },
+        "missing": 58
+      },
+      "slow": {
+        "setup": {
+          "owned": false,
+          "tcq_available": false,
+          "slack_ps": null
+        },
+        "hold": {
+          "owned": true,
+          "tcq_available": true,
+          "slack_ps": 28050
+        },
+        "missing": 59
+      }
+    },
+    "fast_only_max": {
+      "fast": {
+        "setup": {
+          "owned": true,
+          "tcq_available": true,
+          "slack_ps": 14020
+        },
+        "hold": {
+          "owned": false,
+          "tcq_available": false,
+          "slack_ps": null
+        },
+        "missing": 59
+      },
+      "slow": {
+        "setup": {
+          "owned": true,
+          "tcq_available": true,
+          "slack_ps": 12383
+        },
+        "hold": {
+          "owned": true,
+          "tcq_available": true,
+          "slack_ps": 28050
+        },
+        "missing": 58
+      }
+    },
+    "detour": {
+      "fast": {
+        "setup": {
+          "owned": false,
+          "tcq_available": true,
+          "slack_ps": null
+        },
+        "hold": {
+          "owned": false,
+          "tcq_available": true,
+          "slack_ps": null
+        },
+        "missing": 60
+      },
+      "slow": {
+        "setup": {
+          "owned": false,
+          "tcq_available": true,
+          "slack_ps": null
+        },
+        "hold": {
+          "owned": false,
+          "tcq_available": true,
+          "slack_ps": null
+        },
+        "missing": 60
+      }
+    }
+  },
+  "restored": true,
+  "unchanged_per_corner": 162,
+  "revision": "e4243a6cad047836db5e8bb35f995a6b83ad393e6b5faebdf34be29eecceeac3",
+  "board": "not_run",
+  "signoff": "incomplete"
+}
