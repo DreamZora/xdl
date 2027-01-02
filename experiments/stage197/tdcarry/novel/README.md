@@ -32,4 +32,19 @@ SUBSETS="$A/tdcarry/novel-subsets"
 ) 9>>"$A/.td-session.lock"
 ```
 
-produce 先依次尝试四份原生交付，允许记录 inverse 的联合搜索耗尽以继续做独立对照。probe 固定 KEY=2、原钟，分别测试全零、inverse 各置位单独为 1 及原缩减序列。subsets 再查 29,184 的所有二位、三位和四位置位。audit 只在交付成功时按原生传输回放；未交付的稿单列 TD 回放，不能计作原生通过。原版 audit 保存 audit.json 后以非零状态报告 inverse 未交付。
+produce 先依次尝试四份原生交付，允许记录 inverse 的联合搜索耗尽以继续做独立对照。probe 固定 KEY=2、原钟，分别测试全零、inverse 各置位单独为 1 及原缩减序列。subsets 再查 29,184 的全部 16 种子集（含零和本身）。audit 只在交付成功时按原生传输回放；未交付的稿单列 TD 回放，不能计作原生通过。原版 audit 保存 audit.json 后以非零状态报告 inverse 未交付。
+
+## 已知两题换图复验（不计新盲题）
+
+5a452ad7 后预登记：保留原 connected-14 的全部判据与失败，再只把 pack、器件声明和同名约束换到 connected-16。其旧七稿已经补齐 1 个复位和 4 个使能位，预期本次 4,405 个绝对位置正确、所有主帧漏写和多写均为零，变位集合与上表相同。仍须四稿全部交付，极小反例和各真子集单列。原始 TD 重载沿用 novel-2，重新生成的用户计划必须逐字节一样。新程序先验 [e4243a6c](https://github.com/DreamZora/xumi/actions/runs/53318443495)，再按相同顺序复查定向可达性候选。
+
+同机重放已冻结的两题时仍在上述锁内，沿用 novel 命令数组。使用新的 NEW、SCAN、SUBSETS，REFERENCE 指向包含 inputs 和 loaded 的原 novel-2。重放不再运行 TD，原生交付不挂载 REFERENCE。旧图把 connected-16 换为 connected-14。
+
+```bash
+replay=("${novel[@]}" --build 53318443495 --graph connected-16)
+"${replay[@]}" --out "$NEW" produce
+"${replay[@]}" --out "$SUBSETS" subsets
+"${replay[@]}" --out "$NEW" --reference "$REFERENCE" audit
+```
+
+比较原缩减路径时另跑 `"${replay[@]}" --out "$SCAN" probe`。用冻结版 aa1da1ab3 的 `experiments.stage197.tdcarry.standalone` 盲读时，指定 `--device "$A/tdcarry/connected-16/data/device.toml" --image "$NEW/near/delivery/image.bit" --out "$FRESH"`，仍须同锁、同 CPU 和新私有目录。
