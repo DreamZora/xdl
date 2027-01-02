@@ -15,9 +15,6 @@ if __package__:
 else:
     from fixtures import PAIRS, FIVE
     from frames import check
-    import projection
-    from readback import payload, delta, reject
-    from reader import changed, recover
 
 
 def prepare():
@@ -56,6 +53,7 @@ def main():
     here = Path(__file__).resolve().parent
     reader = ["--ro-bind", "/usr", "/usr", "--symlink", "usr/bin", "/bin",
               "--symlink", "usr/lib", "/lib", "--symlink", "usr/lib64", "/lib64",
+              "--ro-bind", here/"func5_check.py", "/func5_check.py",
               "--ro-bind", here/"reader.py", "/reader.py", "--ro-bind", here/"fixtures.py", "/fixtures.py",
               "--ro-bind", here/"five.py", "/five.py", "--ro-bind", here.parent/"tddata/check.py", "/check.py",
               "--ro-bind", here.parent/"tddata/compare.py", "/projection.py",
@@ -100,3 +98,6 @@ if __name__ == "__main__":
         raise SystemExit(main())
     if sys.argv[1] == "project":
         prepare()
+    elif sys.argv[1] == "verify":
+        from func5_check import verify
+        print(json.dumps(verify(), indent=2))
