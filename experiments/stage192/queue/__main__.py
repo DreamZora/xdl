@@ -18,6 +18,7 @@ from experiments.stage192.placement.__main__ import DESIGNS
 
 BASE = "7719ed931b453e9d2beccb9a683c404fd8a7df31e9726f6f5baa3cd39e61e807"
 BUCKETED = "a11470cfad45f0865d86461130346f4b20b014429b4d3a60191d437d80aaae5e"
+COMPACT = "b7b966bcffbf00d312807939f002079ffbf3a8f4f9e88bece605287024b74e36"
 SOLVERS = ("negotiated", "branch")
 PHASES = ("indexed_route_ns", "pnr_ns")
 CLI = ("wall_ns", "cpu_ns", "peak_kib")
@@ -25,7 +26,7 @@ CLI = ("wall_ns", "cpu_ns", "peak_kib")
 
 def prepare(args, work, windows):
     revision = version("git", "rev-parse", "HEAD")
-    base = BUCKETED if args.workspace else BASE
+    base = args.baseline
     programs, versions = {}, {}
     for arm in "ARB":
         build = args.build / ("candidate" if arm == "B" else "baseline")
@@ -45,7 +46,7 @@ def prepare(args, work, windows):
               rustc=version("rustc", "-Vv"), cargo=version("cargo", "-V"), python=platform.python_version(),
               time=version("/usr/bin/time", "--version").splitlines()[0], bwrap=version("bwrap", "--version"),
               data_sources=(args.data_root / "SOURCES").read_text(), seeds=SEEDS, rounds=ROUNDS,
-              branch_cli_rounds=ROUNDS if args.workspace else len(SEEDS),
+              branch_cli_rounds=ROUNDS if base != BASE else len(SEEDS),
               board="not_run", resident="not_run"))
     return programs
 
@@ -106,16 +107,16 @@ def measure(program, data, out, row):
     row.update(phases)
 
 
-def summarize(solver, windows, workspace):
-    complete = solver == "negotiated" or workspace
+def summarize(solver, windows, all_modes):
+    complete = solver == "negotiated" or all_modes
     metrics = PHASES + CLI if complete else PHASES
     values = [{name: paired(trials, name) for name in metrics} for trials in windows]
     result = dict(windows=values, search_improved=all(w["indexed_route_ns"]["improved"] for w in values),
                   pnr_improved=all(w["pnr_ns"]["improved"] for w in values))
     if complete:
-        tracked = ("wall_ns", "peak_kib", *PHASES) if workspace else ("wall_ns", "peak_kib")
+        tracked = ("wall_ns", "peak_kib", *PHASES) if all_modes else ("wall_ns", "peak_kib")
         result["investigate"] = [k for k in tracked if all(w[k]["regression"] for w in values)]
-        if workspace:
+        if all_modes:
             result["peak_improved"] = all(w["peak_kib"]["improved"] for w in values)
     else:
         # Three CLI comparisons per window are checks, not a performance verdict.
@@ -145,7 +146,12 @@ def main():
     parser.add_argument("--family", choices=DESIGNS, required=True)
     parser.add_argument("--data-root", type=Path, required=True)
     parser.add_argument("--out", type=new_report, required=True)
-    parser.add_argument("--workspace", action="store_true", help="compare against bucketed search")
+    comparison = parser.add_mutually_exclusive_group()
+    comparison.add_argument("--workspace", action="store_const", dest="baseline", const=BUCKETED,
+                            help="compare against bucketed search")
+    comparison.add_argument("--locality", action="store_const", dest="baseline", const=COMPACT,
+                            help="compare against direction-separated compact search")
+    parser.set_defaults(baseline=BASE)
     args = parser.parse_args()
     args.out.mkdir()
     args.out = args.out.resolve()
@@ -158,10 +164,11 @@ def main():
     require(len(cpus) >= 2 and ROUNDS == 9 and SEEDS == (1, 7, 41), "need two CPUs and nine rounds")
     windows = [cpus[0], cpus[-1]]
     pairs = [cpus[:2], cpus[-2:]]
-    modes = (*SOLVERS, "parallel") if args.workspace else SOLVERS
+    all_modes = args.baseline != BASE
+    modes = (*SOLVERS, "parallel") if all_modes else SOLVERS
     samples = {s: [[], []] for s in modes}
     with TemporaryDirectory() as tmp, new_report(args.out / "rows.jsonl").open("x") as log:
-        programs = prepare(args, Path(tmp).resolve(), pairs if args.workspace else windows)
+        programs = prepare(args, Path(tmp).resolve(), pairs if all_modes else windows)
         for window, cpu in enumerate(windows):
             for i in range(ROUNDS):
                 seed = SEEDS[i % 3]
@@ -178,7 +185,7 @@ def main():
                     for position, arm in enumerate(order):
                         row = dict(part=part, package=package, workload=name, window=window, round=i + 1,
                                    seed=seed, position=position, arm=arm, solver=solver,
-                                   threads=threads, full_delivery=args.workspace or solver == "negotiated" or i < len(SEEDS))
+                                   threads=threads, full_delivery=all_modes or solver == "negotiated" or i < len(SEEDS))
                         if row["full_delivery"]:
                             row["design"] = design if solver == "negotiated" else [
                                 *design, "--solver", "branch", "--threads", str(threads)]
@@ -194,7 +201,7 @@ def main():
     os.sched_setaffinity(0, cpus)
     replay(args)
     save(args.out / "summary.json", dict(part=part, workload=name,
-                                         **{s: summarize(s, trials, args.workspace) for s, trials in samples.items()}))
+                                         **{s: summarize(s, trials, all_modes) for s, trials in samples.items()}))
 
 
 if __name__ == "__main__":

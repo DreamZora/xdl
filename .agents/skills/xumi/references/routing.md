@@ -17,3 +17,5 @@ done
 查看 `report.json` 的 `router`：`searched_sinks` 是实际发起的寻路次数，含初次和重试；`retained_edges` 是冲突修复中累计保留的边数，`whole_retries` 表示重开整网的次数。预算用尽表示本次搜索未找到合法解，不能据此判断器件无解。核对引脚、[共享资源](shared-routing.md)和远端开关的配置要求后重试；实际时序以 `timing_analysis` 为准。
 
 改脚或重布后，用 [`device diff`](device-inspect.md) 查真实开关和配置差，不能只对照起终点或总延时。[EG4 换脚](../../../../docs/stage-194-eg4-pins.md)只交换 a、b，未换脚的 c 也改道且延时不变。两条路线要求同一个配置位取同值时，撤掉一条不能取消另一条的要求；相反写入不能出现在最终交付。
+
+复核搜索优化时用相同算法、种子、接脚与约束对照布局和镜像。对支路还要核对 `queue_pops`、`visited_edges` 及重试次数。正反向必须在同一导线的同一极性相遇；两端用到的并行开关可能不同，查 [`device inspect --wire`](device-inspect.md) 的来源和序号，不要把同一对端点当成同一个开关。
