@@ -1,0 +1,456 @@
+{
+  "behavior": {
+    "0": {
+      "warnings": 0,
+      "slice_reg": 0,
+      "tcq": 2,
+      "pad_reg": 2
+    },
+    "1": {
+      "warnings": 0,
+      "slice_reg": 0,
+      "tcq": 2,
+      "pad_reg": 2
+    },
+    "2": {
+      "warnings": 0,
+      "slice_reg": 0,
+      "tcq": 2,
+      "pad_reg": 2
+    },
+    "3": {
+      "warnings": 0,
+      "slice_reg": 0,
+      "tcq": 2,
+      "pad_reg": 2
+    },
+    "28": {
+      "warnings": 0,
+      "slice_reg": 0,
+      "tcq": 2,
+      "pad_reg": 2
+    },
+    "29": {
+      "warnings": 0,
+      "slice_reg": 0,
+      "tcq": 2,
+      "pad_reg": 2
+    },
+    "30": {
+      "warnings": 1,
+      "slice_reg": 0,
+      "tcq": 2,
+      "pad_reg": 2
+    },
+    "31": {
+      "warnings": 1,
+      "slice_reg": 0,
+      "tcq": 2,
+      "pad_reg": 2
+    },
+    "63": {
+      "warnings": 2,
+      "slice_reg": 0,
+      "tcq": 2,
+      "pad_reg": 2
+    }
+  },
+  "unpacked": {
+    "0": {
+      "warnings": 0,
+      "slice_reg": 2,
+      "tcq": 2,
+      "verified_rows": 48,
+      "controls": {
+        "matched": {
+          "CLKMUX": 2,
+          "SRMODE": 2,
+          "REG0_REGSET": 2
+        },
+        "excluded": {
+          "SRMUX": 2,
+          "CEMUX": 2,
+          "REG1_REGSET": 2
+        },
+        "failed": {}
+      }
+    },
+    "1": {
+      "warnings": 0,
+      "slice_reg": 2,
+      "tcq": 2,
+      "verified_rows": 48,
+      "controls": {
+        "matched": {
+          "CLKMUX": 2,
+          "SRMODE": 2,
+          "REG0_REGSET": 2
+        },
+        "excluded": {
+          "SRMUX": 2,
+          "CEMUX": 2,
+          "REG1_REGSET": 2
+        },
+        "failed": {}
+      }
+    },
+    "2": {
+      "warnings": 0,
+      "slice_reg": 2,
+      "tcq": 2,
+      "verified_rows": 64,
+      "controls": {
+        "matched": {
+          "CLKMUX": 1,
+          "SRMODE": 1,
+          "SRMUX": 1,
+          "REG0_REGSET": 1,
+          "REG1_REGSET": 1
+        },
+        "excluded": {
+          "CEMUX": 1
+        },
+        "failed": {}
+      }
+    },
+    "3": {
+      "warnings": 0,
+      "slice_reg": 2,
+      "tcq": 2,
+      "verified_rows": 64,
+      "controls": {
+        "matched": {
+          "CLKMUX": 1,
+          "SRMODE": 1,
+          "SRMUX": 1,
+          "REG0_REGSET": 1,
+          "REG1_REGSET": 1
+        },
+        "excluded": {
+          "CEMUX": 1
+        },
+        "failed": {}
+      }
+    },
+    "28": {
+      "warnings": 0,
+      "slice_reg": 2,
+      "tcq": 2,
+      "verified_rows": 48,
+      "controls": {
+        "matched": {
+          "CLKMUX": 2,
+          "SRMODE": 2,
+          "REG0_REGSET": 2
+        },
+        "excluded": {
+          "SRMUX": 2,
+          "CEMUX": 2,
+          "REG1_REGSET": 2
+        },
+        "failed": {}
+      }
+    },
+    "29": {
+      "warnings": 0,
+      "slice_reg": 2,
+      "tcq": 2,
+      "verified_rows": 48,
+      "controls": {
+        "matched": {
+          "CLKMUX": 2,
+          "SRMODE": 2,
+          "REG0_REGSET": 2
+        },
+        "excluded": {
+          "SRMUX": 2,
+          "CEMUX": 2,
+          "REG1_REGSET": 2
+        },
+        "failed": {}
+      }
+    },
+    "30": {
+      "warnings": 1,
+      "slice_reg": 2,
+      "tcq": 2,
+      "verified_rows": 64,
+      "controls": {
+        "matched": {
+          "CLKMUX": 1,
+          "SRMODE": 1,
+          "SRMUX": 1,
+          "REG0_REGSET": 1,
+          "REG1_REGSET": 1
+        },
+        "excluded": {
+          "CEMUX": 1
+        },
+        "failed": {}
+      }
+    },
+    "31": {
+      "warnings": 1,
+      "slice_reg": 2,
+      "tcq": 2,
+      "verified_rows": 64,
+      "controls": {
+        "matched": {
+          "CLKMUX": 1,
+          "SRMODE": 1,
+          "SRMUX": 1,
+          "REG0_REGSET": 1,
+          "REG1_REGSET": 1
+        },
+        "excluded": {
+          "CEMUX": 1
+        },
+        "failed": {}
+      }
+    },
+    "63": {
+      "warnings": 2,
+      "slice_reg": 2,
+      "tcq": 2,
+      "verified_rows": 64,
+      "controls": {
+        "matched": {
+          "CLKMUX": 1,
+          "SRMODE": 1,
+          "SRMUX": 1,
+          "REG0_REGSET": 1,
+          "REG1_REGSET": 1
+        },
+        "excluded": {
+          "CEMUX": 1
+        },
+        "failed": {}
+      }
+    }
+  },
+  "yadan": {
+    "yadan_blink/default-1": {
+      "matched": {
+        "CLKMUX": 14,
+        "SRMODE": 14,
+        "SRMUX": 14,
+        "REG0_REGSET": 14,
+        "REG1_REGSET": 12
+      },
+      "excluded": {
+        "CEMUX": 20,
+        "CLKMUX": 6,
+        "SRMODE": 6,
+        "SRMUX": 6,
+        "REG0_REGSET": 6,
+        "REG1_REGSET": 8
+      },
+      "failed": {}
+    },
+    "yadan_monitor/default-1": {
+      "matched": {
+        "CLKMUX": 42,
+        "SRMODE": 42,
+        "SRMUX": 42,
+        "REG0_REGSET": 39,
+        "REG1_REGSET": 33,
+        "CEMUX": 18
+      },
+      "excluded": {
+        "CEMUX": 36,
+        "CLKMUX": 12,
+        "SRMODE": 12,
+        "SRMUX": 12,
+        "REG0_REGSET": 15,
+        "REG1_REGSET": 21
+      },
+      "failed": {}
+    },
+    "hand_blink/default-1": {
+      "matched": {
+        "CLKMUX": 15,
+        "SRMODE": 15,
+        "SRMUX": 15,
+        "REG0_REGSET": 15,
+        "REG1_REGSET": 11
+      },
+      "excluded": {
+        "CEMUX": 21,
+        "CLKMUX": 6,
+        "SRMODE": 6,
+        "SRMUX": 6,
+        "REG0_REGSET": 6,
+        "REG1_REGSET": 10
+      },
+      "failed": {}
+    },
+    "hand_blink/default-7": {
+      "matched": {
+        "CLKMUX": 15,
+        "SRMODE": 15,
+        "SRMUX": 15,
+        "REG0_REGSET": 15,
+        "REG1_REGSET": 11
+      },
+      "excluded": {
+        "CEMUX": 20,
+        "CLKMUX": 5,
+        "SRMODE": 5,
+        "SRMUX": 5,
+        "REG0_REGSET": 5,
+        "REG1_REGSET": 9
+      },
+      "failed": {}
+    },
+    "hand_blink/default-41": {
+      "matched": {
+        "CLKMUX": 15,
+        "SRMODE": 15,
+        "SRMUX": 15,
+        "REG0_REGSET": 15,
+        "REG1_REGSET": 11
+      },
+      "excluded": {
+        "CEMUX": 21,
+        "CLKMUX": 6,
+        "SRMODE": 6,
+        "SRMUX": 6,
+        "REG0_REGSET": 6,
+        "REG1_REGSET": 10
+      },
+      "failed": {}
+    },
+    "yadan_blink/default-7": {
+      "matched": {
+        "CLKMUX": 15,
+        "SRMODE": 15,
+        "SRMUX": 15,
+        "REG0_REGSET": 15,
+        "REG1_REGSET": 11
+      },
+      "excluded": {
+        "CEMUX": 21,
+        "CLKMUX": 6,
+        "SRMODE": 6,
+        "SRMUX": 6,
+        "REG0_REGSET": 6,
+        "REG1_REGSET": 10
+      },
+      "failed": {}
+    },
+    "yadan_blink/default-41": {
+      "matched": {
+        "CLKMUX": 15,
+        "SRMODE": 15,
+        "SRMUX": 15,
+        "REG0_REGSET": 15,
+        "REG1_REGSET": 11
+      },
+      "excluded": {
+        "CEMUX": 21,
+        "CLKMUX": 6,
+        "SRMODE": 6,
+        "SRMUX": 6,
+        "REG0_REGSET": 6,
+        "REG1_REGSET": 10
+      },
+      "failed": {}
+    },
+    "yadan_monitor/default-7": {
+      "matched": {
+        "CLKMUX": 42,
+        "SRMODE": 42,
+        "SRMUX": 42,
+        "REG0_REGSET": 41,
+        "REG1_REGSET": 31,
+        "CEMUX": 19
+      },
+      "excluded": {
+        "CEMUX": 35,
+        "CLKMUX": 12,
+        "SRMODE": 12,
+        "SRMUX": 12,
+        "REG0_REGSET": 13,
+        "REG1_REGSET": 23
+      },
+      "failed": {}
+    },
+    "yadan_monitor/default-41": {
+      "matched": {
+        "CLKMUX": 42,
+        "SRMODE": 42,
+        "SRMUX": 42,
+        "REG0_REGSET": 40,
+        "REG1_REGSET": 32,
+        "CEMUX": 18
+      },
+      "excluded": {
+        "CEMUX": 35,
+        "CLKMUX": 11,
+        "SRMODE": 11,
+        "SRMUX": 11,
+        "REG0_REGSET": 13,
+        "REG1_REGSET": 21
+      },
+      "failed": {}
+    },
+    "yadan_monitor/area-1": {
+      "matched": {
+        "CLKMUX": 43,
+        "SRMODE": 43,
+        "SRMUX": 43,
+        "REG0_REGSET": 42,
+        "REG1_REGSET": 30,
+        "CEMUX": 18
+      },
+      "excluded": {
+        "CEMUX": 36,
+        "CLKMUX": 11,
+        "SRMODE": 11,
+        "SRMUX": 11,
+        "REG0_REGSET": 12,
+        "REG1_REGSET": 24
+      },
+      "failed": {}
+    },
+    "yadan_monitor/runtime-1": {
+      "matched": {
+        "CLKMUX": 42,
+        "SRMODE": 42,
+        "SRMUX": 42,
+        "REG0_REGSET": 39,
+        "REG1_REGSET": 33,
+        "CEMUX": 19
+      },
+      "excluded": {
+        "CEMUX": 34,
+        "CLKMUX": 11,
+        "SRMODE": 11,
+        "SRMUX": 11,
+        "REG0_REGSET": 14,
+        "REG1_REGSET": 20
+      },
+      "failed": {}
+    },
+    "yadan_monitor/timing-1": {
+      "matched": {
+        "CLKMUX": 45,
+        "SRMODE": 45,
+        "SRMUX": 45,
+        "CEMUX": 19,
+        "REG0_REGSET": 41,
+        "REG1_REGSET": 31
+      },
+      "excluded": {
+        "REG1_REGSET": 24,
+        "CEMUX": 36,
+        "CLKMUX": 10,
+        "SRMODE": 10,
+        "SRMUX": 10,
+        "REG0_REGSET": 14
+      },
+      "failed": {}
+    }
+  },
+  "passed": true
+}
