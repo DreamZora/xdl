@@ -21,8 +21,10 @@ def build(args, root, verilog, extra_adc, lslice):
     save_report(root/"truth.adc", adc + extra_adc)
     flow = (TRUTH/"flow.tcl").read_text() + (TRUTH.parent/"tddata/routes.tcl").read_text()
     flow = flow.replace("read_adc ./truth.adc", "read_adc ./truth.adc\nread_sdc ./probe.sdc")
-    save_report(root/"probe.sdc", """create_clock -name clk -period 41.666666 [get_ports {clk}]
-""")
+    sdc = "create_clock -name clk -period 41.666666 [get_ports {clk}]\n"
+    if args.group in ("routed","routed-more"):
+        sdc += "set_clock_route_enforce {clk_dup_1}\n"
+    save_report(root/"probe.sdc", sdc)
     if args.group in ("behavior","unpacked"):
         flow = "".join(line for line in flow.splitlines(keepends=True) if "$block" not in line and not line.startswith("set block "))
     if lslice:

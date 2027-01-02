@@ -24,7 +24,7 @@ def main():
     collect = sub.add_parser("collect")
     for field in ("out","td-root","license-dir"):
         collect.add_argument("--"+field,type=Path,required=True)
-    collect.add_argument("--group", choices=("initial","more","fixed"),required=True)
+    collect.add_argument("--group", choices=("initial","more","fixed","routed","routed-more"),required=True)
     for key in ("prepare","check"):
         task = sub.add_parser(key)
         task.add_argument("--out",type=Path,required=True)
@@ -41,10 +41,15 @@ def main():
     args.out.mkdir()
     if args.action == "collect":
         from .__main__ import build
-        for tile,z,mask in positions("initial" if args.group == "fixed" else args.group):
+        for tile,z,mask in positions("more" if args.group.endswith("more") else "initial"):
             site = tile+"z"+str(z)
             extra = "set_inst_assignment {spine} {location = x15y1z0;}\n" if args.group == "fixed" else ""
-            if build(args, args.out/site/str(mask), source(z,mask), fixture(site)+extra,z>=2):
+            text = source(z,mask)
+            if args.group.startswith("routed"):
+                text = "\n".join(row for row in text.splitlines()
+                                 if "wire global_clk" not in row and "EG_LOGIC_BUFG" not in row)
+                text = text.replace(".clk(global_clk)",".clk(clk)")+"\n"
+            if build(args, args.out/site/str(mask), text, fixture(site)+extra,z>=2):
                 return 1
         return 0
     import json
