@@ -55,8 +55,8 @@ def differences(sample, base):
     return bits
 
 
-def moved(rows, shift):
-    return [loc + shift for loc in rows]
+def moved(rows, shift, second):
+    return [rows[i ^ second] + shift for i in range(len(rows))]
 
 
 def coordinates(site):
@@ -73,8 +73,9 @@ def calibrate(wires):
         field = differences(pair["inverse"], pair["first"])
         check(len(field) == 16, "training size")
         offset = min(field) - min(origin)
-        check(set(moved(origin, offset)) == field, "training shape")
-        verify(pair["first"], moved(origin, offset), 0x0962)
+        predicted = moved(origin, offset, coordinates(site)[2])
+        check(set(predicted) == field, "training shape")
+        verify(pair["first"], predicted, 0x0962)
         shifts.append(offset)
     dx, down, dz, group, centre = shifts
 
@@ -85,7 +86,7 @@ def calibrate(wires):
             shift += (x//8)*(group - 8*dx)
         if y <= 35:
             shift += centre - 21*down
-        return moved(origin, shift)
+        return moved(origin, shift, z)
 
     # Do not reuse the original sample's SDF at a different placement.
     source = Path("/window.toml").read_text()
@@ -159,13 +160,17 @@ def compare(wires):
             faults.append(control.reject("missing field", identity, rows[:-1]))
             faults.append(control.reject("site prediction", identity, private["rows"][TEST[1]]))
             identity(rows)
+        if site == TEST[1]:
+            faults.append(control.reject("truth order", verify, images["plane0"],
+                                         moved(rows, 0, 1), int(LABELS["plane0"], 16)))
+            verify(images["plane0"], rows, int(LABELS["plane0"], 16))
         if site == TEST[2]:
             def crossed(addresses):
                 check(set(addresses) == actual, "column group")
             faults.append(control.reject("column group", crossed, private["no_group"]))
             crossed(rows)
     return dict(revision=projection.REVISION, training=len(TRAIN), sites=report, rejected=faults,
-                passed=all(v.get("matched") for v in report.values()) and len(faults) == 5)
+                passed=all(v.get("matched") for v in report.values()) and len(faults) == 6)
 
 
 def main():
