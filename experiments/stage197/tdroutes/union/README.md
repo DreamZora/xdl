@@ -72,3 +72,18 @@ records=(--edge "$p/edge-prepare-1/private/extra.json"
 ## 如果新增位使原来的接法漏写怎么办？
 
 以第三批为反例。对重做的独立核验附加 `--compare-prior "$p/union-native-3"`，要求布局与路由逐项不变、每个开关的原选项和值完整保留，且所有稿只增加同一个实际写 1 的物理位。逐稿读取上一批真实传输和一份针对该位单独翻转并修正帧校验的传输，两者均须在选源处失败。未通过这项核验不能以新增位来自同一网络为由直接拼入。
+
+在新目录用扩展转向复测：
+
+```bash
+records=(--edge "$p/edge-prepare-1/private/extra.json"
+         --aliases "$p/alias-resolved-1/witness.json"
+         --targeted "$p/source-read-1/data/targeted.json"
+         --turns "$p/edge-review-4/private/turns.json")
+"${audit[@]}" --out "$p/union-prepare-4" prepare "${records[@]}"
+"${audit[@]}" --out "$p/union-native-4" produce --prepared "$p/union-prepare-4"
+"${audit[@]}" --out "$p/union-check-4" verify "${records[@]}" \
+  --production "$p/union-native-4" --compare-prior "$p/union-native-3"
+```
+
+[修正后记录](evidence/78637016/report.json)的 `extension` 确认原 3,408 位不变，七稿各加一位，全部 2,429 位接线与 980 位非接线控制均相符。旧的 3,408 位版本仅作漏写反例。
