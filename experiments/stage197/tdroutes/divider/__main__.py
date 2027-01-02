@@ -8,6 +8,7 @@ from ....evidence_output import save_report
 from ....stage133bind.sandbox import libs
 from ...td.reports import require
 from ...tddata.boards import PILOT, OTHERS, RESERVE, FRESH
+from ...tddata.boards import SERIAL, SWITCHES, SELECTORS, BOUNDARY, ROUTING, OWNERSHIP, SPECIAL
 from ...tdcarry.native import REVISION
 from ...tdcarry.replay import calibration
 from ...tdpins.compare import run
@@ -48,6 +49,12 @@ def mounts(args):
     for name, path in dict(adjacent="train-7e3453f5", far="test-0809fffb",
                            boundary="boundaries-284f3d3e").items():
         mount(args.original/path, name)
+    mount(HERE/"learn.py", "learn.py")
+    if args.action is learn:
+        return reader
+    if getattr(args, "extended", None):
+        require(args.passes, "additional sources require --passes")
+        mount(args.extended/"data/extended.json", "extended.json")
     for folder, cases in [("pilot-eede0e55", PILOT), ("others-eede0e55", OTHERS),
                           ("reserve-7c96323e", RESERVE), ("fresh-8c07a164", FRESH)]:
         for case in cases:
@@ -57,10 +64,34 @@ def mounts(args):
     return reader
 
 
+def learn(args):
+    cmd = mounts(args)
+    if args.candidate:
+        cmd.extend(["--ro-bind", (args.candidate/"data/candidate.json").resolve(strict=True), "/candidate.json"])
+        groups = [("routing-c12d9068", ROUTING), ("ownership-99b982b4", OWNERSHIP), ("special-28e455b1", SPECIAL)]
+    else:
+        groups = [("serial-78ce7a43", SERIAL), ("switches-b1f8e2f2", SWITCHES),
+                  ("selectors-7aa78a44", SELECTORS), ("boundary-730dd1cb", BOUNDARY)]
+    names = []
+    for folder, cases in groups:
+        for case in cases:
+            sample = args.original/folder/case/"td"
+            cmd.extend(["--ro-bind", sample/"design.pnl", "/plans/"+case,
+                        "--ro-bind", sample/"design.bit", "/images/"+case])
+            names.append(case)
+    save_report(args.out/"files.json", json.dumps(names)+"\n")
+    (args.out/"data").mkdir()
+    result = run([*cmd, "--bind", args.out/"data", "/out", "--ro-bind", args.out/"files.json", "/files.json",
+                  "/usr/bin/python3", "-SB", "/learn.py"], args.out/"learn.log")
+    save_report(args.out/"learn.json", result.stdout)
+    require(result.returncode == 0, "source calibration")
+
+
 def prepare(args):
     work = args.out/"data"
     work.mkdir()
-    result = run([*mounts(args), "--bind", work, "/out", "/usr/bin/python3", "-SB", "/paths.py"],
+    result = run([*mounts(args), "--bind", work, "/out", "/usr/bin/python3", "-SB", "/paths.py",
+                  *(["--passes"] if args.passes else [])],
                  args.out/"prepare.log")
     save_report(args.out/"inventory.json", result.stdout)
     require(result.returncode == 0, "route analysis")
@@ -77,11 +108,14 @@ def produce(args):
     built = run(["--bind", args.out, "/work", *flags, "--ro-bind", part/"device.toml", "/data/device.toml",
                  "/xumi", "device", "compile", "/data", "--out", "compiled"], args.out/"compile.log")
     require(built.returncode == 0, "compiled graph")
-    cases = {"base":"base", "all":"all", "open":"open", "conflict":"base", "restore":"restore"}
+    cases = {"base":"base", "all":"all", "open":"open", "conflict":"base"}
+    if (part/"busy.toml").exists():
+        cases["busy"] = "base"
+    cases["restore"] = "restore"
     results = {}
     for name, key in cases.items():
-        package = (args.out/"compiled", "/device") if name != "conflict" else (
-            part/"conflict.toml", "/device/device.toml")
+        package = (args.out/"compiled", "/device") if name not in ("conflict","busy") else (
+            part/(name+".toml"), "/device/device.toml")
         work = args.out/name
         work.mkdir()
         attempt = run(["--bind", work, "/work", *flags, "--ro-bind", *package,
@@ -97,7 +131,7 @@ def produce(args):
             require(json.loads(attempt.stdout)["implementation"] == "native", "native result")
             results[name] = "delivered"
     save_report(args.out/"status.json", json.dumps(dict(revision=REVISION, cases=results), indent=2)+"\n")
-    require(all(status == ("rejected" if case in ("conflict", "open") else "delivered")
+    require(all(status == ("rejected" if case in ("conflict", "open", "busy") else "delivered")
                 for case, status in results.items()), "check route outcomes")
 
 
@@ -114,7 +148,8 @@ def compare(args):
         root = archive/"tdroutes/divider-td-1"/name/"td"
         for file in ("design.bit", "check.pnl"):
             cmd.extend(["--ro-bind", root/file, f"/vendor/{name}/{file}"])
-    result = run([*cmd, "/usr/bin/python3", "-SB", "/read.py"], args.out/"compare.log")
+    result = run([*cmd, "/usr/bin/python3", "-SB", "/read.py", *(["--passes"] if args.passes else [])],
+                 args.out/"compare.log")
     save_report(args.out/"report.json", result.stdout)
     require(result.returncode == 0, "independent comparison")
 
@@ -124,13 +159,21 @@ def main():
     parser.add_argument("--archive", type=Path, required=True)
     parser.add_argument("--out", type=Path, required=True)
     steps = parser.add_subparsers(required=True)
-    steps.add_parser("prepare").set_defaults(action=prepare)
+    calibration_step = steps.add_parser("learn")
+    calibration_step.set_defaults(action=learn)
+    calibration_step.add_argument("--candidate", type=Path)
+    model = steps.add_parser("prepare")
+    model.add_argument("--passes", action="store_true")
+    model.add_argument("--extended", type=Path)
+    model.set_defaults(action=prepare)
     p = steps.add_parser("produce")
     p.set_defaults(action=produce)
     p.add_argument("--prepared", required=True, type=Path)
     c = steps.add_parser("compare")
     c.set_defaults(action=compare)
     c.add_argument("--production", required=True, type=Path)
+    c.add_argument("--passes", action="store_true")
+    c.add_argument("--extended", type=Path)
     args = parser.parse_args()
     os.umask(0o077)
     args.archive = args.archive.resolve(strict=True)

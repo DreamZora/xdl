@@ -1,0 +1,113 @@
+{
+  "revision": "103156963ea85acaf46eb492008dd5d15bc0d395166e5f54ef0b8e1a93efcf0f",
+  "board": "not_run",
+  "timing": "not_verified",
+  "cases": {
+    "base": {
+      "new_fields": 1947,
+      "new_ones": 437,
+      "steps": 185,
+      "absolute": 2883,
+      "wrong": 0,
+      "changed": 0,
+      "actual_nets": 47,
+      "circuit_states": 16777216,
+      "physical_states": 16777216,
+      "unknown_switch_delays": 198
+    },
+    "all": {
+      "new_fields": 1947,
+      "new_ones": 437,
+      "steps": 185,
+      "absolute": 2883,
+      "wrong": 0,
+      "changed": 47,
+      "actual_nets": 47,
+      "circuit_states": 16777216,
+      "physical_states": 16777216,
+      "unknown_switch_delays": 199
+    },
+    "restore": {
+      "new_fields": 1947,
+      "new_ones": 437,
+      "steps": 185,
+      "absolute": 2883,
+      "wrong": 0,
+      "changed": 0,
+      "actual_nets": 47,
+      "circuit_states": 16777216,
+      "physical_states": 16777216,
+      "unknown_switch_delays": 198
+    }
+  },
+  "scope": {
+    "terminals": {
+      "other_slice_data": 37,
+      "clock": 14,
+      "pad": 4,
+      "eligible": 88,
+      "reset": 14
+    },
+    "wires": 47,
+    "steps": 185,
+    "outcomes": {
+      "verified": 73,
+      "outside": 5,
+      "ambiguous_code": 4,
+      "unknown_source": 6
+    },
+    "declared_passes": 13,
+    "pass_visits": 13,
+    "resolved": 1,
+    "routed_passes": 12,
+    "destinations_with_choices": 60,
+    "alternatives": 126,
+    "receivers": {
+      "increment": 18,
+      "counter": 38,
+      "feedback": 17
+    },
+    "by_length": {
+      "2": 27,
+      "3": 31,
+      "5": 5,
+      "4": 8,
+      "1": 2
+    },
+    "fanout": {
+      "1": 30,
+      "2": 16,
+      "11": 1
+    },
+    "tick": 11,
+    "selected_bits": 1947,
+    "total_hops": 206,
+    "cross": 64,
+    "expansion": {
+      "codes": 340,
+      "added": 2,
+      "withdrawn": 0,
+      "retained": 71
+    }
+  },
+  "pass_tables_read": 13,
+  "retained": 71,
+  "rejected": [
+    "no unique predecessor",
+    "no unique predecessor",
+    "selector code",
+    "pass truth",
+    "pass truth",
+    "pass truth",
+    "pass truth",
+    "pass truth",
+    "pass truth",
+    "pass truth",
+    "pass truth",
+    "pass truth",
+    "pass truth",
+    "pass truth",
+    "pass truth"
+  ],
+  "restored": true
+}

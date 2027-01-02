@@ -2,6 +2,7 @@
 from copy import deepcopy
 from pathlib import Path
 import json
+import sys
 import tomllib
 
 import feedback
@@ -9,12 +10,20 @@ import gaps
 import logic
 from fanout import flip
 from frames import check, parse
-from paths import analyze
+from paths import analyze, extend
 from pins import at, changes
 from projection import frames
 from readback import reject
 from tiles import split
 from trees import edges
+from workloads import truth
+
+
+def read_pass(image, src, writes):
+    mask = {"a":0xaaaa, "b":0xcccc, "c":0xf0f0, "d":0xff00}
+    axis = split(src)[2][0]
+    check(truth(image, list(writes)) == mask[axis], "pass truth")
+    return {p:at(image,p) for p in writes}
 
 
 def decode(plan, image, profiles, locate):
@@ -27,13 +36,16 @@ def decode(plan, image, profiles, locate):
         while node not in plan["signals"]:
             check(node not in walked and node in plan["choices"], "unreachable driver")
             walked.append(node)
-            x, y, name = split(node)
-            base = locate(f"x{x}y{y}z0")[0]
-            codebook = profiles[name]
-            bits = next(iter(codebook.values()))
-            observed = {p:at(image, base+p) for p in bits}
-            check(sum(row == observed for row in codebook.values()) == 1, "selector code")
-            fields = {base+p:v for p,v in observed.items()}
+            if node in plan["passes"]:
+                fields = read_pass(image, *plan["passes"][node])
+            else:
+                x, y, name = split(node)
+                base = locate(f"x{x}y{y}z0")[0]
+                codebook = profiles[name]
+                bits = next(iter(codebook.values()))
+                observed = {p:at(image, base+p) for p in bits}
+                check(sum(row == observed for row in codebook.values()) == 1, "selector code")
+                fields = {base+p:v for p,v in observed.items()}
             items = [src for src, row in plan["choices"][node].items() if row == fields]
             check(len(items) == 1, "no unique predecessor")
             src, = items
@@ -59,6 +71,9 @@ def actual(folder, report, pairs, plan, decoded):
                 continue
             dst = wires[s["to"]]
             check(dst not in routes and not s["invert"], "duplicate or inverted segment")
+            if dst in plan["passes"]:
+                pool = "pass_"+dst
+                check(s["claims"] == {pool:1} and table["pools"][pool] == 1, "pass occupancy")
             routes[dst] = (wires[src], int(net))
     check(routes.keys() == decoded.keys(), "route selection")
     # Validate both ends: physical output wire -> actual net -> addressed terminal.
@@ -106,6 +121,9 @@ def faults(plan, raw, profiles, locate):
     bit = next(p for p in field if all({base+k:v for k,v in row.items()} !=
                                        (field | {p:1-field[p]}) for row in profiles[name].values()))
     results.append(reject("selector code", test, plan, flip(raw, bit)))
+    for node in sorted(plan["active"].keys() & plan["passes"].keys()):
+        driver, row = plan["passes"][node]
+        results.append(reject("pass truth", read_pass, flip(raw, next(iter(row))), driver, row))
     check(test(plan,image)[0][dst] == src, "restored edge")
     return results
 
@@ -114,11 +132,24 @@ def compare(result):
     table = tomllib.loads(Path("/before/device.toml").read_text())
     text = Path("/divider.pnl").read_text()
     profiles, locate = gaps.install()
-    plan, inventory = analyze(table, text, profiles, locate)
+    expanded = "--passes" in sys.argv
+    plan, inventory = analyze(table, text, profiles, locate, expanded)
     result["scope"] = inventory
     controls = {w["bit"] for s in table["sites"]+table["switches"] for w in s["writes"]}
     fields = json.loads(Path("/fields.json").read_bytes())
     reference = parse(Path("/reference.bit").read_bytes(), "yadan_blink")
+    for src, row in plan["passes"].values():
+        read_pass(reference, src, row)
+    if expanded:
+        pilot, _ = analyze(table, text, profiles, locate)
+        check(pilot["paths"].items() <= plan["paths"].items() and
+              pilot["active"].items() <= plan["active"].items(), "lost original paths")
+        check(len(plan["paths"]) == 71 and inventory["routed_passes"] == 12, "expanded endpoint scope")
+        result["pass_tables_read"] = len(plan["passes"])
+        result["retained"] = len(pilot["paths"])
+    if Path("/extended.json").exists():
+        plan, result["scope"] = extend(table, text, profiles, locate, plan)
+        result["retained"] = result["scope"]["expansion"]["retained"]
     hand, _, _ = feedback.read("hand", locate, fields)
     signature = [c.tables for c in feedback.chain(hand)]
     check(len(controls) == 936 and len(reference) == 1259, "control scope")
@@ -141,7 +172,7 @@ def compare(result):
         check(decode(plan,vendor_data,profiles,locate) == (connections, values), "different TD route")
         previous = frames(Path("/before-runs", case, "delivery/image.bit").read_bytes())
         new_fields = set(values)
-        check(len(values) == 1307 and controls.isdisjoint(new_fields), "field alias")
+        check(len(values) == result["scope"]["selected_bits"] and controls.isdisjoint(new_fields), "field alias")
         check(changes(image,previous) == {p for p,v in values.items() if v}, "extra or missing write")
         row.update(new_fields=len(values), new_ones=sum(values.values()), steps=len(connections),
                    absolute=len(controls | new_fields), wrong=sum(

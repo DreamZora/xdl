@@ -1,0 +1,20 @@
+{
+  "layouts": 108,
+  "contacts": {
+    "explicit": 113597,
+    "site": 30548,
+    "outside_grid": 3536,
+    "destinations": 79513,
+    "duplicates": 0,
+    "other": 4758,
+    "no_field": 18645,
+    "checked": 56110,
+    "checked_bits": 530965
+  },
+  "old_mismatch": 0,
+  "fault": "selector mismatch",
+  "outcomes": {
+    "insufficient": 617,
+    "repeated": 564
+  }
+}
