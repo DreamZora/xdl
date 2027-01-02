@@ -1,0 +1,170 @@
+{
+  "training": [
+    {
+      "z": 0,
+      "changes": [
+        0,
+        1,
+        1,
+        2,
+        0
+      ],
+      "absolute": 10,
+      "wrong": 0,
+      "restored": true
+    },
+    {
+      "z": 1,
+      "changes": [
+        0,
+        1,
+        1,
+        2,
+        0
+      ],
+      "absolute": 10,
+      "wrong": 0,
+      "restored": true
+    },
+    {
+      "z": 2,
+      "changes": [
+        0,
+        1,
+        1,
+        2,
+        0
+      ],
+      "absolute": 10,
+      "wrong": 0,
+      "restored": true
+    },
+    {
+      "z": 3,
+      "changes": [
+        0,
+        1,
+        1,
+        2,
+        0
+      ],
+      "absolute": 10,
+      "wrong": 0,
+      "restored": true
+    }
+  ],
+  "test": [
+    {
+      "z": 0,
+      "changes": [
+        0,
+        1,
+        1,
+        2,
+        0
+      ],
+      "absolute": 10,
+      "wrong": 0,
+      "restored": true
+    },
+    {
+      "z": 1,
+      "changes": [
+        0,
+        1,
+        1,
+        2,
+        0
+      ],
+      "absolute": 10,
+      "wrong": 0,
+      "restored": true
+    },
+    {
+      "z": 2,
+      "changes": [
+        0,
+        1,
+        1,
+        2,
+        0
+      ],
+      "absolute": 10,
+      "wrong": 0,
+      "restored": true
+    },
+    {
+      "z": 3,
+      "changes": [
+        0,
+        1,
+        1,
+        2,
+        0
+      ],
+      "absolute": 10,
+      "wrong": 0,
+      "restored": true
+    }
+  ],
+  "hand": 26,
+  "target": 26,
+  "cases": {
+    "base": {
+      "absolute": 962,
+      "wrong": 0,
+      "changed": 0
+    },
+    "half": {
+      "absolute": 962,
+      "wrong": 0,
+      "changed": 10
+    },
+    "column": {
+      "absolute": 962,
+      "wrong": 0,
+      "changed": 23
+    },
+    "two": {
+      "absolute": 962,
+      "wrong": 0,
+      "changed": 41
+    },
+    "all": {
+      "absolute": 962,
+      "wrong": 0,
+      "changed": 47
+    },
+    "restore": {
+      "absolute": 962,
+      "wrong": 0,
+      "changed": 0
+    },
+    "low": {
+      "absolute": 962,
+      "wrong": 0,
+      "changed": 1
+    },
+    "both": {
+      "absolute": 962,
+      "wrong": 0,
+      "changed": 2
+    },
+    "high": {
+      "absolute": 962,
+      "wrong": 0,
+      "changed": 1
+    },
+    "undo": {
+      "absolute": 962,
+      "wrong": 0,
+      "changed": 0
+    }
+  },
+  "faults": [
+    "source mismatch",
+    "source mismatch",
+    "source mismatch",
+    "source count"
+  ]
+}

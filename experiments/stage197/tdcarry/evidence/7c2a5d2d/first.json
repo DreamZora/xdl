@@ -1,0 +1,110 @@
+{
+  "training": [
+    {
+      "z": 0,
+      "changes": [
+        0,
+        1,
+        1,
+        2,
+        0
+      ],
+      "absolute": 10,
+      "wrong": 0,
+      "restored": true
+    },
+    {
+      "z": 1,
+      "changes": [
+        0,
+        1,
+        1,
+        2,
+        0
+      ],
+      "absolute": 10,
+      "wrong": 0,
+      "restored": true
+    },
+    {
+      "z": 2,
+      "changes": [
+        0,
+        1,
+        1,
+        2,
+        0
+      ],
+      "absolute": 10,
+      "wrong": 0,
+      "restored": true
+    },
+    {
+      "z": 3,
+      "changes": [
+        0,
+        1,
+        1,
+        2,
+        0
+      ],
+      "absolute": 10,
+      "wrong": 0,
+      "restored": true
+    }
+  ],
+  "test": [
+    {
+      "z": 0,
+      "changes": [
+        0,
+        1,
+        1,
+        2,
+        0
+      ],
+      "absolute": 10,
+      "wrong": 0,
+      "restored": true
+    },
+    {
+      "z": 1,
+      "changes": [
+        0,
+        1,
+        1,
+        2,
+        0
+      ],
+      "absolute": 10,
+      "wrong": 0,
+      "restored": true
+    },
+    {
+      "z": 2,
+      "changes": [
+        0,
+        1,
+        1,
+        2,
+        0
+      ],
+      "absolute": 10,
+      "wrong": 0,
+      "restored": true
+    },
+    {
+      "z": 3,
+      "changes": [
+        0,
+        1,
+        1,
+        2,
+        0
+      ],
+      "absolute": 10,
+      "wrong": 0,
+      "restored": true
+    }
+  ]
+}
