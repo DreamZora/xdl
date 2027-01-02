@@ -1,5 +1,7 @@
 """Require the same placement and unchanged payload before switching physical clock tracks."""
 import json
+from collections import Counter, defaultdict
+from itertools import combinations
 from pathlib import Path
 import re
 
@@ -68,6 +70,7 @@ def variants():
             if track(route)=="3":
                 samples.setdefault(endpoint,set()).add(route)
     summary = {}
+    fields = {}
     for name,(tile,lanes) in cases.items():
         root = Path("/runs")/name
         text = (root/"td/design.pnl").read_text()
@@ -122,9 +125,25 @@ def variants():
                 check(not toggles[mask],"original transfer")
         if toggles:
             total = toggles[1] | toggles[2] | toggles[3]
-            result["patterns"] = {"".join(str(int(bit in toggles[k])) for k in (1,2,3)):0 for bit in total}
+            observed = defaultdict(dict)
             for bit in total:
-                result["patterns"]["".join(str(int(bit in toggles[k])) for k in (1,2,3))] += 1
+                pattern = "".join(str(int(bit in toggles[k])) for k in (1,2,3))
+                observed[pattern][bit] = pins.at(original,bit)
+            result["patterns"] = {k:len(v) for k,v in sorted(observed.items())}
+            check(result["patterns"]=={"011":4,"101":4,"001":6,"111":6}, "branch patterns")
+            if tile in fields:
+                check(observed==fields[tile], "different slice within half")
+                result["same_half_fields"]=True
+            fields[tile] = observed
+    if len(fields)>1:
+        summary["shared"] = shared = {}
+        for key in ("101","011","001","111"):
+            rows = [f[key] for f in fields.values()]
+            common = set.intersection(*(set(row) for row in rows))
+            check(all(len({r[p] for r in rows})==1 for p in common),"inconsistent common setting")
+            shared[key] = dict(all_positions=len(common), unique_positions=len(set.union(*(set(r) for r in rows))),
+                               pair_counts=[len(a.keys()&b.keys()) for a,b in combinations(rows,2)])
+        summary["xor_errors"] = len(toggles[1]^toggles[2]^toggles[3])
     print(json.dumps(summary,indent=2))
 
 

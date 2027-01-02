@@ -63,3 +63,16 @@ paths=(--initial "$PRIVATE/placed" --training "$PILOT" "$OTHERS" "$RESERVE" "$FR
 ```
 
 数字掩码 0、1、2、3、4 表示原稿、仅 M、仅 L、两片、恢复。没有用更改 TD 安装、原语模型或时钟接入脚的方式来换轨。
+
+继续采集时，保留首组，另建空目录，仅重载其余五组：
+
+```bash
+"${lanes[@]}" variants "${paths[@]}" --more "$PRIVATE/others" --out "$PRIVATE/next"
+mkdir "$PRIVATE/pairs"
+cp "$PRIVATE/next/inputs/"x* "$PRIVATE/pairs/"
+"${encode[@]}" --inputs "$PRIVATE/pairs" --out "$PRIVATE/next-load"
+"${lanes[@]}" variants "${paths[@]}" --more "$PRIVATE/others" \
+    --transfers "$PRIVATE/split-load" "$PRIVATE/next-load" --out "$PRIVATE/merged"
+```
+
+用 `same_half_fields` 检验相同块的两对片号，用 `shared` 检验相同条件在不同位置是否仍指向同一位。只有第一项通过时，才可以把一对的位置条件用于另一对。轨道变更数不能推出实际延迟。
