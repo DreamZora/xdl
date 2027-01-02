@@ -4,6 +4,7 @@ from pathlib import Path
 import sys
 
 from frames import check, parse
+from trees import connect, endpoints, track
 from readback import reject
 from prior import CASES, REVISION, bitmap, summary
 from scope import active, additions, audit_expansion, claim, faults, footprint, load
@@ -107,7 +108,7 @@ def audit():
     for name in ("taps", "enables"):
         if name in merged.split(","):
             claims[name] = site_additions(name, packages["combined"])
-    for name in ("leaves","fx"):
+    for name in ("leaves","fx","ingress"):
         if name in merged.split(","):
             claims[name] = switches(name, packages["combined"])
     if "unused" in merged.split(","):
@@ -140,6 +141,8 @@ def audit():
             after, chosen = active(graph, Path("/"+name,case), key)
             added = additions(old, chosen, previous, footprint(graph))
             result = audit_expansion(before, after, ref, previous, groups, committed=added)
+            if name == "combined" and "ingress" in groups:
+                report.setdefault("ingress", {})[case] = ingress(Path("/combined", case), case, groups["ingress"])
             groups_checked.update(groups)
             outputs[name] = dict(covered=result["covered"], remaining_ones=result["remaining_ones"],
                                  new_writes=len(added))
@@ -204,7 +207,12 @@ def switches(label, package):
         clock = {s:v for s,v in expected.items() if not s.startswith("reset")}
         check(len(clock) == 6 and all(len(v) == 4 and clock[s[:-1]+"0"] == clock[s[:-1]+"3"]
                                       for s,v in clock.items()), "rail choices")
+    elif label == "ingress":
+        check(len(expected) == 12 and len(values) == 6 and sum(values.values()) == 6, "ingress count")
+        check(all(len(v) == 1 and expected[s[:-1]+"0"] == expected[s[:-1]+"3"]
+                  for s,v in expected.items()), "M rail choices")
     else:
+        check(label == "fx", "unexpected supplement")
         check(len(rows) == len(values) == 3, "fx count")
     actual = {}
     for item in package["sites"] + package["switches"]:
@@ -238,6 +246,47 @@ def pads(package):
     old = {w["bit"] for s in package["sites"]+package["switches"] for w in s.get("writes",())}
     check(old.isdisjoint(points), "unused control overlaps")
     return dict.fromkeys(points,0), rejected
+
+
+def ingress(root, case, fields):
+    rows, terms, _ = endpoints(Path("/"+case+".pnl").read_text(), True)
+    paths = connect(rows, terms)
+    expected = {}
+    count = 0
+    for path in paths.values():
+        if not path[-3].endswith(".clk0"):
+            continue
+        name = path[-3].split(".")[0] + "m"
+        rail = track(path)
+        check(expected.setdefault(name,rail) == rail, "mixed M rails")
+        count += 1
+    check(len(expected) == 6 and count == 10, "M tap count")
+    bindings = json.loads((root/"report.json").read_bytes())["device_bindings"]
+    layout = json.loads((root/"layout.json").read_bytes())
+    by_id = {(s["from"],s["index"]):s for s in bindings["switches"]}
+    active = [by_id[tuple(h)] for path in layout["routes"].values() for h in path]
+    actual = {}
+    for switch in active:
+        for w in switch["writes"]:
+            if w["bit"] in fields:
+                check(w["bit"] not in actual, "repeated M ingress")
+                actual[w["bit"]] = switch["name"],w["value"]
+
+    def validate(assigned):
+        check({k:v for k,(_,v) in assigned.items()} == fields, "wrong ingress request")
+        check({name for name,_ in assigned.values()} == {tap+rail for tap,rail in expected.items()},
+              "wrong M branch")
+
+    validate(actual)
+    result = dict(users=count, taps=len(expected), rail0=sum(v == "0" for v in expected.values()))
+    if case == "base":
+        key = min(actual)
+        name,level = actual[key]
+        result["rejected"] = [reject("wrong M branch", validate, actual | {key:(name[:-1]+"0",level)}),
+                              reject("wrong ingress request", validate, actual | {key:(name,1-level)}),
+                              reject("wrong ingress request", validate, {k:v for k,v in actual.items() if k != key})]
+        validate(actual)
+    return result
 
 
 if __name__ == "__main__":

@@ -52,13 +52,15 @@ def main():
     if args.combined:
         run_id, _, combined = args.combined.partition("=")
         requested = set(combined.split(","))
-        require(run_id.isdecimal() and requested <= (sources.keys() - {"original"}) | {"taps","enables","leaves","fx","unused"}, "groups")
+        optional = {"taps","enables","leaves","fx","unused","ingress"}
+        require(run_id.isdecimal() and requested <= (sources.keys() - {"original"}) | optional, "groups")
         if "taps" in requested:
             mount(shared, carry/"modes-taps-check-1/data/extra.json", "taps.json")
         if "enables" in requested:
             mount(shared, carry/"whole-fields-1/extra.json", "enables.json")
         for label, origin in (("leaves","whole-switches-1/extra.json"),
                               ("fx","edge-fx-3/private/exits.json"),
+                              ("ingress","modes-ingress-analysis-2/data/extra.json"),
                               ("unused","transport-policies-2/fields.json")):
             if label in requested:
                 mount(shared, carry/origin, label+".json")
@@ -68,6 +70,8 @@ def main():
     mount(shared, pads/"direct-2/base/td/design.bit", "output.bit")
     for case in CASES:
         mount(shared, carry/"join-td-1"/case/"td/design.bit", case+".bit")
+        if "ingress" in combined.split(","):
+            mount(shared, carry/"join-td-1"/case/"td/check.pnl", case+".pnl")
     for name,(model, native) in sources.items():
         mount(shared, model/"device.toml", name+"/device.toml")
         if name == "combined":
