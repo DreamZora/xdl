@@ -43,6 +43,7 @@ def main():
     if stage in ("train","upgrade"):
         mount(cmd,carry/"serial-clocks-halves-1/data/halves.json","coordinates.json")
     if stage=="train":
+        mount(cmd,history/"data/index.json","index.json")
         mount(cmd,args.observed,"observed")
         mount(cmd,args.prepared/"private","requested")
     if stage in ("upgrade","read"):
