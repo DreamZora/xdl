@@ -14,6 +14,8 @@ use claims::Rules;
 use serde_json::Value;
 use std::collections::BTreeMap;
 
+const SAMPLE_BITS: u32 = 1 << 20;
+
 type Hop = (Wire, usize);
 type Signal = (Net, bool); // logical driver and inversion at this conductor
 
@@ -253,12 +255,22 @@ impl<'a> Decisions<'a> {
         // Limits on candidate lists, active graph and per-witness rechecks,
         // independent of truth-table arity, mode names or optimization profile.
         let pairs = circuit.cells.len().saturating_mul(self.device.sites.len());
-        if pairs > 262_144
-            || self.graph.edges.len() + index.len() > search::MAX_GRAPH
-            || self.device.bits > 1 << 20
-        {
+        if pairs > 262_144 || self.graph.edges.len() + index.len() > search::MAX_GRAPH {
             work.sampled = true;
             problem.sampled(seed, work)
+        } else if self.device.bits > SAMPLE_BITS {
+            work.sampled = true;
+            let mut sampled = problem.sampled(seed, work);
+            // A long transfer need not imply a large routing graph. Only
+            // repair a failed sample, never change an existing proposal.
+            if sampled.layouts.is_empty() {
+                let repair = search::enumerate(&problem, work);
+                sampled.layouts = repair.layouts;
+                for conflict in repair.conflicts {
+                    sampled.reject(conflict);
+                }
+            }
+            sampled
         } else {
             search::enumerate(&problem, work)
         }

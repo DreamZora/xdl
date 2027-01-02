@@ -367,12 +367,26 @@ pub(super) fn enumerate(problem: &Problem<'_>, work: &mut Trials) -> SearchRepor
     }];
     let mut trials = 0;
     let mut units = 0;
+    // For sparse graphs with a large configuration, cap the additional
+    // packed value and assignment maps, even for rejected complete trees.
+    let mut repair_bytes = 64 * 1024 * 1024usize;
     while let Some(frame) = stack.last_mut() {
         search.rollback(frame.mark);
         let options = match frame.step {
             Step::Site(rank) => search.choices[rank].1.len(),
             Step::Edge { wire, .. } => problem.index.at(wire).len(),
             Step::Done => {
+                if problem.device.bits > super::SAMPLE_BITS {
+                    let bits = problem.device.bits as usize;
+                    let bytes = bits.div_ceil(8) + bits.div_ceil(64) * 8;
+                    let Some(left) = repair_bytes.checked_sub(bytes) else {
+                        result.reject(
+                            "joint search budget exhausted during configuration rechecks".into(),
+                        );
+                        return result;
+                    };
+                    repair_bytes = left;
+                }
                 match problem.check(&search.layout) {
                     Ok(()) => {
                         units += search.layout.sites.len()

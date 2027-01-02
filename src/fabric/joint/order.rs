@@ -106,7 +106,8 @@ impl Trials {
             count,
         };
         self.order_sites(decisions, &costs, timing);
-        if graph.edges.len() + index.len() > MAX_GRAPH || decisions.device.bits > 1 << 20 {
+        if graph.edges.len() + index.len() > MAX_GRAPH || decisions.device.bits > super::SAMPLE_BITS
+        {
             return;
         }
         let mut maxima = None;

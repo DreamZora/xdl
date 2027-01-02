@@ -215,3 +215,34 @@ writes = [{{bit={bit},value=true}}]"#
         }
     }
 }
+
+#[test]
+fn adding_inactive_frame_columns_must_not_lose_the_only_routable_pair() {
+    let original = include_str!("../../../experiments/stage194/targets/xc7-transfer/device.toml");
+    let full = include_str!("../../../experiments/stage194/targets/xc7-bank/device.toml");
+    let board: Value = serde_json::from_str(include_str!(
+        "../../../experiments/stage194/targets/xc7-transfer/pins.json"
+    ))
+    .unwrap();
+    let pins: PinMap = serde_json::from_value(board["pins"].clone()).unwrap();
+    let source = include_str!("../../../experiments/stage194/targets/xc7-transfer/key_filter.xum");
+    let top =
+        crate::compile_with_timing("key_filter.xum", source, &Default::default(), &[]).unwrap();
+    let view = Synthesis {
+        design: &top.design,
+        timing: &top.timing,
+    };
+    let run = |text: &str| view.run(&description::compile(text).unwrap(), &pins, 1, None);
+    let local = run(original).unwrap();
+    let cut: String = full
+        .lines()
+        .filter(|line| !line.contains("name=\"INT_L.IMUX_L0.LOGIC_OUTS_L12\""))
+        .collect::<Vec<_>>()
+        .join("\n");
+    assert!(run(&cut).is_err());
+    let complete = run(full).unwrap();
+    assert_eq!(complete.layout.sites, local.layout.sites);
+    assert_eq!(complete.layout.routes, local.layout.routes);
+    assert_eq!(complete.image.len(), 2189680);
+    assert_eq!(&complete.image[1189376..1197456], &local.image[..8080]);
+}
