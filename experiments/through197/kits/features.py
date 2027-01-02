@@ -487,6 +487,46 @@ def routing(exe):
     return dict(image=full["image.bit"].hex(), threads=stats, invalid=error, blocked=blocked)
 
 
+def repair(exe):
+    files = inputs(DEMO, "examples/demo.xum", pins="examples/pins.json",
+                   part=Path(__file__).with_name("repair.toml").resolve())
+    flags = ("--seed", "1")
+    sample = build(exe, files, *flags, "--solver", "negotiated", error="no compatible path")
+
+    def deliver(data, direct):
+        report, products = build(exe, data, *flags)
+        image = products["image.bit"]
+        # Addresses 4..6 drive either both relay segments or just the shortcut.
+        require(image == (b"\x63\x80" if direct else b"\x6d\x80") + bytes(131072),
+                (len(image), image[:2].hex(), "direct" if direct else "relay"))
+        for row in range(4):
+            require(image[0] >> (7-row) & 1 == ((row & 1) ^ (row >> 1)), ("xor", row))
+        cells = json.loads(products["circuit.json"])["cells"]
+        layout = json.loads(products["layout.json"])
+        bindings = report["device_bindings"]
+        placed = {bindings["sites"][i]["name"]: c for i, c in zip(layout["sites"], cells, strict=True)}
+        require(set(placed) == {"p1", "p2", "p3", "far"}, placed)
+        edges = {(s["from"], s["index"]): s["name"] for s in bindings["switches"]}
+        nets = {key: placed[key]["outputs"]["O"] for key in ("p1", "p2", "far")}
+        require(placed["far"]["inputs"] == {"I0": nets["p1"], "I1": nets["p2"]}
+                and placed["p3"]["inputs"] == {"I": nets["far"]}, placed)
+        paths = {key: sorted(edges[tuple(hop)] for hop in layout["routes"][str(net)])
+                 for key, net in nets.items()}
+        require(paths == {"p1": ["short"] if direct else ["entry", "exit"],
+                          "p2": ["other"], "far": ["return"]}, paths)
+        require(report["switches"] == (3 if direct else 4), report["switches"])
+        return dict(prefix=image[:2].hex(), size=len(image), switches=report["switches"], paths=paths), products
+
+    short, first = deliver(files, True)
+    full, _ = deliver(changed(files, DEVICE, b"tracks=2", b"tracks=1"), False)
+    inverted, _ = deliver(changed(files, DEVICE, b"invert=false", b"invert=true"), False)
+    cut = b"".join(line for line in files[DEVICE].splitlines(keepends=True) if b'to="low"' not in line)
+    rejected = build(exe, {**files, DEVICE: cut}, *flags, error="no verified implementation")
+    restored, last = deliver(files, True)
+    require(last == first, "failed to restore short route")
+    return dict(sample=sample, direct=short, capacity=full, inverted=inverted, cut=rejected, restored=restored)
+
+
 def ranked_edits(exe):
     files = inputs(EXPERIMENTS / "stage185/hardware/fanout", "fanout.xum")
     original = files.pop("fanout.xum")
@@ -804,7 +844,7 @@ def main():
     errors = []
     for check in (fracture, pfb, reset, feedback, truncated, banks, enabled, power_up, asymmetric, noncolliding,
                   interfaces, routing, edits, inspect, placement, frame_axes, comparison, edges, register_controls,
-                  reachable):
+                  reachable, repair):
         results = {}
         for name, exe in (("default", args.default), ("static-orc", args.static)):
             print(check.__name__, name, flush=True)

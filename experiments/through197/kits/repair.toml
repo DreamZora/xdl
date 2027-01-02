@@ -1,0 +1,31 @@
+# A large transfer with only one usable LUT. All near placements are disconnected.
+schema = 2
+part = "demo"
+package = "three"
+revision = "repair-1"
+requires = ["logic", "routing", "pools"]
+bits = 1048592
+recipe = {order="msb", crc="ccitt_false", frames=[{source=[0,131074]}]}
+resources = ["p1","p2","p3","near","far"]
+pools = {tracks=2}
+# The lower-indexed relay is visited before the direct predecessor of low.
+wires = ["via","a","b","low","high","out","q","u","v","w"]
+sites = [
+  {name="p1",mode="read",x=0,y=0,pad="1",resources=["p1"],pins={drive="a"}},
+  {name="p2",mode="read",x=0,y=0,pad="2",resources=["p2"],pins={drive="b"}},
+  {name="p3",mode="send",x=0,y=0,pad="3",resources=["p3"],pins={sense="q"}},
+  {name="near",mode="lookup",x=0,y=0,resources=["near"],base=12,pins={l="u",r="v",z="w"}},
+  {name="far",mode="lookup",x=64,y=0,resources=["far"],base=0,pins={l="low",r="high",z="out"}},
+]
+switches = [
+  {name="entry",from="a",to="via",writes=[{bit=4,value=true}]},
+  {name="exit",from="via",to="low",writes=[{bit=5,value=true}]},
+  {name="short",from="a",to="low",invert=false,claims={tracks=1},writes=[{bit=6,value=true}]},
+  {name="other",from="b",to="high",writes=[{bit=7,value=true}]},
+  {name="return",from="out",to="q",claims={tracks=1},writes=[{bit=8,value=true}]},
+]
+
+[modes]
+read = {role="input",output="drive"}
+send = {role="output",input="sense"}
+lookup = {role="logic",inputs=["l","r"],output="z",result="f",nodes=[{name="f",op="table",address=["l","r"],start=0}]}
