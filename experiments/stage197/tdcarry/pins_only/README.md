@@ -10,3 +10,15 @@
 - 旧约束残留、缺 LED、必经通道断开都应在交付前拒绝，无残缺目录；修改网表一个接收端或让引脚错位时即使镜像不变仍应拒绝。恢复原接线和输入再核对。记录首个偏差，不能把预算耗尽说成无解。另测[简写灯](../../../stage194/eg4/yadan_blink.xum)及逐项回退的原始方程，区分写法、物理资源与连接的限制，不能用另一份 RTL 仿真冒充原生交付。
 
 仅在获准的离线 TD 对照环境核查既有归档，不启动 TD，不操作硬件。通过本例仍然不能把已知拓扑当作整片可用的器件描述。
+
+## 原生验证
+
+在授权本机的离线环境从仓库根运行。A 指向原 TD 对照归档根，P 为该目录下的 `tdcarry`，KIT 为上述 Actions 程序与同包 `revision.txt`。以下命令使用首轮保存的编制包，只给生产进程输入三个引脚、当前源码和一份器件数据，不挂载原图、TD 或参考输出。各输出目录必须未占用。
+
+```bash
+probe=(taskset -c 3 python3 -B -m experiments.stage197.tdcarry.pins_only)
+original="$P/join-1/model/expanded"
+"${probe[@]}" --out "$P/pinless-prepared" prepare --original "$original"
+"${probe[@]}" --out "$P/pinless-produced" produce --kit "$KIT" --original "$original" \
+    --compiled "$P/join-prod-1/expanded/pack" --prepared "$P/pinless-prepared"
+```
