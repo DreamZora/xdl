@@ -1,0 +1,46 @@
+{
+  "default": {
+    "image": "0b",
+    "margins_ps": {
+      "slow": {
+        "sampled.pulse_high": 4982,
+        "sampled.pulse_low": 4952,
+        "q.setup": 4857,
+        "sampled.setup": 9869,
+        "q.hold": 4990,
+        "sampled.hold": 38
+      },
+      "fast": {
+        "sampled.pulse_high": 4977,
+        "sampled.pulse_low": 4967,
+        "q.setup": 4882,
+        "sampled.setup": 9885,
+        "q.hold": 4982,
+        "sampled.hold": 41
+      }
+    },
+    "missing_side": 1
+  },
+  "static-orc": {
+    "image": "0b",
+    "margins_ps": {
+      "slow": {
+        "sampled.pulse_high": 4982,
+        "sampled.pulse_low": 4952,
+        "q.setup": 4857,
+        "sampled.setup": 9869,
+        "q.hold": 4990,
+        "sampled.hold": 38
+      },
+      "fast": {
+        "sampled.pulse_high": 4977,
+        "sampled.pulse_low": 4967,
+        "q.setup": 4882,
+        "sampled.setup": 9885,
+        "q.hold": 4982,
+        "sampled.hold": 41
+      }
+    },
+    "missing_side": 1
+  }
+}

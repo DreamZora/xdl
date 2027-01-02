@@ -1,0 +1,40 @@
+{
+  "default": {
+    "first": {
+      "action": "rebuild",
+      "image": "0800"
+    },
+    "edited": {
+      "action": "reuse",
+      "image": "0100"
+    },
+    "resumed": {
+      "action": "reuse",
+      "image": "0100"
+    },
+    "bad": "E_CONSTRAINT",
+    "restore": {
+      "action": "reuse",
+      "image": "0800"
+    }
+  },
+  "static-orc": {
+    "first": {
+      "action": "rebuild",
+      "image": "0800"
+    },
+    "edited": {
+      "action": "reuse",
+      "image": "0100"
+    },
+    "resumed": {
+      "action": "reuse",
+      "image": "0100"
+    },
+    "bad": "E_CONSTRAINT",
+    "restore": {
+      "action": "reuse",
+      "image": "0800"
+    }
+  }
+}

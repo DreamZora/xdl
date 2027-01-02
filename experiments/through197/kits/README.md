@@ -332,3 +332,9 @@ bash experiments/through197/kits/images.sh gatemate
 [双构建 53317997931](https://github.com/DreamZora/xumi/actions/runs/53317997931)用 [`b1e01e9ed`](evidence/53317997931/revision.txt) 在普通和静态 ORC 上各通过 28 组。[同导体输出](evidence/53317997931/physical/features/egress.json)的镜像是 `0b`。慢角输出建立 / 保持余量为 4,857 / 4,990 ps，快角为 4,882 / 4,982 ps。只去掉慢角的早界时恰好缺一项。两套程序还各完成八组技能复验和[两族 48 份无板回放](evidence/53317997931/physical.tar.xz)。
 
 同版 [PIR 回归](https://github.com/DreamZora/xumi/actions/runs/53317993283)的行为检查通过，测试夹具的固定大小分组未通过静态检查。[后续修订](https://github.com/DreamZora/xumi/actions/runs/53318443495)改用五元素数组切片并断言没有剩余输入。真实 P23 的[输出路径复核](../../../docs/stage-194-eg4-timing.md#垫延迟只计一次)仍保留缺失的外部窗口。
+
+### 参数修改后，常驻与重新打开检查点都复用
+
+[PIR 53321516932](https://github.com/DreamZora/xumi/actions/runs/53321516932) 和 [双构建 53321520958](https://github.com/DreamZora/xumi/actions/runs/53321520958) 使用 [`fdd897e96`](evidence/53321520958/revision.txt)。普通与静态 ORC 各自完成 29 组，[固定门和可编程表一起改号](evidence/53321520958/physical/features/fixed_cut_edits.json)时，`KEY=3→0` 的常驻请求和跨进程检查点改参都复用了 56 个站点。镜像从 `08 00` 变为 `01 00`，非法的 4 被拒绝，撤回后复用并还原 `08 00`。逐项对比当次干净交付的单元、布线、时序报告和镜像。
+
+[两套原件](evidence/53321520958/physical.tar.xz)各有 30 份 iCE40 和 18 份 GateMate 无板回放；[普通版](evidence/53321520958/skill-default.log)与[静态 ORC](evidence/53321520958/skill-static-orc.log)的技能复验各八组通过。[EG4 同机复验](../../../docs/stage-194-eg4-edits.md)沿用真实器件上的 57 个站点，单独核对。
