@@ -16,6 +16,10 @@ def coverage(args, reader, src, out):
                    "--ro-bind", controls.resolve(), "/controls.json",
                    "--ro-bind", constants.resolve(), "/constants.json"])
     cmd = ["/usr/bin/python3", "-SB", "/coverage.py"]
+    if args.columns:
+        reader.extend(["--ro-bind", src/"tdroutes/columns.py", "/columns.py",
+                       "--ro-bind", args.columns.resolve()/"model/inferred.json", "/inferred.json"])
+        cmd[-1] = "/columns.py"
     if args.learn:
         if args.idle:
             reader.extend(["--ro-bind", src/"tdroutes/idle.py", "/idle.py"])
@@ -42,6 +46,12 @@ def coverage(args, reader, src, out):
         original, held = args.review
         groups["held"] = OWNERSHIP
         folders.append((held, OWNERSHIP))
+    if args.alignment:
+        from ..tddata.boards import SPECIAL
+        model, fresh = args.alignment
+        groups["special"] = SPECIAL
+        folders.append((fresh,SPECIAL))
+        reader.extend(["--ro-bind", model.resolve()/"model/alignment.json", "/alignment.json"])
     inputs = mount(args, reader, src, out, groups, folders)
     reader.extend(["--ro-bind", candidate.resolve()/"model", "/profiles"])
     if args.gaps:
@@ -60,7 +70,7 @@ def coverage(args, reader, src, out):
     prep = run([*reader, "--bind", predicted, "/predict", *cmd], out/"predict.log")
     require(prep.returncode == 0, "grid prediction failed")
     save_report(out/"plan.json", prep.stdout)
-    if args.review:
+    if args.review and not args.columns:
         reader.extend(["--ro-bind", original.resolve()/"predicted", "/previous",
                        "--ro-bind", original.resolve()/"inspected", "/received"])
     result = run([*reader, *inputs, "--ro-bind", predicted, "/predict", "--bind", inspected, "/inspect",

@@ -34,6 +34,8 @@ def main():
     cli.add_argument("--ownership", action="store_true")
     cli.add_argument("--review", type=Path, nargs=2, metavar=("ORIGINAL", "HELD"))
     cli.add_argument("--gaps", action="store_true")
+    cli.add_argument("--columns", type=Path, help="prior physical field model")
+    cli.add_argument("--alignment", type=Path, nargs=2, metavar=("FIT","NEW"))
     args = cli.parse_args()
     os.umask(0o077)
     out = args.out.resolve()
@@ -74,6 +76,10 @@ def main():
         cli.error("review requires the original coverage tests")
     if args.gaps and not args.review:
         cli.error("gaps requires the 156 original placement controls")
+    if args.columns and not (args.coverage and (args.learn or (args.review and args.alignment))):
+        cli.error("columns requires calibration or the full coverage group with alignment")
+    if args.alignment and not (args.columns and args.review):
+        cli.error("alignment requires columns and review")
     if args.boundary and not (args.conductors or args.coverage):
         cli.error("boundary requires conductors")
     if args.separate and not (args.learn or args.challenge):

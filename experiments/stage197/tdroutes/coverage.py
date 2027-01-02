@@ -274,7 +274,8 @@ def verify(groups):
                 with Path("/inspect/wrong-top.toml").open("x") as f:
                     f.write(Path("/part").read_text()+"\n"+transport.envelope(raw, template, project))
             index += 1
-    check(report["controls"] and index in (108, 132, 156), "counterexamples")
+    expected_count = 180 if "special" in groups else 156 if "held" in groups else 132 if "new" in groups else 108
+    check(report["controls"] and index == expected_count, "counterexamples")
     with Path("/inspect/differences.json").open("x") as f:
         json.dump(diagnostics, f)
     return report

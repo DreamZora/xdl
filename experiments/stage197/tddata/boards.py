@@ -29,6 +29,8 @@ ROUTING = tuple(f"{design}/{mode}-{seed}" for design in ("hand_blink", "yadan_bl
                 for mode in STRATEGIES for seed in (18, 19))
 OWNERSHIP = tuple(f"{design}/{mode}-{seed}" for design in ("hand_blink", "yadan_blink", "yadan_monitor")
                   for mode in STRATEGIES for seed in (20, 21))
+SPECIAL = tuple(f"{design}/{mode}-{seed}" for design in ("hand_blink", "yadan_blink", "yadan_monitor")
+                for mode in STRATEGIES for seed in (22, 23))
 
 
 def collect(args, name):
@@ -86,7 +88,7 @@ def main():
         cli.add_argument("--"+name, type=Path, required=True)
     groups = dict(pilot=PILOT, others=OTHERS, reserve=RESERVE, fresh=FRESH, serial=SERIAL,
                   switches=SWITCHES, selectors=SELECTORS, boundary=BOUNDARY, routing=ROUTING,
-                  ownership=OWNERSHIP)
+                  ownership=OWNERSHIP, special=SPECIAL)
     cli.add_argument("--group", required=True, choices=groups)
     args = cli.parse_args()
     if any(args.out.resolve().is_relative_to(p.resolve()) for p in (args.td_root, args.license_dir, args.history)):
