@@ -21,7 +21,7 @@ def main():
     for option in ("archive", "out"):
         cli.add_argument("--"+option, type=Path, required=True)
     commands = cli.add_subparsers(required=True,dest="action")
-    for mode in ("inventory","learn","review","detours","pin","right","all","recover"):
+    for mode in ("inventory","learn","review","detours","pin","right","all","recover","exits"):
         sub = commands.add_parser(mode)
         if mode=="recover":
             sub.add_argument("--proposal",type=Path,required=True)
@@ -44,7 +44,13 @@ def main():
     step = args.action
     args.action = learn
     command = mounts(args)
-    if step=="recover":
+    if step=="exits":
+        mount(command,HERE/"exits.py","edge_check.py")
+        mount(command,HERE/"check.py","observations.py")
+        mount(command,HERE.parents[1]/"edge/ownership.py","ownership.py")
+        mount(command,HERE.parents[2]/"tdclock/fanout_check.py","fanout.py")
+        mount(command,p/"serial-integrate-7/data/device.toml","prior.toml")
+    elif step=="recover":
         mount(command, HERE/"recover.py", "edge_check.py")
         mount(command,HERE.parents[2]/"tdclock/fanout_check.py","fanout.py")
         mount(command,args.proposal/"data/links.json","links.json")
