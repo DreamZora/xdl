@@ -319,6 +319,8 @@ def emit(table, plan):
     table["revision"] = "routed-observation-2" if plan["passes"] else "routed-observation-1"
     if Path("/extended.json").exists():
         table["revision"] = "routed-observation-3"
+    if Path("/targeted.json").exists():
+        table["revision"] = "routed-observation-4"
     table["wires"].extend(sorted(plan["active"]))
     added = []
     for dst, options in plan["choices"].items():
@@ -368,5 +370,8 @@ if __name__ == "__main__":
     plan, result = analyze(table, text, profiles, locate, "--passes" in sys.argv)
     if Path("/extended.json").exists():
         plan, result = extend(table, text, profiles, locate, plan)
+    if Path("/targeted.json").exists():
+        import targeted
+        plan, result = targeted.expand(table, text, profiles, locate, plan)
     emit(table, plan)
     print(json.dumps(result, indent=2))

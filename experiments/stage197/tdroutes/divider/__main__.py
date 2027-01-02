@@ -55,6 +55,10 @@ def mounts(args):
     if getattr(args, "extended", None):
         require(args.passes, "additional sources require --passes")
         mount(args.extended/"data/extended.json", "extended.json")
+    if getattr(args, "targeted", None):
+        require(args.extended, "targeted data also require the first cross-check")
+        mount(args.targeted/"data/targeted.json", "targeted.json")
+        mount(HERE/"targeted.py", "targeted.py")
     for folder, cases in [("pilot-eede0e55", PILOT), ("others-eede0e55", OTHERS),
                           ("reserve-7c96323e", RESERVE), ("fresh-8c07a164", FRESH)]:
         for case in cases:
@@ -165,6 +169,7 @@ def main():
     model = steps.add_parser("prepare")
     model.add_argument("--passes", action="store_true")
     model.add_argument("--extended", type=Path)
+    model.add_argument("--targeted", type=Path)
     model.set_defaults(action=prepare)
     p = steps.add_parser("produce")
     p.set_defaults(action=produce)
@@ -174,6 +179,7 @@ def main():
     c.add_argument("--production", required=True, type=Path)
     c.add_argument("--passes", action="store_true")
     c.add_argument("--extended", type=Path)
+    c.add_argument("--targeted", type=Path)
     args = parser.parse_args()
     os.umask(0o077)
     args.archive = args.archive.resolve(strict=True)

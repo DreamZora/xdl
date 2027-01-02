@@ -27,3 +27,19 @@ def install(profiles, locate):
             check(set(bits) <= {0,1} and tuple(source) not in codes, "repeated source")
             codes[tuple(source)] = dict(zip(keys, bits, strict=True))
     return sum(len(item["codes"]) for item in rows.values())
+
+
+def expand(table, text, profiles, locate, previous):
+    import paths
+    check(len(previous["paths"]) == 73 and len(previous["active"]) == 185, "before targeted")
+    added = install(profiles, locate)
+    plan, result = paths.analyze(table, text, profiles, locate, True)
+    former = previous["paths"]
+    current = plan["paths"]
+    retained = current.keys() & former.keys()
+    check(all(former[p] == current[p] for p in retained), "changed former route")
+    check(all(previous["active"][k] == plan["active"][k] for k in
+              previous["active"].keys() & plan["active"].keys()), "changed active fields")
+    result["targeted"] = dict(sources=added, retained=len(retained), added=len(current)-len(retained),
+                              withdrawn=len(former)-len(retained))
+    return plan, result

@@ -150,6 +150,10 @@ def compare(result):
     if Path("/extended.json").exists():
         plan, result["scope"] = extend(table, text, profiles, locate, plan)
         result["retained"] = result["scope"]["expansion"]["retained"]
+    if Path("/targeted.json").exists():
+        import targeted
+        plan, result["scope"] = targeted.expand(table, text, profiles, locate, plan)
+        result["retained"] = result["scope"]["targeted"]["retained"]
     hand, _, _ = feedback.read("hand", locate, fields)
     signature = [c.tables for c in feedback.chain(hand)]
     check(len(controls) == 936 and len(reference) == 1259, "control scope")

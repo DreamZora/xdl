@@ -80,3 +80,27 @@ extended=(--passes --extended "$p/routing-check-codes")
 沿用[空闲反例](../coverage.md#只用原校准检查闲置时的反证)和原地址窗口另找三个长线头的独立位置。按原批次、第一扩展批次、第二扩展批次区分，排除原工程与同物理端点。不得使用原本 1,042 个局部地址、已有真值、时钟或寄存控制字段；候选需跨位置重现，在相应目标闲置的逻辑块上仍变化的候选不得归属。若以单网改道查长线头，限定物理有向图上端点相同、长度和方向可核对、没有资源占用的支路；仅改本条接线，不允许动其他网或逻辑。不按一处有值认定整条长线配置齐全。
 
 追加交叉依赖：另两个同码分支在处置来源歧义之前还需一处南向二步线和一处南向六步线。按同一规则在其他工程查这两种接法，与原有六个端点另计；不碰它们下游的同码裁决。初次对全部地址逐点提取完整窗口超过原 180 秒预算。改为只在实际使用处提取窗口、再对全部候选地址检查每个未用位置。保留超时样本，不增大时间预算。
+
+### 在获准环境复跑定向来源对照
+
+保留 `p`、`ARCHIVE` 和 `run` 的原定义。以下为新的输出路径，已创建的试验目录不可复用。TD 重载需另有获准的本机安装目录、许可目录及独占执行时段。只交付原生的三个稿件时仍需使用先前留存的定向对照与扩展来源数据；新编制包本身不运行外部脚本。
+
+```bash
+probe=(taskset -c 3 python3 -B -m experiments.stage197.tdroutes.divider.probe --archive "$ARCHIVE")
+"${probe[@]}" --out "$p/source-census" inventory
+"${probe[@]}" --out "$p/source-offsite" inventory --measure
+"${probe[@]}" --out "$p/source-alternatives" detours --observations "$p/source-offsite"
+flock -x "$ARCHIVE/.td-session.lock" taskset -c 3 python3 -B -m experiments.stage197.tdroutes.reencode \
+    --mode encode --td-root "$TD" --license-dir "$LICENSE_DIR" \
+    --inputs "$p/source-alternatives/data" --out "$p/source-reload"
+"${probe[@]}" --out "$p/source-read" review --observations "$p/source-offsite" \
+    --detours "$p/source-alternatives" --vendor "$p/source-reload"
+choices=(--passes --extended "$p/routing-check-codes" --targeted "$p/source-read")
+"${run[@]}" --out "$p/source-model" prepare "${choices[@]}"
+"${run[@]}" --out "$p/source-native" produce --prepared "$p/source-model"
+"${run[@]}" --out "$p/source-check" compare "${choices[@]}" --production "$p/source-native"
+```
+
+`source-census/inventory.json` 按非目标位置统计原七种缺接法。`source-offsite/inventory.json` 增加两个同码入口和四个长线接法，先后顺序见 [TAILS 与 HEADS](offsite.py)。233 份归档分别验全帧与文件校验后再按原地址和闲置情况统计。用 [detours.py](detours.py) 只改普通输入网络的中间段，按原有向图复核每个接脚和前驱。重载必须显式使用 [板卡原始引脚约束](../../tdclock/systems.py)，不可采用工作区的空 `top.adc`。候选来源的前两个位置与后续位置分别看 [review](measure.py) 的 `targets`，各型号的替代路径与恢复先核对完整接线、属性和恢复帧。普通端点的原接法和行身份再在 `source-check/report.json` 复核。
+
+[合并接口](targeted.py)供本机实验在已执行 `gaps.install()` 和 `learn.extend(profiles)` 后调用 `targeted.install(profiles, locate)`，将 `source-read/data/targeted.json` 单独挂载到 `/targeted.json`。返回值统计所有已见来源，不是新增可用接法总数。三类长线头的 18 种观察只有四种为本次定向目标；保留另外 14 种只用于审查同码，不允许据此提供新的长线候选。

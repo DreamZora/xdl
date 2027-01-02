@@ -79,6 +79,35 @@ def prepare(args):
     require(proc.returncode == 0, "detour generation")
 
 
+def review(args):
+    from ...tdcarry.replay import calibration
+    args.original = args.archive/"tddata"
+    args.fields = args.archive/"tdhalves/d057b06b/fields.json"
+    args.hand = args.original/"others-eede0e55/hand_blink/default-1/td"
+    cmd = calibration(args)
+    groups = {key:[case for _,names in subset for case in names]
+              for key,subset in (("initial",ARCHIVES[:4]), ("training",ARCHIVES[4:8]), ("other",ARCHIVES[8:]))}
+    save_report(args.out/"batches.json", json.dumps(groups)+"\n")
+    cmd.extend(["--ro-bind", args.out/"batches.json", "/batches.json"])
+    for folder, items in ARCHIVES:
+        for name in items:
+            if name != "yadan_blink/default-1":
+                cmd.extend(["--ro-bind",args.original/folder/name/"td/design.bit", "/original/"+name])
+    src = HERE.parents[1]
+    for path, alias in [(HERE/"measure.py","measure.py"), (HERE/"learn.py","learn.py"),
+                        (HERE/"inspect_routes.py","inspect_routes.py"),(HERE/"paths.py","paths.py"),
+                        (src/"tdcarry/model.py","model.py"),(src/"tdclock/system_check.py","system_check.py"),
+                        (args.observations/"data/observations.json","samples.json"),
+                        (args.detours/"data","requested"),(args.vendor,"vendor")]:
+        cmd.extend(["--ro-bind",path.resolve(strict=True), "/"+alias])
+    for name in ("same","audit","conductors","gaps","sources","tiles","coverage","separate"):
+        cmd.extend(["--ro-bind", HERE.parent/(name+".py"), "/"+name+".py"])
+    proc = run([*cmd, "--bind", args.out/"data", "/out", "/usr/bin/python3", "-SB", "/measure.py"],
+               args.out/"review.log")
+    save_report(args.out/"report.json", proc.stdout)
+    require(proc.returncode == 0, "physical evidence")
+
+
 def main():
     cli = ArgumentParser(description=__doc__)
     cli.add_argument("--archive", type=Path, required=True)
@@ -90,6 +119,10 @@ def main():
     alt = steps.add_parser("detours")
     alt.set_defaults(action=prepare)
     alt.add_argument("--observations", type=Path, required=True)
+    verify = steps.add_parser("review")
+    verify.set_defaults(action=review)
+    for name in ("observations", "detours", "vendor"):
+        verify.add_argument("--"+name, type=Path, required=True)
     args = cli.parse_args()
     args.archive = args.archive.resolve(strict=True)
     args.extended = args.archive/"tdcarry/routing-verify-1"
