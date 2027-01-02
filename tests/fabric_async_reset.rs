@@ -2,7 +2,7 @@
 //! simulator. A separate two-byte readback checks the physical connections.
 use std::{collections::BTreeMap, fs, process::Command};
 use xumi::{
-    fabric::{description, synth::synthesize, Circuit, Net},
+    fabric::{description, synth::synthesize, Circuit, Device, Net},
     ir::Design,
     project::Project,
 };
@@ -95,7 +95,11 @@ impl Model {
 
     fn with_device(design: &Design, part: &str) -> Self {
         let device = description::compile(part).unwrap().device;
-        let Circuit { cells } = synthesize(design, &device).unwrap();
+        Self::map(design, &device)
+    }
+
+    fn map(design: &Design, device: &Device) -> Self {
+        let Circuit { cells } = synthesize(design, device).unwrap();
         let ground = cells.len();
         let mut wires = vec![0; ground + 1];
         let mut names = BTreeMap::new();
@@ -312,6 +316,50 @@ fn shared_button_releases_only_domains_with_two_real_edges() {
         m.settle();
         assert_eq!(m.wires[ready], HIGH);
     }
+}
+
+#[test]
+fn original_event_bridge_counts_falling_edges_only_in_the_destination() {
+    let source = design(BRIDGE);
+    let mut library = description::compile(DEVICE).unwrap().device;
+    let other = description::compile(&DEVICE.replace("rising", "falling"))
+        .unwrap()
+        .device;
+    library.sites.extend(
+        other
+            .sites
+            .into_iter()
+            .filter(|s| s.kind.ends_with("_falling")),
+    );
+    let mut m = Model::map(&source, &library);
+    for f in &m.flops {
+        assert_eq!(f.falling, f.clock == m.names["clk_dst"]);
+    }
+    m.check_pair("clk_src", "rst_n");
+    m.check_pair("clk_dst", "rst_n");
+    let ready = m.names["ready_in"];
+    m.drive_reset("rst_n", 0);
+    m.drive_reset("rst_n", HIGH);
+    for clock in ["clk_src", "clk_dst"] {
+        for _ in 0..6 {
+            m.rise(clock);
+            m.settle();
+            assert_eq!(m.wires[ready], 0);
+        }
+    }
+    for _ in 0..2 {
+        m.edge("clk_dst", true);
+        m.rise("clk_dst");
+    }
+    for expected in [0, HIGH] {
+        m.rise("clk_src");
+        m.settle();
+        assert_eq!(m.wires[ready], expected);
+    }
+    library.sites.retain(|s| s.kind != "adff_low_1_falling");
+    assert!(synthesize(&source, &library)
+        .unwrap_err()
+        .contains("adff_low_1_falling"));
 }
 
 #[test]
