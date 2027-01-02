@@ -68,7 +68,26 @@ def scarce(exe):
     broken = changed(test, DEVICE, b',e="ten"', b',e="nibble"')
     build(exe, broken, error="E_IMPLEMENT")
     require(build(exe, test, "-P", "KEY=3", "--seed", "1")[1] == first, "wiring recovery")
-    return dict(cases=cases, wrong_source="E_IMPLEMENT", restored=True)
+    # Use the same comparator with live state, ten masks and two LED paths.
+    system = inputs(d / "feedback", EXPERIMENTS / "stage197/tdcarry/divider.xum")
+    combined = []
+    for key in (3, 0, 2, 1, 3):
+        report, files = build(exe, system, "-P", f"KEY={key}", "--seed", "1")
+        image = files["image.bit"]
+        require(image == (1 << key).to_bytes(2, "little"), key)
+        cells = json.loads(files["circuit.json"])["cells"]
+        layout = json.loads(files["layout.json"])
+        sites = report["device_bindings"]["sites"]
+        bound = {sites[i]["name"]: c for i, c in zip(layout["sites"], cells, strict=True)}
+        require(len(bound) == len(cells) == 79 and not any(layout["routes"].values()), key)
+        enable = bound["terminal"]["outputs"]["O"]
+        require(bound["pad"]["inputs"]["EN"] == enable == bound["toggle"]["inputs"]["I1"], key)
+        masks = [c for c in cells if c["kind"] == "truth:0100"]
+        require(len(masks) == 10 and all(c["inputs"]["I1"] == enable for c in masks), key)
+        combined.append(dict(key=key, image=image.hex(), mapping=report["mapping"]))
+    build(exe, system, "-P", "KEY=4", error="E_CONSTRAINT")
+    return dict(cases=cases, wrong_source="E_IMPLEMENT", restored=True,
+                combined=combined, missing_clear="E_CONSTRAINT")
 
 
 def fracture(exe):

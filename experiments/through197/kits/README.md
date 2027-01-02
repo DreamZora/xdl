@@ -35,7 +35,7 @@ bash experiments/through197/kits/images.sh gatemate
 
 ## 固定门之间的一张表
 
-第 24 组 `features/scarce.json` 只给[七位置比较器](../../stage187/logic/scarce/README.md)的四位窗口提供可编程表。KEY 依次为 3、0、2、1、4、3，检查六份两字节镜像、四根实际输入和首尾交付。故意接错消费端，须拒绝；恢复原线后再查原稿。此处不含分频灯的清零条件。
+第 24 组 `features/scarce.json` 只给[七位置比较器](../../stage187/logic/scarce/README.md)的四位窗口提供可编程表。KEY 依次为 3、0、2、1、4、3，检查六份两字节镜像、四根实际输入和首尾交付。故意接错消费端，须拒绝；恢复原线后再查原稿。独立比较器允许 4。另在 `combined` 中检查[完整反馈](../../stage187/logic/scarce/feedback/README.md)，同一个判断必须驱动十路清零及两份灯状态。该实现缺少位 12 的清零线，故 KEY=4 应在展开时被拒绝。
 
 [Actions 53275669010](https://github.com/DreamZora/xumi/actions/runs/53275669010/job/164986398118) 使用 `59d5807e`。两套程序均选用 `exact-cut-2`，[六次交付](evidence/53275669010/physical/features/scarce.json)分别为 `08 00`、`01 00`、`04 00`、`02 00`、`10 00` 和 `08 00`。错接返回 `E_IMPLEMENT`，撤回恢复。[24 组功能](evidence/53275669010/physical.tar.xz)一致，每套另通过八组技能示例及 30 份 iCE40、18 份 GateMate 无板回放。该程序的完整反馈问题保留在[同机对照](../../stage187/logic/scarce.md#别让其他支路提供的固定门打乱当前子树)。
 
