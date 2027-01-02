@@ -40,7 +40,10 @@ def toggle(inventory, image, *positions):
         offset = inventory.offsets[far]
         data = list(WORDS.unpack_from(changed, offset))
         data[word] ^= 1 << bit
-        data[50] = ecc(data)
+        # The check field shares word 50 with 19 real configuration bits.
+        # Preserve those bits even when the edit itself targets this word.
+        data[50] &= ~0x1fff
+        data[50] |= ecc(data)
         WORDS.pack_into(changed, offset, *data)
     return changed
 
