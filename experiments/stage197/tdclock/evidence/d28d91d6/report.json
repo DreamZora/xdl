@@ -1,0 +1,128 @@
+{
+  "column": {
+    "changed": [
+      0,
+      10,
+      10,
+      20,
+      0
+    ],
+    "absolute": 100,
+    "unused_trunk_values": 50,
+    "unused_wrong": 0,
+    "shared": 6,
+    "faults": [
+      "duplicated shared write",
+      "inconsistent tap",
+      "missing active trunk",
+      "missing active trunk",
+      "stale trunk"
+    ],
+    "restored": true
+  },
+  "neighbor": {
+    "changed": [
+      0,
+      11,
+      11,
+      22,
+      0
+    ],
+    "absolute": 110,
+    "unused_trunk_values": 40,
+    "unused_wrong": 0,
+    "shared": 5,
+    "faults": [
+      "duplicated shared write",
+      "inconsistent tap",
+      "missing active trunk",
+      "missing active trunk",
+      "stale trunk"
+    ],
+    "restored": true
+  },
+  "vertical": {
+    "changed": [
+      0,
+      11,
+      11,
+      22,
+      0
+    ],
+    "absolute": 110,
+    "unused_trunk_values": 40,
+    "unused_wrong": 0,
+    "shared": 5,
+    "faults": [
+      "duplicated shared write",
+      "inconsistent tap",
+      "missing active trunk",
+      "missing active trunk",
+      "stale trunk"
+    ],
+    "restored": true
+  },
+  "horizontal": {
+    "changed": [
+      0,
+      12,
+      12,
+      24,
+      0
+    ],
+    "absolute": 120,
+    "unused_trunk_values": 30,
+    "unused_wrong": 0,
+    "shared": 4,
+    "faults": [
+      "duplicated shared write",
+      "inconsistent tap",
+      "missing active trunk",
+      "missing active trunk",
+      "stale trunk"
+    ],
+    "restored": true
+  },
+  "diagonal": {
+    "changed": [
+      0,
+      12,
+      12,
+      24,
+      0
+    ],
+    "absolute": 120,
+    "unused_trunk_values": 30,
+    "unused_wrong": 0,
+    "shared": 4,
+    "faults": [
+      "duplicated shared write",
+      "inconsistent tap",
+      "missing active trunk",
+      "missing active trunk",
+      "stale trunk"
+    ],
+    "restored": true
+  },
+  "east": {
+    "changed": [
+      0,
+      10,
+      10,
+      20,
+      0
+    ],
+    "absolute": 100,
+    "unused_trunk_values": 50,
+    "unused_wrong": 0,
+    "shared": 6,
+    "faults": [
+      "duplicated shared write",
+      "inconsistent tap",
+      "missing active trunk",
+      "missing active trunk",
+      "stale trunk"
+    ],
+    "restored": true
+  }
+}

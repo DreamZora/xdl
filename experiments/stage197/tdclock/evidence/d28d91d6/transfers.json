@@ -1,0 +1,170 @@
+{
+  "column": {
+    "0": {
+      "links": 16,
+      "changed": 0
+    },
+    "3": {
+      "links": 16,
+      "changed": 20
+    },
+    "1": {
+      "links": 19,
+      "changed": 10
+    },
+    "2": {
+      "links": 19,
+      "changed": 10
+    },
+    "4": {
+      "links": 16,
+      "changed": 0
+    },
+    "patterns": {
+      "001": 6,
+      "011": 4,
+      "101": 4,
+      "111": 6
+    }
+  },
+  "neighbor": {
+    "0": {
+      "links": 17,
+      "changed": 0
+    },
+    "3": {
+      "links": 17,
+      "changed": 22
+    },
+    "1": {
+      "links": 19,
+      "changed": 11
+    },
+    "2": {
+      "links": 19,
+      "changed": 11
+    },
+    "4": {
+      "links": 17,
+      "changed": 0
+    },
+    "patterns": {
+      "001": 5,
+      "011": 6,
+      "101": 6,
+      "111": 5
+    }
+  },
+  "vertical": {
+    "0": {
+      "links": 17,
+      "changed": 0
+    },
+    "3": {
+      "links": 17,
+      "changed": 22
+    },
+    "1": {
+      "links": 19,
+      "changed": 11
+    },
+    "2": {
+      "links": 19,
+      "changed": 11
+    },
+    "4": {
+      "links": 17,
+      "changed": 0
+    },
+    "patterns": {
+      "001": 5,
+      "011": 6,
+      "101": 6,
+      "111": 5
+    }
+  },
+  "horizontal": {
+    "0": {
+      "links": 18,
+      "changed": 0
+    },
+    "3": {
+      "links": 18,
+      "changed": 24
+    },
+    "1": {
+      "links": 19,
+      "changed": 12
+    },
+    "2": {
+      "links": 19,
+      "changed": 12
+    },
+    "4": {
+      "links": 18,
+      "changed": 0
+    },
+    "patterns": {
+      "001": 4,
+      "011": 8,
+      "101": 8,
+      "111": 4
+    }
+  },
+  "diagonal": {
+    "0": {
+      "links": 18,
+      "changed": 0
+    },
+    "3": {
+      "links": 18,
+      "changed": 24
+    },
+    "1": {
+      "links": 19,
+      "changed": 12
+    },
+    "2": {
+      "links": 19,
+      "changed": 12
+    },
+    "4": {
+      "links": 18,
+      "changed": 0
+    },
+    "patterns": {
+      "001": 4,
+      "011": 8,
+      "101": 8,
+      "111": 4
+    }
+  },
+  "east": {
+    "0": {
+      "links": 16,
+      "changed": 0
+    },
+    "3": {
+      "links": 16,
+      "changed": 20
+    },
+    "1": {
+      "links": 19,
+      "changed": 10
+    },
+    "2": {
+      "links": 19,
+      "changed": 10
+    },
+    "4": {
+      "links": 16,
+      "changed": 0
+    },
+    "patterns": {
+      "001": 6,
+      "011": 4,
+      "101": 4,
+      "111": 6
+    }
+  }
+}

@@ -17,3 +17,19 @@ prepare=(variants --initial "$PRIVATE/local" --fanout local "${training[@]}")
 "${encode[@]}" --inputs "$PRIVATE/local-moves/inputs" --out "$PRIVATE/local-load"
 "${lanes[@]}" "${prepare[@]}" --transfers "$PRIVATE/local-load" --out "$PRIVATE/local-read"
 ```
+
+用 [Actions 53263409507](https://github.com/DreamZora/xumi/actions/runs/53263409507) 的 `11df2ab2`，本机 `de3b1d3b` 先编制器件与生成全部 30 个原生结果。之后才采集分开位置的 TD 布局及轨号变化，最后用 `d28d91d6` 引入的检查器独立核对：
+
+```bash
+fanout=(python3 -B -m experiments.stage197.tdclock.fanout --kit "$KIT"
+        --primary "$PRIVATE/split-load" --rest "$PRIVATE/next-load" --local "$PRIVATE/local-load")
+"${fanout[@]}" --out "$PRIVATE/combined"
+"${lanes[@]}" collect --group remote "${td[@]}" --out "$PRIVATE/remote"
+move=(variants --initial "$PRIVATE/remote" --fanout remote "${training[@]}")
+"${lanes[@]}" "${move[@]}" --out "$PRIVATE/remote-moves"
+"${encode[@]}" --inputs "$PRIVATE/remote-moves/inputs" --out "$PRIVATE/remote-load"
+"${lanes[@]}" "${move[@]}" --transfers "$PRIVATE/remote-load" --out "$PRIVATE/remote-read"
+"${fanout[@]}" --compare "$PRIVATE/remote-load" "$PRIVATE/combined" --out "$PRIVATE/score"
+```
+
+[模型与交集](evidence/d28d91d6/model.json) · [重载、轨号、位值变化](evidence/d28d91d6/transfers.json) · [字节复核和故障](evidence/d28d91d6/report.json)。`absolute` 是两处声明的干线位并集和两组末级选择；另查七处支路其他干线位的值，不对其他未使用的末级选择作出推定。
