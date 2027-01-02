@@ -3,13 +3,24 @@ pub(super) mod report;
 
 use super::{load, receipt, Description, HELP};
 use serde_json::{json, Value};
-use std::{collections::BTreeMap, path::Path};
+use std::{collections::BTreeMap, fs, path::Path};
+use xumi::fabric::{
+    encode::{decode, Readback},
+    Write,
+};
 
 pub(super) fn entries(value: &Value) -> &[Value] {
     value.as_array().map_or(&[], Vec::as_slice)
 }
 
-fn site(desc: &Description, name: &str) -> Result<Value, String> {
+fn satisfied(image: &Readback, write: Write) -> bool {
+    image
+        .bit(write >> 1)
+        .expect("checked configuration address")
+        == (write & 1 != 0)
+}
+
+fn site(desc: &Description, name: &str, image: Option<&Readback>) -> Result<Value, String> {
     let (id, site) = desc
         .device
         .sites
@@ -44,10 +55,27 @@ fn site(desc: &Description, name: &str) -> Result<Value, String> {
     if bindings.is_null() {
         result["resources"] = json!(site.resources);
     }
+    if let Some(image) = image {
+        result["compatible"] = json!(site.writes.iter().all(|&w| satisfied(image, w)));
+        // The fields encode a logical one, possibly at opposite polarities.
+        // An unused mode can disagree with itself; don't infer a value then.
+        let values: Vec<_> = site
+            .params
+            .iter()
+            .map(|fields| {
+                let (&first, rest) = fields.split_first()?;
+                let value = satisfied(image, first);
+                rest.iter()
+                    .all(|&w| satisfied(image, w) == value)
+                    .then_some(value)
+            })
+            .collect();
+        result["values"] = values.into();
+    }
     Ok(result)
 }
 
-fn switch(desc: &Description, name: &str) -> Result<Value, String> {
+fn switch(desc: &Description, name: &str, image: Option<&Readback>) -> Result<Value, String> {
     let bindings = &desc.bindings;
     if bindings.is_null() {
         return Err("compact switches have no names; query a configuration bit instead".into());
@@ -72,12 +100,19 @@ fn switch(desc: &Description, name: &str) -> Result<Value, String> {
             );
         }
     }
-    Ok(json!({
+    let mut result = json!({
         "switch":name, "line":edge["line"], "from":wire(&edge["from"]), "to":wire(&edge["to"]),
         "from_id":edge["from"],"index":edge["index"],"to_id":edge["to"],
         "invert":edge["invert"],"delay_ps":edge["delay_ps"],"writes":edge["writes"],
         "claims":edge["claims"],"share":edge["share"],"corners":corners
-    }))
+    });
+    if let Some(image) = image {
+        let from = edge["from"].as_u64().expect("compiled wire") as usize;
+        let index = edge["index"].as_u64().expect("compiled switch") as usize;
+        let writes = desc.graph.settings(desc.graph.edges[from][index]);
+        result["compatible"] = json!(writes.iter().all(|&w| satisfied(image, w)));
+    }
+    Ok(result)
 }
 
 // A bit can have multiple possible owners, including mutually exclusive ones.
@@ -145,12 +180,24 @@ fn owners(desc: &Description, bits: &mut BTreeMap<u32, Vec<Value>>) {
 fn inspect(dir: &Path, selectors: &[[String; 2]]) -> Result<Value, String> {
     let (desc, data, id) = load(dir).map_err(|e| format!("E_DEVICE_DATA: {e}"))?;
     let mut result = receipt(&desc, data, id);
+    let (image, selectors) = match selectors {
+        [[flag, file], rest @ ..] if flag == "--image" => {
+            let bytes = fs::read(file).map_err(|e| format!("{file}: {e}"))?;
+            let readback = decode(&desc.device, &bytes).map_err(|e| format!("{file}: {e}"))?;
+            result["image"] = json!({
+                "bytes":bytes.len(), "packets":readback.packets,
+                "skipped":readback.skipped, "trimmed_bytes":readback.trimmed_bytes
+            });
+            (Some(readback), rest)
+        }
+        _ => (None, selectors),
+    };
     let mut bits = BTreeMap::new();
     let mut matches = Vec::new();
     for [kind, value] in selectors {
         matches.push(match kind.as_str() {
-            "--site" => site(&desc, value)?,
-            "--switch" => switch(&desc, value)?,
+            "--site" => site(&desc, value, image.as_ref())?,
+            "--switch" => switch(&desc, value, image.as_ref())?,
             "--bit" => {
                 let bit = value
                     .parse::<u32>()
@@ -168,7 +215,12 @@ fn inspect(dir: &Path, selectors: &[[String; 2]]) -> Result<Value, String> {
         owners(&desc, &mut bits);
         for item in &mut matches {
             if let Some(bit) = item["bit"].as_u64() {
-                item["owners"] = json!(bits[&(bit as u32)]);
+                let bit = bit as u32;
+                item["owners"] = json!(bits[&bit]);
+                if let Some(image) = &image {
+                    item["value"] = json!(image.bit(bit));
+                    item["sent"] = json!(image.sent(bit));
+                }
             }
         }
     }

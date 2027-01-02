@@ -14,13 +14,14 @@ use xumi::fabric::{
 
 const HELP: &str = "Usage: xumi device check DIR
        xumi device compile DIR --out NEW_DIR
-       xumi device inspect DIR [--site NAME | --switch NAME | --bit N]...
+       xumi device inspect DIR [--image FILE] [--site NAME | --switch NAME | --bit N]...
        xumi device inspect --report FILE
        xumi device diff DIR BEFORE AFTER [--instance PATH]
 Check a named device.toml, a compiled device.pir.json or a compact device.json
 and switches.bin pair. Compile a schema 2 device.toml into a standalone package.
 Use the directory directly with xumi implement --device-data DIR.
 Inspect physical declarations or explain a saved native report or rejection.
+With --image, check the entire binary image and read back configuration values.
 Diff compares two complete implementation directories against the same device.
 No design, board constraints or external tools are needed.";
 
