@@ -34,3 +34,17 @@ encode=(flock -x "$ARCHIVE/.td-session.lock" taskset -c 3 python3 -B -m experime
 - 手写控制得到 D、CE、RST、时钟分别为 10、12、4、7 个不同响应地址；其中 D 与 CE 的原始通路分别有 2、3 段，另有 4 段的两条改路。RST 的共同入口再用原位置训练的 9 位实际选源码，两条分支分别有 1、2 段。时钟在已声明共用段之后两侧各 4 段。换轨若使 0 轨首次被使用，另需其 5 位公共选择，不能把它们重复计入支路。所有受测通路以目标导体为观察边界，不把未入图的输出寄存器端点当成已知独立开关。
 - 预计在 3,139 处之上合计 3,181 处。目标保持原程序、原灯 KEY=3 和零初值，依次验原、只换 D、只换 CE、只换 RST、只换输出时钟、前三者同时换、四者全换。预期对原变位数 0、10、12、4、12、26、38。再把 14 个片内用户全部改为 0 轨，P23 单独保留 3 轨、同步改 0 轨、改 0 轨且其余三路全换，预期变化 47、49、75 位（释放旧 5 位共用段、新输出末段切换 7 位）。最后恢复原稿。
 - 原始未覆盖的 RC、物理端点和电气行为仍属缺项。若有其他位变动、同一组的响应与手写对照不一致、已有通路断开或需要替代图，则保存首差，不把原先预测标为通过。
+
+## 在实际分频灯上换线
+
+使用带共享复位线路的原 3,139 位包（ARCHIVE 中的 `tdcarry/reset-plan-1/data`），生产前只暴露这份描述、约束和手写对照的校准结果。输出寄存器四个脚的作用分别为 D = 沿前灯态取反、CE = 终值、RST = 两级释放的第二级、CLK = 参考时钟。主逻辑 14 处 CLK 的换轨要求不变，另选垫内时钟。每条实测支路都在图内逐导体占用和选线。沿途只声明对**整条通路**观测的联合码，不能拆解成多个已验证的独立开关。两条 RST 路线复用同一个额外的 9 位入口和上游复位干线。相反设置与未选择的通路在最终值上仍须检查。
+
+```bash
+"${paths[@]}" prepare --training "$PRIVATE/read" --out "$PRIVATE/plan"
+taskset -c 3 python3 -B -m experiments.stage197.tdpads.deliver --kit "$KIT" \
+    --prepared "$PRIVATE/plan" --out "$PRIVATE/native"
+"${paths[@]}" references --production "$PRIVATE/native" --out "$PRIVATE/reference"
+"${encode[@]}" --inputs "$PRIVATE/reference/samples" --out "$PRIVATE/direct"
+```
+
+`plan/data` 的 `device.toml` 和 `base.json`、`all.json`、`restore.json` 直接替代上次的显式输入。其他各稿只变 `disabled_switches`。不能从 `all` 推断 P23 也改过轨；验最后一只用户一起换轨要用 `zero`。

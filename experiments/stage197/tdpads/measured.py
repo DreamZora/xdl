@@ -11,8 +11,6 @@ from pads import load
 from pins import at, changes
 from trees import connect, endpoints, track
 from readback import reject
-from predict import predictor
-import check as known
 
 
 START = dict(d="x2y1_f4", ce="x2y2_f7", rst="x3y2_w6beg3")
@@ -88,6 +86,8 @@ def verified(sample, text):
 
 
 def training(report):
+    from predict import predictor
+    import check as known
     topology(report)
     table = tomllib.loads(Path("/before/device.toml").read_text())
     offsets = set(table["modes"]["ten"]["nodes"][0]["offsets"])

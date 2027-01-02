@@ -16,41 +16,63 @@ SAMPLES = {"d": "others-eede0e55/hand_blink/default-7", "ce":"others-eede0e55/ha
 
 def main():
     cli = ArgumentParser(description=__doc__)
-    cli.add_argument("action", choices=("controls","training"))
-    for field in ("out","archive"):
-        cli.add_argument("--"+field,type=Path,required=True)
-    cli.add_argument("--samples",type=Path)
+    for name in ("out", "archive"):
+        cli.add_argument("--"+name, type=Path, required=True)
+    steps = cli.add_subparsers(dest="action", required=True)
+    for name, options in (("controls", ()), ("training", ("samples",)), ("prepare", ("training",)),
+                          ("references", ("production",)), ("audit", ("samples","training","production","prior"))):
+        sub = steps.add_parser(name)
+        for option in options:
+            sub.add_argument("--"+option, type=Path, required=True)
     args = cli.parse_args()
     os.umask(0o077)
-    out = args.out.resolve()
+    args.out = out = args.out.resolve()
     out.mkdir()
     archive = args.archive.resolve(strict=True)
-    args.out = out
     args.original = archive/"tddata"
     args.fields = archive/"tdhalves/d057b06b/fields.json"
     args.hand = args.original/"others-eede0e55/hand_blink/default-1/td"
-    trial = args.action == "training"
-    command = calibration(args) if trial else inspector()
-    for key, path in SAMPLES.items():
-        command.extend(["--ro-bind", archive/"tddata"/path/"td/design.pnl", "/"+key+".pnl"])
-        if trial:
-            command.extend(["--ro-bind", archive/"tddata"/path/"td/design.bit", "/"+key+".bit"])
-    command.extend(["--ro-bind", HERE/"branches.py", "/branches.py"])
-    if trial:
-        command.extend(["--ro-bind", args.samples.resolve(strict=True), "/samples",
-                        "--ro-bind", HERE/"pads.py","/pads.py","--ro-bind",HERE/"measured.py","/measured.py",
-                        "--ro-bind",archive/"tdcarry/reset-plan-1/data/device.toml","/before/device.toml",
-                        "--ro-bind",archive/"tdroutes/grid-own-99b982b4/model/inferred.json","/profiles.json",
-                        "--ro-bind",archive/"tdgraph/b919edc3/td/x0y0_x40y71_dr_object.dmp","/graph"])
-    else:
-        command.extend(["--ro-bind", archive/"td/20270101-066b90fb/hand_blink/default-7/inputs/top.adc", "/adc"])
-    (out/"samples").mkdir()
-    filename = "/measured.py" if trial else "/branches.py"
-    proc = run([*command,"--bind",out/"samples","/out","/usr/bin/python3","-SB",filename,args.action],
+    action = args.action
+    command = calibration(args) if action=="training" else inspector()
+
+    def mount(path, alias):
+        command.extend(["--ro-bind",path.resolve(strict=True),"/"+alias])
+
+    for name in ("branches", "pads", "measured", "selection", "port_map"):
+        mount(HERE/(name+".py"), name+".py")
+    if action in ("controls","training"):
+        for key, path in SAMPLES.items():
+            mount(args.original/path/"td/design.pnl", key+".pnl")
+            if action=="training":
+                mount(args.original/path/"td/design.bit", key+".bit")
+        mount(archive/"td/20270101-066b90fb/hand_blink/default-7/inputs/top.adc", "adc")
+    if action in ("training","audit"):
+        mount(args.samples, "samples")
+        mount(archive/"tdgraph/b919edc3/td/x0y0_x40y71_dr_object.dmp", "graph")
+    if action in ("training","prepare","audit"):
+        mount(archive/"tdcarry/reset-plan-1/data", "before")
+    if action=="training":
+        mount(archive/"tdroutes/grid-own-99b982b4/model/inferred.json", "profiles.json")
+    if action in ("prepare","audit"):
+        mount(args.training/"samples/codes.json", "codes.json")
+    if action in ("references","audit"):
+        mount(archive/"td/20270101-066b90fb/yadan_blink/default-1/inputs/top.adc", "adc")
+        mount(archive/"tdroutes/divider-td-1/base/td/check.pnl", "original")
+        mount(archive/"tdroutes/divider-td-1/all/td/check.pnl", "cores")
+        mount(args.production/"status.json", "status.json")
+    if action=="audit":
+        mount(args.production, "native")
+        mount(args.prior, "prior")
+        mount(HERE.parent/"tdclock/fanout_check.py","fanout.py")
+        mount(HERE/"read_paths.py","read_paths.py")
+    folder = out/("data" if action=="prepare" else "samples")
+    folder.mkdir()
+    main_file = dict(controls="branches", training="measured", audit="read_paths").get(action, "port_map")
+    proc = run([*command,"--bind",folder,"/out","/usr/bin/python3","-SB","/"+main_file+".py",action],
                out/"check.log")
     if proc.stdout:
         save_report(out/"report.json",proc.stdout)
-    require(proc.returncode == 0, args.action)
+    require(proc.returncode == 0, action)
 
 
 if __name__ == "__main__":
