@@ -1,0 +1,81 @@
+{
+  "controls": {
+    "x3y54z0": [
+      0,
+      6,
+      3,
+      3,
+      0
+    ],
+    "x3y54z1": [
+      0,
+      6,
+      3,
+      3,
+      0
+    ],
+    "x3y54z2": [
+      0,
+      6,
+      3,
+      3,
+      0
+    ],
+    "x3y54z3": [
+      0,
+      6,
+      3,
+      3,
+      0
+    ],
+    "x38y4z0": [
+      0,
+      6,
+      3,
+      3,
+      0
+    ],
+    "x38y4z1": [
+      0,
+      6,
+      3,
+      3,
+      0
+    ],
+    "x38y4z2": [
+      0,
+      6,
+      3,
+      3,
+      0
+    ],
+    "x38y4z3": [
+      0,
+      6,
+      3,
+      3,
+      0
+    ]
+  },
+  "generated": 40,
+  "fields": 240,
+  "packets_per_projection": 1260,
+  "payload_frames": 1259,
+  "bytes_per_projection": 624470,
+  "negative": {
+    "extra_value": "unclaimed field",
+    "reset_lane": "control value",
+    "enable_polarity": "control value"
+  },
+  "rollback": true,
+  "timing": "not_verified",
+  "board": "not_run",
+  "revision": "62cb52613fc84d1c982c0ba747d90a870b5a98f597ff70dfa7a21a2a6c551c56",
+  "rejected": {
+    "opposed": "E_IMPLEMENT",
+    "absent": "E_IMPLEMENT",
+    "priority": "E_DEVICE_DATA",
+    "foreign": "E_IMPLEMENT"
+  },
+  "split_equivalent": true
+}

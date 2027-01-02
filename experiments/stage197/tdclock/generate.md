@@ -25,3 +25,5 @@ taskset -c 12 python3 -B -m experiments.stage197.tdclock.generate \
 ```
 
 [采集入口](generate.py)先使用[独立构造和验收器](generate_check.py)的准备部分生成声明。每个原生进程只见到 Xumi 及运行库、声明、引脚、当前源码和独立输出目录，不能访问其他稿件。各场景的正式生产结束后，验收进程再同时挂载 TD 控制和原生结果。按 `report.json` 的 `controls` 读各位置的变位数；`negative` 为传输和模式反例，`rejected` 为无交付的坏输入。无原件时停止。复核必须另建目录，不覆盖旧控制或记录。
+
+[结果及反例](../../../docs/stage-194-eg4-registers.md) · [汇总](evidence/aa2cef12/report.json)。八片使用的预测文件来自 `5db6a3ee`，TD 对照为 `92ccea09` 的 test 组。本轮生产和核对使用 `aa2cef12`，第一次即按原判据通过。
