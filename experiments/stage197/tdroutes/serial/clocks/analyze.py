@@ -28,6 +28,19 @@ def measure(label, plan):
     return parse((root/"td/design.bit").read_bytes(), "yadan_monitor")
 
 
+def physical_input(dst,src,row):
+    if not row:
+        check(kind(dst) in ("vpbxt","vpbxb","gckiob_","hpspx","gclkiob_","hspxr","gckio","vpmxb","vtk"),
+              "missing ordinary input")
+        return "dedicated"
+    if kind(dst) in ("gclk", "iovpbxt"):
+        check(re.fullmatch(r"x\d+y18_vpbx3[tb]",src) and row == [src.split("_")[0]+"_"+src],
+              "wrong scoped predecessor")
+        return "scoped"
+    check(row.count(src)==1, "parallel or missing")
+    return "direct"
+
+
 def audit(result):
     source, plans = jobs()
     samples = defaultdict(dict)
@@ -58,7 +71,7 @@ def audit(result):
     entry_cal = json.loads(Path("/entry.json").read_bytes())["switches"]
     for dst,row in effects.items():
         check(observed[dst].keys()=={source[dst]}, "competing source")
-        check(not incoming[dst] or incoming[dst].count(source[dst])==1, "parallel or missing")
+        totals[physical_input(dst,source[dst],incoming[dst])] += 1
         check(set(incoming[dst]).intersection(source.keys()) <= {source[dst]}, "competing driver")
         if dst in links:
             check(kind(dst)=="clk_s" and not row, "disputed leaf")
