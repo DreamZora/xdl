@@ -148,3 +148,5 @@ taskset -c 3 python3 -B -m experiments.stage197.tdcarry.whole.increments \
 第 12 份合包沿用上面的 `increments`，增加独立输入 `modes-ingress-analysis-2/data/extra.json`，完整选项为 `--routes 4 --modes 1 --mode-ownership --combined 12=reset,ties,output,routes,modes,helper,taps,enables,leaves,fx,unused,ingress`。用[库存复查](inventory.py)分别核实选中写请求、允许复用的位置、仅核实读值的未选时钟位和其余主帧位置。
 
 `55659f232` 之后如再加入两个输入、全局时钟上游、P23 激活和单独的配置组，要求原有 98 处共享完全保留。新增的共享仅允许另一组在时钟输入焊盘的第一处既有写位上触发。核实 2 个独立配置值仅属于该组，不按单一焊盘复用推断整组成立。检查旧的 P34 接线已经断开，实际路径依次经过两个新增开关再到旧干线入口，两个开关在同一条钟网上生效。故意保留旧入口、把第一个选择换到另一张网或删除一处配置都必须拒绝。
+
+第 13 份合包的 `increments` 另挂 `tdcarry/transport-inv-train-2/data/fields.json` 与 `tdpads/activation-1/data/extra.json`，按 `--routes 4 --modes 1 --mode-ownership --combined 13=reset,ties,output,routes,modes,helper,taps,enables,leaves,fx,unused,ingress,boundary` 核实。以第二个独立配置组必须在活动 P34 上绑定作为额外条件，不能只在图上统计。

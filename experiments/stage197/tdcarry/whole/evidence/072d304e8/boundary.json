@@ -1,0 +1,712 @@
+{
+  "revision": "d1bfd340b15ad125eb5839a5dc7c19a94eb9c9af30af8b0e79e520d569beb5aa",
+  "python": "3.14.4",
+  "baseline": 2927,
+  "cases": {
+    "base": {
+      "reset": {
+        "covered": 3165,
+        "remaining_ones": 332,
+        "new_writes": 238
+      },
+      "ties": {
+        "covered": 3313,
+        "remaining_ones": 311,
+        "new_writes": 386
+      },
+      "helper": {
+        "covered": 2959,
+        "remaining_ones": 392,
+        "new_writes": 32
+      },
+      "output": {
+        "covered": 3207,
+        "remaining_ones": 317,
+        "new_writes": 280
+      },
+      "routes": {
+        "covered": 3409,
+        "remaining_ones": 289,
+        "new_writes": 482
+      },
+      "modes": {
+        "covered": 3002,
+        "remaining_ones": 355,
+        "new_writes": 75
+      },
+      "combined": {
+        "covered": 4386,
+        "remaining_ones": 19,
+        "new_writes": 1459
+      },
+      "separate_union": {
+        "groups": [
+          "boundary",
+          "enables",
+          "fx",
+          "helper",
+          "ingress",
+          "leaves",
+          "modes",
+          "output",
+          "reset",
+          "routes",
+          "taps",
+          "ties",
+          "unused"
+        ],
+        "covered": 4386,
+        "additional_ones": 379,
+        "remaining": {
+          "bits": 19,
+          "frames": 14
+        }
+      }
+    },
+    "zero": {
+      "reset": {
+        "covered": 3165,
+        "remaining_ones": 332,
+        "new_writes": 238
+      },
+      "ties": {
+        "covered": 3313,
+        "remaining_ones": 311,
+        "new_writes": 386
+      },
+      "helper": {
+        "covered": 2959,
+        "remaining_ones": 392,
+        "new_writes": 32
+      },
+      "routes": {
+        "covered": 3409,
+        "remaining_ones": 289,
+        "new_writes": 482
+      },
+      "modes": {
+        "covered": 3002,
+        "remaining_ones": 355,
+        "new_writes": 75
+      },
+      "combined": {
+        "covered": 4386,
+        "remaining_ones": 19,
+        "new_writes": 1459
+      },
+      "separate_union": {
+        "groups": [
+          "boundary",
+          "enables",
+          "fx",
+          "helper",
+          "ingress",
+          "leaves",
+          "modes",
+          "output",
+          "reset",
+          "routes",
+          "taps",
+          "ties",
+          "unused"
+        ],
+        "covered": 4386,
+        "additional_ones": 379,
+        "remaining": {
+          "bits": 19,
+          "frames": 14
+        }
+      }
+    },
+    "clock": {
+      "reset": {
+        "covered": 3165,
+        "remaining_ones": 332,
+        "new_writes": 238
+      },
+      "ties": {
+        "covered": 3313,
+        "remaining_ones": 311,
+        "new_writes": 386
+      },
+      "helper": {
+        "covered": 2959,
+        "remaining_ones": 392,
+        "new_writes": 32
+      },
+      "routes": {
+        "covered": 3409,
+        "remaining_ones": 289,
+        "new_writes": 482
+      },
+      "modes": {
+        "covered": 3002,
+        "remaining_ones": 355,
+        "new_writes": 75
+      },
+      "combined": {
+        "covered": 4386,
+        "remaining_ones": 19,
+        "new_writes": 1459
+      },
+      "separate_union": {
+        "groups": [
+          "boundary",
+          "enables",
+          "fx",
+          "helper",
+          "ingress",
+          "leaves",
+          "modes",
+          "output",
+          "reset",
+          "routes",
+          "taps",
+          "ties",
+          "unused"
+        ],
+        "covered": 4386,
+        "additional_ones": 379,
+        "remaining": {
+          "bits": 19,
+          "frames": 14
+        }
+      }
+    },
+    "both": {
+      "reset": {
+        "covered": 3165,
+        "remaining_ones": 332,
+        "new_writes": 238
+      },
+      "ties": {
+        "covered": 3313,
+        "remaining_ones": 311,
+        "new_writes": 386
+      },
+      "helper": {
+        "covered": 2959,
+        "remaining_ones": 392,
+        "new_writes": 32
+      },
+      "routes": {
+        "covered": 3409,
+        "remaining_ones": 289,
+        "new_writes": 482
+      },
+      "modes": {
+        "covered": 3002,
+        "remaining_ones": 355,
+        "new_writes": 75
+      },
+      "combined": {
+        "covered": 4386,
+        "remaining_ones": 19,
+        "new_writes": 1459
+      },
+      "separate_union": {
+        "groups": [
+          "boundary",
+          "enables",
+          "fx",
+          "helper",
+          "ingress",
+          "leaves",
+          "modes",
+          "output",
+          "reset",
+          "routes",
+          "taps",
+          "ties",
+          "unused"
+        ],
+        "covered": 4386,
+        "additional_ones": 379,
+        "remaining": {
+          "bits": 19,
+          "frames": 14
+        }
+      }
+    },
+    "one": {
+      "reset": {
+        "covered": 3165,
+        "remaining_ones": 332,
+        "new_writes": 238
+      },
+      "ties": {
+        "covered": 3313,
+        "remaining_ones": 311,
+        "new_writes": 386
+      },
+      "helper": {
+        "covered": 2959,
+        "remaining_ones": 392,
+        "new_writes": 32
+      },
+      "routes": {
+        "covered": 3409,
+        "remaining_ones": 289,
+        "new_writes": 482
+      },
+      "modes": {
+        "covered": 3002,
+        "remaining_ones": 355,
+        "new_writes": 75
+      },
+      "combined": {
+        "covered": 4386,
+        "remaining_ones": 19,
+        "new_writes": 1459
+      },
+      "separate_union": {
+        "groups": [
+          "boundary",
+          "enables",
+          "fx",
+          "helper",
+          "ingress",
+          "leaves",
+          "modes",
+          "output",
+          "reset",
+          "routes",
+          "taps",
+          "ties",
+          "unused"
+        ],
+        "covered": 4386,
+        "additional_ones": 379,
+        "remaining": {
+          "bits": 19,
+          "frames": 14
+        }
+      }
+    },
+    "single": {
+      "reset": {
+        "covered": 3165,
+        "remaining_ones": 332,
+        "new_writes": 238
+      },
+      "ties": {
+        "covered": 3313,
+        "remaining_ones": 311,
+        "new_writes": 386
+      },
+      "helper": {
+        "covered": 2959,
+        "remaining_ones": 392,
+        "new_writes": 32
+      },
+      "routes": {
+        "covered": 3409,
+        "remaining_ones": 289,
+        "new_writes": 482
+      },
+      "modes": {
+        "covered": 3002,
+        "remaining_ones": 355,
+        "new_writes": 75
+      },
+      "combined": {
+        "covered": 4386,
+        "remaining_ones": 19,
+        "new_writes": 1459
+      },
+      "separate_union": {
+        "groups": [
+          "boundary",
+          "enables",
+          "fx",
+          "helper",
+          "ingress",
+          "leaves",
+          "modes",
+          "output",
+          "reset",
+          "routes",
+          "taps",
+          "ties",
+          "unused"
+        ],
+        "covered": 4386,
+        "additional_ones": 379,
+        "remaining": {
+          "bits": 19,
+          "frames": 14
+        }
+      }
+    },
+    "restore": {
+      "reset": {
+        "covered": 3165,
+        "remaining_ones": 332,
+        "new_writes": 238
+      },
+      "ties": {
+        "covered": 3313,
+        "remaining_ones": 311,
+        "new_writes": 386
+      },
+      "helper": {
+        "covered": 2959,
+        "remaining_ones": 392,
+        "new_writes": 32
+      },
+      "routes": {
+        "covered": 3409,
+        "remaining_ones": 289,
+        "new_writes": 482
+      },
+      "modes": {
+        "covered": 3002,
+        "remaining_ones": 355,
+        "new_writes": 75
+      },
+      "combined": {
+        "covered": 4386,
+        "remaining_ones": 19,
+        "new_writes": 1459
+      },
+      "separate_union": {
+        "groups": [
+          "boundary",
+          "enables",
+          "fx",
+          "helper",
+          "ingress",
+          "leaves",
+          "modes",
+          "output",
+          "reset",
+          "routes",
+          "taps",
+          "ties",
+          "unused"
+        ],
+        "covered": 4386,
+        "additional_ones": 379,
+        "remaining": {
+          "bits": 19,
+          "frames": 14
+        }
+      }
+    }
+  },
+  "board": "not_run",
+  "timing": "not_verified",
+  "full_bitstream": "incomplete",
+  "combined_revision": "b8f04b7f200c143107c438f57d84cf327f44d7a753a3f26c6f08b3200cfb8757",
+  "shared": {
+    "assigned_to_modes": 18,
+    "rejected": [
+      "same-value claims",
+      "written twice",
+      "wrong owner or level",
+      "wrong owner or level",
+      "wrong owner or level"
+    ]
+  },
+  "unused_checks": [
+    "not a pull-up",
+    "wrong unused-pad trigger",
+    "unused-pad members"
+  ],
+  "boundary_checks": [
+    "boundary control"
+  ],
+  "groups": {
+    "reset": {
+      "bits": 238,
+      "ones": 66
+    },
+    "ties": {
+      "bits": 368,
+      "ones": 69
+    },
+    "helper": {
+      "bits": 32,
+      "ones": 6
+    },
+    "output": {
+      "bits": 42,
+      "ones": 15
+    },
+    "routes": {
+      "bits": 482,
+      "ones": 109
+    },
+    "modes": {
+      "bits": 75,
+      "ones": 43
+    },
+    "taps": {
+      "bits": 3,
+      "ones": 3
+    },
+    "enables": {
+      "bits": 38,
+      "ones": 38
+    },
+    "leaves": {
+      "bits": 26,
+      "ones": 5
+    },
+    "fx": {
+      "bits": 3,
+      "ones": 3
+    },
+    "ingress": {
+      "bits": 6,
+      "ones": 6
+    },
+    "unused": {
+      "bits": 126,
+      "ones": 0
+    },
+    "boundary": {
+      "bits": 20,
+      "ones": 16
+    }
+  },
+  "rejected": [
+    "duplicate group",
+    "same-value claims",
+    "opposite claims",
+    "existing field reclaimed",
+    "lost previous field",
+    "wrong or missing new write",
+    "wrong reference prediction",
+    "old fields changed",
+    "missing or wrong field",
+    "unassigned data added",
+    "frame geometry"
+  ],
+  "clock_entry": {
+    "base": {
+      "rails": 1,
+      "rejected": [
+        "old clock entry",
+        "different clock net"
+      ]
+    },
+    "zero": {
+      "rails": 1,
+      "rejected": []
+    },
+    "clock": {
+      "rails": 2,
+      "rejected": []
+    },
+    "both": {
+      "rails": 2,
+      "rejected": []
+    },
+    "one": {
+      "rails": 2,
+      "rejected": []
+    },
+    "single": {
+      "rails": 1,
+      "rejected": []
+    },
+    "restore": {
+      "rails": 1,
+      "rejected": []
+    }
+  },
+  "ingress": {
+    "base": {
+      "users": 10,
+      "taps": 6,
+      "rail0": 0,
+      "rejected": [
+        "wrong M branch",
+        "wrong ingress request",
+        "wrong ingress request"
+      ]
+    },
+    "zero": {
+      "users": 10,
+      "taps": 6,
+      "rail0": 0
+    },
+    "clock": {
+      "users": 10,
+      "taps": 6,
+      "rail0": 6
+    },
+    "both": {
+      "users": 10,
+      "taps": 6,
+      "rail0": 6
+    },
+    "one": {
+      "users": 10,
+      "taps": 6,
+      "rail0": 6
+    },
+    "single": {
+      "users": 10,
+      "taps": 6,
+      "rail0": 0
+    },
+    "restore": {
+      "users": 10,
+      "taps": 6,
+      "rail0": 0
+    }
+  },
+  "inventory": {
+    "base": {
+      "requests": 4503,
+      "distinct_writes": 4378,
+      "repeated": 125,
+      "shared_positions": {
+        "clk": 7,
+        "ce": 12,
+        "d": 10,
+        "trigger": 2,
+        "paired": 68
+      },
+      "checked_inactive": 8,
+      "checked": 4386,
+      "rejected": [
+        "missing or unowned request",
+        "missing or unowned request",
+        "duplicate owner",
+        "not one slice",
+        "cross-net sharing",
+        "inactive branch"
+      ],
+      "unexplained_ones": 19,
+      "unexplained_zeroes": 4910731,
+      "unknown": 4910750,
+      "extra_high": 0,
+      "payload_equal": false,
+      "complete_file_equal": false
+    },
+    "zero": {
+      "requests": 4503,
+      "distinct_writes": 4378,
+      "repeated": 125,
+      "shared_positions": {
+        "clk": 7,
+        "ce": 12,
+        "d": 10,
+        "trigger": 2,
+        "paired": 68
+      },
+      "checked_inactive": 8,
+      "checked": 4386,
+      "unexplained_ones": 19,
+      "unexplained_zeroes": 4910731,
+      "unknown": 4910750,
+      "extra_high": 0,
+      "payload_equal": false,
+      "complete_file_equal": false
+    },
+    "clock": {
+      "requests": 4508,
+      "distinct_writes": 4383,
+      "repeated": 125,
+      "shared_positions": {
+        "clk": 7,
+        "ce": 12,
+        "d": 10,
+        "trigger": 2,
+        "paired": 68
+      },
+      "checked_inactive": 3,
+      "checked": 4386,
+      "unexplained_ones": 19,
+      "unexplained_zeroes": 4910731,
+      "unknown": 4910750,
+      "extra_high": 0,
+      "payload_equal": false,
+      "complete_file_equal": false
+    },
+    "both": {
+      "requests": 4508,
+      "distinct_writes": 4383,
+      "repeated": 125,
+      "shared_positions": {
+        "clk": 7,
+        "ce": 12,
+        "d": 10,
+        "trigger": 2,
+        "paired": 68
+      },
+      "checked_inactive": 3,
+      "checked": 4386,
+      "unexplained_ones": 19,
+      "unexplained_zeroes": 4910731,
+      "unknown": 4910750,
+      "extra_high": 0,
+      "payload_equal": false,
+      "complete_file_equal": false
+    },
+    "one": {
+      "requests": 4508,
+      "distinct_writes": 4383,
+      "repeated": 125,
+      "shared_positions": {
+        "clk": 7,
+        "ce": 12,
+        "d": 10,
+        "trigger": 2,
+        "paired": 68
+      },
+      "checked_inactive": 3,
+      "checked": 4386,
+      "unexplained_ones": 19,
+      "unexplained_zeroes": 4910731,
+      "unknown": 4910750,
+      "extra_high": 0,
+      "payload_equal": false,
+      "complete_file_equal": false
+    },
+    "single": {
+      "requests": 4503,
+      "distinct_writes": 4378,
+      "repeated": 125,
+      "shared_positions": {
+        "clk": 7,
+        "ce": 12,
+        "d": 10,
+        "trigger": 2,
+        "paired": 68
+      },
+      "checked_inactive": 8,
+      "checked": 4386,
+      "unexplained_ones": 19,
+      "unexplained_zeroes": 4910731,
+      "unknown": 4910750,
+      "extra_high": 0,
+      "payload_equal": false,
+      "complete_file_equal": false
+    },
+    "restore": {
+      "requests": 4503,
+      "distinct_writes": 4378,
+      "repeated": 125,
+      "shared_positions": {
+        "clk": 7,
+        "ce": 12,
+        "d": 10,
+        "trigger": 2,
+        "paired": 68
+      },
+      "checked_inactive": 8,
+      "checked": 4386,
+      "unexplained_ones": 19,
+      "unexplained_zeroes": 4910731,
+      "unknown": 4910750,
+      "extra_high": 0,
+      "payload_equal": false,
+      "complete_file_equal": false
+    }
+  },
+  "restored": true
+}
