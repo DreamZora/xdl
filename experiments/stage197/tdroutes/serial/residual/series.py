@@ -72,16 +72,16 @@ def main(report):
         check(len(writers)==1 and writers[0]["to"]==wire and fixed(writers[0])[int(bit)]==0,"SR request")
     original,_,_,prior = emitted(old,"base",rows)
     check(original==settings(old),"original scope")
-    for number in (8,9,10):
+    for number in (8,9,10,11):
         if not Path(f"/model-{number}.toml").is_file():
             break
         current = load(f"model-{number}")
         prefix=f"r{number}/"
         check(Path("/",prefix,"revision.txt").read_text().strip()==sys.argv[1],"producer")
-        packets = {8:("exits","MI"), 9:("expanded",), 10:("ordinary",)}[number]
+        packets = {8:("exits","MI"), 9:("expanded",), 10:("ordinary",), 11:()}[number]
         parts = [read(n) for n in packets]
         peripheral = perimeter(old, current, rows, report) if number == 10 else None
-        changed = increment(old,current,parts,peripheral)
+urrentBefore/!b
         declared = settings(current)
         previous = settings(old)
         check(previous.items()<=declared.items(),"previous write lost")
@@ -98,6 +98,8 @@ def main(report):
             if case=="base":
                 check(written==declared and visits==prior,"current active inventory")
                 first = raw
+                if number == 11:
+                    report["full"] = final_record(current, written, image, reference, raw, ec, complete)
                 for edge in current["switches"]:
                     for w in list(edge["writes"]):
                         if w["bit"] in extra:
@@ -142,6 +144,60 @@ def perimeter(old,current,rows,report):
     report["peripheral"] = dict(clock_users=len(clocks),clock_fields=2,device_fields=2,unused=124,
                                shared_trigger=1, rejected=rejected, rejected_omissions=126)
     return base,packet["clock"]
+
+
+def pad_clock(prior,rows,report):
+    word=read("pad-clock")["clock"]
+    target, = word
+    paths=[r for r in rows if any(step["dst"]==target for step in r["steps"])]
+    row,=paths
+    check(row["kind"]=="clock" and ".osclk" in row["id"] and len(word[target])==1 and
+          word[target][0][1]==1,"output clock user")
+    before={s["to"]:s for s in prior["switches"]}
+    arcs=[s["dst"] for s in row["steps"]]
+    location=arcs.index(target)
+    check(0<location<len(arcs)-1 and not before[target]["writes"],"pre-existing switch")
+    incoming=arcs[location+1]
+    outgoing=arcs[location-1]
+
+    def connected(arcs):
+        check(target in arcs and arcs[target]["from"]==incoming and arcs[outgoing]["from"]==target,
+              "missing clock conductor")
+    connected(before)
+    failure=reject("missing clock conductor",connected,{k:v for k,v in before.items() if k!=target})
+    connected(before)
+    report["output_clock"]=dict(users=len(paths), new_level=1,rejected=failure)
+    return prior,word
+
+
+def final_record(model, written, image, reference, raw, ec, complete):
+    check(all(s["writes"] or not s.get("claims") for s in model["switches"]),"missing pass")
+    check(raw==ec and image==reference,"not an exact EC region")
+    select=bytearray(1259*488)
+    for p in written:
+        select[p//8] |= 128>>(p%8)
+    covered=int.from_bytes(select,"big")
+    unknown = 1259*488*8-len(written)
+    target = int.from_bytes(b"".join(reference),"big")
+    check(covered.bit_count()==len(written) and not target & ~covered,"unexplained high")
+    check(unknown==1259*488*8-covered.bit_count(),"bit budget")
+    labels=read("layouts")
+    check(len(labels)==len(set(labels))==233 and "yadan_monitor/timing-23" not in labels,"layout identity")
+    elsewhere=0
+    for i in range(len(labels)):
+        payload=Path("/history",str(i)).read_bytes()
+        check(len(payload)==1259*488,"history size")
+        elsewhere|=int.from_bytes(payload,"big")
+    variable=(elsewhere & ~covered).bit_count()
+    unknown_bit = next(p for p in range(1259*488*8) if p not in written)
+    def valid(levels):
+        check(levels==written,"unapproved write")
+    failed=[reject("unapproved write",valid,written|{unknown_bit:v}) for v in (0,1)]
+    valid(settings(model))
+    check(complete!=raw and len(complete)==629641 and len(raw)==624470, "transmission boundary")
+    return dict(active=len(written),unexplained_zero=unknown, also_high_in_history=variable,
+                never_high_in_history=unknown-variable,records=1259,ec_bytes=len(ec),
+                transfer_bytes=len(complete),payload_equal=True,transfer_equal=False,rejected=failed)
 
 
 if __name__=="__main__":

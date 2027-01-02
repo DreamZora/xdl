@@ -20,7 +20,7 @@ def main():
     cli.add_argument("--out",type=Path,required=True)
     cli.add_argument("action",choices=("classify","audit","survey","series"))
     cli.add_argument("--classification",type=Path)
-    cli.add_argument("--last",type=int,choices=(8,9,10))
+    cli.add_argument("--last",type=int,choices=(8,9,10,11))
     args = cli.parse_args()
     archive = args.archive.resolve(strict=True)
     carry = archive/"tdcarry"
@@ -75,6 +75,11 @@ def main():
         if args.last>=10:
             mount(cmd,carry/"serial-source-augment-1/data/upgrade.json","ordinary.json")
             mount(cmd,carry/"serial-periphery-train-1/data/extra.json","peripheral.json")
+        if args.last>=11:
+            mount(cmd,archive/"tdpads/serial-common-2/data/extra.json","pad-clock.json")
+            mount(cmd,carry/"serial-source-archive-1/cases.json","layouts.json")
+            for i in range(233):
+                mount(cmd,carry/f"serial-source-archive-1/data/{i}.bin",f"history/{i}")
         for number in range(8,args.last+1):
             mount(cmd,carry/f"serial-integrate-{number}/data/device.toml",f"model-{number}.toml")
             run_dir = carry/f"serial-integrated-native-{number}"
