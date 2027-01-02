@@ -49,7 +49,8 @@ def links(folder):
 
 def verify_signals(folder, prior, decoded, rail):
     report, cells, placed, observed = links(folder)
-    _, fixed, reference, old = links(prior)
+    _, fixed, reference, _ = links(Path("/prior/base/delivery"))
+    _, _, _, old = links(prior)
     check(cells == fixed and placed.keys() == reference.keys(), "changed counter")
     for name, site in placed.items():
         check(site["name"] == reference[name]["name"], "state moved")
