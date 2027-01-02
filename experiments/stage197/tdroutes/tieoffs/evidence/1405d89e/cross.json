@@ -1,0 +1,18 @@
+{
+  "terminals": 36,
+  "matched": 36,
+  "bits": 386,
+  "selected_ones": 87,
+  "selected_zeros": 299,
+  "history": {
+    "layouts": 72,
+    "tiles": 61,
+    "observations": {
+      "receivers": 2405,
+      "checked": 2405,
+      "bits": 25953
+    },
+    "terminal_classes": 14,
+    "mismatches": 0
+  }
+}

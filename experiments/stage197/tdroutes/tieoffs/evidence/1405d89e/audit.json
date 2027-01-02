@@ -1,0 +1,80 @@
+{
+  "terminals": 36,
+  "matched": 36,
+  "bits": 386,
+  "selected_ones": 87,
+  "selected_zeros": 299,
+  "revision": "d1bfd340b15ad125eb5839a5dc7c19a94eb9c9af30af8b0e79e520d569beb5aa",
+  "timing": "not_verified",
+  "board": "not_run",
+  "rejections": [
+    "constant path",
+    "constant path",
+    "constant path",
+    "release source",
+    "missing explicit arithmetic selector"
+  ],
+  "cases": {
+    "base": {
+      "changes": 0,
+      "absolute": 3313,
+      "wrong": 0,
+      "frames": 1259,
+      "states": 16777216,
+      "switch_delays_missing": 199
+    },
+    "zero": {
+      "changes": 2,
+      "absolute": 3313,
+      "wrong": 0,
+      "frames": 1259,
+      "states": 16777216,
+      "switch_delays_missing": 199
+    },
+    "clock": {
+      "changes": 49,
+      "absolute": 3313,
+      "wrong": 0,
+      "frames": 1259,
+      "states": 16777216,
+      "switch_delays_missing": 200
+    },
+    "both": {
+      "changes": 51,
+      "absolute": 3313,
+      "wrong": 0,
+      "frames": 1259,
+      "states": 16777216,
+      "switch_delays_missing": 200
+    },
+    "one": {
+      "changes": 51,
+      "absolute": 3313,
+      "wrong": 0,
+      "frames": 1259,
+      "states": 16777216,
+      "switch_delays_missing": 200
+    },
+    "single": {
+      "changes": 2,
+      "absolute": 3313,
+      "wrong": 0,
+      "frames": 1259,
+      "states": 16777216,
+      "switch_delays_missing": 199
+    },
+    "restore": {
+      "changes": 0,
+      "absolute": 3313,
+      "wrong": 0,
+      "frames": 1259,
+      "states": 16777216,
+      "switch_delays_missing": 199
+    }
+  },
+  "valid_crc_faults": {
+    "ones": 36,
+    "zeros": 36
+  },
+  "restored": true
+}
