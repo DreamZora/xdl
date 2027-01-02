@@ -48,3 +48,5 @@ replay=("${novel[@]}" --build 53318443495 --graph connected-16)
 ```
 
 比较原缩减路径时另跑 `"${replay[@]}" --out "$SCAN" probe`。用冻结版 aa1da1ab3 的 `experiments.stage197.tdcarry.standalone` 盲读时，指定 `--device "$A/tdcarry/connected-16/data/device.toml" --image "$NEW/near/delivery/image.bit" --out "$FRESH"`，仍须同锁、同 CPU 和新私有目录。
+
+[64575bfa](https://github.com/DreamZora/xumi/actions/runs/53319933140) 用 `--build 53319933140`，两图分别执行 produce、subsets、audit。读回 inverse 时把 near 换为 inverse。另对两图 SUBSETS 下每份 `probe数字/delivery/image.bit` 用对应图的 device.toml 分别运行同一隔离读回，比较 initial 与目录中的十进制数，要求 KEY=2、终值 5,998,975、与垫同轨 26、16,777,216 状态零误差。见[复核结果](../../../../docs/stage-194-eg4-novel.md)。
