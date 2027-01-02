@@ -51,21 +51,23 @@ def isolated():
     return cmd
 
 
-def independent(root, out, version, state):
+def independent(root, out, version, state, explicit):
     carry = root/"tdcarry"
     build = isolated()
     mount(build, HERE/"prepare.py", "prepare.py")
     mount(build, carry/"serial-port-map-1/data/ports.json", "ports.json")
     mount(build, carry/"serial-logic-plan-1/data/functions.json", "functions.json")
     mount(build, carry/f"serial-state-{state}/data/book.json", "book.json")
-    mount(build, carry/f"serial-integrate-{version}/data/device.toml", "device.toml")
+    model = "serial-explicit" if explicit else "serial-integrate"
+    mount(build, carry/f"{model}-{version}/data/device.toml", "device.toml")
     arch = out/"data"
     arch.mkdir()
     proc = run([*build, "--bind", arch, "/out", "/usr/bin/python3", "-SB", "/prepare.py"], out/"prepare.log")
     require(proc.returncode == 0, "architecture")
     cmd = isolated()
     mount(cmd, arch/"architecture.json", "architecture.json")
-    mount(cmd, carry/f"serial-integrated-native-{version}/base/delivery/image.bit", "image.bit")
+    source = "serial-explicit-native" if explicit else "serial-integrated-native"
+    mount(cmd, carry/f"{source}-{version}/base/delivery/image.bit", "image.bit")
     mount(cmd, SRC/"tdcarry/standalone/decode.py", "decode.py")
     return cmd
 
@@ -74,7 +76,9 @@ def main():
     parser = ArgumentParser(description=__doc__)
     parser.add_argument("--archive", type=Path, required=True)
     parser.add_argument("--out", type=Path, required=True)
-    parser.add_argument("--anonymous", nargs=2, type=int, metavar=("PROJECTION", "STATE"))
+    group = parser.add_mutually_exclusive_group()
+    for label in ("anonymous", "explicit"):
+        group.add_argument("--"+label, nargs=2, type=int, metavar=("PROJECTION", "STATE"))
     args = parser.parse_args()
     root = args.archive.resolve(strict=True)
     out = args.out.resolve()
@@ -82,8 +86,8 @@ def main():
     require(os.sched_getaffinity(0) in ({6}, {7}), "taskset -c 6 or 7")
     os.umask(0o077)
     out.mkdir()
-    if args.anonymous:
-        cmd = independent(root, out, *args.anonymous)
+    if args.anonymous or args.explicit:
+        cmd = independent(root, out, *(args.anonymous or args.explicit), explicit=bool(args.explicit))
         worker = "anonymous.py"
     else:
         cmd = []
@@ -94,6 +98,16 @@ def main():
     mount(cmd, SRC.parent/"stage194/eg4/yadan_monitor.xumb", "test.xumb")
     result = run([*cmd, "/usr/bin/python3", "-SB", "/"+worker], out/"diagnostics.log")
     save_report(out/"report.json", result.stdout)
+    if args.explicit and result.returncode == 0:
+        report = json.loads(result.stdout)
+        require(report["complete"] and report["receivers"] == 461 and report["auxiliary_luts"] == 1,
+                "no explicit MI drive")
+        control = root/"tdcarry/serial-control-mi-explicit-td-1/zero/td/design.bit"
+        mount(cmd, control, "control.bit")
+        mount(cmd, HERE/"vendor.py", "vendor.py")
+        comparison = run([*cmd, "/usr/bin/python3", "-SB", "/vendor.py"], out/"control.log")
+        save_report(out/"control.json", comparison.stdout)
+        return comparison.returncode
     return result.returncode
 
 

@@ -13,7 +13,7 @@ CLOCK = "@clk"
 
 
 class Readback:
-    def __init__(self, arch, data):
+    def __init__(self, arch, data, *, projection=True):
         self.arch = arch
         self.data = data
         self.used = set()
@@ -22,13 +22,17 @@ class Readback:
                       self.ports["P54"]["input"]: RX}
         self.roots = {}
         self.pins = {}
+        self.constants = {}
+        self.input_routes = {}
         self.routes()
         self.functions = {}
         self.tables()
         self.registers = {}
         self.states()
+        check(set(self.constants) == {self.roots[w] for w in self.input_routes}, "unused local constant")
         check(self.pins.keys() == self.roots.keys(), "unused or lost input")
-        check(sum(self.bit(p) for p in self.used) == sum(v.bit_count() for v in data), "unaccounted one")
+        if projection:
+            check(sum(self.bit(p) for p in self.used) == sum(v.bit_count() for v in data), "unaccounted one")
 
     def bit(self, n):
         check(0 <= n < len(self.data)*8, "address")
@@ -47,7 +51,13 @@ class Readback:
             wire = site["wire"]
             check(wire not in sources|sinks, "repeated site terminal")
             if site["role"] == "fixed":
-                self.alias[wire] = ZERO
+                if site["table"]:
+                    word = {self.bit(p) for p in site["table"]}
+                    check(len(word) == 1, "nonconstant auxiliary table")
+                    self.constants[wire] = ONE if word.pop() else ZERO
+                    self.used.update(site["table"])
+                else:
+                    self.alias[wire] = ZERO
             (sinks if site["role"] == "output" else sources).add(wire)
             self.claim(site["controls"], "pad setting")
         incoming = {}
@@ -65,14 +75,19 @@ class Readback:
         for receiver in sinks:
             n = receiver
             seen = set()
+            path = []
             while n not in sources:
                 check(n not in seen, "combinational wire cycle")
                 check(n in incoming, "unresolved receiver")
                 seen.add(n)
+                path.append(n)
                 n = incoming[n]
             touched.update(seen)
             self.roots[receiver] = self.alias.get(n, n)
+            if n in self.constants:
+                self.input_routes[receiver] = path
         check(touched == incoming.keys() and len(set(self.roots.values())) == len(sources), "unused conductor")
+        check(all(path for path in self.input_routes.values()), "unrouted local constant")
         self.switches = len(touched)
         self.borrowed = sum(counts.values())
 
@@ -140,7 +155,19 @@ class Readback:
                 selector = controls["SD"]
                 self.selectors[selector] += 1
                 if selector == "MI":
-                    data = self.source(state["mi"]) if state["mi"] else OPEN
+                    # The same codebook also covers the original absent
+                    # input. Derive the physical lane from Q, never a net name.
+                    tile, lane = output.rsplit("_q", 1)
+                    pin = f"{tile}_slice[{int(lane)//2}].mi[{int(lane)%2}]"
+                    wire = tile+"_mi"+lane
+                    if state["mi"]:
+                        check(state["mi"] == pin, "MI lane")
+                        data = self.source(pin)
+                    elif wire in self.roots:
+                        check(wire in self.input_routes, "undocumented local input")
+                        data = self.constants[self.source(pin)]
+                    else:
+                        data = OPEN
                 else:
                     data = state[selector.lower()]
                     check(data in self.functions, "unbound local output")
@@ -151,11 +178,12 @@ class Readback:
         return dict(written=len(self.used), ones=sum(self.bit(p) for p in self.used),
                     switches=self.switches, receivers=len(self.roots), nets=len(set(self.roots.values())),
                     borrowed=self.borrowed, functions=len(self.functions), registers=len(self.registers),
-                    data_inputs=self.selectors,
+                    data_inputs=self.selectors, auxiliary_luts=len(self.constants),
+                    auxiliary_hops=[len(path) for path in self.input_routes.values()],
                     missing_mi=sum(r.data == OPEN for r in self.registers.values()))
 
 
-def damaged(raw, address):
+def flipped(raw, address):
     frame, bit = divmod(address, FRAME_BITS)
     offset = 8 + frame*PACKET
     data = bytearray(raw)
@@ -163,14 +191,14 @@ def damaged(raw, address):
     prefix = data[2:6] if frame == 0 else b""
     end = offset + WIDTH
     data[end:end+2] = crc16(prefix+data[offset:end]).to_bytes(2, "big")
-    return payload(data)
+    return data
 
 
 def faults(arch, raw, read):
     rejected = Counter()
 
     def reject(label, reason, model=arch, address=None):
-        data = read.data if address is None else damaged(raw, address)
+        data = read.data if address is None else payload(flipped(raw, address))
         try:
             Readback(model, data)
         except Difference as error:
@@ -189,8 +217,8 @@ def faults(arch, raw, read):
     for item in arch["switches"]:
         if item["claims"]:
             reject("borrowed", "borrowed tables", address=item["controls"][0][0])
+    upstream = {s["dst"]: s for s in arch["switches"]}
     for label, signal in (("clock", CLOCK), ("RX", RX), ("reset", KEY)):
-        upstream = {s["dst"]: s for s in arch["switches"]}
         wire = next(s for s, root in read.roots.items() if root == signal)
         path = []
         while wire in upstream:
@@ -205,6 +233,19 @@ def faults(arch, raw, read):
     reject("miswired", "dual table addresses", changed)
     unbound = next(v for v in arch["tables"] if v["kind"] == "M_F" and len(v["inputs"]) < 4)
     reject("missing_cofactor", "unbound LUT input", address=unbound["rows"][0])
+    if read.constants:
+        cells = [s for s in arch["resources"] if s["table"]]
+        check(len(cells) == 1 and len(read.roots) == 461, "auxiliary topology")
+        for addr in cells[0]["table"]:
+            reject("auxiliary_truth", "nonconstant auxiliary table", address=addr)
+        for dst in next(iter(read.input_routes.values())):
+            switch = upstream[dst]
+            if switch["controls"]:
+                reject("auxiliary_route", "unresolved receiver", address=switch["controls"][0][0])
+            else:
+                removed = deepcopy(arch)
+                removed["switches"].remove(switch)
+                reject("auxiliary_route", "unresolved receiver", removed)
     return rejected
 
 
@@ -219,6 +260,15 @@ def main():
         result["conditional_on_high"] = run(graph.registers, graph.functions, open_input=1)
         check(result["missing_mi"] == 1 and result["readback"]["unknown"] == 2500 and
               result["readback"]["first_unknown"]["tick"] == 109757, "unknown propagation")
+    if graph.constants:
+        check(result["missing_mi"] == 0, "missing explicit input")
+        low = raw
+        for addr in next(s["table"] for s in arch["resources"] if s["table"]):
+            low = flipped(low, addr)
+        low_graph = Readback(arch, payload(low))
+        first = run(low_graph.registers, low_graph.functions, first_only=True)
+        check(first["tick"] == 109757 and first["actual"] == 0, "auxiliary low")
+        result["auxiliary_low"] = first
     trial = result.get("conditional_on_high", result["readback"])
     check(not trial["wrong"] and not trial["unknown"] and trial["words"] ==
           "00 00 01 E1 02 00 00 00".split(), "serial output")
@@ -226,6 +276,8 @@ def main():
     restored = Readback(arch, payload(Path("/image.bit").read_bytes()))
     check(restored.result() == graph.result() and restored.registers == graph.registers
           and restored.functions == graph.functions and restored.roots == graph.roots, "recovery")
+    if graph.constants:
+        check(run(restored.registers, restored.functions) == result["readback"], "restored replay")
     result["restored"] = True
     print(json.dumps(result, indent=2))
 
