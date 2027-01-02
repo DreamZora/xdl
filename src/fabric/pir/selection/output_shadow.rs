@@ -10,12 +10,21 @@ use std::collections::BTreeMap;
 // Check the whole device, including switches excluded by the project.
 fn isolated_outputs<'a>(fabric: &Fabric<'a>) -> BTreeMap<&'a str, &'a str> {
     let mut wires = BTreeMap::new();
+    let mut pads = BTreeMap::new();
     for site in &fabric.device.sites {
         if site.kind == "output" {
-            let wire = site.pins["I"];
+            let Some(pad) = site.pad.as_deref() else {
+                continue;
+            };
+            // The pin map identifies a package terminal, not one specific
+            // site. A second site for the same pad could bypass isolation.
+            *pads.entry(pad).or_insert(0usize) += 1;
+            let Some(&wire) = site.pins.get("I") else {
+                continue;
+            };
             if fabric.incoming().at(wire).is_empty() && fabric.graph.edges[wire as usize].is_empty()
             {
-                wires.insert(wire, (site.pad.as_deref(), None, 0usize));
+                wires.insert(wire, (pad, None, 0usize));
             }
         }
     }
@@ -31,7 +40,7 @@ fn isolated_outputs<'a>(fabric: &Fabric<'a>) -> BTreeMap<&'a str, &'a str> {
     }
     wires
         .into_values()
-        .filter_map(|(pad, kind, count)| (count == 2).then_some((pad?, kind?)))
+        .filter_map(|(pad, kind, count)| (count == 2 && pads[pad] == 1).then_some((pad, kind?)))
         .collect()
 }
 
