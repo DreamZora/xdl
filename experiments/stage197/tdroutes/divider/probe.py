@@ -29,11 +29,18 @@ def inventory(args):
                 continue
             root = args.original/folder/name/"td"
             cmd.extend(["--ro-bind", root/"design.pnl", "/history/"+name])
+            if args.measure:
+                cmd.extend(["--ro-bind", root/"design.bit", "/registered/"+name])
             cases.append(name)
     save_report(args.out/"cases.json", json.dumps(cases)+"\n")
+    if args.measure:
+        for label, filename in [("controls", "5db6a3ee/training"), ("constants", "217761e7/constants")]:
+            cmd.extend(["--ro-bind", args.archive/"tdclock"/(filename+".json"), "/"+label+".json"])
     proc = run([*cmd, "--ro-bind", HERE/"inspect_routes.py", "/inspect_routes.py",
+                "--ro-bind", HERE/"offsite.py", "/offsite.py",
                 "--ro-bind", args.out/"cases.json", "/cases.json", "--bind", args.out/"data", "/out",
-                "/usr/bin/python3", "-SB", "/inspect_routes.py"], args.out/"inventory.log")
+                "/usr/bin/python3", "-SB", "/offsite.py" if args.measure else "/inspect_routes.py"],
+               args.out/"inventory.log")
     save_report(args.out/"inventory.json", proc.stdout)
     require(proc.returncode == 0, "route census")
 
@@ -43,7 +50,9 @@ def main():
     cli.add_argument("--archive", type=Path, required=True)
     cli.add_argument("--out", type=Path, required=True)
     steps = cli.add_subparsers(required=True)
-    steps.add_parser("inventory").set_defaults(action=inventory)
+    scan = steps.add_parser("inventory")
+    scan.set_defaults(action=inventory)
+    scan.add_argument("--measure", action="store_true")
     args = cli.parse_args()
     args.archive = args.archive.resolve(strict=True)
     args.extended = args.archive/"tdcarry/routing-verify-1"
