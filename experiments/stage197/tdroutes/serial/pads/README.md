@@ -48,3 +48,12 @@ flock -x "$ARCHIVE/.td-session.lock" taskset -c 3 python3 -B -m experiments.stag
 ```
 
 用 `timing-6` 的 RST、`default-15` 的 CE 分别测量。移除实际的 `e2mid` 路段，原来两处为一的位置都应归零；改为同一长线的边界折返 `w2end`，预期保留原二位中的一位，另一位置换为不同位置。另有一份 `area-19` 确认从不同的起点进入同一 RST 局部线，`timing-6` 的同一 CE 局部线则从另一处更远的入口接入。仅对本次明确测过的编码区分路径，不能由 2 条相同物理端点记录推断它们在图表中的序号。每处编码都需同时核对已观察的零和一。
+
+## 输出合并与独立重放
+
+```bash
+"${sample[@]}" calibrate --samples "$out/setting-read" --review "$out/review-out" \
+    --absent "$out/remove-out" --solid "$out/solid" --codes "$out/codebook" --out "$out/sites"
+```
+
+沿用先前 `tdpads/training/model/fields.json` 与 `tdcarry/transport-inv-train-2/data/fields.json` 的 P34、P50 普通输入单改和占用证据。P52 的常亮特有位须在常低、直通、三态重复后才能扩充输出模式；单独核对 P54 输入。组合更改必须命中每个预测差分的完整主帧集合。报告只记录数量，私有交接为 `sites/data/selected.json`，其中 `links` 是受测选择，`pads` 按电极名唯一列出额外写入，不按复位和使能端重复计数。

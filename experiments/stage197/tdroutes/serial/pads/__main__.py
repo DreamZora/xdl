@@ -20,8 +20,10 @@ def main():
     cli = ArgumentParser(description=__doc__)
     for name in ("archive","out"):
         cli.add_argument("--"+name,type=Path,required=True)
-    cli.add_argument("action",choices=("codes","remove","prepare","electrical","review","switches","settings"))
+    cli.add_argument("action",choices=("codes","remove","prepare","electrical","review","switches","settings","calibrate"))
     cli.add_argument("--samples",type=Path)
+    for field in ("review","absent","solid","codes"):
+        cli.add_argument("--"+field,type=Path)
     args = cli.parse_args()
     os.umask(0o077)
     archive = args.archive.resolve(strict=True)
@@ -36,13 +38,21 @@ def main():
     mount(cmd,archive/"td/20270101-066b90fb/yadan_monitor/default-1/inputs/top.adc","serial.adc")
     mount(cmd,HERE/"controls.py","port_edits.py")
     worker = "port_edits"
-    if args.action in ("switches","settings"):
+    if args.action in ("switches","settings","calibrate"):
         worker="inspect_pads"
         mount(cmd,HERE/"inspect.py","inspect_pads.py")
         mount(cmd,args.samples,"samples")
         for key,folder in LAYOUTS.items():
             mount(cmd,archive/"tddata"/folder/"td/design.bit",key+".bit")
         mount(cmd,archive/"tdroutes/clk-full-id-2/yadan_monitor/td/design.bit","serial.bit")
+    if args.action=="calibrate":
+        worker="calibrate"
+        mount(cmd,HERE/"calibrate.py","calibrate.py")
+        for key in ("review","absent","solid"):
+            mount(cmd,getattr(args,key),key)
+        mount(cmd,archive/"tdpads/training/model/fields.json","input.json")
+        mount(cmd,archive/"tdcarry/transport-inv-train-2/data/fields.json","transport.json")
+        mount(cmd,args.codes/"data/selected.json","codes.json")
     if args.action=="codes":
         worker="codebook"
         mount(cmd,HERE/"codebook.py","codebook.py")

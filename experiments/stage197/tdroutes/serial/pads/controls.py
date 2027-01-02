@@ -68,17 +68,19 @@ def edit(original,names):
     return original
 
 
-def electrical(review=False):
-    label = "enable" if review else "serial"
-    original = plan(label)
-    yield "base",label,original
-    choices = {"output":("fall","neg_enable","neg_reset","sync","low"),
+REVIEW = {"output":("fall","neg_enable","neg_reset","sync","low"),
                "drive":("drv16","fast","pullup","clamp","mute"),
                "state":("bypass","no_enable","no_reset"),
                "rx":("rx_float","rx_hyst","rx_clamp"),
                "all":("fall","neg_enable","neg_reset","sync","low","drv4","fast","pulldown",
                       "clamp","mute","rx_float","rx_hyst","rx_clamp")}
-    for name,items in (choices.items() if review else ((k,(k,)) for k in ATTRS)):
+
+
+def electrical(review=False):
+    label = "enable" if review else "serial"
+    original = plan(label)
+    yield "base",label,original
+    for name,items in (REVIEW.items() if review else ((k,(k,)) for k in ATTRS)):
         yield name,label,edit(original,items)
     yield "restore",label,original
 
