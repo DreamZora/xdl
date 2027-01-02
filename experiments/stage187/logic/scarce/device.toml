@@ -1,0 +1,55 @@
+# Abstract direct connections. The only programmable resource owns bits 0..15.
+schema = 2
+part = "sparse"
+package = "p24"
+revision = "1"
+requires = ["logic","fixed"]
+bits = 16
+recipe = {order="lsb",crc="ccitt_false",frames=[{source=[0,2]}]}
+wires = ["q0","q1","q2","q3","q4","q5","q6","q7","q8","q9","q10","q11","q12","q13","q14","q15","q16","q17","q18","q19","q20","q21","q22","nibble","ten","middle","bottom","eighteen","upper","terminal"]
+resources = ["q0","q1","q2","q3","q4","q5","q6","q7","q8","q9","q10","q11","q12","q13","q14","q15","q16","q17","q18","q19","q20","q21","q22","nibble","ten","middle","bottom","eighteen","upper","terminal","tick"]
+
+sites = [
+    {name="q0",mode="get",x=0,y=0,pad="q0",resources=["q0"],pins={p="q0"}},
+    {name="q1",mode="get",x=0,y=1,pad="q1",resources=["q1"],pins={p="q1"}},
+    {name="q2",mode="get",x=0,y=2,pad="q2",resources=["q2"],pins={p="q2"}},
+    {name="q3",mode="get",x=0,y=3,pad="q3",resources=["q3"],pins={p="q3"}},
+    {name="q4",mode="get",x=0,y=4,pad="q4",resources=["q4"],pins={p="q4"}},
+    {name="q5",mode="get",x=0,y=5,pad="q5",resources=["q5"],pins={p="q5"}},
+    {name="q6",mode="get",x=0,y=6,pad="q6",resources=["q6"],pins={p="q6"}},
+    {name="q7",mode="get",x=0,y=7,pad="q7",resources=["q7"],pins={p="q7"}},
+    {name="q8",mode="get",x=0,y=8,pad="q8",resources=["q8"],pins={p="q8"}},
+    {name="q9",mode="get",x=0,y=9,pad="q9",resources=["q9"],pins={p="q9"}},
+    {name="q10",mode="get",x=0,y=10,pad="q10",resources=["q10"],pins={p="q10"}},
+    {name="q11",mode="get",x=0,y=11,pad="q11",resources=["q11"],pins={p="q11"}},
+    {name="q12",mode="get",x=0,y=12,pad="q12",resources=["q12"],pins={p="q12"}},
+    {name="q13",mode="get",x=0,y=13,pad="q13",resources=["q13"],pins={p="q13"}},
+    {name="q14",mode="get",x=0,y=14,pad="q14",resources=["q14"],pins={p="q14"}},
+    {name="q15",mode="get",x=0,y=15,pad="q15",resources=["q15"],pins={p="q15"}},
+    {name="q16",mode="get",x=0,y=16,pad="q16",resources=["q16"],pins={p="q16"}},
+    {name="q17",mode="get",x=0,y=17,pad="q17",resources=["q17"],pins={p="q17"}},
+    {name="q18",mode="get",x=0,y=18,pad="q18",resources=["q18"],pins={p="q18"}},
+    {name="q19",mode="get",x=0,y=19,pad="q19",resources=["q19"],pins={p="q19"}},
+    {name="q20",mode="get",x=0,y=20,pad="q20",resources=["q20"],pins={p="q20"}},
+    {name="q21",mode="get",x=0,y=21,pad="q21",resources=["q21"],pins={p="q21"}},
+    {name="q22",mode="get",x=0,y=22,pad="q22",resources=["q22"],pins={p="q22"}},
+    {name="tick",mode="put",x=4,y=0,pad="tick",resources=["tick"],pins={p="terminal"}},
+    {name="nibble",mode="all4",x=1,y=0,resources=["nibble"],pins={a="q2",b="q3",c="q4",d="q5",p="nibble"}},
+    {name="ten",mode="lookup",base=0,x=1,y=1,resources=["ten"],pins={a="q10",b="q11",c="q12",d="q13",p="ten"}},
+    {name="middle",mode="five",x=2,y=1,resources=["middle"],pins={a="q6",b="q7",c="q8",d="q9",e="ten",p="middle"}},
+    {name="eighteen",mode="six",x=1,y=2,resources=["eighteen"],pins={a="q18",b="q19",c="q20",d="q21",p="eighteen"}},
+    {name="upper",mode="fourteen",x=2,y=2,resources=["upper"],pins={a="q14",b="q15",c="q16",d="q17",e="eighteen",p="upper"}},
+    {name="bottom",mode="all5",x=2,y=0,resources=["bottom"],pins={a="q0",b="q1",c="q22",d="nibble",e="middle",p="bottom"}},
+    {name="terminal",mode="both",x=3,y=0,resources=["terminal"],pins={c="bottom",d="upper",p="terminal"}},
+]
+
+[modes]
+get = {role="input",output="p"}
+put = {role="output",input="p"}
+lookup = {role="logic",inputs=["a","b","c","d"],output="p",nodes=[{name="match",op="table",address=["a","b","c","d"],start=0}],result="match"}
+all4 = {role="fixed",inputs=["a","b","c","d"],output="p",truth="0000000000000001"}
+five = {role="fixed",inputs=["a","b","c","d","e"],output="p",truth="00000000000000000000010000000000"}
+six = {role="fixed",inputs=["a","b","c","d"],output="p",truth="0000001000000000"}
+fourteen = {role="fixed",inputs=["a","b","c","d","e"],output="p",truth="00000000000000000000000000000010"}
+all5 = {role="fixed",inputs=["a","b","c","d","e"],output="p",truth="00000000000000000000000000000001"}
+both = {role="fixed",inputs=["c","d"],output="p",truth="0001"}
