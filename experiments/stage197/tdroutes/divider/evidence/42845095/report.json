@@ -1,0 +1,113 @@
+{
+  "revision": "103156963ea85acaf46eb492008dd5d15bc0d395166e5f54ef0b8e1a93efcf0f",
+  "board": "not_run",
+  "timing": "not_verified",
+  "cases": {
+    "base": {
+      "new_fields": 2152,
+      "new_ones": 485,
+      "steps": 207,
+      "absolute": 3088,
+      "wrong": 0,
+      "changed": 0,
+      "actual_nets": 48,
+      "circuit_states": 16777216,
+      "physical_states": 16777216,
+      "unknown_switch_delays": 220
+    },
+    "all": {
+      "new_fields": 2152,
+      "new_ones": 485,
+      "steps": 207,
+      "absolute": 3088,
+      "wrong": 0,
+      "changed": 47,
+      "actual_nets": 48,
+      "circuit_states": 16777216,
+      "physical_states": 16777216,
+      "unknown_switch_delays": 221
+    },
+    "restore": {
+      "new_fields": 2152,
+      "new_ones": 485,
+      "steps": 207,
+      "absolute": 3088,
+      "wrong": 0,
+      "changed": 0,
+      "actual_nets": 48,
+      "circuit_states": 16777216,
+      "physical_states": 16777216,
+      "unknown_switch_delays": 220
+    }
+  },
+  "scope": {
+    "terminals": {
+      "other_slice_data": 37,
+      "clock": 14,
+      "pad": 4,
+      "eligible": 88,
+      "reset": 14
+    },
+    "wires": 48,
+    "steps": 207,
+    "outcomes": {
+      "verified": 79,
+      "outside": 5,
+      "ambiguous_code": 4
+    },
+    "declared_passes": 13,
+    "pass_visits": 14,
+    "resolved": 1,
+    "routed_passes": 13,
+    "destinations_with_choices": 65,
+    "alternatives": 139,
+    "receivers": {
+      "increment": 18,
+      "counter": 43,
+      "feedback": 18
+    },
+    "by_length": {
+      "2": 28,
+      "3": 32,
+      "5": 6,
+      "4": 11,
+      "1": 2
+    },
+    "fanout": {
+      "1": 26,
+      "2": 21,
+      "11": 1
+    },
+    "tick": 11,
+    "selected_bits": 2152,
+    "total_hops": 228,
+    "cross": 70,
+    "targeted": {
+      "sources": 27,
+      "retained": 73,
+      "added": 6,
+      "withdrawn": 0
+    }
+  },
+  "pass_tables_read": 13,
+  "retained": 73,
+  "rejected": [
+    "no unique predecessor",
+    "no unique predecessor",
+    "selector code",
+    "pass truth",
+    "pass truth",
+    "pass truth",
+    "pass truth",
+    "pass truth",
+    "pass truth",
+    "pass truth",
+    "pass truth",
+    "pass truth",
+    "pass truth",
+    "pass truth",
+    "pass truth",
+    "pass truth"
+  ],
+  "restored": true
+}
