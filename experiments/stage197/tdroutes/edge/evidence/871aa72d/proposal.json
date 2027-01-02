@@ -1,0 +1,41 @@
+{
+  "samples": {
+    "fx4": {
+      "logic": 486,
+      "passes": 279,
+      "unused": 567635
+    },
+    "fx5": {
+      "logic": 624,
+      "passes": 402,
+      "unused": 567374
+    },
+    "fx6": {
+      "logic": 624,
+      "passes": 361,
+      "unused": 567415
+    },
+    "fx7": {
+      "logic": 624,
+      "passes": 702,
+      "unused": 567074
+    }
+  },
+  "support": [
+    {
+      "same_site": 20,
+      "same_pin": 20,
+      "different_pins": 1
+    },
+    {
+      "same_site": 50,
+      "same_pin": 15,
+      "different_pins": 4
+    },
+    {
+      "same_site": 57,
+      "same_pin": 15,
+      "different_pins": 4
+    }
+  ]
+}
