@@ -4,6 +4,7 @@ use super::{pnr, Circuit, Decisions, PinMap};
 use std::collections::{BTreeMap, BTreeSet};
 
 const EXAMPLES: usize = 8;
+const EDGES_PER_INPUT: usize = 4;
 
 impl Decisions<'_> {
     pub(in crate::fabric) fn branch_witnesses(
@@ -50,19 +51,29 @@ impl Decisions<'_> {
                 continue;
             }
             let incoming = index.at(wire);
-            let Some(&(from, ordinal)) = incoming.first() else {
-                continue;
-            };
-            if incoming
-                .iter()
-                .all(|&(w, i)| index.disabled_switch(w, i as usize).is_some())
+            if incoming.is_empty()
+                || incoming
+                    .iter()
+                    .any(|&(w, i)| index.disabled_switch(w, i as usize).is_none())
             {
-                let name = self.switch_name((from, ordinal as usize));
-                notes.push(format!(
-                    "{site}.{pin} on wire {wire}: all {} incoming switches disabled (including {name:?} from wire {from})",
-                    incoming.len()
-                ));
+                continue;
             }
+            let mut edges = incoming
+                .iter()
+                .take(EDGES_PER_INPUT)
+                .map(|&(from, ordinal)| {
+                    let name = self.switch_name((from, ordinal as usize));
+                    format!("{name:?} from wire {from}")
+                })
+                .collect::<Vec<_>>();
+            if incoming.len() > edges.len() {
+                edges.push(format!("truncated: {} more", incoming.len() - edges.len()));
+            }
+            notes.push(format!(
+                "{site}.{pin} on wire {wire}: all {} incoming switches disabled (including {})",
+                incoming.len(),
+                edges.join(", ")
+            ));
         }
 
         // A switch may be several hops upstream of a pin. Check its actual

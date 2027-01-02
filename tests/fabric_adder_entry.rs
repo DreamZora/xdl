@@ -316,6 +316,47 @@ fn failed_delivery_identifies_restricted_inputs_and_opposing_writes() {
         "{notes}"
     );
 
+    // A different source is first in the reverse index. Do not infer
+    // which of the excluded switches an earlier delivery would have used.
+    for count in [2, 4] {
+        let mut disabled = vec!["low".to_owned()];
+        let mut switches = String::new();
+        for i in 0..count {
+            let name = format!("extra{i}");
+            switches.push_str(&format!(
+                r#"{{name="{name}",from="a{i}",to="inv",writes=[{{bit={},value=true}}]}},"#,
+                10 + i
+            ));
+            disabled.push(name);
+        }
+        let multi =
+            compile(&source.replace("switches=[", &format!("switches=[{switches}"))).unwrap();
+        let error = run(&multi, &disabled).unwrap_err();
+        let (_, notes) = error
+            .split_once("candidate restrictions from declarations")
+            .unwrap();
+        if count == 2 {
+            assert!(
+                notes.contains("all 3 incoming switches disabled"),
+                "{notes}"
+            );
+            for (name, wire) in [("low", 0), ("extra0", 0), ("extra1", 1)] {
+                assert!(
+                    notes.contains(&format!("{name:?} from wire {wire}")),
+                    "{notes}"
+                );
+            }
+            assert!(!notes.contains("truncated"), "{notes}");
+        } else {
+            assert!(
+                notes.contains("all 5 incoming switches disabled"),
+                "{notes}"
+            );
+            assert_eq!(notes.matches(" from wire ").count(), 4);
+            assert!(notes.contains("truncated: 1 more"), "{notes}");
+        }
+    }
+
     let opposed = compile(&source.replace("bit=3,value=true", "bit=1,value=false")).unwrap();
     let error = run(&opposed, &[]).unwrap_err();
     assert!(
