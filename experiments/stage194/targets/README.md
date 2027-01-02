@@ -35,6 +35,8 @@ python3 -B -m experiments.stage194.targets.xc7_window \
 
 ## 单独编制 Cyclone V 时钟子图
 
+复验[外围时钟选择与区域分配](../../../docs/stage-194-cv-periphery.md)时，手动选择 `validation=pir`，在同次运行里依次生成 `cv-window.json`、`cv-bank/`、`cv-transport/`、`cv-periphery/`。分别检查选源和驱动后的数字电平，未确认的驱动极性不计入通过。
+
 按[预登记](cv-plan.md)，这次从 [Mistral sx120f 资料](https://github.com/Ravenslofty/mistral/tree/665cb3c249458018d34f9edac6fdccd43fe797c4/data)取扇区选择、两级缓冲和两条水平时钟；[纯数据](cv-window/device.toml)保留上游 BSD-3-Clause 声明。由原生程序直接编制，再交给联网检查端，环境与上例相同。
 
 ```sh

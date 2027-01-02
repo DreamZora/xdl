@@ -210,6 +210,7 @@ jobs:
             --xumi target/release/xumi --compiled "$RUNNER_TEMP/cvpack/device.pir.json" --report "$RUNNER_TEMP/hardware/cv-window.json"
           python3 -B -m experiments.stage194.targets.cv_bank target/release/xumi "$RUNNER_TEMP/hardware/cv-bank"
           python3 -B -m experiments.stage194.targets.cv_transport target/release/xumi "$RUNNER_TEMP/hardware/cv-transport"
+          python3 -B -m experiments.stage194.targets.cv_periphery target/release/xumi "$RUNNER_TEMP/hardware/cv-periphery"
       - name: Compare simultaneous logic passes and shared branches
         if: "!cancelled() && steps.profiles.outcome == 'success'"
         run: python3 -B -m experiments.stage188.pass_lut target/release/xumi "$RUNNER_TEMP/hardware/pass-lut"
