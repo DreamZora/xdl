@@ -19,3 +19,27 @@ TD 2026.2_SP1、EG4S20NG88、NA、种子 1、单线程、LVCMOS33。沿用 [trut
 已观察的 `A6C5` 只能作复核，不计盲测。预先固定新输入 `8963`，仅翻转 `0962` 地址 0 与 15，因两端不随换位改变仍为不对称的四输入函数。TD 再从原工程分别生成四种引脚及撤回 `0962`。Xumi 用 [Actions 53215857912](https://github.com/DreamZora/xumi/actions/runs/53215857912) 的 `c029a582`，不能读取 TD 交付物。生产只给同一份声明、当前引脚与模块及 `T` 参数。每种绑定对应的 TD 与 Xumi 都应只改这两处 LUT 位且不改路线；相对原来未换脚的 `0962` 应各改 2、28、14、32 位，最后撤回恢复。保留原先的逐项故障和完整异或、CRC、独立物理真值与时延判据。
 
 校准时发现一项例外：按原、a/b、c/d、双换排序，有一位取值序列 `1110`，与某段内部导线被 b 或 c 使用的三种情况一致。该导线的两个使用者均可要求写 1；双换时无驱动路径要求置 1，也没有哪条单独的已观察路径始终要求清零。此处预先约定观察模型沿用零初值，显式记录这一次“未写而为零”，不能宣称得到物理默认值；其余位如有漏项即判失败。若伪造此位默认是 1，要能看到双换时多出一位。双换仅有完整四稿校准后才纳入该模型。
+
+## 复跑
+
+[完整结果](../../../docs/stage-194-eg4-pins.md) · [公开汇总](evidence/bedc5478/report.json)。只在获准本机运行，使用 Linux、非特权 `bwrap`、GNU time、已获许可的 TD 2026.2_SP1 与对应的 Actions 构建。安装、许可路径、原始观察、派生器件描述和所有镜像均留在私有目录。
+
+- `TD_ROOT`、`TD_LICENSE_DIR`：只读安装根及许可目录。仅采集 TD 时挂载，执行器不记录这些路径。
+- `GRAPH`：[tdgraph](../tdgraph/README.md) 生成的 `td/x0y0_x40y71_dr_object.dmp`；`PACKAGE` 为 [tddata](../tddata/README.md) 的 `--flow resources` 输出的 `inventory/`，`PLANES` 为其 `--flow planes` 输出根。校准只挂载后者中的原表和五份标签。
+- `KIT`：从 [Actions 53215857912](https://github.com/DreamZora/xumi/actions/runs/53215857912) 解包的 `pir-linux-x86_64` 目录，内含可执行的 `xumi` 及其 `revision.txt`。
+- `PRIVATE` 为私有归档下新目录。在仓库根运行：
+
+```sh
+set -eu
+umask 077
+mkdir "$PRIVATE"
+for group in calibration validation new; do
+    python3 -B -m experiments.stage197.tdpins --group "$group" \
+        --td-root "$TD_ROOT" --license-dir "$TD_LICENSE_DIR" --out "$PRIVATE/$group"
+done
+python3 -B -m experiments.stage197.tdpins.compare --kit "$KIT" \
+    --first "$PRIVATE/calibration" --second "$PRIVATE/validation" --new "$PRIVATE/new" \
+    --graph "$GRAPH" --package "$PACKAGE" --planes "$PLANES" --out "$PRIVATE/audit"
+```
+
+采集、校准、原生生产、核对均在隔离命名空间，未挂载板卡。首次采集原件为 `163c60f9` 的前两组、`315e0472` 的新组，三组可直接用 `bedc5478` 在新目录复跑。该修订提供的[对照](compare.py)与[独立检查](readback.py)按实际输出返回错误；成功时比较 `audit/report.json` 与已保存的汇总。失败时保留原目录和首差，另起目录修复。
