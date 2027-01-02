@@ -39,3 +39,16 @@ pairs=(--inputs "$NEW/plan" --captured "$NEW/reloads")
 1. 只在两片各自的单改中扣除与两个 `DEMUX` 重合的位置，剩下的完整码为 `MODE` 候选。要求每片的重合位置恰为那两个输入选择，且都与 E 的取值一致。未经验证的交叉组合 `RIPPLE + D` 不能按独立输入选择填写。用手写灯两片各自单改 `E → D` 检查“进位强制 E”与“仍可写 D”哪个符合；若都不符，不把这两组选项写入。两个不同设置不能由一份编码唯一反推时，不借 PNL 标签声称能区分。
 2. 对两个 F 选择，LUTF 与 SUM 若同码，只接受 `FUNC5` 或“非 FUNC5”这个区别。对两个 FX 仍核对全部选项。保留每个请求对应的完整物理编码给[历史复查](history/README.md)，单列同码数。每个物理位只分配给一个所有者。手写灯换一个 F 时若仍同码，只能证明此次传输不区分这两个选项。
 3. 用剩余单改独占的位置和以上组合规则预测同址联合、异址与真实灯。每份报告保留完整变化集与预测的差额，未确认的组合不可进入原生增量；不从被测灯学习任何位置或码字。首个失败后保留其余样本，包括断开专线的反例。
+
+`model` 只挂载训练数据、核验摘要及原包。它将选择字段记为已匹配站点的写入，不新增路径、不接触待比较的灯。用校准后独立的 `verify` 及 [history](history/README.md) 核对正确性，再做下列离线生产与读回（`CARRY` 为原 TD 实验归档中的 `tdcarry` 目录）：
+
+```bash
+"${run[@]}" --out "$NEW/model" model --calibrated "$NEW/train" \
+    --verified "$NEW/verify" --part "$CARRY/join-1/model/expanded"
+"${run[@]}" --out "$NEW/production" produce --model "$NEW/model"
+"${run[@]}" --out "$NEW/read" audit --calibrated "$NEW/train" \
+    --production "$NEW/production" --previous "$CARRY/join-prod-1" \
+    --vendor "$CARRY/join-td-1" --requests "$CARRY/join-plans-2/inputs"
+```
+
+私有的 `model/data/extra.json` 按原站点分开列出新增的地址与值。合图时先检查与旧包、其他新增字段的交集及冲突。它不是额外的可执行依赖。`produce` 使用无 Python 的单程序环境，只有 `device.toml`、编制包、普通 Xumi 工程和引脚输入可见。重放分开核对 `circuit.json`、`layout.json`、站点写入、比较键、全部帧校验、旧窗口和新增字段绝对值、两种灯态与所有计数。控制别名保留候选集合，不按请求值消除歧义。
