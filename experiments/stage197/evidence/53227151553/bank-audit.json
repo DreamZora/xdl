@@ -1,0 +1,6279 @@
+{
+  "cases": {
+    "masked_bank-1-B": {
+      "graph": {
+        "bits": 6166960,
+        "assigned": 26544,
+        "resources": 189,
+        "paths": {
+          "wires": 1510,
+          "switches": 1428,
+          "records": 7003384,
+          "sinks": 128,
+          "other_active_inputs": 0,
+          "switches_without_delay": 365
+        }
+      },
+      "timing": {
+        "case": "masked_bank",
+        "seed": 1,
+        "period_ps": 100000,
+        "coverage": {
+          "routes": 128,
+          "missing_routes": 47,
+          "arcs": 172,
+          "missing_arcs": 0,
+          "paths": 92,
+          "missing_paths": 49,
+          "negative_slack": 0,
+          "unconstrained": 20,
+          "classes": {
+            "clock": 12,
+            "input": 49,
+            "same_clock": 11,
+            "output": 20
+          },
+          "covered_steps": 446
+        },
+        "statuses": {
+          "clock_route": 12,
+          "missing_delay": 49,
+          "estimated": 11,
+          "unconstrained": 20
+        },
+        "image_sha256": "679d42dc15944e89ea8711a0c5644ea5c2c4bf418b9656dcc4449154e897d9cf",
+        "layout_sha256": "af9379159f6ba69fbe8abc492e8255d80a9c7fd6058fbf0422f0ebb51f37f3d6",
+        "switches_sha256": "3161efd108acb528ac59939a8dc2675e087fddad97e279f3387159aa56b7ae7d",
+        "same_clock_estimated": 11,
+        "same_clock_missing": 0,
+        "same_clock_negative_slack": 0,
+        "missing_arcs_by_type": {},
+        "worst_complete_same_clock_ps": 14849
+      },
+      "roles": {
+        "bridge": 58,
+        "lut": 26,
+        "dff": 11
+      },
+      "slots": 77,
+      "bridge_slots": 40,
+      "ram": {
+        "role": "ram_hold_2048x10",
+        "x": 97,
+        "y": 65,
+        "words": 2048
+      },
+      "halves": [
+        {
+          "role": "bridge",
+          "x": 1,
+          "y": 25,
+          "half": 1,
+          "tables": [
+            10,
+            0,
+            10
+          ]
+        },
+        {
+          "role": "bridge",
+          "x": 1,
+          "y": 27,
+          "half": 1,
+          "tables": [
+            10,
+            0,
+            10
+          ]
+        },
+        {
+          "role": "bridge",
+          "x": 1,
+          "y": 29,
+          "half": 1,
+          "tables": [
+            10,
+            0,
+            10
+          ]
+        },
+        {
+          "role": "bridge",
+          "x": 1,
+          "y": 31,
+          "half": 1,
+          "tables": [
+            10,
+            0,
+            10
+          ]
+        },
+        {
+          "role": "bridge",
+          "x": 1,
+          "y": 33,
+          "half": 1,
+          "tables": [
+            10,
+            0,
+            10
+          ]
+        },
+        {
+          "role": "bridge",
+          "x": 1,
+          "y": 35,
+          "half": 1,
+          "tables": [
+            10,
+            0,
+            10
+          ]
+        },
+        {
+          "role": "bridge",
+          "x": 1,
+          "y": 37,
+          "half": 1,
+          "tables": [
+            10,
+            0,
+            10
+          ]
+        },
+        {
+          "role": "bridge",
+          "x": 1,
+          "y": 39,
+          "half": 1,
+          "tables": [
+            10,
+            0,
+            10
+          ]
+        },
+        {
+          "role": "bridge",
+          "x": 1,
+          "y": 41,
+          "half": 1,
+          "tables": [
+            10,
+            0,
+            10
+          ]
+        },
+        {
+          "role": "bridge",
+          "x": 1,
+          "y": 43,
+          "half": 1,
+          "tables": [
+            10,
+            0,
+            10
+          ]
+        },
+        {
+          "role": "lut",
+          "x": 70,
+          "y": 47,
+          "half": 1,
+          "tables": [
+            8,
+            0,
+            10
+          ]
+        },
+        {
+          "role": "lut",
+          "x": 70,
+          "y": 49,
+          "half": 1,
+          "tables": [
+            8,
+            0,
+            10
+          ]
+        },
+        {
+          "role": "lut",
+          "x": 71,
+          "y": 47,
+          "half": 2,
+          "tables": [
+            8,
+            0,
+            10
+          ]
+        },
+        {
+          "role": "lut",
+          "x": 71,
+          "y": 48,
+          "half": 1,
+          "tables": [
+            8,
+            0,
+            10
+          ]
+        },
+        {
+          "role": "lut",
+          "x": 71,
+          "y": 49,
+          "half": 2,
+          "tables": [
+            8,
+            0,
+            10
+          ]
+        },
+        {
+          "role": "lut",
+          "x": 71,
+          "y": 50,
+          "half": 1,
+          "tables": [
+            8,
+            0,
+            10
+          ]
+        },
+        {
+          "role": "lut",
+          "x": 72,
+          "y": 50,
+          "half": 2,
+          "tables": [
+            8,
+            0,
+            10
+          ]
+        },
+        {
+          "role": "lut",
+          "x": 72,
+          "y": 51,
+          "half": 1,
+          "tables": [
+            8,
+            0,
+            10
+          ]
+        },
+        {
+          "role": "lut",
+          "x": 73,
+          "y": 51,
+          "half": 2,
+          "tables": [
+            8,
+            0,
+            10
+          ]
+        },
+        {
+          "role": "lut",
+          "x": 73,
+          "y": 52,
+          "half": 1,
+          "tables": [
+            8,
+            0,
+            10
+          ]
+        },
+        {
+          "role": "dff",
+          "x": 84,
+          "y": 57,
+          "half": 1,
+          "tables": [
+            10,
+            0,
+            10
+          ]
+        },
+        {
+          "role": "lut",
+          "x": 87,
+          "y": 30,
+          "half": 1,
+          "tables": [
+            4,
+            0,
+            10
+          ]
+        },
+        {
+          "role": "lut",
+          "x": 88,
+          "y": 30,
+          "half": 2,
+          "tables": [
+            4,
+            0,
+            10
+          ]
+        },
+        {
+          "role": "lut",
+          "x": 89,
+          "y": 30,
+          "half": 1,
+          "tables": [
+            4,
+            0,
+            10
+          ]
+        },
+        {
+          "role": "lut",
+          "x": 90,
+          "y": 31,
+          "half": 1,
+          "tables": [
+            4,
+            0,
+            10
+          ]
+        },
+        {
+          "role": "lut",
+          "x": 91,
+          "y": 31,
+          "half": 2,
+          "tables": [
+            4,
+            0,
+            10
+          ]
+        },
+        {
+          "role": "bridge",
+          "x": 91,
+          "y": 65,
+          "half": 2,
+          "tables": [
+            10,
+            0,
+            10
+          ]
+        },
+        {
+          "role": "bridge",
+          "x": 91,
+          "y": 66,
+          "half": 1,
+          "tables": [
+            10,
+            0,
+            10
+          ]
+        },
+        {
+          "role": "bridge",
+          "x": 92,
+          "y": 65,
+          "half": 1,
+          "tables": [
+            0,
+            0,
+            10
+          ]
+        },
+        {
+          "role": "bridge",
+          "x": 92,
+          "y": 65,
+          "half": 2,
+          "tables": [
+            0,
+            0,
+            10
+          ]
+        },
+        {
+          "role": "bridge",
+          "x": 92,
+          "y": 66,
+          "half": 1,
+          "tables": [
+            0,
+            0,
+            10
+          ]
+        },
+        {
+          "role": "bridge",
+          "x": 92,
+          "y": 66,
+          "half": 2,
+          "tables": [
+            0,
+            0,
+            10
+          ]
+        },
+        {
+          "role": "bridge",
+          "x": 92,
+          "y": 67,
+          "half": 1,
+          "tables": [
+            10,
+            0,
+            10
+          ]
+        },
+        {
+          "role": "bridge",
+          "x": 92,
+          "y": 67,
+          "half": 2,
+          "tables": [
+            10,
+            0,
+            10
+          ]
+        },
+        {
+          "role": "bridge",
+          "x": 92,
+          "y": 68,
+          "half": 1,
+          "tables": [
+            0,
+            0,
+            10
+          ]
+        },
+        {
+          "role": "bridge",
+          "x": 92,
+          "y": 68,
+          "half": 2,
+          "tables": [
+            10,
+            0,
+            10
+          ]
+        },
+        {
+          "role": "bridge",
+          "x": 92,
+          "y": 69,
+          "half": 1,
+          "tables": [
+            10,
+            0,
+            10
+          ]
+        },
+        {
+          "role": "bridge",
+          "x": 92,
+          "y": 69,
+          "half": 2,
+          "tables": [
+            10,
+            0,
+            10
+          ]
+        },
+        {
+          "role": "bridge",
+          "x": 92,
+          "y": 70,
+          "half": 1,
+          "tables": [
+            10,
+            0,
+            10
+          ]
+        },
+        {
+          "role": "bridge",
+          "x": 92,
+          "y": 70,
+          "half": 2,
+          "tables": [
+            10,
+            0,
+            10
+          ]
+        },
+        {
+          "role": "bridge",
+          "x": 92,
+          "y": 71,
+          "half": 1,
+          "tables": [
+            10,
+            0,
+            10
+          ]
+        },
+        {
+          "role": "bridge",
+          "x": 92,
+          "y": 71,
+          "half": 2,
+          "tables": [
+            10,
+            0,
+            10
+          ]
+        },
+        {
+          "role": "bridge",
+          "x": 92,
+          "y": 72,
+          "half": 1,
+          "tables": [
+            10,
+            0,
+            10
+          ]
+        },
+        {
+          "role": "bridge",
+          "x": 92,
+          "y": 72,
+          "half": 2,
+          "tables": [
+            10,
+            0,
+            10
+          ]
+        },
+        {
+          "role": "dff",
+          "x": 94,
+          "y": 15,
+          "half": 1,
+          "tables": [
+            10,
+            0,
+            10
+          ]
+        },
+        {
+          "role": "lut",
+          "x": 93,
+          "y": 31,
+          "half": 2,
+          "tables": [
+            4,
+            0,
+            10
+          ]
+        },
+        {
+          "role": "lut",
+          "x": 93,
+          "y": 32,
+          "half": 1,
+          "tables": [
+            4,
+            0,
+            10
+          ]
+        },
+        {
+          "role": "lut",
+          "x": 94,
+          "y": 32,
+          "half": 2,
+          "tables": [
+            4,
+            0,
+            10
+          ]
+        },
+        {
+          "role": "lut",
+          "x": 94,
+          "y": 64,
+          "half": 2,
+          "tables": [
+            4,
+            0,
+            10
+          ]
+        },
+        {
+          "role": "dff",
+          "x": 95,
+          "y": 14,
+          "half": 1,
+          "tables": [
+            10,
+            0,
+            10
+          ]
+        },
+        {
+          "role": "lut",
+          "x": 96,
+          "y": 32,
+          "half": 2,
+          "tables": [
+            4,
+            0,
+            10
+          ]
+        },
+        {
+          "role": "lut",
+          "x": 96,
+          "y": 33,
+          "half": 1,
+          "tables": [
+            4,
+            0,
+            10
+          ]
+        },
+        {
+          "role": "bridge",
+          "x": 95,
+          "y": 65,
+          "half": 1,
+          "tables": [
+            10,
+            0,
+            10
+          ]
+        },
+        {
+          "role": "bridge",
+          "x": 95,
+          "y": 65,
+          "half": 2,
+          "tables": [
+            10,
+            0,
+            10
+          ]
+        },
+        {
+          "role": "bridge",
+          "x": 95,
+          "y": 66,
+          "half": 1,
+          "tables": [
+            10,
+            0,
+            10
+          ]
+        },
+        {
+          "role": "bridge",
+          "x": 95,
+          "y": 66,
+          "half": 2,
+          "tables": [
+            10,
+            0,
+            10
+          ]
+        },
+        {
+          "role": "bridge",
+          "x": 96,
+          "y": 65,
+          "half": 1,
+          "tables": [
+            10,
+            0,
+            10
+          ]
+        },
+        {
+          "role": "bridge",
+          "x": 96,
+          "y": 65,
+          "half": 2,
+          "tables": [
+            10,
+            0,
+            10
+          ]
+        },
+        {
+          "role": "bridge",
+          "x": 96,
+          "y": 66,
+          "half": 1,
+          "tables": [
+            10,
+            0,
+            10
+          ]
+        },
+        {
+          "role": "bridge",
+          "x": 96,
+          "y": 66,
+          "half": 2,
+          "tables": [
+            10,
+            0,
+            10
+          ]
+        },
+        {
+          "role": "bridge",
+          "x": 95,
+          "y": 67,
+          "half": 1,
+          "tables": [
+            10,
+            0,
+            10
+          ]
+        },
+        {
+          "role": "bridge",
+          "x": 95,
+          "y": 67,
+          "half": 2,
+          "tables": [
+            10,
+            0,
+            10
+          ]
+        },
+        {
+          "role": "bridge",
+          "x": 95,
+          "y": 68,
+          "half": 1,
+          "tables": [
+            10,
+            0,
+            10
+          ]
+        },
+        {
+          "role": "bridge",
+          "x": 95,
+          "y": 68,
+          "half": 2,
+          "tables": [
+            10,
+            0,
+            10
+          ]
+        },
+        {
+          "role": "bridge",
+          "x": 96,
+          "y": 67,
+          "half": 1,
+          "tables": [
+            10,
+            0,
+            10
+          ]
+        },
+        {
+          "role": "bridge",
+          "x": 96,
+          "y": 67,
+          "half": 2,
+          "tables": [
+            10,
+            0,
+            10
+          ]
+        },
+        {
+          "role": "bridge",
+          "x": 96,
+          "y": 68,
+          "half": 1,
+          "tables": [
+            10,
+            0,
+            10
+          ]
+        },
+        {
+          "role": "bridge",
+          "x": 96,
+          "y": 68,
+          "half": 2,
+          "tables": [
+            10,
+            0,
+            10
+          ]
+        },
+        {
+          "role": "bridge",
+          "x": 95,
+          "y": 69,
+          "half": 1,
+          "tables": [
+            10,
+            0,
+            10
+          ]
+        },
+        {
+          "role": "bridge",
+          "x": 95,
+          "y": 69,
+          "half": 2,
+          "tables": [
+            10,
+            0,
+            10
+          ]
+        },
+        {
+          "role": "bridge",
+          "x": 96,
+          "y": 69,
+          "half": 1,
+          "tables": [
+            10,
+            0,
+            10
+          ]
+        },
+        {
+          "role": "bridge",
+          "x": 96,
+          "y": 69,
+          "half": 2,
+          "tables": [
+            10,
+            0,
+            10
+          ]
+        },
+        {
+          "role": "dff",
+          "x": 97,
+          "y": 15,
+          "half": 2,
+          "tables": [
+            10,
+            0,
+            10
+          ]
+        },
+        {
+          "role": "dff",
+          "x": 98,
+          "y": 15,
+          "half": 1,
+          "tables": [
+            10,
+            0,
+            10
+          ]
+        },
+        {
+          "role": "dff",
+          "x": 100,
+          "y": 15,
+          "half": 1,
+          "tables": [
+            10,
+            0,
+            10
+          ]
+        },
+        {
+          "role": "bridge",
+          "x": 101,
+          "y": 1,
+          "half": 1,
+          "tables": [
+            10,
+            0,
+            10
+          ]
+        },
+        {
+          "role": "dff",
+          "x": 101,
+          "y": 15,
+          "half": 2,
+          "tables": [
+            10,
+            0,
+            10
+          ]
+        },
+        {
+          "role": "bridge",
+          "x": 103,
+          "y": 1,
+          "half": 1,
+          "tables": [
+            10,
+            0,
+            10
+          ]
+        },
+        {
+          "role": "dff",
+          "x": 103,
+          "y": 15,
+          "half": 2,
+          "tables": [
+            10,
+            0,
+            10
+          ]
+        },
+        {
+          "role": "lut",
+          "x": 104,
+          "y": 65,
+          "half": 1,
+          "tables": [
+            14,
+            0,
+            10
+          ]
+        },
+        {
+          "role": "bridge",
+          "x": 105,
+          "y": 1,
+          "half": 1,
+          "tables": [
+            10,
+            0,
+            10
+          ]
+        },
+        {
+          "role": "dff",
+          "x": 105,
+          "y": 15,
+          "half": 2,
+          "tables": [
+            10,
+            0,
+            10
+          ]
+        },
+        {
+          "role": "dff",
+          "x": 106,
+          "y": 15,
+          "half": 1,
+          "tables": [
+            10,
+            0,
+            10
+          ]
+        },
+        {
+          "role": "bridge",
+          "x": 107,
+          "y": 1,
+          "half": 1,
+          "tables": [
+            10,
+            0,
+            10
+          ]
+        },
+        {
+          "role": "dff",
+          "x": 107,
+          "y": 15,
+          "half": 2,
+          "tables": [
+            10,
+            0,
+            10
+          ]
+        },
+        {
+          "role": "bridge",
+          "x": 109,
+          "y": 1,
+          "half": 1,
+          "tables": [
+            10,
+            0,
+            10
+          ]
+        },
+        {
+          "role": "bridge",
+          "x": 111,
+          "y": 1,
+          "half": 1,
+          "tables": [
+            10,
+            0,
+            10
+          ]
+        },
+        {
+          "role": "lut",
+          "x": 111,
+          "y": 68,
+          "half": 1,
+          "tables": [
+            14,
+            0,
+            10
+          ]
+        },
+        {
+          "role": "bridge",
+          "x": 113,
+          "y": 1,
+          "half": 1,
+          "tables": [
+            10,
+            0,
+            10
+          ]
+        },
+        {
+          "role": "bridge",
+          "x": 115,
+          "y": 1,
+          "half": 1,
+          "tables": [
+            10,
+            0,
+            10
+          ]
+        },
+        {
+          "role": "bridge",
+          "x": 117,
+          "y": 1,
+          "half": 1,
+          "tables": [
+            10,
+            0,
+            10
+          ]
+        },
+        {
+          "role": "bridge",
+          "x": 119,
+          "y": 1,
+          "half": 1,
+          "tables": [
+            10,
+            0,
+            10
+          ]
+        },
+        {
+          "role": "lut",
+          "x": 122,
+          "y": 71,
+          "half": 1,
+          "tables": [
+            4,
+            0,
+            10
+          ]
+        },
+        {
+          "role": "lut",
+          "x": 127,
+          "y": 71,
+          "half": 2,
+          "tables": [
+            4,
+            0,
+            10
+          ]
+        },
+        {
+          "role": "lut",
+          "x": 149,
+          "y": 70,
+          "half": 1,
+          "tables": [
+            2,
+            0,
+            10
+          ]
+        }
+      ]
+    },
+    "masked_bank-7-B": {
+      "graph": {
+        "bits": 6166960,
+        "assigned": 26559,
+        "resources": 189,
+        "paths": {
+          "wires": 1513,
+          "switches": 1431,
+          "records": 7003384,
+          "sinks": 128,
+          "other_active_inputs": 0,
+          "switches_without_delay": 363
+        }
+      },
+      "timing": {
+        "case": "masked_bank",
+        "seed": 7,
+        "period_ps": 100000,
+        "coverage": {
+          "routes": 128,
+          "missing_routes": 47,
+          "arcs": 172,
+          "missing_arcs": 0,
+          "paths": 92,
+          "missing_paths": 49,
+          "negative_slack": 0,
+          "unconstrained": 20,
+          "classes": {
+            "clock": 12,
+            "input": 49,
+            "same_clock": 11,
+            "output": 20
+          },
+          "covered_steps": 427
+        },
+        "statuses": {
+          "clock_route": 12,
+          "missing_delay": 49,
+          "estimated": 11,
+          "unconstrained": 20
+        },
+        "image_sha256": "b4a19245263face32d8c3c5e3107a62dc64ac42097cec0f4940814fe1491f0f7",
+        "layout_sha256": "c411a25f4068e4ec410668e49ade9af4da929f25ffbc70617227047986d28677",
+        "switches_sha256": "3161efd108acb528ac59939a8dc2675e087fddad97e279f3387159aa56b7ae7d",
+        "same_clock_estimated": 11,
+        "same_clock_missing": 0,
+        "same_clock_negative_slack": 0,
+        "missing_arcs_by_type": {},
+        "worst_complete_same_clock_ps": 14334
+      },
+      "roles": {
+        "bridge": 58,
+        "lut": 26,
+        "dff": 11
+      },
+      "slots": 77,
+      "bridge_slots": 40,
+      "ram": {
+        "role": "ram_hold_2048x10",
+        "x": 97,
+        "y": 65,
+        "words": 2048
+      },
+      "halves": [
+        {
+          "role": "bridge",
+          "x": 1,
+          "y": 25,
+          "half": 1,
+          "tables": [
+            10,
+            0,
+            10
+          ]
+        },
+        {
+          "role": "bridge",
+          "x": 1,
+          "y": 27,
+          "half": 1,
+          "tables": [
+            10,
+            0,
+            10
+          ]
+        },
+        {
+          "role": "bridge",
+          "x": 1,
+          "y": 29,
+          "half": 1,
+          "tables": [
+            10,
+            0,
+            10
+          ]
+        },
+        {
+          "role": "bridge",
+          "x": 1,
+          "y": 31,
+          "half": 1,
+          "tables": [
+            10,
+            0,
+            10
+          ]
+        },
+        {
+          "role": "bridge",
+          "x": 1,
+          "y": 33,
+          "half": 1,
+          "tables": [
+            10,
+            0,
+            10
+          ]
+        },
+        {
+          "role": "bridge",
+          "x": 1,
+          "y": 35,
+          "half": 1,
+          "tables": [
+            10,
+            0,
+            10
+          ]
+        },
+        {
+          "role": "bridge",
+          "x": 1,
+          "y": 37,
+          "half": 1,
+          "tables": [
+            10,
+            0,
+            10
+          ]
+        },
+        {
+          "role": "bridge",
+          "x": 1,
+          "y": 39,
+          "half": 1,
+          "tables": [
+            10,
+            0,
+            10
+          ]
+        },
+        {
+          "role": "bridge",
+          "x": 1,
+          "y": 41,
+          "half": 1,
+          "tables": [
+            10,
+            0,
+            10
+          ]
+        },
+        {
+          "role": "bridge",
+          "x": 1,
+          "y": 43,
+          "half": 1,
+          "tables": [
+            10,
+            0,
+            10
+          ]
+        },
+        {
+          "role": "lut",
+          "x": 70,
+          "y": 47,
+          "half": 1,
+          "tables": [
+            8,
+            0,
+            10
+          ]
+        },
+        {
+          "role": "lut",
+          "x": 71,
+          "y": 47,
+          "half": 2,
+          "tables": [
+            8,
+            0,
+            10
+          ]
+        },
+        {
+          "role": "lut",
+          "x": 71,
+          "y": 48,
+          "half": 1,
+          "tables": [
+            8,
+            0,
+            10
+          ]
+        },
+        {
+          "role": "lut",
+          "x": 71,
+          "y": 49,
+          "half": 2,
+          "tables": [
+            8,
+            0,
+            10
+          ]
+        },
+        {
+          "role": "lut",
+          "x": 71,
+          "y": 50,
+          "half": 1,
+          "tables": [
+            8,
+            0,
+            10
+          ]
+        },
+        {
+          "role": "lut",
+          "x": 72,
+          "y": 49,
+          "half": 1,
+          "tables": [
+            8,
+            0,
+            10
+          ]
+        },
+        {
+          "role": "lut",
+          "x": 72,
+          "y": 50,
+          "half": 2,
+          "tables": [
+            8,
+            0,
+            10
+          ]
+        },
+        {
+          "role": "lut",
+          "x": 72,
+          "y": 51,
+          "half": 1,
+          "tables": [
+            8,
+            0,
+            10
+          ]
+        },
+        {
+          "role": "lut",
+          "x": 73,
+          "y": 51,
+          "half": 2,
+          "tables": [
+            8,
+            0,
+            10
+          ]
+        },
+        {
+          "role": "lut",
+          "x": 73,
+          "y": 52,
+          "half": 1,
+          "tables": [
+            8,
+            0,
+            10
+          ]
+        },
+        {
+          "role": "dff",
+          "x": 85,
+          "y": 57,
+          "half": 2,
+          "tables": [
+            10,
+            0,
+            10
+          ]
+        },
+        {
+          "role": "lut",
+          "x": 88,
+          "y": 30,
+          "half": 2,
+          "tables": [
+            4,
+            0,
+            10
+          ]
+        },
+        {
+          "role": "lut",
+          "x": 87,
+          "y": 31,
+          "half": 2,
+          "tables": [
+            4,
+            0,
+            10
+          ]
+        },
+        {
+          "role": "lut",
+          "x": 88,
+          "y": 31,
+          "half": 1,
+          "tables": [
+            4,
+            0,
+            10
+          ]
+        },
+        {
+          "role": "lut",
+          "x": 90,
+          "y": 31,
+          "half": 1,
+          "tables": [
+            4,
+            0,
+            10
+          ]
+        },
+        {
+          "role": "lut",
+          "x": 91,
+          "y": 31,
+          "half": 2,
+          "tables": [
+            4,
+            0,
+            10
+          ]
+        },
+        {
+          "role": "lut",
+          "x": 92,
+          "y": 31,
+          "half": 1,
+          "tables": [
+            4,
+            0,
+            10
+          ]
+        },
+        {
+          "role": "bridge",
+          "x": 91,
+          "y": 65,
+          "half": 2,
+          "tables": [
+            10,
+            0,
+            10
+          ]
+        },
+        {
+          "role": "bridge",
+          "x": 91,
+          "y": 66,
+          "half": 1,
+          "tables": [
+            10,
+            0,
+            10
+          ]
+        },
+        {
+          "role": "bridge",
+          "x": 92,
+          "y": 65,
+          "half": 1,
+          "tables": [
+            0,
+            0,
+            10
+          ]
+        },
+        {
+          "role": "bridge",
+          "x": 92,
+          "y": 65,
+          "half": 2,
+          "tables": [
+            0,
+            0,
+            10
+          ]
+        },
+        {
+          "role": "bridge",
+          "x": 92,
+          "y": 66,
+          "half": 1,
+          "tables": [
+            0,
+            0,
+            10
+          ]
+        },
+        {
+          "role": "bridge",
+          "x": 92,
+          "y": 66,
+          "half": 2,
+          "tables": [
+            0,
+            0,
+            10
+          ]
+        },
+        {
+          "role": "bridge",
+          "x": 92,
+          "y": 67,
+          "half": 1,
+          "tables": [
+            10,
+            0,
+            10
+          ]
+        },
+        {
+          "role": "bridge",
+          "x": 92,
+          "y": 67,
+          "half": 2,
+          "tables": [
+            10,
+            0,
+            10
+          ]
+        },
+        {
+          "role": "bridge",
+          "x": 92,
+          "y": 68,
+          "half": 1,
+          "tables": [
+            0,
+            0,
+            10
+          ]
+        },
+        {
+          "role": "bridge",
+          "x": 92,
+          "y": 68,
+          "half": 2,
+          "tables": [
+            10,
+            0,
+            10
+          ]
+        },
+        {
+          "role": "bridge",
+          "x": 92,
+          "y": 69,
+          "half": 1,
+          "tables": [
+            10,
+            0,
+            10
+          ]
+        },
+        {
+          "role": "bridge",
+          "x": 92,
+          "y": 69,
+          "half": 2,
+          "tables": [
+            10,
+            0,
+            10
+          ]
+        },
+        {
+          "role": "bridge",
+          "x": 92,
+          "y": 70,
+          "half": 1,
+          "tables": [
+            10,
+            0,
+            10
+          ]
+        },
+        {
+          "role": "bridge",
+          "x": 92,
+          "y": 70,
+          "half": 2,
+          "tables": [
+            10,
+            0,
+            10
+          ]
+        },
+        {
+          "role": "bridge",
+          "x": 92,
+          "y": 71,
+          "half": 1,
+          "tables": [
+            10,
+            0,
+            10
+          ]
+        },
+        {
+          "role": "bridge",
+          "x": 92,
+          "y": 71,
+          "half": 2,
+          "tables": [
+            10,
+            0,
+            10
+          ]
+        },
+        {
+          "role": "bridge",
+          "x": 92,
+          "y": 72,
+          "half": 1,
+          "tables": [
+            10,
+            0,
+            10
+          ]
+        },
+        {
+          "role": "bridge",
+          "x": 92,
+          "y": 72,
+          "half": 2,
+          "tables": [
+            10,
+            0,
+            10
+          ]
+        },
+        {
+          "role": "dff",
+          "x": 94,
+          "y": 14,
+          "half": 2,
+          "tables": [
+            10,
+            0,
+            10
+          ]
+        },
+        {
+          "role": "lut",
+          "x": 93,
+          "y": 31,
+          "half": 2,
+          "tables": [
+            4,
+            0,
+            10
+          ]
+        },
+        {
+          "role": "lut",
+          "x": 94,
+          "y": 31,
+          "half": 1,
+          "tables": [
+            4,
+            0,
+            10
+          ]
+        },
+        {
+          "role": "lut",
+          "x": 94,
+          "y": 63,
+          "half": 1,
+          "tables": [
+            4,
+            0,
+            10
+          ]
+        },
+        {
+          "role": "dff",
+          "x": 96,
+          "y": 15,
+          "half": 1,
+          "tables": [
+            10,
+            0,
+            10
+          ]
+        },
+        {
+          "role": "lut",
+          "x": 95,
+          "y": 32,
+          "half": 1,
+          "tables": [
+            4,
+            0,
+            10
+          ]
+        },
+        {
+          "role": "bridge",
+          "x": 95,
+          "y": 65,
+          "half": 1,
+          "tables": [
+            10,
+            0,
+            10
+          ]
+        },
+        {
+          "role": "bridge",
+          "x": 95,
+          "y": 65,
+          "half": 2,
+          "tables": [
+            10,
+            0,
+            10
+          ]
+        },
+        {
+          "role": "bridge",
+          "x": 95,
+          "y": 66,
+          "half": 1,
+          "tables": [
+            10,
+            0,
+            10
+          ]
+        },
+        {
+          "role": "bridge",
+          "x": 95,
+          "y": 66,
+          "half": 2,
+          "tables": [
+            10,
+            0,
+            10
+          ]
+        },
+        {
+          "role": "bridge",
+          "x": 96,
+          "y": 65,
+          "half": 1,
+          "tables": [
+            10,
+            0,
+            10
+          ]
+        },
+        {
+          "role": "bridge",
+          "x": 96,
+          "y": 65,
+          "half": 2,
+          "tables": [
+            10,
+            0,
+            10
+          ]
+        },
+        {
+          "role": "bridge",
+          "x": 96,
+          "y": 66,
+          "half": 1,
+          "tables": [
+            10,
+            0,
+            10
+          ]
+        },
+        {
+          "role": "bridge",
+          "x": 96,
+          "y": 66,
+          "half": 2,
+          "tables": [
+            10,
+            0,
+            10
+          ]
+        },
+        {
+          "role": "bridge",
+          "x": 95,
+          "y": 67,
+          "half": 1,
+          "tables": [
+            10,
+            0,
+            10
+          ]
+        },
+        {
+          "role": "bridge",
+          "x": 95,
+          "y": 67,
+          "half": 2,
+          "tables": [
+            10,
+            0,
+            10
+          ]
+        },
+        {
+          "role": "bridge",
+          "x": 95,
+          "y": 68,
+          "half": 1,
+          "tables": [
+            10,
+            0,
+            10
+          ]
+        },
+        {
+          "role": "bridge",
+          "x": 95,
+          "y": 68,
+          "half": 2,
+          "tables": [
+            10,
+            0,
+            10
+          ]
+        },
+        {
+          "role": "bridge",
+          "x": 96,
+          "y": 67,
+          "half": 1,
+          "tables": [
+            10,
+            0,
+            10
+          ]
+        },
+        {
+          "role": "bridge",
+          "x": 96,
+          "y": 67,
+          "half": 2,
+          "tables": [
+            10,
+            0,
+            10
+          ]
+        },
+        {
+          "role": "bridge",
+          "x": 96,
+          "y": 68,
+          "half": 1,
+          "tables": [
+            10,
+            0,
+            10
+          ]
+        },
+        {
+          "role": "bridge",
+          "x": 96,
+          "y": 68,
+          "half": 2,
+          "tables": [
+            10,
+            0,
+            10
+          ]
+        },
+        {
+          "role": "bridge",
+          "x": 95,
+          "y": 69,
+          "half": 1,
+          "tables": [
+            10,
+            0,
+            10
+          ]
+        },
+        {
+          "role": "bridge",
+          "x": 95,
+          "y": 69,
+          "half": 2,
+          "tables": [
+            10,
+            0,
+            10
+          ]
+        },
+        {
+          "role": "bridge",
+          "x": 96,
+          "y": 69,
+          "half": 1,
+          "tables": [
+            10,
+            0,
+            10
+          ]
+        },
+        {
+          "role": "bridge",
+          "x": 96,
+          "y": 69,
+          "half": 2,
+          "tables": [
+            10,
+            0,
+            10
+          ]
+        },
+        {
+          "role": "dff",
+          "x": 97,
+          "y": 14,
+          "half": 1,
+          "tables": [
+            10,
+            0,
+            10
+          ]
+        },
+        {
+          "role": "dff",
+          "x": 98,
+          "y": 15,
+          "half": 1,
+          "tables": [
+            10,
+            0,
+            10
+          ]
+        },
+        {
+          "role": "lut",
+          "x": 97,
+          "y": 33,
+          "half": 2,
+          "tables": [
+            4,
+            0,
+            10
+          ]
+        },
+        {
+          "role": "dff",
+          "x": 100,
+          "y": 14,
+          "half": 2,
+          "tables": [
+            10,
+            0,
+            10
+          ]
+        },
+        {
+          "role": "bridge",
+          "x": 101,
+          "y": 1,
+          "half": 1,
+          "tables": [
+            10,
+            0,
+            10
+          ]
+        },
+        {
+          "role": "dff",
+          "x": 102,
+          "y": 15,
+          "half": 1,
+          "tables": [
+            10,
+            0,
+            10
+          ]
+        },
+        {
+          "role": "bridge",
+          "x": 103,
+          "y": 1,
+          "half": 1,
+          "tables": [
+            10,
+            0,
+            10
+          ]
+        },
+        {
+          "role": "dff",
+          "x": 103,
+          "y": 15,
+          "half": 2,
+          "tables": [
+            10,
+            0,
+            10
+          ]
+        },
+        {
+          "role": "lut",
+          "x": 104,
+          "y": 66,
+          "half": 2,
+          "tables": [
+            14,
+            0,
+            10
+          ]
+        },
+        {
+          "role": "bridge",
+          "x": 105,
+          "y": 1,
+          "half": 1,
+          "tables": [
+            10,
+            0,
+            10
+          ]
+        },
+        {
+          "role": "dff",
+          "x": 105,
+          "y": 15,
+          "half": 2,
+          "tables": [
+            10,
+            0,
+            10
+          ]
+        },
+        {
+          "role": "dff",
+          "x": 105,
+          "y": 16,
+          "half": 1,
+          "tables": [
+            10,
+            0,
+            10
+          ]
+        },
+        {
+          "role": "bridge",
+          "x": 107,
+          "y": 1,
+          "half": 1,
+          "tables": [
+            10,
+            0,
+            10
+          ]
+        },
+        {
+          "role": "dff",
+          "x": 108,
+          "y": 14,
+          "half": 2,
+          "tables": [
+            10,
+            0,
+            10
+          ]
+        },
+        {
+          "role": "bridge",
+          "x": 109,
+          "y": 1,
+          "half": 1,
+          "tables": [
+            10,
+            0,
+            10
+          ]
+        },
+        {
+          "role": "bridge",
+          "x": 111,
+          "y": 1,
+          "half": 1,
+          "tables": [
+            10,
+            0,
+            10
+          ]
+        },
+        {
+          "role": "lut",
+          "x": 111,
+          "y": 68,
+          "half": 1,
+          "tables": [
+            14,
+            0,
+            10
+          ]
+        },
+        {
+          "role": "bridge",
+          "x": 113,
+          "y": 1,
+          "half": 1,
+          "tables": [
+            10,
+            0,
+            10
+          ]
+        },
+        {
+          "role": "bridge",
+          "x": 115,
+          "y": 1,
+          "half": 1,
+          "tables": [
+            10,
+            0,
+            10
+          ]
+        },
+        {
+          "role": "bridge",
+          "x": 117,
+          "y": 1,
+          "half": 1,
+          "tables": [
+            10,
+            0,
+            10
+          ]
+        },
+        {
+          "role": "bridge",
+          "x": 119,
+          "y": 1,
+          "half": 1,
+          "tables": [
+            10,
+            0,
+            10
+          ]
+        },
+        {
+          "role": "lut",
+          "x": 122,
+          "y": 72,
+          "half": 2,
+          "tables": [
+            4,
+            0,
+            10
+          ]
+        },
+        {
+          "role": "lut",
+          "x": 126,
+          "y": 71,
+          "half": 1,
+          "tables": [
+            4,
+            0,
+            10
+          ]
+        },
+        {
+          "role": "lut",
+          "x": 149,
+          "y": 70,
+          "half": 1,
+          "tables": [
+            2,
+            0,
+            10
+          ]
+        }
+      ]
+    },
+    "masked_bank-41-B": {
+      "graph": {
+        "bits": 6166960,
+        "assigned": 26536,
+        "resources": 189,
+        "paths": {
+          "wires": 1511,
+          "switches": 1429,
+          "records": 7003384,
+          "sinks": 128,
+          "other_active_inputs": 0,
+          "switches_without_delay": 368
+        }
+      },
+      "timing": {
+        "case": "masked_bank",
+        "seed": 41,
+        "period_ps": 100000,
+        "coverage": {
+          "routes": 128,
+          "missing_routes": 47,
+          "arcs": 172,
+          "missing_arcs": 0,
+          "paths": 92,
+          "missing_paths": 49,
+          "negative_slack": 0,
+          "unconstrained": 20,
+          "classes": {
+            "clock": 12,
+            "input": 49,
+            "same_clock": 11,
+            "output": 20
+          },
+          "covered_steps": 446
+        },
+        "statuses": {
+          "clock_route": 12,
+          "missing_delay": 49,
+          "estimated": 11,
+          "unconstrained": 20
+        },
+        "image_sha256": "a4f3c4822c7725fe4435231edb012eb4faf2927595dd8e66445c95ede25c8166",
+        "layout_sha256": "2c4bd06e5895485f192924ff0a1b20166a6971eabcf7cd133ac43bf425e70d59",
+        "switches_sha256": "3161efd108acb528ac59939a8dc2675e087fddad97e279f3387159aa56b7ae7d",
+        "same_clock_estimated": 11,
+        "same_clock_missing": 0,
+        "same_clock_negative_slack": 0,
+        "missing_arcs_by_type": {},
+        "worst_complete_same_clock_ps": 15274
+      },
+      "roles": {
+        "bridge": 58,
+        "lut": 26,
+        "dff": 11
+      },
+      "slots": 77,
+      "bridge_slots": 40,
+      "ram": {
+        "role": "ram_hold_2048x10",
+        "x": 97,
+        "y": 65,
+        "words": 2048
+      },
+      "halves": [
+        {
+          "role": "bridge",
+          "x": 1,
+          "y": 25,
+          "half": 1,
+          "tables": [
+            10,
+            0,
+            10
+          ]
+        },
+        {
+          "role": "bridge",
+          "x": 1,
+          "y": 27,
+          "half": 1,
+          "tables": [
+            10,
+            0,
+            10
+          ]
+        },
+        {
+          "role": "bridge",
+          "x": 1,
+          "y": 29,
+          "half": 1,
+          "tables": [
+            10,
+            0,
+            10
+          ]
+        },
+        {
+          "role": "bridge",
+          "x": 1,
+          "y": 31,
+          "half": 1,
+          "tables": [
+            10,
+            0,
+            10
+          ]
+        },
+        {
+          "role": "bridge",
+          "x": 1,
+          "y": 33,
+          "half": 1,
+          "tables": [
+            10,
+            0,
+            10
+          ]
+        },
+        {
+          "role": "bridge",
+          "x": 1,
+          "y": 35,
+          "half": 1,
+          "tables": [
+            10,
+            0,
+            10
+          ]
+        },
+        {
+          "role": "bridge",
+          "x": 1,
+          "y": 37,
+          "half": 1,
+          "tables": [
+            10,
+            0,
+            10
+          ]
+        },
+        {
+          "role": "bridge",
+          "x": 1,
+          "y": 39,
+          "half": 1,
+          "tables": [
+            10,
+            0,
+            10
+          ]
+        },
+        {
+          "role": "bridge",
+          "x": 1,
+          "y": 41,
+          "half": 1,
+          "tables": [
+            10,
+            0,
+            10
+          ]
+        },
+        {
+          "role": "bridge",
+          "x": 1,
+          "y": 43,
+          "half": 1,
+          "tables": [
+            10,
+            0,
+            10
+          ]
+        },
+        {
+          "role": "lut",
+          "x": 70,
+          "y": 47,
+          "half": 1,
+          "tables": [
+            8,
+            0,
+            10
+          ]
+        },
+        {
+          "role": "lut",
+          "x": 70,
+          "y": 48,
+          "half": 2,
+          "tables": [
+            8,
+            0,
+            10
+          ]
+        },
+        {
+          "role": "lut",
+          "x": 70,
+          "y": 49,
+          "half": 1,
+          "tables": [
+            8,
+            0,
+            10
+          ]
+        },
+        {
+          "role": "lut",
+          "x": 71,
+          "y": 48,
+          "half": 1,
+          "tables": [
+            8,
+            0,
+            10
+          ]
+        },
+        {
+          "role": "lut",
+          "x": 72,
+          "y": 47,
+          "half": 1,
+          "tables": [
+            8,
+            0,
+            10
+          ]
+        },
+        {
+          "role": "lut",
+          "x": 71,
+          "y": 49,
+          "half": 2,
+          "tables": [
+            8,
+            0,
+            10
+          ]
+        },
+        {
+          "role": "lut",
+          "x": 71,
+          "y": 50,
+          "half": 1,
+          "tables": [
+            8,
+            0,
+            10
+          ]
+        },
+        {
+          "role": "lut",
+          "x": 72,
+          "y": 51,
+          "half": 1,
+          "tables": [
+            8,
+            0,
+            10
+          ]
+        },
+        {
+          "role": "lut",
+          "x": 72,
+          "y": 52,
+          "half": 2,
+          "tables": [
+            8,
+            0,
+            10
+          ]
+        },
+        {
+          "role": "lut",
+          "x": 73,
+          "y": 50,
+          "half": 1,
+          "tables": [
+            8,
+            0,
+            10
+          ]
+        },
+        {
+          "role": "dff",
+          "x": 84,
+          "y": 57,
+          "half": 1,
+          "tables": [
+            10,
+            0,
+            10
+          ]
+        },
+        {
+          "role": "lut",
+          "x": 87,
+          "y": 30,
+          "half": 1,
+          "tables": [
+            4,
+            0,
+            10
+          ]
+        },
+        {
+          "role": "lut",
+          "x": 88,
+          "y": 30,
+          "half": 2,
+          "tables": [
+            4,
+            0,
+            10
+          ]
+        },
+        {
+          "role": "lut",
+          "x": 89,
+          "y": 31,
+          "half": 2,
+          "tables": [
+            4,
+            0,
+            10
+          ]
+        },
+        {
+          "role": "lut",
+          "x": 90,
+          "y": 31,
+          "half": 1,
+          "tables": [
+            4,
+            0,
+            10
+          ]
+        },
+        {
+          "role": "lut",
+          "x": 91,
+          "y": 31,
+          "half": 2,
+          "tables": [
+            4,
+            0,
+            10
+          ]
+        },
+        {
+          "role": "lut",
+          "x": 92,
+          "y": 31,
+          "half": 1,
+          "tables": [
+            4,
+            0,
+            10
+          ]
+        },
+        {
+          "role": "bridge",
+          "x": 91,
+          "y": 65,
+          "half": 2,
+          "tables": [
+            10,
+            0,
+            10
+          ]
+        },
+        {
+          "role": "bridge",
+          "x": 91,
+          "y": 66,
+          "half": 1,
+          "tables": [
+            10,
+            0,
+            10
+          ]
+        },
+        {
+          "role": "bridge",
+          "x": 92,
+          "y": 65,
+          "half": 1,
+          "tables": [
+            0,
+            0,
+            10
+          ]
+        },
+        {
+          "role": "bridge",
+          "x": 92,
+          "y": 65,
+          "half": 2,
+          "tables": [
+            0,
+            0,
+            10
+          ]
+        },
+        {
+          "role": "bridge",
+          "x": 92,
+          "y": 66,
+          "half": 1,
+          "tables": [
+            0,
+            0,
+            10
+          ]
+        },
+        {
+          "role": "bridge",
+          "x": 92,
+          "y": 66,
+          "half": 2,
+          "tables": [
+            0,
+            0,
+            10
+          ]
+        },
+        {
+          "role": "bridge",
+          "x": 92,
+          "y": 67,
+          "half": 1,
+          "tables": [
+            10,
+            0,
+            10
+          ]
+        },
+        {
+          "role": "bridge",
+          "x": 92,
+          "y": 67,
+          "half": 2,
+          "tables": [
+            10,
+            0,
+            10
+          ]
+        },
+        {
+          "role": "bridge",
+          "x": 92,
+          "y": 68,
+          "half": 1,
+          "tables": [
+            0,
+            0,
+            10
+          ]
+        },
+        {
+          "role": "bridge",
+          "x": 92,
+          "y": 68,
+          "half": 2,
+          "tables": [
+            10,
+            0,
+            10
+          ]
+        },
+        {
+          "role": "bridge",
+          "x": 92,
+          "y": 69,
+          "half": 1,
+          "tables": [
+            10,
+            0,
+            10
+          ]
+        },
+        {
+          "role": "bridge",
+          "x": 92,
+          "y": 69,
+          "half": 2,
+          "tables": [
+            10,
+            0,
+            10
+          ]
+        },
+        {
+          "role": "bridge",
+          "x": 92,
+          "y": 70,
+          "half": 1,
+          "tables": [
+            10,
+            0,
+            10
+          ]
+        },
+        {
+          "role": "bridge",
+          "x": 92,
+          "y": 70,
+          "half": 2,
+          "tables": [
+            10,
+            0,
+            10
+          ]
+        },
+        {
+          "role": "bridge",
+          "x": 92,
+          "y": 71,
+          "half": 1,
+          "tables": [
+            10,
+            0,
+            10
+          ]
+        },
+        {
+          "role": "bridge",
+          "x": 92,
+          "y": 71,
+          "half": 2,
+          "tables": [
+            10,
+            0,
+            10
+          ]
+        },
+        {
+          "role": "bridge",
+          "x": 92,
+          "y": 72,
+          "half": 1,
+          "tables": [
+            10,
+            0,
+            10
+          ]
+        },
+        {
+          "role": "bridge",
+          "x": 92,
+          "y": 72,
+          "half": 2,
+          "tables": [
+            10,
+            0,
+            10
+          ]
+        },
+        {
+          "role": "dff",
+          "x": 94,
+          "y": 14,
+          "half": 2,
+          "tables": [
+            10,
+            0,
+            10
+          ]
+        },
+        {
+          "role": "dff",
+          "x": 94,
+          "y": 15,
+          "half": 1,
+          "tables": [
+            10,
+            0,
+            10
+          ]
+        },
+        {
+          "role": "lut",
+          "x": 93,
+          "y": 31,
+          "half": 2,
+          "tables": [
+            4,
+            0,
+            10
+          ]
+        },
+        {
+          "role": "lut",
+          "x": 94,
+          "y": 63,
+          "half": 1,
+          "tables": [
+            4,
+            0,
+            10
+          ]
+        },
+        {
+          "role": "lut",
+          "x": 95,
+          "y": 32,
+          "half": 1,
+          "tables": [
+            4,
+            0,
+            10
+          ]
+        },
+        {
+          "role": "lut",
+          "x": 96,
+          "y": 32,
+          "half": 2,
+          "tables": [
+            4,
+            0,
+            10
+          ]
+        },
+        {
+          "role": "lut",
+          "x": 96,
+          "y": 33,
+          "half": 1,
+          "tables": [
+            4,
+            0,
+            10
+          ]
+        },
+        {
+          "role": "bridge",
+          "x": 95,
+          "y": 65,
+          "half": 1,
+          "tables": [
+            10,
+            0,
+            10
+          ]
+        },
+        {
+          "role": "bridge",
+          "x": 95,
+          "y": 65,
+          "half": 2,
+          "tables": [
+            10,
+            0,
+            10
+          ]
+        },
+        {
+          "role": "bridge",
+          "x": 95,
+          "y": 66,
+          "half": 1,
+          "tables": [
+            10,
+            0,
+            10
+          ]
+        },
+        {
+          "role": "bridge",
+          "x": 95,
+          "y": 66,
+          "half": 2,
+          "tables": [
+            10,
+            0,
+            10
+          ]
+        },
+        {
+          "role": "bridge",
+          "x": 96,
+          "y": 65,
+          "half": 1,
+          "tables": [
+            10,
+            0,
+            10
+          ]
+        },
+        {
+          "role": "bridge",
+          "x": 96,
+          "y": 65,
+          "half": 2,
+          "tables": [
+            10,
+            0,
+            10
+          ]
+        },
+        {
+          "role": "bridge",
+          "x": 96,
+          "y": 66,
+          "half": 1,
+          "tables": [
+            10,
+            0,
+            10
+          ]
+        },
+        {
+          "role": "bridge",
+          "x": 96,
+          "y": 66,
+          "half": 2,
+          "tables": [
+            10,
+            0,
+            10
+          ]
+        },
+        {
+          "role": "bridge",
+          "x": 95,
+          "y": 67,
+          "half": 1,
+          "tables": [
+            10,
+            0,
+            10
+          ]
+        },
+        {
+          "role": "bridge",
+          "x": 95,
+          "y": 67,
+          "half": 2,
+          "tables": [
+            10,
+            0,
+            10
+          ]
+        },
+        {
+          "role": "bridge",
+          "x": 95,
+          "y": 68,
+          "half": 1,
+          "tables": [
+            10,
+            0,
+            10
+          ]
+        },
+        {
+          "role": "bridge",
+          "x": 95,
+          "y": 68,
+          "half": 2,
+          "tables": [
+            10,
+            0,
+            10
+          ]
+        },
+        {
+          "role": "bridge",
+          "x": 96,
+          "y": 67,
+          "half": 1,
+          "tables": [
+            10,
+            0,
+            10
+          ]
+        },
+        {
+          "role": "bridge",
+          "x": 96,
+          "y": 67,
+          "half": 2,
+          "tables": [
+            10,
+            0,
+            10
+          ]
+        },
+        {
+          "role": "bridge",
+          "x": 96,
+          "y": 68,
+          "half": 1,
+          "tables": [
+            10,
+            0,
+            10
+          ]
+        },
+        {
+          "role": "bridge",
+          "x": 96,
+          "y": 68,
+          "half": 2,
+          "tables": [
+            10,
+            0,
+            10
+          ]
+        },
+        {
+          "role": "bridge",
+          "x": 95,
+          "y": 69,
+          "half": 1,
+          "tables": [
+            10,
+            0,
+            10
+          ]
+        },
+        {
+          "role": "bridge",
+          "x": 95,
+          "y": 69,
+          "half": 2,
+          "tables": [
+            10,
+            0,
+            10
+          ]
+        },
+        {
+          "role": "bridge",
+          "x": 96,
+          "y": 69,
+          "half": 1,
+          "tables": [
+            10,
+            0,
+            10
+          ]
+        },
+        {
+          "role": "bridge",
+          "x": 96,
+          "y": 69,
+          "half": 2,
+          "tables": [
+            10,
+            0,
+            10
+          ]
+        },
+        {
+          "role": "dff",
+          "x": 97,
+          "y": 15,
+          "half": 2,
+          "tables": [
+            10,
+            0,
+            10
+          ]
+        },
+        {
+          "role": "dff",
+          "x": 98,
+          "y": 15,
+          "half": 1,
+          "tables": [
+            10,
+            0,
+            10
+          ]
+        },
+        {
+          "role": "dff",
+          "x": 100,
+          "y": 15,
+          "half": 1,
+          "tables": [
+            10,
+            0,
+            10
+          ]
+        },
+        {
+          "role": "bridge",
+          "x": 101,
+          "y": 1,
+          "half": 1,
+          "tables": [
+            10,
+            0,
+            10
+          ]
+        },
+        {
+          "role": "dff",
+          "x": 101,
+          "y": 15,
+          "half": 2,
+          "tables": [
+            10,
+            0,
+            10
+          ]
+        },
+        {
+          "role": "bridge",
+          "x": 103,
+          "y": 1,
+          "half": 1,
+          "tables": [
+            10,
+            0,
+            10
+          ]
+        },
+        {
+          "role": "dff",
+          "x": 103,
+          "y": 15,
+          "half": 2,
+          "tables": [
+            10,
+            0,
+            10
+          ]
+        },
+        {
+          "role": "lut",
+          "x": 104,
+          "y": 66,
+          "half": 2,
+          "tables": [
+            14,
+            0,
+            10
+          ]
+        },
+        {
+          "role": "bridge",
+          "x": 105,
+          "y": 1,
+          "half": 1,
+          "tables": [
+            10,
+            0,
+            10
+          ]
+        },
+        {
+          "role": "dff",
+          "x": 105,
+          "y": 15,
+          "half": 2,
+          "tables": [
+            10,
+            0,
+            10
+          ]
+        },
+        {
+          "role": "dff",
+          "x": 106,
+          "y": 15,
+          "half": 1,
+          "tables": [
+            10,
+            0,
+            10
+          ]
+        },
+        {
+          "role": "bridge",
+          "x": 107,
+          "y": 1,
+          "half": 1,
+          "tables": [
+            10,
+            0,
+            10
+          ]
+        },
+        {
+          "role": "dff",
+          "x": 107,
+          "y": 15,
+          "half": 2,
+          "tables": [
+            10,
+            0,
+            10
+          ]
+        },
+        {
+          "role": "bridge",
+          "x": 109,
+          "y": 1,
+          "half": 1,
+          "tables": [
+            10,
+            0,
+            10
+          ]
+        },
+        {
+          "role": "bridge",
+          "x": 111,
+          "y": 1,
+          "half": 1,
+          "tables": [
+            10,
+            0,
+            10
+          ]
+        },
+        {
+          "role": "lut",
+          "x": 112,
+          "y": 68,
+          "half": 2,
+          "tables": [
+            14,
+            0,
+            10
+          ]
+        },
+        {
+          "role": "bridge",
+          "x": 113,
+          "y": 1,
+          "half": 1,
+          "tables": [
+            10,
+            0,
+            10
+          ]
+        },
+        {
+          "role": "bridge",
+          "x": 115,
+          "y": 1,
+          "half": 1,
+          "tables": [
+            10,
+            0,
+            10
+          ]
+        },
+        {
+          "role": "bridge",
+          "x": 117,
+          "y": 1,
+          "half": 1,
+          "tables": [
+            10,
+            0,
+            10
+          ]
+        },
+        {
+          "role": "bridge",
+          "x": 119,
+          "y": 1,
+          "half": 1,
+          "tables": [
+            10,
+            0,
+            10
+          ]
+        },
+        {
+          "role": "lut",
+          "x": 122,
+          "y": 72,
+          "half": 2,
+          "tables": [
+            4,
+            0,
+            10
+          ]
+        },
+        {
+          "role": "lut",
+          "x": 127,
+          "y": 70,
+          "half": 1,
+          "tables": [
+            4,
+            0,
+            10
+          ]
+        },
+        {
+          "role": "lut",
+          "x": 148,
+          "y": 71,
+          "half": 1,
+          "tables": [
+            2,
+            0,
+            10
+          ]
+        }
+      ]
+    },
+    "masked_bank-1-P": {
+      "graph": {
+        "bits": 6166960,
+        "assigned": 26076,
+        "resources": 165,
+        "paths": {
+          "wires": 1379,
+          "switches": 1309,
+          "records": 7003384,
+          "sinks": 117,
+          "other_active_inputs": 0,
+          "switches_without_delay": 341
+        }
+      },
+      "timing": {
+        "case": "masked_bank",
+        "seed": 1,
+        "period_ps": 100000,
+        "coverage": {
+          "routes": 117,
+          "missing_routes": 51,
+          "arcs": 161,
+          "missing_arcs": 0,
+          "paths": 93,
+          "missing_paths": 51,
+          "negative_slack": 0,
+          "unconstrained": 19,
+          "classes": {
+            "clock": 12,
+            "input": 50,
+            "same_clock": 11,
+            "output": 20
+          },
+          "covered_steps": 440
+        },
+        "statuses": {
+          "clock_route": 12,
+          "missing_delay": 51,
+          "estimated": 11,
+          "unconstrained": 19
+        },
+        "image_sha256": "a04c08ed2b7df222b6eca485bd4edce7da59ab5375f2f769ab29482426ff2c1a",
+        "layout_sha256": "68a729704fa1234e7e68e043913a14cdc0fe4feef3528757c6d9fdea302d6ccb",
+        "switches_sha256": "3161efd108acb528ac59939a8dc2675e087fddad97e279f3387159aa56b7ae7d",
+        "same_clock_estimated": 11,
+        "same_clock_missing": 0,
+        "same_clock_negative_slack": 0,
+        "missing_arcs_by_type": {},
+        "worst_complete_same_clock_ps": 10969
+      },
+      "roles": {
+        "bridge": 58,
+        "lut": 12,
+        "registered_table": 11,
+        "table_tree:2,2": 2
+      },
+      "slots": 65,
+      "bridge_slots": 40,
+      "ram": {
+        "role": "ram_hold_2048x10:we-high:mask-high",
+        "x": 97,
+        "y": 49,
+        "words": 2048
+      },
+      "halves": [
+        {
+          "role": "bridge",
+          "x": 1,
+          "y": 25,
+          "half": 1,
+          "tables": [
+            10,
+            0,
+            10
+          ]
+        },
+        {
+          "role": "bridge",
+          "x": 1,
+          "y": 27,
+          "half": 1,
+          "tables": [
+            10,
+            0,
+            10
+          ]
+        },
+        {
+          "role": "bridge",
+          "x": 1,
+          "y": 29,
+          "half": 1,
+          "tables": [
+            10,
+            0,
+            10
+          ]
+        },
+        {
+          "role": "bridge",
+          "x": 1,
+          "y": 31,
+          "half": 1,
+          "tables": [
+            10,
+            0,
+            10
+          ]
+        },
+        {
+          "role": "bridge",
+          "x": 1,
+          "y": 33,
+          "half": 1,
+          "tables": [
+            10,
+            0,
+            10
+          ]
+        },
+        {
+          "role": "bridge",
+          "x": 1,
+          "y": 35,
+          "half": 1,
+          "tables": [
+            10,
+            0,
+            10
+          ]
+        },
+        {
+          "role": "bridge",
+          "x": 1,
+          "y": 37,
+          "half": 1,
+          "tables": [
+            10,
+            0,
+            10
+          ]
+        },
+        {
+          "role": "bridge",
+          "x": 1,
+          "y": 39,
+          "half": 1,
+          "tables": [
+            10,
+            0,
+            10
+          ]
+        },
+        {
+          "role": "bridge",
+          "x": 1,
+          "y": 41,
+          "half": 1,
+          "tables": [
+            10,
+            0,
+            10
+          ]
+        },
+        {
+          "role": "bridge",
+          "x": 1,
+          "y": 43,
+          "half": 1,
+          "tables": [
+            10,
+            0,
+            10
+          ]
+        },
+        {
+          "role": "lut",
+          "x": 70,
+          "y": 41,
+          "half": 1,
+          "tables": [
+            8,
+            0,
+            10
+          ]
+        },
+        {
+          "role": "lut",
+          "x": 70,
+          "y": 42,
+          "half": 2,
+          "tables": [
+            8,
+            0,
+            10
+          ]
+        },
+        {
+          "role": "lut",
+          "x": 70,
+          "y": 43,
+          "half": 1,
+          "tables": [
+            8,
+            0,
+            10
+          ]
+        },
+        {
+          "role": "lut",
+          "x": 71,
+          "y": 41,
+          "half": 2,
+          "tables": [
+            8,
+            0,
+            10
+          ]
+        },
+        {
+          "role": "lut",
+          "x": 71,
+          "y": 43,
+          "half": 2,
+          "tables": [
+            8,
+            0,
+            10
+          ]
+        },
+        {
+          "role": "lut",
+          "x": 71,
+          "y": 44,
+          "half": 1,
+          "tables": [
+            8,
+            0,
+            10
+          ]
+        },
+        {
+          "role": "lut",
+          "x": 72,
+          "y": 44,
+          "half": 2,
+          "tables": [
+            8,
+            0,
+            10
+          ]
+        },
+        {
+          "role": "lut",
+          "x": 71,
+          "y": 45,
+          "half": 2,
+          "tables": [
+            8,
+            0,
+            10
+          ]
+        },
+        {
+          "role": "lut",
+          "x": 72,
+          "y": 46,
+          "half": 2,
+          "tables": [
+            8,
+            0,
+            10
+          ]
+        },
+        {
+          "role": "lut",
+          "x": 72,
+          "y": 47,
+          "half": 1,
+          "tables": [
+            8,
+            0,
+            10
+          ]
+        },
+        {
+          "role": "registered_table",
+          "x": 86,
+          "y": 40,
+          "half": 2,
+          "tables": [
+            4,
+            0,
+            10
+          ]
+        },
+        {
+          "role": "registered_table",
+          "x": 87,
+          "y": 39,
+          "half": 2,
+          "tables": [
+            4,
+            0,
+            10
+          ]
+        },
+        {
+          "role": "registered_table",
+          "x": 87,
+          "y": 40,
+          "half": 1,
+          "tables": [
+            4,
+            0,
+            10
+          ]
+        },
+        {
+          "role": "registered_table",
+          "x": 88,
+          "y": 41,
+          "half": 1,
+          "tables": [
+            4,
+            0,
+            10
+          ]
+        },
+        {
+          "role": "registered_table",
+          "x": 89,
+          "y": 40,
+          "half": 1,
+          "tables": [
+            4,
+            0,
+            10
+          ]
+        },
+        {
+          "role": "registered_table",
+          "x": 89,
+          "y": 41,
+          "half": 2,
+          "tables": [
+            4,
+            0,
+            10
+          ]
+        },
+        {
+          "role": "registered_table",
+          "x": 90,
+          "y": 41,
+          "half": 1,
+          "tables": [
+            4,
+            0,
+            10
+          ]
+        },
+        {
+          "role": "registered_table",
+          "x": 89,
+          "y": 58,
+          "half": 1,
+          "tables": [
+            4,
+            0,
+            10
+          ]
+        },
+        {
+          "role": "registered_table",
+          "x": 91,
+          "y": 41,
+          "half": 2,
+          "tables": [
+            4,
+            0,
+            10
+          ]
+        },
+        {
+          "role": "registered_table",
+          "x": 92,
+          "y": 41,
+          "half": 1,
+          "tables": [
+            4,
+            0,
+            10
+          ]
+        },
+        {
+          "role": "registered_table",
+          "x": 92,
+          "y": 42,
+          "half": 2,
+          "tables": [
+            4,
+            0,
+            10
+          ]
+        },
+        {
+          "role": "bridge",
+          "x": 91,
+          "y": 49,
+          "half": 2,
+          "tables": [
+            10,
+            0,
+            10
+          ]
+        },
+        {
+          "role": "bridge",
+          "x": 91,
+          "y": 50,
+          "half": 1,
+          "tables": [
+            10,
+            0,
+            10
+          ]
+        },
+        {
+          "role": "bridge",
+          "x": 92,
+          "y": 49,
+          "half": 1,
+          "tables": [
+            0,
+            0,
+            10
+          ]
+        },
+        {
+          "role": "bridge",
+          "x": 92,
+          "y": 49,
+          "half": 2,
+          "tables": [
+            0,
+            0,
+            10
+          ]
+        },
+        {
+          "role": "bridge",
+          "x": 92,
+          "y": 50,
+          "half": 1,
+          "tables": [
+            0,
+            0,
+            10
+          ]
+        },
+        {
+          "role": "bridge",
+          "x": 92,
+          "y": 50,
+          "half": 2,
+          "tables": [
+            0,
+            0,
+            10
+          ]
+        },
+        {
+          "role": "bridge",
+          "x": 92,
+          "y": 51,
+          "half": 1,
+          "tables": [
+            10,
+            0,
+            10
+          ]
+        },
+        {
+          "role": "bridge",
+          "x": 92,
+          "y": 51,
+          "half": 2,
+          "tables": [
+            10,
+            0,
+            10
+          ]
+        },
+        {
+          "role": "bridge",
+          "x": 92,
+          "y": 52,
+          "half": 1,
+          "tables": [
+            0,
+            0,
+            10
+          ]
+        },
+        {
+          "role": "bridge",
+          "x": 92,
+          "y": 52,
+          "half": 2,
+          "tables": [
+            10,
+            0,
+            10
+          ]
+        },
+        {
+          "role": "bridge",
+          "x": 92,
+          "y": 53,
+          "half": 1,
+          "tables": [
+            10,
+            0,
+            10
+          ]
+        },
+        {
+          "role": "bridge",
+          "x": 92,
+          "y": 53,
+          "half": 2,
+          "tables": [
+            10,
+            0,
+            10
+          ]
+        },
+        {
+          "role": "bridge",
+          "x": 92,
+          "y": 54,
+          "half": 1,
+          "tables": [
+            10,
+            0,
+            10
+          ]
+        },
+        {
+          "role": "bridge",
+          "x": 92,
+          "y": 54,
+          "half": 2,
+          "tables": [
+            10,
+            0,
+            10
+          ]
+        },
+        {
+          "role": "bridge",
+          "x": 92,
+          "y": 55,
+          "half": 1,
+          "tables": [
+            10,
+            0,
+            10
+          ]
+        },
+        {
+          "role": "bridge",
+          "x": 92,
+          "y": 55,
+          "half": 2,
+          "tables": [
+            10,
+            0,
+            10
+          ]
+        },
+        {
+          "role": "bridge",
+          "x": 92,
+          "y": 56,
+          "half": 1,
+          "tables": [
+            10,
+            0,
+            10
+          ]
+        },
+        {
+          "role": "bridge",
+          "x": 92,
+          "y": 56,
+          "half": 2,
+          "tables": [
+            10,
+            0,
+            10
+          ]
+        },
+        {
+          "role": "bridge",
+          "x": 95,
+          "y": 49,
+          "half": 1,
+          "tables": [
+            10,
+            0,
+            10
+          ]
+        },
+        {
+          "role": "bridge",
+          "x": 95,
+          "y": 49,
+          "half": 2,
+          "tables": [
+            10,
+            0,
+            10
+          ]
+        },
+        {
+          "role": "bridge",
+          "x": 95,
+          "y": 50,
+          "half": 1,
+          "tables": [
+            10,
+            0,
+            10
+          ]
+        },
+        {
+          "role": "bridge",
+          "x": 95,
+          "y": 50,
+          "half": 2,
+          "tables": [
+            10,
+            0,
+            10
+          ]
+        },
+        {
+          "role": "bridge",
+          "x": 96,
+          "y": 49,
+          "half": 1,
+          "tables": [
+            10,
+            0,
+            10
+          ]
+        },
+        {
+          "role": "bridge",
+          "x": 96,
+          "y": 49,
+          "half": 2,
+          "tables": [
+            10,
+            0,
+            10
+          ]
+        },
+        {
+          "role": "bridge",
+          "x": 96,
+          "y": 50,
+          "half": 1,
+          "tables": [
+            10,
+            0,
+            10
+          ]
+        },
+        {
+          "role": "bridge",
+          "x": 96,
+          "y": 50,
+          "half": 2,
+          "tables": [
+            10,
+            0,
+            10
+          ]
+        },
+        {
+          "role": "bridge",
+          "x": 95,
+          "y": 51,
+          "half": 1,
+          "tables": [
+            10,
+            0,
+            10
+          ]
+        },
+        {
+          "role": "bridge",
+          "x": 95,
+          "y": 51,
+          "half": 2,
+          "tables": [
+            10,
+            0,
+            10
+          ]
+        },
+        {
+          "role": "bridge",
+          "x": 95,
+          "y": 52,
+          "half": 1,
+          "tables": [
+            10,
+            0,
+            10
+          ]
+        },
+        {
+          "role": "bridge",
+          "x": 95,
+          "y": 52,
+          "half": 2,
+          "tables": [
+            10,
+            0,
+            10
+          ]
+        },
+        {
+          "role": "bridge",
+          "x": 96,
+          "y": 51,
+          "half": 1,
+          "tables": [
+            10,
+            0,
+            10
+          ]
+        },
+        {
+          "role": "bridge",
+          "x": 96,
+          "y": 51,
+          "half": 2,
+          "tables": [
+            10,
+            0,
+            10
+          ]
+        },
+        {
+          "role": "bridge",
+          "x": 96,
+          "y": 52,
+          "half": 1,
+          "tables": [
+            10,
+            0,
+            10
+          ]
+        },
+        {
+          "role": "bridge",
+          "x": 96,
+          "y": 52,
+          "half": 2,
+          "tables": [
+            10,
+            0,
+            10
+          ]
+        },
+        {
+          "role": "bridge",
+          "x": 95,
+          "y": 53,
+          "half": 1,
+          "tables": [
+            10,
+            0,
+            10
+          ]
+        },
+        {
+          "role": "bridge",
+          "x": 95,
+          "y": 53,
+          "half": 2,
+          "tables": [
+            10,
+            0,
+            10
+          ]
+        },
+        {
+          "role": "bridge",
+          "x": 96,
+          "y": 53,
+          "half": 1,
+          "tables": [
+            10,
+            0,
+            10
+          ]
+        },
+        {
+          "role": "bridge",
+          "x": 96,
+          "y": 53,
+          "half": 2,
+          "tables": [
+            10,
+            0,
+            10
+          ]
+        },
+        {
+          "role": "lut",
+          "x": 98,
+          "y": 62,
+          "half": 2,
+          "tables": [
+            14,
+            0,
+            10
+          ]
+        },
+        {
+          "role": "bridge",
+          "x": 101,
+          "y": 1,
+          "half": 1,
+          "tables": [
+            10,
+            0,
+            10
+          ]
+        },
+        {
+          "role": "bridge",
+          "x": 103,
+          "y": 1,
+          "half": 1,
+          "tables": [
+            10,
+            0,
+            10
+          ]
+        },
+        {
+          "role": "table_tree:2,2",
+          "x": 104,
+          "y": 63,
+          "half": 1,
+          "tables": [
+            10,
+            14,
+            4
+          ]
+        },
+        {
+          "role": "bridge",
+          "x": 105,
+          "y": 1,
+          "half": 1,
+          "tables": [
+            10,
+            0,
+            10
+          ]
+        },
+        {
+          "role": "bridge",
+          "x": 107,
+          "y": 1,
+          "half": 1,
+          "tables": [
+            10,
+            0,
+            10
+          ]
+        },
+        {
+          "role": "table_tree:2,2",
+          "x": 108,
+          "y": 66,
+          "half": 2,
+          "tables": [
+            10,
+            2,
+            4
+          ]
+        },
+        {
+          "role": "bridge",
+          "x": 109,
+          "y": 1,
+          "half": 1,
+          "tables": [
+            10,
+            0,
+            10
+          ]
+        },
+        {
+          "role": "bridge",
+          "x": 111,
+          "y": 1,
+          "half": 1,
+          "tables": [
+            10,
+            0,
+            10
+          ]
+        },
+        {
+          "role": "bridge",
+          "x": 113,
+          "y": 1,
+          "half": 1,
+          "tables": [
+            10,
+            0,
+            10
+          ]
+        },
+        {
+          "role": "lut",
+          "x": 113,
+          "y": 59,
+          "half": 2,
+          "tables": [
+            4,
+            0,
+            10
+          ]
+        },
+        {
+          "role": "bridge",
+          "x": 115,
+          "y": 1,
+          "half": 1,
+          "tables": [
+            10,
+            0,
+            10
+          ]
+        },
+        {
+          "role": "bridge",
+          "x": 117,
+          "y": 1,
+          "half": 1,
+          "tables": [
+            10,
+            0,
+            10
+          ]
+        },
+        {
+          "role": "bridge",
+          "x": 119,
+          "y": 1,
+          "half": 1,
+          "tables": [
+            10,
+            0,
+            10
+          ]
+        }
+      ]
+    },
+    "masked_bank-7-P": {
+      "graph": {
+        "bits": 6166960,
+        "assigned": 26061,
+        "resources": 165,
+        "paths": {
+          "wires": 1360,
+          "switches": 1290,
+          "records": 7003384,
+          "sinks": 117,
+          "other_active_inputs": 0,
+          "switches_without_delay": 329
+        }
+      },
+      "timing": {
+        "case": "masked_bank",
+        "seed": 7,
+        "period_ps": 100000,
+        "coverage": {
+          "routes": 117,
+          "missing_routes": 50,
+          "arcs": 161,
+          "missing_arcs": 0,
+          "paths": 93,
+          "missing_paths": 50,
+          "negative_slack": 0,
+          "unconstrained": 20,
+          "classes": {
+            "clock": 12,
+            "input": 50,
+            "same_clock": 11,
+            "output": 20
+          },
+          "covered_steps": 427
+        },
+        "statuses": {
+          "clock_route": 12,
+          "missing_delay": 50,
+          "estimated": 11,
+          "unconstrained": 20
+        },
+        "image_sha256": "307b74e0b3a486d7b60cf2faa2b2231eeb2f94807ae38fcdbab374a8641089ab",
+        "layout_sha256": "7d2f93047170784855cdb302d726d99b54b49c5ade280842c5b34c2489d89ec0",
+        "switches_sha256": "3161efd108acb528ac59939a8dc2675e087fddad97e279f3387159aa56b7ae7d",
+        "same_clock_estimated": 11,
+        "same_clock_missing": 0,
+        "same_clock_negative_slack": 0,
+        "missing_arcs_by_type": {},
+        "worst_complete_same_clock_ps": 11161
+      },
+      "roles": {
+        "bridge": 58,
+        "lut": 12,
+        "registered_table": 11,
+        "table_tree:2,2": 2
+      },
+      "slots": 65,
+      "bridge_slots": 40,
+      "ram": {
+        "role": "ram_hold_2048x10:we-high:mask-high",
+        "x": 97,
+        "y": 49,
+        "words": 2048
+      },
+      "halves": [
+        {
+          "role": "bridge",
+          "x": 1,
+          "y": 25,
+          "half": 1,
+          "tables": [
+            10,
+            0,
+            10
+          ]
+        },
+        {
+          "role": "bridge",
+          "x": 1,
+          "y": 27,
+          "half": 1,
+          "tables": [
+            10,
+            0,
+            10
+          ]
+        },
+        {
+          "role": "bridge",
+          "x": 1,
+          "y": 29,
+          "half": 1,
+          "tables": [
+            10,
+            0,
+            10
+          ]
+        },
+        {
+          "role": "bridge",
+          "x": 1,
+          "y": 31,
+          "half": 1,
+          "tables": [
+            10,
+            0,
+            10
+          ]
+        },
+        {
+          "role": "bridge",
+          "x": 1,
+          "y": 33,
+          "half": 1,
+          "tables": [
+            10,
+            0,
+            10
+          ]
+        },
+        {
+          "role": "bridge",
+          "x": 1,
+          "y": 35,
+          "half": 1,
+          "tables": [
+            10,
+            0,
+            10
+          ]
+        },
+        {
+          "role": "bridge",
+          "x": 1,
+          "y": 37,
+          "half": 1,
+          "tables": [
+            10,
+            0,
+            10
+          ]
+        },
+        {
+          "role": "bridge",
+          "x": 1,
+          "y": 39,
+          "half": 1,
+          "tables": [
+            10,
+            0,
+            10
+          ]
+        },
+        {
+          "role": "bridge",
+          "x": 1,
+          "y": 41,
+          "half": 1,
+          "tables": [
+            10,
+            0,
+            10
+          ]
+        },
+        {
+          "role": "bridge",
+          "x": 1,
+          "y": 43,
+          "half": 1,
+          "tables": [
+            10,
+            0,
+            10
+          ]
+        },
+        {
+          "role": "lut",
+          "x": 70,
+          "y": 42,
+          "half": 2,
+          "tables": [
+            8,
+            0,
+            10
+          ]
+        },
+        {
+          "role": "lut",
+          "x": 70,
+          "y": 43,
+          "half": 1,
+          "tables": [
+            8,
+            0,
+            10
+          ]
+        },
+        {
+          "role": "lut",
+          "x": 72,
+          "y": 42,
+          "half": 2,
+          "tables": [
+            8,
+            0,
+            10
+          ]
+        },
+        {
+          "role": "lut",
+          "x": 71,
+          "y": 43,
+          "half": 2,
+          "tables": [
+            8,
+            0,
+            10
+          ]
+        },
+        {
+          "role": "lut",
+          "x": 71,
+          "y": 44,
+          "half": 1,
+          "tables": [
+            8,
+            0,
+            10
+          ]
+        },
+        {
+          "role": "lut",
+          "x": 72,
+          "y": 44,
+          "half": 2,
+          "tables": [
+            8,
+            0,
+            10
+          ]
+        },
+        {
+          "role": "lut",
+          "x": 71,
+          "y": 45,
+          "half": 2,
+          "tables": [
+            8,
+            0,
+            10
+          ]
+        },
+        {
+          "role": "lut",
+          "x": 72,
+          "y": 45,
+          "half": 1,
+          "tables": [
+            8,
+            0,
+            10
+          ]
+        },
+        {
+          "role": "lut",
+          "x": 72,
+          "y": 46,
+          "half": 2,
+          "tables": [
+            8,
+            0,
+            10
+          ]
+        },
+        {
+          "role": "lut",
+          "x": 73,
+          "y": 45,
+          "half": 2,
+          "tables": [
+            8,
+            0,
+            10
+          ]
+        },
+        {
+          "role": "registered_table",
+          "x": 86,
+          "y": 40,
+          "half": 2,
+          "tables": [
+            4,
+            0,
+            10
+          ]
+        },
+        {
+          "role": "registered_table",
+          "x": 87,
+          "y": 40,
+          "half": 1,
+          "tables": [
+            4,
+            0,
+            10
+          ]
+        },
+        {
+          "role": "registered_table",
+          "x": 87,
+          "y": 42,
+          "half": 1,
+          "tables": [
+            4,
+            0,
+            10
+          ]
+        },
+        {
+          "role": "registered_table",
+          "x": 88,
+          "y": 41,
+          "half": 1,
+          "tables": [
+            4,
+            0,
+            10
+          ]
+        },
+        {
+          "role": "registered_table",
+          "x": 88,
+          "y": 58,
+          "half": 2,
+          "tables": [
+            4,
+            0,
+            10
+          ]
+        },
+        {
+          "role": "registered_table",
+          "x": 89,
+          "y": 40,
+          "half": 1,
+          "tables": [
+            4,
+            0,
+            10
+          ]
+        },
+        {
+          "role": "registered_table",
+          "x": 89,
+          "y": 41,
+          "half": 2,
+          "tables": [
+            4,
+            0,
+            10
+          ]
+        },
+        {
+          "role": "registered_table",
+          "x": 90,
+          "y": 41,
+          "half": 1,
+          "tables": [
+            4,
+            0,
+            10
+          ]
+        },
+        {
+          "role": "registered_table",
+          "x": 91,
+          "y": 41,
+          "half": 2,
+          "tables": [
+            4,
+            0,
+            10
+          ]
+        },
+        {
+          "role": "registered_table",
+          "x": 92,
+          "y": 41,
+          "half": 1,
+          "tables": [
+            4,
+            0,
+            10
+          ]
+        },
+        {
+          "role": "bridge",
+          "x": 91,
+          "y": 49,
+          "half": 2,
+          "tables": [
+            10,
+            0,
+            10
+          ]
+        },
+        {
+          "role": "bridge",
+          "x": 91,
+          "y": 50,
+          "half": 1,
+          "tables": [
+            10,
+            0,
+            10
+          ]
+        },
+        {
+          "role": "bridge",
+          "x": 92,
+          "y": 49,
+          "half": 1,
+          "tables": [
+            0,
+            0,
+            10
+          ]
+        },
+        {
+          "role": "bridge",
+          "x": 92,
+          "y": 49,
+          "half": 2,
+          "tables": [
+            0,
+            0,
+            10
+          ]
+        },
+        {
+          "role": "bridge",
+          "x": 92,
+          "y": 50,
+          "half": 1,
+          "tables": [
+            0,
+            0,
+            10
+          ]
+        },
+        {
+          "role": "bridge",
+          "x": 92,
+          "y": 50,
+          "half": 2,
+          "tables": [
+            0,
+            0,
+            10
+          ]
+        },
+        {
+          "role": "bridge",
+          "x": 92,
+          "y": 51,
+          "half": 1,
+          "tables": [
+            10,
+            0,
+            10
+          ]
+        },
+        {
+          "role": "bridge",
+          "x": 92,
+          "y": 51,
+          "half": 2,
+          "tables": [
+            10,
+            0,
+            10
+          ]
+        },
+        {
+          "role": "bridge",
+          "x": 92,
+          "y": 52,
+          "half": 1,
+          "tables": [
+            0,
+            0,
+            10
+          ]
+        },
+        {
+          "role": "bridge",
+          "x": 92,
+          "y": 52,
+          "half": 2,
+          "tables": [
+            10,
+            0,
+            10
+          ]
+        },
+        {
+          "role": "bridge",
+          "x": 92,
+          "y": 53,
+          "half": 1,
+          "tables": [
+            10,
+            0,
+            10
+          ]
+        },
+        {
+          "role": "bridge",
+          "x": 92,
+          "y": 53,
+          "half": 2,
+          "tables": [
+            10,
+            0,
+            10
+          ]
+        },
+        {
+          "role": "bridge",
+          "x": 92,
+          "y": 54,
+          "half": 1,
+          "tables": [
+            10,
+            0,
+            10
+          ]
+        },
+        {
+          "role": "bridge",
+          "x": 92,
+          "y": 54,
+          "half": 2,
+          "tables": [
+            10,
+            0,
+            10
+          ]
+        },
+        {
+          "role": "bridge",
+          "x": 92,
+          "y": 55,
+          "half": 1,
+          "tables": [
+            10,
+            0,
+            10
+          ]
+        },
+        {
+          "role": "bridge",
+          "x": 92,
+          "y": 55,
+          "half": 2,
+          "tables": [
+            10,
+            0,
+            10
+          ]
+        },
+        {
+          "role": "bridge",
+          "x": 92,
+          "y": 56,
+          "half": 1,
+          "tables": [
+            10,
+            0,
+            10
+          ]
+        },
+        {
+          "role": "bridge",
+          "x": 92,
+          "y": 56,
+          "half": 2,
+          "tables": [
+            10,
+            0,
+            10
+          ]
+        },
+        {
+          "role": "registered_table",
+          "x": 93,
+          "y": 40,
+          "half": 1,
+          "tables": [
+            4,
+            0,
+            10
+          ]
+        },
+        {
+          "role": "bridge",
+          "x": 95,
+          "y": 49,
+          "half": 1,
+          "tables": [
+            10,
+            0,
+            10
+          ]
+        },
+        {
+          "role": "bridge",
+          "x": 95,
+          "y": 49,
+          "half": 2,
+          "tables": [
+            10,
+            0,
+            10
+          ]
+        },
+        {
+          "role": "bridge",
+          "x": 95,
+          "y": 50,
+          "half": 1,
+          "tables": [
+            10,
+            0,
+            10
+          ]
+        },
+        {
+          "role": "bridge",
+          "x": 95,
+          "y": 50,
+          "half": 2,
+          "tables": [
+            10,
+            0,
+            10
+          ]
+        },
+        {
+          "role": "bridge",
+          "x": 96,
+          "y": 49,
+          "half": 1,
+          "tables": [
+            10,
+            0,
+            10
+          ]
+        },
+        {
+          "role": "bridge",
+          "x": 96,
+          "y": 49,
+          "half": 2,
+          "tables": [
+            10,
+            0,
+            10
+          ]
+        },
+        {
+          "role": "bridge",
+          "x": 96,
+          "y": 50,
+          "half": 1,
+          "tables": [
+            10,
+            0,
+            10
+          ]
+        },
+        {
+          "role": "bridge",
+          "x": 96,
+          "y": 50,
+          "half": 2,
+          "tables": [
+            10,
+            0,
+            10
+          ]
+        },
+        {
+          "role": "bridge",
+          "x": 95,
+          "y": 51,
+          "half": 1,
+          "tables": [
+            10,
+            0,
+            10
+          ]
+        },
+        {
+          "role": "bridge",
+          "x": 95,
+          "y": 51,
+          "half": 2,
+          "tables": [
+            10,
+            0,
+            10
+          ]
+        },
+        {
+          "role": "bridge",
+          "x": 95,
+          "y": 52,
+          "half": 1,
+          "tables": [
+            10,
+            0,
+            10
+          ]
+        },
+        {
+          "role": "bridge",
+          "x": 95,
+          "y": 52,
+          "half": 2,
+          "tables": [
+            10,
+            0,
+            10
+          ]
+        },
+        {
+          "role": "bridge",
+          "x": 96,
+          "y": 51,
+          "half": 1,
+          "tables": [
+            10,
+            0,
+            10
+          ]
+        },
+        {
+          "role": "bridge",
+          "x": 96,
+          "y": 51,
+          "half": 2,
+          "tables": [
+            10,
+            0,
+            10
+          ]
+        },
+        {
+          "role": "bridge",
+          "x": 96,
+          "y": 52,
+          "half": 1,
+          "tables": [
+            10,
+            0,
+            10
+          ]
+        },
+        {
+          "role": "bridge",
+          "x": 96,
+          "y": 52,
+          "half": 2,
+          "tables": [
+            10,
+            0,
+            10
+          ]
+        },
+        {
+          "role": "bridge",
+          "x": 95,
+          "y": 53,
+          "half": 1,
+          "tables": [
+            10,
+            0,
+            10
+          ]
+        },
+        {
+          "role": "bridge",
+          "x": 95,
+          "y": 53,
+          "half": 2,
+          "tables": [
+            10,
+            0,
+            10
+          ]
+        },
+        {
+          "role": "bridge",
+          "x": 96,
+          "y": 53,
+          "half": 1,
+          "tables": [
+            10,
+            0,
+            10
+          ]
+        },
+        {
+          "role": "bridge",
+          "x": 96,
+          "y": 53,
+          "half": 2,
+          "tables": [
+            10,
+            0,
+            10
+          ]
+        },
+        {
+          "role": "lut",
+          "x": 98,
+          "y": 62,
+          "half": 2,
+          "tables": [
+            14,
+            0,
+            10
+          ]
+        },
+        {
+          "role": "bridge",
+          "x": 101,
+          "y": 1,
+          "half": 1,
+          "tables": [
+            10,
+            0,
+            10
+          ]
+        },
+        {
+          "role": "bridge",
+          "x": 103,
+          "y": 1,
+          "half": 1,
+          "tables": [
+            10,
+            0,
+            10
+          ]
+        },
+        {
+          "role": "table_tree:2,2",
+          "x": 104,
+          "y": 63,
+          "half": 1,
+          "tables": [
+            10,
+            14,
+            4
+          ]
+        },
+        {
+          "role": "bridge",
+          "x": 105,
+          "y": 1,
+          "half": 1,
+          "tables": [
+            10,
+            0,
+            10
+          ]
+        },
+        {
+          "role": "bridge",
+          "x": 107,
+          "y": 1,
+          "half": 1,
+          "tables": [
+            10,
+            0,
+            10
+          ]
+        },
+        {
+          "role": "table_tree:2,2",
+          "x": 108,
+          "y": 66,
+          "half": 2,
+          "tables": [
+            10,
+            2,
+            4
+          ]
+        },
+        {
+          "role": "bridge",
+          "x": 109,
+          "y": 1,
+          "half": 1,
+          "tables": [
+            10,
+            0,
+            10
+          ]
+        },
+        {
+          "role": "bridge",
+          "x": 111,
+          "y": 1,
+          "half": 1,
+          "tables": [
+            10,
+            0,
+            10
+          ]
+        },
+        {
+          "role": "bridge",
+          "x": 113,
+          "y": 1,
+          "half": 1,
+          "tables": [
+            10,
+            0,
+            10
+          ]
+        },
+        {
+          "role": "lut",
+          "x": 113,
+          "y": 59,
+          "half": 2,
+          "tables": [
+            4,
+            0,
+            10
+          ]
+        },
+        {
+          "role": "bridge",
+          "x": 115,
+          "y": 1,
+          "half": 1,
+          "tables": [
+            10,
+            0,
+            10
+          ]
+        },
+        {
+          "role": "bridge",
+          "x": 117,
+          "y": 1,
+          "half": 1,
+          "tables": [
+            10,
+            0,
+            10
+          ]
+        },
+        {
+          "role": "bridge",
+          "x": 119,
+          "y": 1,
+          "half": 1,
+          "tables": [
+            10,
+            0,
+            10
+          ]
+        }
+      ]
+    },
+    "masked_bank-41-P": {
+      "graph": {
+        "bits": 6166960,
+        "assigned": 26159,
+        "resources": 165,
+        "paths": {
+          "wires": 1415,
+          "switches": 1345,
+          "records": 7003384,
+          "sinks": 117,
+          "other_active_inputs": 0,
+          "switches_without_delay": 355
+        }
+      },
+      "timing": {
+        "case": "masked_bank",
+        "seed": 41,
+        "period_ps": 100000,
+        "coverage": {
+          "routes": 117,
+          "missing_routes": 50,
+          "arcs": 161,
+          "missing_arcs": 0,
+          "paths": 93,
+          "missing_paths": 50,
+          "negative_slack": 0,
+          "unconstrained": 20,
+          "classes": {
+            "clock": 12,
+            "input": 50,
+            "same_clock": 11,
+            "output": 20
+          },
+          "covered_steps": 447
+        },
+        "statuses": {
+          "clock_route": 12,
+          "missing_delay": 50,
+          "estimated": 11,
+          "unconstrained": 20
+        },
+        "image_sha256": "d5de6baab0a0f1bce4a0126c4cb3cbf0bb1ec68bc674619ae0667852bf26dc04",
+        "layout_sha256": "d1080bf5d8187ec610a25ae42fb6ebf32227ed84a67e0058f82cd168db75e1be",
+        "switches_sha256": "3161efd108acb528ac59939a8dc2675e087fddad97e279f3387159aa56b7ae7d",
+        "same_clock_estimated": 11,
+        "same_clock_missing": 0,
+        "same_clock_negative_slack": 0,
+        "missing_arcs_by_type": {},
+        "worst_complete_same_clock_ps": 10921
+      },
+      "roles": {
+        "bridge": 58,
+        "lut": 12,
+        "registered_table": 11,
+        "table_tree:2,2": 2
+      },
+      "slots": 65,
+      "bridge_slots": 40,
+      "ram": {
+        "role": "ram_hold_2048x10:we-high:mask-high",
+        "x": 97,
+        "y": 65,
+        "words": 2048
+      },
+      "halves": [
+        {
+          "role": "bridge",
+          "x": 1,
+          "y": 25,
+          "half": 1,
+          "tables": [
+            10,
+            0,
+            10
+          ]
+        },
+        {
+          "role": "bridge",
+          "x": 1,
+          "y": 27,
+          "half": 1,
+          "tables": [
+            10,
+            0,
+            10
+          ]
+        },
+        {
+          "role": "bridge",
+          "x": 1,
+          "y": 29,
+          "half": 1,
+          "tables": [
+            10,
+            0,
+            10
+          ]
+        },
+        {
+          "role": "bridge",
+          "x": 1,
+          "y": 31,
+          "half": 1,
+          "tables": [
+            10,
+            0,
+            10
+          ]
+        },
+        {
+          "role": "bridge",
+          "x": 1,
+          "y": 33,
+          "half": 1,
+          "tables": [
+            10,
+            0,
+            10
+          ]
+        },
+        {
+          "role": "bridge",
+          "x": 1,
+          "y": 35,
+          "half": 1,
+          "tables": [
+            10,
+            0,
+            10
+          ]
+        },
+        {
+          "role": "bridge",
+          "x": 1,
+          "y": 37,
+          "half": 1,
+          "tables": [
+            10,
+            0,
+            10
+          ]
+        },
+        {
+          "role": "bridge",
+          "x": 1,
+          "y": 39,
+          "half": 1,
+          "tables": [
+            10,
+            0,
+            10
+          ]
+        },
+        {
+          "role": "bridge",
+          "x": 1,
+          "y": 41,
+          "half": 1,
+          "tables": [
+            10,
+            0,
+            10
+          ]
+        },
+        {
+          "role": "bridge",
+          "x": 1,
+          "y": 43,
+          "half": 1,
+          "tables": [
+            10,
+            0,
+            10
+          ]
+        },
+        {
+          "role": "lut",
+          "x": 70,
+          "y": 50,
+          "half": 2,
+          "tables": [
+            8,
+            0,
+            10
+          ]
+        },
+        {
+          "role": "lut",
+          "x": 69,
+          "y": 51,
+          "half": 2,
+          "tables": [
+            8,
+            0,
+            10
+          ]
+        },
+        {
+          "role": "lut",
+          "x": 70,
+          "y": 51,
+          "half": 1,
+          "tables": [
+            8,
+            0,
+            10
+          ]
+        },
+        {
+          "role": "lut",
+          "x": 71,
+          "y": 50,
+          "half": 1,
+          "tables": [
+            8,
+            0,
+            10
+          ]
+        },
+        {
+          "role": "lut",
+          "x": 71,
+          "y": 51,
+          "half": 2,
+          "tables": [
+            8,
+            0,
+            10
+          ]
+        },
+        {
+          "role": "lut",
+          "x": 71,
+          "y": 52,
+          "half": 1,
+          "tables": [
+            8,
+            0,
+            10
+          ]
+        },
+        {
+          "role": "lut",
+          "x": 71,
+          "y": 53,
+          "half": 2,
+          "tables": [
+            8,
+            0,
+            10
+          ]
+        },
+        {
+          "role": "lut",
+          "x": 71,
+          "y": 54,
+          "half": 1,
+          "tables": [
+            8,
+            0,
+            10
+          ]
+        },
+        {
+          "role": "lut",
+          "x": 72,
+          "y": 53,
+          "half": 1,
+          "tables": [
+            8,
+            0,
+            10
+          ]
+        },
+        {
+          "role": "lut",
+          "x": 72,
+          "y": 54,
+          "half": 2,
+          "tables": [
+            8,
+            0,
+            10
+          ]
+        },
+        {
+          "role": "registered_table",
+          "x": 86,
+          "y": 41,
+          "half": 1,
+          "tables": [
+            4,
+            0,
+            10
+          ]
+        },
+        {
+          "role": "registered_table",
+          "x": 87,
+          "y": 42,
+          "half": 1,
+          "tables": [
+            4,
+            0,
+            10
+          ]
+        },
+        {
+          "role": "registered_table",
+          "x": 88,
+          "y": 41,
+          "half": 1,
+          "tables": [
+            4,
+            0,
+            10
+          ]
+        },
+        {
+          "role": "registered_table",
+          "x": 88,
+          "y": 43,
+          "half": 1,
+          "tables": [
+            4,
+            0,
+            10
+          ]
+        },
+        {
+          "role": "registered_table",
+          "x": 88,
+          "y": 61,
+          "half": 1,
+          "tables": [
+            4,
+            0,
+            10
+          ]
+        },
+        {
+          "role": "registered_table",
+          "x": 89,
+          "y": 42,
+          "half": 1,
+          "tables": [
+            4,
+            0,
+            10
+          ]
+        },
+        {
+          "role": "registered_table",
+          "x": 90,
+          "y": 42,
+          "half": 2,
+          "tables": [
+            4,
+            0,
+            10
+          ]
+        },
+        {
+          "role": "registered_table",
+          "x": 90,
+          "y": 43,
+          "half": 1,
+          "tables": [
+            4,
+            0,
+            10
+          ]
+        },
+        {
+          "role": "registered_table",
+          "x": 91,
+          "y": 41,
+          "half": 2,
+          "tables": [
+            4,
+            0,
+            10
+          ]
+        },
+        {
+          "role": "registered_table",
+          "x": 91,
+          "y": 42,
+          "half": 1,
+          "tables": [
+            4,
+            0,
+            10
+          ]
+        },
+        {
+          "role": "registered_table",
+          "x": 92,
+          "y": 42,
+          "half": 2,
+          "tables": [
+            4,
+            0,
+            10
+          ]
+        },
+        {
+          "role": "bridge",
+          "x": 91,
+          "y": 65,
+          "half": 2,
+          "tables": [
+            10,
+            0,
+            10
+          ]
+        },
+        {
+          "role": "bridge",
+          "x": 91,
+          "y": 66,
+          "half": 1,
+          "tables": [
+            10,
+            0,
+            10
+          ]
+        },
+        {
+          "role": "bridge",
+          "x": 92,
+          "y": 65,
+          "half": 1,
+          "tables": [
+            0,
+            0,
+            10
+          ]
+        },
+        {
+          "role": "bridge",
+          "x": 92,
+          "y": 65,
+          "half": 2,
+          "tables": [
+            0,
+            0,
+            10
+          ]
+        },
+        {
+          "role": "bridge",
+          "x": 92,
+          "y": 66,
+          "half": 1,
+          "tables": [
+            0,
+            0,
+            10
+          ]
+        },
+        {
+          "role": "bridge",
+          "x": 92,
+          "y": 66,
+          "half": 2,
+          "tables": [
+            0,
+            0,
+            10
+          ]
+        },
+        {
+          "role": "bridge",
+          "x": 92,
+          "y": 67,
+          "half": 1,
+          "tables": [
+            10,
+            0,
+            10
+          ]
+        },
+        {
+          "role": "bridge",
+          "x": 92,
+          "y": 67,
+          "half": 2,
+          "tables": [
+            10,
+            0,
+            10
+          ]
+        },
+        {
+          "role": "bridge",
+          "x": 92,
+          "y": 68,
+          "half": 1,
+          "tables": [
+            0,
+            0,
+            10
+          ]
+        },
+        {
+          "role": "bridge",
+          "x": 92,
+          "y": 68,
+          "half": 2,
+          "tables": [
+            10,
+            0,
+            10
+          ]
+        },
+        {
+          "role": "bridge",
+          "x": 92,
+          "y": 69,
+          "half": 1,
+          "tables": [
+            10,
+            0,
+            10
+          ]
+        },
+        {
+          "role": "bridge",
+          "x": 92,
+          "y": 69,
+          "half": 2,
+          "tables": [
+            10,
+            0,
+            10
+          ]
+        },
+        {
+          "role": "bridge",
+          "x": 92,
+          "y": 70,
+          "half": 1,
+          "tables": [
+            10,
+            0,
+            10
+          ]
+        },
+        {
+          "role": "bridge",
+          "x": 92,
+          "y": 70,
+          "half": 2,
+          "tables": [
+            10,
+            0,
+            10
+          ]
+        },
+        {
+          "role": "bridge",
+          "x": 92,
+          "y": 71,
+          "half": 1,
+          "tables": [
+            10,
+            0,
+            10
+          ]
+        },
+        {
+          "role": "bridge",
+          "x": 92,
+          "y": 71,
+          "half": 2,
+          "tables": [
+            10,
+            0,
+            10
+          ]
+        },
+        {
+          "role": "bridge",
+          "x": 92,
+          "y": 72,
+          "half": 1,
+          "tables": [
+            10,
+            0,
+            10
+          ]
+        },
+        {
+          "role": "bridge",
+          "x": 92,
+          "y": 72,
+          "half": 2,
+          "tables": [
+            10,
+            0,
+            10
+          ]
+        },
+        {
+          "role": "bridge",
+          "x": 95,
+          "y": 65,
+          "half": 1,
+          "tables": [
+            10,
+            0,
+            10
+          ]
+        },
+        {
+          "role": "bridge",
+          "x": 95,
+          "y": 65,
+          "half": 2,
+          "tables": [
+            10,
+            0,
+            10
+          ]
+        },
+        {
+          "role": "bridge",
+          "x": 95,
+          "y": 66,
+          "half": 1,
+          "tables": [
+            10,
+            0,
+            10
+          ]
+        },
+        {
+          "role": "bridge",
+          "x": 95,
+          "y": 66,
+          "half": 2,
+          "tables": [
+            10,
+            0,
+            10
+          ]
+        },
+        {
+          "role": "bridge",
+          "x": 96,
+          "y": 65,
+          "half": 1,
+          "tables": [
+            10,
+            0,
+            10
+          ]
+        },
+        {
+          "role": "bridge",
+          "x": 96,
+          "y": 65,
+          "half": 2,
+          "tables": [
+            10,
+            0,
+            10
+          ]
+        },
+        {
+          "role": "bridge",
+          "x": 96,
+          "y": 66,
+          "half": 1,
+          "tables": [
+            10,
+            0,
+            10
+          ]
+        },
+        {
+          "role": "bridge",
+          "x": 96,
+          "y": 66,
+          "half": 2,
+          "tables": [
+            10,
+            0,
+            10
+          ]
+        },
+        {
+          "role": "bridge",
+          "x": 95,
+          "y": 67,
+          "half": 1,
+          "tables": [
+            10,
+            0,
+            10
+          ]
+        },
+        {
+          "role": "bridge",
+          "x": 95,
+          "y": 67,
+          "half": 2,
+          "tables": [
+            10,
+            0,
+            10
+          ]
+        },
+        {
+          "role": "bridge",
+          "x": 95,
+          "y": 68,
+          "half": 1,
+          "tables": [
+            10,
+            0,
+            10
+          ]
+        },
+        {
+          "role": "bridge",
+          "x": 95,
+          "y": 68,
+          "half": 2,
+          "tables": [
+            10,
+            0,
+            10
+          ]
+        },
+        {
+          "role": "bridge",
+          "x": 96,
+          "y": 67,
+          "half": 1,
+          "tables": [
+            10,
+            0,
+            10
+          ]
+        },
+        {
+          "role": "bridge",
+          "x": 96,
+          "y": 67,
+          "half": 2,
+          "tables": [
+            10,
+            0,
+            10
+          ]
+        },
+        {
+          "role": "bridge",
+          "x": 96,
+          "y": 68,
+          "half": 1,
+          "tables": [
+            10,
+            0,
+            10
+          ]
+        },
+        {
+          "role": "bridge",
+          "x": 96,
+          "y": 68,
+          "half": 2,
+          "tables": [
+            10,
+            0,
+            10
+          ]
+        },
+        {
+          "role": "bridge",
+          "x": 95,
+          "y": 69,
+          "half": 1,
+          "tables": [
+            10,
+            0,
+            10
+          ]
+        },
+        {
+          "role": "bridge",
+          "x": 95,
+          "y": 69,
+          "half": 2,
+          "tables": [
+            10,
+            0,
+            10
+          ]
+        },
+        {
+          "role": "bridge",
+          "x": 96,
+          "y": 69,
+          "half": 1,
+          "tables": [
+            10,
+            0,
+            10
+          ]
+        },
+        {
+          "role": "bridge",
+          "x": 96,
+          "y": 69,
+          "half": 2,
+          "tables": [
+            10,
+            0,
+            10
+          ]
+        },
+        {
+          "role": "lut",
+          "x": 99,
+          "y": 64,
+          "half": 1,
+          "tables": [
+            14,
+            0,
+            10
+          ]
+        },
+        {
+          "role": "bridge",
+          "x": 101,
+          "y": 1,
+          "half": 1,
+          "tables": [
+            10,
+            0,
+            10
+          ]
+        },
+        {
+          "role": "bridge",
+          "x": 103,
+          "y": 1,
+          "half": 1,
+          "tables": [
+            10,
+            0,
+            10
+          ]
+        },
+        {
+          "role": "table_tree:2,2",
+          "x": 103,
+          "y": 67,
+          "half": 2,
+          "tables": [
+            10,
+            14,
+            4
+          ]
+        },
+        {
+          "role": "bridge",
+          "x": 105,
+          "y": 1,
+          "half": 1,
+          "tables": [
+            10,
+            0,
+            10
+          ]
+        },
+        {
+          "role": "bridge",
+          "x": 107,
+          "y": 1,
+          "half": 1,
+          "tables": [
+            10,
+            0,
+            10
+          ]
+        },
+        {
+          "role": "table_tree:2,2",
+          "x": 108,
+          "y": 66,
+          "half": 2,
+          "tables": [
+            10,
+            2,
+            4
+          ]
+        },
+        {
+          "role": "bridge",
+          "x": 109,
+          "y": 1,
+          "half": 1,
+          "tables": [
+            10,
+            0,
+            10
+          ]
+        },
+        {
+          "role": "bridge",
+          "x": 111,
+          "y": 1,
+          "half": 1,
+          "tables": [
+            10,
+            0,
+            10
+          ]
+        },
+        {
+          "role": "bridge",
+          "x": 113,
+          "y": 1,
+          "half": 1,
+          "tables": [
+            10,
+            0,
+            10
+          ]
+        },
+        {
+          "role": "lut",
+          "x": 113,
+          "y": 69,
+          "half": 2,
+          "tables": [
+            4,
+            0,
+            10
+          ]
+        },
+        {
+          "role": "bridge",
+          "x": 115,
+          "y": 1,
+          "half": 1,
+          "tables": [
+            10,
+            0,
+            10
+          ]
+        },
+        {
+          "role": "bridge",
+          "x": 117,
+          "y": 1,
+          "half": 1,
+          "tables": [
+            10,
+            0,
+            10
+          ]
+        },
+        {
+          "role": "bridge",
+          "x": 119,
+          "y": 1,
+          "half": 1,
+          "tables": [
+            10,
+            0,
+            10
+          ]
+        }
+      ]
+    }
+  },
+  "rejected": "FATAL: bench.v:24: RAM write mask at 2050",
+  "restored": "PASS samples=4125"
+}

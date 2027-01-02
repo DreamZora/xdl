@@ -1,0 +1,22 @@
+{
+  "A": {
+    "swapped": "FATAL: bench.v:22: after 1: expected 1, got 2",
+    "recovery": "PASS samples=24",
+    "crc": "rejected"
+  },
+  "R": {
+    "swapped": "FATAL: bench.v:22: after 1: expected 1, got 2",
+    "recovery": "PASS samples=24",
+    "crc": "rejected"
+  },
+  "B": {
+    "swapped": "FATAL: bench.v:22: after 1: expected 1, got 2",
+    "recovery": "PASS samples=24",
+    "crc": "rejected"
+  },
+  "P": {
+    "swapped": "FATAL: bench.v:22: after 1: expected 1, got 2",
+    "recovery": "PASS samples=24",
+    "crc": "rejected"
+  }
+}
