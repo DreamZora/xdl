@@ -200,6 +200,7 @@ jobs:
           python3 -B -m experiments.stage194.targets.xc7_pads target/release/xumi "$RUNNER_TEMP/hardware/xc7-transport"
           python3 -B -m experiments.stage194.targets.xray.pads "$RUNNER_TEMP/hardware/xc7-transport" "$RUNNER_TEMP/xray"
           python3 -B -m experiments.stage194.targets.xc7_stepdown target/release/xumi "$RUNNER_TEMP/hardware/xc7-stepdown" "$RUNNER_TEMP/xray"
+          python3 -B -m experiments.stage194.targets.xc7_feedback target/release/xumi "$RUNNER_TEMP/hardware/xc7-feedback" "$RUNNER_TEMP/xray"
       - name: Check the two-stage Cyclone V sector clock selectors
         if: "!cancelled() && steps.profiles.outcome == 'success'"
         run: |

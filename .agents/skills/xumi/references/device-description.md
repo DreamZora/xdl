@@ -24,6 +24,8 @@ d=experiments/stage184/description
 
 [进位链](../../../../docs/stage-187-adder.md)用 `role="adder"`。每段的 `a`、`sum` 和可选 `b` 低位在前且等宽。省略 `b` 表示零，用 `initial=true` 做加一。后续段把 `initial` 换成 `carry_in="j"` 并实际接通前一段的 `carry_out`。为 `+&` 留出末段进位及其走线。
 
+若第一段只有 `carry_in`，也可用[低位分支](logic-mapping.md#加一的两个入口)做加一。最低位原信号接首段进位脚，另一路接反相逻辑。首段处理的是从第 1 位开始的高位，不能再把最低位算进段宽。
+
 [表内寄存](../../../../experiments/stage187/structures/sampled/device.toml)用 `role="registered_table"`。沿用 `logic` 的局部图，另给 `clock` 和 `edge`。普通 `register` 与表内寄存均可声明 `edge="rising"` 或 `edge="falling"`，只能在对应沿采样。若同时需要组合结果，须另有组合出口。即使器件没有独立的表和触发器，也能从仓库根运行：
 
 ```sh

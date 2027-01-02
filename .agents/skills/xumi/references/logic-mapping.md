@@ -45,3 +45,13 @@ xumi implement wrapped.xum --device-data . --pins wrapped.json --out wrap
 ```
 
 `+&` 交付 `77`，`+%` 交付 `27`。两者的 2 位段 `QCO` 都须接到 3 位段 `CI`；只有前者将末段 `QCO` 送到 q[5]。多角检查缺弧时先核对每个和位受哪些操作数位影响，再查实际穿过的进位开关。
+
+## 加一的两个入口
+
+在[三位加一示例](../../../../experiments/stage187/adder_entry/README.md)目录运行：
+
+```sh
+xumi implement increment.xum --device-data . --pins pins.json --seed 1 --opt timing-3 --out wide
+```
+
+预期镜像 `1d`。若 `mapping` 含 `adder-ci-`，在 `circuit.json` 中查 `a[0]`：原信号送入 CI，另一支反相产生 `q[0]`。高段从 `a[1]` 算出 `q[1]`，最后的进位是 `q[3]`。本例慢角到 `q[0]` 和 `q[3]` 的最长时间分别为 90、200 ps；断任一支路都会使原布局失效。
