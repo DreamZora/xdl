@@ -39,7 +39,7 @@ def main():
     cli = argparse.ArgumentParser(description=__doc__)
     for name in ("td-root", "license-dir", "out"):
         cli.add_argument("--" + name, type=Path, required=True)
-    cli.add_argument("--group", choices=("calibration", "validation"), required=True)
+    cli.add_argument("--group", choices=("calibration", "validation", "new"), required=True)
     args = cli.parse_args()
     if any(args.out.resolve().is_relative_to(p.resolve()) for p in (args.td_root, args.license_dir)):
         cli.error("keep results outside TD")
@@ -48,9 +48,12 @@ def main():
     orders = dict(first="2345", ab="3245", cd="2354")
     if args.group == "calibration":
         cases = [(name, "0962", order) for name, order in orders.items()]
-    else:
+    elif args.group == "validation":
         cases = [("both", "0962", "3254"), ("restore", "0962", "2345")]
         cases.extend(("other_"+name, "A6C5", order) for name, order in dict(orders, both="3254").items())
+    else:
+        cases = [("new_"+name, "8963", order) for name, order in dict(orders, both="3254").items()]
+        cases.append(("rollback", "0962", "2345"))
     for case in cases:
         if collect(args, *case):
             return 1
