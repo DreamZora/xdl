@@ -14,7 +14,7 @@ from readback import reject
 import same
 
 
-def paths(train):
+def paths(train, additional=None):
     # Use actual directed adjacency, never swapped endpoints. Each pair is
     # backed by a checked spelling in the original report.
     beginnings, endings, segments, next_hop, known = {}, {}, {}, defaultdict(set), set()
@@ -30,6 +30,11 @@ def paths(train):
             for a, b, line in zip(values[:-1], values[1:], lines[1:-1], strict=True):
                 check(segments.setdefault((a, b), line) == line, "ambiguous span")
                 next_hop[a].add(b)
+    if additional:
+        for (src, dst), line in additional.items():
+            check((src, dst) not in segments, "old connection")
+            segments[src, dst] = line
+            next_hop[src].add(dst)
 
     def extend(route):
         yield route
@@ -48,7 +53,8 @@ def paths(train):
         return "\n".join([beginnings[route[0]][1],
                           *(segments[pair] for pair in zip(route, route[1:])), endings[pin][1]])
 
-    check(len(segments) == 37 and len(known) == 20 and sum(map(len, choices.values())) == 22, "inventory")
+    if not additional:
+        check(len(segments) == 37 and len(known) == 20 and sum(map(len, choices.values())) == 22, "inventory")
     for combo in product(*choices.values()):
         if len(set(chain.from_iterable(combo))) < sum(map(len, combo)):
             continue
@@ -56,16 +62,21 @@ def paths(train):
         yield order, combo, [route_text(p, r) for p, r in zip("abcd", combo, strict=True)], bool(set(combo) - known)
 
 
-def prepare(label, order, routes, selected, hops, template):
+def export(root, label, order, routes):
     location = (Path("/held") if order in RESERVED else Path("/train")) / order
     text = (location / "td/design.pnl").read_text()
     for pin, route in zip("abcd", routes, strict=True):
         start, stop = same.route_span(text, pin)
         text = text[:start] + route + text[stop:]
-    root = Path("/out")
     for ext, content in [(".pnl", text), (".adc", (location / "truth.adc").read_text())]:
         with (root / (label+ext)).open("x") as f:
             f.write(content)
+    return text
+
+
+def prepare(label, order, routes, selected, hops, template):
+    root = Path("/out")
+    export(root, label, order, routes)
     head, *edges = template.split("[[switches]]")
     check(len(edges) == len(hops)+1, "complete data")
     active = [edges[i] for i, (dst, src) in enumerate(hops) if selected.get(dst) == src]

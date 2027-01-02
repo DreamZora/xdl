@@ -104,10 +104,14 @@ def branches(args, reader, src):
         produce(args.kit, src, out/"runs", jobs, lambda name: inputs/name)
 
 
-def main():
-    cli = ArgumentParser(description=__doc__)
+def inputs(cli):
     for field in ("train", "first", "second", "graph", "planes", "package", "out"):
         cli.add_argument("--"+field, type=Path, required=True)
+
+
+def main():
+    cli = ArgumentParser(description=__doc__)
+    inputs(cli)
     cli.add_argument("--held", type=Path)
     cli.add_argument("--edit", type=Path)
     cli.add_argument("--kit", type=Path)
@@ -139,6 +143,11 @@ def main():
     os.umask(0o077)
     args.out.mkdir()
     src = Path(__file__).resolve().parent.parent
+    reader = calibration(args, src)
+    return exercise(args, reader, src)
+
+
+def calibration(args, src):
     reader = ["--ro-bind", "/usr", "/usr", "--symlink", "usr/bin", "/bin",
               "--symlink", "usr/lib", "/lib", "--symlink", "usr/lib64", "/lib64",
               "--ro-bind", src / "tdroutes/audit.py", "/audit.py",
@@ -159,6 +168,10 @@ def main():
     for name in ("first", "ab", "cd", "both"):
         source = args.second if name == "both" else args.first
         reader.extend(["--ro-bind", (source/name).resolve(), "/controls/"+name])
+    return reader
+
+
+def exercise(args, reader, src):
     if args.relocate:
         if args.kit or args.prior or args.held:
             cli.error("--relocate reads only the calibration and the four relocation groups")
