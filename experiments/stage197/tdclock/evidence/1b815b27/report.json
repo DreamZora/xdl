@@ -1,0 +1,45 @@
+{
+  "seen": {
+    "undeclared": 204,
+    "designs": 12,
+    "wrong_bit_rejected": 1,
+    "tested": 690,
+    "baseline_wrong": 54,
+    "corrected": 54,
+    "sensitive_to_location": 4
+  },
+  "reserve": {
+    "undeclared": 336,
+    "designs": 24,
+    "wrong_bit_rejected": 1,
+    "tested": 1044,
+    "baseline_wrong": 73,
+    "corrected": 73,
+    "sensitive_to_location": 3
+  },
+  "fresh": {
+    "undeclared": 266,
+    "designs": 18,
+    "wrong_bit_rejected": 1,
+    "tested": 872,
+    "baseline_wrong": 78,
+    "corrected": 78,
+    "sensitive_to_location": 10,
+    "added_L": 1,
+    "old_rejected": 2,
+    "added_M": 1
+  },
+  "serial": {
+    "undeclared": 498,
+    "designs": 24,
+    "wrong_bit_rejected": 1,
+    "tested": 2094,
+    "baseline_wrong": 187,
+    "corrected": 187,
+    "new_access": 16,
+    "sensitive_to_location": 20,
+    "added_L": 4,
+    "old_rejected": 5,
+    "added_M": 1
+  }
+}

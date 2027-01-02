@@ -122,3 +122,19 @@ compare cross --first "$PRIVATE/first" --cross "$PRIVATE/cross" \
 
 - 使用同样的串口设计和四种预设，独立选择种子 4、5、6、8、9、10 共 24 份。未见过的位置与接入类别单列，所有入口都要尝试按统一关系预测；即使碰巧相符，也不得宣称新的开关已确认。该轮专查新出现的同格 n2end→CE，M、L 各自必须至少一次。若覆盖不足则另查支持这些接入的电路。不要求其他错误方向的条件反推现有设计，程序必须检出按旧取值读取的坏例。
 - 同时从 Xumi 对新 24 份普通文件的原生读回核对这些字段，检查任意一个已知位错误都不能静默复制。以先前主帧解析器、独立声明与原始传输交叉验证。Xumi 不读 PNL 或期待值。新样本只验证位置规律，不转入计时。区分实际 CE/SR 逻辑功能、已知反相和控制来源相关位置。
+
+### 复核位置相关选择
+
+沿用上文 `boards`、`compare`、原始工程和私有控制目录。KIT2 是 [Actions 53230644447](https://github.com/DreamZora/xumi/actions/runs/53230644447) 的 `pir-linux-x86_64`。以下只在授权本机运行：
+
+```bash
+for group in reserve fresh serial; do
+    taskset -c 12 python3 -B -m experiments.stage197.tddata.boards --history "$HISTORY" \
+        --td-root "$TD_ROOT" --license-dir "$TD_LICENSE_DIR" --group "$group" --out "$PRIVATE/$group"
+done
+compare serial "${boards[@]}" --codes "$PRIVATE/combined/constants.json" \
+    --reserve "$PRIVATE/reserve" --fresh "$PRIVATE/fresh" \
+    --serial "$PRIVATE/serial" --kit "$KIT2" --out "$PRIVATE/checked"
+```
+
+原 `constant` 的失败与 `combined/constants.json` 均须保留，不能称为该命令已通过。位置规则依次见 [12 份诊断](evidence/df5f4683/report.json)、[首批 24 份外推](evidence/50d3c5a3/report.json)、[18 份新种子](evidence/4844dc18/report.json)和[末批 24 份串口](evidence/1b815b27/report.json)。最后一组另有 [Xumi 实际读回](evidence/1b815b27/native.json)。漏项和未见类别见[实测解释](../../../docs/stage-194-eg4-clock.md#54-处误差来自哪里)。
