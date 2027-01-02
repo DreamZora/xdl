@@ -1,6 +1,7 @@
 //! Explain what a saved implementation selected. No file referenced inside a
 //! report is opened; no candidate is regenerated, scored or promoted.
 use crate::commands::contracts::decode_report;
+use crate::commands::device::disabled_switches;
 use serde::{Deserialize, Serialize};
 use serde_json::{json, Value};
 use std::{collections::BTreeMap, fs, path::Path};
@@ -179,10 +180,12 @@ pub(super) fn read(path: &Path) -> Result<Value, String> {
         return Ok(json!({"status":"no_eligible_candidate","selection":selection}));
     }
     let report = decode_report(&text)?;
-    implemented(&report)
+    implemented(&report).map(|(summary, _)| summary)
 }
 
-pub(in crate::commands::device) fn implemented(report: &Value) -> Result<Value, String> {
+pub(in crate::commands::device) fn implemented(
+    report: &Value,
+) -> Result<(Value, Vec<String>), String> {
     if report["schema"] != 1 || report["status"] != "ok" || report["implementation"] != "native" {
         return Err("expected a native schema 1 implementation report".into());
     }
@@ -207,7 +210,7 @@ pub(in crate::commands::device) fn implemented(report: &Value) -> Result<Value, 
         .get("optimization")
         .map(|opt| explain(opt, false))
         .transpose()?;
-    Ok(json!({
+    let mut summary = json!({
         "status":"implemented","top":report["top"],"config":report["config"],"seed":report["seed"],
         "part":report["part"],"package":report["package"],"revision":report["revision"],
         "image_sha256":report["image_sha256"],"pins":report["pins"],
@@ -215,5 +218,15 @@ pub(in crate::commands::device) fn implemented(report: &Value) -> Result<Value, 
         "timing":report["timing"],"coverage":analysis["coverage"],
         "scenarios":scenarios["status"],"worst_known":scenarios["worst_known"],
         "selection":selection
-    }))
+    });
+    let disabled = report
+        .get("disabled_switches")
+        .map(disabled_switches)
+        .transpose()
+        .map_err(|e| e.to_string())?
+        .unwrap_or_default();
+    if !disabled.is_empty() {
+        summary["disabled_switches"] = json!(disabled);
+    }
+    Ok((summary, disabled))
 }

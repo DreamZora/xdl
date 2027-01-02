@@ -12,7 +12,7 @@ use std::{
     fs,
     path::Path,
 };
-use xumi::fabric::{encode, joint, pnr::Incoming, Circuit, Layout, PinMap, Wire};
+use xumi::fabric::{encode, joint, pir::Fabric, Circuit, Layout, PinMap, Wire};
 
 type Hop = (Wire, usize);
 
@@ -32,16 +32,11 @@ fn artifact(dir: &Path, report: &Value, file: &str, identity: &str) -> Result<Ve
 }
 
 impl Bundle {
-    fn read(
-        dir: &Path,
-        desc: &Description,
-        id: &str,
-        index: &Incoming<'_>,
-    ) -> Result<Self, String> {
+    fn read(dir: &Path, desc: &Description, id: &str, fabric: &Fabric<'_>) -> Result<Self, String> {
         let raw =
             fs::read_to_string(dir.join("report.json")).map_err(|e| format!("report.json: {e}"))?;
         let receipt = decode_report(&raw)?;
-        let mut summary = report::implemented(&receipt)?;
+        let (mut summary, disabled) = report::implemented(&receipt)?;
         let dev = &desc.device;
         let data = &receipt["data_sha256"];
         // A source and a recompiled package bind the same original bytes.
@@ -84,7 +79,9 @@ impl Bundle {
         {
             return Err("report counts do not match delivery".into());
         }
-        let bits = dev.configure_indexed(&desc.graph, &circuit, &pins, &layout, index)?;
+        let board = fabric.with_disabled_switches(&disabled)?;
+        let bits =
+            dev.configure_indexed(&desc.graph, &circuit, &pins, &layout, board.incoming())?;
         if !desc.bindings.is_null() {
             joint::verify_bits(&circuit, dev, &desc.graph, &layout, &desc.bindings, &bits)?;
         }
@@ -154,9 +151,9 @@ pub(super) fn run(args: &[String]) -> Result<Value, String> {
         _ => return Err(format!("expected two delivery directories\n{HELP}")),
     };
     let (desc, _, id) = load(Path::new(dir))?;
-    let index = Incoming::new(&desc.graph);
+    let fabric = Fabric::from_description(&desc);
     let read = |path: &str| {
-        Bundle::read(Path::new(path), &desc, &id, &index).map_err(|e| format!("{path}: {e}"))
+        Bundle::read(Path::new(path), &desc, &id, &fabric).map_err(|e| format!("{path}: {e}"))
     };
     let a = read(left)?;
     let b = read(right)?;

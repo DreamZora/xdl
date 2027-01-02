@@ -4,7 +4,7 @@ mod inspect;
 
 use super::digest;
 use crate::extensions::output::{output_error, Staging};
-use serde::{Deserialize, Serialize};
+use serde::{de::Error, Deserialize, Deserializer, Serialize};
 use serde_json::{json, value::RawValue, Value};
 use std::{fs, io, path::Path, process::ExitCode};
 use xumi::fabric::{
@@ -30,6 +30,22 @@ const SOURCE: &str = "device.toml";
 const PACK: &str = "device.pir.json";
 const FORMAT: &str = "xumi.device";
 const VERSION: u32 = 1;
+
+// Both pin requests and saved reports carry a set, never selector bit values.
+pub(super) fn disabled_switches<'de, D: Deserializer<'de>>(
+    input: D,
+) -> Result<Vec<String>, D::Error> {
+    let mut names = Vec::<String>::deserialize(input)
+        .map_err(|e| D::Error::custom(format!("disabled_switches: {e}")))?;
+    names.sort_unstable();
+    if let Some(pair) = names.windows(2).find(|pair| pair[0] == pair[1]) {
+        return Err(D::Error::custom(format!(
+            "disabled_switches: duplicate switch {:?}",
+            pair[0]
+        )));
+    }
+    Ok(names)
+}
 
 // Serialize from the checked graph. On input, borrow the three derived sections
 // as opaque bytes: no index, range or binding from a package is ever followed.
