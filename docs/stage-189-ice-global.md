@@ -27,3 +27,18 @@ python3 -B -m experiments.stage189.coverage.ice_global "$DATA_ROOT" \
 - [IceStorm #273](https://github.com/YosysHQ/icestorm/issues/273)涉及 HX4K 的 PLL 专用脚，不是本次 HX8K 的错误报告。它提醒检查实际焊球的入口条件；这里将 J3 换成普通 A1，列使能不变也必须拒绝。[nextpnr 的列缓冲初始化](https://github.com/YosysHQ/nextpnr/blob/9715a1d56580d0652b4a90d58eb4096ba537e3ce/ice40/bitstream.cc#L754-L786)会同时打开多条列线，不能只查列使能。误把厂商 GBIN6 接到同号的内部网时，五位选择码会从 `00110` 变成 `11100`。负例在原布局副本上修改，真实网不是按报告中的局部 ID 猜的。
 - [数据路径复算](../experiments/stage189/coverage/ice_setup.py)按捕获脚逆序遍历源寄存器、LUT 和真实扇出路径，枚举同域源。互连延迟依[原包](../experiments/fabric/ice/README.md)按实际选中的开关最大值计，原始路径只在重建后参与核对。列出每个端点的 `internal_paths`、最晚支路有序索引、`ideal_ps` 和 `budgeted_ps`。这里是名义波形和全局偏斜的保守检查，不是传播时钟下的最差硅延迟。
 - 与每组数据一起查 `ice-global.json` 的 `boundary`、`rejected` 和 `runs`。四个接收端可能只用三个不同的逻辑块，因此以实际寄存器脚计数，不按物理开关数量推算。跨端口资料、未定插入延迟和未签核状态各自保留。
+
+## 实测：四个采样脚可以只用三个时钟开关
+
+2027-01-02 UTC，[Actions 53282127025](https://github.com/DreamZora/xumi/actions/runs/53282127025/job/165007022143) 在 [`7113d354`](../experiments/stage189/coverage/evidence/53282127025/ice40/revision) 上完成[两项整机回放](../experiments/stage189/coverage/evidence/53282127025/ice40/summary.json)。12 次正常交付和 2 次撤回恢复共复核 **56 个采样脚、133 条同域分支**。告警默认稿种子 41 的 `recorder.samples[1]`、`recorder.samples[0]` 在 X10Y31 的 dff1、dff3，确实共用时钟线 44016。按开关数统计会少算一个端点。所有交付的 J3 名义高低脉宽余量均为 49,120 ps。
+
+[逐端点结果](../experiments/stage189/coverage/evidence/53282127025/ice40/ice-global.json)中，每组的最小同域建立余量如下，已扣除一次 300 ps 预算。单位 ps，顺序为种子 1、7、41。这里不含整机的输入、输出与直通路径。
+
+| 工程 | 默认 | 手写 |
+| --- | ---: | ---: |
+| 闸机 | 94,131 / 93,163 / 93,163 | 95,157 / 94,441 / 95,143 |
+| 告警 | 95,164 / 94,848 / 94,848 | 94,848 / 94,862 / 94,454 |
+
+闸机默认稿种子 7 的最慢路径从 `box.full` 到 `ledger.earned[1]`。按[原件](../experiments/stage189/coverage/evidence/53282127025/ice40/systems195.tar.xz)中 `systems195/toll-2/7/default/chip/report.json` 的 `timing_analysis` 查：路由 19、27、39、12 合计 4,410 ps，弧 5、15、31、35、44 合计 2,127 ps，余量为 100,000 − 4,410 − 2,127 − 300 = 93,163 ps。手写种子 41 的最慢路径则为 `ledger.earned[0]` 自反馈；其原始余量为 95,443 ps。
+
+11 个接线、模式与路径反例均按预期检出。频率超过 275 MHz 上限 1 Hz、两种 879 ps 短脉冲分别报错，收紧建立预算得到 −1 ps。整机另检出两项错误修改，首次偏差为闸机第 5 拍、告警第 2 拍；撤回后镜像与端点结果均恢复。18 次九档请求仍因缺早晚场景拒绝。每份交付的四条主钟路径仍缺完整插入延迟；保持未测，签核为 `incomplete`。本次为无板卡数字核验。

@@ -1,0 +1,1920 @@
+{
+  "revision": "7113d354bc663a86008763b8b1fbbead100fb85c8a9c8362d09dca1b04a6220e",
+  "part": "hx8k",
+  "package": "ct256",
+  "pad": "J3",
+  "vendor_gbin_to_network": {
+    "F7": 7,
+    "C8": 2,
+    "H16": 5,
+    "H11": 0,
+    "K9": 3,
+    "R9": 6,
+    "J3": 1,
+    "G1": 4
+  },
+  "clock_wire": 2,
+  "limits": {
+    "hz": 275000000,
+    "width_ps": 880,
+    "skew_ps": 300
+  },
+  "clock_segments_ps": {
+    "IO_PAD": [
+      540,
+      590
+    ],
+    "PRE_IO_GBUF": [
+      1372,
+      1863
+    ],
+    "gio2CtrlBuf": null,
+    "GlobalMux": [
+      62,
+      155
+    ],
+    "ClkMux": [
+      186,
+      309
+    ]
+  },
+  "runs": {
+    "toll-2/1/default": {
+      "receivers": {
+        "X10Y30/dff5": {
+          "wire": 43893,
+          "column": [
+            10,
+            25
+          ],
+          "code": "00110",
+          "cell": 12,
+          "register": "ledger.earned[0]"
+        },
+        "X10Y31/dff1": {
+          "wire": 44016,
+          "column": [
+            10,
+            25
+          ],
+          "code": "00110",
+          "cell": 11,
+          "register": "box.kind"
+        },
+        "X11Y29/dff3": {
+          "wire": 47847,
+          "column": [
+            11,
+            25
+          ],
+          "code": "00110",
+          "cell": 13,
+          "register": "ledger.earned[1]"
+        },
+        "X11Y31/dff6": {
+          "wire": 48093,
+          "column": [
+            11,
+            25
+          ],
+          "code": "00110",
+          "cell": 10,
+          "register": "box.full"
+        }
+      },
+      "waveform": {
+        "hz": 10000000,
+        "high_ps": 50000,
+        "low_ps": 50000,
+        "high_margin_ps": 49120,
+        "low_margin_ps": 49120
+      },
+      "setup": [
+        {
+          "from": 10,
+          "to": 10,
+          "routes": [
+            31,
+            6
+          ],
+          "arcs": [
+            5,
+            19,
+            41
+          ],
+          "delay_ps": 2507,
+          "ideal_ps": 97493,
+          "budgeted_ps": 97193,
+          "internal_paths": 1
+        },
+        {
+          "from": 10,
+          "to": 11,
+          "routes": [
+            17,
+            35,
+            8
+          ],
+          "arcs": [
+            5,
+            13,
+            27,
+            42
+          ],
+          "delay_ps": 4164,
+          "ideal_ps": 95836,
+          "budgeted_ps": 95536,
+          "internal_paths": 2
+        },
+        {
+          "from": 11,
+          "to": 12,
+          "routes": [
+            22,
+            37,
+            10
+          ],
+          "arcs": [
+            6,
+            22,
+            33,
+            43
+          ],
+          "delay_ps": 4248,
+          "ideal_ps": 95752,
+          "budgeted_ps": 95452,
+          "internal_paths": 3
+        },
+        {
+          "from": 10,
+          "to": 13,
+          "routes": [
+            19,
+            27,
+            39,
+            12
+          ],
+          "arcs": [
+            5,
+            15,
+            31,
+            35,
+            44
+          ],
+          "delay_ps": 5569,
+          "ideal_ps": 94431,
+          "budgeted_ps": 94131,
+          "internal_paths": 4
+        }
+      ],
+      "worst_ps": 94131,
+      "image": "8c42825f77dfbc639176dbfd1b1fe7756e493628fc342ae6b467e60625f259e2",
+      "missing_clock_paths": 4
+    },
+    "toll-2/1/hand": {
+      "receivers": {
+        "X10Y30/dff5": {
+          "wire": 43893,
+          "column": [
+            10,
+            25
+          ],
+          "code": "00110",
+          "cell": 12,
+          "register": "ledger.earned[0]"
+        },
+        "X10Y31/dff1": {
+          "wire": 44016,
+          "column": [
+            10,
+            25
+          ],
+          "code": "00110",
+          "cell": 11,
+          "register": "box.kind"
+        },
+        "X11Y31/dff6": {
+          "wire": 48093,
+          "column": [
+            11,
+            25
+          ],
+          "code": "00110",
+          "cell": 10,
+          "register": "box.full"
+        },
+        "X13Y31/dff6": {
+          "wire": 56247,
+          "column": [
+            13,
+            25
+          ],
+          "code": "00110",
+          "cell": 13,
+          "register": "ledger.earned[1]"
+        }
+      },
+      "waveform": {
+        "hz": 10000000,
+        "high_ps": 50000,
+        "low_ps": 50000,
+        "high_margin_ps": 49120,
+        "low_margin_ps": 49120
+      },
+      "setup": [
+        {
+          "from": 10,
+          "to": 10,
+          "routes": [
+            29,
+            6
+          ],
+          "arcs": [
+            5,
+            17,
+            40
+          ],
+          "delay_ps": 2507,
+          "ideal_ps": 97493,
+          "budgeted_ps": 97193,
+          "internal_paths": 1
+        },
+        {
+          "from": 10,
+          "to": 11,
+          "routes": [
+            17,
+            33,
+            8
+          ],
+          "arcs": [
+            5,
+            13,
+            29,
+            41
+          ],
+          "delay_ps": 3476,
+          "ideal_ps": 96524,
+          "budgeted_ps": 96224,
+          "internal_paths": 2
+        },
+        {
+          "from": 12,
+          "to": 12,
+          "routes": [
+            25,
+            35,
+            10
+          ],
+          "arcs": [
+            7,
+            25,
+            34,
+            42
+          ],
+          "delay_ps": 4185,
+          "ideal_ps": 95815,
+          "budgeted_ps": 95515,
+          "internal_paths": 3
+        },
+        {
+          "from": 11,
+          "to": 13,
+          "routes": [
+            20,
+            38,
+            12
+          ],
+          "arcs": [
+            6,
+            20,
+            32,
+            43
+          ],
+          "delay_ps": 4543,
+          "ideal_ps": 95457,
+          "budgeted_ps": 95157,
+          "internal_paths": 4
+        }
+      ],
+      "worst_ps": 95157,
+      "image": "1292bd03166a39af731cd950e00028b98d5a45fa76eedbd25a3165394645b263",
+      "missing_clock_paths": 4
+    },
+    "toll-2/1/recovered": {
+      "receivers": {
+        "X10Y30/dff5": {
+          "wire": 43893,
+          "column": [
+            10,
+            25
+          ],
+          "code": "00110",
+          "cell": 12,
+          "register": "ledger.earned[0]"
+        },
+        "X10Y31/dff1": {
+          "wire": 44016,
+          "column": [
+            10,
+            25
+          ],
+          "code": "00110",
+          "cell": 11,
+          "register": "box.kind"
+        },
+        "X11Y29/dff3": {
+          "wire": 47847,
+          "column": [
+            11,
+            25
+          ],
+          "code": "00110",
+          "cell": 13,
+          "register": "ledger.earned[1]"
+        },
+        "X11Y31/dff6": {
+          "wire": 48093,
+          "column": [
+            11,
+            25
+          ],
+          "code": "00110",
+          "cell": 10,
+          "register": "box.full"
+        }
+      },
+      "waveform": {
+        "hz": 10000000,
+        "high_ps": 50000,
+        "low_ps": 50000,
+        "high_margin_ps": 49120,
+        "low_margin_ps": 49120
+      },
+      "setup": [
+        {
+          "from": 10,
+          "to": 10,
+          "routes": [
+            31,
+            6
+          ],
+          "arcs": [
+            5,
+            19,
+            41
+          ],
+          "delay_ps": 2507,
+          "ideal_ps": 97493,
+          "budgeted_ps": 97193,
+          "internal_paths": 1
+        },
+        {
+          "from": 10,
+          "to": 11,
+          "routes": [
+            17,
+            35,
+            8
+          ],
+          "arcs": [
+            5,
+            13,
+            27,
+            42
+          ],
+          "delay_ps": 4164,
+          "ideal_ps": 95836,
+          "budgeted_ps": 95536,
+          "internal_paths": 2
+        },
+        {
+          "from": 11,
+          "to": 12,
+          "routes": [
+            22,
+            37,
+            10
+          ],
+          "arcs": [
+            6,
+            22,
+            33,
+            43
+          ],
+          "delay_ps": 4248,
+          "ideal_ps": 95752,
+          "budgeted_ps": 95452,
+          "internal_paths": 3
+        },
+        {
+          "from": 10,
+          "to": 13,
+          "routes": [
+            19,
+            27,
+            39,
+            12
+          ],
+          "arcs": [
+            5,
+            15,
+            31,
+            35,
+            44
+          ],
+          "delay_ps": 5569,
+          "ideal_ps": 94431,
+          "budgeted_ps": 94131,
+          "internal_paths": 4
+        }
+      ],
+      "worst_ps": 94131,
+      "image": "8c42825f77dfbc639176dbfd1b1fe7756e493628fc342ae6b467e60625f259e2",
+      "missing_clock_paths": 4
+    },
+    "toll-2/7/default": {
+      "receivers": {
+        "X10Y30/dff5": {
+          "wire": 43893,
+          "column": [
+            10,
+            25
+          ],
+          "code": "00110",
+          "cell": 12,
+          "register": "ledger.earned[0]"
+        },
+        "X10Y31/dff3": {
+          "wire": 44016,
+          "column": [
+            10,
+            25
+          ],
+          "code": "00110",
+          "cell": 11,
+          "register": "box.kind"
+        },
+        "X11Y30/dff1": {
+          "wire": 47970,
+          "column": [
+            11,
+            25
+          ],
+          "code": "00110",
+          "cell": 13,
+          "register": "ledger.earned[1]"
+        },
+        "X11Y31/dff4": {
+          "wire": 48093,
+          "column": [
+            11,
+            25
+          ],
+          "code": "00110",
+          "cell": 10,
+          "register": "box.full"
+        }
+      },
+      "waveform": {
+        "hz": 10000000,
+        "high_ps": 50000,
+        "low_ps": 50000,
+        "high_margin_ps": 49120,
+        "low_margin_ps": 49120
+      },
+      "setup": [
+        {
+          "from": 10,
+          "to": 10,
+          "routes": [
+            31,
+            6
+          ],
+          "arcs": [
+            5,
+            19,
+            41
+          ],
+          "delay_ps": 2507,
+          "ideal_ps": 97493,
+          "budgeted_ps": 97193,
+          "internal_paths": 1
+        },
+        {
+          "from": 10,
+          "to": 11,
+          "routes": [
+            17,
+            35,
+            8
+          ],
+          "arcs": [
+            5,
+            13,
+            27,
+            42
+          ],
+          "delay_ps": 4164,
+          "ideal_ps": 95836,
+          "budgeted_ps": 95536,
+          "internal_paths": 2
+        },
+        {
+          "from": 11,
+          "to": 12,
+          "routes": [
+            22,
+            37,
+            10
+          ],
+          "arcs": [
+            6,
+            22,
+            33,
+            43
+          ],
+          "delay_ps": 4248,
+          "ideal_ps": 95752,
+          "budgeted_ps": 95452,
+          "internal_paths": 3
+        },
+        {
+          "from": 10,
+          "to": 13,
+          "routes": [
+            19,
+            27,
+            39,
+            12
+          ],
+          "arcs": [
+            5,
+            15,
+            31,
+            35,
+            44
+          ],
+          "delay_ps": 6537,
+          "ideal_ps": 93463,
+          "budgeted_ps": 93163,
+          "internal_paths": 4
+        }
+      ],
+      "worst_ps": 93163,
+      "image": "44c89fac9439f4fbb56469ec552072e4d9a824c42274ec931a231c37038ca935",
+      "missing_clock_paths": 4
+    },
+    "toll-2/7/hand": {
+      "receivers": {
+        "X9Y32/dff6": {
+          "wire": 40062,
+          "column": [
+            9,
+            25
+          ],
+          "code": "00110",
+          "cell": 11,
+          "register": "box.kind"
+        },
+        "X10Y31/dff1": {
+          "wire": 44016,
+          "column": [
+            10,
+            25
+          ],
+          "code": "00110",
+          "cell": 13,
+          "register": "ledger.earned[1]"
+        },
+        "X11Y30/dff4": {
+          "wire": 47970,
+          "column": [
+            11,
+            25
+          ],
+          "code": "00110",
+          "cell": 12,
+          "register": "ledger.earned[0]"
+        },
+        "X13Y32/dff0": {
+          "wire": 56370,
+          "column": [
+            13,
+            25
+          ],
+          "code": "00110",
+          "cell": 10,
+          "register": "box.full"
+        }
+      },
+      "waveform": {
+        "hz": 10000000,
+        "high_ps": 50000,
+        "low_ps": 50000,
+        "high_margin_ps": 49120,
+        "low_margin_ps": 49120
+      },
+      "setup": [
+        {
+          "from": 10,
+          "to": 10,
+          "routes": [
+            29,
+            6
+          ],
+          "arcs": [
+            5,
+            17,
+            40
+          ],
+          "delay_ps": 3813,
+          "ideal_ps": 96187,
+          "budgeted_ps": 95887,
+          "internal_paths": 1
+        },
+        {
+          "from": 10,
+          "to": 11,
+          "routes": [
+            17,
+            33,
+            8
+          ],
+          "arcs": [
+            5,
+            13,
+            29,
+            41
+          ],
+          "delay_ps": 4164,
+          "ideal_ps": 95836,
+          "budgeted_ps": 95536,
+          "internal_paths": 2
+        },
+        {
+          "from": 10,
+          "to": 12,
+          "routes": [
+            23,
+            35,
+            10
+          ],
+          "arcs": [
+            5,
+            23,
+            34,
+            42
+          ],
+          "delay_ps": 5259,
+          "ideal_ps": 94741,
+          "budgeted_ps": 94441,
+          "internal_paths": 3
+        },
+        {
+          "from": 11,
+          "to": 13,
+          "routes": [
+            20,
+            38,
+            12
+          ],
+          "arcs": [
+            6,
+            20,
+            32,
+            43
+          ],
+          "delay_ps": 4227,
+          "ideal_ps": 95773,
+          "budgeted_ps": 95473,
+          "internal_paths": 4
+        }
+      ],
+      "worst_ps": 94441,
+      "image": "7476959a7599228859409895383bc721abbdbd52abef6de0264e6d28b18d30fc",
+      "missing_clock_paths": 4
+    },
+    "toll-2/41/default": {
+      "receivers": {
+        "X10Y30/dff4": {
+          "wire": 43893,
+          "column": [
+            10,
+            25
+          ],
+          "code": "00110",
+          "cell": 12,
+          "register": "ledger.earned[0]"
+        },
+        "X10Y31/dff4": {
+          "wire": 44016,
+          "column": [
+            10,
+            25
+          ],
+          "code": "00110",
+          "cell": 11,
+          "register": "box.kind"
+        },
+        "X11Y30/dff2": {
+          "wire": 47970,
+          "column": [
+            11,
+            25
+          ],
+          "code": "00110",
+          "cell": 13,
+          "register": "ledger.earned[1]"
+        },
+        "X11Y31/dff4": {
+          "wire": 48093,
+          "column": [
+            11,
+            25
+          ],
+          "code": "00110",
+          "cell": 10,
+          "register": "box.full"
+        }
+      },
+      "waveform": {
+        "hz": 10000000,
+        "high_ps": 50000,
+        "low_ps": 50000,
+        "high_margin_ps": 49120,
+        "low_margin_ps": 49120
+      },
+      "setup": [
+        {
+          "from": 10,
+          "to": 10,
+          "routes": [
+            31,
+            6
+          ],
+          "arcs": [
+            5,
+            19,
+            41
+          ],
+          "delay_ps": 2507,
+          "ideal_ps": 97493,
+          "budgeted_ps": 97193,
+          "internal_paths": 1
+        },
+        {
+          "from": 10,
+          "to": 11,
+          "routes": [
+            17,
+            35,
+            8
+          ],
+          "arcs": [
+            5,
+            13,
+            27,
+            42
+          ],
+          "delay_ps": 3792,
+          "ideal_ps": 96208,
+          "budgeted_ps": 95908,
+          "internal_paths": 2
+        },
+        {
+          "from": 11,
+          "to": 12,
+          "routes": [
+            22,
+            37,
+            10
+          ],
+          "arcs": [
+            6,
+            22,
+            33,
+            43
+          ],
+          "delay_ps": 4248,
+          "ideal_ps": 95752,
+          "budgeted_ps": 95452,
+          "internal_paths": 3
+        },
+        {
+          "from": 10,
+          "to": 13,
+          "routes": [
+            19,
+            27,
+            39,
+            12
+          ],
+          "arcs": [
+            5,
+            15,
+            31,
+            35,
+            44
+          ],
+          "delay_ps": 6537,
+          "ideal_ps": 93463,
+          "budgeted_ps": 93163,
+          "internal_paths": 4
+        }
+      ],
+      "worst_ps": 93163,
+      "image": "ab0bda022fb79c1e2901c3f4e9c8b9a9b3c41bfe133a259c4baa6cbaecade7de",
+      "missing_clock_paths": 4
+    },
+    "toll-2/41/hand": {
+      "receivers": {
+        "X9Y32/dff1": {
+          "wire": 40062,
+          "column": [
+            9,
+            25
+          ],
+          "code": "00110",
+          "cell": 11,
+          "register": "box.kind"
+        },
+        "X10Y30/dff4": {
+          "wire": 43893,
+          "column": [
+            10,
+            25
+          ],
+          "code": "00110",
+          "cell": 12,
+          "register": "ledger.earned[0]"
+        },
+        "X10Y31/dff4": {
+          "wire": 44016,
+          "column": [
+            10,
+            25
+          ],
+          "code": "00110",
+          "cell": 10,
+          "register": "box.full"
+        },
+        "X11Y31/dff6": {
+          "wire": 48093,
+          "column": [
+            11,
+            25
+          ],
+          "code": "00110",
+          "cell": 13,
+          "register": "ledger.earned[1]"
+        }
+      },
+      "waveform": {
+        "hz": 10000000,
+        "high_ps": 50000,
+        "low_ps": 50000,
+        "high_margin_ps": 49120,
+        "low_margin_ps": 49120
+      },
+      "setup": [
+        {
+          "from": 10,
+          "to": 10,
+          "routes": [
+            29,
+            6
+          ],
+          "arcs": [
+            5,
+            17,
+            40
+          ],
+          "delay_ps": 2507,
+          "ideal_ps": 97493,
+          "budgeted_ps": 97193,
+          "internal_paths": 1
+        },
+        {
+          "from": 10,
+          "to": 11,
+          "routes": [
+            17,
+            33,
+            8
+          ],
+          "arcs": [
+            5,
+            13,
+            29,
+            41
+          ],
+          "delay_ps": 4480,
+          "ideal_ps": 95520,
+          "budgeted_ps": 95220,
+          "internal_paths": 2
+        },
+        {
+          "from": 12,
+          "to": 12,
+          "routes": [
+            25,
+            35,
+            10
+          ],
+          "arcs": [
+            7,
+            25,
+            34,
+            42
+          ],
+          "delay_ps": 4557,
+          "ideal_ps": 95443,
+          "budgeted_ps": 95143,
+          "internal_paths": 3
+        },
+        {
+          "from": 10,
+          "to": 13,
+          "routes": [
+            19,
+            38,
+            12
+          ],
+          "arcs": [
+            5,
+            19,
+            32,
+            43
+          ],
+          "delay_ps": 4248,
+          "ideal_ps": 95752,
+          "budgeted_ps": 95452,
+          "internal_paths": 4
+        }
+      ],
+      "worst_ps": 95143,
+      "image": "a545ec0f06c81fb5161c8ae9ae25e291e242a14b0b6229c249ffbec9f1a837ad",
+      "missing_clock_paths": 4
+    },
+    "alarm-2/1/default": {
+      "receivers": {
+        "X7Y32/dff4": {
+          "wire": 32581,
+          "column": [
+            7,
+            25
+          ],
+          "code": "00110",
+          "cell": 10,
+          "register": "sensor.previous"
+        },
+        "X9Y32/dff5": {
+          "wire": 40062,
+          "column": [
+            9,
+            25
+          ],
+          "code": "00110",
+          "cell": 12,
+          "register": "recorder.samples[0]"
+        },
+        "X10Y31/dff3": {
+          "wire": 44016,
+          "column": [
+            10,
+            25
+          ],
+          "code": "00110",
+          "cell": 13,
+          "register": "recorder.samples[1]"
+        },
+        "X12Y31/dff2": {
+          "wire": 52170,
+          "column": [
+            12,
+            25
+          ],
+          "code": "00110",
+          "cell": 11,
+          "register": "sensor.raised"
+        }
+      },
+      "waveform": {
+        "hz": 10000000,
+        "high_ps": 50000,
+        "low_ps": 50000,
+        "high_margin_ps": 49120,
+        "low_margin_ps": 49120
+      },
+      "setup": [
+        {
+          "from": 11,
+          "to": 10,
+          "routes": [
+            20,
+            24,
+            6
+          ],
+          "arcs": [
+            6,
+            16,
+            24,
+            38
+          ],
+          "delay_ps": 4480,
+          "ideal_ps": 95520,
+          "budgeted_ps": 95220,
+          "internal_paths": 2
+        },
+        {
+          "from": 10,
+          "to": 11,
+          "routes": [
+            17,
+            28,
+            8
+          ],
+          "arcs": [
+            5,
+            11,
+            20,
+            39
+          ],
+          "delay_ps": 4536,
+          "ideal_ps": 95464,
+          "budgeted_ps": 95164,
+          "internal_paths": 2
+        },
+        {
+          "from": 11,
+          "to": 12,
+          "routes": [
+            20,
+            32,
+            10
+          ],
+          "arcs": [
+            6,
+            16,
+            28,
+            40
+          ],
+          "delay_ps": 4164,
+          "ideal_ps": 95836,
+          "budgeted_ps": 95536,
+          "internal_paths": 2
+        },
+        {
+          "from": 11,
+          "to": 13,
+          "routes": [
+            20,
+            36,
+            12
+          ],
+          "arcs": [
+            6,
+            16,
+            32,
+            41
+          ],
+          "delay_ps": 3476,
+          "ideal_ps": 96524,
+          "budgeted_ps": 96224,
+          "internal_paths": 3
+        }
+      ],
+      "worst_ps": 95164,
+      "image": "275544dce98bdbe4d65ecec2f19af1e31c2be6115e8be151c3e5ead033ee1497",
+      "missing_clock_paths": 4
+    },
+    "alarm-2/1/hand": {
+      "receivers": {
+        "X7Y32/dff4": {
+          "wire": 32581,
+          "column": [
+            7,
+            25
+          ],
+          "code": "00110",
+          "cell": 10,
+          "register": "sensor.previous"
+        },
+        "X9Y31/dff7": {
+          "wire": 39939,
+          "column": [
+            9,
+            25
+          ],
+          "code": "00110",
+          "cell": 12,
+          "register": "recorder.samples[0]"
+        },
+        "X10Y30/dff6": {
+          "wire": 43893,
+          "column": [
+            10,
+            25
+          ],
+          "code": "00110",
+          "cell": 13,
+          "register": "recorder.samples[1]"
+        },
+        "X12Y31/dff2": {
+          "wire": 52170,
+          "column": [
+            12,
+            25
+          ],
+          "code": "00110",
+          "cell": 11,
+          "register": "sensor.raised"
+        }
+      },
+      "waveform": {
+        "hz": 10000000,
+        "high_ps": 50000,
+        "low_ps": 50000,
+        "high_margin_ps": 49120,
+        "low_margin_ps": 49120
+      },
+      "setup": [
+        {
+          "from": 11,
+          "to": 10,
+          "routes": [
+            23,
+            27,
+            6
+          ],
+          "arcs": [
+            6,
+            15,
+            23,
+            39
+          ],
+          "delay_ps": 4852,
+          "ideal_ps": 95148,
+          "budgeted_ps": 94848,
+          "internal_paths": 2
+        },
+        {
+          "from": 11,
+          "to": 11,
+          "routes": [
+            16,
+            20,
+            29,
+            8
+          ],
+          "arcs": [
+            6,
+            12,
+            19,
+            33,
+            40
+          ],
+          "delay_ps": 4803,
+          "ideal_ps": 95197,
+          "budgeted_ps": 94897,
+          "internal_paths": 2
+        },
+        {
+          "from": 11,
+          "to": 12,
+          "routes": [
+            23,
+            33,
+            10
+          ],
+          "arcs": [
+            6,
+            15,
+            27,
+            41
+          ],
+          "delay_ps": 4536,
+          "ideal_ps": 95464,
+          "budgeted_ps": 95164,
+          "internal_paths": 2
+        },
+        {
+          "from": 11,
+          "to": 13,
+          "routes": [
+            23,
+            37,
+            12
+          ],
+          "arcs": [
+            6,
+            15,
+            31,
+            42
+          ],
+          "delay_ps": 4536,
+          "ideal_ps": 95464,
+          "budgeted_ps": 95164,
+          "internal_paths": 3
+        }
+      ],
+      "worst_ps": 94848,
+      "image": "1eb7b261a6949c9f0576332d46649c619c4b8547b6846d0a009df77a2f6bc985",
+      "missing_clock_paths": 4
+    },
+    "alarm-2/1/recovered": {
+      "receivers": {
+        "X7Y32/dff4": {
+          "wire": 32581,
+          "column": [
+            7,
+            25
+          ],
+          "code": "00110",
+          "cell": 10,
+          "register": "sensor.previous"
+        },
+        "X9Y32/dff5": {
+          "wire": 40062,
+          "column": [
+            9,
+            25
+          ],
+          "code": "00110",
+          "cell": 12,
+          "register": "recorder.samples[0]"
+        },
+        "X10Y31/dff3": {
+          "wire": 44016,
+          "column": [
+            10,
+            25
+          ],
+          "code": "00110",
+          "cell": 13,
+          "register": "recorder.samples[1]"
+        },
+        "X12Y31/dff2": {
+          "wire": 52170,
+          "column": [
+            12,
+            25
+          ],
+          "code": "00110",
+          "cell": 11,
+          "register": "sensor.raised"
+        }
+      },
+      "waveform": {
+        "hz": 10000000,
+        "high_ps": 50000,
+        "low_ps": 50000,
+        "high_margin_ps": 49120,
+        "low_margin_ps": 49120
+      },
+      "setup": [
+        {
+          "from": 11,
+          "to": 10,
+          "routes": [
+            20,
+            24,
+            6
+          ],
+          "arcs": [
+            6,
+            16,
+            24,
+            38
+          ],
+          "delay_ps": 4480,
+          "ideal_ps": 95520,
+          "budgeted_ps": 95220,
+          "internal_paths": 2
+        },
+        {
+          "from": 10,
+          "to": 11,
+          "routes": [
+            17,
+            28,
+            8
+          ],
+          "arcs": [
+            5,
+            11,
+            20,
+            39
+          ],
+          "delay_ps": 4536,
+          "ideal_ps": 95464,
+          "budgeted_ps": 95164,
+          "internal_paths": 2
+        },
+        {
+          "from": 11,
+          "to": 12,
+          "routes": [
+            20,
+            32,
+            10
+          ],
+          "arcs": [
+            6,
+            16,
+            28,
+            40
+          ],
+          "delay_ps": 4164,
+          "ideal_ps": 95836,
+          "budgeted_ps": 95536,
+          "internal_paths": 2
+        },
+        {
+          "from": 11,
+          "to": 13,
+          "routes": [
+            20,
+            36,
+            12
+          ],
+          "arcs": [
+            6,
+            16,
+            32,
+            41
+          ],
+          "delay_ps": 3476,
+          "ideal_ps": 96524,
+          "budgeted_ps": 96224,
+          "internal_paths": 3
+        }
+      ],
+      "worst_ps": 95164,
+      "image": "275544dce98bdbe4d65ecec2f19af1e31c2be6115e8be151c3e5ead033ee1497",
+      "missing_clock_paths": 4
+    },
+    "alarm-2/7/default": {
+      "receivers": {
+        "X7Y32/dff5": {
+          "wire": 32581,
+          "column": [
+            7,
+            25
+          ],
+          "code": "00110",
+          "cell": 10,
+          "register": "sensor.previous"
+        },
+        "X9Y30/dff7": {
+          "wire": 39816,
+          "column": [
+            9,
+            25
+          ],
+          "code": "00110",
+          "cell": 12,
+          "register": "recorder.samples[0]"
+        },
+        "X10Y31/dff1": {
+          "wire": 44016,
+          "column": [
+            10,
+            25
+          ],
+          "code": "00110",
+          "cell": 13,
+          "register": "recorder.samples[1]"
+        },
+        "X12Y31/dff0": {
+          "wire": 52170,
+          "column": [
+            12,
+            25
+          ],
+          "code": "00110",
+          "cell": 11,
+          "register": "sensor.raised"
+        }
+      },
+      "waveform": {
+        "hz": 10000000,
+        "high_ps": 50000,
+        "low_ps": 50000,
+        "high_margin_ps": 49120,
+        "low_margin_ps": 49120
+      },
+      "setup": [
+        {
+          "from": 11,
+          "to": 10,
+          "routes": [
+            20,
+            24,
+            6
+          ],
+          "arcs": [
+            6,
+            16,
+            24,
+            38
+          ],
+          "delay_ps": 4852,
+          "ideal_ps": 95148,
+          "budgeted_ps": 94848,
+          "internal_paths": 2
+        },
+        {
+          "from": 10,
+          "to": 11,
+          "routes": [
+            17,
+            28,
+            8
+          ],
+          "arcs": [
+            5,
+            11,
+            20,
+            39
+          ],
+          "delay_ps": 4536,
+          "ideal_ps": 95464,
+          "budgeted_ps": 95164,
+          "internal_paths": 2
+        },
+        {
+          "from": 11,
+          "to": 12,
+          "routes": [
+            20,
+            32,
+            10
+          ],
+          "arcs": [
+            6,
+            16,
+            28,
+            40
+          ],
+          "delay_ps": 4536,
+          "ideal_ps": 95464,
+          "budgeted_ps": 95164,
+          "internal_paths": 2
+        },
+        {
+          "from": 11,
+          "to": 13,
+          "routes": [
+            20,
+            36,
+            12
+          ],
+          "arcs": [
+            6,
+            16,
+            32,
+            41
+          ],
+          "delay_ps": 3792,
+          "ideal_ps": 96208,
+          "budgeted_ps": 95908,
+          "internal_paths": 3
+        }
+      ],
+      "worst_ps": 94848,
+      "image": "eefea316113f2e64718a047af2433ab3d9cbdca4aee1a3dbe9889a36b4a32869",
+      "missing_clock_paths": 4
+    },
+    "alarm-2/7/hand": {
+      "receivers": {
+        "X7Y32/dff5": {
+          "wire": 32581,
+          "column": [
+            7,
+            25
+          ],
+          "code": "00110",
+          "cell": 10,
+          "register": "sensor.previous"
+        },
+        "X9Y30/dff7": {
+          "wire": 39816,
+          "column": [
+            9,
+            25
+          ],
+          "code": "00110",
+          "cell": 12,
+          "register": "recorder.samples[0]"
+        },
+        "X10Y31/dff1": {
+          "wire": 44016,
+          "column": [
+            10,
+            25
+          ],
+          "code": "00110",
+          "cell": 13,
+          "register": "recorder.samples[1]"
+        },
+        "X12Y31/dff0": {
+          "wire": 52170,
+          "column": [
+            12,
+            25
+          ],
+          "code": "00110",
+          "cell": 11,
+          "register": "sensor.raised"
+        }
+      },
+      "waveform": {
+        "hz": 10000000,
+        "high_ps": 50000,
+        "low_ps": 50000,
+        "high_margin_ps": 49120,
+        "low_margin_ps": 49120
+      },
+      "setup": [
+        {
+          "from": 11,
+          "to": 10,
+          "routes": [
+            23,
+            27,
+            6
+          ],
+          "arcs": [
+            6,
+            15,
+            23,
+            39
+          ],
+          "delay_ps": 4333,
+          "ideal_ps": 95667,
+          "budgeted_ps": 95367,
+          "internal_paths": 2
+        },
+        {
+          "from": 11,
+          "to": 11,
+          "routes": [
+            16,
+            20,
+            29,
+            8
+          ],
+          "arcs": [
+            6,
+            12,
+            19,
+            33,
+            40
+          ],
+          "delay_ps": 4803,
+          "ideal_ps": 95197,
+          "budgeted_ps": 94897,
+          "internal_paths": 2
+        },
+        {
+          "from": 11,
+          "to": 12,
+          "routes": [
+            23,
+            33,
+            10
+          ],
+          "arcs": [
+            6,
+            15,
+            27,
+            41
+          ],
+          "delay_ps": 4838,
+          "ideal_ps": 95162,
+          "budgeted_ps": 94862,
+          "internal_paths": 2
+        },
+        {
+          "from": 11,
+          "to": 13,
+          "routes": [
+            23,
+            37,
+            12
+          ],
+          "arcs": [
+            6,
+            15,
+            31,
+            42
+          ],
+          "delay_ps": 4017,
+          "ideal_ps": 95983,
+          "budgeted_ps": 95683,
+          "internal_paths": 3
+        }
+      ],
+      "worst_ps": 94862,
+      "image": "eba40121f392a520c0243bf1afabc4fb8a5a36652db5c67d388213b90c3803ce",
+      "missing_clock_paths": 4
+    },
+    "alarm-2/41/default": {
+      "receivers": {
+        "X7Y32/dff6": {
+          "wire": 32581,
+          "column": [
+            7,
+            25
+          ],
+          "code": "00110",
+          "cell": 10,
+          "register": "sensor.previous"
+        },
+        "X10Y31/dff1": {
+          "wire": 44016,
+          "column": [
+            10,
+            25
+          ],
+          "code": "00110",
+          "cell": 13,
+          "register": "recorder.samples[1]"
+        },
+        "X10Y31/dff3": {
+          "wire": 44016,
+          "column": [
+            10,
+            25
+          ],
+          "code": "00110",
+          "cell": 12,
+          "register": "recorder.samples[0]"
+        },
+        "X12Y31/dff1": {
+          "wire": 52170,
+          "column": [
+            12,
+            25
+          ],
+          "code": "00110",
+          "cell": 11,
+          "register": "sensor.raised"
+        }
+      },
+      "waveform": {
+        "hz": 10000000,
+        "high_ps": 50000,
+        "low_ps": 50000,
+        "high_margin_ps": 49120,
+        "low_margin_ps": 49120
+      },
+      "setup": [
+        {
+          "from": 11,
+          "to": 10,
+          "routes": [
+            20,
+            24,
+            6
+          ],
+          "arcs": [
+            6,
+            16,
+            24,
+            38
+          ],
+          "delay_ps": 4852,
+          "ideal_ps": 95148,
+          "budgeted_ps": 94848,
+          "internal_paths": 2
+        },
+        {
+          "from": 10,
+          "to": 11,
+          "routes": [
+            17,
+            28,
+            8
+          ],
+          "arcs": [
+            5,
+            11,
+            20,
+            39
+          ],
+          "delay_ps": 4536,
+          "ideal_ps": 95464,
+          "budgeted_ps": 95164,
+          "internal_paths": 2
+        },
+        {
+          "from": 11,
+          "to": 12,
+          "routes": [
+            20,
+            32,
+            10
+          ],
+          "arcs": [
+            6,
+            16,
+            28,
+            40
+          ],
+          "delay_ps": 3792,
+          "ideal_ps": 96208,
+          "budgeted_ps": 95908,
+          "internal_paths": 2
+        },
+        {
+          "from": 11,
+          "to": 13,
+          "routes": [
+            20,
+            36,
+            12
+          ],
+          "arcs": [
+            6,
+            16,
+            32,
+            41
+          ],
+          "delay_ps": 3476,
+          "ideal_ps": 96524,
+          "budgeted_ps": 96224,
+          "internal_paths": 3
+        }
+      ],
+      "worst_ps": 94848,
+      "image": "b7a344373883aafbef19ab464bb0fac9c3a1d036fb3595b8a7baa933515b5c42",
+      "missing_clock_paths": 4
+    },
+    "alarm-2/41/hand": {
+      "receivers": {
+        "X7Y32/dff6": {
+          "wire": 32581,
+          "column": [
+            7,
+            25
+          ],
+          "code": "00110",
+          "cell": 10,
+          "register": "sensor.previous"
+        },
+        "X9Y31/dff3": {
+          "wire": 39939,
+          "column": [
+            9,
+            25
+          ],
+          "code": "00110",
+          "cell": 12,
+          "register": "recorder.samples[0]"
+        },
+        "X10Y30/dff4": {
+          "wire": 43893,
+          "column": [
+            10,
+            25
+          ],
+          "code": "00110",
+          "cell": 13,
+          "register": "recorder.samples[1]"
+        },
+        "X12Y31/dff1": {
+          "wire": 52170,
+          "column": [
+            12,
+            25
+          ],
+          "code": "00110",
+          "cell": 11,
+          "register": "sensor.raised"
+        }
+      },
+      "waveform": {
+        "hz": 10000000,
+        "high_ps": 50000,
+        "low_ps": 50000,
+        "high_margin_ps": 49120,
+        "low_margin_ps": 49120
+      },
+      "setup": [
+        {
+          "from": 11,
+          "to": 10,
+          "routes": [
+            23,
+            27,
+            6
+          ],
+          "arcs": [
+            6,
+            15,
+            23,
+            39
+          ],
+          "delay_ps": 5246,
+          "ideal_ps": 94754,
+          "budgeted_ps": 94454,
+          "internal_paths": 2
+        },
+        {
+          "from": 11,
+          "to": 11,
+          "routes": [
+            16,
+            20,
+            29,
+            8
+          ],
+          "arcs": [
+            6,
+            12,
+            19,
+            33,
+            40
+          ],
+          "delay_ps": 4803,
+          "ideal_ps": 95197,
+          "budgeted_ps": 94897,
+          "internal_paths": 2
+        },
+        {
+          "from": 11,
+          "to": 12,
+          "routes": [
+            23,
+            33,
+            10
+          ],
+          "arcs": [
+            6,
+            15,
+            27,
+            41
+          ],
+          "delay_ps": 4333,
+          "ideal_ps": 95667,
+          "budgeted_ps": 95367,
+          "internal_paths": 2
+        },
+        {
+          "from": 11,
+          "to": 13,
+          "routes": [
+            23,
+            37,
+            12
+          ],
+          "arcs": [
+            6,
+            15,
+            31,
+            42
+          ],
+          "delay_ps": 4705,
+          "ideal_ps": 95295,
+          "budgeted_ps": 94995,
+          "internal_paths": 3
+        }
+      ],
+      "worst_ps": 94454,
+      "image": "43004aa870ecc80bcfe7a6514503b0c138aee41832ba215bf5796751535b56a5",
+      "missing_clock_paths": 4
+    }
+  },
+  "signoff": "incomplete",
+  "board": "not_run",
+  "hold": "not_run",
+  "pio_registers": 0,
+  "boundary": {
+    "over_hz": [
+      "frequency"
+    ],
+    "short_high": [
+      "high"
+    ],
+    "short_low": [
+      "low"
+    ],
+    "tight_ps": -1
+  },
+  "rejected": [
+    "dedicated input",
+    "('clock mux', (10, 30), '11100')",
+    "('column gate', (10, 25))",
+    "('wrong FF mode', (10, 30, 5))",
+    "('A1', 'input', 'input_enable=1 mode=3')",
+    "dedicated input",
+    "same_clock endpoints",
+    "('same_clock edge', 10)",
+    "('route delay', 31)",
+    "('critical witness', 10)",
+    "('ideal slack', 10, 2507, 97493)"
+  ]
+}

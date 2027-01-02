@@ -1,0 +1,3 @@
+{"target": "hx1k-tq144", "revision": "icestorm-20250207-xumi-2", "sites": {"input": 96, "output": 96, "clock": 8, "lut": 1280, "dff": 1280, "ram_fall_256x16": 16}, "bits": 256768, "wires": 27682, "switches": 319904}
+{"target": "hx8k-ct256", "revision": "icestorm-20250207-xumi-2", "sites": {"input": 206, "output": 206, "clock": 8, "lut": 7680, "dff": 7680, "ram_fall_256x16": 32}, "bits": 1079808, "wires": 135174, "switches": 1652480}
+{"target": "up5k-sg48", "revision": "icestorm-20250207-xumi-2", "sites": {"input": 39, "output": 39, "clock": 6, "lut": 5280, "dff": 5280, "ram_fall_256x16": 30, "umul_8x8": 8}, "bits": 831488, "wires": 103383, "switches": 1219104}
