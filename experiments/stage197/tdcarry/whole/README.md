@@ -152,3 +152,5 @@ taskset -c 3 python3 -B -m experiments.stage197.tdcarry.whole.increments \
 第 13 份合包的 `increments` 另挂 `tdcarry/transport-inv-train-2/data/fields.json` 与 `tdpads/activation-1/data/extra.json`，按 `--routes 4 --modes 1 --mode-ownership --combined 13=reset,ties,output,routes,modes,helper,taps,enables,leaves,fx,unused,ingress,boundary` 核实。以第二个独立配置组必须在活动 P34 上绑定作为额外条件，不能只在图上统计。
 
 `26d1b0642` 后追加 [14 个开关控制](increments.py)，从 `tdcarry/modes-arc-fields-1/data/switches.json` 单独读入。保持旧图中选择的源和目的以及路由网络一致，既查接收端末跳，也查中间长线。14 位须逐个归属实际生效的开关，不允许同值挪给旁边的开关或把旧位误认成增量。故意交换两处同值设置，仍应在所有者核对时拒绝。
+
+第 14 份合包按 `--routes 4 --modes 1 --mode-ownership --combined 14=reset,ties,output,routes,modes,helper,taps,enables,leaves,fx,unused,ingress,boundary,arcs` 核实。读取第 13 份的实际站点与路由，核对上次选择仍保留。
