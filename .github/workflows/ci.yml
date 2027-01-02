@@ -186,6 +186,7 @@ jobs:
           python3 -B -m experiments.stage194.targets.xc7_bank target/release/xumi "$RUNNER_TEMP/hardware/xc7-bank"
           python3 -B -m experiments.stage194.targets.xc7_combined target/release/xumi "$RUNNER_TEMP/hardware/xc7-combined"
       - name: Check the two-stage Cyclone V sector clock selectors
+        if: "!cancelled() && steps.profiles.outcome == 'success'"
         run: |
           d=experiments/stage194/targets/cv-window
           target/release/xumi device check "$d"
@@ -193,6 +194,7 @@ jobs:
           target/release/xumi device check "$RUNNER_TEMP/cvpack"
           python3 -B -m experiments.stage194.targets.cv_window \
             --xumi target/release/xumi --compiled "$RUNNER_TEMP/cvpack/device.pir.json" --report "$RUNNER_TEMP/hardware/cv-window.json"
+          python3 -B -m experiments.stage194.targets.cv_bank target/release/xumi "$RUNNER_TEMP/hardware/cv-bank"
       - name: Verify the public EG4 local resource graph
         if: "!cancelled() && steps.profiles.outcome == 'success'"
         run: |
