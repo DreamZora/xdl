@@ -71,3 +71,33 @@ taskset -c 3 python3 -B -m experiments.stage197.tdcarry.transport.properties \
 ```
 
 第一步不装载厂家任何输出。第二步才在断网环境合读各方的实际交付，检查选项与工具回执、完整 PNL 正文、两项文件校验和每帧。输出摘要见 `matched/report.json`；任何缺件、选项没有生效或回执不符都报错。
+
+## 未用脚与完整分频器相差的 91 位
+
+2027-01-02 UTC · 起点 `d48a236b3`。上述 126 个位置是**变化集合**，并不保证默认 `pullup` 时各位都为 1。以连接完整的分频器 `connected-7` 七稿为主，`connected-6` 为旧版参照。核对各稿交付的 1,259 帧，单列遗漏的 1、误写的 1、与三个选项变化位置的交集。先查现有窗口有无重叠，不能用未用脚名称解释所有外围位。沿用[焊盘组风险](../../tdpads/README.md)：引脚与电气选项会关联变化，不能把同一份交付的未知字段当常量抄进器件包。
+
+- 若默认项能解释遗漏，再对相同接脚但逻辑不同、以及另一组接脚的自有工程分别只改未用脚策略。每组要求实际参数回执和读回 PNL 正文不变（生成选项除外），比较全部帧；若新工程多占用一个脚，预期该脚对应的两处策略变化消失，不能继续给该脚施加未用脚配置。不能据总体数量猜具体归属。按实际可用的同脚与换脚输入逐项核实。
+- 分开校准与独立核验。只用对照设计的有明确选项差分的字段建立已知脚集的规则，不拿待验分频器镜像做训练模板；逐位核对原灯、改变设置、撤回及七稿。引入漏位、反相、错误设置或使用已占用脚等反例。若只确认一组位置的共同语义，就明确约束到该组，不把它推为任意封装脚。板级电气、启动命令、未分解的位另计。
+
+**初读与新的对照。** 初读发现 126 个位置在默认上拉时全为 0，不能直接解释任何一个缺失的 1。仍需把可证的 0 与原生观察包未覆盖而为 0 区分开。以[同批可原样重载的手写灯和串口](../../tdclock/systems.md)单独执行五稿 `pullup → none → pulldown → keeper → pullup`。手写灯与分频器同脚；串口仍占用 P34、P50，不占 P23，新增 P54、P52。只用手写灯前三种独立控制（上拉、无拉、保持）预测原分频器的四种设置；用下拉和恢复检查逻辑，不能用二者改模型。
+
+若是每个未用脚各两位，手写灯的 126 位应与分频器同位。换串口后预测减少四处、另增两处；增加的两处中，至少一处必须同时命中[之前单改 P23 上拉](../../tdpads/README.md)独立确定的位置，并查明该位是否属于遗漏。不能以 P52、P54 同时改变来区分它们各自的地址。真实输出还须检查版号、其他寄存器、尾部、局部与全文件校验，换脚组与同脚组分别判定。
+
+**原生声明。** 用 [Actions 53313691404](https://github.com/DreamZora/xumi/actions/runs/53313691404) 的 `b8f04b7f`，按该提交三脚分频器的源文件和 `connected-7` 制包输入执行。沿用完全相同的 23 位电路、已占三脚和布局布线，核对默认七稿及保持原设计时另三种未用脚策略。只发出测量区，不涉及任何启动命令。已占引脚作为固定的试验条件逐项核对；[配置组](../../../../docs/stage-191.md#只有配置位没有可放置站点)是任一触发，不能假设它能检查三脚同时占用。单一资源仅表示 126 个共同受控的位置，不能把它们逐个归入未用脚。另以相反写值排除省略显式 0 的实现。
+
+### 在获准的同机环境复跑未用脚试验
+
+沿用上面的 `TD`、`LICENSE_DIR`、`LOCK` 和 `NEW/pads`。A 是私有 through197 归档，固定使用 `eg4-53313691404` 的程序、`tdcarry/connected-{6,7}`、`tdcarry/join-td-1`、`tdroutes/clk-full-id-2`、`tdpads/single` 和初始脚本 `tdcarry/transport-cmd-version-1/original/flow.tcl`。这些原件缺一不可。OUT 为 `$A/tdcarry` 下新的 `transport-*` 目录。
+
+```sh
+for name in hand_blink yadan_monitor; do
+    flock -x "$LOCK" taskset -c 3 python3 -B -m experiments.stage197.tdcarry.transport.options \
+        pads --design "$name" --td-root "$TD" --license-dir "$LICENSE_DIR" \
+        --inputs "$A/tdroutes/clk-full-again-1/second" --out "$NEW/$name"
+done
+flock -x "$LOCK" taskset -c 3 python3 -B -m experiments.stage197.tdcarry.transport.unused \
+    --archive "$A" --hand "$NEW/hand_blink" --serial "$NEW/yadan_monitor" \
+    --divider "$NEW/pads" --out "$OUT"
+```
+
+[训练进程](unused_check.py)不挂载分频器、串口的 TD 镜像或手写灯下拉、恢复两稿。原生编制只挂一份描述，生成只读一个编制包、锁定的源码和对应引脚。另在读回进程核对所有原件。核查 `train.json` 和 `audit.json`；`fields.json`、实例描述和镜像限私有归档使用。

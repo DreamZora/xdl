@@ -37,8 +37,8 @@ read_adc ./original.adc
               "--symlink", "usr/lib", "/lib", "--symlink", "usr/lib64", "/lib64",
               "--ro-bind", args.td_root, "/opt/td", "--ro-bind", args.license_dir, "/opt/td/license",
               "--ro-bind", root/"flow.tcl", "/work/flow.tcl",
-              "--ro-bind", args.inputs/"base.adc", "/work/original.adc",
-              "--ro-bind", args.inputs/"base.pnl", "/work/original.pnl"]
+              "--ro-bind", args.inputs/(args.design+".adc"), "/work/original.adc",
+              "--ro-bind", args.inputs/(args.design+".pnl"), "/work/original.pnl"]
     sample = dict(case=name, steps=[])
     code = execute(root, sample, "td", mounts, ["/opt/td/bin/td.sh", "-b", "flow.tcl"],
                    monotonic_ns() + 120_000_000_000)
@@ -50,9 +50,11 @@ read_adc ./original.adc
 def main():
     parser = ArgumentParser(description=__doc__)
     parser.add_argument("group", choices=GROUPS)
+    parser.add_argument("--design", default="base", choices=("base", "hand_blink", "yadan_monitor"))
     for key in ("td-root", "license-dir", "out", "inputs"):
         parser.add_argument("--"+key, type=Path, required=True)
     args = parser.parse_args()
+    require(args.group == "pads" or args.design == "base", "other designs only for unused pins")
     require(os.sched_getaffinity(0) == {3}, "pin this comparison to CPU 3")
     require(not any(args.out.resolve().is_relative_to(d.resolve()) for d in
                     (args.inputs, args.license_dir, args.td_root)), "separate output required")

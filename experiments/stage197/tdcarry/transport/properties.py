@@ -51,7 +51,9 @@ def pnl(path):
     return text[text.index("Pnl Version:"):]
 
 
-def receipt(root, change):
+def receipt(root, change, expected_pnl=Path("/check.pnl")):
+    from frames import check
+
     sample = json.loads((root/"sample.json").read_bytes())
     step, = sample["steps"]
     check(sample["case"] == root.name and step["exit_code"] == 0 and not step["timeout"], root.name+" status")
@@ -76,7 +78,7 @@ def receipt(root, change):
         _, _, name, value = change.split()
         expected[name] = value
     check(settings == {k: (expected[k], v) for k, v in defaults.items()}, root.name+" actual property")
-    check(pnl(root/"td/check.pnl") == pnl(Path("/check.pnl")), root.name+" placement or routing")
+    check(pnl(root/"td/check.pnl") == pnl(expected_pnl), root.name+" placement or routing")
     return int(expected["version"], 16)
 
 
