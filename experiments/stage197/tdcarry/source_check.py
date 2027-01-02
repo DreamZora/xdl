@@ -41,7 +41,7 @@ def collect(tag, z):
     base = None
     images = []
     for n, mask in enumerate(MASKS):
-        root = Path("/", tag, f"z{z}-{n}")
+        root = Path("/selectors", tag, f"z{z}-{n}")
         check(json.loads((root/"sample.json").read_bytes())["steps"][0]["exit_code"] == 0, "TD exit")
         log = (root/"td.log").read_text(errors="replace").lower()
         check("error:" not in log and "warning:" not in log, "TD diagnostic")

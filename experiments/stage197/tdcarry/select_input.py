@@ -39,14 +39,14 @@ def main():
     else:
         command = calibration(args)
         for name in ("training", "test"):
-            command.extend(["--ro-bind", getattr(args, name).resolve(strict=True), "/"+name])
+            command.extend(["--ro-bind", getattr(args, name).resolve(strict=True), "/selectors/"+name])
         if args.action == "model":
             (args.out/"model").mkdir()
             command.extend(["--bind", args.out/"model", "/model", "--ro-bind", args.part.resolve(), "/part",
                             "--ro-bind", HERE/"model.py", "/source.py"])
         else:
             for name in ("production", "moves", "edits", "first_delivery"):
-                command.extend(["--ro-bind", getattr(args, name).resolve(strict=True), "/"+name])
+                command.extend(["--ro-bind", getattr(args, name).resolve(strict=True), "/selectors/"+name])
             command.extend(["--ro-bind", HERE.parent/"tdclock/fanout_check.py", "/fanout.py",
                             "--ro-bind", HERE/"audit.py", "/audit.py"])
     proc = run([*command, "--ro-bind", HERE/"source_check.py", "/select_input.py",
