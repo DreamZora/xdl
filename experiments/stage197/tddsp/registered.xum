@@ -1,4 +1,4 @@
-// The first lane captures on en. The second can be direct or have its own polarity.
+// First lane captures on en. The second is direct or has a selectable enable.
 module registered[SECOND: bool = true, INVERSE: bool = false](
     in clk: clock, in en: bit @capture,
     in x: uint[9] @capture, in y: uint[9] @capture, in b: uint[9] @capture,
@@ -8,16 +8,14 @@ module registered[SECOND: bool = true, INVERSE: bool = false](
     sync capture {
         reg p: uint[18]
         reg r: uint[18]
+        if INVERSE { let enabled = !en }
+        else { let enabled = en }
+        let upper = smul(y, b)
+        if SECOND { let selected = r }
+        else { let selected = upper }
         next p = en ? smul(x, b) : p
+        next r = enabled ? upper : r
         drive left = p
-        if SECOND {
-            if INVERSE { let enabled = !en }
-            else { let enabled = en }
-            next r = enabled ? smul(y, b) : r
-            drive right = r
-        } else {
-            next r = r
-            drive right = smul(y, b)
-        }
+        drive right = selected
     }
 }
