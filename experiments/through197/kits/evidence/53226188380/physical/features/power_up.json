@@ -1,0 +1,352 @@
+{
+  "default": {
+    "runs": [
+      {
+        "behavior": "read_old",
+        "profile": "area-3",
+        "image": "06",
+        "observed": [
+          {
+            "known": 0,
+            "value": 0
+          },
+          {
+            "known": 0,
+            "value": 0
+          },
+          {
+            "known": 0,
+            "value": 0
+          },
+          {
+            "known": 10,
+            "value": 2
+          },
+          {
+            "known": 10,
+            "value": 2
+          },
+          {
+            "known": 15,
+            "value": 7
+          },
+          {
+            "known": 15,
+            "value": 7
+          },
+          {
+            "known": 0,
+            "value": 0
+          },
+          {
+            "known": 0,
+            "value": 0
+          },
+          {
+            "known": 0,
+            "value": 0
+          },
+          {
+            "known": 0,
+            "value": 0
+          },
+          {
+            "known": 15,
+            "value": 3
+          }
+        ]
+      },
+      {
+        "behavior": "read_old",
+        "profile": "timing-3",
+        "image": "0e",
+        "observed": [
+          {
+            "known": 0,
+            "value": 0
+          },
+          {
+            "known": 0,
+            "value": 0
+          },
+          {
+            "known": 0,
+            "value": 0
+          },
+          {
+            "known": 10,
+            "value": 2
+          },
+          {
+            "known": 10,
+            "value": 2
+          },
+          {
+            "known": 15,
+            "value": 7
+          },
+          {
+            "known": 15,
+            "value": 7
+          },
+          {
+            "known": 0,
+            "value": 0
+          },
+          {
+            "known": 0,
+            "value": 0
+          },
+          {
+            "known": 0,
+            "value": 0
+          },
+          {
+            "known": 0,
+            "value": 0
+          },
+          {
+            "known": 15,
+            "value": 3
+          }
+        ]
+      },
+      {
+        "behavior": "read_new",
+        "profile": "area-3",
+        "image": "07",
+        "observed": [
+          {
+            "known": 0,
+            "value": 0
+          },
+          {
+            "known": 10,
+            "value": 2
+          },
+          {
+            "known": 10,
+            "value": 2
+          },
+          {
+            "known": 15,
+            "value": 7
+          },
+          {
+            "known": 15,
+            "value": 7
+          },
+          {
+            "known": 15,
+            "value": 7
+          },
+          {
+            "known": 15,
+            "value": 7
+          },
+          {
+            "known": 0,
+            "value": 0
+          },
+          {
+            "known": 0,
+            "value": 0
+          },
+          {
+            "known": 0,
+            "value": 0
+          },
+          {
+            "known": 0,
+            "value": 0
+          },
+          {
+            "known": 15,
+            "value": 3
+          }
+        ]
+      }
+    ],
+    "explicit_zero": "000006",
+    "rejected": [
+      "E_IMPLEMENT: tensor.xum:18: weights (4x4): no matching memory geometry and behavior for uninitialized bits; require an explicit unknown power-up mode",
+      "E_IMPLEMENT: tensor.xum:18: weights (4x4): no matching memory geometry, read_old behavior and write mask",
+      "E_IMPLEMENT: no eligible candidate: {\"available\":{\"access\":10},\"candidates\":[{\"area\":\"1/5\",\"dominated_by\":null,\"key\":\"[\\\"memory-0-compact\\\",[\\\"c\\\",\\\"r\\\",\\\"w\\\",\\\"a0\\\",\\\"a1\\\",\\\"b0\\\",\\\"b1\\\",\\\"d0\\\",\\\"d1\\\",\\\"d2\\\",\\\"d3\\\",\\\"m0\\\",\\\"m1\\\",\\\"m2\\\",\\\"m3\\\",\\\"lower_plain\\\",\\\"upper_plain\\\",\\\"q0\\\",\\\"q1\\\",\\\"q2\\\",\\\"q3\\\"],[[0,[]],[1,[]],[2,[]],[3,[]],[4,[]],[5,[]],[6,[]],[7,[]],[8,[]],[9,[]],[10,[]],[11,[]],[12,[]],[13,[]],[14,[]],[15,[]],[16,[]],[17,[]],[18,[]]]]\",\"limiting_endpoint\":null,\"limiting_pool\":\"access\",\"occupied\":{\"access\":2},\"peak\":\"1/5\",\"rejected\":[\"bench: [\\\"bench\\\",\\\"clk\\\",\\\"weights$bank0\\\",\\\"M1\\\",\\\"hold\\\",true,true]: missing hold weights$bank0.M1->WCLK\",\"bench: [\\\"bench\\\",\\\"clk\\\",\\\"weights$bank1\\\",\\\"M1\\\",\\\"hold\\\",true,true]: missing hold weights$bank1.M1->WCLK\",\"missing endpoint [\\\"bench\\\",\\\"clk\\\",\\\"weights$bank0\\\",\\\"M1\\\",\\\"hold\\\",true,true]\",\"missing endpoint [\\\"bench\\\",\\\"clk\\\",\\\"weights$bank1\\\",\\\"M1\\\",\\\"hold\\\",true,true]\"],\"score\":null,\"slack_ps\":{\"[\\\"bench\\\",\\\"clk\\\",\\\"q[0]\\\",\\\"I\\\",\\\"hold\\\",true,true]\":\"40\",\"[\\\"bench\\\",\\\"clk\\\",\\\"q[0]\\\",\\\"I\\\",\\\"setup\\\",true,true]\":\"280\",\"[\\\"bench\\\",\\\"clk\\\",\\\"q[1]\\\",\\\"I\\\",\\\"hold\\\",true,true]\":\"40\",\"[\\\"bench\\\",\\\"clk\\\",\\\"q[1]\\\",\\\"I\\\",\\\"setup\\\",true,true]\":\"280\",\"[\\\"bench\\\",\\\"clk\\\",\\\"q[2]\\\",\\\"I\\\",\\\"hold\\\",true,true]\":\"40\",\"[\\\"bench\\\",\\\"clk\\\",\\\"q[2]\\\",\\\"I\\\",\\\"setup\\\",true,true]\":\"280\",\"[\\\"bench\\\",\\\"clk\\\",\\\"q[3]\\\",\\\"I\\\",\\\"hold\\\",true,true]\":\"40\",\"[\\\"bench\\\",\\\"clk\\\",\\\"q[3]\\\",\\\"I\\\",\\\"setup\\\",true,true]\":\"280\",\"[\\\"bench\\\",\\\"clk\\\",\\\"weights$bank0\\\",\\\"D0\\\",\\\"hold\\\",true,true]\":\"22\",\"[\\\"bench\\\",\\\"clk\\\",\\\"weights$bank0\\\",\\\"D0\\\",\\\"setup\\\",true,true]\":\"935\",\"[\\\"bench\\\",\\\"clk\\\",\\\"weights$bank0\\\",\\\"D1\\\",\\\"hold\\\",true,true]\":\"22\",\"[\\\"bench\\\",\\\"clk\\\",\\\"weights$bank0\\\",\\\"D1\\\",\\\"setup\\\",true,true]\":\"935\",\"[\\\"bench\\\",\\\"clk\\\",\\\"weights$bank0\\\",\\\"M0\\\",\\\"hold\\\",true,true]\":\"22\",\"[\\\"bench\\\",\\\"clk\\\",\\\"weights$bank0\\\",\\\"M0\\\",\\\"setup\\\",true,true]\":\"935\",\"[\\\"bench\\\",\\\"clk\\\",\\\"weights$bank0\\\",\\\"M1\\\",\\\"setup\\\",true,true]\":\"935\",\"[\\\"bench\\\",\\\"clk\\\",\\\"weights$bank0\\\",\\\"R0\\\",\\\"hold\\\",true,true]\":\"22\",\"[\\\"bench\\\",\\\"clk\\\",\\\"weights$bank0\\\",\\\"R0\\\",\\\"setup\\\",true,true]\":\"935\",\"[\\\"bench\\\",\\\"clk\\\",\\\"weights$bank0\\\",\\\"R1\\\",\\\"hold\\\",true,true]\":\"22\",\"[\\\"bench\\\",\\\"clk\\\",\\\"weights$bank0\\\",\\\"R1\\\",\\\"setup\\\",true,true]\":\"935\",\"[\\\"bench\\\",\\\"clk\\\",\\\"weights$bank0\\\",\\\"RCLK\\\",\\\"pulse_high\\\",true,false]\":\"475\",\"[\\\"bench\\\",\\\"clk\\\",\\\"weights$bank0\\\",\\\"RCLK\\\",\\\"pulse_low\\\",false,true]\":\"475\",\"[\\\"bench\\\",\\\"clk\\\",\\\"weights$bank0\\\",\\\"RE\\\",\\\"hold\\\",true,true]\":\"22\",\"[\\\"bench\\\",\\\"clk\\\",\\\"weights$bank0\\\",\\\"RE\\\",\\\"setup\\\",true,true]\":\"935\",\"[\\\"bench\\\",\\\"clk\\\",\\\"weights$bank0\\\",\\\"W0\\\",\\\"hold\\\",true,true]\":\"22\",\"[\\\"bench\\\",\\\"clk\\\",\\\"weights$bank0\\\",\\\"W0\\\",\\\"setup\\\",true,true]\":\"935\",\"[\\\"bench\\\",\\\"clk\\\",\\\"weights$bank0\\\",\\\"W1\\\",\\\"hold\\\",true,true]\":\"22\",\"[\\\"bench\\\",\\\"clk\\\",\\\"weights$bank0\\\",\\\"W1\\\",\\\"setup\\\",true,true]\":\"935\",\"[\\\"bench\\\",\\\"clk\\\",\\\"weights$bank0\\\",\\\"WCLK\\\",\\\"pulse_high\\\",true,false]\":\"475\",\"[\\\"bench\\\",\\\"clk\\\",\\\"weights$bank0\\\",\\\"WCLK\\\",\\\"pulse_low\\\",false,true]\":\"475\",\"[\\\"bench\\\",\\\"clk\\\",\\\"weights$bank0\\\",\\\"WE\\\",\\\"hold\\\",true,true]\":\"22\",\"[\\\"bench\\\",\\\"clk\\\",\\\"weights$bank0\\\",\\\"WE\\\",\\\"setup\\\",true,true]\":\"935\",\"[\\\"bench\\\",\\\"clk\\\",\\\"weights$bank1\\\",\\\"D0\\\",\\\"hold\\\",true,true]\":\"22\",\"[\\\"bench\\\",\\\"clk\\\",\\\"weights$bank1\\\",\\\"D0\\\",\\\"setup\\\",true,true]\":\"935\",\"[\\\"bench\\\",\\\"clk\\\",\\\"weights$bank1\\\",\\\"D1\\\",\\\"hold\\\",true,true]\":\"22\",\"[\\\"bench\\\",\\\"clk\\\",\\\"weights$bank1\\\",\\\"D1\\\",\\\"setup\\\",true,true]\":\"935\",\"[\\\"bench\\\",\\\"clk\\\",\\\"weights$bank1\\\",\\\"M0\\\",\\\"hold\\\",true,true]\":\"22\",\"[\\\"bench\\\",\\\"clk\\\",\\\"weights$bank1\\\",\\\"M0\\\",\\\"setup\\\",true,true]\":\"935\",\"[\\\"bench\\\",\\\"clk\\\",\\\"weights$bank1\\\",\\\"M1\\\",\\\"setup\\\",true,true]\":\"935\",\"[\\\"bench\\\",\\\"clk\\\",\\\"weights$bank1\\\",\\\"R0\\\",\\\"hold\\\",true,true]\":\"22\",\"[\\\"bench\\\",\\\"clk\\\",\\\"weights$bank1\\\",\\\"R0\\\",\\\"setup\\\",true,true]\":\"935\",\"[\\\"bench\\\",\\\"clk\\\",\\\"weights$bank1\\\",\\\"R1\\\",\\\"hold\\\",true,true]\":\"22\",\"[\\\"bench\\\",\\\"clk\\\",\\\"weights$bank1\\\",\\\"R1\\\",\\\"setup\\\",true,true]\":\"935\",\"[\\\"bench\\\",\\\"clk\\\",\\\"weights$bank1\\\",\\\"RCLK\\\",\\\"pulse_high\\\",true,false]\":\"475\",\"[\\\"bench\\\",\\\"clk\\\",\\\"weights$bank1\\\",\\\"RCLK\\\",\\\"pulse_low\\\",false,true]\":\"475\",\"[\\\"bench\\\",\\\"clk\\\",\\\"weights$bank1\\\",\\\"RE\\\",\\\"hold\\\",true,true]\":\"22\",\"[\\\"bench\\\",\\\"clk\\\",\\\"weights$bank1\\\",\\\"RE\\\",\\\"setup\\\",true,true]\":\"935\",\"[\\\"bench\\\",\\\"clk\\\",\\\"weights$bank1\\\",\\\"W0\\\",\\\"hold\\\",true,true]\":\"22\",\"[\\\"bench\\\",\\\"clk\\\",\\\"weights$bank1\\\",\\\"W0\\\",\\\"setup\\\",true,true]\":\"935\",\"[\\\"bench\\\",\\\"clk\\\",\\\"weights$bank1\\\",\\\"W1\\\",\\\"hold\\\",true,true]\":\"22\",\"[\\\"bench\\\",\\\"clk\\\",\\\"weights$bank1\\\",\\\"W1\\\",\\\"setup\\\",true,true]\":\"935\",\"[\\\"bench\\\",\\\"clk\\\",\\\"weights$bank1\\\",\\\"WCLK\\\",\\\"pulse_high\\\",true,false]\":\"475\",\"[\\\"bench\\\",\\\"clk\\\",\\\"weights$bank1\\\",\\\"WCLK\\\",\\\"pulse_low\\\",false,true]\":\"475\",\"[\\\"bench\\\",\\\"clk\\\",\\\"weights$bank1\\\",\\\"WE\\\",\\\"hold\\\",true,true]\":\"22\",\"[\\\"bench\\\",\\\"clk\\\",\\\"weights$bank1\\\",\\\"WE\\\",\\\"setup\\\",true,true]\":\"935\"},\"timing\":null,\"total_negative_slack_ps\":null,\"worst_slack_ps\":\"22\"},{\"area\":\"3/5\",\"dominated_by\":null,\"key\":\"[\\\"memory-0-compact\\\",[\\\"c\\\",\\\"r\\\",\\\"w\\\",\\\"a0\\\",\\\"a1\\\",\\\"b0\\\",\\\"b1\\\",\\\"d0\\\",\\\"d1\\\",\\\"d2\\\",\\\"d3\\\",\\\"m0\\\",\\\"m1\\\",\\\"m2\\\",\\\"m3\\\",\\\"lower_quick\\\",\\\"upper_quick\\\",\\\"q0\\\",\\\"q1\\\",\\\"q2\\\",\\\"q3\\\"],[[0,[]],[1,[]],[2,[]],[3,[]],[4,[]],[5,[]],[6,[]],[7,[]],[8,[]],[9,[]],[10,[]],[11,[]],[12,[]],[13,[]],[14,[]],[15,[]],[16,[]],[17,[]],[18,[]]]]\",\"limiting_endpoint\":null,\"limiting_pool\":\"access\",\"occupied\":{\"access\":6},\"peak\":\"3/5\",\"rejected\":[\"bench: [\\\"bench\\\",\\\"clk\\\",\\\"weights$bank0\\\",\\\"M1\\\",\\\"hold\\\",true,true]: missing hold weights$bank0.M1->WCLK\",\"bench: [\\\"bench\\\",\\\"clk\\\",\\\"weights$bank1\\\",\\\"M1\\\",\\\"hold\\\",true,true]: missing hold weights$bank1.M1->WCLK\",\"missing endpoint [\\\"bench\\\",\\\"clk\\\",\\\"weights$bank0\\\",\\\"M1\\\",\\\"hold\\\",true,true]\",\"missing endpoint [\\\"bench\\\",\\\"clk\\\",\\\"weights$bank1\\\",\\\"M1\\\",\\\"hold\\\",true,true]\"],\"score\":null,\"slack_ps\":{\"[\\\"bench\\\",\\\"clk\\\",\\\"q[0]\\\",\\\"I\\\",\\\"hold\\\",true,true]\":\"40\",\"[\\\"bench\\\",\\\"clk\\\",\\\"q[0]\\\",\\\"I\\\",\\\"setup\\\",true,true]\":\"880\",\"[\\\"bench\\\",\\\"clk\\\",\\\"q[1]\\\",\\\"I\\\",\\\"hold\\\",true,true]\":\"40\",\"[\\\"bench\\\",\\\"clk\\\",\\\"q[1]\\\",\\\"I\\\",\\\"setup\\\",true,true]\":\"880\",\"[\\\"bench\\\",\\\"clk\\\",\\\"q[2]\\\",\\\"I\\\",\\\"hold\\\",true,true]\":\"40\",\"[\\\"bench\\\",\\\"clk\\\",\\\"q[2]\\\",\\\"I\\\",\\\"setup\\\",true,true]\":\"880\",\"[\\\"bench\\\",\\\"clk\\\",\\\"q[3]\\\",\\\"I\\\",\\\"hold\\\",true,true]\":\"40\",\"[\\\"bench\\\",\\\"clk\\\",\\\"q[3]\\\",\\\"I\\\",\\\"setup\\\",true,true]\":\"880\",\"[\\\"bench\\\",\\\"clk\\\",\\\"weights$bank0\\\",\\\"D0\\\",\\\"hold\\\",true,true]\":\"22\",\"[\\\"bench\\\",\\\"clk\\\",\\\"weights$bank0\\\",\\\"D0\\\",\\\"setup\\\",true,true]\":\"935\",\"[\\\"bench\\\",\\\"clk\\\",\\\"weights$bank0\\\",\\\"D1\\\",\\\"hold\\\",true,true]\":\"22\",\"[\\\"bench\\\",\\\"clk\\\",\\\"weights$bank0\\\",\\\"D1\\\",\\\"setup\\\",true,true]\":\"935\",\"[\\\"bench\\\",\\\"clk\\\",\\\"weights$bank0\\\",\\\"M0\\\",\\\"hold\\\",true,true]\":\"22\",\"[\\\"bench\\\",\\\"clk\\\",\\\"weights$bank0\\\",\\\"M0\\\",\\\"setup\\\",true,true]\":\"935\",\"[\\\"bench\\\",\\\"clk\\\",\\\"weights$bank0\\\",\\\"M1\\\",\\\"setup\\\",true,true]\":\"935\",\"[\\\"bench\\\",\\\"clk\\\",\\\"weights$bank0\\\",\\\"R0\\\",\\\"hold\\\",true,true]\":\"22\",\"[\\\"bench\\\",\\\"clk\\\",\\\"weights$bank0\\\",\\\"R0\\\",\\\"setup\\\",true,true]\":\"935\",\"[\\\"bench\\\",\\\"clk\\\",\\\"weights$bank0\\\",\\\"R1\\\",\\\"hold\\\",true,true]\":\"22\",\"[\\\"bench\\\",\\\"clk\\\",\\\"weights$bank0\\\",\\\"R1\\\",\\\"setup\\\",true,true]\":\"935\",\"[\\\"bench\\\",\\\"clk\\\",\\\"weights$bank0\\\",\\\"RCLK\\\",\\\"pulse_high\\\",true,false]\":\"475\",\"[\\\"bench\\\",\\\"clk\\\",\\\"weights$bank0\\\",\\\"RCLK\\\",\\\"pulse_low\\\",false,true]\":\"475\",\"[\\\"bench\\\",\\\"clk\\\",\\\"weights$bank0\\\",\\\"RE\\\",\\\"hold\\\",true,true]\":\"22\",\"[\\\"bench\\\",\\\"clk\\\",\\\"weights$bank0\\\",\\\"RE\\\",\\\"setup\\\",true,true]\":\"935\",\"[\\\"bench\\\",\\\"clk\\\",\\\"weights$bank0\\\",\\\"W0\\\",\\\"hold\\\",true,true]\":\"22\",\"[\\\"bench\\\",\\\"clk\\\",\\\"weights$bank0\\\",\\\"W0\\\",\\\"setup\\\",true,true]\":\"935\",\"[\\\"bench\\\",\\\"clk\\\",\\\"weights$bank0\\\",\\\"W1\\\",\\\"hold\\\",true,true]\":\"22\",\"[\\\"bench\\\",\\\"clk\\\",\\\"weights$bank0\\\",\\\"W1\\\",\\\"setup\\\",true,true]\":\"935\",\"[\\\"bench\\\",\\\"clk\\\",\\\"weights$bank0\\\",\\\"WCLK\\\",\\\"pulse_high\\\",true,false]\":\"475\",\"[\\\"bench\\\",\\\"clk\\\",\\\"weights$bank0\\\",\\\"WCLK\\\",\\\"pulse_low\\\",false,true]\":\"475\",\"[\\\"bench\\\",\\\"clk\\\",\\\"weights$bank0\\\",\\\"WE\\\",\\\"hold\\\",true,true]\":\"22\",\"[\\\"bench\\\",\\\"clk\\\",\\\"weights$bank0\\\",\\\"WE\\\",\\\"setup\\\",true,true]\":\"935\",\"[\\\"bench\\\",\\\"clk\\\",\\\"weights$bank1\\\",\\\"D0\\\",\\\"hold\\\",true,true]\":\"22\",\"[\\\"bench\\\",\\\"clk\\\",\\\"weights$bank1\\\",\\\"D0\\\",\\\"setup\\\",true,true]\":\"935\",\"[\\\"bench\\\",\\\"clk\\\",\\\"weights$bank1\\\",\\\"D1\\\",\\\"hold\\\",true,true]\":\"22\",\"[\\\"bench\\\",\\\"clk\\\",\\\"weights$bank1\\\",\\\"D1\\\",\\\"setup\\\",true,true]\":\"935\",\"[\\\"bench\\\",\\\"clk\\\",\\\"weights$bank1\\\",\\\"M0\\\",\\\"hold\\\",true,true]\":\"22\",\"[\\\"bench\\\",\\\"clk\\\",\\\"weights$bank1\\\",\\\"M0\\\",\\\"setup\\\",true,true]\":\"935\",\"[\\\"bench\\\",\\\"clk\\\",\\\"weights$bank1\\\",\\\"M1\\\",\\\"setup\\\",true,true]\":\"935\",\"[\\\"bench\\\",\\\"clk\\\",\\\"weights$bank1\\\",\\\"R0\\\",\\\"hold\\\",true,true]\":\"22\",\"[\\\"bench\\\",\\\"clk\\\",\\\"weights$bank1\\\",\\\"R0\\\",\\\"setup\\\",true,true]\":\"935\",\"[\\\"bench\\\",\\\"clk\\\",\\\"weights$bank1\\\",\\\"R1\\\",\\\"hold\\\",true,true]\":\"22\",\"[\\\"bench\\\",\\\"clk\\\",\\\"weights$bank1\\\",\\\"R1\\\",\\\"setup\\\",true,true]\":\"935\",\"[\\\"bench\\\",\\\"clk\\\",\\\"weights$bank1\\\",\\\"RCLK\\\",\\\"pulse_high\\\",true,false]\":\"475\",\"[\\\"bench\\\",\\\"clk\\\",\\\"weights$bank1\\\",\\\"RCLK\\\",\\\"pulse_low\\\",false,true]\":\"475\",\"[\\\"bench\\\",\\\"clk\\\",\\\"weights$bank1\\\",\\\"RE\\\",\\\"hold\\\",true,true]\":\"22\",\"[\\\"bench\\\",\\\"clk\\\",\\\"weights$bank1\\\",\\\"RE\\\",\\\"setup\\\",true,true]\":\"935\",\"[\\\"bench\\\",\\\"clk\\\",\\\"weights$bank1\\\",\\\"W0\\\",\\\"hold\\\",true,true]\":\"22\",\"[\\\"bench\\\",\\\"clk\\\",\\\"weights$bank1\\\",\\\"W0\\\",\\\"setup\\\",true,true]\":\"935\",\"[\\\"bench\\\",\\\"clk\\\",\\\"weights$bank1\\\",\\\"W1\\\",\\\"hold\\\",true,true]\":\"22\",\"[\\\"bench\\\",\\\"clk\\\",\\\"weights$bank1\\\",\\\"W1\\\",\\\"setup\\\",true,true]\":\"935\",\"[\\\"bench\\\",\\\"clk\\\",\\\"weights$bank1\\\",\\\"WCLK\\\",\\\"pulse_high\\\",true,false]\":\"475\",\"[\\\"bench\\\",\\\"clk\\\",\\\"weights$bank1\\\",\\\"WCLK\\\",\\\"pulse_low\\\",false,true]\":\"475\",\"[\\\"bench\\\",\\\"clk\\\",\\\"weights$bank1\\\",\\\"WE\\\",\\\"hold\\\",true,true]\":\"22\",\"[\\\"bench\\\",\\\"clk\\\",\\\"weights$bank1\\\",\\\"WE\\\",\\\"setup\\\",true,true]\":\"935\"},\"timing\":null,\"total_negative_slack_ps\":null,\"worst_slack_ps\":\"22\"}],\"decided_by\":null,\"layouts_exhaustive\":true,\"mapping_failures\":[],\"peak_basis\":\"legacy_pool\",\"profile\":\"area-3\",\"reference_ps\":{\"[\\\"bench\\\",\\\"clk\\\",\\\"q[0]\\\",\\\"I\\\",\\\"hold\\\",true,true]\":\"10\",\"[\\\"bench\\\",\\\"clk\\\",\\\"q[0]\\\",\\\"I\\\",\\\"setup\\\",true,true]\":\"1000\",\"[\\\"bench\\\",\\\"clk\\\",\\\"q[1]\\\",\\\"I\\\",\\\"hold\\\",true,true]\":\"10\",\"[\\\"bench\\\",\\\"clk\\\",\\\"q[1]\\\",\\\"I\\\",\\\"setup\\\",true,true]\":\"1000\",\"[\\\"bench\\\",\\\"clk\\\",\\\"q[2]\\\",\\\"I\\\",\\\"hold\\\",true,true]\":\"10\",\"[\\\"bench\\\",\\\"clk\\\",\\\"q[2]\\\",\\\"I\\\",\\\"setup\\\",true,true]\":\"1000\",\"[\\\"bench\\\",\\\"clk\\\",\\\"q[3]\\\",\\\"I\\\",\\\"hold\\\",true,true]\":\"10\",\"[\\\"bench\\\",\\\"clk\\\",\\\"q[3]\\\",\\\"I\\\",\\\"setup\\\",true,true]\":\"1000\",\"[\\\"bench\\\",\\\"clk\\\",\\\"weights$bank0\\\",\\\"D0\\\",\\\"hold\\\",true,true]\":\"10\",\"[\\\"bench\\\",\\\"clk\\\",\\\"weights$bank0\\\",\\\"D0\\\",\\\"setup\\\",true,true]\":\"1000\",\"[\\\"bench\\\",\\\"clk\\\",\\\"weights$bank0\\\",\\\"D1\\\",\\\"hold\\\",true,true]\":\"10\",\"[\\\"bench\\\",\\\"clk\\\",\\\"weights$bank0\\\",\\\"D1\\\",\\\"setup\\\",true,true]\":\"1000\",\"[\\\"bench\\\",\\\"clk\\\",\\\"weights$bank0\\\",\\\"M0\\\",\\\"hold\\\",true,true]\":\"10\",\"[\\\"bench\\\",\\\"clk\\\",\\\"weights$bank0\\\",\\\"M0\\\",\\\"setup\\\",true,true]\":\"1000\",\"[\\\"bench\\\",\\\"clk\\\",\\\"weights$bank0\\\",\\\"M1\\\",\\\"hold\\\",true,true]\":\"10\",\"[\\\"bench\\\",\\\"clk\\\",\\\"weights$bank0\\\",\\\"M1\\\",\\\"setup\\\",true,true]\":\"1000\",\"[\\\"bench\\\",\\\"clk\\\",\\\"weights$bank0\\\",\\\"R0\\\",\\\"hold\\\",true,true]\":\"10\",\"[\\\"bench\\\",\\\"clk\\\",\\\"weights$bank0\\\",\\\"R0\\\",\\\"setup\\\",true,true]\":\"1000\",\"[\\\"bench\\\",\\\"clk\\\",\\\"weights$bank0\\\",\\\"R1\\\",\\\"hold\\\",true,true]\":\"10\",\"[\\\"bench\\\",\\\"clk\\\",\\\"weights$bank0\\\",\\\"R1\\\",\\\"setup\\\",true,true]\":\"1000\",\"[\\\"bench\\\",\\\"clk\\\",\\\"weights$bank0\\\",\\\"RCLK\\\",\\\"pulse_high\\\",true,false]\":\"10\",\"[\\\"bench\\\",\\\"clk\\\",\\\"weights$bank0\\\",\\\"RCLK\\\",\\\"pulse_low\\\",false,true]\":\"10\",\"[\\\"bench\\\",\\\"clk\\\",\\\"weights$bank0\\\",\\\"RE\\\",\\\"hold\\\",true,true]\":\"10\",\"[\\\"bench\\\",\\\"clk\\\",\\\"weights$bank0\\\",\\\"RE\\\",\\\"setup\\\",true,true]\":\"1000\",\"[\\\"bench\\\",\\\"clk\\\",\\\"weights$bank0\\\",\\\"W0\\\",\\\"hold\\\",true,true]\":\"10\",\"[\\\"bench\\\",\\\"clk\\\",\\\"weights$bank0\\\",\\\"W0\\\",\\\"setup\\\",true,true]\":\"1000\",\"[\\\"bench\\\",\\\"clk\\\",\\\"weights$bank0\\\",\\\"W1\\\",\\\"hold\\\",true,true]\":\"10\",\"[\\\"bench\\\",\\\"clk\\\",\\\"weights$bank0\\\",\\\"W1\\\",\\\"setup\\\",true,true]\":\"1000\",\"[\\\"bench\\\",\\\"clk\\\",\\\"weights$bank0\\\",\\\"WCLK\\\",\\\"pulse_high\\\",true,false]\":\"10\",\"[\\\"bench\\\",\\\"clk\\\",\\\"weights$bank0\\\",\\\"WCLK\\\",\\\"pulse_low\\\",false,true]\":\"10\",\"[\\\"bench\\\",\\\"clk\\\",\\\"weights$bank0\\\",\\\"WE\\\",\\\"hold\\\",true,true]\":\"10\",\"[\\\"bench\\\",\\\"clk\\\",\\\"weights$bank0\\\",\\\"WE\\\",\\\"setup\\\",true,true]\":\"1000\",\"[\\\"bench\\\",\\\"clk\\\",\\\"weights$bank1\\\",\\\"D0\\\",\\\"hold\\\",true,true]\":\"10\",\"[\\\"bench\\\",\\\"clk\\\",\\\"weights$bank1\\\",\\\"D0\\\",\\\"setup\\\",true,true]\":\"1000\",\"[\\\"bench\\\",\\\"clk\\\",\\\"weights$bank1\\\",\\\"D1\\\",\\\"hold\\\",true,true]\":\"10\",\"[\\\"bench\\\",\\\"clk\\\",\\\"weights$bank1\\\",\\\"D1\\\",\\\"setup\\\",true,true]\":\"1000\",\"[\\\"bench\\\",\\\"clk\\\",\\\"weights$bank1\\\",\\\"M0\\\",\\\"hold\\\",true,true]\":\"10\",\"[\\\"bench\\\",\\\"clk\\\",\\\"weights$bank1\\\",\\\"M0\\\",\\\"setup\\\",true,true]\":\"1000\",\"[\\\"bench\\\",\\\"clk\\\",\\\"weights$bank1\\\",\\\"M1\\\",\\\"hold\\\",true,true]\":\"10\",\"[\\\"bench\\\",\\\"clk\\\",\\\"weights$bank1\\\",\\\"M1\\\",\\\"setup\\\",true,true]\":\"1000\",\"[\\\"bench\\\",\\\"clk\\\",\\\"weights$bank1\\\",\\\"R0\\\",\\\"hold\\\",true,true]\":\"10\",\"[\\\"bench\\\",\\\"clk\\\",\\\"weights$bank1\\\",\\\"R0\\\",\\\"setup\\\",true,true]\":\"1000\",\"[\\\"bench\\\",\\\"clk\\\",\\\"weights$bank1\\\",\\\"R1\\\",\\\"hold\\\",true,true]\":\"10\",\"[\\\"bench\\\",\\\"clk\\\",\\\"weights$bank1\\\",\\\"R1\\\",\\\"setup\\\",true,true]\":\"1000\",\"[\\\"bench\\\",\\\"clk\\\",\\\"weights$bank1\\\",\\\"RCLK\\\",\\\"pulse_high\\\",true,false]\":\"10\",\"[\\\"bench\\\",\\\"clk\\\",\\\"weights$bank1\\\",\\\"RCLK\\\",\\\"pulse_low\\\",false,true]\":\"10\",\"[\\\"bench\\\",\\\"clk\\\",\\\"weights$bank1\\\",\\\"RE\\\",\\\"hold\\\",true,true]\":\"10\",\"[\\\"bench\\\",\\\"clk\\\",\\\"weights$bank1\\\",\\\"RE\\\",\\\"setup\\\",true,true]\":\"1000\",\"[\\\"bench\\\",\\\"clk\\\",\\\"weights$bank1\\\",\\\"W0\\\",\\\"hold\\\",true,true]\":\"10\",\"[\\\"bench\\\",\\\"clk\\\",\\\"weights$bank1\\\",\\\"W0\\\",\\\"setup\\\",true,true]\":\"1000\",\"[\\\"bench\\\",\\\"clk\\\",\\\"weights$bank1\\\",\\\"W1\\\",\\\"hold\\\",true,true]\":\"10\",\"[\\\"bench\\\",\\\"clk\\\",\\\"weights$bank1\\\",\\\"W1\\\",\\\"setup\\\",true,true]\":\"1000\",\"[\\\"bench\\\",\\\"clk\\\",\\\"weights$bank1\\\",\\\"WCLK\\\",\\\"pulse_high\\\",true,false]\":\"10\",\"[\\\"bench\\\",\\\"clk\\\",\\\"weights$bank1\\\",\\\"WCLK\\\",\\\"pulse_low\\\",false,true]\":\"10\",\"[\\\"bench\\\",\\\"clk\\\",\\\"weights$bank1\\\",\\\"WE\\\",\\\"hold\\\",true,true]\":\"10\",\"[\\\"bench\\\",\\\"clk\\\",\\\"weights$bank1\\\",\\\"WE\\\",\\\"setup\\\",true,true]\":\"1000\"},\"revision\":\"xumi-profile-v1\",\"runner_up\":null,\"search_conflicts\":[{\"mapping\":\"memory-0-compact\",\"reason\":\"lower_plain: resource 19 occupied by lower_plain\"},{\"mapping\":\"memory-0-compact\",\"reason\":\"lower_quick: resource 19 occupied by lower_plain\"},{\"mapping\":\"memory-0-compact\",\"reason\":\"upper_quick conflicts with lower_plain at configuration bit 3\"},{\"mapping\":\"memory-0-compact\",\"reason\":\"net 7: no path between wire 7 and upper_plain.D0 on wire 9\"},{\"mapping\":\"memory-0-compact\",\"reason\":\"lower_plain: resource 19 occupied by lower_quick\"},{\"mapping\":\"memory-0-compact\",\"reason\":\"upper_plain conflicts with lower_quick at configuration bit 3\"},{\"mapping\":\"memory-0-compact\",\"reason\":\"lower_quick: resource 19 occupied by lower_quick\"},{\"mapping\":\"memory-0-compact\",\"reason\":\"net 7: no path between wire 7 and upper_quick.D0 on wire 9\"}],\"search_trials\":{\"edge\":0,\"first_checked\":\"[\\\"memory-0-compact\\\",[\\\"c\\\",\\\"r\\\",\\\"w\\\",\\\"a0\\\",\\\"a1\\\",\\\"b0\\\",\\\"b1\\\",\\\"d0\\\",\\\"d1\\\",\\\"d2\\\",\\\"d3\\\",\\\"m0\\\",\\\"m1\\\",\\\"m2\\\",\\\"m3\\\",\\\"lower_plain\\\",\\\"upper_plain\\\",\\\"q0\\\",\\\"q1\\\",\\\"q2\\\",\\\"q3\\\"],[[0,[]],[1,[]],[2,[]],[3,[]],[4,[]],[5,[]],[6,[]],[7,[]],[8,[]],[9,[]],[10,[]],[11,[]],[12,[]],[13,[]],[14,[]],[15,[]],[16,[]],[17,[]],[18,[]]]]\",\"reordered_rows\":0,\"site\":31},\"timing_applicable\":true,\"winner\":null,\"winner_minus_runner_up\":null,\"witness\":null}"
+    ]
+  },
+  "static-orc": {
+    "runs": [
+      {
+        "behavior": "read_old",
+        "profile": "area-3",
+        "image": "06",
+        "observed": [
+          {
+            "known": 0,
+            "value": 0
+          },
+          {
+            "known": 0,
+            "value": 0
+          },
+          {
+            "known": 0,
+            "value": 0
+          },
+          {
+            "known": 10,
+            "value": 2
+          },
+          {
+            "known": 10,
+            "value": 2
+          },
+          {
+            "known": 15,
+            "value": 7
+          },
+          {
+            "known": 15,
+            "value": 7
+          },
+          {
+            "known": 0,
+            "value": 0
+          },
+          {
+            "known": 0,
+            "value": 0
+          },
+          {
+            "known": 0,
+            "value": 0
+          },
+          {
+            "known": 0,
+            "value": 0
+          },
+          {
+            "known": 15,
+            "value": 3
+          }
+        ]
+      },
+      {
+        "behavior": "read_old",
+        "profile": "timing-3",
+        "image": "0e",
+        "observed": [
+          {
+            "known": 0,
+            "value": 0
+          },
+          {
+            "known": 0,
+            "value": 0
+          },
+          {
+            "known": 0,
+            "value": 0
+          },
+          {
+            "known": 10,
+            "value": 2
+          },
+          {
+            "known": 10,
+            "value": 2
+          },
+          {
+            "known": 15,
+            "value": 7
+          },
+          {
+            "known": 15,
+            "value": 7
+          },
+          {
+            "known": 0,
+            "value": 0
+          },
+          {
+            "known": 0,
+            "value": 0
+          },
+          {
+            "known": 0,
+            "value": 0
+          },
+          {
+            "known": 0,
+            "value": 0
+          },
+          {
+            "known": 15,
+            "value": 3
+          }
+        ]
+      },
+      {
+        "behavior": "read_new",
+        "profile": "area-3",
+        "image": "07",
+        "observed": [
+          {
+            "known": 0,
+            "value": 0
+          },
+          {
+            "known": 10,
+            "value": 2
+          },
+          {
+            "known": 10,
+            "value": 2
+          },
+          {
+            "known": 15,
+            "value": 7
+          },
+          {
+            "known": 15,
+            "value": 7
+          },
+          {
+            "known": 15,
+            "value": 7
+          },
+          {
+            "known": 15,
+            "value": 7
+          },
+          {
+            "known": 0,
+            "value": 0
+          },
+          {
+            "known": 0,
+            "value": 0
+          },
+          {
+            "known": 0,
+            "value": 0
+          },
+          {
+            "known": 0,
+            "value": 0
+          },
+          {
+            "known": 15,
+            "value": 3
+          }
+        ]
+      }
+    ],
+    "explicit_zero": "000006",
+    "rejected": [
+      "E_IMPLEMENT: tensor.xum:18: weights (4x4): no matching memory geometry and behavior for uninitialized bits; require an explicit unknown power-up mode",
+      "E_IMPLEMENT: tensor.xum:18: weights (4x4): no matching memory geometry, read_old behavior and write mask",
+      "E_IMPLEMENT: no eligible candidate: {\"available\":{\"access\":10},\"candidates\":[{\"area\":\"1/5\",\"dominated_by\":null,\"key\":\"[\\\"memory-0-compact\\\",[\\\"c\\\",\\\"r\\\",\\\"w\\\",\\\"a0\\\",\\\"a1\\\",\\\"b0\\\",\\\"b1\\\",\\\"d0\\\",\\\"d1\\\",\\\"d2\\\",\\\"d3\\\",\\\"m0\\\",\\\"m1\\\",\\\"m2\\\",\\\"m3\\\",\\\"lower_plain\\\",\\\"upper_plain\\\",\\\"q0\\\",\\\"q1\\\",\\\"q2\\\",\\\"q3\\\"],[[0,[]],[1,[]],[2,[]],[3,[]],[4,[]],[5,[]],[6,[]],[7,[]],[8,[]],[9,[]],[10,[]],[11,[]],[12,[]],[13,[]],[14,[]],[15,[]],[16,[]],[17,[]],[18,[]]]]\",\"limiting_endpoint\":null,\"limiting_pool\":\"access\",\"occupied\":{\"access\":2},\"peak\":\"1/5\",\"rejected\":[\"bench: [\\\"bench\\\",\\\"clk\\\",\\\"weights$bank0\\\",\\\"M1\\\",\\\"hold\\\",true,true]: missing hold weights$bank0.M1->WCLK\",\"bench: [\\\"bench\\\",\\\"clk\\\",\\\"weights$bank1\\\",\\\"M1\\\",\\\"hold\\\",true,true]: missing hold weights$bank1.M1->WCLK\",\"missing endpoint [\\\"bench\\\",\\\"clk\\\",\\\"weights$bank0\\\",\\\"M1\\\",\\\"hold\\\",true,true]\",\"missing endpoint [\\\"bench\\\",\\\"clk\\\",\\\"weights$bank1\\\",\\\"M1\\\",\\\"hold\\\",true,true]\"],\"score\":null,\"slack_ps\":{\"[\\\"bench\\\",\\\"clk\\\",\\\"q[0]\\\",\\\"I\\\",\\\"hold\\\",true,true]\":\"40\",\"[\\\"bench\\\",\\\"clk\\\",\\\"q[0]\\\",\\\"I\\\",\\\"setup\\\",true,true]\":\"280\",\"[\\\"bench\\\",\\\"clk\\\",\\\"q[1]\\\",\\\"I\\\",\\\"hold\\\",true,true]\":\"40\",\"[\\\"bench\\\",\\\"clk\\\",\\\"q[1]\\\",\\\"I\\\",\\\"setup\\\",true,true]\":\"280\",\"[\\\"bench\\\",\\\"clk\\\",\\\"q[2]\\\",\\\"I\\\",\\\"hold\\\",true,true]\":\"40\",\"[\\\"bench\\\",\\\"clk\\\",\\\"q[2]\\\",\\\"I\\\",\\\"setup\\\",true,true]\":\"280\",\"[\\\"bench\\\",\\\"clk\\\",\\\"q[3]\\\",\\\"I\\\",\\\"hold\\\",true,true]\":\"40\",\"[\\\"bench\\\",\\\"clk\\\",\\\"q[3]\\\",\\\"I\\\",\\\"setup\\\",true,true]\":\"280\",\"[\\\"bench\\\",\\\"clk\\\",\\\"weights$bank0\\\",\\\"D0\\\",\\\"hold\\\",true,true]\":\"22\",\"[\\\"bench\\\",\\\"clk\\\",\\\"weights$bank0\\\",\\\"D0\\\",\\\"setup\\\",true,true]\":\"935\",\"[\\\"bench\\\",\\\"clk\\\",\\\"weights$bank0\\\",\\\"D1\\\",\\\"hold\\\",true,true]\":\"22\",\"[\\\"bench\\\",\\\"clk\\\",\\\"weights$bank0\\\",\\\"D1\\\",\\\"setup\\\",true,true]\":\"935\",\"[\\\"bench\\\",\\\"clk\\\",\\\"weights$bank0\\\",\\\"M0\\\",\\\"hold\\\",true,true]\":\"22\",\"[\\\"bench\\\",\\\"clk\\\",\\\"weights$bank0\\\",\\\"M0\\\",\\\"setup\\\",true,true]\":\"935\",\"[\\\"bench\\\",\\\"clk\\\",\\\"weights$bank0\\\",\\\"M1\\\",\\\"setup\\\",true,true]\":\"935\",\"[\\\"bench\\\",\\\"clk\\\",\\\"weights$bank0\\\",\\\"R0\\\",\\\"hold\\\",true,true]\":\"22\",\"[\\\"bench\\\",\\\"clk\\\",\\\"weights$bank0\\\",\\\"R0\\\",\\\"setup\\\",true,true]\":\"935\",\"[\\\"bench\\\",\\\"clk\\\",\\\"weights$bank0\\\",\\\"R1\\\",\\\"hold\\\",true,true]\":\"22\",\"[\\\"bench\\\",\\\"clk\\\",\\\"weights$bank0\\\",\\\"R1\\\",\\\"setup\\\",true,true]\":\"935\",\"[\\\"bench\\\",\\\"clk\\\",\\\"weights$bank0\\\",\\\"RCLK\\\",\\\"pulse_high\\\",true,false]\":\"475\",\"[\\\"bench\\\",\\\"clk\\\",\\\"weights$bank0\\\",\\\"RCLK\\\",\\\"pulse_low\\\",false,true]\":\"475\",\"[\\\"bench\\\",\\\"clk\\\",\\\"weights$bank0\\\",\\\"RE\\\",\\\"hold\\\",true,true]\":\"22\",\"[\\\"bench\\\",\\\"clk\\\",\\\"weights$bank0\\\",\\\"RE\\\",\\\"setup\\\",true,true]\":\"935\",\"[\\\"bench\\\",\\\"clk\\\",\\\"weights$bank0\\\",\\\"W0\\\",\\\"hold\\\",true,true]\":\"22\",\"[\\\"bench\\\",\\\"clk\\\",\\\"weights$bank0\\\",\\\"W0\\\",\\\"setup\\\",true,true]\":\"935\",\"[\\\"bench\\\",\\\"clk\\\",\\\"weights$bank0\\\",\\\"W1\\\",\\\"hold\\\",true,true]\":\"22\",\"[\\\"bench\\\",\\\"clk\\\",\\\"weights$bank0\\\",\\\"W1\\\",\\\"setup\\\",true,true]\":\"935\",\"[\\\"bench\\\",\\\"clk\\\",\\\"weights$bank0\\\",\\\"WCLK\\\",\\\"pulse_high\\\",true,false]\":\"475\",\"[\\\"bench\\\",\\\"clk\\\",\\\"weights$bank0\\\",\\\"WCLK\\\",\\\"pulse_low\\\",false,true]\":\"475\",\"[\\\"bench\\\",\\\"clk\\\",\\\"weights$bank0\\\",\\\"WE\\\",\\\"hold\\\",true,true]\":\"22\",\"[\\\"bench\\\",\\\"clk\\\",\\\"weights$bank0\\\",\\\"WE\\\",\\\"setup\\\",true,true]\":\"935\",\"[\\\"bench\\\",\\\"clk\\\",\\\"weights$bank1\\\",\\\"D0\\\",\\\"hold\\\",true,true]\":\"22\",\"[\\\"bench\\\",\\\"clk\\\",\\\"weights$bank1\\\",\\\"D0\\\",\\\"setup\\\",true,true]\":\"935\",\"[\\\"bench\\\",\\\"clk\\\",\\\"weights$bank1\\\",\\\"D1\\\",\\\"hold\\\",true,true]\":\"22\",\"[\\\"bench\\\",\\\"clk\\\",\\\"weights$bank1\\\",\\\"D1\\\",\\\"setup\\\",true,true]\":\"935\",\"[\\\"bench\\\",\\\"clk\\\",\\\"weights$bank1\\\",\\\"M0\\\",\\\"hold\\\",true,true]\":\"22\",\"[\\\"bench\\\",\\\"clk\\\",\\\"weights$bank1\\\",\\\"M0\\\",\\\"setup\\\",true,true]\":\"935\",\"[\\\"bench\\\",\\\"clk\\\",\\\"weights$bank1\\\",\\\"M1\\\",\\\"setup\\\",true,true]\":\"935\",\"[\\\"bench\\\",\\\"clk\\\",\\\"weights$bank1\\\",\\\"R0\\\",\\\"hold\\\",true,true]\":\"22\",\"[\\\"bench\\\",\\\"clk\\\",\\\"weights$bank1\\\",\\\"R0\\\",\\\"setup\\\",true,true]\":\"935\",\"[\\\"bench\\\",\\\"clk\\\",\\\"weights$bank1\\\",\\\"R1\\\",\\\"hold\\\",true,true]\":\"22\",\"[\\\"bench\\\",\\\"clk\\\",\\\"weights$bank1\\\",\\\"R1\\\",\\\"setup\\\",true,true]\":\"935\",\"[\\\"bench\\\",\\\"clk\\\",\\\"weights$bank1\\\",\\\"RCLK\\\",\\\"pulse_high\\\",true,false]\":\"475\",\"[\\\"bench\\\",\\\"clk\\\",\\\"weights$bank1\\\",\\\"RCLK\\\",\\\"pulse_low\\\",false,true]\":\"475\",\"[\\\"bench\\\",\\\"clk\\\",\\\"weights$bank1\\\",\\\"RE\\\",\\\"hold\\\",true,true]\":\"22\",\"[\\\"bench\\\",\\\"clk\\\",\\\"weights$bank1\\\",\\\"RE\\\",\\\"setup\\\",true,true]\":\"935\",\"[\\\"bench\\\",\\\"clk\\\",\\\"weights$bank1\\\",\\\"W0\\\",\\\"hold\\\",true,true]\":\"22\",\"[\\\"bench\\\",\\\"clk\\\",\\\"weights$bank1\\\",\\\"W0\\\",\\\"setup\\\",true,true]\":\"935\",\"[\\\"bench\\\",\\\"clk\\\",\\\"weights$bank1\\\",\\\"W1\\\",\\\"hold\\\",true,true]\":\"22\",\"[\\\"bench\\\",\\\"clk\\\",\\\"weights$bank1\\\",\\\"W1\\\",\\\"setup\\\",true,true]\":\"935\",\"[\\\"bench\\\",\\\"clk\\\",\\\"weights$bank1\\\",\\\"WCLK\\\",\\\"pulse_high\\\",true,false]\":\"475\",\"[\\\"bench\\\",\\\"clk\\\",\\\"weights$bank1\\\",\\\"WCLK\\\",\\\"pulse_low\\\",false,true]\":\"475\",\"[\\\"bench\\\",\\\"clk\\\",\\\"weights$bank1\\\",\\\"WE\\\",\\\"hold\\\",true,true]\":\"22\",\"[\\\"bench\\\",\\\"clk\\\",\\\"weights$bank1\\\",\\\"WE\\\",\\\"setup\\\",true,true]\":\"935\"},\"timing\":null,\"total_negative_slack_ps\":null,\"worst_slack_ps\":\"22\"},{\"area\":\"3/5\",\"dominated_by\":null,\"key\":\"[\\\"memory-0-compact\\\",[\\\"c\\\",\\\"r\\\",\\\"w\\\",\\\"a0\\\",\\\"a1\\\",\\\"b0\\\",\\\"b1\\\",\\\"d0\\\",\\\"d1\\\",\\\"d2\\\",\\\"d3\\\",\\\"m0\\\",\\\"m1\\\",\\\"m2\\\",\\\"m3\\\",\\\"lower_quick\\\",\\\"upper_quick\\\",\\\"q0\\\",\\\"q1\\\",\\\"q2\\\",\\\"q3\\\"],[[0,[]],[1,[]],[2,[]],[3,[]],[4,[]],[5,[]],[6,[]],[7,[]],[8,[]],[9,[]],[10,[]],[11,[]],[12,[]],[13,[]],[14,[]],[15,[]],[16,[]],[17,[]],[18,[]]]]\",\"limiting_endpoint\":null,\"limiting_pool\":\"access\",\"occupied\":{\"access\":6},\"peak\":\"3/5\",\"rejected\":[\"bench: [\\\"bench\\\",\\\"clk\\\",\\\"weights$bank0\\\",\\\"M1\\\",\\\"hold\\\",true,true]: missing hold weights$bank0.M1->WCLK\",\"bench: [\\\"bench\\\",\\\"clk\\\",\\\"weights$bank1\\\",\\\"M1\\\",\\\"hold\\\",true,true]: missing hold weights$bank1.M1->WCLK\",\"missing endpoint [\\\"bench\\\",\\\"clk\\\",\\\"weights$bank0\\\",\\\"M1\\\",\\\"hold\\\",true,true]\",\"missing endpoint [\\\"bench\\\",\\\"clk\\\",\\\"weights$bank1\\\",\\\"M1\\\",\\\"hold\\\",true,true]\"],\"score\":null,\"slack_ps\":{\"[\\\"bench\\\",\\\"clk\\\",\\\"q[0]\\\",\\\"I\\\",\\\"hold\\\",true,true]\":\"40\",\"[\\\"bench\\\",\\\"clk\\\",\\\"q[0]\\\",\\\"I\\\",\\\"setup\\\",true,true]\":\"880\",\"[\\\"bench\\\",\\\"clk\\\",\\\"q[1]\\\",\\\"I\\\",\\\"hold\\\",true,true]\":\"40\",\"[\\\"bench\\\",\\\"clk\\\",\\\"q[1]\\\",\\\"I\\\",\\\"setup\\\",true,true]\":\"880\",\"[\\\"bench\\\",\\\"clk\\\",\\\"q[2]\\\",\\\"I\\\",\\\"hold\\\",true,true]\":\"40\",\"[\\\"bench\\\",\\\"clk\\\",\\\"q[2]\\\",\\\"I\\\",\\\"setup\\\",true,true]\":\"880\",\"[\\\"bench\\\",\\\"clk\\\",\\\"q[3]\\\",\\\"I\\\",\\\"hold\\\",true,true]\":\"40\",\"[\\\"bench\\\",\\\"clk\\\",\\\"q[3]\\\",\\\"I\\\",\\\"setup\\\",true,true]\":\"880\",\"[\\\"bench\\\",\\\"clk\\\",\\\"weights$bank0\\\",\\\"D0\\\",\\\"hold\\\",true,true]\":\"22\",\"[\\\"bench\\\",\\\"clk\\\",\\\"weights$bank0\\\",\\\"D0\\\",\\\"setup\\\",true,true]\":\"935\",\"[\\\"bench\\\",\\\"clk\\\",\\\"weights$bank0\\\",\\\"D1\\\",\\\"hold\\\",true,true]\":\"22\",\"[\\\"bench\\\",\\\"clk\\\",\\\"weights$bank0\\\",\\\"D1\\\",\\\"setup\\\",true,true]\":\"935\",\"[\\\"bench\\\",\\\"clk\\\",\\\"weights$bank0\\\",\\\"M0\\\",\\\"hold\\\",true,true]\":\"22\",\"[\\\"bench\\\",\\\"clk\\\",\\\"weights$bank0\\\",\\\"M0\\\",\\\"setup\\\",true,true]\":\"935\",\"[\\\"bench\\\",\\\"clk\\\",\\\"weights$bank0\\\",\\\"M1\\\",\\\"setup\\\",true,true]\":\"935\",\"[\\\"bench\\\",\\\"clk\\\",\\\"weights$bank0\\\",\\\"R0\\\",\\\"hold\\\",true,true]\":\"22\",\"[\\\"bench\\\",\\\"clk\\\",\\\"weights$bank0\\\",\\\"R0\\\",\\\"setup\\\",true,true]\":\"935\",\"[\\\"bench\\\",\\\"clk\\\",\\\"weights$bank0\\\",\\\"R1\\\",\\\"hold\\\",true,true]\":\"22\",\"[\\\"bench\\\",\\\"clk\\\",\\\"weights$bank0\\\",\\\"R1\\\",\\\"setup\\\",true,true]\":\"935\",\"[\\\"bench\\\",\\\"clk\\\",\\\"weights$bank0\\\",\\\"RCLK\\\",\\\"pulse_high\\\",true,false]\":\"475\",\"[\\\"bench\\\",\\\"clk\\\",\\\"weights$bank0\\\",\\\"RCLK\\\",\\\"pulse_low\\\",false,true]\":\"475\",\"[\\\"bench\\\",\\\"clk\\\",\\\"weights$bank0\\\",\\\"RE\\\",\\\"hold\\\",true,true]\":\"22\",\"[\\\"bench\\\",\\\"clk\\\",\\\"weights$bank0\\\",\\\"RE\\\",\\\"setup\\\",true,true]\":\"935\",\"[\\\"bench\\\",\\\"clk\\\",\\\"weights$bank0\\\",\\\"W0\\\",\\\"hold\\\",true,true]\":\"22\",\"[\\\"bench\\\",\\\"clk\\\",\\\"weights$bank0\\\",\\\"W0\\\",\\\"setup\\\",true,true]\":\"935\",\"[\\\"bench\\\",\\\"clk\\\",\\\"weights$bank0\\\",\\\"W1\\\",\\\"hold\\\",true,true]\":\"22\",\"[\\\"bench\\\",\\\"clk\\\",\\\"weights$bank0\\\",\\\"W1\\\",\\\"setup\\\",true,true]\":\"935\",\"[\\\"bench\\\",\\\"clk\\\",\\\"weights$bank0\\\",\\\"WCLK\\\",\\\"pulse_high\\\",true,false]\":\"475\",\"[\\\"bench\\\",\\\"clk\\\",\\\"weights$bank0\\\",\\\"WCLK\\\",\\\"pulse_low\\\",false,true]\":\"475\",\"[\\\"bench\\\",\\\"clk\\\",\\\"weights$bank0\\\",\\\"WE\\\",\\\"hold\\\",true,true]\":\"22\",\"[\\\"bench\\\",\\\"clk\\\",\\\"weights$bank0\\\",\\\"WE\\\",\\\"setup\\\",true,true]\":\"935\",\"[\\\"bench\\\",\\\"clk\\\",\\\"weights$bank1\\\",\\\"D0\\\",\\\"hold\\\",true,true]\":\"22\",\"[\\\"bench\\\",\\\"clk\\\",\\\"weights$bank1\\\",\\\"D0\\\",\\\"setup\\\",true,true]\":\"935\",\"[\\\"bench\\\",\\\"clk\\\",\\\"weights$bank1\\\",\\\"D1\\\",\\\"hold\\\",true,true]\":\"22\",\"[\\\"bench\\\",\\\"clk\\\",\\\"weights$bank1\\\",\\\"D1\\\",\\\"setup\\\",true,true]\":\"935\",\"[\\\"bench\\\",\\\"clk\\\",\\\"weights$bank1\\\",\\\"M0\\\",\\\"hold\\\",true,true]\":\"22\",\"[\\\"bench\\\",\\\"clk\\\",\\\"weights$bank1\\\",\\\"M0\\\",\\\"setup\\\",true,true]\":\"935\",\"[\\\"bench\\\",\\\"clk\\\",\\\"weights$bank1\\\",\\\"M1\\\",\\\"setup\\\",true,true]\":\"935\",\"[\\\"bench\\\",\\\"clk\\\",\\\"weights$bank1\\\",\\\"R0\\\",\\\"hold\\\",true,true]\":\"22\",\"[\\\"bench\\\",\\\"clk\\\",\\\"weights$bank1\\\",\\\"R0\\\",\\\"setup\\\",true,true]\":\"935\",\"[\\\"bench\\\",\\\"clk\\\",\\\"weights$bank1\\\",\\\"R1\\\",\\\"hold\\\",true,true]\":\"22\",\"[\\\"bench\\\",\\\"clk\\\",\\\"weights$bank1\\\",\\\"R1\\\",\\\"setup\\\",true,true]\":\"935\",\"[\\\"bench\\\",\\\"clk\\\",\\\"weights$bank1\\\",\\\"RCLK\\\",\\\"pulse_high\\\",true,false]\":\"475\",\"[\\\"bench\\\",\\\"clk\\\",\\\"weights$bank1\\\",\\\"RCLK\\\",\\\"pulse_low\\\",false,true]\":\"475\",\"[\\\"bench\\\",\\\"clk\\\",\\\"weights$bank1\\\",\\\"RE\\\",\\\"hold\\\",true,true]\":\"22\",\"[\\\"bench\\\",\\\"clk\\\",\\\"weights$bank1\\\",\\\"RE\\\",\\\"setup\\\",true,true]\":\"935\",\"[\\\"bench\\\",\\\"clk\\\",\\\"weights$bank1\\\",\\\"W0\\\",\\\"hold\\\",true,true]\":\"22\",\"[\\\"bench\\\",\\\"clk\\\",\\\"weights$bank1\\\",\\\"W0\\\",\\\"setup\\\",true,true]\":\"935\",\"[\\\"bench\\\",\\\"clk\\\",\\\"weights$bank1\\\",\\\"W1\\\",\\\"hold\\\",true,true]\":\"22\",\"[\\\"bench\\\",\\\"clk\\\",\\\"weights$bank1\\\",\\\"W1\\\",\\\"setup\\\",true,true]\":\"935\",\"[\\\"bench\\\",\\\"clk\\\",\\\"weights$bank1\\\",\\\"WCLK\\\",\\\"pulse_high\\\",true,false]\":\"475\",\"[\\\"bench\\\",\\\"clk\\\",\\\"weights$bank1\\\",\\\"WCLK\\\",\\\"pulse_low\\\",false,true]\":\"475\",\"[\\\"bench\\\",\\\"clk\\\",\\\"weights$bank1\\\",\\\"WE\\\",\\\"hold\\\",true,true]\":\"22\",\"[\\\"bench\\\",\\\"clk\\\",\\\"weights$bank1\\\",\\\"WE\\\",\\\"setup\\\",true,true]\":\"935\"},\"timing\":null,\"total_negative_slack_ps\":null,\"worst_slack_ps\":\"22\"}],\"decided_by\":null,\"layouts_exhaustive\":true,\"mapping_failures\":[],\"peak_basis\":\"legacy_pool\",\"profile\":\"area-3\",\"reference_ps\":{\"[\\\"bench\\\",\\\"clk\\\",\\\"q[0]\\\",\\\"I\\\",\\\"hold\\\",true,true]\":\"10\",\"[\\\"bench\\\",\\\"clk\\\",\\\"q[0]\\\",\\\"I\\\",\\\"setup\\\",true,true]\":\"1000\",\"[\\\"bench\\\",\\\"clk\\\",\\\"q[1]\\\",\\\"I\\\",\\\"hold\\\",true,true]\":\"10\",\"[\\\"bench\\\",\\\"clk\\\",\\\"q[1]\\\",\\\"I\\\",\\\"setup\\\",true,true]\":\"1000\",\"[\\\"bench\\\",\\\"clk\\\",\\\"q[2]\\\",\\\"I\\\",\\\"hold\\\",true,true]\":\"10\",\"[\\\"bench\\\",\\\"clk\\\",\\\"q[2]\\\",\\\"I\\\",\\\"setup\\\",true,true]\":\"1000\",\"[\\\"bench\\\",\\\"clk\\\",\\\"q[3]\\\",\\\"I\\\",\\\"hold\\\",true,true]\":\"10\",\"[\\\"bench\\\",\\\"clk\\\",\\\"q[3]\\\",\\\"I\\\",\\\"setup\\\",true,true]\":\"1000\",\"[\\\"bench\\\",\\\"clk\\\",\\\"weights$bank0\\\",\\\"D0\\\",\\\"hold\\\",true,true]\":\"10\",\"[\\\"bench\\\",\\\"clk\\\",\\\"weights$bank0\\\",\\\"D0\\\",\\\"setup\\\",true,true]\":\"1000\",\"[\\\"bench\\\",\\\"clk\\\",\\\"weights$bank0\\\",\\\"D1\\\",\\\"hold\\\",true,true]\":\"10\",\"[\\\"bench\\\",\\\"clk\\\",\\\"weights$bank0\\\",\\\"D1\\\",\\\"setup\\\",true,true]\":\"1000\",\"[\\\"bench\\\",\\\"clk\\\",\\\"weights$bank0\\\",\\\"M0\\\",\\\"hold\\\",true,true]\":\"10\",\"[\\\"bench\\\",\\\"clk\\\",\\\"weights$bank0\\\",\\\"M0\\\",\\\"setup\\\",true,true]\":\"1000\",\"[\\\"bench\\\",\\\"clk\\\",\\\"weights$bank0\\\",\\\"M1\\\",\\\"hold\\\",true,true]\":\"10\",\"[\\\"bench\\\",\\\"clk\\\",\\\"weights$bank0\\\",\\\"M1\\\",\\\"setup\\\",true,true]\":\"1000\",\"[\\\"bench\\\",\\\"clk\\\",\\\"weights$bank0\\\",\\\"R0\\\",\\\"hold\\\",true,true]\":\"10\",\"[\\\"bench\\\",\\\"clk\\\",\\\"weights$bank0\\\",\\\"R0\\\",\\\"setup\\\",true,true]\":\"1000\",\"[\\\"bench\\\",\\\"clk\\\",\\\"weights$bank0\\\",\\\"R1\\\",\\\"hold\\\",true,true]\":\"10\",\"[\\\"bench\\\",\\\"clk\\\",\\\"weights$bank0\\\",\\\"R1\\\",\\\"setup\\\",true,true]\":\"1000\",\"[\\\"bench\\\",\\\"clk\\\",\\\"weights$bank0\\\",\\\"RCLK\\\",\\\"pulse_high\\\",true,false]\":\"10\",\"[\\\"bench\\\",\\\"clk\\\",\\\"weights$bank0\\\",\\\"RCLK\\\",\\\"pulse_low\\\",false,true]\":\"10\",\"[\\\"bench\\\",\\\"clk\\\",\\\"weights$bank0\\\",\\\"RE\\\",\\\"hold\\\",true,true]\":\"10\",\"[\\\"bench\\\",\\\"clk\\\",\\\"weights$bank0\\\",\\\"RE\\\",\\\"setup\\\",true,true]\":\"1000\",\"[\\\"bench\\\",\\\"clk\\\",\\\"weights$bank0\\\",\\\"W0\\\",\\\"hold\\\",true,true]\":\"10\",\"[\\\"bench\\\",\\\"clk\\\",\\\"weights$bank0\\\",\\\"W0\\\",\\\"setup\\\",true,true]\":\"1000\",\"[\\\"bench\\\",\\\"clk\\\",\\\"weights$bank0\\\",\\\"W1\\\",\\\"hold\\\",true,true]\":\"10\",\"[\\\"bench\\\",\\\"clk\\\",\\\"weights$bank0\\\",\\\"W1\\\",\\\"setup\\\",true,true]\":\"1000\",\"[\\\"bench\\\",\\\"clk\\\",\\\"weights$bank0\\\",\\\"WCLK\\\",\\\"pulse_high\\\",true,false]\":\"10\",\"[\\\"bench\\\",\\\"clk\\\",\\\"weights$bank0\\\",\\\"WCLK\\\",\\\"pulse_low\\\",false,true]\":\"10\",\"[\\\"bench\\\",\\\"clk\\\",\\\"weights$bank0\\\",\\\"WE\\\",\\\"hold\\\",true,true]\":\"10\",\"[\\\"bench\\\",\\\"clk\\\",\\\"weights$bank0\\\",\\\"WE\\\",\\\"setup\\\",true,true]\":\"1000\",\"[\\\"bench\\\",\\\"clk\\\",\\\"weights$bank1\\\",\\\"D0\\\",\\\"hold\\\",true,true]\":\"10\",\"[\\\"bench\\\",\\\"clk\\\",\\\"weights$bank1\\\",\\\"D0\\\",\\\"setup\\\",true,true]\":\"1000\",\"[\\\"bench\\\",\\\"clk\\\",\\\"weights$bank1\\\",\\\"D1\\\",\\\"hold\\\",true,true]\":\"10\",\"[\\\"bench\\\",\\\"clk\\\",\\\"weights$bank1\\\",\\\"D1\\\",\\\"setup\\\",true,true]\":\"1000\",\"[\\\"bench\\\",\\\"clk\\\",\\\"weights$bank1\\\",\\\"M0\\\",\\\"hold\\\",true,true]\":\"10\",\"[\\\"bench\\\",\\\"clk\\\",\\\"weights$bank1\\\",\\\"M0\\\",\\\"setup\\\",true,true]\":\"1000\",\"[\\\"bench\\\",\\\"clk\\\",\\\"weights$bank1\\\",\\\"M1\\\",\\\"hold\\\",true,true]\":\"10\",\"[\\\"bench\\\",\\\"clk\\\",\\\"weights$bank1\\\",\\\"M1\\\",\\\"setup\\\",true,true]\":\"1000\",\"[\\\"bench\\\",\\\"clk\\\",\\\"weights$bank1\\\",\\\"R0\\\",\\\"hold\\\",true,true]\":\"10\",\"[\\\"bench\\\",\\\"clk\\\",\\\"weights$bank1\\\",\\\"R0\\\",\\\"setup\\\",true,true]\":\"1000\",\"[\\\"bench\\\",\\\"clk\\\",\\\"weights$bank1\\\",\\\"R1\\\",\\\"hold\\\",true,true]\":\"10\",\"[\\\"bench\\\",\\\"clk\\\",\\\"weights$bank1\\\",\\\"R1\\\",\\\"setup\\\",true,true]\":\"1000\",\"[\\\"bench\\\",\\\"clk\\\",\\\"weights$bank1\\\",\\\"RCLK\\\",\\\"pulse_high\\\",true,false]\":\"10\",\"[\\\"bench\\\",\\\"clk\\\",\\\"weights$bank1\\\",\\\"RCLK\\\",\\\"pulse_low\\\",false,true]\":\"10\",\"[\\\"bench\\\",\\\"clk\\\",\\\"weights$bank1\\\",\\\"RE\\\",\\\"hold\\\",true,true]\":\"10\",\"[\\\"bench\\\",\\\"clk\\\",\\\"weights$bank1\\\",\\\"RE\\\",\\\"setup\\\",true,true]\":\"1000\",\"[\\\"bench\\\",\\\"clk\\\",\\\"weights$bank1\\\",\\\"W0\\\",\\\"hold\\\",true,true]\":\"10\",\"[\\\"bench\\\",\\\"clk\\\",\\\"weights$bank1\\\",\\\"W0\\\",\\\"setup\\\",true,true]\":\"1000\",\"[\\\"bench\\\",\\\"clk\\\",\\\"weights$bank1\\\",\\\"W1\\\",\\\"hold\\\",true,true]\":\"10\",\"[\\\"bench\\\",\\\"clk\\\",\\\"weights$bank1\\\",\\\"W1\\\",\\\"setup\\\",true,true]\":\"1000\",\"[\\\"bench\\\",\\\"clk\\\",\\\"weights$bank1\\\",\\\"WCLK\\\",\\\"pulse_high\\\",true,false]\":\"10\",\"[\\\"bench\\\",\\\"clk\\\",\\\"weights$bank1\\\",\\\"WCLK\\\",\\\"pulse_low\\\",false,true]\":\"10\",\"[\\\"bench\\\",\\\"clk\\\",\\\"weights$bank1\\\",\\\"WE\\\",\\\"hold\\\",true,true]\":\"10\",\"[\\\"bench\\\",\\\"clk\\\",\\\"weights$bank1\\\",\\\"WE\\\",\\\"setup\\\",true,true]\":\"1000\"},\"revision\":\"xumi-profile-v1\",\"runner_up\":null,\"search_conflicts\":[{\"mapping\":\"memory-0-compact\",\"reason\":\"lower_plain: resource 19 occupied by lower_plain\"},{\"mapping\":\"memory-0-compact\",\"reason\":\"lower_quick: resource 19 occupied by lower_plain\"},{\"mapping\":\"memory-0-compact\",\"reason\":\"upper_quick conflicts with lower_plain at configuration bit 3\"},{\"mapping\":\"memory-0-compact\",\"reason\":\"net 7: no path between wire 7 and upper_plain.D0 on wire 9\"},{\"mapping\":\"memory-0-compact\",\"reason\":\"lower_plain: resource 19 occupied by lower_quick\"},{\"mapping\":\"memory-0-compact\",\"reason\":\"upper_plain conflicts with lower_quick at configuration bit 3\"},{\"mapping\":\"memory-0-compact\",\"reason\":\"lower_quick: resource 19 occupied by lower_quick\"},{\"mapping\":\"memory-0-compact\",\"reason\":\"net 7: no path between wire 7 and upper_quick.D0 on wire 9\"}],\"search_trials\":{\"edge\":0,\"first_checked\":\"[\\\"memory-0-compact\\\",[\\\"c\\\",\\\"r\\\",\\\"w\\\",\\\"a0\\\",\\\"a1\\\",\\\"b0\\\",\\\"b1\\\",\\\"d0\\\",\\\"d1\\\",\\\"d2\\\",\\\"d3\\\",\\\"m0\\\",\\\"m1\\\",\\\"m2\\\",\\\"m3\\\",\\\"lower_plain\\\",\\\"upper_plain\\\",\\\"q0\\\",\\\"q1\\\",\\\"q2\\\",\\\"q3\\\"],[[0,[]],[1,[]],[2,[]],[3,[]],[4,[]],[5,[]],[6,[]],[7,[]],[8,[]],[9,[]],[10,[]],[11,[]],[12,[]],[13,[]],[14,[]],[15,[]],[16,[]],[17,[]],[18,[]]]]\",\"reordered_rows\":0,\"site\":31},\"timing_applicable\":true,\"winner\":null,\"winner_minus_runner_up\":null,\"witness\":null}"
+    ]
+  }
+}

@@ -174,3 +174,18 @@ bash experiments/through197/kits/images.sh gatemate
 2. `physical-kits` 另取每套程序各自交付、已独立回放的三款 iCE40 工作负载与 GateMate 计数、掩码 RAM，均用种子 1。iCE40 按[独立协议读取器](../../stage175/native/layout.py)核对各分区首尾、跨字、非零位；15 个包应全部发出。GateMate 由[独立单片协议](../../stage181/native/frames.py)恢复 RAM 坐标、内容和路由位。21,231 条固定配方中须有跳过与裁零。只在未发该块时其初值位才可标记为未发送；另测显式全零 5,120 字节初值与未分配块的区别。破坏末端 CRC 后两款程序均须拒绝；完整原件恢复后核对相同位置。配置位相容不代表选中了物理模式。
 
 `models/*/report.json` 的 `frames.image_only` 对照手写、分区、存储和重复帧，见[复查步骤](../../stage191/README.md#用公开命令从单个文件复查)。`{ice40,gatemate}/raw-images.json` 在原两族独立回放通过后记录每套程序的[裸镜像检查](readback.py)。`checked_bits` 是抽查的地址数，`omitted` 是其中被跳过或裁掉的地址数；`image` 的统计覆盖整个文件，不是硬件占用。GateMate 按各块最后一个非零字节独立复算裁零量，分别统计路由和逻辑两趟写入；显式全零 RAM 的 `transmitted_initializers` 应为 1，计数器为 0。
+
+## 裸镜像检查结果 · 53226188380
+
+[Actions 53226188380](https://github.com/DreamZora/xumi/actions/runs/53226188380) 的[受测程序](evidence/53226188380/revision.txt)为 `82d32371`。两套解包程序各独立回放 30 份 iCE40、18 份 GateMate，并从中各取六份只给文件和器件描述，按原解析器的位序和真实传输位置核对。重读之前先破坏校验，拒绝后恢复。每件产品的两套查询结果相同。另有 [PIR 验收](https://github.com/DreamZora/xumi/actions/runs/53226184791)和[后续标准 CI](https://github.com/DreamZora/xumi/actions/runs/53227155409)。
+
+| [iCE40](evidence/53226188380/physical/ice40/raw-images.json) 与 [GateMate](evidence/53226188380/physical/gatemate/raw-images.json) | 镜像字节 | 实发 / 省略包 | 裁去尾零字节 | 核对位 / 其中未发送 |
+| --- | ---: | ---: | ---: | ---: |
+| HX1K | 32,216 | 15 / 0 | 0 | 28 / 0 |
+| HX8K | 135,096 | 15 / 0 | 0 | 28 / 0 |
+| UP5K | 104,086 | 15 / 0 | 0 | 28 / 0 |
+| CCGM1A1 计数 | 8,030 | 204 / 21,027 | 3,078 | 35 / 33 |
+| CCGM1A1 掩码 RAM | 49,456 | 1,101 / 20,130 | 20,562 | 39 / 32 |
+| CCGM1A1 显式全零 RAM | 49,456 | 1,101 / 20,130 | 20,562 | 39 / 32 |
+
+显式全零的 RAM 与含数据的 RAM 都发送了整块 5,120 字节；计数器没有该块。未发送位另含普通裁零。两套程序都检查了不带工程的源包与编制包、1,259 帧、9,216 个 RAM 参数和校验正确但地址、ECC 或填充错误的帧。[普通版](evidence/53226188380/physical/models/default/report.json)与[静态 ORC 版](evidence/53226188380/physical/models/static-orc/report.json)的 `frames.image_only` 保留明细。[两套交付](evidence/53226188380/physical.tar.xz)、[解释技能](evidence/53226188380/skill-default.log)、[ORC 技能](evidence/53226188380/skill-static-orc.log)均通过，无板卡或签核结论。
