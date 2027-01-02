@@ -21,7 +21,7 @@ def main():
     cli = ArgumentParser(description=__doc__)
     for option in ("out", "archive"):
         cli.add_argument("--"+option, type=Path, required=True)
-    cli.add_argument("action", choices=("survey",))
+    cli.add_argument("action", choices=("survey", "learn"))
     args = cli.parse_args()
     os.umask(0o077)
     args.out = args.out.resolve()
@@ -30,11 +30,16 @@ def main():
     args.passes = True
     command = mounts(args)
     command.extend(["--ro-bind", HERE/"probe.py", "/probe.py"])
+    command.extend(["--ro-bind", HERE.parent/"columns.py", "/columns.py"])
     for tag, batch in (("extra", TRAIN), ("challenge", TEST)):
+        if args.action == "learn" and tag == "challenge":
+            continue
         for folder, cases in batch:
             for case in cases:
                 top = args.original/folder/case/"td"
                 command.extend(["--ro-bind", top/"design.pnl", "/"+tag+"/"+case])
+                if args.action == "learn":
+                    command.extend(["--ro-bind", top/"design.bit", "/images/"+case])
     private = args.out/"private"
     private.mkdir()
     command.extend(["--bind", private, "/out"])
