@@ -1,0 +1,112 @@
+{
+  "x7y59z1": {
+    "passes": 2,
+    "changed": 16,
+    "rejected": [
+      "busy",
+      "write",
+      "wrong"
+    ],
+    "restored": true
+  },
+  "x15y53z1": {
+    "passes": 1,
+    "changed": 16,
+    "rejected": [
+      "busy",
+      "write",
+      "wrong"
+    ],
+    "restored": true
+  },
+  "x18y32z0": {
+    "passes": 1,
+    "changed": 16,
+    "rejected": [
+      "busy",
+      "write",
+      "wrong"
+    ],
+    "restored": true
+  },
+  "x38y4z0": {
+    "passes": 1,
+    "changed": 16,
+    "rejected": [
+      "busy",
+      "write",
+      "wrong"
+    ],
+    "restored": true
+  },
+  "x39y70z1": {
+    "passes": 1,
+    "changed": 16,
+    "rejected": [
+      "busy",
+      "write",
+      "wrong"
+    ],
+    "restored": true
+  },
+  "x1y1z1": {
+    "passes": 1,
+    "changed": 16,
+    "rejected": [
+      "busy",
+      "write",
+      "wrong"
+    ],
+    "restored": true
+  },
+  "x5y19z1": {
+    "passes": 1,
+    "changed": 16,
+    "rejected": [
+      "busy",
+      "write",
+      "wrong"
+    ],
+    "restored": true
+  },
+  "x7y35z0": {
+    "passes": 1,
+    "changed": 16,
+    "rejected": [
+      "busy",
+      "write",
+      "wrong"
+    ],
+    "restored": true
+  },
+  "x17y52z1": {
+    "passes": 1,
+    "changed": 16,
+    "rejected": [
+      "busy",
+      "write",
+      "wrong"
+    ],
+    "restored": true
+  },
+  "x23y53z0": {
+    "passes": 1,
+    "changed": 16,
+    "rejected": [
+      "busy",
+      "write",
+      "wrong"
+    ],
+    "restored": true
+  },
+  "x25y54z1": {
+    "passes": 1,
+    "changed": 16,
+    "rejected": [
+      "busy",
+      "write",
+      "wrong"
+    ],
+    "restored": true
+  }
+}
