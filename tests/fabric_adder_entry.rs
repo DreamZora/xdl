@@ -4,7 +4,7 @@ use num_bigint::BigUint;
 use std::collections::BTreeMap;
 use xumi::fabric::{
     description::{compile, Description},
-    pir::{Delivery, Synthesis},
+    pir::{Delivery, Fabric, Synthesis},
     PinMap,
 };
 
@@ -239,4 +239,89 @@ fn each_branch_and_the_final_exit_must_be_observable() {
             .image,
         [31, 0]
     );
+}
+
+#[test]
+fn failed_delivery_identifies_restricted_inputs_and_opposing_writes() {
+    let (source, pins) = fixture(&[2, 4, 4, 4, 4, 4], false);
+    let design = xumi::compile(
+        "increment.xum",
+        "module increment(in a:uint[23], out q:uint[23]) { drive q = a +% 1 }",
+        &Default::default(),
+    )
+    .unwrap();
+    let view = Synthesis {
+        design: &design,
+        timing: &Default::default(),
+    };
+    let run = |part: &Description, disabled: &[String]| {
+        let fabric = Fabric::from_description(part)
+            .with_disabled_switches(disabled)
+            .unwrap();
+        view.run_indexed(&fabric, &part.bindings, &pins, 1, None, None)
+            .map(|d| d.image)
+    };
+    let part = compile(&source).unwrap();
+    let baseline = run(&part, &[]).unwrap();
+    assert_eq!(baseline, [0xff, 1]);
+    // Equivalent output sites create 2^18 legal pad combinations, more
+    // than the search can enumerate before it runs out of choices.
+    let mut crowded = source.clone();
+    for i in 0..18 {
+        let alternative = format!(
+            r#"{{name="alt{i}",mode="put",pad="q{i}",x=2,y={i},resources=["q{i}"],pins={{p="q{i}"}}}}"#
+        );
+        crowded = crowded.replacen("sites=[", &format!("sites=[{alternative},"), 1);
+    }
+    let crowded = compile(&crowded).unwrap();
+    for (switch, expected, other) in [
+        ("low", "helper.I0", "unit0.CI"),
+        ("feed", "unit0.CI", "helper.I0"),
+    ] {
+        let error = run(&crowded, &[switch.into()]).unwrap_err();
+        assert!(error.contains("joint search budget exhausted"), "{error}");
+        assert!(
+            error.starts_with("E_IMPLEMENT: no verified implementation:"),
+            "{error}"
+        );
+        let (_, notes) = error
+            .split_once("candidate restrictions from declarations")
+            .unwrap();
+        assert!(
+            notes.contains(expected) && !notes.contains(other),
+            "{notes}"
+        );
+        assert!(
+            notes.contains(&format!("including {switch:?} from wire 0")),
+            "{notes}"
+        );
+    }
+
+    assert_eq!(run(&crowded, &[]).unwrap(), baseline);
+
+    // A second usable edge to the inverter survives the first exclusion.
+    // Keep the other input blocked so the failure report is observable.
+    let parallel = compile(&source.replace(
+        "switches=[",
+        r#"switches=[
+  {name="backup",from="a0",to="inv",writes=[{bit=10,value=true}]},"#,
+    ))
+    .unwrap();
+    let error = run(&parallel, &["low".into(), "feed".into()]).unwrap_err();
+    let (_, notes) = error
+        .split_once("candidate restrictions from declarations")
+        .unwrap();
+    assert!(
+        notes.contains("unit0.CI") && !notes.contains("helper.I0"),
+        "{notes}"
+    );
+
+    let opposed = compile(&source.replace("bit=3,value=true", "bit=1,value=false")).unwrap();
+    let error = run(&opposed, &[]).unwrap_err();
+    assert!(
+        error.contains(r#"configuration bit 1: site unit0 requires 0, switch "feed" (wire 0 ->"#),
+        "{error}"
+    );
+    assert!(error.contains(") requires 1"), "{error}");
+    assert_eq!(run(&part, &[]).unwrap(), baseline);
 }
