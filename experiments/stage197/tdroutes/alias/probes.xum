@@ -1,0 +1,4 @@
+// Four independently driven internal observation points, not package balls.
+module probes(in sample: uint[4], out seen: uint[4]) {
+    drive seen = sample
+}

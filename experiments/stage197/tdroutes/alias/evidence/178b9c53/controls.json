@@ -1,0 +1,98 @@
+{
+  "plansbase": {
+    "exit": 0,
+    "errors": 0,
+    "warnings": 0,
+    "changed": 0,
+    "predicted": 0,
+    "exact": true,
+    "equal": true,
+    "recovered": true
+  },
+  "plansmid": {
+    "exit": 0,
+    "errors": 0,
+    "warnings": 0,
+    "changed": 0,
+    "predicted": 0,
+    "exact": true,
+    "equal": true,
+    "recovered": true
+  },
+  "fitbase": {
+    "exit": 0,
+    "errors": 0,
+    "warnings": 0,
+    "changed": 0,
+    "predicted": 0,
+    "exact": true,
+    "equal": true,
+    "recovered": true
+  },
+  "fitmid": {
+    "exit": 0,
+    "errors": 0,
+    "warnings": 0,
+    "changed": 0,
+    "predicted": 0,
+    "exact": true,
+    "equal": true,
+    "recovered": true
+  },
+  "reviewbase": {
+    "exit": 0,
+    "errors": 0,
+    "warnings": 0,
+    "changed": 0,
+    "predicted": 0,
+    "exact": true,
+    "equal": true,
+    "recovered": true
+  },
+  "reviewmid": {
+    "exit": 0,
+    "errors": 0,
+    "warnings": 0,
+    "changed": 0,
+    "predicted": 0,
+    "exact": true,
+    "equal": true,
+    "recovered": true
+  },
+  "other": {
+    "exit": 0,
+    "errors": 0,
+    "warnings": 0,
+    "changed": 2,
+    "predicted": 2,
+    "exact": true,
+    "equal": false,
+    "recovered": true
+  },
+  "track": {
+    "exit": 0,
+    "errors": 0,
+    "warnings": 0,
+    "changed": 2,
+    "predicted": 2,
+    "exact": true,
+    "equal": false,
+    "recovered": true
+  },
+  "restore": {
+    "exit": 0,
+    "errors": 0,
+    "warnings": 0,
+    "changed": 0,
+    "predicted": 0,
+    "exact": true,
+    "equal": true,
+    "recovered": true
+  },
+  "proofs": {
+    "earlier": 3,
+    "reflected": 1,
+    "rejected": 20,
+    "restored": 4
+  }
+}

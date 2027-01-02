@@ -1,0 +1,58 @@
+{
+  "base": {
+    "exit": 0,
+    "errors": 0,
+    "warnings": 0,
+    "original": true,
+    "modified": true,
+    "changed": 0
+  },
+  "south6": {
+    "exit": 0,
+    "errors": 0,
+    "warnings": 0,
+    "original": false,
+    "modified": true,
+    "changed": 0
+  },
+  "south2": {
+    "exit": 0,
+    "errors": 0,
+    "warnings": 0,
+    "original": false,
+    "modified": true,
+    "changed": 0
+  },
+  "north": {
+    "exit": 0,
+    "errors": 0,
+    "warnings": 0,
+    "original": false,
+    "modified": true,
+    "changed": 0
+  },
+  "return": {
+    "exit": 0,
+    "errors": 0,
+    "warnings": 0,
+    "original": false,
+    "modified": true,
+    "changed": 0
+  },
+  "both": {
+    "exit": 0,
+    "errors": 0,
+    "warnings": 0,
+    "original": false,
+    "modified": true,
+    "changed": 0
+  },
+  "restore": {
+    "exit": 0,
+    "errors": 0,
+    "warnings": 0,
+    "original": true,
+    "modified": true,
+    "changed": 0
+  }
+}

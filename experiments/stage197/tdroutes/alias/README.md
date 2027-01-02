@@ -11,3 +11,59 @@
 不挂载目标传输的清点确认了四个同码脚各遇到一次同码。三组（去掉目标稿的 53 份、另 108 份及 72 份）按原来[逐点图与实际出口的交集](../conductors.md)核对。逐一以实际目的位置的全部入边求交，取拼写对应的不同实际前驱集合；每个拼写在该位置须有唯一实例，三个集合一致且不依赖目标网名。若一个拼写属于逐点图内已知实际出发节点，则直接按该节点的有向边核对。条件不足时列未决。不在图中的拼写不按坐标或方向直觉计算。以原[第一轮位置误判](../conductors.md#首次出现反例不能按来源字面合并)为戒，另清点边界位置和内部的差异。
 
 为进一步检验“中段和末端是否为别名”，冻结另七次对照：基准、依次只替换四处来源名、全替换、恢复。只改原用户 PNL 的相容拼写，不改任何设备、信号、真实端口、位址或设计参数。若重载拒绝，核对首个不符，不能跳过失败；若允许，先查诊断、再查重新导出的拼写与位置，并独立比较全部主帧。重载静默去掉网、重接线或改变其他位置时不算相容。即使接受且全部字节相同，也不单独证明同导体。
+
+### 在授权主机上复跑
+
+ARCHIVE 为[原生灯的本机原件目录](../divider/README.md)，须包含相同组名及修订的 54、108、72 份用户归档与有向图，`tdcarry/routing-verify-1/data/extended.json` 是独立复查后冻结的 340 项附加来源。NEW 为空的私有输出目录。普通程序只在断网环境中读取这些材料。
+
+```bash
+pair=(taskset -c 3 python3 -B -m experiments.stage197.tdroutes.alias --archive "$ARCHIVE")
+"${pair[@]}" survey --out "$NEW/survey"
+"${pair[@]}" boundary --out "$NEW/boundary"
+"${pair[@]}" prepare --out "$NEW/prepared"
+"${pair[@]}" mixed --out "$NEW/mixed"
+probe=(taskset -c 3 python3 -B -m experiments.stage197.tdroutes.alias.probe --archive "$ARCHIVE")
+"${probe[@]}" --out "$NEW/plan"
+export TD_ROOT TD_LICENSE_DIR
+bash experiments/stage197/tdroutes/alias/reload.sh "$ARCHIVE" "$NEW/plan" "$NEW/reload"
+"${probe[@]}" --vendor "$NEW/reload" --out "$NEW/controls"
+```
+
+`mixed` 有意混合底边和逻辑区，复现 `0a7f37f2` 的额外反例，不能作为后续接线依据。`prepared/witness.json` 的每个键是物理目的位置，记录同一配置下所有来源、每组相对候选及计数和有重数的入边。核对用 [resolves](witness.py)，按新位置的实际入边和**全部**等码来源再核验；若新增了未见等码项，原记录不得用于证明新集合。原始导线名称和坐标、控制表与重载诊断保留在本机。
+
+## 边界中段要用不同的接线交叉验证
+
+`10550c40` 用原稿、四个单改、同时替换和恢复各重载一次，TD 均重新导出要求的整份正文，无警告或错误，全部 1,259 帧负载未变。这只保证七次命令编码相容。原 53、108、72 组中，y=0 的中段接向 y=1 的接法从未出现；不能套用普通位置的相对位移，因为起点会落在 y=−1。即便在逻辑区内，末段在 y=1 也可能由折返线驱动。把 y=0 的来源直接平移到 y=2 会给一个此前已定位的接脚额外增加一个错误前驱。
+
+- 按原三组分别固定手写灯 `default-7`、`default-16`、`timing-20`；前者和后者同列，中者移到另一列。每个样本分别重载原始用户声明和仅换成前一行中段的版本。三稿须具有可单独确定的折返起点和恰好一条有向入边；逐处复核每一跳来源、重新导出的完整接线、无告警、全部校验和主帧字节。采用原规则和同位置完整的等价类，不能把独立稿另造的接线当作原 233 个样本中自然出现的拼写。
+- 另给同一位置本行中段和相邻轨末端两项反例，二者在实际有向图中来自别的节点。负例故意与已连接网络不一致，不用来主张路由合法；若 TD 接受，至少要在相应目的选源码上与原来不同。已冻结的相应局部字段能否准确预测则另查。再撤回恢复原文件。若非等价稿仍生成相同负载，或任一测试改写其他连线、递交错误版本或未观察到唯一物理起点，不得用换名试验消解第四个端点。
+- 新别名观测只给真实校准三组各追加一个独立手写灯控制，按实际坐标另计。保留无新增控制时无法判断的原结论。即使互换相符，也只计该特定有向图和已测等价类，拓扑变化、并行边或多重来源须重新拒绝。对应整条路径仍须按 y=0 和其他未见字段的独立证据确认。
+
+## 在有独立依据的短段上核对原生开关
+
+完整路径的上游还有边界和缺码位置，不能把同码解释的改进直接加到旧 73 个端点。在有界读回中，把输入放在同码的物理前驱，把输出放在实际终端，保持中间所有边与所有显式配置位。单个 Xumi 只接收这份数据、四位以下的直通模块和观测脚，先做原稿、同一编制包禁用一个必经开关、相反写冲突、恢复。另一进程将真实物理路径的每个目的取值从 TD 与原生传输反查到前驱和真值，核对全部差集、已写入的零、实际有向接线与所有二态输入。原 73 条路径、整机复位和时钟改稿另由完整图验收，不把局部路径算成整灯改稿。
+
+### 折返导体的读回与交接
+
+使用与前三组相同的私有目录和 TD 环境。第一轮未记录折返中段的自然导体证据，保留原 `prepared/witness.json`。补验时逐稿交给 TD 正常重新编码，同步保留负例。三份手写灯的 PNL 和接线证据独立于目标灯；不能据此排除硬件中未登记的其他开关。
+
+```bash
+turn=(taskset -c 3 python3 -B -m experiments.stage197.tdroutes.alias.controls --archive "$ARCHIVE")
+"${turn[@]}" --out "$NEW/turn-plan"
+bash experiments/stage197/tdroutes/alias/reload.sh "$ARCHIVE" "$NEW/turn-plan" "$NEW/turn-reload" turn
+"${turn[@]}" --vendor "$NEW/turn-reload" --survey "$NEW/prepared" --out "$NEW/resolved"
+```
+
+查看 `resolved/report.json` 的全部九次重载，`resolved/witness.json` 只在全部判据满足时生成。不同位置上的输入别名不做全局合并，追加的 `supplemental` 只作用在本次核对的目的位置。新来源导致同码集合有变时须重新查证。
+
+### 原生双跳短段
+
+```bash
+native=(taskset -c 3 python3 -B -m experiments.stage197.tdroutes.alias.native --archive "$ARCHIVE")
+"${native[@]}" --out "$NEW/window" prepare --witness "$NEW/resolved"
+"${native[@]}" --out "$NEW/native" produce --prepared "$NEW/window"
+"${native[@]}" --out "$NEW/confirm" compare --witness "$NEW/resolved" \
+    --production "$NEW/native" --reload "$NEW/reload"
+```
+
+需要 [Actions 的 `d1bfd340`](https://github.com/DreamZora/xumi/actions/runs/53278589939) 和其 `revision.txt` 一起解包到 `ARCHIVE/eg4-53278589939`。逻辑段只读编制包、[四路观察](probes.xum)和端口约束。位置源至接收脚的两步均须在有向图上，禁用或写入反向要求时必须拒绝。验证端检查短段相对支路、整组镜像和换名稿；不产生硬件可用的位流。

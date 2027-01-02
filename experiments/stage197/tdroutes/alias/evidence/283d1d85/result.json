@@ -1,0 +1,55 @@
+{
+  "revision": "d1bfd340b15ad125eb5839a5dc7c19a94eb9c9af30af8b0e79e520d569beb5aa",
+  "board": "not_run",
+  "timing": "not_checked",
+  "runs": {
+    "base": {
+      "states": 16,
+      "bits": 81,
+      "ones": 16,
+      "frames": 1259
+    },
+    "restore": {
+      "states": 16,
+      "bits": 81,
+      "ones": 16,
+      "frames": 1259
+    }
+  },
+  "faults": [
+    "wrong alias",
+    "wrong alias",
+    "wrong alias",
+    "wrong alias"
+  ],
+  "vendor": {
+    "base": {
+      "absolute": 81,
+      "wrong": 0
+    },
+    "south6": {
+      "absolute": 81,
+      "wrong": 0
+    },
+    "south2": {
+      "absolute": 81,
+      "wrong": 0
+    },
+    "north": {
+      "absolute": 81,
+      "wrong": 0
+    },
+    "return": {
+      "absolute": 81,
+      "wrong": 0
+    },
+    "both": {
+      "absolute": 81,
+      "wrong": 0
+    },
+    "restore": {
+      "absolute": 81,
+      "wrong": 0
+    }
+  }
+}

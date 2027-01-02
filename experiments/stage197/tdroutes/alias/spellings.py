@@ -43,7 +43,7 @@ def main():
     else:
         observed = parse(Path("/original.bit").read_bytes(), "yadan_blink")
         for name, keys in CASES.items():
-            folder = Path("/vendor", name)
+            folder = Path("/vendor", "td-"+name, "design")
             data = json.loads((folder/"sample.json").read_bytes())
             log = (folder/"td.log").read_text(errors="replace").lower()
             record = result[name] = dict(exit=data["steps"][0]["exit_code"],
