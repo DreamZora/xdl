@@ -1,0 +1,717 @@
+{
+  "revision": "fe53cc4a63fdceb36a7c216eb73fdd96dc294cdfb2327ddd4b00ec05a478c796",
+  "inputs": [
+    "https://raw.githubusercontent.com/f4pga/prjxray-db/0a0addedd73e7e4139d52a6d8db4258763e0f1f3/artix7/xc7a35tcpg236-1/part.json",
+    "https://raw.githubusercontent.com/f4pga/prjxray-db/0a0addedd73e7e4139d52a6d8db4258763e0f1f3/artix7/xc7a50t/tilegrid.json",
+    "https://raw.githubusercontent.com/f4pga/prjxray-db/0a0addedd73e7e4139d52a6d8db4258763e0f1f3/artix7/xc7a50t/tileconn.json",
+    "https://raw.githubusercontent.com/f4pga/prjxray-db/0a0addedd73e7e4139d52a6d8db4258763e0f1f3/artix7/tile_type_CLBLL_L.json",
+    "https://raw.githubusercontent.com/f4pga/prjxray-db/0a0addedd73e7e4139d52a6d8db4258763e0f1f3/artix7/segbits_clbll_l.db",
+    "https://raw.githubusercontent.com/f4pga/prjxray-db/0a0addedd73e7e4139d52a6d8db4258763e0f1f3/artix7/ppips_clbll_l.db",
+    "https://raw.githubusercontent.com/f4pga/prjxray-db/0a0addedd73e7e4139d52a6d8db4258763e0f1f3/artix7/tile_type_INT_L.json",
+    "https://raw.githubusercontent.com/f4pga/prjxray-db/0a0addedd73e7e4139d52a6d8db4258763e0f1f3/artix7/segbits_int_l.db",
+    "https://raw.githubusercontent.com/f4pga/prjxray-db/0a0addedd73e7e4139d52a6d8db4258763e0f1f3/artix7/mapping/parts.yaml",
+    "https://raw.githubusercontent.com/f4pga/prjxray-db/0a0addedd73e7e4139d52a6d8db4258763e0f1f3/artix7/mapping/devices.yaml",
+    "https://raw.githubusercontent.com/f4pga/prjxray-db/0a0addedd73e7e4139d52a6d8db4258763e0f1f3/artix7/xc7a35tcpg236-1/part.json",
+    "https://raw.githubusercontent.com/f4pga/prjxray-db/0a0addedd73e7e4139d52a6d8db4258763e0f1f3/artix7/tile_type_LIOI3.json",
+    "https://raw.githubusercontent.com/f4pga/prjxray-db/0a0addedd73e7e4139d52a6d8db4258763e0f1f3/artix7/ppips_lioi3.db",
+    "https://raw.githubusercontent.com/f4pga/prjxray-db/0a0addedd73e7e4139d52a6d8db4258763e0f1f3/artix7/segbits_lioi3.db",
+    "https://raw.githubusercontent.com/f4pga/prjxray-db/0a0addedd73e7e4139d52a6d8db4258763e0f1f3/artix7/mapping/parts.yaml",
+    "https://raw.githubusercontent.com/f4pga/prjxray-db/0a0addedd73e7e4139d52a6d8db4258763e0f1f3/artix7/mapping/devices.yaml",
+    "https://raw.githubusercontent.com/f4pga/prjxray-db/0a0addedd73e7e4139d52a6d8db4258763e0f1f3/artix7/xc7a35tcpg236-1/part.json",
+    "https://raw.githubusercontent.com/f4pga/prjxray-db/0a0addedd73e7e4139d52a6d8db4258763e0f1f3/artix7/xc7a50t/tilegrid.json",
+    "https://raw.githubusercontent.com/f4pga/prjxray-db/0a0addedd73e7e4139d52a6d8db4258763e0f1f3/artix7/xc7a50t/tileconn.json",
+    "https://raw.githubusercontent.com/f4pga/prjxray-db/0a0addedd73e7e4139d52a6d8db4258763e0f1f3/artix7/tile_type_CLBLL_L.json",
+    "https://raw.githubusercontent.com/f4pga/prjxray-db/0a0addedd73e7e4139d52a6d8db4258763e0f1f3/artix7/ppips_clbll_l.db",
+    "https://raw.githubusercontent.com/f4pga/prjxray-db/0a0addedd73e7e4139d52a6d8db4258763e0f1f3/artix7/segbits_clbll_l.db",
+    "https://raw.githubusercontent.com/f4pga/prjxray-db/0a0addedd73e7e4139d52a6d8db4258763e0f1f3/artix7/segbits_int_l.db",
+    "https://raw.githubusercontent.com/f4pga/prjxray-db/0a0addedd73e7e4139d52a6d8db4258763e0f1f3/artix7/tile_type_INT_L.json",
+    "https://raw.githubusercontent.com/f4pga/prjxray-db/0a0addedd73e7e4139d52a6d8db4258763e0f1f3/artix7/tile_type_BRKH_INT.json",
+    "https://raw.githubusercontent.com/f4pga/prjxray-db/0a0addedd73e7e4139d52a6d8db4258763e0f1f3/artix7/ppips_brkh_int.db",
+    "https://raw.githubusercontent.com/f4pga/prjxray-db/0a0addedd73e7e4139d52a6d8db4258763e0f1f3/artix7/mapping/parts.yaml",
+    "https://raw.githubusercontent.com/f4pga/prjxray-db/0a0addedd73e7e4139d52a6d8db4258763e0f1f3/artix7/mapping/devices.yaml",
+    "https://raw.githubusercontent.com/f4pga/prjxray-db/0a0addedd73e7e4139d52a6d8db4258763e0f1f3/artix7/xc7a35tcpg236-1/part.json",
+    "https://raw.githubusercontent.com/f4pga/prjxray-db/0a0addedd73e7e4139d52a6d8db4258763e0f1f3/artix7/xc7a50t/tilegrid.json",
+    "https://raw.githubusercontent.com/f4pga/prjxray-db/0a0addedd73e7e4139d52a6d8db4258763e0f1f3/artix7/xc7a50t/tileconn.json",
+    "https://raw.githubusercontent.com/f4pga/prjxray-db/0a0addedd73e7e4139d52a6d8db4258763e0f1f3/artix7/tile_type_BRAM_L.json",
+    "https://raw.githubusercontent.com/f4pga/prjxray-db/0a0addedd73e7e4139d52a6d8db4258763e0f1f3/artix7/segbits_bram_l.db",
+    "https://raw.githubusercontent.com/f4pga/prjxray-db/0a0addedd73e7e4139d52a6d8db4258763e0f1f3/artix7/ppips_bram_l.db",
+    "https://raw.githubusercontent.com/f4pga/prjxray-db/0a0addedd73e7e4139d52a6d8db4258763e0f1f3/artix7/segbits_bram_l.block_ram.db"
+  ],
+  "rejections": [
+    {
+      "field": "O6 quota",
+      "actual": {},
+      "expected": {
+        "xc7a35t_lut6": 20800
+      }
+    },
+    {
+      "field": "O6 quota",
+      "actual": {
+        "xc7a35t_lut6": 32600
+      },
+      "expected": {
+        "xc7a35t_lut6": 20800
+      }
+    },
+    {
+      "field": "SLICE_X1Y25.D6LUT claims",
+      "actual": {},
+      "expected": {
+        "xc7a35t_lut6": 1
+      }
+    },
+    {
+      "field": "LIOI3_X0Y127.IOI_IMUX_RC0 drivers",
+      "actual": 2,
+      "expected": 1
+    },
+    {
+      "field": "LIOI3_X0Y127.IOI_IMUX_RC1 drivers",
+      "actual": 2,
+      "expected": 1
+    },
+    {
+      "field": "outside 00400122",
+      "actual": 128,
+      "expected": 0
+    },
+    {
+      "field": "inactive 00c00000",
+      "actual": true,
+      "expected": false
+    },
+    {
+      "field": "north origin",
+      "actual": "INT_L_X2Y49.LOGIC_OUTS_L8",
+      "expected": "INT_L_X2Y49.LOGIC_OUTS_L12"
+    },
+    {
+      "field": "row 1023",
+      "actual": 65536,
+      "expected": 196608
+    }
+  ],
+  "status": "pass",
+  "compile": {
+    "bits": 17408352,
+    "data_sha256": {
+      "device.pir.json": "613ce94a8bfa94821cc433d36432143423ce4a7dc19e4cfc837414c95d783507",
+      "device.toml": "2518f9735423b7d25fb582b99a0e877113bb169b806f507e7bd2e9f370979d9a"
+    },
+    "fabric_sha256": "2518f9735423b7d25fb582b99a0e877113bb169b806f507e7bd2e9f370979d9a",
+    "package": "internal-no-pads",
+    "part": "xc7a35tcpg236-1-observation",
+    "revision": "xray-0a0added-combined-1",
+    "schema": 2,
+    "sites": 150,
+    "status": "ok",
+    "switches": 182,
+    "wires": 301
+  },
+  "bridges": [
+    {
+      "start": "INT_L_X2Y49.NR1BEG0",
+      "end": "INT_L_X2Y50.NR1END0",
+      "source": "BRKH_INT_NR1BEG0",
+      "sink": "BRKH_INT_NR1BEG0_SLOW",
+      "raw_delay": [
+        "0.202",
+        "0.105",
+        "0.231",
+        "0.312"
+      ]
+    },
+    {
+      "start": "INT_L_X2Y50.SL1BEG0",
+      "end": "INT_L_X2Y49.SL1END0",
+      "source": "BRKH_INT_SL1END0_SLOW",
+      "sink": "BRKH_INT_SL1END0",
+      "raw_delay": [
+        "0.202",
+        "0.105",
+        "0.231",
+        "0.312"
+      ]
+    }
+  ],
+  "selector_entries": 7272,
+  "mapping": {
+    "rows": 1024,
+    "lanes": 18,
+    "bits": 18432,
+    "distinct_offsets": 18432,
+    "repeating_rows": 8,
+    "stride_bits": 3219,
+    "first": [
+      [
+        12582912,
+        15,
+        16
+      ],
+      [
+        12582912,
+        16,
+        0
+      ],
+      [
+        12582912,
+        16,
+        16
+      ],
+      [
+        12582912,
+        17,
+        0
+      ],
+      [
+        12582912,
+        18,
+        0
+      ],
+      [
+        12582912,
+        18,
+        16
+      ],
+      [
+        12582912,
+        19,
+        0
+      ],
+      [
+        12582912,
+        19,
+        16
+      ],
+      [
+        12582912,
+        17,
+        16
+      ],
+      [
+        12582912,
+        15,
+        24
+      ],
+      [
+        12582912,
+        16,
+        8
+      ],
+      [
+        12582912,
+        16,
+        24
+      ],
+      [
+        12582912,
+        17,
+        8
+      ],
+      [
+        12582912,
+        18,
+        8
+      ],
+      [
+        12582912,
+        18,
+        24
+      ],
+      [
+        12582912,
+        19,
+        8
+      ],
+      [
+        12582912,
+        19,
+        24
+      ],
+      [
+        12582912,
+        17,
+        24
+      ]
+    ],
+    "last": [
+      [
+        12583039,
+        15,
+        23
+      ],
+      [
+        12583039,
+        16,
+        7
+      ],
+      [
+        12583039,
+        16,
+        23
+      ],
+      [
+        12583039,
+        17,
+        7
+      ],
+      [
+        12583039,
+        18,
+        7
+      ],
+      [
+        12583039,
+        18,
+        23
+      ],
+      [
+        12583039,
+        19,
+        7
+      ],
+      [
+        12583039,
+        19,
+        23
+      ],
+      [
+        12583039,
+        17,
+        23
+      ],
+      [
+        12583039,
+        15,
+        31
+      ],
+      [
+        12583039,
+        16,
+        15
+      ],
+      [
+        12583039,
+        16,
+        31
+      ],
+      [
+        12583039,
+        17,
+        15
+      ],
+      [
+        12583039,
+        18,
+        15
+      ],
+      [
+        12583039,
+        18,
+        31
+      ],
+      [
+        12583039,
+        19,
+        15
+      ],
+      [
+        12583039,
+        19,
+        31
+      ],
+      [
+        12583039,
+        17,
+        31
+      ]
+    ],
+    "mode_bits": 16
+  },
+  "parameter_bits": 19200,
+  "deliveries": [
+    {
+      "label": "base-key_filter",
+      "bytes": 2189680,
+      "first": "SLICE_X0Y25.A6LUT",
+      "second": "SLICE_X1Y25.A6LUT",
+      "source": "fffffffffffffeff",
+      "sink": "6060606060606060",
+      "pip": [
+        "LOGIC_OUTS_L12",
+        "IMUX_L0"
+      ],
+      "checks": 2048
+    },
+    {
+      "label": "base-peer_alarm",
+      "bytes": 2189680,
+      "paths": [
+        [
+          "CLBLL_L_X2Y49.X0.A6LUT",
+          "INT_L_X2Y49.LOGIC_OUTS_L12",
+          "INT_L_X2Y49.NR1BEG0",
+          "INT_L_X2Y50.NR1END0",
+          "INT_L_X2Y50.IMUX_L0",
+          "CLBLL_L_X2Y50.X1.A6LUT"
+        ],
+        [
+          "CLBLL_L_X2Y50.X0.A6LUT",
+          "INT_L_X2Y50.LOGIC_OUTS_L12",
+          "INT_L_X2Y50.SL1BEG0",
+          "INT_L_X2Y49.SL1END0",
+          "INT_L_X2Y49.IMUX_L0",
+          "CLBLL_L_X2Y49.X1.A6LUT"
+        ]
+      ],
+      "active": [
+        [
+          "INT_L_X2Y50.NR1END0",
+          "INT_L_X2Y50.IMUX_L0"
+        ],
+        [
+          "INT_L_X2Y50.LOGIC_OUTS_L12",
+          "INT_L_X2Y50.SL1BEG0"
+        ],
+        [
+          "INT_L_X2Y49.SL1END0",
+          "INT_L_X2Y49.IMUX_L0"
+        ],
+        [
+          "INT_L_X2Y49.LOGIC_OUTS_L12",
+          "INT_L_X2Y49.NR1BEG0"
+        ]
+      ],
+      "tables": {
+        "CLBLL_L_X2Y49.X0.A6LUT": "fffffffffffffdff",
+        "CLBLL_L_X2Y50.X1.A6LUT": "2020202020202020",
+        "CLBLL_L_X2Y50.X0.A6LUT": "ffffffffffdfffff",
+        "CLBLL_L_X2Y49.X1.A6LUT": "2020202020202020"
+      },
+      "simultaneous": 65536,
+      "spare_cases": 4096
+    },
+    {
+      "label": "base-line_store",
+      "bytes": 2189680,
+      "sources": [
+        "BRAM_L_X6Y10",
+        "BRAM_L_X6Y10",
+        "BRAM_L_X6Y10",
+        "BRAM_L_X6Y10",
+        "BRAM_L_X6Y10",
+        "BRAM_L_X6Y10",
+        "BRAM_L_X6Y10",
+        "BRAM_L_X6Y10",
+        "BRAM_L_X6Y10",
+        "BRAM_L_X6Y10"
+      ],
+      "tail": [
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        196608
+      ],
+      "replay": {
+        "events": 2060,
+        "writes": [
+          [
+            0,
+            87381
+          ],
+          [
+            1023,
+            174762
+          ]
+        ],
+        "last": 131072
+      }
+    },
+    {
+      "label": "edit-key_filter",
+      "bytes": 2189680,
+      "first": "SLICE_X0Y25.A6LUT",
+      "second": "SLICE_X1Y25.A6LUT",
+      "source": "fffffffffffffdff",
+      "sink": "6060606060606060",
+      "pip": [
+        "LOGIC_OUTS_L12",
+        "IMUX_L0"
+      ],
+      "checks": 2048
+    },
+    {
+      "label": "edit-peer_alarm",
+      "bytes": 2189680,
+      "paths": [
+        [
+          "CLBLL_L_X2Y49.X0.A6LUT",
+          "INT_L_X2Y49.LOGIC_OUTS_L12",
+          "INT_L_X2Y49.NR1BEG0",
+          "INT_L_X2Y50.NR1END0",
+          "INT_L_X2Y50.IMUX_L0",
+          "CLBLL_L_X2Y50.X1.A6LUT"
+        ],
+        [
+          "CLBLL_L_X2Y50.X0.A6LUT",
+          "INT_L_X2Y50.LOGIC_OUTS_L12",
+          "INT_L_X2Y50.SL1BEG0",
+          "INT_L_X2Y49.SL1END0",
+          "INT_L_X2Y49.IMUX_L0",
+          "CLBLL_L_X2Y49.X1.A6LUT"
+        ]
+      ],
+      "active": [
+        [
+          "INT_L_X2Y50.NR1END0",
+          "INT_L_X2Y50.IMUX_L0"
+        ],
+        [
+          "INT_L_X2Y50.LOGIC_OUTS_L12",
+          "INT_L_X2Y50.SL1BEG0"
+        ],
+        [
+          "INT_L_X2Y49.SL1END0",
+          "INT_L_X2Y49.IMUX_L0"
+        ],
+        [
+          "INT_L_X2Y49.LOGIC_OUTS_L12",
+          "INT_L_X2Y49.NR1BEG0"
+        ]
+      ],
+      "tables": {
+        "CLBLL_L_X2Y49.X0.A6LUT": "fffffdffffffffff",
+        "CLBLL_L_X2Y50.X1.A6LUT": "2020202020202020",
+        "CLBLL_L_X2Y50.X0.A6LUT": "ffffffffffdfffff",
+        "CLBLL_L_X2Y49.X1.A6LUT": "2020202020202020"
+      },
+      "simultaneous": 65536,
+      "spare_cases": 4096
+    },
+    {
+      "label": "edit-line_store",
+      "bytes": 2189680,
+      "sources": [
+        "BRAM_L_X6Y10",
+        "BRAM_L_X6Y10",
+        "BRAM_L_X6Y10",
+        "BRAM_L_X6Y10",
+        "BRAM_L_X6Y10",
+        "BRAM_L_X6Y10",
+        "BRAM_L_X6Y10",
+        "BRAM_L_X6Y10",
+        "BRAM_L_X6Y10",
+        "BRAM_L_X6Y10"
+      ],
+      "tail": [
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        65536
+      ],
+      "replay": {
+        "events": 2060,
+        "writes": [
+          [
+            0,
+            87381
+          ],
+          [
+            1023,
+            174762
+          ]
+        ],
+        "last": 131072
+      }
+    },
+    {
+      "label": "mixed-line_store",
+      "bytes": 2189680,
+      "sources": [
+        "BRAM_L_X6Y0",
+        "BRAM_L_X6Y0",
+        "BRAM_L_X6Y0",
+        "BRAM_L_X6Y0",
+        "BRAM_L_X6Y0",
+        "BRAM_L_X6Y10",
+        "BRAM_L_X6Y10",
+        "BRAM_L_X6Y10",
+        "BRAM_L_X6Y10",
+        "BRAM_L_X6Y10"
+      ],
+      "tail": [
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        196608
+      ],
+      "replay": {
+        "events": 2060,
+        "writes": [
+          [
+            0,
+            87381
+          ],
+          [
+            1023,
+            174762
+          ]
+        ],
+        "last": 131072
+      }
+    },
+    {
+      "label": "restore-key_filter",
+      "bytes": 2189680,
+      "first": "SLICE_X0Y25.A6LUT",
+      "second": "SLICE_X1Y25.A6LUT",
+      "source": "fffffffffffffeff",
+      "sink": "6060606060606060",
+      "pip": [
+        "LOGIC_OUTS_L12",
+        "IMUX_L0"
+      ],
+      "checks": 2048
+    },
+    {
+      "label": "restore-peer_alarm",
+      "bytes": 2189680,
+      "paths": [
+        [
+          "CLBLL_L_X2Y49.X0.A6LUT",
+          "INT_L_X2Y49.LOGIC_OUTS_L12",
+          "INT_L_X2Y49.NR1BEG0",
+          "INT_L_X2Y50.NR1END0",
+          "INT_L_X2Y50.IMUX_L0",
+          "CLBLL_L_X2Y50.X1.A6LUT"
+        ],
+        [
+          "CLBLL_L_X2Y50.X0.A6LUT",
+          "INT_L_X2Y50.LOGIC_OUTS_L12",
+          "INT_L_X2Y50.SL1BEG0",
+          "INT_L_X2Y49.SL1END0",
+          "INT_L_X2Y49.IMUX_L0",
+          "CLBLL_L_X2Y49.X1.A6LUT"
+        ]
+      ],
+      "active": [
+        [
+          "INT_L_X2Y50.NR1END0",
+          "INT_L_X2Y50.IMUX_L0"
+        ],
+        [
+          "INT_L_X2Y50.LOGIC_OUTS_L12",
+          "INT_L_X2Y50.SL1BEG0"
+        ],
+        [
+          "INT_L_X2Y49.SL1END0",
+          "INT_L_X2Y49.IMUX_L0"
+        ],
+        [
+          "INT_L_X2Y49.LOGIC_OUTS_L12",
+          "INT_L_X2Y49.NR1BEG0"
+        ]
+      ],
+      "tables": {
+        "CLBLL_L_X2Y49.X0.A6LUT": "fffffffffffffdff",
+        "CLBLL_L_X2Y50.X1.A6LUT": "2020202020202020",
+        "CLBLL_L_X2Y50.X0.A6LUT": "ffffffffffdfffff",
+        "CLBLL_L_X2Y49.X1.A6LUT": "2020202020202020"
+      },
+      "simultaneous": 65536,
+      "spare_cases": 4096
+    },
+    {
+      "label": "restore-line_store",
+      "bytes": 2189680,
+      "sources": [
+        "BRAM_L_X6Y10",
+        "BRAM_L_X6Y10",
+        "BRAM_L_X6Y10",
+        "BRAM_L_X6Y10",
+        "BRAM_L_X6Y10",
+        "BRAM_L_X6Y10",
+        "BRAM_L_X6Y10",
+        "BRAM_L_X6Y10",
+        "BRAM_L_X6Y10",
+        "BRAM_L_X6Y10"
+      ],
+      "tail": [
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        196608
+      ],
+      "replay": {
+        "events": 2060,
+        "writes": [
+          [
+            0,
+            87381
+          ],
+          [
+            1023,
+            174762
+          ]
+        ],
+        "last": 131072
+      }
+    }
+  ],
+  "logic_delta": [
+    {
+      "far": 4194594,
+      "word": 51,
+      "bit": 15,
+      "byte": 1196854,
+      "ecc": 6607
+    },
+    {
+      "far": 4194595,
+      "word": 51,
+      "bit": 15,
+      "byte": 1197258,
+      "ecc": 0
+    }
+  ],
+  "alarm_delta": [
+    [
+      4194594,
+      99,
+      7
+    ],
+    [
+      4194594,
+      99,
+      15
+    ]
+  ],
+  "ram_delta": [
+    [
+      12583039,
+      17,
+      31
+    ]
+  ],
+  "wrong_part": "E_DEVICE_DATA: target part/package mismatch: pins require xc7a50t-grid-X2Y25-O6-transfer-internal-no-pads, data describes xc7a35tcpg236-1-observation-internal-no-pads",
+  "full_bitstream": "not_run",
+  "board": "not_run",
+  "timing": "not_verified"
+}

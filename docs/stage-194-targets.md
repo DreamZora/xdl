@@ -14,6 +14,8 @@
 
 ## Artix-7 xc7a35tcpg236-1
 
+[当前入口：一份器件包交付三个设计](stage-194-xc7-bank.md#一份器件包交替生成逻辑跨区和存储)。覆盖整段地址序列，功能模型只覆盖下列片内窗口。
+
 **5,200 是容量折算值，不能据此删除 2,950 个位置。** [X-Ray 料号表](https://github.com/f4pga/prjxray-db/blob/0a0addedd73e7e4139d52a6d8db4258763e0f1f3/artix7/mapping/parts.yaml)指定 CPG236、速度级 −1，[网格映射](https://github.com/f4pga/prjxray-db/blob/0a0addedd73e7e4139d52a6d8db4258763e0f1f3/artix7/mapping/devices.yaml)把 35T 和 50T 指向同一份 `xc7a50t`。原报告的 `grid_slices` 只数网格声明。此前从总量差异推断必须寻找固定禁用位置表，依据不足。
 
 按 [AMD UG474 表 1 注 2](https://docs.amd.com/r/en-US/ug474_7Series_CLB/7-Series-FPGA-CLB-Resources?contentId=tirdSQuWvngmLJiyt9ARvw)，35T 的 slice 数由可用 LUT 和触发器数折算。[AMD 的器件视图答复](https://adaptivesupport.amd.com/s/question/0D52E00006hpJtNSAU/device-view-is-not-showing-proper-for-different-parts-of-artix-7-family?language=en_US)也区分了逻辑总量限制和布局布线位置。按 [DS180 表 4](https://docs.amd.com/api/khub/documents/2LByHkO~nSZXcei2D55fTg/content#page=3)，35T 支持 90 个 DSP 和 50 个 36 Kb RAM 块。不能把共享网格中的 120、75 直接用作上限。
