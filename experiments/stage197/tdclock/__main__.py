@@ -16,6 +16,8 @@ def build(args, root, verilog, extra_adc, lslice):
     work.mkdir(parents=True)
     save_report(root/"probe.v", verilog)
     adc = (TRUTH/"truth.adc").read_text()
+    if args.group == "cross":
+        adc = adc.replace("P4;", "SWAP;").replace("P5;", "P4;").replace("SWAP;", "P5;")
     save_report(root/"truth.adc", adc + extra_adc)
     flow = (TRUTH/"flow.tcl").read_text() + (TRUTH.parent/"tddata/routes.tcl").read_text()
     flow = flow.replace("read_adc ./truth.adc", "read_adc ./truth.adc\nread_sdc ./probe.sdc")
@@ -47,7 +49,7 @@ def main():
     cli = ArgumentParser(description=__doc__)
     for name in ("td-root", "license-dir", "out"):
         cli.add_argument("--"+name, type=Path, required=True)
-    cli.add_argument("--group", choices=("first", "train", "test", "behavior", "unpacked", "constant", "both", "complete", "third"), required=True)
+    cli.add_argument("--group", choices=("first", "train", "test", "behavior", "unpacked", "constant", "both", "complete", "third", "cross"), required=True)
     args = cli.parse_args()
     if any(args.out.resolve().is_relative_to(p.resolve()) for p in (args.td_root, args.license_dir)):
         cli.error("keep results outside TD")
@@ -59,7 +61,7 @@ def main():
             if build(args, args.out/str(mask), ordinary(mask), pins, False):
                 return 1
         return 0
-    pairs = {"constant": (("x1y56", (1,2)),), "both": (("x3y54",(3,)),),
+    pairs = {"cross": (("x1y56", (0,1,2,3)),), "constant": (("x1y56", (1,2)),), "both": (("x3y54",(3,)),),
              "complete": (("x1y56",(3,)), ("x3y54",(1,2))), "third": (("x38y4",(1,2,3)),)}
     if args.group in pairs:
         for tile, words in pairs[args.group]:
