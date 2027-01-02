@@ -2,6 +2,7 @@
 from collections import defaultdict
 from pathlib import Path
 import json
+import sys
 
 from frames import check, parse
 import gaps
@@ -74,8 +75,9 @@ def read():
     report = {"files":len(archive), "candidates":len(positions)}
     for index, filename in enumerate(archive):
         text = Path("/history", filename).read_text()
-        image = parse(Path("/registered",filename).read_bytes(),filename.split("/")[0])
-        raw = b"".join(image)
+        # Preserve all idle sites when a file contains no active long segment.
+        raw = Path("/verified",str(index)).read_bytes()
+        check(len(raw) == 1259*488, "payload length")
         observations = {}
         for net, pairs in nets(text):
             for src, dst in pairs:
@@ -88,7 +90,7 @@ def read():
                     observations[name,x,y] = (dx,dy,driver)
                 if not dx and not dy and (name,driver) in KINDS:
                     if name in tails:
-                        values = [at(image, anchors[x,y]+p) for p in tails[name]]
+                        values = [(raw[(anchors[x,y]+p)//8] >> (7-(anchors[x,y]+p)%8)) & 1 for p in tails[name]]
                         samples[name,driver].append((filename,dst,values))
         history[index] = observations, raw
     details = []
@@ -122,7 +124,8 @@ def read():
                 if idle[p] is None:
                     break
         rows = [(n,p) for n,p in rows if idle[p] is not None]
-        heads[name] = dict(offsets=[p for _,p in rows], idle=[idle[p] for _,p in rows])
+        heads[name] = dict(offsets=[p for _,p in rows], idle=[idle[p] for _,p in rows],
+                           seen=[[key,[group[0][-1]>>n&1 for n,_ in rows]] for key,group in groups.items()])
         details.append(dict(width=len(rows), kinds=len(groups), total=sum(map(len,groups.values()))))
         for (dx,dy,driver), observations in groups.items():
             if not dx and not dy and (name,driver) in KINDS:
@@ -142,4 +145,11 @@ def read():
 
 
 if __name__ == "__main__":
-    read()
+    if len(sys.argv) == 2:
+        base = int(sys.argv[1])
+        for i,case in enumerate(json.loads(Path("/cases.json").read_text())[base:base+60], base):
+            raw = parse(Path("/registered",case).read_bytes(),case.split("/")[0])
+            with Path("/verified",str(i)).open("xb") as out:
+                out.write(b"".join(raw))
+    else:
+        read()

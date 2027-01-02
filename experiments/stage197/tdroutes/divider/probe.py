@@ -36,6 +36,18 @@ def inventory(args):
     if args.measure:
         for label, filename in [("controls", "5db6a3ee/training"), ("constants", "217761e7/constants")]:
             cmd.extend(["--ro-bind", args.archive/"tdclock"/(filename+".json"), "/"+label+".json"])
+    if args.measure:
+        # Each part checks its complete payload and both independent file
+        # checksums before a separate process can use the observation.
+        (args.out/"samples").mkdir()
+        for batch in range(0,len(cases),60):
+            trial = run([*cmd, "--ro-bind", HERE/"inspect_routes.py", "/inspect_routes.py",
+                         "--ro-bind", HERE/"offsite.py", "/offsite.py",
+                         "--ro-bind", args.out/"cases.json", "/cases.json",
+                         "--bind", args.out/"samples", "/verified",
+                         "/usr/bin/python3", "-SB", "/offsite.py", str(batch)], args.out/f"sample-{batch}.log")
+            require(trial.returncode == 0, "archive read")
+        cmd.extend(["--ro-bind", args.out/"samples", "/verified"])
     proc = run([*cmd, "--ro-bind", HERE/"inspect_routes.py", "/inspect_routes.py",
                 "--ro-bind", HERE/"offsite.py", "/offsite.py",
                 "--ro-bind", args.out/"cases.json", "/cases.json", "--bind", args.out/"data", "/out",
@@ -43,6 +55,28 @@ def inventory(args):
                args.out/"inventory.log")
     save_report(args.out/"inventory.json", proc.stdout)
     require(proc.returncode == 0, "route census")
+
+
+def prepare(args):
+    cmd = mounts(args)
+    cases = []
+    for folder, items in ARCHIVES:
+        for name in items:
+            if name == "yadan_blink/default-1":
+                continue
+            root = args.original/folder/name/"td"
+            board = name.split("/")[0]
+            adc = args.archive/"td/20270101-066b90fb"/board/"default-1/inputs/top.adc"
+            cmd.extend(["--ro-bind", root/"design.pnl", "/history/"+name, "--ro-bind", adc, "/pins/"+name])
+            cases.append(name)
+    save_report(args.out/"cases.json", json.dumps(cases)+"\n")
+    proc = run([*cmd, "--ro-bind", HERE/"inspect_routes.py", "/inspect_routes.py",
+                "--ro-bind", HERE/"detours.py", "/detours.py",
+                "--ro-bind", (args.observations/"data/observations.json").resolve(strict=True), "/samples.json",
+                "--ro-bind", args.out/"cases.json", "/cases.json", "--bind", args.out/"data", "/out",
+                "/usr/bin/python3", "-SB", "/detours.py"], args.out/"prepare.log")
+    save_report(args.out/"inventory.json", proc.stdout)
+    require(proc.returncode == 0, "detour generation")
 
 
 def main():
@@ -53,6 +87,9 @@ def main():
     scan = steps.add_parser("inventory")
     scan.set_defaults(action=inventory)
     scan.add_argument("--measure", action="store_true")
+    alt = steps.add_parser("detours")
+    alt.set_defaults(action=prepare)
+    alt.add_argument("--observations", type=Path, required=True)
     args = cli.parse_args()
     args.archive = args.archive.resolve(strict=True)
     args.extended = args.archive/"tdcarry/routing-verify-1"
