@@ -1,0 +1,84 @@
+{
+  "cases": {
+    "high-23": {
+      "register": false,
+      "tri": false,
+      "active": 9
+    },
+    "high-27": {
+      "register": false,
+      "tri": false,
+      "active": 9
+    },
+    "low-23": {
+      "register": false,
+      "tri": false,
+      "active": 11
+    },
+    "low-27": {
+      "register": false,
+      "tri": false,
+      "active": 11
+    },
+    "direct-23": {
+      "register": false,
+      "tri": false,
+      "active": 37
+    },
+    "direct-27": {
+      "register": false,
+      "tri": false,
+      "active": 39
+    },
+    "enable-23": {
+      "register": false,
+      "tri": true,
+      "active": 69
+    },
+    "enable-27": {
+      "register": false,
+      "tri": true,
+      "active": 69
+    },
+    "clock-23": {
+      "register": null,
+      "excluded": "TMST-7700"
+    },
+    "clock-27": {
+      "register": null,
+      "excluded": "TMST-7700"
+    },
+    "registered-23": {
+      "register": null,
+      "excluded": "TMST-7700"
+    },
+    "registered-27": {
+      "register": null,
+      "excluded": "TMST-7700"
+    }
+  },
+  "single": {
+    "bypass": 2,
+    "rst_off": 1,
+    "ce_on": 1,
+    "tristate": 1,
+    "drive16": 1,
+    "drive2": 0,
+    "clamp": 1,
+    "pull_down": 1
+  },
+  "stronger": {
+    "high": 7,
+    "low": 9,
+    "direct": 23,
+    "enable": 43
+  },
+  "common": {
+    "all": 7,
+    "known": 4,
+    "switched_enable": 0,
+    "same_in_hand": 7
+  },
+  "unclassified": 2,
+  "shared_with_bidirectional": 2
+}

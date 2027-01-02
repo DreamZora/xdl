@@ -1,0 +1,77 @@
+{
+  "edits": {
+    "base": {
+      "changed": 0,
+      "cleared": 0
+    },
+    "bypass": {
+      "changed": 2,
+      "cleared": 2
+    },
+    "rst_off": {
+      "changed": 1,
+      "cleared": 1
+    },
+    "ce_on": {
+      "changed": 1,
+      "cleared": 0
+    },
+    "clk_off": {
+      "changed": 0,
+      "cleared": 0
+    },
+    "tristate": {
+      "changed": 1,
+      "cleared": 1
+    },
+    "drive16": {
+      "changed": 5,
+      "cleared": 2
+    },
+    "drive2": {
+      "changed": 3,
+      "cleared": 3
+    },
+    "clamp": {
+      "changed": 1,
+      "cleared": 0
+    },
+    "pull_down": {
+      "changed": 1,
+      "cleared": 0
+    },
+    "restore": {
+      "changed": 0,
+      "cleared": 0
+    },
+    "bypassed": {
+      "changed": 4,
+      "cleared": 3
+    },
+    "electrical": {
+      "changed": 7,
+      "cleared": 2
+    },
+    "mixed": {
+      "changed": 10,
+      "cleared": 4
+    }
+  },
+  "common": {
+    "tie-28": 0,
+    "wire-23": 0,
+    "wire-27": 0,
+    "invert-23": 0,
+    "invert-27": 0
+  },
+  "selected": {
+    "P23": {
+      "width": 4,
+      "ones": 3
+    },
+    "led": {
+      "width": 6,
+      "ones": 3
+    }
+  }
+}

@@ -1,0 +1,48 @@
+{
+  "edits": {
+    "base": {
+      "changed": 0,
+      "cleared": 0
+    },
+    "bypass": {
+      "changed": 2,
+      "cleared": 2
+    },
+    "rst_off": {
+      "changed": 2,
+      "cleared": 2
+    },
+    "ce_on": {
+      "changed": 1,
+      "cleared": 0
+    },
+    "clk_off": {
+      "changed": 0,
+      "cleared": 0
+    },
+    "tristate": {
+      "changed": 1,
+      "cleared": 1
+    },
+    "drive16": {
+      "changed": 5,
+      "cleared": 2
+    },
+    "drive2": {
+      "changed": 3,
+      "cleared": 3
+    },
+    "clamp": {
+      "changed": 1,
+      "cleared": 0
+    },
+    "pull_down": {
+      "changed": 1,
+      "cleared": 0
+    },
+    "restore": {
+      "changed": 0,
+      "cleared": 0
+    }
+  }
+}
