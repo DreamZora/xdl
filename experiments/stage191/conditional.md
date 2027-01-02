@@ -12,3 +12,5 @@
 按[上游省零条件](../../docs/studies/pir-regressions.md)保留复位依据、显式全零与省略的区分。首包固定字段只能排除不可能的分支，不能代替原有的条件、整组、长度、校验、重复位以及规范重编码检查。确认重复坐标能继续查第二包，两个合法解释仍须拒绝。固定数据的尾零也可被裁去；不同长度、布局与必选包之间不得跳错。保留真实歧义时的搜索上限和第一次失败原因。
 
 GitHub Actions 手动选 `validation=pir`：运行 `cargo test --locked --test fabric_encode` 及 `python3 -B -m experiments.stage191 "$xumi"`。后者的 `image_only.conditional` 只提供临时器件描述与独立字节，不提供工程或报告。`physical-kits` 另查两套程序的 `frames.image_only.conditional` 和原两族裸镜像。合成输入只验读回，不推断实片开关和时序。
+
+[旧实现 53234736257](https://github.com/DreamZora/xumi/actions/runs/53234736257/job/164855906834)（`f1a48bd7`）对 4,096 项满发镜像首次调用即报 `conditional packet search budget exceeded`，原有 11 个编码测试通过。

@@ -1,0 +1,117 @@
+{
+  "revision": "32535b880a901990dee0ef76acc509b1b4a58991c4e1ad02b3cc9f24378373f2",
+  "inputs": [
+    "https://raw.githubusercontent.com/f4pga/prjxray-db/0a0addedd73e7e4139d52a6d8db4258763e0f1f3/artix7/xc7a35tcpg236-1/part.json",
+    "https://raw.githubusercontent.com/f4pga/prjxray-db/0a0addedd73e7e4139d52a6d8db4258763e0f1f3/artix7/xc7a50t/tilegrid.json",
+    "https://raw.githubusercontent.com/f4pga/prjxray-db/0a0addedd73e7e4139d52a6d8db4258763e0f1f3/artix7/xc7a50t/tileconn.json",
+    "https://raw.githubusercontent.com/f4pga/prjxray-db/0a0addedd73e7e4139d52a6d8db4258763e0f1f3/artix7/tile_type_CLBLL_L.json",
+    "https://raw.githubusercontent.com/f4pga/prjxray-db/0a0addedd73e7e4139d52a6d8db4258763e0f1f3/artix7/segbits_clbll_l.db",
+    "https://raw.githubusercontent.com/f4pga/prjxray-db/0a0addedd73e7e4139d52a6d8db4258763e0f1f3/artix7/ppips_clbll_l.db",
+    "https://raw.githubusercontent.com/f4pga/prjxray-db/0a0addedd73e7e4139d52a6d8db4258763e0f1f3/artix7/tile_type_INT_L.json",
+    "https://raw.githubusercontent.com/f4pga/prjxray-db/0a0addedd73e7e4139d52a6d8db4258763e0f1f3/artix7/segbits_int_l.db",
+    "https://raw.githubusercontent.com/f4pga/prjxray-db/0a0addedd73e7e4139d52a6d8db4258763e0f1f3/artix7/mapping/parts.yaml",
+    "https://raw.githubusercontent.com/f4pga/prjxray-db/0a0addedd73e7e4139d52a6d8db4258763e0f1f3/artix7/mapping/devices.yaml",
+    "https://raw.githubusercontent.com/f4pga/prjxray-db/0a0addedd73e7e4139d52a6d8db4258763e0f1f3/artix7/xc7a35tcpg236-1/part.json",
+    "https://raw.githubusercontent.com/f4pga/prjxray-db/0a0addedd73e7e4139d52a6d8db4258763e0f1f3/artix7/tile_type_LIOI3.json",
+    "https://raw.githubusercontent.com/f4pga/prjxray-db/0a0addedd73e7e4139d52a6d8db4258763e0f1f3/artix7/ppips_lioi3.db",
+    "https://raw.githubusercontent.com/f4pga/prjxray-db/0a0addedd73e7e4139d52a6d8db4258763e0f1f3/artix7/segbits_lioi3.db"
+  ],
+  "rejections": [
+    {
+      "field": "O6 quota",
+      "actual": {},
+      "expected": {
+        "xc7a35t_lut6": 20800
+      }
+    },
+    {
+      "field": "O6 quota",
+      "actual": {
+        "xc7a35t_lut6": 32600
+      },
+      "expected": {
+        "xc7a35t_lut6": 20800
+      }
+    },
+    {
+      "field": "SLICE_X1Y25.D6LUT claims",
+      "actual": {},
+      "expected": {
+        "xc7a35t_lut6": 1
+      }
+    },
+    {
+      "field": "LIOI3_X0Y127.IOI_IMUX_RC0 drivers",
+      "actual": 2,
+      "expected": 1
+    },
+    {
+      "field": "LIOI3_X0Y127.IOI_IMUX_RC1 drivers",
+      "actual": 2,
+      "expected": 1
+    },
+    {
+      "field": "FAR 0",
+      "actual": 64,
+      "expected": 0
+    }
+  ],
+  "status": "failed",
+  "geometry": [
+    {
+      "first": "00000000",
+      "last": "000015a9",
+      "count": 1532,
+      "pad_byte": 618928
+    },
+    {
+      "first": "00020000",
+      "last": "0002129f",
+      "count": 1320,
+      "pad_byte": 1153016
+    },
+    {
+      "first": "00400000",
+      "last": "004015a9",
+      "count": 1532,
+      "pad_byte": 1772752
+    },
+    {
+      "first": "00800000",
+      "last": "0080017f",
+      "count": 384,
+      "pad_byte": 1928696
+    },
+    {
+      "first": "00820000",
+      "last": "008200ff",
+      "count": 256,
+      "pad_byte": 2032928
+    },
+    {
+      "first": "00c00000",
+      "last": "00c0017f",
+      "count": 384,
+      "pad_byte": 2188872
+    }
+  ],
+  "compile": {
+    "bits": 17408352,
+    "data_sha256": {
+      "device.pir.json": "38e05d590d16887f31cac6ef59232d7220b090d30c0c708509f93b581c17c125",
+      "device.toml": "cc48e684c677ae6ac1aa8086f1a4937289db7216819f965b7a8749dc047f3c9c"
+    },
+    "fabric_sha256": "cc48e684c677ae6ac1aa8086f1a4937289db7216819f965b7a8749dc047f3c9c",
+    "package": "internal-no-pads",
+    "part": "xc7a50t-grid-X2Y25-O6-transfer",
+    "revision": "xray-0a0added-fdri-1",
+    "schema": 2,
+    "sites": 48,
+    "status": "ok",
+    "switches": 64,
+    "wires": 112
+  },
+  "wrong_package": "E_DEVICE_DATA: device.pir.json: device: canonical data differs from compiled device.toml; recompile the package",
+  "deliveries": [],
+  "failure": "(['implement', 'key_filter.xum', '-P', 'CODE=8', '--pins', 'pins.json', '--device-data', 'data', '--seed', '1', '--out', 'out'], 1, 'E_IMPLEMENT: no verified implementation: compact: joint search budget exhausted: net 0: no compatible path from wire 70 to wire 49 with positive polarity; net 0: no compatible path from wire 70 to wire 42 with positive polarity; net 0: no compatible path from wire 70 to wire 35 with positive polarity; net 0: no compatible path from wire 70 to wire 21 with positive polarity; cut-2: joint search budget exhausted: net 0: no compatible path from wire 70 to wire 42 with positive polarity; net 0: no compatible path from wire 70 to wire 7 with positive polarity; net 0: no compatible path from wire 70 to wire 0 with positive polarity; compact-swap: joint search budget exhausted: net 0: no compatible path from wire 70 to wire 54 with positive polarity; net 0: no compatible path from wire 70 to wire 47 with positive polarity; net 0: no compatible path from wire 70 to wire 40 with positive polarity')"
+}
