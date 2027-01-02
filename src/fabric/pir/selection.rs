@@ -3,6 +3,7 @@ mod channels;
 mod fracture;
 mod pins;
 mod reachable;
+mod word_match;
 use super::{Algorithm, Checks, Delivery, Fabric, Mapping, Negotiated, Solver, Synthesis};
 use crate::fabric::{
     joint, pnr,
@@ -177,7 +178,8 @@ pub(super) fn alternatives(
     #[cfg(test)]
     PASSES.set(PASSES.get() + 1);
     let mut conflicts = Vec::new();
-    let mut covers = synth::alternatives(view.design, fabric.device)?;
+    let ordinary = synth::alternatives(view.design, fabric.device);
+    let mut covers = word_match::extend(ordinary, view.design, fabric, pins)?;
     fracture::extend(&mut covers, fabric.device, pins, &mut conflicts);
     if let Some(bindings) = timing_bindings {
         pins::extend(&mut covers, bindings);

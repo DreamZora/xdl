@@ -375,3 +375,48 @@ fn a_conditional_toggle_leaves_the_only_enable_for_the_output_register() {
     let restored = deliver(&part, &three, 3).unwrap();
     wiring(&part, &restored, 3, false);
 }
+
+#[test]
+fn single_word_comparison_works_with_and_without_observation_pins() {
+    let part = compile(PART).unwrap();
+    let prefix = SOURCE.split_once("let nibble").unwrap().0;
+    let suffix = SOURCE.split_once("let keep").unwrap().1;
+    let source =
+        format!("{prefix}let tick = count == (5_996_927 + KEY * 1024)\n        let keep{suffix}");
+    let three = source
+        .replace("out q: uint[23] @sys, ", "")
+        .replace("drive q = count", "");
+    for (text, probes) in [(&source, true), (&three, false)] {
+        for key in [3, 0, 2, 1] {
+            let terminal = 5_996_927 + key * 1024;
+            let result = deliver(&part, text, key).unwrap();
+            let sites = wiring(&part, &result, key, probes);
+            for lamp in [false, true] {
+                for count in [0, terminal - 1, terminal, terminal + 1, (1 << 23) - 1]
+                    .into_iter()
+                    .chain((0..23).map(|i| terminal ^ (1 << i)))
+                {
+                    let expected = if terminal == count {
+                        (0, !lamp, !lamp)
+                    } else {
+                        ((count + 1) & ((1 << 23) - 1), lamp, lamp)
+                    };
+                    assert_eq!(next(&sites, &result.image, count, lamp), expected);
+                }
+            }
+        }
+    }
+    for fault in [
+        PART.replace(r#"truth="0000001000000000""#, r#"truth="0000010000000000""#),
+        PART.replace(r#"a="q2",b="q3""#, r#"a="q3",b="q3""#),
+    ] {
+        assert_ne!(fault, PART);
+        assert!(deliver(&compile(&fault).unwrap(), &three, 3).is_err());
+    }
+    let restored = deliver(&part, &three, 3).unwrap();
+    let sites = wiring(&part, &restored, 3, false);
+    assert_eq!(
+        next(&sites, &restored.image, 5_999_999, false),
+        (0, true, true)
+    );
+}

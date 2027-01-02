@@ -3,6 +3,7 @@
 //! is the same one used for direct generic gate emission.
 mod adders;
 mod controls;
+pub(super) mod equality;
 mod heterogeneous;
 mod lut;
 mod memory;
@@ -99,6 +100,20 @@ pub fn synthesize(design: &Design, device: &Device) -> Result<Circuit, String> {
 /// its original cover. A cover is not a certificate of physical feasibility:
 /// actual resources, shared bits, pin access and timing belong to placement.
 pub fn alternatives(design: &Design, device: &Device) -> Result<Vec<(String, Circuit)>, String> {
+    mapped(design, device, None)
+}
+
+#[derive(Clone, Copy)]
+struct WordPlan<'a> {
+    products: &'a products::Plan,
+    equality: Option<&'a equality::Plan>,
+}
+
+pub(super) fn mapped(
+    design: &Design,
+    device: &Device,
+    equality: Option<&equality::Plan>,
+) -> Result<Vec<(String, Circuit)>, String> {
     if !design.instances.is_empty() {
         return Err("fabric synthesis requires an instance-expanded design".into());
     }
@@ -147,10 +162,28 @@ pub fn alternatives(design: &Design, device: &Device) -> Result<Vec<(String, Cir
             .any(|n| matches!(n.op, Op::Binary(Bin::UMul | Bin::SMul, _, _)))
     {
         return products::covers(design, &bindings, &modes, |plan| {
-            lower(design, device, modes.clone(), &bindings, plan)
+            lower(
+                design,
+                device,
+                modes.clone(),
+                &bindings,
+                WordPlan {
+                    products: plan,
+                    equality,
+                },
+            )
         });
     }
-    lower(design, device, modes, &bindings, &products::Plan::default())
+    lower(
+        design,
+        device,
+        modes,
+        &bindings,
+        WordPlan {
+            products: &products::Plan::default(),
+            equality,
+        },
+    )
 }
 
 fn lower(
@@ -158,7 +191,7 @@ fn lower(
     device: &Device,
     modes: HashMap<&str, usize>,
     bindings: &HashMap<&str, usize>,
-    plan: &products::Plan,
+    plan: WordPlan<'_>,
 ) -> Result<Vec<(String, Circuit)>, String> {
     if device.schema == 2 && modes.keys().any(|k| k.starts_with("adder:")) {
         return adders::covers(design, bindings, &modes, |chains| {
@@ -173,7 +206,7 @@ fn lower_banks(
     device: &Device,
     modes: HashMap<&str, usize>,
     bindings: &HashMap<&str, usize>,
-    plan: &products::Plan,
+    plan: WordPlan<'_>,
     chains: &adders::Plan<'_>,
 ) -> Result<Vec<(String, Circuit)>, String> {
     if device.schema == 2 && !design.memories.is_empty() {
@@ -189,7 +222,7 @@ fn lower_plan<'d>(
     device: &'d Device,
     mut modes: HashMap<&'d str, usize>,
     bindings: &HashMap<&str, usize>,
-    plan: &products::Plan,
+    plan: WordPlan<'_>,
     memories: &[memory::Plan],
     chains: &adders::Plan<'_>,
 ) -> Result<Vec<(String, Circuit)>, String> {
@@ -314,11 +347,11 @@ fn lower_plan<'d>(
     for (id, node) in design.nodes.iter().enumerate() {
         let width = node.ty.width();
         charge(width, node.at.line)?;
-        if plan.needed.get(id) == Some(&false) {
+        if plan.products.needed.get(id) == Some(&false) {
             values.push(Vec::new());
             continue;
         }
-        if let Some(binding) = plan.bindings.get(&id) {
+        if let Some(binding) = plan.products.bindings.get(&id) {
             let result = binding.emit(id, &values, &mut logic);
             debug_assert_eq!(result.len(), width);
             values.push(result);
@@ -347,7 +380,10 @@ fn lower_plan<'d>(
                 let (left, right) = (&values[*a], &values[*b]);
                 let hard =
                     (*op == Bin::UMul).then(|| format!("umul_{}x{}", left.len(), right.len()));
-                if let Some(chain) = chains.get(&id) {
+                if let Some(matched) = plan.equality.filter(|m| m.id == id) {
+                    charge(matched.work(), node.at.line)?;
+                    matched.emit(&values, &mut logic)
+                } else if let Some(chain) = chains.get(&id) {
                     chain.emit(id, *op == Bin::AddWide, &values, &mut logic)
                 } else if let Some(kind) =
                     hard.filter(|k| modes.get(k.as_str()).is_some_and(|&n| n > 0))
@@ -400,12 +436,12 @@ fn lower_plan<'d>(
                 }
             }
             Role::Reg { next, reset } => {
-                if plan.unused_registers.contains(&s.name) {
+                if plan.products.unused_registers.contains(&s.name) {
                     continue;
                 }
                 let key = s.domain.as_deref().expect("checked register domain");
                 let clock = clocks[key];
-                if let Some(state) = plan.states.get(&s.name) {
+                if let Some(state) = plan.products.states.get(&s.name) {
                     state.emit(&s.name, clock, &wires[s.name.as_str()], &values, &mut logic);
                     continue;
                 }
