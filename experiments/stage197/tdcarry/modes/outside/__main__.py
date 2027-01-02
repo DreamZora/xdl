@@ -135,11 +135,22 @@ def storage(args):
     return cmd
 
 
+def omissions(args):
+    cmd = inspector()
+    for label in ("training", "test"):
+        for z in ("2", "3"):
+            name = "z"+z+"-0"
+            base = label+"-"+z
+            mount(cmd, args.archive/("tdcarry/select-"+label+"-2")/name/"td/check.pnl", base+".pnl")
+            mount(cmd, args.archive/"tdcarry/select-inputs-2"/label/(name+".adc"), base+".adc")
+    return cmd
+
+
 def main():
     cli = ArgumentParser(description=__doc__)
     for key in ("archive", "out"):
         cli.add_argument("--"+key, type=Path, required=True)
-    cli.add_argument("action", choices=["census", "probes", "ingress", "arcs", "arc_fields", "storage"])
+    cli.add_argument("action", choices=["census", "probes", "ingress", "arcs", "arc_fields", "storage", "omissions"])
     args = cli.parse_args()
     args.archive = args.archive.resolve(strict=True)
     args.out = args.out.resolve()
@@ -148,7 +159,7 @@ def main():
     os.umask(0o077)
     args.out.mkdir()
     module = args.action
-    command = dict(probes=probes, census=census, ingress=ingress, arcs=arcs, arc_fields=arc_fields, storage=storage)[module](args)
+    command = dict(probes=probes, census=census, ingress=ingress, arcs=arcs, arc_fields=arc_fields, storage=storage, omissions=omissions)[module](args)
     mount(command, HERE/(("terminals" if module == "arcs" else module)+".py"), "main.py")
     data = args.out/"data"
     data.mkdir()
