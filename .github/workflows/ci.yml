@@ -193,6 +193,10 @@ jobs:
       - name: Route four CPG236 balls through a logic table
         if: "!cancelled() && steps.profiles.outcome == 'success'"
         run: python3 -B -m experiments.stage194.targets.xc7_io target/release/xumi "$RUNNER_TEMP/hardware/xc7-io"
+      - name: Reuse the compiled package for internal probes and bonded pads
+        run: |
+          python3 -B -m experiments.stage194.targets.xc7_pads target/release/xumi "$RUNNER_TEMP/hardware/xc7-transport"
+          python3 -B -m experiments.stage194.targets.xray.pads "$RUNNER_TEMP/hardware/xc7-transport" "$RUNNER_TEMP/xray"
       - name: Check the two-stage Cyclone V sector clock selectors
         if: "!cancelled() && steps.profiles.outcome == 'success'"
         run: |
