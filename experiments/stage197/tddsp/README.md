@@ -26,3 +26,28 @@
 ## 实测后的互连判据
 
 [首轮读取](evidence/0b54c156/summary.json)核对了 DSP 的输入输出脚、物理使能和采样沿、寄存器与组合弧、每份主帧和八处故障。追加核查：从已布线网表独立重建每一条驱动到接收脚的连接，包括焊盘、全局缓冲、使能和时钟。SDF 的 1 ps 时间单位及内部端点必须一致；删一条实际互连必须拒绝，恢复后全等。特别分开两种时钟布线，不能把零时延直接当作已签核。原 36 个结果位全部保留。两个混合符号输入都要在未增设额外逻辑的情况下定位到两处物理实例。
+
+## 在已授权的同机环境复跑
+
+[实测结论和边界](../../../docs/stage-194-eg4-dsp.md) · [含逐脚互连的汇总](evidence/36ac3898/summary.json)。沿用[本机条件](../../../docs/stage-197-td.md#一次只收一个样本)，令 TD_ROOT、TD_LICENSE_DIR 指向已安装、已配置的目录，KIT 是 [Actions 53226184791](https://github.com/DreamZora/xumi/actions/runs/53226184791) 的 pir-linux-x86_64 解包根，PRIVATE 是未占用的私有路径。每个 TD 子进程单独断网、只读挂入安装和授权，Xumi 输入不挂 TD。先生成全部原生结果，再运行最后四份独立对照。
+
+```bash
+set -eu
+umask 077
+mkdir "$PRIVATE"
+capture() {
+    taskset -c 9 python3 -B -m experiments.stage197.tddsp \
+        --td-root "$TD_ROOT" --license-dir "$TD_LICENSE_DIR" --out "$PRIVATE/$1" --cases "${@:2}"
+}
+capture logic uu ss su us wide wide_signed pair first opposite restore
+capture clocked global_pair global_first global_opposite
+capture direct raw_00 raw_10 raw_01 raw_11 full_00
+common=(--kit "$KIT" --direct "$PRIVATE/direct")
+taskset -c 9 python3 -B -m experiments.stage197.tddsp.compare "${common[@]}" --out "$PRIVATE/prepared"
+capture held full_10 full_01 full_11 raw_restore
+taskset -c 9 python3 -B -m experiments.stage197.tddsp.compare "${common[@]}" --out "$PRIVATE/check" \
+    --logic "$PRIVATE/logic" --clocked "$PRIVATE/clocked" \
+    --held "$PRIVATE/held" --prepared "$PRIVATE/prepared"
+```
+
+核对 `check/summary.json`；首轮原件在本机的 `8bd08fc7`（logic）、`386373e1`（取三项 global_*）、`b54ddd4a`（direct）、`66db4ec4`（prepared）、`held` 和 `36ac3898`。不复用 `386373e1` 的未接脚物理样本。只允许将不含原始资料的聚合数据入库；校准位址、厂商输出和所有设计对应的私有模型不得上传。
