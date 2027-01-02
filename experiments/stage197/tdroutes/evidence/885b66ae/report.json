@@ -1,0 +1,43 @@
+{
+  "controls": [
+    "deleted",
+    "reversed",
+    "parallel",
+    "restored"
+  ],
+  "same_code_pairs": {
+    "same": 29,
+    "unknown": 3
+  },
+  "training": {
+    "one_edge": 3102,
+    "multiple": 119,
+    "missing": 39,
+    "unseen": 4,
+    "known": 218,
+    "conflicting": 4
+  },
+  "held": {
+    "one_edge": 4565,
+    "compared": 4816,
+    "unresolved": 327,
+    "ambiguous": 819,
+    "same_conductor": 680,
+    "multiple": 170,
+    "insufficient": 139,
+    "missing": 81,
+    "contradiction": 1
+  },
+  "fresh": {
+    "one_edge": 1359,
+    "compared": 1412,
+    "contradiction": 3,
+    "ambiguous": 215,
+    "still_distinct": 2,
+    "same_conductor": 177,
+    "insufficient": 36,
+    "unresolved": 79,
+    "multiple": 35,
+    "missing": 18
+  }
+}
