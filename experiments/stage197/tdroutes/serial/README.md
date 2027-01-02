@@ -215,3 +215,20 @@ inputs+=(--extra "$p/serial-boundary-exits-2/data/exits.json"
 "${serial[@]}" --out "$p/serial-integrated-check-10" verify --production "$p/serial-integrated-native-8" \
     --previous "$p/serial-integrated-native-7" "${inputs[@]}"
 ```
+
+### 显式常量变体的独立交付
+
+将 `inputs` 恢复到第七次主交付的设置（含 `--registers`，不加后续出口与扩展位）；`CASES` 指向独立表与导体的校准目录，`TD_CASES` 指向相应变体的独立 TD 重载。原图保持 460 个端点；变体必须另有一个独立常量表、真实输出、真实终端和方向正确的中间选择，字节对照要用各自的参考。用 `one`，另换 `zero` 和全新输出目录重跑低电平对照。
+
+```bash
+CASES="$p/serial-control-mi-explicit-1/data"
+TD_CASES="$p/serial-control-mi-explicit-td-1"
+constant=(--constant "$CASES/one.json")
+"${serial[@]}" --out "$p/serial-explicit-1" prepare "${inputs[@]}" "${constant[@]}"
+"${serial[@]}" --out "$p/serial-explicit-native-1" produce --prepared "$p/serial-explicit-1"
+"${serial[@]}" --out "$p/serial-explicit-check-2" verify --production "$p/serial-explicit-native-1" \
+    --previous "$p/serial-integrated-native-7" "${inputs[@]}" "${constant[@]}" \
+    --variant "$TD_CASES/one/td/design.bit"
+```
+
+固定输出的真值和物理表的 16 个写入必须一致，表行须保持原生声明的物理位置顺序。先比较厂家原件和独立变体的完整主帧，只允许新表和新线出现变化，再检查实际原生镜像和交付图。首轮读回的局部变量遮盖了接线核对入口，保留出错记录，改名后使用同一份实际交付。

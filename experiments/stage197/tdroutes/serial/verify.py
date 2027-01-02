@@ -27,6 +27,13 @@ def actual(folder, plan, ports, drivers, decoded):
         wire = place["pins"]["p"]
         x,y,_ = split(wire)
         check((x,y)==(place["x"],place["y"]), "electrode")
+        if wire==plan.get("constant",{}).get("root"):
+            item = plan["constant"]
+            check(cell["kind"]=="truth:"+str(item["value"]) and wire not in inputs,"constant source")
+            check({s["bit"]:int(s["value"]) for s in place["writes"]}==dict(item["writes"]),
+                  "constant writes")
+            inputs[wire] = cell["outputs"]["O"]
+            continue
         if wire.endswith("_hard_gnd"):
             check(cell["kind"]=="truth:0" and wire not in inputs,"ground source")
             inputs[wire] = cell["outputs"]["O"]
@@ -230,6 +237,18 @@ def verify(stats, plan, evidence, binding, dropped):
     check(json.loads((native/"status.json").read_bytes())==
           dict(base="delivered",cut="E_IMPLEMENT",prune="delivered",restore="delivered"), "outcomes")
     reference = parse(Path("/serial.bit").read_bytes(),"yadan_monitor")
+    if "constant" in plan:
+        variant = parse(Path("/variant.bit").read_bytes(),"yadan_monitor")
+        extra = plan["constant"]
+        fields = dict(extra["writes"])
+        for ref in extra["links"].values():
+            fields.update(ref["writes"])
+        difference = changes(variant,reference)
+        stats["variant"]["changed"] = len(difference)
+        stats["variant"]["outside"] = len(difference-fields.keys())
+        check(difference <= fields.keys(),"unexplained vendor changes")
+        check(all(at(variant,p)==v for p,v in fields.items()),"variant placement")
+        reference = variant
     stats.update(revision=(native/"revision.txt").read_text().strip(),board="not_run",timing="not_verified",
                  frames=len(reference),cases={})
     check(len(reference)==1259,"frame count")

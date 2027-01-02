@@ -92,6 +92,8 @@ def worker(args):
             mount(cmd,args.registers,"registers.json")
         for i,path in enumerate(args.extras):
             mount(cmd,path,"extras/"+str(i)+".json")
+        if args.constant:
+            mount(cmd,args.constant,"constant.json")
     if args.review:
         mount(cmd, args.review/"data/extended.json","extended.json")
     if args.aliases:
@@ -117,6 +119,9 @@ def worker(args):
         mount(cmd,HERE/"verify.py","serial_check.py")
         mount(cmd,args.production,"native")
         mount(cmd,target/"td/design.bit","serial.bit")
+        if args.constant:
+            require(args.variant, "independent variant required")
+            mount(cmd,args.variant,"variant.bit")
         if args.previous:
             require((args.previous/"revision.txt").read_text().strip()==REVISION,"prior revision")
             mount(cmd,args.previous,"previous")
@@ -183,6 +188,7 @@ def main():
     verify.add_argument("--previous", type=Path)
     verify.add_argument("--explicit",action="store_true",help="reject omitted writes against a prior site package")
     verify.add_argument("--shared",type=Path,help="independently located shared register selector")
+    verify.add_argument("--variant",type=Path)
     for step in (prepare,verify):
         step.add_argument("--review", type=Path)
         step.add_argument("--aliases", action="store_true")
@@ -190,6 +196,7 @@ def main():
         step.add_argument("--modes",type=Path)
         step.add_argument("--functions",type=Path)
         step.add_argument("--registers",type=Path)
+        step.add_argument("--constant",type=Path)
     args = cli.parse_args()
     args.archive = args.archive.resolve(strict=True)
     args.out = args.out.resolve()

@@ -228,6 +228,12 @@ def prepare(plan):
             record["modes"]["ground"] = dict(role="fixed", inputs=[], output="p", truth="0")
             site["mode"] = "ground"
             del site["pad"]
+        if "constant" in plan and key==plan["constant"]["root"]:
+            fixed = plan["constant"]
+            record["modes"]["constant"] = dict(role="fixed",inputs=[],output="p",truth=str(fixed["value"]))
+            site["mode"] = "constant"
+            del site["pad"]
+            site["writes"] = [dict(bit=p,value=bool(v)) for p,v in fixed["writes"]]
         writes = [dict(bit=p,value=bool(v)) for owner in ("pads","sites")
                   for p,v in plan.get(owner,{}).get(key,{}).items()]
         if writes:
@@ -248,7 +254,7 @@ def prepare(plan):
     with Path("/out/device.toml").open("x") as f:
         for k,v in record.items():
             print(k+"="+toml(v),file=f)
-    inputs = [w for w in drivers if not w.endswith("_hard_gnd")]
+    inputs = [w for w in drivers if not w.endswith("_hard_gnd") and w!=plan.get("constant",{}).get("root")]
     for name in ("base","prune","cut"):
         outputs = sorted(plan["paths"].keys()-({excluded} if name=="prune" else set()))
         board = dict(part=record["part"],package=record["package"],
@@ -262,6 +268,8 @@ def prepare(plan):
                 for dst in outputs:
                     root = plan["target"][dst][2]
                     rhs = "0" if root.endswith("_hard_gnd") else ports[root]
+                    if root == plan.get("constant",{}).get("root"):
+                        rhs = str(plan["constant"]["value"])
                     print("    drive "+ports[dst]+" = "+rhs, file=f)
                 print("}",file=f)
         with Path("/out",name+".json").open("x") as f:

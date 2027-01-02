@@ -92,6 +92,44 @@ def extension(step, ref, incoming):
     return values
 
 
+def constant(plan, item, incoming, used):
+    root,sink,trail = item["root"],item["sink"],item["trail"]
+    check(root not in plan["signals"] and set(trail).isdisjoint(plan["active"]) and
+          trail[-1]==sink and item["links"].keys()==set(trail), "occupied replacement")
+    positions = dict(item["writes"])
+    check(len(positions)==len(item["writes"])==16 and item["value"] in (0,1) and
+          set(positions.values())=={item["value"]}, "not a constant table")
+    check(used.isdisjoint(positions),"overlapping constant")
+    used.update(positions)
+    graph = defaultdict(list)
+    with Path("/full.dmp").open() as file:
+        for line in file:
+            source,sep,dests = line.partition(":")
+            if sep and source.startswith("x"):
+                for d in dests.split():
+                    if d in item["links"]:
+                        graph[d].append(source)
+    added = 0
+    for src,dst in zip([root,*trail[:-1]],trail,strict=True):
+        ref = item["links"][dst]
+        check([a for a in graph[dst] if a in [root,*trail]]==[src],"ambiguous constant arc")
+        incoming[dst] = graph[dst]
+        step = dict(src=src,dst=dst,alias=ref["alias"],owner="constant",status="additional")
+        values = extension(step,ref,incoming)
+        check(used.isdisjoint(values) and values,"constant conductor overlap")
+        plan["active"][dst] = src,values
+        plan["choices"][dst] = {src:values}
+        plan["extras"][dst] = step,ref
+        used.update(values)
+        added+=len(values)
+    plan["target"][sink] = "constant","direct_data",root,root
+    plan["paths"][sink] = list(reversed(trail))
+    plan["signals"][root] = root
+    plan["constant"] = item
+    return dict(value=item["value"],table=len(positions), fields=added,steps=len(trail),
+                terminals=len(plan["paths"]),total=len(used))
+
+
 def expand(report, plan, evidence, rows):
     profiles, locate, incoming, proofs, _ = evidence
     links,pads,upgrades,exits = load()
@@ -199,6 +237,10 @@ def expand(report, plan, evidence, rows):
         contributed=len(links), selected=len(plan["extras"]), fixed=sum(not v for _,v in plan["active"].values()),
         upgrades=len(upgrades), added_to_prior=upgrade_bits, exits=len(exits),
         missing=Counter(v for d in pending.values() for v in d.values()))
+    if Path("/constant.json").exists():
+        check(len(terminals)==460 and plan.get("sites"),"unfinished original")
+        item = json.loads(Path("/constant.json").read_bytes())["constant"]
+        report["variant"] = constant(plan,item,incoming,used)
 
 
 def decode(plan, image, evidence):
@@ -237,6 +279,10 @@ def decode(plan, image, evidence):
     for fields in plan.get("sites",{}).values():
         check({p:at(image,p) for p in fields}==fields, "site setting")
         values.update(fields)
+    if "constant" in plan:
+        for p,v in plan["constant"]["writes"]:
+            check(at(image,p)==v,"constant table")
+            values[p] = v
     return sources,values
 
 
@@ -265,5 +311,8 @@ def faults(plan, raw, evidence):
     for fields in plan.get("sites",{}).values():
         reject("site setting",decode,plan,flip(raw,next(iter(fields))),evidence)
         count["site_outputs"]+=1
+    for p,_ in plan.get("constant",{}).get("writes",[]):
+        reject("constant table",decode,plan,flip(raw,p),evidence)
+        count["constant_rows"]+=1
     check(decode(plan,frames(raw),evidence)==decode(plan,image,evidence),"restoration")
     return count
