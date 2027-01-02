@@ -182,3 +182,15 @@ inputs+=(--functions "$p/serial-logic-plan-1/data/functions.json"
 taskset -c 6 python3 -B -m experiments.stage197.tdroutes.serial.ports \
   --archive "$ARCHIVE" --out "$p/serial-port-map-1"
 ```
+
+### 已有接线上的显式零位
+
+以新的独立字典复查，补充的 SR 关闭位已经由一个实际的接线选择写零，不能累加到寄存器项。仍用原来两份原生交付，不重新生产。把上述数组中的 `serial-state-2` 换成 `serial-state-8` 的同一份设置，另传独立定位的共享位置。
+
+```bash
+"${serial[@]}" --out "$p/serial-integrated-check-9" verify --production "$p/serial-integrated-native-7" \
+  --previous "$p/serial-integrated-native-6" --explicit \
+  --shared "$p/serial-state-8/data/shared.json" "${inputs[@]}"
+```
+
+逐稿检查 2,939 个新增地址在实际器件声明中的归属和数值。分别清掉一项声明、改坏所在帧的一位并修复校验，未改记录沿用完整镜像已通过的核验。直接检查 SR 共享位置在全图恰有一个实际写入者；删声明而不改字节、改变字节而不改声明都须拒绝。首次复核错误地预期共享位由新接线提供，拒绝码实际来自原始校准。保留原件并按该实际接线使用的分支核对。

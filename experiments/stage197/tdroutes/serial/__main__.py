@@ -120,6 +120,11 @@ def worker(args):
         if args.previous:
             require((args.previous/"revision.txt").read_text().strip()==REVISION,"prior revision")
             mount(cmd,args.previous,"previous")
+        if args.explicit:
+            require(args.previous and args.functions and args.registers, "previous configuration required")
+            cmd.extend(["--dir","/explicit"])
+            if args.shared:
+                mount(cmd,args.shared,"shared.json")
     dest = args.out/"data"
     dest.mkdir()
     proc = run([*cmd,"--bind",dest,"/out","/usr/bin/python3","-SB","/serial.py",args.step],
@@ -176,6 +181,8 @@ def main():
     verify = steps.add_parser("verify")
     verify.add_argument("--production", type=Path, required=True)
     verify.add_argument("--previous", type=Path)
+    verify.add_argument("--explicit",action="store_true",help="reject omitted writes against a prior site package")
+    verify.add_argument("--shared",type=Path,help="independently located shared register selector")
     for step in (prepare,verify):
         step.add_argument("--review", type=Path)
         step.add_argument("--aliases", action="store_true")
