@@ -1,0 +1,17 @@
+{
+  "private_fields": 442,
+  "with_clock_pad": 498,
+  "states": 73,
+  "events": 4672,
+  "unambiguous": 73,
+  "aliases": {},
+  "rejected": [
+    "missing pad preset",
+    "shared reset disabled",
+    "SRMODE",
+    "REGSET",
+    "CEMUX",
+    "SRMUX",
+    "SD"
+  ]
+}

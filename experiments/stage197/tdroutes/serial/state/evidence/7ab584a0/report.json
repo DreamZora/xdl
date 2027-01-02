@@ -1,0 +1,17 @@
+{
+  "private_fields": 442,
+  "with_clock_pad": 497,
+  "states": 73,
+  "events": 4544,
+  "unambiguous": 71,
+  "aliases": {
+    "SRMUX": 2
+  },
+  "rejected": [
+    "SRMODE",
+    "REGSET",
+    "CEMUX",
+    "SRMUX",
+    "SD"
+  ]
+}
