@@ -11,3 +11,22 @@
 查看第一次往返的实际引脚后，首条中的“灯的 Q 另经垫内输出寄存器”需要更精确：垫内的 D 是 `!lit`，CE 是 `tick`，和片内 `lit` 同沿更新，不是 Q 直接接 D。原灯只在 `tick` 时翻转，二者的共同初态为零。因此复位后两个物理副本每拍相同；只断开 CE、漏反相或把更新改成 `next pad = lit` 都会造成可见错误。对照沿用位 0…22 的直接 D 输入，另给 `tick`。灯状态和垫的下一拍各用原方程，预期一条异或和一条反相、垫内高有效使能。以现有固定功能描述局部方程，观察模式不为两张表或垫分配未校准的位值；报告不把这两处算入已生成的表项。
 
 改复位值选计数位 0、0 和 22、22 单独、恢复；同一编制包按 `-P INIT=1`、`4194305`、`4194304`、`0`。不改变灯、按键、垫、极性、同域控制或同步器。单处改动都应只影响对应状态的一个复位值。
+
+## 复跑
+
+沿用[灯的时钟试验](systems.md)的私有目录和 `11df2ab2` 原生构建。ORIGINAL 是[位置试验](../tddata/sites.md)记录的 `tddata` 校准目录，含 `labels`、`package/inventory` 与 `train-7e3453f5`，CONTROLS 为[首次 28 份训练](README.md)的 `training.json`。生产只使用既有用户 PNL 分配状态的观察位置，独立校准确定地址，不读取目标传输。
+
+```bash
+registers=(python3 -B -m experiments.stage197.tdclock.registers --kit "$KIT"
+    --original "$ORIGINAL" --stable "$PRIVATE/stable" --controls "$CONTROLS"
+    --clock "$PRIVATE/production")
+"${registers[@]}" generate --out "$PRIVATE/state"
+"${registers[@]}" compare --production "$PRIVATE/state" --history "$HISTORY" --out "$PRIVATE/reset-inputs"
+"${encode[@]}" --inputs "$PRIVATE/reset-inputs/inputs" --out "$PRIVATE/reset-load"
+"${registers[@]}" audit --production "$PRIVATE/state" --moves "$PRIVATE/route-load" \
+    --edits "$PRIVATE/reset-load" --out "$PRIVATE/reset-read"
+python3 -B -m experiments.stage197.tdclock.state_events --kit "$KIT" \
+    --production "$PRIVATE/state" --out "$PRIVATE/reset-events"
+```
+
+查看 [`4936de30` 生成范围](evidence/72ced3c7/inventory.json)、[`72ced3c7` 每稿核对](evidence/72ced3c7/report.json)和[`9b9761e7` 四组事件](evidence/9b9761e7/report.json)。事件只验证受测设计的数字行为，不是从镜像恢复的独立硅模型。

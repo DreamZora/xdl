@@ -1,0 +1,104 @@
+{
+  "faults": [
+    "local assertion",
+    "local assertion",
+    "release wiring",
+    "registered pad",
+    "registered pad",
+    "missing release",
+    "reset control",
+    "reset control",
+    "reset control",
+    "reset control"
+  ],
+  "base": {
+    "changed": 0,
+    "sites": 14,
+    "states": 26,
+    "reset_bits": 68,
+    "absolute": 120,
+    "wrong": 0,
+    "unexplained": 0
+  },
+  "half": {
+    "changed": 10,
+    "sites": 14,
+    "states": 26,
+    "reset_bits": 68,
+    "absolute": 120,
+    "wrong": 0,
+    "unexplained": 0
+  },
+  "column": {
+    "changed": 23,
+    "sites": 14,
+    "states": 26,
+    "reset_bits": 68,
+    "absolute": 120,
+    "wrong": 0,
+    "unexplained": 0
+  },
+  "two": {
+    "changed": 41,
+    "sites": 14,
+    "states": 26,
+    "reset_bits": 68,
+    "absolute": 120,
+    "wrong": 0,
+    "unexplained": 0
+  },
+  "all": {
+    "changed": 47,
+    "sites": 14,
+    "states": 26,
+    "reset_bits": 68,
+    "absolute": 120,
+    "wrong": 0,
+    "unexplained": 0
+  },
+  "restore": {
+    "changed": 0,
+    "sites": 14,
+    "states": 26,
+    "reset_bits": 68,
+    "absolute": 120,
+    "wrong": 0,
+    "unexplained": 0
+  },
+  "low": {
+    "changed": 1,
+    "sites": 14,
+    "states": 26,
+    "reset_bits": 68,
+    "absolute": 120,
+    "wrong": 0,
+    "unexplained": 0
+  },
+  "both": {
+    "changed": 2,
+    "sites": 14,
+    "states": 26,
+    "reset_bits": 68,
+    "absolute": 120,
+    "wrong": 0,
+    "unexplained": 0
+  },
+  "high": {
+    "changed": 1,
+    "sites": 14,
+    "states": 26,
+    "reset_bits": 68,
+    "absolute": 120,
+    "wrong": 0,
+    "unexplained": 0
+  },
+  "undo": {
+    "changed": 0,
+    "sites": 14,
+    "states": 26,
+    "reset_bits": 68,
+    "absolute": 120,
+    "wrong": 0,
+    "unexplained": 0
+  }
+}

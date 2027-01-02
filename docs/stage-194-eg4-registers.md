@@ -1,5 +1,22 @@
 # EG4：让两个寄存器共用真实的控制字段
 
+## 同一份配置里，灯为何有两只寄存器却没有多等一拍？
+
+YADAN 的默认灯用 23 个计数位、一个灯状态、两个复位释放位，TD 区域报告列 26 个片内寄存器。P23 垫内还启用了输出寄存器。追到实际 D、CE 和时钟后，能看到两个并行的更新：
+
+```xumi
+next lit = tick ^ lit
+next pad = tick ? !lit : pad
+```
+
+复位时两者都清零。之后每个有效沿，`tick` 为低时两者保持，为高时两者都取**沿前** `lit` 的反值。直接改为 `next pad = lit` 就会多等一拍。实测[事件序列](../experiments/stage197/tdclock/evidence/9b9761e7/report.json)中，提前放开复位在第 5 项出错，多打一拍或漏反相在第 9 项出错，漏使能在第 11 项出错。四种初值各有 22 个受检事件，覆盖停钟断言和两次重新启动。
+
+[Xumi `11df2ab2`](https://github.com/DreamZora/xumi/actions/runs/53263409507) 将 14 处片内 CLK、一个垫时钟、两级低有效异步置位和业务高有效清零放入同一份观察包。用[实际位置和接线](../experiments/stage197/tdclock/registers.md)核实每个状态位，同片共享时钟沿、SR 模式和极性，故 14 × 3 + 26 = 68 个寄存控制位，加上 52 个时钟选择位。[十份交付](../experiments/stage197/tdclock/evidence/72ced3c7/report.json)共 1,200 个绝对值均相符。换轨仍为 0、10、23、41、47、0 位变化；只改计数第 0 位、两端、最高位、撤回则为 1、2、1、0。每份变化集合均与实际 TD 主帧相同。
+
+[观察设计](../experiments/stage197/tdclock/state.xum)直接给出下拍计数值和 `tick`。它核对了时钟、复位与输出副本，不包含加法器、普通信号布线、垫内专有位和装载设置。此前只用输入输出核对两只寄存器的对照如下。
+
+## 单片双寄存器
+
 **只改 Xumi 的时钟域、复位值和保持方程，八个位置的六项控制都选对了。** 每个位置的五份输入共用一份器件描述。40 份原生交付分别与 TD 核对，240 个实测控制值全部相符。每份 1,259 帧的完整负载差也逐位相同，撤回后原生文件逐字节恢复。
 
 2027-01-02 UTC · EG4S20NG88，NA · TD 2026.2_SP1（6.2.3.218141）· Xumi 0.1.0-alpha.1 [`62cb5261`](https://github.com/DreamZora/xumi/actions/runs/53230644447) · [预登记及复跑](../experiments/stage197/tdclock/generate.md) · [隔离结果 `aa2cef12`](../experiments/stage197/tdclock/evidence/aa2cef12/report.json)

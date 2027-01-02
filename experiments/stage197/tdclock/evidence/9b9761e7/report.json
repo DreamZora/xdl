@@ -1,0 +1,38 @@
+{
+  "revision": "11df2ab2020eb18fb14223bb168cf8bdc366fe177127c91b9688bf4e139100df",
+  "replays": {
+    "0": {
+      "checked": 22,
+      "engine": "interpreter",
+      "events": 23,
+      "status": "ok"
+    },
+    "1": {
+      "checked": 22,
+      "engine": "interpreter",
+      "events": 23,
+      "status": "ok"
+    },
+    "4194305": {
+      "checked": 22,
+      "engine": "interpreter",
+      "events": 23,
+      "status": "ok"
+    },
+    "4194304": {
+      "checked": 22,
+      "engine": "interpreter",
+      "events": 23,
+      "status": "ok"
+    }
+  },
+  "rejected": [
+    "pipeline",
+    "no_enable",
+    "same_polarity",
+    "async",
+    "duplicate",
+    "shared"
+  ],
+  "restored": true
+}
