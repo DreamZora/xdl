@@ -156,7 +156,11 @@ def image_controls(image, case, pins, design, sites, routes, switches):
             rejected.append(_reject("one-hot", _one_hot, value | 2, pad))
             require(_one_hot(value, pad) == stages, "clock delay recovery")
     memory = case == "masked_bank"
-    require(active.keys() == pins.keys() and len(pins) == (55 if memory else 7), "incomplete GateMate pin set")
+    pin_count, ioes_count = {
+        "masked_bank": (55, 47), "pulse_count": (7, 12),
+        "toll": (10, 9), "alarm": (10, 10),
+    }[case]
+    require(active.keys() == pins.keys() and len(pins) == pin_count, "incomplete GateMate pin set")
     inputs = []
     for ordinal, route in enumerate(routes):
         site = sites[route["from"]]
@@ -171,7 +175,7 @@ def image_controls(image, case, pins, design, sites, routes, switches):
             rejected.append(_reject("IOES source", _input, wiring, site, address, value ^ 1))
             require(_input(wiring, site, address, value) == decoded, "IOES recovery")
         inputs.append(dict(route=ordinal, pad=site["pad"], **decoded))
-    require(len(inputs) == (47 if memory else 12), "missing IOES sinks")
+    require(len(inputs) == ioes_count, "missing IOES sinks")
     result = dict(pads=active, input_taps=inputs, rejected=rejected, clock_ball="N14",
                   clock_path=["IO_SB_A8", "IOSEL.IN1", "CLKIN.CLK0", "CLK_REF0", "GLBOUT.GLB0"],
                   external_window_ps=None, delay_in_buffer="unverified")

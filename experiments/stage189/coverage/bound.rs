@@ -26,7 +26,38 @@ struct Corner {
     routes: Vec<Route>,
     cells: Vec<Value>,
     internal: Vec<Value>,
+    #[serde(default)]
+    outputs: Vec<Value>,
+    #[serde(default)]
+    missing_io: Vec<(usize, usize, String)>,
     clock_insertions_ps: BTreeMap<usize, Option<[u32; 2]>>,
+}
+
+fn system_build(dir: &Path, case: &str, variant: &str) -> Build {
+    let files = match case {
+        "toll" => ["toll.xum", "ticket_slot.xum", "fare.xum"],
+        "alarm" => ["alarm.xum", "detector.xum", "sample_log.xum"],
+        _ => unreachable!(),
+    };
+    let sources = files
+        .into_iter()
+        .map(|name| (name.to_owned(), fs::read_to_string(dir.join(name)).unwrap()))
+        .collect();
+    let mut params = xumi::Parameters::new();
+    if variant == "hand" {
+        params.insert("HAND".into(), xumi::Parameter::Bool(true));
+    }
+    let timing = fs::read_to_string(dir.join("window.xumt")).unwrap();
+    Project::default()
+        .build_configured(
+            &sources,
+            files[0],
+            &params,
+            &[("window.xumt", &timing)],
+            &BTreeMap::new(),
+            &BTreeMap::new(),
+        )
+        .unwrap()
 }
 
 fn build(dir: &Path, case: &str) -> Build {
@@ -177,6 +208,8 @@ fn compare(report: &Value, name: &str, expected: &Corner) -> Value {
     let mut observed = BTreeMap::<(usize, &str, &str), Margin>::new();
     let mut clock_checks = BTreeSet::new();
     let mut missing = BTreeMap::<&str, usize>::new();
+    let mut gaps = BTreeSet::new();
+    let mut pads = BTreeMap::new();
     for row in scenario["checks"].as_array().unwrap() {
         let check = row["check"].as_str().unwrap();
         let path = &row["path"];
@@ -192,6 +225,13 @@ fn compare(report: &Value, name: &str, expected: &Corner) -> Value {
             assert_eq!(path["rise_ps"], arrival);
             assert_eq!(path["fall_ps"], arrival);
             assert!(absent && clock_checks.insert((sink, check)));
+            if !expected.outputs.is_empty() {
+                assert!(row["missing"]
+                    .as_str()
+                    .unwrap()
+                    .starts_with("missing pulse requirement at "));
+                assert!(path["minimum_ps"].is_null());
+            }
         } else if path["class"] == "same_clock" {
             assert_eq!(row["clock"], "clk");
             let key = (
@@ -205,6 +245,31 @@ fn compare(report: &Value, name: &str, expected: &Corner) -> Value {
             } else {
                 let slack = row["slack_ps"].as_str().unwrap().parse::<i64>().unwrap();
                 margin.worst = Some(margin.worst.map_or(slack, |prior| prior.min(slack)));
+            }
+        } else if !expected.outputs.is_empty() {
+            let class = path["class"].as_str().unwrap();
+            let from = path["from"].as_u64().unwrap() as usize;
+            let to = path["to"].as_u64().unwrap() as usize;
+            assert_eq!(row["clock"], "clk");
+            assert_eq!(row["launch_rising"], true);
+            assert_eq!(row["capture_rising"], true);
+            let external = match (class, check) {
+                ("output", "hold") => "0",
+                ("input" | "feedthrough", "hold") => "50",
+                ("input" | "output", "setup") => "100",
+                ("feedthrough", "setup") => "200",
+                _ => panic!("unexpected check {row}"),
+            };
+            assert_eq!(path["external_ps"], external);
+            assert_eq!(row["pin"], if class == "input" { "D" } else { "I" });
+            if class == "output" {
+                assert!(!absent);
+                let slack = row["slack_ps"].as_str().unwrap().parse::<i64>().unwrap();
+                assert!(pads.insert((to, check), (from, slack)).is_none());
+            } else {
+                let reason = row["missing"].as_str().unwrap();
+                assert!(reason.starts_with("missing delay on route ") && !reason.contains(';'));
+                assert!(gaps.insert((from, to, class, check)));
             }
         } else {
             assert!(absent, "unconstrained I/O received a margin: {row}");
@@ -248,14 +313,50 @@ fn compare(report: &Value, name: &str, expected: &Corner) -> Value {
         observed.is_empty(),
         "native timing found an unlisted endpoint"
     );
-    json!({"summary":summary,"internal":endpoints,"all_missing_checks":missing,
-        "clock_checks":clock_checks.len(),"total_checks":scenario["checks"].as_array().unwrap().len()})
+    let mut result = json!({"summary":summary,"internal":endpoints,"all_missing_checks":missing,
+        "clock_checks":clock_checks.len(),"total_checks":scenario["checks"].as_array().unwrap().len()});
+    if !expected.outputs.is_empty() {
+        let mut outputs = Vec::new();
+        for kind in ["setup", "hold"] {
+            for endpoint in &expected.outputs {
+                let to = endpoint["to"].as_u64().unwrap() as usize;
+                let (from, actual) = pads.remove(&(to, kind)).unwrap();
+                let field = format!("{kind}_ps");
+                assert_eq!(endpoint[&field], actual, "{name} pad {to} {kind}");
+                assert!(endpoint["paths"]
+                    .as_array()
+                    .unwrap()
+                    .iter()
+                    .any(|p| p["source"] == from && p[&field] == actual));
+                outputs.push(json!({"from":from,"to":to,"check":kind,"worst_ps":actual}));
+            }
+            for (from, to, class) in &expected.missing_io {
+                assert!(gaps.remove(&(*from, *to, class.as_str(), kind)));
+            }
+        }
+        assert!(pads.is_empty() && gaps.is_empty());
+        result["outputs"] = json!(outputs);
+        result["missing_io"] = json!(expected.missing_io);
+    }
+    result
 }
 
 fn verify(device: &Device, graph: &Graph, root: &Path, run: &Value) -> Value {
     let case = run["case"].as_str().unwrap();
     let seed = run["seed"].as_u64().unwrap();
-    let dir = root.join(case).join(seed.to_string());
+    let variant = run["variant"].as_str();
+    let row = if let Some(variant) = variant {
+        root.join(format!("{case}-2"))
+            .join(seed.to_string())
+            .join(variant)
+    } else {
+        root.join(case).join(seed.to_string())
+    };
+    let dir = if variant.is_some() {
+        row.join("chip")
+    } else {
+        row.clone()
+    };
     let receipt: Value =
         serde_json::from_slice(&fs::read(dir.join("report.json")).unwrap()).unwrap();
     for key in [
@@ -275,7 +376,16 @@ fn verify(device: &Device, graph: &Graph, root: &Path, run: &Value) -> Value {
     assert_eq!(run["revision"], device.revision);
     assert_eq!(run["switches_sha256"], device.switches_sha256);
     assert_eq!(run["device_sha256"], receipt["data_sha256"]["device.json"]);
-    let build = build(&root.join(case).join("input"), case);
+    let build = if let Some(variant) = variant {
+        assert_eq!(
+            receipt["config"],
+            json!((variant == "hand").then_some("hand"))
+        );
+        assert_eq!(receipt["top"], case);
+        system_build(&row.join("input"), case, variant)
+    } else {
+        build(&root.join(case).join("input"), case)
+    };
     assert_eq!(build.timing_json(), receipt["constraints"]);
     let circuit: Circuit =
         serde_json::from_slice(&fs::read(dir.join("circuit.json")).unwrap()).unwrap();
@@ -320,7 +430,16 @@ fn verify(device: &Device, graph: &Graph, root: &Path, run: &Value) -> Value {
         let corner = &corners[name];
         assert_eq!(
             corner.internal.len(),
-            if case == "pulse_count" { 4 } else { 11 }
+            if case == "masked_bank" { 11 } else { 4 }
+        );
+        assert_eq!(corner.outputs.len(), if variant.is_some() { 5 } else { 0 });
+        assert_eq!(
+            corner.missing_io.len(),
+            match case {
+                "toll" => 12,
+                "alarm" => 16,
+                _ => 0,
+            }
         );
         comparison.insert(name, compare(&report, name, corner));
     }
@@ -366,17 +485,29 @@ fn verify(device: &Device, graph: &Graph, root: &Path, run: &Value) -> Value {
         report,
         "restoring the hold check did not restore timing"
     );
-    json!({"case":case,"seed":seed,"image_sha256":run["image_sha256"],
+    let mut result = json!({"case":case,"seed":seed,"image_sha256":run["image_sha256"],
         "layout_sha256":run["layout_sha256"],"corners":comparison,
-        "hold_fault":{"site":site,"pin":pin,"detected":true,"restored":true}})
+        "hold_fault":{"site":site,"pin":pin,"detected":true,"restored":true}});
+    if let Some(variant) = variant {
+        result["variant"] = json!(variant);
+    }
+    result
 }
 
 fn main() {
-    let [data, root, coverage, output, revision]: [String; 5] = std::env::args()
-        .skip(1)
+    let mut args = std::env::args().skip(1);
+    let [data, root, coverage, output, revision]: [String; 5] = args
+        .by_ref()
+        .take(5)
         .collect::<Vec<_>>()
         .try_into()
         .unwrap();
+    let systems = match args.next().as_deref() {
+        Some("--systems") => true,
+        None => false,
+        _ => panic!("unexpected timing scope"),
+    };
+    assert!(args.next().is_none());
     let data = Path::new(&data);
     let (device, graph) = Device::read(
         &fs::read(data.join("device.json")).unwrap(),
@@ -388,13 +519,30 @@ fn main() {
     let inputs: Value = serde_json::from_slice(&fs::read(coverage).unwrap()).unwrap();
     assert_eq!(inputs["family"], "gatemate");
     assert_eq!(inputs["revision"], revision);
-    let mut needed: BTreeSet<_> = ["pulse_count", "masked_bank"]
-        .into_iter()
-        .flat_map(|case| [1, 7, 41].into_iter().map(move |seed| (case, seed)))
-        .collect();
+    let mut needed = BTreeSet::new();
+    if systems {
+        assert_eq!(inputs["scope"], "systems195");
+    }
+    for seed in [1, 7, 41] {
+        if systems {
+            for case in ["toll", "alarm"] {
+                for variant in ["default", "hand"] {
+                    needed.insert((case, seed, Some(variant)));
+                }
+            }
+        } else {
+            for case in ["pulse_count", "masked_bank"] {
+                needed.insert((case, seed, None));
+            }
+        }
+    }
     let mut runs = Vec::new();
     for run in inputs["runs"].as_array().unwrap() {
-        let key = (run["case"].as_str().unwrap(), run["seed"].as_u64().unwrap());
+        let key = (
+            run["case"].as_str().unwrap(),
+            run["seed"].as_u64().unwrap(),
+            run["variant"].as_str(),
+        );
         assert!(needed.remove(&key), "unexpected run {key:?}");
         println!("Checking propagated timing on {} seed {}", key.0, key.1);
         runs.push(verify(&device, &graph, Path::new(&root), run));

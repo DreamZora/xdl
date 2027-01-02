@@ -25,3 +25,18 @@
 - 最早增加量 ≥ Cmax + hold − Dmin − 50 ps。
 
 对直通，Cmin、Cmax 均为外部参考零点；输出端计入工程 100 ps/0 ps 预算。共享同一选源位的路径取允许最迟增加量的最小值、所需最早增加量的最大值。负下限保留，不等于实际时延为零。例如 Cmin=5、Cmax=20、Dmin=11、Dmax=49、setup=12、hold=−1，预期上限 99,844 ps、下限 −42 ps。穷举时用反向计算与刚超出 1 ps 的反例核对边界。对脉宽也只报告 50,000 ps 减同端点时钟插入不确定度后还可容纳的最低脉宽要求，真实要求仍未知。均为给定其余上游模型和工程负载下的条件，不是对缺少硅数据的估计。
+
+## 如何复查
+
+在 `targets` 的 GateMate 环境用 `target_scope=195`，先完成同修订的原包整机回放。沿用该作业的 Rust、Peppercorn 与板级输入，宿主另装 OpenSTA，输出目录不得已存在。
+
+```sh
+d="$RUNNER_TEMP/evidence"
+bash experiments/stage189/coverage/gm_systems.sh "$d/systems195" "$d/gm-systems"
+```
+
+- [coverage.json](../experiments/stage189/coverage/gm_systems.py)：`runs[].controls.input_taps` 将输入开关映射到镜像选择位、实际 IOSEL 和路由序号。每角 `ioes_conditions` 给这些位对应的路径、已知小计和剩余预算。按 `pulse_requirement_ceiling_ps` 找各触发器可容纳的要求上界。输入的外部窗口来自工程，不是板级测量。
+- [bound.json](../experiments/stage189/coverage/bound.rs)：复核原始位置和选中路径，再用实际工程重建时钟与端口约束。每角 `internal`、`outputs` 列出寄存器发射的余量，`missing_io` 按源和接收端保留输入及直通，`all_missing_checks` 另含脉宽检查。使用宿主同修订的原生时序库；不向原包写回或生成另一份镜像。
+- [sta.json](../experiments/stage189/coverage/sta.py)：从物理弧建早晚 Liberty，焊盘单独建输出缓冲。只取寄存器发射的路径；`measured`、`stressed` 为 100 ns、1 ns 结果。原计数器和 RAM 走 `target_scope=native`，不传 `--systems`。
+
+[时钟抽头核对](../experiments/stage189/coverage/gm_clock.py)只覆盖 GLB0 到大交换盒的 1,776 个方向与平面组合、162 个 IOSEL 和 32 个 RAM 时钟入口，另核对表 2.76 的 64 个 CPE 位置。[上游直连写法仅见注释](https://github.com/YosysHQ/prjpeppercorn/blob/c9fbd13c7d671a41285d2cc176842a601611ea3e/gatemate/die.py#L4292-L4305)。现有[内存接线](https://github.com/YosysHQ/prjpeppercorn/blob/c9fbd13c7d671a41285d2cc176842a601611ea3e/gatemate/die.py#L4405-L4413)分别给出 GLB0 → RAM.CLOCK1 和 RAM.CLOCKA[1]/CLOCKB[1] → CPE.RAM_I1/I2。后者的桥接时延不能当作前者的抽头时延，也不能凭目的位置推断中间段。其他边缘选择器不在此清单内。
