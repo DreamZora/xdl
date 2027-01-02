@@ -36,11 +36,15 @@ def vectors(signs, mode):
             samples.append(dict(inputs=dict(a=x+512*y, b=513*b), expect=dict(q=value)))
         else:
             en = int(i%3 != 1)
+            samples.append(dict(inputs=dict(clk=0,en=en,x=x,y=y,b=b)))
             if en:
                 state["left"] = value & 262143
             if mode == "first" or en != (mode == "opposite"):
                 state["right"] = value >> 18
-            samples.append(dict(inputs=dict(en=en,x=x,y=y,b=b),expect=state.copy()))
+            edge = dict(inputs=dict(clk=1,en=en,x=x,y=y,b=b))
+            if len(state) == 2:
+                edge["expect"] = state.copy()
+            samples.append(edge)
     return "".join(json.dumps(row)+"\n" for row in samples)
 
 
@@ -63,8 +67,9 @@ def native(args, root):
         flags = [s for key,v in params.items() for s in ("-P", f"{key}={str(v).lower()}")]
         command = [*prefix, "--bind", folder, "/work", "--ro-bind",source,"/top.xum"]
         save_report(folder/"vectors.jsonl", vectors(signs,mode))
-        sim = run([*command,"/xumi","/top.xum",*flags,"--sim","vectors.jsonl"], folder/"sim.log")
-        if sim.returncode or json.loads(sim.stdout.splitlines()[-1])["checked"] != 512:
+        engine = "--sim" if mode == "none" else "--events"
+        sim = run([*command,"/xumi","/top.xum",*flags,engine,"vectors.jsonl"], folder/"sim.log")
+        if sim.returncode or json.loads(sim.stdout.splitlines()[-1])["checked"] != 512-int(mode=="opposite"):
             raise ValueError("simulation "+name)
         save_report(folder/"sim.jsonl",sim.stdout)
         if mode != "none":
