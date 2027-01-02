@@ -28,6 +28,8 @@ def main():
     cli.add_argument("--separate", type=Path, help="with --learn: fixed codebook; with --challenge: fresh designs")
     cli.add_argument("--conductors", type=Path, nargs=4, metavar=("EXTENDED", "SCORE", "SERIAL", "SWITCHES"))
     cli.add_argument("--boundary", type=Path)
+    cli.add_argument("--coverage", type=Path, nargs=3, metavar=("MODEL", "CONTROLS", "CONSTANTS"))
+    cli.add_argument("--new-designs", type=Path)
     args = cli.parse_args()
     os.umask(0o077)
     out = args.out.resolve()
@@ -56,7 +58,11 @@ def main():
     audit_modes = sum(map(bool, (args.boards, args.learn, args.challenge)))
     if args.conductors and not (args.separate and args.learn):
         cli.error("conductors requires learn and separate")
-    if args.boundary and not args.conductors:
+    if args.coverage and not (args.learn or (args.challenge and args.separate and args.boundary)):
+        cli.error("coverage requires training layouts or the three test groups")
+    if args.new_designs and not (args.challenge and args.coverage):
+        cli.error("new designs require a coverage check")
+    if args.boundary and not (args.conductors or args.coverage):
         cli.error("boundary requires conductors")
     if args.separate and not (args.learn or args.challenge):
         cli.error("separate requires learn or challenge")
@@ -77,6 +83,9 @@ def main():
     if args.boards:
         from .board_check import compare
         return compare(args, reader, src, out)
+    if args.coverage:
+        from .coverage_run import coverage
+        return coverage(args, reader, src, out)
     if args.learn or args.challenge:
         from .board_check import extend
         return extend(args, reader, src, out)

@@ -1,0 +1,49 @@
+"""Private driver for the full-grid routing comparison."""
+import json
+
+from ...evidence_output import save_report
+from ..td.reports import require
+from ..tddata.boards import PILOT, OTHERS, RESERVE, FRESH, SERIAL, SWITCHES, SELECTORS, BOUNDARY, ROUTING
+from ..tdpins.compare import run
+from .board_check import inspect, mount
+
+
+def coverage(args, reader, src, out):
+    measured, controls, constants = args.coverage
+    for name in ("coverage", "separate", "sources"):
+        reader.extend(["--ro-bind", src/f"tdroutes/{name}.py", f"/{name}.py"])
+    reader.extend(["--ro-bind", measured.resolve()/"fields", "/learned",
+                   "--ro-bind", controls.resolve(), "/controls.json",
+                   "--ro-bind", constants.resolve(), "/constants.json"])
+    cmd = ["/usr/bin/python3", "-SB", "/coverage.py"]
+    if args.learn:
+        groups = dict(training=PILOT+OTHERS+RESERVE+FRESH)
+        inputs = mount(args, reader, src, out, groups, zip(
+            args.learn, (PILOT, OTHERS, RESERVE, FRESH), strict=True))
+        model = out/"model"
+        model.mkdir()
+        result = run([*reader, *inputs, "--bind", model, "/model", *cmd], out/"learn.log")
+        require(result.returncode == 0, "field extraction failed")
+        save_report(out/"learn.json", result.stdout)
+        return
+
+    candidate, serial, switches = args.challenge
+    folders = [(serial, SERIAL), (switches, SWITCHES), (args.separate, SELECTORS), (args.boundary, BOUNDARY)]
+    groups = dict(original=SERIAL+SWITCHES, selectors=SELECTORS, boundary=BOUNDARY)
+    if args.new_designs:
+        groups["new"] = ROUTING
+        folders.append((args.new_designs, ROUTING))
+    inputs = mount(args, reader, src, out, groups, folders)
+    reader.extend(["--ro-bind", candidate.resolve()/"model", "/profiles"])
+    predicted, inspected = out/"predicted", out/"inspected"
+    predicted.mkdir()
+    inspected.mkdir()
+    prep = run([*reader, "--bind", predicted, "/predict", *cmd], out/"predict.log")
+    require(prep.returncode == 0, "grid prediction failed")
+    save_report(out/"plan.json", prep.stdout)
+    result = run([*reader, *inputs, "--ro-bind", predicted, "/predict", "--bind", inspected, "/inspect",
+                  *cmd], out/"check.log")
+    require(result.returncode == 0, "grid comparison failed")
+    save_report(out/"report.json", result.stdout)
+    inspect(args.kit, out, [(folder, case) for folder, group in folders for case in group],
+            json.loads(result.stdout)["total"])
