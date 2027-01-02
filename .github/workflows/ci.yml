@@ -188,7 +188,7 @@ jobs:
           python3 -B -m experiments.stage194.targets.xc7_transport target/release/xumi "$RUNNER_TEMP/hardware/xc7-transport"
       - name: Read the unmodified packets with upstream bitread
         run: |
-          sudo apt-get install -y --no-install-recommends build-essential cmake ninja-build libabsl-dev libyaml-cpp-dev libgflags-dev
+          sudo apt-get install -y --no-install-recommends build-essential cmake ninja-build libabsl-dev libyaml-cpp-dev libgflags-dev liblzma-dev
           bash experiments/stage194/targets/xray/check.sh "$RUNNER_TEMP/hardware/xc7-transport" "$RUNNER_TEMP/xray"
       - name: Route four CPG236 balls through a logic table
         if: "!cancelled() && steps.profiles.outcome == 'success'"
@@ -212,6 +212,10 @@ jobs:
           python3 -B -m experiments.stage194.targets.cv_bank target/release/xumi "$RUNNER_TEMP/hardware/cv-bank"
           python3 -B -m experiments.stage194.targets.cv_transport target/release/xumi "$RUNNER_TEMP/hardware/cv-transport"
           python3 -B -m experiments.stage194.targets.cv_periphery target/release/xumi "$RUNNER_TEMP/hardware/cv-periphery"
+      - name: Reconstruct uncompressed transport and compare with Mistral
+        if: "!cancelled() && steps.profiles.outcome == 'success'"
+        run: |
+          bash experiments/stage194/targets/cv-options/check.sh target/release/xumi "$RUNNER_TEMP/hardware/cv-options" "$RUNNER_TEMP/mistral"
       - name: Compare simultaneous logic passes and shared branches
         if: "!cancelled() && steps.profiles.outcome == 'success'"
         run: python3 -B -m experiments.stage188.pass_lut target/release/xumi "$RUNNER_TEMP/hardware/pass-lut"
