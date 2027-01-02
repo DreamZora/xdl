@@ -12,3 +12,22 @@
 - **联合与跨址。** 分别验证两路选择 5 输入、两组 F/FX 同时求和、两路 D/E 和 C/MI 联动、全部进位相关选择及恢复。仅按先前固定的 [M 表平移](../../tddata/sites.md)预测 x38y4 两片 L 的选择值与完整变化集合。禁止把联合或异址结果用于初次训练。若无关设置也变动，保留首差，只给出原环境结果，先明确原因再另行试验。对同时启用两组物理位的 `FUNC5`、`SUM` 等按选项比对**整组**码；不能逐一解释为独立开关。
 - **真实进位上下文。** 在手写灯中间相邻两片保持四张表与所有布线，只切一个和输出到对应的 LUTF 或 LUTG；另切两组选项、只切 MODE、只换 DEMUX、撤回。校准预期须对真实设置和实际主帧差分同样成立，未重现的选项不写入原生包。另对五个 FCO→FCI 连接各自移除一条完整专线记录，再移除全部；除指定移除和物理临时编号外不得改变任何接脚与接法。若配置无差仅说明该传输未给出单独的链路选择，不能宣称硬件不需要进位或寄存器间自动连通。
 - **Xumi 交付。** 仅使用 [Actions 53278589939](https://github.com/DreamZora/xumi/actions/runs/53278589939) 的 `d1bfd340`。把可外推且可区分的选择用 schema 2 站点写位附着于对应段或逻辑出口；不为未声明项补默认，不将手写灯参考或 TD 位流用于原生外围，不覆盖既有地址。保持分频灯编制包的 2,927 个位置和七稿的实际拓扑，逐份比对每个绝对值、相对首稿的 1,259 帧负载变化（0、2、49、51、51、2、0）和恢复。分别从实际字节核对新增选择与原来 51 张表，检查原生单元与两份灯副本。缺声明、置反、错片或同址相反写入、签名不变却换错出口都须检出。读回反例须重算校验。对相同声明的[其他真实布局](history/README.md)另行统计。这些实验不能替代全片布线与未公开的延迟、上电或硅验证。
+
+## 在许可内的 TD 同机环境复跑
+
+ARCHIVE 为已有的私有归档根，原件子目录见[挂载表](__main__.py)，包含两处双寄存器第二轮、手写灯稳定重载和已验证的 M 表训练。TD 和 LICENSE_DIR 指向本机授权程序、许可目录。仅用普通命令行在断网环境中运行，脚本不挂载设备。NEW 为新的私有空目录。先在隔离环境从用户 PNL 生成每次仅改目标属性的控制，四组分别运行，保留失败并继续独立输入：
+
+```bash
+export ARCHIVE TD LICENSE_DIR
+run=(taskset -c 3 python3 -B -m experiments.stage197.tdcarry.modes --archive "$ARCHIVE")
+"${run[@]}" --out "$NEW/plan" prepare
+mkdir "$NEW/reloads"
+for label in train remote chain breaks; do
+    bash experiments/stage197/tdcarry/modes/capture.sh "$NEW/plan" "$NEW/reloads" "$label"
+done
+pairs=(--inputs "$NEW/plan" --captured "$NEW/reloads")
+"${run[@]}" --out "$NEW/train" train "${pairs[@]}"
+"${run[@]}" --out "$NEW/verify" verify "${pairs[@]}" --calibrated "$NEW/train"
+```
+
+训练和复查只共享 `train/data/controls.json`，不共享异址的实际取值。每个字段按其相对此逻辑块第一张表地址的有符号偏移记录；同一选项的所有位置组成一个整体。读 `train/report.json` 的单改和联合差集；再核 `verify/report.json` 的异址、整机改动和专线差集。不从无差异推导选择码。
