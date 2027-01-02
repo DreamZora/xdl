@@ -1,0 +1,1161 @@
+{
+  "revision": "6b93cfcca21d6549f7347f6cde1d2dee9b0c1ed8e0d501b05ed919025c0a2977",
+  "database": "f4pga/prjxray-db/0a0addedd73e7e4139d52a6d8db4258763e0f1f3",
+  "part": "xc7a35tcpg236-1",
+  "inputs": [
+    "https://raw.githubusercontent.com/f4pga/prjxray-db/0a0addedd73e7e4139d52a6d8db4258763e0f1f3/artix7/mapping/parts.yaml",
+    "https://raw.githubusercontent.com/f4pga/prjxray-db/0a0addedd73e7e4139d52a6d8db4258763e0f1f3/artix7/mapping/devices.yaml",
+    "https://raw.githubusercontent.com/f4pga/prjxray-db/0a0addedd73e7e4139d52a6d8db4258763e0f1f3/artix7/xc7a35tcpg236-1/part.json",
+    "https://raw.githubusercontent.com/f4pga/prjxray-db/0a0addedd73e7e4139d52a6d8db4258763e0f1f3/artix7/xc7a50t/tilegrid.json",
+    "https://raw.githubusercontent.com/f4pga/prjxray-db/0a0addedd73e7e4139d52a6d8db4258763e0f1f3/artix7/xc7a35tcpg236-1/package_pins.csv",
+    "https://raw.githubusercontent.com/f4pga/prjxray-db/0a0addedd73e7e4139d52a6d8db4258763e0f1f3/artix7/xc7a50t/tileconn.json",
+    "https://raw.githubusercontent.com/f4pga/prjxray-db/0a0addedd73e7e4139d52a6d8db4258763e0f1f3/artix7/tile_type_LIOB33.json",
+    "https://raw.githubusercontent.com/f4pga/prjxray-db/0a0addedd73e7e4139d52a6d8db4258763e0f1f3/artix7/tile_type_LIOI3.json",
+    "https://raw.githubusercontent.com/f4pga/prjxray-db/0a0addedd73e7e4139d52a6d8db4258763e0f1f3/artix7/ppips_lioi3.db",
+    "https://raw.githubusercontent.com/f4pga/prjxray-db/0a0addedd73e7e4139d52a6d8db4258763e0f1f3/artix7/tile_type_IO_INT_INTERFACE_L.json",
+    "https://raw.githubusercontent.com/f4pga/prjxray-db/0a0addedd73e7e4139d52a6d8db4258763e0f1f3/artix7/ppips_io_int_interface_l.db",
+    "https://raw.githubusercontent.com/f4pga/prjxray-db/0a0addedd73e7e4139d52a6d8db4258763e0f1f3/artix7/tile_type_INT_L.json",
+    "https://raw.githubusercontent.com/f4pga/prjxray-db/0a0addedd73e7e4139d52a6d8db4258763e0f1f3/artix7/ppips_int_l.db",
+    "https://raw.githubusercontent.com/f4pga/prjxray-db/0a0addedd73e7e4139d52a6d8db4258763e0f1f3/artix7/tile_type_CLBLL_L.json",
+    "https://raw.githubusercontent.com/f4pga/prjxray-db/0a0addedd73e7e4139d52a6d8db4258763e0f1f3/artix7/ppips_clbll_l.db",
+    "https://raw.githubusercontent.com/f4pga/prjxray-db/0a0addedd73e7e4139d52a6d8db4258763e0f1f3/artix7/xc7a35tcpg236-1/part.json",
+    "https://raw.githubusercontent.com/f4pga/prjxray-db/0a0addedd73e7e4139d52a6d8db4258763e0f1f3/artix7/segbits_liob33.db",
+    "https://raw.githubusercontent.com/f4pga/prjxray-db/0a0addedd73e7e4139d52a6d8db4258763e0f1f3/artix7/segbits_lioi3.db",
+    "https://raw.githubusercontent.com/f4pga/prjxray-db/0a0addedd73e7e4139d52a6d8db4258763e0f1f3/artix7/segbits_int_l.db",
+    "https://raw.githubusercontent.com/f4pga/prjxray-db/0a0addedd73e7e4139d52a6d8db4258763e0f1f3/artix7/segbits_clbll_l.db"
+  ],
+  "rejections": [
+    {
+      "field": "K17 site",
+      "actual": "IOB_X0Y26",
+      "expected": "IOB_X0Y25"
+    },
+    {
+      "field": "LIOB33_X0Y25.IOB_IBUF1 = LIOI3_X0Y25.LIOI_IBUF0",
+      "actual": 0,
+      "expected": 1
+    },
+    {
+      "field": "K17 direct",
+      "actual": false,
+      "expected": true
+    },
+    {
+      "field": "drive",
+      "actual": false,
+      "expected": true
+    },
+    {
+      "field": "enable leg",
+      "actual": [],
+      "expected": [
+        "GFAN1"
+      ]
+    },
+    {
+      "field": "output source",
+      "actual": [
+        "WW2END0"
+      ],
+      "expected": [
+        "NN2END1"
+      ]
+    },
+    {
+      "field": "physical row 0",
+      "actual": 1,
+      "expected": 0
+    },
+    {
+      "field": "unexpected ones",
+      "actual": 1,
+      "expected": 0
+    },
+    {
+      "field": "ball",
+      "actual": "M18",
+      "expected": "M19"
+    },
+    {
+      "field": "physical row 4",
+      "actual": 1,
+      "expected": 0
+    }
+  ],
+  "decoded": {
+    "direct": {
+      "pins": {
+        "a": "K17",
+        "b": "L17",
+        "q": "M19"
+      },
+      "change": false,
+      "ports": {
+        "I2": "K17",
+        "I4": "L17"
+      },
+      "crc32c": "98bc2e92",
+      "frames": 5408,
+      "words": 546208,
+      "nonzero_ecc": 25,
+      "active_addresses": [
+        "00400000",
+        "00400001",
+        "0040000a",
+        "0040000e",
+        "0040000f",
+        "00400010",
+        "00400015",
+        "00400018",
+        "00400019",
+        "0040001c",
+        "0040001d",
+        "0040001e",
+        "0040001f",
+        "00400020",
+        "00400021",
+        "00400026",
+        "00400027",
+        "00400108",
+        "0040010b",
+        "0040010f",
+        "00400111",
+        "00400113",
+        "00400117",
+        "00400118",
+        "00400119",
+        "0040011a",
+        "0040011b",
+        "0040011c",
+        "0040011d"
+      ],
+      "a3": "K17",
+      "a5": "L17",
+      "output": "M19",
+      "init": "0000f0f00000f0f0",
+      "rows": 64,
+      "enabled": [
+        [
+          "ILOGIC_X0Y25.D",
+          "INT_L_X0Y25.LOGIC_OUTS_L18"
+        ],
+        [
+          "ILOGIC_X0Y26.D",
+          "INT_L_X0Y26.LOGIC_OUTS_L18"
+        ],
+        [
+          "INT_L_X0Y25.LOGIC_OUTS_L18",
+          "INT_L_X2Y25.EE2END0"
+        ],
+        [
+          "INT_L_X0Y25.WW2END0",
+          "INT_L_X0Y27.NN2END1"
+        ],
+        [
+          "INT_L_X0Y26.LOGIC_OUTS_L18",
+          "INT_L_X2Y26.EE2END0"
+        ],
+        [
+          "INT_L_X0Y27.NN2END1",
+          "OLOGIC_X0Y27.D1"
+        ],
+        [
+          "INT_L_X2Y25.EE2END0",
+          "CLBLL_L_A3"
+        ],
+        [
+          "INT_L_X2Y25.LOGIC_OUTS_L8",
+          "INT_L_X0Y25.WW2END0"
+        ],
+        [
+          "INT_L_X2Y25.SL1END0",
+          "CLBLL_L_A5"
+        ],
+        [
+          "INT_L_X2Y26.EE2END0",
+          "INT_L_X2Y25.SL1END0"
+        ],
+        [
+          "OLOGIC_X0Y27.D1",
+          "IOB_X0Y27.O"
+        ]
+      ],
+      "ones": 70
+    },
+    "K17-M19": {
+      "pins": {
+        "a": "K17",
+        "b": "L17",
+        "q": "M19"
+      },
+      "change": false,
+      "ports": {
+        "I2": "K17",
+        "I4": "L17"
+      },
+      "crc32c": "98bc2e92",
+      "frames": 5408,
+      "words": 546208,
+      "nonzero_ecc": 25,
+      "active_addresses": [
+        "00400000",
+        "00400001",
+        "0040000a",
+        "0040000e",
+        "0040000f",
+        "00400010",
+        "00400015",
+        "00400018",
+        "00400019",
+        "0040001c",
+        "0040001d",
+        "0040001e",
+        "0040001f",
+        "00400020",
+        "00400021",
+        "00400026",
+        "00400027",
+        "00400108",
+        "0040010b",
+        "0040010f",
+        "00400111",
+        "00400113",
+        "00400117",
+        "00400118",
+        "00400119",
+        "0040011a",
+        "0040011b",
+        "0040011c",
+        "0040011d"
+      ],
+      "a3": "K17",
+      "a5": "L17",
+      "output": "M19",
+      "init": "0000f0f00000f0f0",
+      "rows": 64,
+      "enabled": [
+        [
+          "ILOGIC_X0Y25.D",
+          "INT_L_X0Y25.LOGIC_OUTS_L18"
+        ],
+        [
+          "ILOGIC_X0Y26.D",
+          "INT_L_X0Y26.LOGIC_OUTS_L18"
+        ],
+        [
+          "INT_L_X0Y25.LOGIC_OUTS_L18",
+          "INT_L_X2Y25.EE2END0"
+        ],
+        [
+          "INT_L_X0Y25.WW2END0",
+          "INT_L_X0Y27.NN2END1"
+        ],
+        [
+          "INT_L_X0Y26.LOGIC_OUTS_L18",
+          "INT_L_X2Y26.EE2END0"
+        ],
+        [
+          "INT_L_X0Y27.NN2END1",
+          "OLOGIC_X0Y27.D1"
+        ],
+        [
+          "INT_L_X2Y25.EE2END0",
+          "CLBLL_L_A3"
+        ],
+        [
+          "INT_L_X2Y25.LOGIC_OUTS_L8",
+          "INT_L_X0Y25.WW2END0"
+        ],
+        [
+          "INT_L_X2Y25.SL1END0",
+          "CLBLL_L_A5"
+        ],
+        [
+          "INT_L_X2Y26.EE2END0",
+          "INT_L_X2Y25.SL1END0"
+        ],
+        [
+          "OLOGIC_X0Y27.D1",
+          "IOB_X0Y27.O"
+        ]
+      ],
+      "ones": 70
+    },
+    "K17-M19-changed": {
+      "pins": {
+        "a": "K17",
+        "b": "L17",
+        "q": "M19"
+      },
+      "change": true,
+      "ports": {
+        "I2": "K17",
+        "I4": "L17"
+      },
+      "crc32c": "f2c32b7e",
+      "frames": 5408,
+      "words": 546208,
+      "nonzero_ecc": 25,
+      "active_addresses": [
+        "00400000",
+        "00400001",
+        "0040000a",
+        "0040000e",
+        "0040000f",
+        "00400010",
+        "00400015",
+        "00400018",
+        "00400019",
+        "0040001c",
+        "0040001d",
+        "0040001e",
+        "0040001f",
+        "00400020",
+        "00400021",
+        "00400026",
+        "00400027",
+        "00400108",
+        "0040010b",
+        "0040010f",
+        "00400111",
+        "00400113",
+        "00400117",
+        "00400118",
+        "00400119",
+        "0040011a",
+        "0040011b",
+        "0040011c",
+        "0040011d"
+      ],
+      "a3": "K17",
+      "a5": "L17",
+      "output": "M19",
+      "init": "0f0ff0f00f0ff0f0",
+      "rows": 64,
+      "enabled": [
+        [
+          "ILOGIC_X0Y25.D",
+          "INT_L_X0Y25.LOGIC_OUTS_L18"
+        ],
+        [
+          "ILOGIC_X0Y26.D",
+          "INT_L_X0Y26.LOGIC_OUTS_L18"
+        ],
+        [
+          "INT_L_X0Y25.LOGIC_OUTS_L18",
+          "INT_L_X2Y25.EE2END0"
+        ],
+        [
+          "INT_L_X0Y25.WW2END0",
+          "INT_L_X0Y27.NN2END1"
+        ],
+        [
+          "INT_L_X0Y26.LOGIC_OUTS_L18",
+          "INT_L_X2Y26.EE2END0"
+        ],
+        [
+          "INT_L_X0Y27.NN2END1",
+          "OLOGIC_X0Y27.D1"
+        ],
+        [
+          "INT_L_X2Y25.EE2END0",
+          "CLBLL_L_A3"
+        ],
+        [
+          "INT_L_X2Y25.LOGIC_OUTS_L8",
+          "INT_L_X0Y25.WW2END0"
+        ],
+        [
+          "INT_L_X2Y25.SL1END0",
+          "CLBLL_L_A5"
+        ],
+        [
+          "INT_L_X2Y26.EE2END0",
+          "INT_L_X2Y25.SL1END0"
+        ],
+        [
+          "OLOGIC_X0Y27.D1",
+          "IOB_X0Y27.O"
+        ]
+      ],
+      "ones": 86
+    },
+    "K17-M18": {
+      "pins": {
+        "a": "K17",
+        "b": "L17",
+        "q": "M18"
+      },
+      "change": false,
+      "ports": {
+        "I2": "K17",
+        "I4": "L17"
+      },
+      "crc32c": "09ecf505",
+      "frames": 5408,
+      "words": 546208,
+      "nonzero_ecc": 27,
+      "active_addresses": [
+        "00400000",
+        "00400001",
+        "00400008",
+        "0040000a",
+        "0040000e",
+        "0040000f",
+        "00400012",
+        "00400015",
+        "00400017",
+        "00400018",
+        "00400019",
+        "0040001c",
+        "0040001d",
+        "0040001e",
+        "0040001f",
+        "00400020",
+        "00400021",
+        "00400026",
+        "00400027",
+        "00400108",
+        "0040010b",
+        "0040010f",
+        "00400111",
+        "00400113",
+        "00400117",
+        "00400118",
+        "00400119",
+        "0040011a",
+        "0040011b",
+        "0040011c",
+        "0040011d"
+      ],
+      "a3": "K17",
+      "a5": "L17",
+      "output": "M18",
+      "init": "0000f0f00000f0f0",
+      "rows": 64,
+      "enabled": [
+        [
+          "ILOGIC_X0Y25.D",
+          "INT_L_X0Y25.LOGIC_OUTS_L18"
+        ],
+        [
+          "ILOGIC_X0Y26.D",
+          "INT_L_X0Y26.LOGIC_OUTS_L18"
+        ],
+        [
+          "INT_L_X0Y25.LOGIC_OUTS_L18",
+          "INT_L_X2Y25.EE2END0"
+        ],
+        [
+          "INT_L_X0Y25.WW2END0",
+          "INT_L_X0Y27.NN2END1"
+        ],
+        [
+          "INT_L_X0Y26.LOGIC_OUTS_L18",
+          "INT_L_X2Y26.EE2END0"
+        ],
+        [
+          "INT_L_X0Y27.NN2END1",
+          "INT_L_X0Y28.NR1END1"
+        ],
+        [
+          "INT_L_X0Y28.NR1END1",
+          "OLOGIC_X0Y28.D1"
+        ],
+        [
+          "INT_L_X2Y25.EE2END0",
+          "CLBLL_L_A3"
+        ],
+        [
+          "INT_L_X2Y25.LOGIC_OUTS_L8",
+          "INT_L_X0Y25.WW2END0"
+        ],
+        [
+          "INT_L_X2Y25.SL1END0",
+          "CLBLL_L_A5"
+        ],
+        [
+          "INT_L_X2Y26.EE2END0",
+          "INT_L_X2Y25.SL1END0"
+        ],
+        [
+          "OLOGIC_X0Y28.D1",
+          "IOB_X0Y28.O"
+        ]
+      ],
+      "ones": 74
+    },
+    "K17-M18-changed": {
+      "pins": {
+        "a": "K17",
+        "b": "L17",
+        "q": "M18"
+      },
+      "change": true,
+      "ports": {
+        "I2": "K17",
+        "I4": "L17"
+      },
+      "crc32c": "6393f0e9",
+      "frames": 5408,
+      "words": 546208,
+      "nonzero_ecc": 27,
+      "active_addresses": [
+        "00400000",
+        "00400001",
+        "00400008",
+        "0040000a",
+        "0040000e",
+        "0040000f",
+        "00400012",
+        "00400015",
+        "00400017",
+        "00400018",
+        "00400019",
+        "0040001c",
+        "0040001d",
+        "0040001e",
+        "0040001f",
+        "00400020",
+        "00400021",
+        "00400026",
+        "00400027",
+        "00400108",
+        "0040010b",
+        "0040010f",
+        "00400111",
+        "00400113",
+        "00400117",
+        "00400118",
+        "00400119",
+        "0040011a",
+        "0040011b",
+        "0040011c",
+        "0040011d"
+      ],
+      "a3": "K17",
+      "a5": "L17",
+      "output": "M18",
+      "init": "0f0ff0f00f0ff0f0",
+      "rows": 64,
+      "enabled": [
+        [
+          "ILOGIC_X0Y25.D",
+          "INT_L_X0Y25.LOGIC_OUTS_L18"
+        ],
+        [
+          "ILOGIC_X0Y26.D",
+          "INT_L_X0Y26.LOGIC_OUTS_L18"
+        ],
+        [
+          "INT_L_X0Y25.LOGIC_OUTS_L18",
+          "INT_L_X2Y25.EE2END0"
+        ],
+        [
+          "INT_L_X0Y25.WW2END0",
+          "INT_L_X0Y27.NN2END1"
+        ],
+        [
+          "INT_L_X0Y26.LOGIC_OUTS_L18",
+          "INT_L_X2Y26.EE2END0"
+        ],
+        [
+          "INT_L_X0Y27.NN2END1",
+          "INT_L_X0Y28.NR1END1"
+        ],
+        [
+          "INT_L_X0Y28.NR1END1",
+          "OLOGIC_X0Y28.D1"
+        ],
+        [
+          "INT_L_X2Y25.EE2END0",
+          "CLBLL_L_A3"
+        ],
+        [
+          "INT_L_X2Y25.LOGIC_OUTS_L8",
+          "INT_L_X0Y25.WW2END0"
+        ],
+        [
+          "INT_L_X2Y25.SL1END0",
+          "CLBLL_L_A5"
+        ],
+        [
+          "INT_L_X2Y26.EE2END0",
+          "INT_L_X2Y25.SL1END0"
+        ],
+        [
+          "OLOGIC_X0Y28.D1",
+          "IOB_X0Y28.O"
+        ]
+      ],
+      "ones": 90
+    },
+    "L17-M19": {
+      "pins": {
+        "a": "L17",
+        "b": "K17",
+        "q": "M19"
+      },
+      "change": false,
+      "ports": {
+        "I2": "L17",
+        "I4": "K17"
+      },
+      "crc32c": "00efe6e0",
+      "frames": 5408,
+      "words": 546208,
+      "nonzero_ecc": 25,
+      "active_addresses": [
+        "00400000",
+        "00400001",
+        "0040000a",
+        "0040000e",
+        "0040000f",
+        "00400010",
+        "00400015",
+        "00400018",
+        "00400019",
+        "0040001c",
+        "0040001d",
+        "0040001e",
+        "0040001f",
+        "00400020",
+        "00400021",
+        "00400026",
+        "00400027",
+        "00400108",
+        "0040010b",
+        "0040010f",
+        "00400110",
+        "00400113",
+        "00400116",
+        "00400118",
+        "00400119",
+        "0040011a",
+        "0040011b",
+        "0040011c",
+        "0040011d"
+      ],
+      "a3": "L17",
+      "a5": "K17",
+      "output": "M19",
+      "init": "0000f0f00000f0f0",
+      "rows": 64,
+      "enabled": [
+        [
+          "ILOGIC_X0Y25.D",
+          "INT_L_X0Y25.LOGIC_OUTS_L18"
+        ],
+        [
+          "ILOGIC_X0Y26.D",
+          "INT_L_X0Y26.LOGIC_OUTS_L18"
+        ],
+        [
+          "INT_L_X0Y25.LOGIC_OUTS_L18",
+          "INT_L_X2Y25.EE2END0"
+        ],
+        [
+          "INT_L_X0Y25.WW2END0",
+          "INT_L_X0Y27.NN2END1"
+        ],
+        [
+          "INT_L_X0Y26.LOGIC_OUTS_L18",
+          "INT_L_X2Y26.EE2END0"
+        ],
+        [
+          "INT_L_X0Y27.NN2END1",
+          "OLOGIC_X0Y27.D1"
+        ],
+        [
+          "INT_L_X2Y25.EE2END0",
+          "CLBLL_L_A5"
+        ],
+        [
+          "INT_L_X2Y25.LOGIC_OUTS_L8",
+          "INT_L_X0Y25.WW2END0"
+        ],
+        [
+          "INT_L_X2Y25.SL1END0",
+          "CLBLL_L_A3"
+        ],
+        [
+          "INT_L_X2Y26.EE2END0",
+          "INT_L_X2Y25.SL1END0"
+        ],
+        [
+          "OLOGIC_X0Y27.D1",
+          "IOB_X0Y27.O"
+        ]
+      ],
+      "ones": 70
+    },
+    "L17-M19-changed": {
+      "pins": {
+        "a": "L17",
+        "b": "K17",
+        "q": "M19"
+      },
+      "change": true,
+      "ports": {
+        "I2": "L17",
+        "I4": "K17"
+      },
+      "crc32c": "6a90e30c",
+      "frames": 5408,
+      "words": 546208,
+      "nonzero_ecc": 25,
+      "active_addresses": [
+        "00400000",
+        "00400001",
+        "0040000a",
+        "0040000e",
+        "0040000f",
+        "00400010",
+        "00400015",
+        "00400018",
+        "00400019",
+        "0040001c",
+        "0040001d",
+        "0040001e",
+        "0040001f",
+        "00400020",
+        "00400021",
+        "00400026",
+        "00400027",
+        "00400108",
+        "0040010b",
+        "0040010f",
+        "00400110",
+        "00400113",
+        "00400116",
+        "00400118",
+        "00400119",
+        "0040011a",
+        "0040011b",
+        "0040011c",
+        "0040011d"
+      ],
+      "a3": "L17",
+      "a5": "K17",
+      "output": "M19",
+      "init": "0f0ff0f00f0ff0f0",
+      "rows": 64,
+      "enabled": [
+        [
+          "ILOGIC_X0Y25.D",
+          "INT_L_X0Y25.LOGIC_OUTS_L18"
+        ],
+        [
+          "ILOGIC_X0Y26.D",
+          "INT_L_X0Y26.LOGIC_OUTS_L18"
+        ],
+        [
+          "INT_L_X0Y25.LOGIC_OUTS_L18",
+          "INT_L_X2Y25.EE2END0"
+        ],
+        [
+          "INT_L_X0Y25.WW2END0",
+          "INT_L_X0Y27.NN2END1"
+        ],
+        [
+          "INT_L_X0Y26.LOGIC_OUTS_L18",
+          "INT_L_X2Y26.EE2END0"
+        ],
+        [
+          "INT_L_X0Y27.NN2END1",
+          "OLOGIC_X0Y27.D1"
+        ],
+        [
+          "INT_L_X2Y25.EE2END0",
+          "CLBLL_L_A5"
+        ],
+        [
+          "INT_L_X2Y25.LOGIC_OUTS_L8",
+          "INT_L_X0Y25.WW2END0"
+        ],
+        [
+          "INT_L_X2Y25.SL1END0",
+          "CLBLL_L_A3"
+        ],
+        [
+          "INT_L_X2Y26.EE2END0",
+          "INT_L_X2Y25.SL1END0"
+        ],
+        [
+          "OLOGIC_X0Y27.D1",
+          "IOB_X0Y27.O"
+        ]
+      ],
+      "ones": 86
+    },
+    "L17-M18": {
+      "pins": {
+        "a": "L17",
+        "b": "K17",
+        "q": "M18"
+      },
+      "change": false,
+      "ports": {
+        "I2": "L17",
+        "I4": "K17"
+      },
+      "crc32c": "91bf3d77",
+      "frames": 5408,
+      "words": 546208,
+      "nonzero_ecc": 27,
+      "active_addresses": [
+        "00400000",
+        "00400001",
+        "00400008",
+        "0040000a",
+        "0040000e",
+        "0040000f",
+        "00400012",
+        "00400015",
+        "00400017",
+        "00400018",
+        "00400019",
+        "0040001c",
+        "0040001d",
+        "0040001e",
+        "0040001f",
+        "00400020",
+        "00400021",
+        "00400026",
+        "00400027",
+        "00400108",
+        "0040010b",
+        "0040010f",
+        "00400110",
+        "00400113",
+        "00400116",
+        "00400118",
+        "00400119",
+        "0040011a",
+        "0040011b",
+        "0040011c",
+        "0040011d"
+      ],
+      "a3": "L17",
+      "a5": "K17",
+      "output": "M18",
+      "init": "0000f0f00000f0f0",
+      "rows": 64,
+      "enabled": [
+        [
+          "ILOGIC_X0Y25.D",
+          "INT_L_X0Y25.LOGIC_OUTS_L18"
+        ],
+        [
+          "ILOGIC_X0Y26.D",
+          "INT_L_X0Y26.LOGIC_OUTS_L18"
+        ],
+        [
+          "INT_L_X0Y25.LOGIC_OUTS_L18",
+          "INT_L_X2Y25.EE2END0"
+        ],
+        [
+          "INT_L_X0Y25.WW2END0",
+          "INT_L_X0Y27.NN2END1"
+        ],
+        [
+          "INT_L_X0Y26.LOGIC_OUTS_L18",
+          "INT_L_X2Y26.EE2END0"
+        ],
+        [
+          "INT_L_X0Y27.NN2END1",
+          "INT_L_X0Y28.NR1END1"
+        ],
+        [
+          "INT_L_X0Y28.NR1END1",
+          "OLOGIC_X0Y28.D1"
+        ],
+        [
+          "INT_L_X2Y25.EE2END0",
+          "CLBLL_L_A5"
+        ],
+        [
+          "INT_L_X2Y25.LOGIC_OUTS_L8",
+          "INT_L_X0Y25.WW2END0"
+        ],
+        [
+          "INT_L_X2Y25.SL1END0",
+          "CLBLL_L_A3"
+        ],
+        [
+          "INT_L_X2Y26.EE2END0",
+          "INT_L_X2Y25.SL1END0"
+        ],
+        [
+          "OLOGIC_X0Y28.D1",
+          "IOB_X0Y28.O"
+        ]
+      ],
+      "ones": 74
+    },
+    "L17-M18-changed": {
+      "pins": {
+        "a": "L17",
+        "b": "K17",
+        "q": "M18"
+      },
+      "change": true,
+      "ports": {
+        "I2": "L17",
+        "I4": "K17"
+      },
+      "crc32c": "fbc0389b",
+      "frames": 5408,
+      "words": 546208,
+      "nonzero_ecc": 27,
+      "active_addresses": [
+        "00400000",
+        "00400001",
+        "00400008",
+        "0040000a",
+        "0040000e",
+        "0040000f",
+        "00400012",
+        "00400015",
+        "00400017",
+        "00400018",
+        "00400019",
+        "0040001c",
+        "0040001d",
+        "0040001e",
+        "0040001f",
+        "00400020",
+        "00400021",
+        "00400026",
+        "00400027",
+        "00400108",
+        "0040010b",
+        "0040010f",
+        "00400110",
+        "00400113",
+        "00400116",
+        "00400118",
+        "00400119",
+        "0040011a",
+        "0040011b",
+        "0040011c",
+        "0040011d"
+      ],
+      "a3": "L17",
+      "a5": "K17",
+      "output": "M18",
+      "init": "0f0ff0f00f0ff0f0",
+      "rows": 64,
+      "enabled": [
+        [
+          "ILOGIC_X0Y25.D",
+          "INT_L_X0Y25.LOGIC_OUTS_L18"
+        ],
+        [
+          "ILOGIC_X0Y26.D",
+          "INT_L_X0Y26.LOGIC_OUTS_L18"
+        ],
+        [
+          "INT_L_X0Y25.LOGIC_OUTS_L18",
+          "INT_L_X2Y25.EE2END0"
+        ],
+        [
+          "INT_L_X0Y25.WW2END0",
+          "INT_L_X0Y27.NN2END1"
+        ],
+        [
+          "INT_L_X0Y26.LOGIC_OUTS_L18",
+          "INT_L_X2Y26.EE2END0"
+        ],
+        [
+          "INT_L_X0Y27.NN2END1",
+          "INT_L_X0Y28.NR1END1"
+        ],
+        [
+          "INT_L_X0Y28.NR1END1",
+          "OLOGIC_X0Y28.D1"
+        ],
+        [
+          "INT_L_X2Y25.EE2END0",
+          "CLBLL_L_A5"
+        ],
+        [
+          "INT_L_X2Y25.LOGIC_OUTS_L8",
+          "INT_L_X0Y25.WW2END0"
+        ],
+        [
+          "INT_L_X2Y25.SL1END0",
+          "CLBLL_L_A3"
+        ],
+        [
+          "INT_L_X2Y26.EE2END0",
+          "INT_L_X2Y25.SL1END0"
+        ],
+        [
+          "OLOGIC_X0Y28.D1",
+          "IOB_X0Y28.O"
+        ]
+      ],
+      "ones": 90
+    },
+    "restore": {
+      "pins": {
+        "a": "K17",
+        "b": "L17",
+        "q": "M19"
+      },
+      "change": false,
+      "ports": {
+        "I2": "K17",
+        "I4": "L17"
+      },
+      "crc32c": "98bc2e92",
+      "frames": 5408,
+      "words": 546208,
+      "nonzero_ecc": 25,
+      "active_addresses": [
+        "00400000",
+        "00400001",
+        "0040000a",
+        "0040000e",
+        "0040000f",
+        "00400010",
+        "00400015",
+        "00400018",
+        "00400019",
+        "0040001c",
+        "0040001d",
+        "0040001e",
+        "0040001f",
+        "00400020",
+        "00400021",
+        "00400026",
+        "00400027",
+        "00400108",
+        "0040010b",
+        "0040010f",
+        "00400111",
+        "00400113",
+        "00400117",
+        "00400118",
+        "00400119",
+        "0040011a",
+        "0040011b",
+        "0040011c",
+        "0040011d"
+      ],
+      "a3": "K17",
+      "a5": "L17",
+      "output": "M19",
+      "init": "0000f0f00000f0f0",
+      "rows": 64,
+      "enabled": [
+        [
+          "ILOGIC_X0Y25.D",
+          "INT_L_X0Y25.LOGIC_OUTS_L18"
+        ],
+        [
+          "ILOGIC_X0Y26.D",
+          "INT_L_X0Y26.LOGIC_OUTS_L18"
+        ],
+        [
+          "INT_L_X0Y25.LOGIC_OUTS_L18",
+          "INT_L_X2Y25.EE2END0"
+        ],
+        [
+          "INT_L_X0Y25.WW2END0",
+          "INT_L_X0Y27.NN2END1"
+        ],
+        [
+          "INT_L_X0Y26.LOGIC_OUTS_L18",
+          "INT_L_X2Y26.EE2END0"
+        ],
+        [
+          "INT_L_X0Y27.NN2END1",
+          "OLOGIC_X0Y27.D1"
+        ],
+        [
+          "INT_L_X2Y25.EE2END0",
+          "CLBLL_L_A3"
+        ],
+        [
+          "INT_L_X2Y25.LOGIC_OUTS_L8",
+          "INT_L_X0Y25.WW2END0"
+        ],
+        [
+          "INT_L_X2Y25.SL1END0",
+          "CLBLL_L_A5"
+        ],
+        [
+          "INT_L_X2Y26.EE2END0",
+          "INT_L_X2Y25.SL1END0"
+        ],
+        [
+          "OLOGIC_X0Y27.D1",
+          "IOB_X0Y27.O"
+        ]
+      ],
+      "ones": 70
+    }
+  },
+  "status": "pass",
+  "bitread": "c9f02d8576042325425824647ab5555b1bc77833",
+  "topology": {
+    "package": {
+      "K17": {
+        "site": "IOB_X0Y25",
+        "tile": "LIOB33_X0Y25",
+        "bank": 14,
+        "local_y": 0,
+        "feature_y": 1
+      },
+      "L17": {
+        "site": "IOB_X0Y26",
+        "tile": "LIOB33_X0Y25",
+        "bank": 14,
+        "local_y": 1,
+        "feature_y": 0
+      },
+      "M19": {
+        "site": "IOB_X0Y27",
+        "tile": "LIOB33_X0Y27",
+        "bank": 14,
+        "local_y": 0,
+        "feature_y": 1
+      },
+      "M18": {
+        "site": "IOB_X0Y28",
+        "tile": "LIOB33_X0Y27",
+        "bank": 14,
+        "local_y": 1,
+        "feature_y": 0
+      }
+    },
+    "wire_pairs": 52,
+    "directional_pips": {
+      "fixed": 19,
+      "pseudo": 6,
+      "selector": 16
+    },
+    "missing_delays": [
+      "LIOI3_X0Y25.LIOI_IBUF1 -> LIOI_I1",
+      "LIOI3_X0Y25.LIOI_I1 -> LIOI_ILOGIC1_D",
+      "LIOI3_X0Y25.LIOI_IBUF0 -> LIOI_I0",
+      "LIOI3_X0Y25.LIOI_I0 -> LIOI_ILOGIC0_D",
+      "LIOI3_X0Y27.IOI_IMUX34_0 -> IOI_OLOGIC1_D1",
+      "LIOI3_X0Y27.IOI_IMUX15_0 -> IOI_OLOGIC1_T1",
+      "LIOI3_X0Y27.IOI_IMUX34_1 -> IOI_OLOGIC0_D1",
+      "LIOI3_X0Y27.IOI_IMUX15_1 -> IOI_OLOGIC0_T1",
+      "CLBLL_L_X2Y25.CLBLL_IMUX0 -> CLBLL_L_A3",
+      "CLBLL_L_X2Y25.CLBLL_IMUX9 -> CLBLL_L_A5",
+      "CLBLL_L_X2Y25.CLBLL_L_A -> CLBLL_LOGIC_OUTS8"
+    ],
+    "timing": "not_verified",
+    "electrical": "not_run",
+    "hardware": "not_run"
+  },
+  "restored": true,
+  "board": "not_run",
+  "timing": "not_verified",
+  "start_command": false
+}

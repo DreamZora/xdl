@@ -1,0 +1,169 @@
+{
+  "revision": "6b93cfcca21d6549f7347f6cde1d2dee9b0c1ed8e0d501b05ed919025c0a2977",
+  "status": "pass",
+  "compile": {
+    "bits": 17408352,
+    "data_sha256": {
+      "device.pir.json": "28c4c43e72972c1bd4f70a7eb180922ad494cdfbb8d144a97fd4d8c6e13b9055",
+      "device.toml": "01ee000ce5c61bc9be9c774b44993554177b415ea3b0615230fd5b0d1119230e"
+    },
+    "fabric_sha256": "01ee000ce5c61bc9be9c774b44993554177b415ea3b0615230fd5b0d1119230e",
+    "package": "cpg236-and-internal-taps",
+    "part": "xc7a35tcpg236-1-observation",
+    "revision": "xray-0a0added-packets-2",
+    "schema": 2,
+    "sites": 154,
+    "status": "ok",
+    "switches": 198,
+    "wires": 315
+  },
+  "runs": [
+    {
+      "label": "internal-base-key_filter",
+      "bytes": 2189764,
+      "crc32c": "e0151c78",
+      "switches": 12,
+      "timing": "not_verified"
+    },
+    {
+      "label": "internal-base-peer_alarm",
+      "bytes": 2189764,
+      "crc32c": "64ae2503",
+      "switches": 28,
+      "timing": "not_verified"
+    },
+    {
+      "label": "internal-base-line_store",
+      "bytes": 2189764,
+      "crc32c": "e590c378",
+      "switches": 40,
+      "timing": "not_verified"
+    },
+    {
+      "label": "internal-edit-key_filter",
+      "bytes": 2189764,
+      "crc32c": "8d1f20cd",
+      "switches": 12,
+      "timing": "not_verified"
+    },
+    {
+      "label": "internal-edit-peer_alarm",
+      "bytes": 2189764,
+      "crc32c": "fdac60a3",
+      "switches": 28,
+      "timing": "not_verified"
+    },
+    {
+      "label": "internal-edit-line_store",
+      "bytes": 2189764,
+      "crc32c": "a54e3323",
+      "switches": 40,
+      "timing": "not_verified"
+    },
+    {
+      "label": "internal-mixed-line_store",
+      "bytes": 2189764,
+      "crc32c": "0ab33751",
+      "switches": 40,
+      "timing": "not_verified"
+    },
+    {
+      "label": "internal-restore-key_filter",
+      "bytes": 2189764,
+      "crc32c": "e0151c78",
+      "switches": 12,
+      "timing": "not_verified"
+    },
+    {
+      "label": "internal-restore-peer_alarm",
+      "bytes": 2189764,
+      "crc32c": "64ae2503",
+      "switches": 28,
+      "timing": "not_verified"
+    },
+    {
+      "label": "internal-restore-line_store",
+      "bytes": 2189764,
+      "crc32c": "e590c378",
+      "switches": 40,
+      "timing": "not_verified"
+    },
+    {
+      "label": "io-direct",
+      "bytes": 2189764,
+      "crc32c": "98bc2e92",
+      "switches": 14,
+      "timing": "not_verified"
+    },
+    {
+      "label": "io-K17-M19",
+      "bytes": 2189764,
+      "crc32c": "98bc2e92",
+      "switches": 14,
+      "timing": "not_verified"
+    },
+    {
+      "label": "io-K17-M19-changed",
+      "bytes": 2189764,
+      "crc32c": "f2c32b7e",
+      "switches": 14,
+      "timing": "not_verified"
+    },
+    {
+      "label": "io-K17-M18",
+      "bytes": 2189764,
+      "crc32c": "09ecf505",
+      "switches": 15,
+      "timing": "not_verified"
+    },
+    {
+      "label": "io-K17-M18-changed",
+      "bytes": 2189764,
+      "crc32c": "6393f0e9",
+      "switches": 15,
+      "timing": "not_verified"
+    },
+    {
+      "label": "io-L17-M19",
+      "bytes": 2189764,
+      "crc32c": "00efe6e0",
+      "switches": 14,
+      "timing": "not_verified"
+    },
+    {
+      "label": "io-L17-M19-changed",
+      "bytes": 2189764,
+      "crc32c": "6a90e30c",
+      "switches": 14,
+      "timing": "not_verified"
+    },
+    {
+      "label": "io-L17-M18",
+      "bytes": 2189764,
+      "crc32c": "91bf3d77",
+      "switches": 15,
+      "timing": "not_verified"
+    },
+    {
+      "label": "io-L17-M18-changed",
+      "bytes": 2189764,
+      "crc32c": "fbc0389b",
+      "switches": 15,
+      "timing": "not_verified"
+    },
+    {
+      "label": "io-restore",
+      "bytes": 2189764,
+      "crc32c": "98bc2e92",
+      "switches": 14,
+      "timing": "not_verified"
+    }
+  ],
+  "faults": {
+    "missing": "E_IMPLEMENT: no verified implementation: compact: joint search budget exhausted: net 0: no compatible path from wire 273 to wire 21 with positive polarity; net 0: no compatible path from wire 273 to wire 42 with positive polarity; net 0: no compatible path from wire 273 to wire 49 with positive polarity; net 0: no compatible path from wire 273 to wire 7 with positive polarity; net 0: no path between wire 273 and SLICE_X0Y25.A6LUT.I0 on wire 0; net 0: no path between wire 273 and SLICE_X0Y25.B6LUT.I0 on wire 7; net 0: no path between wire 273 and SLICE_X0Y25.C6LUT.I0 on wire 14; net 0: no path between wire 273 and SLICE_X0Y25.D6LUT.I0 on wire 21; net 0: no path between wire 273 and SLICE_X1Y25.A6LUT.I0 on wire 28; net 0: no path between wire 273 and SLICE_X1Y25.B6LUT.I0 on wire 35; net 0: no path between wire 273 and SLICE_X1Y25.C6LUT.I0 on wire 42; net 0: no path between wire 273 and SLICE_X1Y25.D6LUT.I0 on wire 49; net 0: no path between wire 273 and CLBLL_L_X2Y49.X0.A6LUT.I0 on wire 287; net 0: no path between wire 273 and CLBLL_L_X2Y49.X1.A6LUT.I0 on wire 294; net 0: no path between wire 273 and CLBLL_L_X2Y50.X0.A6LUT.I0 on wire 301; net 0: no path between wire 273 and CLBLL_L_X2Y50.X1.A6LUT.I0 on wire 308; compact-swap: joint search budget exhausted: net 0: no compatible path from wire 273 to wire 26 with positive polarity; net 0: no compatible path from wire 273 to wire 47 with positive polarity; net 0: no compatible path from wire 273 to wire 54 with positive polarity; net 0: no compatible path from wire 273 to wire 12 with positive polarity; net 1: no path between wire 274 and SLICE_X0Y25.A6LUT.I1 on wire 1; net 1: no path between wire 274 and SLICE_X0Y25.B6LUT.I1 on wire 8; net 1: no path between wire 274 and SLICE_X0Y25.C6LUT.I1 on wire 15; net 1: no path between wire 274 and SLICE_X0Y25.D6LUT.I1 on wire 22; net 1: no path between wire 274 and SLICE_X1Y25.A6LUT.I1 on wire 29; net 1: no path between wire 274 and SLICE_X1Y25.B6LUT.I1 on wire 36; net 1: no path between wire 274 and SLICE_X1Y25.C6LUT.I1 on wire 43; net 1: no path between wire 274 and SLICE_X1Y25.D6LUT.I1 on wire 50; net 1: no path between wire 274 and CLBLL_L_X2Y49.X0.A6LUT.I1 on wire 288; net 1: no path between wire 274 and CLBLL_L_X2Y49.X1.A6LUT.I1 on wire 295; net 1: no path between wire 274 and CLBLL_L_X2Y50.X0.A6LUT.I1 on wire 302; net 1: no path between wire 274 and CLBLL_L_X2Y50.X1.A6LUT.I1 on wire 309",
+    "wrong": "E_DEVICE_DATA: target part/package mismatch: pins require xc7a35t-1-io-observation-cpg236, data describes xc7a35tcpg236-1-observation-cpg236-and-internal-taps",
+    "busy": "E_IMPLEMENT: no verified implementation: compact: b: pad K17 already used; compact-swap: b: pad K17 already used; compact-reachable: b: pad K17 already used; compact-swap-reachable: b: pad K17 already used"
+  },
+  "board": "not_run",
+  "full_bitstream": "not_run"
+}

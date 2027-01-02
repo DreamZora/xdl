@@ -78,3 +78,20 @@
 同一修订的 [10 份交付](../experiments/stage194/targets/xc7-io/evidence/53242211922/report.json)包含两种输入顺序 × 两种输出去向 × 两种函数，以及直接读源和恢复。每份核对全部 64 行。将 `a & !b` 改成 `a ^ b` 只改动 16 个数据位；换输出时两项控制从 `0,1` 变为 `1,0`。52 对跨瓦片导线和 41 条有向连接按公开表核对。错误封装、断开输出、重算 ECC 后的错输入或错使能均被检出。撤回得到相同电路、布局及[原始载荷](../experiments/stage194/targets/xc7-io/evidence/53242211922/original.tar.xz)。
 
 封装例与前面三设计的命令试验分开。封装例只输出 FDRI，不使用真实 I/O 电气模型；[上游 11 条缺延迟的边](../experiments/stage194/targets/xc7-io/evidence/53242211922/report.json)不计作零延迟。未覆盖的 I/O 组、上电及装载行为不能签核。
+
+## 按 A1 至 A6 顺序写包，四个设计共用一张表所在的图
+
+不再需要把可接通的 A3 和 A5 填到输入列表的前两位。[旧程序的首个反例](../experiments/stage188/reachable-pins.md)在 I0、I1 处找不到通路。[修复后](stage-188.md#按物理可达性安排表脚)，[自然顺序的十份交付](../experiments/stage194/targets/xc7-io/evidence/53248184263/report.json)与手工调序时的实际接线和载荷分别相同。再断开 K17 到 A3 的通路，观察 `a & !b`：
+
+| 走线 | A3 / I2 | A5 / I4 | 64 行 INIT |
+| --- | --- | --- | --- |
+| 原稿 | K17 | L17 | `0000f0f00000f0f0` |
+| 断路后 | L17 | K17 | `0f0f00000f0f0000` |
+
+只换线不换真值会在物理第 4 行出错。再断开 K17 唯一剩余入口，原生交付拒绝；恢复后[原件](../experiments/stage194/targets/xc7-io/evidence/53248184263/original.tar.xz)一致。
+
+[Actions 53248184263](https://github.com/DreamZora/xumi/actions/runs/53248184263/job/164899069774) 用 `6b93cfcc` 将焊球通路并入[原有三设计的器件包](../experiments/stage194/targets/xc7-transport/README.md#包含四个焊球的同一张物理图)。154 个位置、315 根导线、198 条边。两个入口共享同一张物理 A6LUT，不能重复占用；IMUX 和 O6 三段直连单列，不多写配置位。
+
+- [同一编制包的 20 份交付](../experiments/stage194/targets/xc7-transport/evidence/53248184263/pads.json)分别复现十份片内与十份焊球载荷。原稿发送校验为 `98bc2e92`，撤回相同。占用已用焊球、删除一条固定连接、使用另一封装均拒绝。
+- 对焊球十份，先用上游 [bitread](../experiments/stage194/targets/xc7-transport/evidence/53248184263/xray-pads.json) 各读 5,408 帧、546,208 字，再用返回值核对接脚、选源、输出三态使能和 64 行。用合法的其他接法冒充原稿也会被检出。另查[原始传输](../experiments/stage194/targets/xc7-transport/evidence/53248184263/original.tar.xz)中六组填充。
+- 只有焊球设计使用实际外部端点。其余三项仍是片内探针。没有完整外围和时序，未发 START，不可下载。

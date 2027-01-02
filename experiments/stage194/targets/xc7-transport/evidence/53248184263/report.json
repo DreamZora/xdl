@@ -1,0 +1,83 @@
+{
+  "revision": "6b93cfcca21d6549f7347f6cde1d2dee9b0c1ed8e0d501b05ed919025c0a2977",
+  "status": "pass",
+  "compile": {
+    "bits": 17408352,
+    "data_sha256": {
+      "device.pir.json": "902d9bdcde7b7d2891db94409f3aa5f6f872d038276b56712fa1b21aa97ad608",
+      "device.toml": "28d58ac8413fed0308b351b6812d3320944c628ec3263dce54bcd4e844158058"
+    },
+    "fabric_sha256": "28d58ac8413fed0308b351b6812d3320944c628ec3263dce54bcd4e844158058",
+    "package": "internal-no-pads",
+    "part": "xc7a35tcpg236-1-observation",
+    "revision": "xray-0a0added-packets-1",
+    "schema": 2,
+    "sites": 150,
+    "status": "ok",
+    "switches": 182,
+    "wires": 301
+  },
+  "deliveries": [
+    {
+      "label": "base-key_filter",
+      "bytes": 2189764,
+      "crc32c": "e0151c78"
+    },
+    {
+      "label": "base-peer_alarm",
+      "bytes": 2189764,
+      "crc32c": "64ae2503"
+    },
+    {
+      "label": "base-line_store",
+      "bytes": 2189764,
+      "crc32c": "e590c378"
+    },
+    {
+      "label": "edit-key_filter",
+      "bytes": 2189764,
+      "crc32c": "8d1f20cd"
+    },
+    {
+      "label": "edit-peer_alarm",
+      "bytes": 2189764,
+      "crc32c": "fdac60a3"
+    },
+    {
+      "label": "edit-line_store",
+      "bytes": 2189764,
+      "crc32c": "a54e3323"
+    },
+    {
+      "label": "mixed-line_store",
+      "bytes": 2189764,
+      "crc32c": "0ab33751"
+    },
+    {
+      "label": "restore-key_filter",
+      "bytes": 2189764,
+      "crc32c": "e0151c78"
+    },
+    {
+      "label": "restore-peer_alarm",
+      "bytes": 2189764,
+      "crc32c": "64ae2503"
+    },
+    {
+      "label": "restore-line_store",
+      "bytes": 2189764,
+      "crc32c": "e590c378"
+    }
+  ],
+  "rejected": {
+    "id": "E_DEVICE_INSPECT: transfer.bin: noncanonical image or invalid check field at byte 31",
+    "count": "E_DEVICE_INSPECT: transfer.bin: noncanonical image or invalid check field at byte 59",
+    "ecc": "E_DEVICE_INSPECT: transfer.bin: noncanonical image or invalid check field at byte 263",
+    "crc": "E_DEVICE_INSPECT: transfer.bin: noncanonical image or invalid check field at byte 2189747",
+    "end": "E_DEVICE_INSPECT: transfer.bin: invalid or truncated frame 0 at byte 0",
+    "short": "E_DEVICE_INSPECT: transfer.bin: invalid or truncated frame 0 at byte 0"
+  },
+  "hardware": "not_run",
+  "start_command": false,
+  "fdri_words": 547420
+}
