@@ -1,0 +1,19 @@
+{
+  "summary": {
+    "matched": 636,
+    "undeclared": 204,
+    "wrong": 54,
+    "SRMUX=SR": 5,
+    "CEMUX=CE": 47,
+    "SRMUX=INV": 2
+  },
+  "distinct_local_fields": 226,
+  "rejected": [
+    "overlap",
+    "missing polarity",
+    "pin driver"
+  ],
+  "paths": 72,
+  "conflicting_paths": 3,
+  "conflicting_samples": 9
+}
