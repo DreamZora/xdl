@@ -12,7 +12,7 @@
 
 普通 `implement` 和常驻请求在所有映射均未交付且存在具名声明时，共用[同一失败出口](../src/fabric/pir/selection.rs)。原错误后如出现 `candidate restrictions from declarations`，表示程序另从本次[器件与工程约束](../src/fabric/joint/witness.rs)读出了以下局部事实，并不说明搜索实际走到了该处：
 
-- `helper.I0 on wire …`：该候选站点的输入线上有入边，但工程逐条禁用了全部入边。按给出的开关名和源线检查工程约束，用 `device inspect DIR --wire-id N` 核对同线的其他入边。若信号本就在这根线上，可能无需开关。
+- `helper.I0 on wire …`：该候选站点的输入线上有入边，但工程逐条禁用了全部入边。平行边和异源入边逐条列出开关名与源线号，顺序不代表先前选用的路径。超过四条时标出总数和省略条数（`truncated`），用 `device inspect DIR --wire-id N` 查全。若信号本就在这根线上，可能无需开关。
 - `configuration bit 1: site unit0 requires 0, switch "feed" … requires 1`：站点固定写入和开关选通值相反，不能同时采用。地址是器件配置位号，不是传输文件偏移。核对站点声明及该开关是否有替代路径，不要直接修改镜像。
 
 两类各最多列八例。站点按候选电路的单元种类、焊盘和参数长度筛选；不要求不同例子属于同一映射。这里不检查参数决定的写入或两开关间的反写，也不推断多跳连通性。预算耗尽仍只表示搜索提前停止。
