@@ -280,6 +280,9 @@ def main(report):
         json.dump(pending, stream, indent=2)
     if sys.argv[1] == "prepare":
         emit(prior, plan, added)
+    elif sys.argv[1] in ("detour", "compare"):
+        from detour import route
+        route(report, plan, traces, evidence, prior)
     else:
         from union_check import verify
         verify(report, plan, profiles, locate, lambda image: decode(plan, image, evidence))

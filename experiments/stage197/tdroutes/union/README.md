@@ -95,3 +95,18 @@ records=(--edge "$p/edge-prepare-1/private/extra.json"
 - 同一编制包内先用原板约束交付，再禁用一个旧选择、恢复；改道之外的站点与各网实际接法必须不变，禁两路末端必须拒绝。不能靠重编制或重绑接收脚选路。
 - 只在原生换路后，用隔离 TD 的普通入口重载同网对应接线，核对端点、完整路径、每个实际位和相对原稿所有主帧变化。删除被放弃的旧路径，旧字段必须确实退回空闲；不能用恢复后总数相同代替逐位核对。每次由独立读回程序按所选码反查到全部 88 脚和出口，再验证实际单元图与逻辑。TD 不参与原生生产。
 - 改道与原来接法同时出现、漏写新增字段、恢复后字节不同都不能通过。若不能在本窗口原路和改道之间切换，保留原因，不改变 88 端点已验证的结果。
+
+### 在许可主机复核同一张图的原路和改道
+
+使用上一节的 `audit`、`records` 与 `p`，指定已获准使用的安装和许可目录。先对同一编制包做原生交付、禁用和恢复；核实确实改走准备的支路并保留全部实际原生输出后，再让 TD 重载这一份用户输入，独立比较。没有许可条件时不运行重载。通过批处理不代表通过 DRC。
+
+```bash
+"${audit[@]}" --out "$p/union-detour-2" detour --prepared "$p/union-prepare-4" "${records[@]}"
+"${audit[@]}" --out "$p/union-reroute-1" reroute --prepared "$p/union-detour-2"
+flock -x "$ARCHIVE/.td-session.lock" taskset -c 3 python3 -B -m experiments.stage197.tdroutes.reencode \
+  --mode encode --td-root "$TD" --license-dir "$LICENSE_DIR" \
+  --inputs "$p/union-detour-2/data" --out "$p/union-switch-td-1"
+"${audit[@]}" --out "$p/union-reroute-check" compare "${records[@]}" \
+  --prepared "$p/union-prepare-4" --baseline "$p/union-native-4" \
+  --production "$p/union-reroute-1" --vendor "$p/union-switch-td-1"
+```
