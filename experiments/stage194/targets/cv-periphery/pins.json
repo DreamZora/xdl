@@ -1,0 +1,19 @@
+{
+  "part": "5CSEBA6U23I7-observation",
+  "package": "internal-no-pads",
+  "pins": {
+    "primary": "GPIO.032.000.0:COMBOUT",
+    "alternate": "GPIO.056.000.0:COMBOUT",
+    "sel2": "CMUXCR.005.000:SELECT.2",
+    "sel5": "CMUXCR.005.000:SELECT.5",
+    "west": "GIN.013.018.0000",
+    "east": "GIN.016.018.0000",
+    "left_ref": "RCLK.000.018.0018",
+    "right_ref": "RCLK.000.018.0021",
+    "west_rx": "GOUT.013.018.0002",
+    "east_rx": "GOUT.017.018.0003",
+    "left_tick": "TCLK.013.018.0000",
+    "right_tick": "TCLK.016.018.0000",
+    "peer_tick": "TCLK.017.018.0000"
+  }
+}

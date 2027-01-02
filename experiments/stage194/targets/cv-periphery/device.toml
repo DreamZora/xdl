@@ -1,0 +1,597 @@
+# SX120F uncompressed PRAM pages and CRAM columns. No ORAM or postamble. Not an RBF.
+# Mistral 665cb3c249458018d34f9edac6fdccd43fe797c4 (CMUX, PRAM, LAB and route facts).
+# BSD 3-Clause License
+#
+# Copyright (c) 2020-2021, Olivier Galibert.
+# All rights reserved.
+#
+# Redistribution and use in source and binary forms, with or without
+# modification, are permitted provided that the following conditions are met:
+#
+# 1. Redistributions of source code must retain the above copyright notice, this
+#    list of conditions and the following disclaimer.
+#
+# 2. Redistributions in binary form must reproduce the above copyright notice,
+#    this list of conditions and the following disclaimer in the documentation
+#    and/or other materials provided with the distribution.
+#
+# 3. Neither the name of the copyright holder nor the names of its
+#    contributors may be used to endorse or promote products derived from
+#    this software without specific prior written permission.
+#
+# THIS SOFTWARE IS PROVIDED BY THE COPYRIGHT HOLDERS AND CONTRIBUTORS "AS IS"
+# AND ANY EXPRESS OR IMPLIED WARRANTIES, INCLUDING, BUT NOT LIMITED TO, THE
+# IMPLIED WARRANTIES OF MERCHANTABILITY AND FITNESS FOR A PARTICULAR PURPOSE ARE
+# DISCLAIMED. IN NO EVENT SHALL THE COPYRIGHT HOLDER OR CONTRIBUTORS BE LIABLE
+# FOR ANY DIRECT, INDIRECT, INCIDENTAL, SPECIAL, EXEMPLARY, OR CONSEQUENTIAL
+# DAMAGES (INCLUDING, BUT NOT LIMITED TO, PROCUREMENT OF SUBSTITUTE GOODS OR
+# SERVICES; LOSS OF USE, DATA, OR PROFITS; OR BUSINESS INTERRUPTION) HOWEVER
+# CAUSED AND ON ANY THEORY OF LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY,
+# OR TORT (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE
+# OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
+
+# Internal observations for the FPGA portion of 5CSEBA6U23I7.
+# The SCLK/HCLK defaults below disconnect their inputs. Unmodeled bits are blank.
+schema = 2
+part = "5CSEBA6U23I7-observation"
+package = "internal-no-pads"
+revision = "mistral-665cb3c2-periphery-1"
+requires = ["logic", "routing", "pools", "fixed", "frames"]
+pools = { h3=2 }
+# CRAM payload first in configuration memory, PRAM first in the transfer.
+bits = 53851552
+ones = [
+    10393370, 10397659, 10373336, 10373464, 10387416, 10387544,
+    # CMUXCR defaults: six VCC enables, six idle main selections, four idle ICLKs.
+    53848352, 53848320, 53848288, 53848256, 53848224, 53848192, 53848128, 53848096,
+    53848064, 53848032, 53848000, 53847968, 53847808, 53847776, 53847744, 53847712,
+    53847680, 53847648, 53847616, 53847584, 53847552, 53847520, 53847488, 53847456,
+    53847424, 53847392, 53847360, 53847328, 53847296, 53847264, 53847232, 53847200,
+    53847168, 53847136, 53847104, 53847072, 53845888, 53845856, 53845824, 53845792,
+    53845760, 53845728, 53845696, 53845664, 53845632, 53845600, 53845568, 53845536,
+    53845504, 53845472, 53845440, 53845408, 53845376, 53845344, 53845312, 53845280,
+]
+resources = [
+    "GPIO.032.000.0:COMBOUT", "GPIO.056.000.0:COMBOUT",
+    "CMUXCR.005.000:SELECT.2", "CMUXCR.005.000:SELECT.5",
+    "RCLK.000.018.0018", "RCLK.000.018.0021",
+    "TCLK.013.018.0000", "TCLK.016.018.0000", "TCLK.017.018.0000",
+    "GIN.013.018.0000", "GIN.013.018.0002", "GIN.016.018.0000", "GIN.016.018.0002",
+    "GOUT.013.018.0002", "GOUT.013.018.0004", "GOUT.017.018.0003", "GOUT.017.018.0005",
+    "GCLK.000.036.0004", "GCLKFB.022.018.0000", "GCLK.000.036.0012", "RCLK.000.018.0016",
+    "SCLK.015.000.0000", "SCLK.015.000.0001", "HCLK.000.018.0000", "HCLK.016.018.0000",
+    "0.A", "0.B", "0.C", "0.D", "0.E0", "0.F0", "0.E1", "0.F1", "0.T", "0.BT",
+    "5.A", "5.B", "5.C", "5.D", "5.E0", "5.F0", "5.E1", "5.F1", "5.T", "5.BT",
+    "0.top", "0.bottom", "5.top", "5.bottom",
+]
+wires = [
+    "GPIO.032.000.0:COMBOUT", "GPIO.056.000.0:COMBOUT",
+    "CMUXCR.005.000:SELECT.2", "CMUXCR.005.000:SELECT.5",
+    "RCLK.000.018.0018", "RCLK.000.018.0021",
+    "SCLK.015.000.0000", "SCLK.015.000.0001",
+    "SCLKB1.015.018.0000", "SCLKB1.015.018.0006",
+    "SCLKB2.015.018.0002", "SCLKB2.015.018.0008",
+    "HCLK.000.018.0000", "HCLK.016.018.0000",
+    "HCLKB.000.018.0000", "HCLKB.016.018.0000",
+    "XCLKB1.013.018.0000", "XCLKB1.016.018.0000", "XCLKB1.017.018.0000",
+    "XCLKB2A.013.018.0000", "XCLKB2A.016.018.0000", "XCLKB2A.017.018.0000",
+    "TCLK.013.018.0000", "TCLK.016.018.0000", "TCLK.017.018.0000",
+    "GIN.013.018.0000", "GIN.013.018.0002", "GIN.016.018.0000", "GIN.016.018.0002",
+    "H3.014.018.0000", "H3.014.018.0017", "TD.017.018.0033", "TD.013.018.0007",
+    "GOUT.013.018.0002", "GOUT.013.018.0004", "GOUT.017.018.0003", "GOUT.017.018.0005",
+    "GCLK.000.036.0004", "GCLKFB.022.018.0000", "GCLK.000.036.0012", "RCLK.000.018.0016",
+    "0.A", "0.B", "0.C", "0.D", "0.E0", "0.F0", "0.E1", "0.F1", "0.T", "0.BT",
+    "5.A", "5.B", "5.C", "5.D", "5.E0", "5.F0", "5.E1", "5.F1", "5.T", "5.BT",
+]
+sites = [
+    # SELECT is an observation before the uncharacterized CLKOUT driver.
+    {name="GPIO.032.000.0:COMBOUT", mode="source", pad="GPIO.032.000.0:COMBOUT", x=32, y=0, resources=["GPIO.032.000.0:COMBOUT"], pins={pin="GPIO.032.000.0:COMBOUT"}},
+    {name="GPIO.056.000.0:COMBOUT", mode="source", pad="GPIO.056.000.0:COMBOUT", x=56, y=0, resources=["GPIO.056.000.0:COMBOUT"], pins={pin="GPIO.056.000.0:COMBOUT"}},
+    {name="CMUXCR.005.000:SELECT.2", mode="observe", pad="CMUXCR.005.000:SELECT.2", x=5, y=0, resources=["CMUXCR.005.000:SELECT.2"], pins={pin="CMUXCR.005.000:SELECT.2"}},
+    {name="CMUXCR.005.000:SELECT.5", mode="observe", pad="CMUXCR.005.000:SELECT.5", x=5, y=0, resources=["CMUXCR.005.000:SELECT.5"], pins={pin="CMUXCR.005.000:SELECT.5"}},
+    {name="RCLK.000.018.0018", mode="source", pad="RCLK.000.018.0018", x=0, y=18, resources=["RCLK.000.018.0018"], pins={pin="RCLK.000.018.0018"}},
+    {name="RCLK.000.018.0021", mode="source", pad="RCLK.000.018.0021", x=0, y=18, resources=["RCLK.000.018.0021"], pins={pin="RCLK.000.018.0021"}},
+    {name="TCLK.013.018.0000", mode="observe", pad="TCLK.013.018.0000", x=13, y=18, resources=["TCLK.013.018.0000"], pins={pin="TCLK.013.018.0000"}},
+    {name="TCLK.016.018.0000", mode="observe", pad="TCLK.016.018.0000", x=16, y=18, resources=["TCLK.016.018.0000"], pins={pin="TCLK.016.018.0000"}},
+    {name="TCLK.017.018.0000", mode="observe", pad="TCLK.017.018.0000", x=17, y=18, resources=["TCLK.017.018.0000"], pins={pin="TCLK.017.018.0000"}},
+    {name="GIN.013.018.0000", mode="source", pad="GIN.013.018.0000", x=13, y=18, resources=["GIN.013.018.0000"], pins={pin="GIN.013.018.0000"}},
+    {name="GIN.013.018.0002", mode="source", pad="GIN.013.018.0002", x=13, y=18, resources=["GIN.013.018.0002"], pins={pin="GIN.013.018.0002"}},
+    {name="GIN.016.018.0000", mode="source", pad="GIN.016.018.0000", x=16, y=18, resources=["GIN.016.018.0000"], pins={pin="GIN.016.018.0000"}},
+    {name="GIN.016.018.0002", mode="source", pad="GIN.016.018.0002", x=16, y=18, resources=["GIN.016.018.0002"], pins={pin="GIN.016.018.0002"}},
+    {name="GOUT.013.018.0002", mode="observe", pad="GOUT.013.018.0002", x=13, y=18, resources=["GOUT.013.018.0002"], pins={pin="GOUT.013.018.0002"}},
+    {name="GOUT.013.018.0004", mode="observe", pad="GOUT.013.018.0004", x=13, y=18, resources=["GOUT.013.018.0004"], pins={pin="GOUT.013.018.0004"}},
+    {name="GOUT.017.018.0003", mode="observe", pad="GOUT.017.018.0003", x=17, y=18, resources=["GOUT.017.018.0003"], pins={pin="GOUT.017.018.0003"}},
+    {name="GOUT.017.018.0005", mode="observe", pad="GOUT.017.018.0005", x=17, y=18, resources=["GOUT.017.018.0005"], pins={pin="GOUT.017.018.0005"}},
+    {name="0.A", mode="address", pad="0.A", x=16, y=18, resources=["0.A"], pins={pin="0.A"}},
+    {name="0.B", mode="address", pad="0.B", x=16, y=18, resources=["0.B"], pins={pin="0.B"}},
+    {name="0.C", mode="address", pad="0.C", x=16, y=18, resources=["0.C"], pins={pin="0.C"}},
+    {name="0.D", mode="address", pad="0.D", x=16, y=18, resources=["0.D"], pins={pin="0.D"}},
+    {name="0.E0", mode="address", pad="0.E0", x=16, y=18, resources=["0.E0"], pins={pin="0.E0"}},
+    {name="0.F0", mode="address", pad="0.F0", x=16, y=18, resources=["0.F0"], pins={pin="0.F0"}},
+    {name="0.E1", mode="address", pad="0.E1", x=16, y=18, resources=["0.E1"], pins={pin="0.E1"}},
+    {name="0.F1", mode="address", pad="0.F1", x=16, y=18, resources=["0.F1"], pins={pin="0.F1"}},
+    {name="0.T", mode="result", pad="0.T", x=16, y=18, resources=["0.T"], pins={pin="0.T"}},
+    {name="0.BT", mode="result", pad="0.BT", x=16, y=18, resources=["0.BT"], pins={pin="0.BT"}},
+    {name="5.A", mode="address", pad="5.A", x=16, y=18, resources=["5.A"], pins={pin="5.A"}},
+    {name="5.B", mode="address", pad="5.B", x=16, y=18, resources=["5.B"], pins={pin="5.B"}},
+    {name="5.C", mode="address", pad="5.C", x=16, y=18, resources=["5.C"], pins={pin="5.C"}},
+    {name="5.D", mode="address", pad="5.D", x=16, y=18, resources=["5.D"], pins={pin="5.D"}},
+    {name="5.E0", mode="address", pad="5.E0", x=16, y=18, resources=["5.E0"], pins={pin="5.E0"}},
+    {name="5.F0", mode="address", pad="5.F0", x=16, y=18, resources=["5.F0"], pins={pin="5.F0"}},
+    {name="5.E1", mode="address", pad="5.E1", x=16, y=18, resources=["5.E1"], pins={pin="5.E1"}},
+    {name="5.F1", mode="address", pad="5.F1", x=16, y=18, resources=["5.F1"], pins={pin="5.F1"}},
+    {name="5.T", mode="result", pad="5.T", x=16, y=18, resources=["5.T"], pins={pin="5.T"}},
+    {name="5.BT", mode="result", pad="5.BT", x=16, y=18, resources=["5.BT"], pins={pin="5.BT"}},
+
+    # E_0 and E_1 use separate table halves, with a common ARITH_SEL = LUT.
+    {name="0.top", mode="top0", x=16, y=18, resources=["0.top"], base=0, pins={A="0.A", B="0.B", C="0.C", E0="0.E0", F0="0.F0", Q="0.T"}, writes=[
+        {bit=10563544,value=false}, {bit=10556504,value=false}, {bit=10563480,value=false}, {bit=10556440,value=false},
+        {bit=10605816,value=false}, {bit=10669144,value=true}, {bit=10612856,value=true},
+    ]},
+    {name="0.bottom", mode="bottom0", x=16, y=18, resources=["0.bottom"], base=0, pins={A="0.A", B="0.B", D="0.D", E1="0.E1", F1="0.F1", Q="0.BT"}, writes=[
+        {bit=10563416,value=false}, {bit=10556376,value=false}, {bit=10563352,value=false}, {bit=10556312,value=false},
+        {bit=10605816,value=false}, {bit=10669144,value=true}, {bit=10612856,value=true},
+    ]},
+    {name="5.top", mode="top5", x=16, y=18, resources=["5.top"], base=0, pins={A="5.A", B="5.B", C="5.C", E0="5.E0", F0="5.F0", Q="5.T"}, writes=[
+        {bit=10560888,value=false}, {bit=10553848,value=false}, {bit=10560952,value=false}, {bit=10553912,value=false},
+        {bit=10603096,value=false}, {bit=10666488,value=true}, {bit=10610136,value=true},
+    ]},
+    {name="5.bottom", mode="bottom5", x=16, y=18, resources=["5.bottom"], base=0, pins={A="5.A", B="5.B", D="5.D", E1="5.E1", F1="5.F1", Q="5.BT"}, writes=[
+        {bit=10561016,value=false}, {bit=10553976,value=false}, {bit=10561080,value=false}, {bit=10554040,value=false},
+        {bit=10603096,value=false}, {bit=10666488,value=true}, {bit=10610136,value=true},
+    ]},
+
+    # Additional input and output taps. The two RCLK edges are in the switch list.
+    {name="GCLK.000.036.0004", mode="source", x=0, y=36, resources=["GCLK.000.036.0004"], pad="GCLK.000.036.0004", pins={pin="GCLK.000.036.0004"}},
+    {name="GCLKFB.022.018.0000", mode="source", x=22, y=18, resources=["GCLKFB.022.018.0000"], pad="GCLKFB.022.018.0000", pins={pin="GCLKFB.022.018.0000"}},
+    {name="GCLK.000.036.0012", mode="source", x=0, y=36, resources=["GCLK.000.036.0012"], pad="GCLK.000.036.0012", pins={pin="GCLK.000.036.0012"}},
+    {name="RCLK.000.018.0016", mode="source", x=0, y=18, resources=["RCLK.000.018.0016"], pad="RCLK.000.018.0016", pins={pin="RCLK.000.018.0016"}},
+    {name="HCLK.000.018.0000", mode="observe", x=0, y=18, resources=["HCLK.000.018.0000"], pad="HCLK.000.018.0000", pins={pin="HCLK.000.018.0000"}},
+    {name="HCLK.016.018.0000", mode="observe", x=16, y=18, resources=["HCLK.016.018.0000"], pad="HCLK.016.018.0000", pins={pin="HCLK.016.018.0000"}},
+    {name="GCLK.000.036.0004->SCLK.015.000.0000", mode="sclk", x=15, y=0, resources=["SCLK.015.000.0000"], pins={tap="GCLK.000.036.0004", branch="SCLK.015.000.0000"}, writes=[{bit=10365210, value=true}, {bit=10372250, value=false}, {bit=10379290, value=false}, {bit=10386330, value=false}, {bit=10393370, value=false}]},
+    {name="GCLKFB.022.018.0000->SCLK.015.000.0000", mode="sclk", x=15, y=0, resources=["SCLK.015.000.0000"], pins={tap="GCLKFB.022.018.0000", branch="SCLK.015.000.0000"}, writes=[{bit=10365210, value=false}, {bit=10372250, value=false}, {bit=10379290, value=true}, {bit=10386330, value=false}, {bit=10393370, value=false}]},
+    {name="GCLK.000.036.0012->SCLK.015.000.0001", mode="sclk", x=15, y=0, resources=["SCLK.015.000.0001"], pins={tap="GCLK.000.036.0012", branch="SCLK.015.000.0001"}, writes=[{bit=10369499, value=true}, {bit=10376539, value=false}, {bit=10383579, value=false}, {bit=10390619, value=false}, {bit=10397659, value=false}]},
+    {name="RCLK.000.018.0016->SCLK.015.000.0001", mode="sclk", x=15, y=0, resources=["SCLK.015.000.0001"], pins={tap="RCLK.000.018.0016", branch="SCLK.015.000.0001"}, writes=[{bit=10369499, value=false}, {bit=10376539, value=false}, {bit=10383579, value=false}, {bit=10390619, value=true}, {bit=10397659, value=false}]},
+]
+
+[modes.source]
+role = "input"
+output = "pin"
+
+[modes.observe]
+role = "output"
+input = "pin"
+
+# Each SCLK mux selects one source and inverts its level.
+[modes.sclk]
+role = "fixed"
+inputs = ["tap"]
+output = "branch"
+truth = "10"
+
+# LAB.016.018, slots 0 and 5. Within a half, offsets follow physical mask row order.
+[modes.address]
+role = "input"
+output = "pin"
+
+[modes.result]
+role = "output"
+input = "pin"
+
+# Each half has one 16-entry and two 8-entry banks.
+[modes.top0]
+role = "logic"
+inputs = ["A", "B", "C", "E0", "F0"]
+output = "Q"
+result = "selected"
+nodes = [
+    {name="A4", op="table", address=["A","B","C","E0"], offsets=[10570456,10577496,10577528,10584568,10584536,10591576,10591608,10598648,10633848,10626808,10626776,10619736,10619768,10612728,10612696,10605656]},
+    {name="B3", op="table", address=["A","B","C"], offsets=[10640856,10647896,10647928,10654968,10654936,10661976,10662008,10669048]},
+    {name="C3", op="table", address=["A","B","C"], offsets=[10704248,10697208,10697176,10690136,10690168,10683128,10683096,10676056]},
+    {name="pair", op="mux", select="E0", low="B3", high="C3"},
+    {name="selected", op="mux", select="F0", low="A4", high="pair"},
+]
+
+[modes.bottom0]
+role = "logic"
+inputs = ["A", "B", "D", "E1", "F1"]
+output = "Q"
+result = "selected"
+nodes = [
+    {name="D4", op="table", address=["A","B","D","E1"], offsets=[10570392,10577432,10577464,10584504,10584472,10591512,10591544,10598584,10633784,10626744,10626712,10619672,10619704,10612664,10612632,10605592]},
+    {name="E3", op="table", address=["A","B","D"], offsets=[10640792,10647832,10647864,10654904,10654872,10661912,10661944,10668984]},
+    {name="F3", op="table", address=["A","B","D"], offsets=[10704184,10697144,10697112,10690072,10690104,10683064,10683032,10675992]},
+    {name="pair", op="mux", select="E1", low="E3", high="F3"},
+    {name="selected", op="mux", select="F1", low="D4", high="pair"},
+]
+
+[modes.top5]
+role = "logic"
+inputs = ["A", "B", "C", "E0", "F0"]
+output = "Q"
+result = "selected"
+nodes = [
+    {name="A4", op="table", address=["A","B","C","E0"], offsets=[10568056,10575096,10575064,10582104,10582136,10589176,10589144,10596184,10631384,10624344,10624376,10617336,10617304,10610264,10610296,10603256]},
+    {name="B3", op="table", address=["A","B","C"], offsets=[10638456,10645496,10645464,10652504,10652536,10659576,10659544,10666584]},
+    {name="C3", op="table", address=["A","B","C"], offsets=[10701784,10694744,10694776,10687736,10687704,10680664,10680696,10673656]},
+    {name="pair", op="mux", select="E0", low="B3", high="C3"},
+    {name="selected", op="mux", select="F0", low="A4", high="pair"},
+]
+
+[modes.bottom5]
+role = "logic"
+inputs = ["A", "B", "D", "E1", "F1"]
+output = "Q"
+result = "selected"
+nodes = [
+    {name="D4", op="table", address=["A","B","D","E1"], offsets=[10568120,10575160,10575128,10582168,10582200,10589240,10589208,10596248,10631448,10624408,10624440,10617400,10617368,10610328,10610360,10603320]},
+    {name="E3", op="table", address=["A","B","D"], offsets=[10638520,10645560,10645528,10652568,10652600,10659640,10659608,10666648]},
+    {name="F3", op="table", address=["A","B","D"], offsets=[10701848,10694808,10694840,10687800,10687768,10680728,10680760,10673720]},
+    {name="pair", op="mux", select="E1", low="E3", high="F3"},
+    {name="selected", op="mux", select="F1", low="D4", high="pair"},
+]
+
+# CMUXCR.005.000 per-output fields, low bit first:
+# CLKPIN_SEL_0, INPUT_SEL (8), ENABLE_REGISTER_MODE (VCC), ENABLE_REGISTER_POWER_UP (code 0).
+# No edge joins SELECT to RCLK. The two output polarities are unknown.
+[[switches]]
+name = "clkpin0_to_sel2"
+from = "GPIO.032.000.0:COMBOUT"
+to = "CMUXCR.005.000:SELECT.2"
+writes = [
+    {bit=53847936,value=false},
+    {bit=53847392,value=false}, {bit=53847584,value=false}, {bit=53847648,value=false}, {bit=53847168,value=true},
+    {bit=53848288,value=true}, {bit=53848032,value=true}, {bit=53846048,value=false},
+]
+
+[[switches]]
+name = "clkpin2_to_sel2"
+from = "GPIO.056.000.0:COMBOUT"
+to = "CMUXCR.005.000:SELECT.2"
+writes = [
+    {bit=53847936,value=true},
+    {bit=53847392,value=false}, {bit=53847584,value=false}, {bit=53847648,value=false}, {bit=53847168,value=true},
+    {bit=53848288,value=true}, {bit=53848032,value=true}, {bit=53846048,value=false},
+]
+
+[[switches]]
+name = "clkpin0_to_sel5"
+from = "GPIO.032.000.0:COMBOUT"
+to = "CMUXCR.005.000:SELECT.5"
+writes = [
+    {bit=53846784,value=false},
+    {bit=53847456,value=false}, {bit=53847712,value=false}, {bit=53847808,value=false}, {bit=53847072,value=true},
+    {bit=53847968,value=true}, {bit=53848000,value=true}, {bit=53845920,value=false},
+]
+
+[[switches]]
+name = "clkpin2_to_sel5"
+from = "GPIO.056.000.0:COMBOUT"
+to = "CMUXCR.005.000:SELECT.5"
+writes = [
+    {bit=53846784,value=true},
+    {bit=53847456,value=false}, {bit=53847712,value=false}, {bit=53847808,value=false}, {bit=53847072,value=true},
+    {bit=53847968,value=true}, {bit=53848000,value=true}, {bit=53845920,value=false},
+]
+
+# Each programmable route writes every bit of its physical selector.
+[[switches]]
+name = "RCLK.000.018.0018->SCLK.015.000.0000"
+from = "RCLK.000.018.0018"
+to = "SCLK.015.000.0000"
+invert = true
+writes = [
+    {bit=10365210,value=false}, {bit=10372250,value=true}, {bit=10379290,value=false}, {bit=10386330,value=false},
+    {bit=10393370,value=false},
+]
+
+[[switches]]
+name = "SCLK.015.000.0000->SCLKB1.015.018.0000"
+from = "SCLK.015.000.0000"
+to = "SCLKB1.015.018.0000"
+writes = []
+
+[[switches]]
+name = "SCLKB1.015.018.0000->SCLKB2.015.018.0002"
+from = "SCLKB1.015.018.0000"
+to = "SCLKB2.015.018.0002"
+invert = true
+writes = []
+
+[[switches]]
+name = "SCLKB2.015.018.0002->HCLK.000.018.0000"
+from = "SCLKB2.015.018.0002"
+to = "HCLK.000.018.0000"
+invert = true
+writes = [
+    {bit=10366328,value=false}, {bit=10366360,value=true}, {bit=10366392,value=false}, {bit=10366424,value=false},
+    {bit=10366456,value=false}, {bit=10373336,value=false}, {bit=10373368,value=false}, {bit=10373400,value=true},
+    {bit=10373432,value=false}, {bit=10373464,value=false}, {bit=10373496,value=false},
+]
+
+[[switches]]
+name = "SCLKB2.015.018.0002->HCLK.016.018.0000"
+from = "SCLKB2.015.018.0002"
+to = "HCLK.016.018.0000"
+invert = true
+writes = [
+    {bit=10380408,value=false}, {bit=10380440,value=true}, {bit=10380472,value=false}, {bit=10380504,value=false},
+    {bit=10380536,value=false}, {bit=10387416,value=false}, {bit=10387448,value=false}, {bit=10387480,value=true},
+    {bit=10387512,value=false}, {bit=10387544,value=false}, {bit=10387576,value=false},
+]
+
+[[switches]]
+name = "RCLK.000.018.0021->SCLK.015.000.0001"
+from = "RCLK.000.018.0021"
+to = "SCLK.015.000.0001"
+invert = true
+writes = [
+    {bit=10369499,value=false}, {bit=10376539,value=false}, {bit=10383579,value=true}, {bit=10390619,value=false},
+    {bit=10397659,value=false},
+]
+
+[[switches]]
+name = "SCLK.015.000.0001->SCLKB1.015.018.0006"
+from = "SCLK.015.000.0001"
+to = "SCLKB1.015.018.0006"
+writes = []
+
+[[switches]]
+name = "SCLKB1.015.018.0006->SCLKB2.015.018.0008"
+from = "SCLKB1.015.018.0006"
+to = "SCLKB2.015.018.0008"
+invert = true
+writes = []
+
+[[switches]]
+name = "SCLKB2.015.018.0008->HCLK.000.018.0000"
+from = "SCLKB2.015.018.0008"
+to = "HCLK.000.018.0000"
+invert = true
+writes = [
+    {bit=10366328,value=false}, {bit=10366360,value=true}, {bit=10366392,value=true}, {bit=10366424,value=false},
+    {bit=10366456,value=false}, {bit=10373336,value=false}, {bit=10373368,value=false}, {bit=10373400,value=false},
+    {bit=10373432,value=false}, {bit=10373464,value=false}, {bit=10373496,value=false},
+]
+
+[[switches]]
+name = "SCLKB2.015.018.0008->HCLK.016.018.0000"
+from = "SCLKB2.015.018.0008"
+to = "HCLK.016.018.0000"
+invert = true
+writes = [
+    {bit=10380408,value=false}, {bit=10380440,value=true}, {bit=10380472,value=true}, {bit=10380504,value=false},
+    {bit=10380536,value=false}, {bit=10387416,value=false}, {bit=10387448,value=false}, {bit=10387480,value=false},
+    {bit=10387512,value=false}, {bit=10387544,value=false}, {bit=10387576,value=false},
+]
+
+[[switches]]
+name = "HCLK.000.018.0000->HCLKB.000.018.0000"
+from = "HCLK.000.018.0000"
+to = "HCLKB.000.018.0000"
+writes = []
+
+[[switches]]
+name = "HCLK.016.018.0000->HCLKB.016.018.0000"
+from = "HCLK.016.018.0000"
+to = "HCLKB.016.018.0000"
+writes = []
+
+[[switches]]
+name = "HCLKB.000.018.0000->XCLKB1.013.018.0000"
+from = "HCLKB.000.018.0000"
+to = "XCLKB1.013.018.0000"
+invert = true
+writes = []
+
+[[switches]]
+name = "XCLKB1.013.018.0000->XCLKB2A.013.018.0000"
+from = "XCLKB1.013.018.0000"
+to = "XCLKB2A.013.018.0000"
+invert = true
+writes = []
+
+[[switches]]
+name = "XCLKB2A.013.018.0000->TCLK.013.018.0000"
+from = "XCLKB2A.013.018.0000"
+to = "TCLK.013.018.0000"
+invert = true
+writes = [
+    {bit=7323736,value=false}, {bit=7323768,value=false}, {bit=7323800,value=false}, {bit=7323832,value=false},
+    {bit=7323864,value=false}, {bit=7323896,value=true},
+]
+
+[[switches]]
+name = "HCLKB.016.018.0000->XCLKB1.016.018.0000"
+from = "HCLKB.016.018.0000"
+to = "XCLKB1.016.018.0000"
+invert = true
+writes = []
+
+[[switches]]
+name = "XCLKB1.016.018.0000->XCLKB2A.016.018.0000"
+from = "XCLKB1.016.018.0000"
+to = "XCLKB2A.016.018.0000"
+invert = true
+writes = []
+
+[[switches]]
+name = "XCLKB2A.016.018.0000->TCLK.016.018.0000"
+from = "XCLKB2A.016.018.0000"
+to = "TCLK.016.018.0000"
+invert = true
+writes = [
+    {bit=10400216,value=false}, {bit=10400248,value=false}, {bit=10400280,value=false}, {bit=10400312,value=false},
+    {bit=10400344,value=false}, {bit=10400376,value=true},
+]
+
+[[switches]]
+name = "HCLKB.016.018.0000->XCLKB1.017.018.0000"
+from = "HCLKB.016.018.0000"
+to = "XCLKB1.017.018.0000"
+invert = true
+writes = []
+
+[[switches]]
+name = "XCLKB1.017.018.0000->XCLKB2A.017.018.0000"
+from = "XCLKB1.017.018.0000"
+to = "XCLKB2A.017.018.0000"
+invert = true
+writes = []
+
+[[switches]]
+name = "XCLKB2A.017.018.0000->TCLK.017.018.0000"
+from = "XCLKB2A.017.018.0000"
+to = "TCLK.017.018.0000"
+invert = true
+writes = [
+    {bit=10815576,value=false}, {bit=10815608,value=false}, {bit=10815640,value=false}, {bit=10815672,value=false},
+    {bit=10815704,value=false}, {bit=10815736,value=true},
+]
+
+[[switches]]
+name = "GIN.013.018.0000->H3.014.018.0000"
+from = "GIN.013.018.0000"
+to = "H3.014.018.0000"
+claims = { h3=1 }
+writes = [
+    {bit=7754520,value=false}, {bit=7754552,value=false}, {bit=7754584,value=false}, {bit=7754616,value=false},
+    {bit=7761560,value=false}, {bit=7761592,value=false}, {bit=7761624,value=false}, {bit=7761656,value=true},
+]
+
+[[switches]]
+name = "GIN.013.018.0002->H3.014.018.0000"
+from = "GIN.013.018.0002"
+to = "H3.014.018.0000"
+claims = { h3=1 }
+writes = [
+    {bit=7754520,value=false}, {bit=7754552,value=false}, {bit=7754584,value=true}, {bit=7754616,value=false},
+    {bit=7761560,value=true}, {bit=7761592,value=false}, {bit=7761624,value=false}, {bit=7761656,value=false},
+]
+
+[[switches]]
+name = "H3.014.018.0000->TD.017.018.0033"
+from = "H3.014.018.0000"
+to = "TD.017.018.0033"
+writes = [
+    {bit=10774552,value=false}, {bit=10774584,value=true}, {bit=10774616,value=false}, {bit=10774648,value=true},
+    {bit=10781592,value=false}, {bit=10781624,value=false}, {bit=10781656,value=false}, {bit=10781688,value=false},
+]
+
+[[switches]]
+name = "GIN.016.018.0000->H3.014.018.0017"
+from = "GIN.016.018.0000"
+to = "H3.014.018.0017"
+claims = { h3=1 }
+writes = [
+    {bit=10802712,value=false}, {bit=10802744,value=true}, {bit=10802776,value=false}, {bit=10802808,value=false},
+    {bit=10809752,value=true}, {bit=10809784,value=false}, {bit=10809816,value=false}, {bit=10809848,value=false},
+]
+
+[[switches]]
+name = "GIN.016.018.0002->H3.014.018.0017"
+from = "GIN.016.018.0002"
+to = "H3.014.018.0017"
+claims = { h3=1 }
+writes = [
+    {bit=10802712,value=false}, {bit=10802744,value=false}, {bit=10802776,value=true}, {bit=10802808,value=false},
+    {bit=10809752,value=true}, {bit=10809784,value=false}, {bit=10809816,value=false}, {bit=10809848,value=false},
+]
+
+[[switches]]
+name = "H3.014.018.0017->TD.013.018.0007"
+from = "H3.014.018.0017"
+to = "TD.013.018.0007"
+writes = [
+    {bit=7739544,value=false}, {bit=7739576,value=false}, {bit=7739608,value=true}, {bit=7739640,value=false},
+    {bit=7746584,value=true}, {bit=7746616,value=false}, {bit=7746648,value=false}, {bit=7746680,value=false},
+]
+
+[[switches]]
+name = "TD.017.018.0033->GOUT.017.018.0003"
+from = "TD.017.018.0033"
+to = "GOUT.017.018.0003"
+writes = [
+    {bit=10894360,value=false}, {bit=10894392,value=false}, {bit=10901400,value=false}, {bit=10901432,value=false},
+    {bit=10929560,value=false}, {bit=10929592,value=false}, {bit=10936600,value=false}, {bit=10936632,value=false},
+    {bit=10943640,value=false}, {bit=10943672,value=true}, {bit=10957720,value=true}, {bit=10964760,value=false},
+    {bit=10964792,value=false},
+]
+
+[[switches]]
+name = "TD.017.018.0033->GOUT.017.018.0005"
+from = "TD.017.018.0033"
+to = "GOUT.017.018.0005"
+writes = [
+    {bit=10894232,value=false}, {bit=10894264,value=false}, {bit=10901272,value=false}, {bit=10901304,value=false},
+    {bit=10929432,value=false}, {bit=10929464,value=false}, {bit=10936472,value=false}, {bit=10936504,value=false},
+    {bit=10943512,value=false}, {bit=10943544,value=true}, {bit=10957592,value=true}, {bit=10964632,value=false},
+    {bit=10964664,value=false},
+]
+
+# Pattern 52: the first 12 positions occupy columns 1048..1050 and 1053..1055.
+[[switches]]
+name = "TD.013.018.0007->GOUT.013.018.0002"
+from = "TD.013.018.0007"
+to = "GOUT.013.018.0002"
+writes = [
+    {bit=7381400,value=false}, {bit=7381432,value=false}, {bit=7388440,value=false}, {bit=7388472,value=true},
+    {bit=7395480,value=false}, {bit=7395512,value=false}, {bit=7416600,value=false}, {bit=7416632,value=false},
+    {bit=7423640,value=false}, {bit=7423672,value=false}, {bit=7430680,value=false}, {bit=7430712,value=false},
+    {bit=7465944,value=false}, {bit=7472984,value=true}, {bit=7473016,value=false},
+]
+
+[[switches]]
+name = "TD.013.018.0007->GOUT.013.018.0004"
+from = "TD.013.018.0007"
+to = "GOUT.013.018.0004"
+writes = [
+    {bit=7381272,value=false}, {bit=7381304,value=false}, {bit=7388312,value=false}, {bit=7388344,value=true},
+    {bit=7395352,value=false}, {bit=7395384,value=false}, {bit=7416472,value=false}, {bit=7416504,value=false},
+    {bit=7423512,value=false}, {bit=7423544,value=false}, {bit=7430552,value=false}, {bit=7430584,value=false},
+    {bit=7465816,value=false}, {bit=7472856,value=true}, {bit=7472888,value=false},
+]
+
+# Keep the CRAM source indices unchanged. Prefix and checks consume no configuration bits.
+[recipe]
+order = "lsb"
+crc = "ccitt_false"
+
+[[recipe.frames]]
+[recipe.frames.bank]
+frame_bytes = 908
+word_bytes = 4
+endian = "little"
+padding = 0
+records = [{region=0, address=0, source=53539200, repeat={count=43}}]
+
+[recipe.frames.bank.record_checks]
+prefix_bytes = 4
+last = [0x2a, 0xc5, 0x01]
+gap_bytes = 2
+crc16_modbus = true
+
+[[recipe.frames]]
+[recipe.frames.bank]
+frame_bytes = 880
+word_bytes = 4
+endian = "little"
+padding = 0
+records = [{region=0, address=0, source=0, repeat={count=7605}}]
+
+[recipe.frames.bank.record_checks]
+prefix_bytes = 28
+first = [0x84, 0x3e, 0x01]
+last = [0x42, 0x9f]
+gap_bytes = 2
+crc16_modbus = true
+
+[recipe.frames.bank.record_checks.plane_crc32]
+polynomial = 0xf4acfb13
+initial = 1
+# Inclusive address pairs. The next start (7605) is a sentinel, not a column.
+zero_ranges = [
+    [318, 573], [1121, 1376], [2099, 2354],
+    [3059, 3314], [3491, 3746], [4174, 4429],
+    [4940, 5195], [5862, 6117], [6530, 6785],
+]
