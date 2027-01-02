@@ -43,3 +43,14 @@ taskset -c 12 python3 -B -m experiments.stage197.tddata.workloads \
 只查原历史文件，不改文件、提取主帧或先转换镜像。TD 的二进制区除 C1 的用户码、各处校验及主帧负载外，其余命令字段在历史样本中固定。按[传输边界](../../../docs/stage-197-frames.md)仅从一份参考读取独立命令模板；每个文件的日期、设计名和用户码明确放入私有头部声明，用户码按 32 个二进制字符从高位到低位解读，另须对应 C1。两项校验须由整个实际文件覆盖。不给检查器任何 PNL 内容、布局、网表或预期值，只用实际 `--site` 选择项。不得向生产器提供此读取专用模板。
 
 同一 Actions 程序每份必须从 1,280 个块还原所有被查询表。只上传按设计统计数字。缺命令、文件头错误、末帧错、料号错须报 `E_DEVICE_INSPECT` 且无部分结果；同一份镜像用合法但错误的行序时传输仍可通过，实际方程必须识别该错误。恢复后按**原始 1,118 张表**核实，保留无声明的 222 项；不能将该工具内的重编码当作独立回读的替代。
+
+[原生验收汇总](evidence/e5bf1663/summary.json)。在前述复跑环境中，KIT 另用 [Actions 53226184791](https://github.com/DreamZora/xumi/actions/runs/53226184791) 的 `pir-linux-x86_64`，必须是 `82d32371`。
+
+```bash
+taskset -c 12 python3 -B -m experiments.stage197.tddata.native --kit "$KIT" \
+    --history "$HISTORY" --pilot "$RUN/pilot" --others "$RUN/others" \
+    --planes "$ORIGINAL/planes" --package "$ORIGINAL/resources/inventory" \
+    --training "$ORIGINAL/train" --fields "$FIELDS" --out "$RUN/native"
+```
+
+`prepared/` 中的所有输入仅供本机读回，不能公开分发。每个文件只向 Xumi 挂载它自己的 `device.toml`、归档原图及程序运行库，按 PNL 中的显式角色拼成单次具名查询。结果以原声明计算，不从前一轮的解码值导入。
