@@ -1,0 +1,126 @@
+{
+  "groups": {
+    "data": 482,
+    "original": 2927,
+    "reset": 238,
+    "output": 42,
+    "ties": 368,
+    "modes": 75,
+    "low": 32,
+    "taps": 3,
+    "enable": 38,
+    "ingress": 6,
+    "controls": 26,
+    "fx": 3,
+    "unused": 126,
+    "inputs": 4,
+    "global_clock": 4,
+    "persistence": 2,
+    "output_control": 10,
+    "terminals": 14,
+    "reset_input": 1,
+    "enable_extra": 4
+  },
+  "revision": "b8f04b7f200c143107c438f57d84cf327f44d7a753a3f26c6f08b3200cfb8757",
+  "cases": {
+    "base": {
+      "changed": 0,
+      "switches": 304,
+      "added": 106,
+      "matched_record_bytes": 624470,
+      "unselected": 8,
+      "ones": 1180,
+      "written": 4397,
+      "missed": 0,
+      "extra": 0
+    },
+    "zero": {
+      "changed": 2,
+      "switches": 304,
+      "added": 106,
+      "matched_record_bytes": 624470,
+      "unselected": 8,
+      "ones": 1180,
+      "written": 4397,
+      "missed": 0,
+      "extra": 0
+    },
+    "clock": {
+      "changed": 49,
+      "switches": 305,
+      "added": 106,
+      "matched_record_bytes": 624470,
+      "unselected": 3,
+      "ones": 1185,
+      "written": 4402,
+      "missed": 0,
+      "extra": 0
+    },
+    "both": {
+      "changed": 51,
+      "switches": 305,
+      "added": 106,
+      "matched_record_bytes": 624470,
+      "unselected": 3,
+      "ones": 1183,
+      "written": 4402,
+      "missed": 0,
+      "extra": 0
+    },
+    "one": {
+      "changed": 51,
+      "switches": 305,
+      "added": 106,
+      "matched_record_bytes": 624470,
+      "unselected": 3,
+      "ones": 1183,
+      "written": 4402,
+      "missed": 0,
+      "extra": 0
+    },
+    "single": {
+      "changed": 2,
+      "switches": 304,
+      "added": 106,
+      "matched_record_bytes": 624470,
+      "unselected": 8,
+      "ones": 1180,
+      "written": 4397,
+      "missed": 0,
+      "extra": 0
+    },
+    "restore": {
+      "changed": 0,
+      "switches": 304,
+      "added": 106,
+      "matched_record_bytes": 624470,
+      "unselected": 8,
+      "ones": 1180,
+      "written": 4397,
+      "missed": 0,
+      "extra": 0
+    }
+  },
+  "unmodeled_zeroes": 4910731,
+  "requirements": {
+    "constants": 386,
+    "modes": 75,
+    "shared": 18,
+    "new_taps": 3,
+    "old_missing": 4,
+    "enable_groups": 14,
+    "active_enable_sites": 26
+  },
+  "rejected": [
+    "unowned set bit",
+    "wrong field value",
+    "wrong field value",
+    "wrong field value",
+    "wrong field value"
+  ],
+  "alternate_reset": {
+    "switches": 305,
+    "changed": 4,
+    "common_bit": true
+  }
+}
