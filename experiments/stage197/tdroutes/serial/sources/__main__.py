@@ -51,15 +51,15 @@ def survey(args):
     mount(cmd, args.archive/"tdcarry/serial-inventory-1/data/ledger.json", "ledger.json")
     mount(cmd, args.history/"data/index.json", "index.json")
     mount(cmd, HERE/"options.py", "options.py")
-    if args.mode == "detours":
+    if args.mode in ("detours","pairs"):
         mount(cmd, ROUTES/"divider/detours.py", "detours.py")
         mount(cmd, HERE/"move.py", "move.py")
         mount(cmd, args.archive/"td/20270101-066b90fb/yadan_monitor/default-1/inputs/top.adc", "pins")
         for name,group in CASES.items():
             if name.startswith("yadan_monitor/"):
                 mount(cmd, args.original/group/name/"td/design.pnl", "history/"+name)
-    script = "/move.py" if args.mode == "detours" else "/options.py"
-    proc = run([*cmd, "--bind", args.out/"data", "/out", "/usr/bin/python3", "-SB", script],
+    script = "/options.py" if args.mode=="survey" else "/move.py"
+    proc = run([*cmd, "--bind", args.out/"data", "/out", "/usr/bin/python3", "-SB", script, args.mode],
                args.out/"survey.log")
     save_report(args.out/"report.json",proc.stdout)
     require(proc.returncode == 0, "known sources")
@@ -121,7 +121,7 @@ def main():
     cli.add_argument("--out", type=Path, required=True)
     sub = cli.add_subparsers(required=True, dest="mode")
     sub.add_parser("history").set_defaults(action=history)
-    for mode in ("survey", "detours"):
+    for mode in ("survey", "detours", "pairs"):
         s = sub.add_parser(mode)
         s.set_defaults(action=survey)
         s.add_argument("--history", type=Path, required=True)

@@ -3,6 +3,7 @@ from collections import Counter
 from pathlib import Path
 import json
 import re
+import sys
 
 from detours import emit, path
 from frames import check
@@ -97,6 +98,52 @@ def candidates(entry, graph, branches, ends, used, blocked):
                     return pivot,trial
 
 
+def write(planned,missing):
+    restore = {}
+    for i,case in enumerate(sorted({v["case"] for v in planned.values()})):
+        label = f"restore{i:02}"
+        with Path("/out",label+".pnl").open("x") as f:
+            f.write(Path("/history",case).read_text())
+        with Path("/out",label+".adc").open("x") as f:
+            f.write(Path("/pins").read_text())
+        restore[case] = label
+    with Path("/out/plans.json").open("x") as f:
+        json.dump(dict(edited=planned,restore=restore),f)
+    print(json.dumps(dict(edited=len(planned),restored=len(restore),missing=missing),indent=2))
+
+
+def pairs():
+    history = json.loads(Path("/index.json").read_bytes())
+    graph = grid()
+    request = [dict(name="a0",key=(0,0,"n2end6"),path=(0,-2,"n2beg6")),
+               dict(name="a0",key=(0,0,"e2mid7"),path=(-1,0,"e2beg7"))]
+    avoid = {s["dst"] for row in json.loads(Path("/ledger.json").read_bytes())["rows"]
+             for s in row["steps"] if s["dst"].endswith("_a0")}
+    avoid.update(dst for src,_,_,dst,_ in history["rows"]["a0"]
+                 if tuple(src) in {entry["key"] for entry in request})
+    planned = {}
+    for case in history["cases"]:
+        if not case.startswith("yadan_monitor/"):
+            continue
+        text = Path("/history",case).read_text()
+        for net,branches,ends,used in available(text,graph):
+            if sum(a.endswith("_a0") for a,b in ends)!=1:
+                continue
+            pair = [candidates(entry,graph,branches,ends,used,avoid) for entry in request]
+            if None in pair or pair[0][0]!=pair[1][0]:
+                continue
+            for i,(pivot,trial) in enumerate(pair):
+                tag = f"alt{len(planned)}"
+                emit(text,Path("/pins").read_text(),net,trial,tag)
+                planned[tag] = dict(case=case,net=net,pivot=pivot,index=i)
+                avoid.add(pivot)
+            break
+        if len(planned)==6:
+            break
+    check(len(planned)==6,"paired cases")
+    write(planned,{})
+
+
 def collect():
     history = json.loads(Path("/index.json").read_bytes())
     request = rows()
@@ -131,19 +178,11 @@ def collect():
                 break
         if all(not t["needs"] for t in request):
             break
-    restore = {}
-    for i,case in enumerate(sorted({v["case"] for v in planned.values()})):
-        label = f"restore{i:02}"
-        with Path("/out",label+".pnl").open("x") as f:
-            f.write(Path("/history",case).read_text())
-        with Path("/out",label+".adc").open("x") as f:
-            f.write(Path("/pins").read_text())
-        restore[case] = label
-    with Path("/out/plans.json").open("x") as f:
-        json.dump(dict(edited=planned,restore=restore),f)
-    print(json.dumps(dict(edited=len(planned),restored=len(restore),
-                          missing={j:t["needs"] for j,t in enumerate(request) if t["needs"]}),indent=2))
+    write(planned,{j:t["needs"] for j,t in enumerate(request) if t["needs"]})
 
 
 if __name__ == "__main__":
-    collect()
+    if sys.argv[1:]==["pairs"]:
+        pairs()
+    else:
+        collect()

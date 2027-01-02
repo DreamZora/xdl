@@ -49,10 +49,24 @@ def widen(report):
                       and free(d,grid.values(),used)]
         inactive = idle_values(images,grid,candidates)
         anchors = set(grid.values())
-        additions = sorted(d for d in candidates if len(inactive[d])==1)
+        eligible = [d for d in candidates if len(inactive[d])==1]
+        additions = []
+        for d in sorted(eligible):
+            bit = order.index(d)
+            # One correlated change in a rare input is insufficient evidence
+            # of ownership. Apply the same per-level criteria as separate.py.
+            files = [set(),set()]
+            sites = [set(),set()]
+            for items in samples.values():
+                for i,xy,values in items:
+                    side = (values >> bit) & 1
+                    files[side].add(i)
+                    sites[side].add(xy)
+            if min(map(len,files))>=2 and min(map(len,sites))>=3:
+                additions.append(d)
         check(len({base+d for base in anchors for d in additions})==len(anchors)*len(additions),
               "spatial overlap")
-        report.update(candidates=len(candidates), extra=len(additions))
+        report.update(candidates=len(candidates), stable_idle=len(eligible),extra=len(additions))
         previous = {}
     else:
         candidate = json.loads(Path("/candidate.json").read_bytes())
