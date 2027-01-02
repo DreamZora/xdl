@@ -1,0 +1,107 @@
+{
+  "observed": {
+    "w2beg0": {
+      "bits": 9,
+      "learn": 58,
+      "learn_right": 5,
+      "review": 29,
+      "review_right": 1,
+      "sites": 38,
+      "codes": 27,
+      "active": 2,
+      "joint_excluded": 6
+    },
+    "e6beg1": {
+      "bits": 8,
+      "learn": 26,
+      "learn_right": 16,
+      "review": 8,
+      "review_right": 3,
+      "sites": 14,
+      "codes": 12,
+      "active": 2,
+      "joint_excluded": 0
+    },
+    "s6beg1": {
+      "bits": 6,
+      "learn": 36,
+      "learn_right": 28,
+      "review": 10,
+      "review_right": 7,
+      "sites": 5,
+      "codes": 8,
+      "active": 2,
+      "joint_excluded": 0
+    },
+    "e7": {
+      "bits": 11,
+      "learn": 3,
+      "sites": 3,
+      "codes": 23,
+      "active": 2
+    },
+    "clk0": {
+      "bits": 11,
+      "learn": 2,
+      "sites": 2,
+      "codes": 5,
+      "active": 4
+    }
+  },
+  "interventions": {
+    "vendor-first": {
+      "total": 0
+    },
+    "vendor-key": {
+      "total": 12,
+      "affected": 2
+    },
+    "vendor-start": {
+      "total": 16,
+      "affected": 6
+    },
+    "vendor-turn": {
+      "total": 12,
+      "affected": 2
+    },
+    "vendor-first_restore": {
+      "total": 0
+    },
+    "vendor-other": {
+      "total": 0
+    },
+    "vendor-local": {
+      "total": 16,
+      "affected": 4
+    },
+    "vendor-other_restore": {
+      "total": 0
+    },
+    "pins-first": {
+      "total": 0
+    },
+    "pins-pin_mid": {
+      "total": 12,
+      "affected": 4
+    },
+    "pins-pin_end": {
+      "total": 10,
+      "affected": 2
+    },
+    "pins-first_restore": {
+      "total": 0
+    }
+  },
+  "crosschecks": [
+    11,
+    11,
+    11
+  ],
+  "idle": {
+    "w2beg0": 173765,
+    "e6beg1": 173917,
+    "s6beg1": 173918,
+    "e7": 173735,
+    "clk0": 173245
+  }
+}

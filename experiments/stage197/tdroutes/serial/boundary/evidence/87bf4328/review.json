@@ -1,0 +1,64 @@
+{
+  "files": 71,
+  "align": {
+    "checked": 1,
+    "found": 1,
+    "known": 543,
+    "wrong_original": 82,
+    "off_by_one": 152
+  },
+  "w2beg0": {
+    "known": 9,
+    "excluded": 0,
+    "total": 9,
+    "source": 29,
+    "selected": 1,
+    "unstable": 0,
+    "sources": 22,
+    "active": 2,
+    "matches": 1,
+    "idle_wrong": 0,
+    "matching_ones": 1854,
+    "unique_additional": 1852
+  },
+  "e6beg1": {
+    "known": 0,
+    "excluded": 0,
+    "total": 8,
+    "source": 8,
+    "selected": 3,
+    "unstable": 0,
+    "sources": 10,
+    "active": 2,
+    "matches": 1,
+    "idle_wrong": 0,
+    "matching_ones": 9,
+    "unique_additional": 7
+  },
+  "s6beg1": {
+    "known": 4,
+    "excluded": 0,
+    "total": 6,
+    "source": 10,
+    "selected": 7,
+    "unstable": 0,
+    "sources": 6,
+    "active": 2,
+    "matches": 1,
+    "idle_wrong": 0,
+    "matching_ones": 2,
+    "unique_additional": 0
+  },
+  "e7": {
+    "known": 0,
+    "total": 18,
+    "unstable": 0,
+    "sources": 10
+  },
+  "clk0": {
+    "known": 0,
+    "total": 11,
+    "unstable": 0,
+    "sources": 3
+  }
+}
