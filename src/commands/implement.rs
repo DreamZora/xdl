@@ -34,7 +34,8 @@ candidate. Save checkpoint.json alongside the image with --checkpoint.
 Profiles: area-1..3, balanced-1..3, timing-1..3. Explicit optimization requires
 complete models for applicable paths. Check device data with xumi device check DIR.
 Read named, compiled or legacy device data. The pin file names the part, package
-and every port bit's pad. No external tool or package command is executed.
+and every port bit's pad. For named data, disabled_switches lists switches that
+must be off in the final image. No external tool or package command is executed.
 Writes image.bit, circuit.json, layout.json and report.json together.
 A generated image is not timing sign-off, independent readback or board validation.";
 
@@ -47,6 +48,16 @@ struct Constraints {
     pins: PinMap,
     clock_plan: Option<ClockPlan>,
     interfaces: Option<interface::Bindings>,
+    #[serde(default, deserialize_with = "device::disabled_switches")]
+    disabled_switches: Vec<String>,
+}
+
+// Keep the device and its cached identity immutable across session requests.
+struct Board<'a> {
+    pins: PinMap,
+    bindings: Cow<'a, Value>,
+    disabled_switches: Option<Vec<String>>,
+    fabric: Fabric<'a>,
 }
 
 struct Request {
@@ -219,11 +230,7 @@ impl Request {
         }))
     }
 
-    fn bind<'a>(
-        &self,
-        plan: &Value,
-        target: &Target<'a>,
-    ) -> Result<(PinMap, Cow<'a, Value>), String> {
+    fn bind<'a>(&self, plan: &Value, target: &Target<'a>) -> Result<Board<'a>, String> {
         let bytes = fs::read(&self.pins).map_err(|e| format!("{}: {e}", self.pins.display()))?;
         let constraints: Constraints =
             serde_json::from_slice(&bytes).map_err(|e| format!("{}: {e}", self.pins.display()))?;
@@ -244,14 +251,13 @@ impl Request {
         if let Some(requests) = constraints.interfaces {
             interface::bind(bindings.to_mut(), &constraints.pins, requests)?;
         }
-        let metadata_id = target.metadata_id;
-        let target = &plan["lock"]["target"];
-        if let Some(name) = target["selected"]["device"].as_str() {
-            let config = &target["packages"][name]["config"];
+        let lock = &plan["lock"]["target"];
+        if let Some(name) = lock["selected"]["device"].as_str() {
+            let config = &lock["packages"][name]["config"];
             for (key, actual) in [
                 ("part", &device.part),
                 ("package", &device.package),
-                ("fabric_sha256", metadata_id),
+                ("fabric_sha256", target.metadata_id),
             ] {
                 if let Some(expected) = config.get(key) {
                     if expected.as_str() != Some(actual.as_str()) {
@@ -262,7 +268,13 @@ impl Request {
                 }
             }
         }
-        Ok((constraints.pins, bindings))
+        let names = constraints.disabled_switches;
+        Ok(Board {
+            pins: constraints.pins,
+            bindings,
+            fabric: target.fabric.with_disabled_switches(&names)?,
+            disabled_switches: (!names.is_empty()).then_some(names),
+        })
     }
 }
 
@@ -290,8 +302,7 @@ struct Attempt<'a> {
     req: &'a Request,
     view: Synthesis<'a>,
     target: &'a Target<'a>,
-    bindings: &'a Value,
-    pins: &'a PinMap,
+    board: &'a Board<'a>,
     profile: Option<Profile>,
     controls: Value,
     design: Value,
@@ -300,7 +311,12 @@ struct Attempt<'a> {
 impl Attempt<'_> {
     fn choose(&self, prior: Option<&State>) -> Result<(Delivery, Value), String> {
         let req = self.req;
-        let fabric = &self.target.fabric;
+        let Board {
+            fabric,
+            bindings,
+            pins,
+            ..
+        } = self.board;
         let rebuilt = |reason: Value| {
             json!({"action":"rebuild","invalidated":reason,
                 "timing":{"action":"recompute", "reason":"rebuild", "reused_paths":0, "reused_corners":[]},
@@ -309,8 +325,8 @@ impl Attempt<'_> {
         let rebuild = |reason: Value| {
             let delivery = self.view.run_indexed(
                 fabric,
-                self.bindings,
-                self.pins,
+                bindings,
+                pins,
                 req.seed,
                 self.profile,
                 req.solver,
@@ -354,8 +370,8 @@ impl Attempt<'_> {
                 .rerank(
                     &self.view,
                     fabric,
-                    self.bindings,
-                    self.pins,
+                    bindings,
+                    pins,
                     profile,
                     (req.seed, req.solver),
                 )
@@ -373,7 +389,7 @@ impl Attempt<'_> {
         let strict = req.resume.is_some() && prior.design == self.design;
         match prior
             .proposal
-            .reconsider(&self.view, fabric, self.bindings, self.pins, repair)
+            .reconsider(&self.view, fabric, bindings, pins, repair)
         {
             Ok(Some(result)) => Ok(result),
             Ok(None) if strict => Err("E_CHECKPOINT: stale mapping or endpoints".into()),
@@ -409,7 +425,7 @@ impl Session {
             local = Target::new(&loaded);
             &local
         };
-        let (pins, bindings) = req.bind(&project, target).map_err(data_error)?;
+        let board = req.bind(&project, target).map_err(data_error)?;
         let constraints = build.timing_json();
         let sources = build
             .source_files()
@@ -429,13 +445,13 @@ impl Session {
                 timing: &build.timing,
             },
             target,
-            bindings: &bindings,
-            pins: &pins,
+            board: &board,
             profile: opt,
             controls: if incremental {
                 json!({
-                    "top":build.top, "pins":pins, "clock_plan":bindings["clock_plan"],
-                    "interfaces":bindings["interface_bindings"], "timing":checkpoint::timing_key(&constraints),
+                    "top":build.top, "pins":board.pins, "clock_plan":board.bindings["clock_plan"],
+                    "disabled_switches":board.disabled_switches, "interfaces":board.bindings["interface_bindings"],
+                    "timing":checkpoint::timing_key(&constraints),
                     "seed":req.seed, "solver":req.solver, "opt":opt
                 })
             } else {
@@ -456,7 +472,7 @@ impl Session {
                 ranking: opt
                     .filter(|_| pinned.is_some())
                     .map(|_| delivery.optimization.clone()),
-                proposal: Proposal::capture(&target.fabric, &mut delivery)
+                proposal: Proposal::capture(&board.fabric, &mut delivery)
                     .map_err(|e| format!("E_CHECKPOINT: {e}"))?,
             })
         } else {
@@ -473,8 +489,8 @@ impl Session {
             transfer,
             ..
         } = delivery;
-        let device = target.fabric.device;
-        let graph = target.fabric.graph;
+        let device = board.fabric.device;
+        let graph = board.fabric.graph;
         let mut resources = BTreeMap::new();
         for cell in &circuit.cells {
             *resources.entry(&cell.kind).or_insert(0usize) += 1;
@@ -493,7 +509,7 @@ impl Session {
         let mut report = json!({
             "schema":1,"status":"ok","implementation":"native","top":build.top,
             "part":device.part,"package":device.package,"revision":device.revision,
-            "data_sha256":target.identity,"seed":req.seed,"pins":pins,"resources":resources,
+            "data_sha256":target.identity,"seed":req.seed,"pins":board.pins,"resources":resources,
             "project":project["identity"],"config":req.config,"constraints":constraints,
             "sources":sources,"images":images,
             "timing_files":build.timing_files().iter().map(|(p,s)|(p,digest(s))).collect::<BTreeMap<_,_>>(),
@@ -503,6 +519,9 @@ impl Session {
             "timing":"not_verified","board":"not_run","independent_readback":"not_run"
         });
         report["timing_analysis"] = analysis;
+        if let Some(names) = board.disabled_switches {
+            report["disabled_switches"] = names.into();
+        }
         if let Some(router) = router {
             report["router"] = router;
         }
@@ -511,8 +530,8 @@ impl Session {
         }
         if device.schema != 1 {
             report["mapping"] = mapping.into();
-            if !bindings.is_null() {
-                report["device_bindings"] = bindings.into_owned();
+            if !board.bindings.is_null() {
+                report["device_bindings"] = board.bindings.into_owned();
             }
         }
         if let Some((opt, source)) = profile {
