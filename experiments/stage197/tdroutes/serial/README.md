@@ -36,3 +36,14 @@ serial=(taskset -c 3 python3 -B -m experiments.stage197.tdroutes.serial --archiv
 ## 消除由等价拼写引起的退回
 
 以 `cfc509f2f` 的 323 个新增来源为准，保留全部选码，只对同一码的**整组**拼写判断可否还原到同一个物理前驱。与[分频器等价类](../alias/README.md)的组别不同：这里原 54、训练 108、排除目标后的 71 份分别验证，不改旧见证报告及其组数。每个拼写必须在三组中独立见过，在这个实际位置恰有一个可能的物理前驱，与目标网导体相同，且不得有平行重复。若拼写本身是物理节点，还要核实直接有向边。借表、零码、边界和缺来源不能借用此方法。检查撤回某个等价类后是否拒绝、入边重排与前驱重复的不同结论、重新接回原来撤退的接脚以及尚未恢复的原因。
+
+使用同一份 `serial-review-1` 排除目标后的码表，另挂载三批已有接线，先不读目标镜像。重排每个物理入边时仍须得到同一个来源；删除一处实用证明或重复一个前驱则必须拒绝。
+
+```bash
+sources=(--review "$p/serial-review-1" --aliases)
+"${serial[@]}" --out "$p/serial-prepare-4" prepare "${sources[@]}"
+"${serial[@]}" --out "$p/serial-native-3" produce --prepared "$p/serial-prepare-4"
+"${serial[@]}" --out "$p/serial-verify-3" verify --production "$p/serial-native-3" "${sources[@]}"
+```
+
+[逐组结果和剩余缺口](../../../../docs/stage-194-eg4-serial-routes.md)。`coverage.visits` 对各分支沿路计次，`coverage.switches` 按物理目的去重。`cases` 是实际交付值，删去接收脚仅观察保留范围与原稿的同时相容，不是另一次厂家改稿。

@@ -119,6 +119,18 @@ def inspect(report):
                   plan["active"].keys() & previous["active"].keys()),"changed retained path")
         report["review"] = dict(codes=quantity, retained=len(overlap), added=len(covered-old),
                                 withdrawn=len(old-covered))
+        if Path("/alias.py").exists():
+            from witness import identify
+            earlier = plan
+            proofs = identify(text,traces,profiles,incoming)
+            evidence = profiles, locate, incoming, proofs, {}
+            plan, first, covered = select(traces,empty,evidence)
+            check(earlier["paths"].items() <= plan["paths"].items() and
+                  earlier["active"].items() <= plan["active"].items(), "review regression")
+            dropped = old-earlier["paths"].keys()
+            report["aliases"] = dict(verified=len(proofs), active=len(proofs.keys()&plan["active"].keys()),
+                                     added=len(covered-earlier["paths"].keys()),
+                                     regained=len(dropped & covered), still_missing=len(dropped-covered))
     first.update({n:"constant" for n,t in target.items() if t[2] is None})
     check(covered | first.keys() == target.keys(), "missing branch")
     counts = Counter(origins.values())
@@ -152,7 +164,7 @@ def select(traces, empty, evidence):
         for node,(src,alias,status) in trace.items():
             if status=="pass":
                 assigned[node] = plan["passes"][node]
-            elif status=="confirmed":
+            elif status=="confirmed" or status=="ambiguous_code" and node in proofs:
                 x,y,name,key = combine.relative(alias,node)
                 base = locate(f"x{x}y{y}z0")[0]
                 values = {base+p:v for p,v in profiles[name][key].items()}

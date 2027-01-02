@@ -11,6 +11,7 @@ from ...tdcarry.joint import mount
 from ...tddata.boards import PILOT, OTHERS, RESERVE, FRESH, SERIAL, SWITCHES, SELECTORS, BOUNDARY, SPECIAL
 from ...tddata.boards import ROUTING, OWNERSHIP
 from ...tdpins.compare import run
+from ..alias.__main__ import GROUPS
 from ..divider.__main__ import mounts, learn
 
 HERE = Path(__file__).resolve().parent
@@ -49,10 +50,22 @@ def worker(args):
     cmd = mounts(args)
     if args.review:
         mount(cmd, args.review/"data/extended.json","extended.json")
+    if args.aliases:
+        require(args.review is not None, "review first")
+        for i,(folder,cases) in enumerate(GROUPS):
+            for name in cases:
+                if name != TARGET:
+                    group = "fit" if i<4 else "review"
+                    mount(cmd,args.original/folder/name/"td/design.pnl",group+"/"+name)
+        mount(cmd,HERE.parent/"alias/alias.py","alias.py")
+        mount(cmd,HERE.parent/"alias/witness.py","divider_witness.py")
+        mount(cmd,HERE/"aliases.py","witness.py")
+    else:
+        mount(cmd,HERE.parent/"alias/witness.py","witness.py")
     target = args.archive/"tddata/special-28e455b1"/TARGET
     for path, name in ((target/"td/design.pnl","serial.pnl"), (target/"sample.json","sample.json"),
                        (HERE.parent/"union/combine.py","combine.py"), (HERE.parent/"union/decode.py","decode.py"),
-                       (HERE.parent/"alias/witness.py","witness.py"), (HERE.parent/"divider/read.py","routes.py"),
+                       (HERE.parent/"divider/read.py","routes.py"),
                        (HERE/"branches.py","serial.py"), (HERE.parent.parent/"tddata/window.toml","window.toml")):
         mount(cmd,path,name)
     if args.step == "verify":
@@ -105,11 +118,13 @@ def main():
     cli.add_argument("--out", type=Path, required=True)
     steps = cli.add_subparsers(required=True,dest="step")
     steps.add_parser("review").add_argument("--candidate", type=Path, required=True)
-    steps.add_parser("prepare").add_argument("--review", type=Path)
+    prepare = steps.add_parser("prepare")
     steps.add_parser("produce").add_argument("--prepared", type=Path, required=True)
     verify = steps.add_parser("verify")
     verify.add_argument("--production", type=Path, required=True)
-    verify.add_argument("--review", type=Path)
+    for step in (prepare,verify):
+        step.add_argument("--review", type=Path)
+        step.add_argument("--aliases", action="store_true")
     args = cli.parse_args()
     args.archive = args.archive.resolve(strict=True)
     args.out = args.out.resolve()
