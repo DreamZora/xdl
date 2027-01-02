@@ -227,3 +227,19 @@ bash experiments/through197/kits/images.sh gatemate
 [Actions 53251758410](https://github.com/DreamZora/xumi/actions/runs/53251758410) · [`cf3ac622`](evidence/53251758410/revision.txt) · [对应 PIR 回归](https://github.com/DreamZora/xumi/actions/runs/53251754807)。两份隔离程序从[原始字节](evidence/53251758410/physical/features/inspect.json)核对带反相的平行边。对同一根线，`6e`、`66`、`67`、`6f` 分别有 2、0、1、2 条相容入边。最后一份的反相边在位 7 被排除，前一项位 4 仍匹配。错号、未知名称和截断后换回编制包均恢复。
 
 [完整回放](evidence/53251758410/physical.tar.xz)含每套 30 份 [iCE40](evidence/53251758410/physical/ice40/paired.json) 和 18 份 [GateMate](evidence/53251758410/physical/gatemate/paired.json) 无板镜像，技能八组在[普通版](evidence/53251758410/skill-default.log)、[静态 ORC](evidence/53251758410/skill-static-orc.log)均通过。另以同修订普通版对应的 [TD 已有原件](../../../docs/stage-194-eg4-pins.md#从原生程序查整机镜像的相容输入)区别局部开关相容和真实物理导体。
+
+## 大镜像回溯后，短路由也要复查
+
+2027-01-02 UTC，基线 `ed505007`。按[公开反例](../../stage197/tdroutes/network.md#对照单位大配置图的回溯结果)和[求解器交接风险](../../../docs/studies/pir-regressions.md)，用[原异或模块与接脚](../../stage184/description/examples/)和 `repair.toml` 做隔离交付。查看 `physical/features/repair.json`。这是合成图，不代表实物时序。
+
+三个引脚和无入边的近表都在 (0,0)，可用表在 (64,0)。显式整网抽样应拒绝，默认入口要从同一可行位置恢复。中继线编号小于 a 的源线，原回溯先找到两跳；直达和输出各占一个共享通道。手算预期如下：
+
+| 输入条件 | a 到表的路径 | 全电路开关数 | 前两字节 |
+| --- | --- | ---: | --- |
+| 两个通道可用 | 直达 | 3 | `63 80` |
+| 仅一个通道可用 | 经中继 | 4 | `6d 80` |
+| 两个通道，直达反相 | 经中继 | 4 | `6d 80` |
+| 两个通道，两条入口都删去 | 拒绝，不发布目录 | — | — |
+| 恢复原图 | 直达 | 3 | `63 80` |
+
+镜像高位先发，地址 0～3 为异或真值；4、5 分别启用中继两段，6 启用直达，7、8 接通 b 和输出。所有开关均显式写 1，未用时保持 0；反相直达未选时不导通。131,074 字节的其余部分必须全零。先从字节独立核对四行和驱动，再对照实际布局与每条网的开关，撤回后对照完整交付件。
