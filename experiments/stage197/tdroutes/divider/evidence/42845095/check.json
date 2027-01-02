@@ -1,0 +1,270 @@
+{
+  "samples": [
+    {
+      "case": "p00",
+      "width": 12,
+      "changed": 26,
+      "consistent": true
+    },
+    {
+      "case": "p01",
+      "width": 10,
+      "changed": 16,
+      "consistent": true
+    },
+    {
+      "case": "p02",
+      "width": 10,
+      "changed": 16,
+      "consistent": true
+    },
+    {
+      "case": "p03",
+      "width": 9,
+      "changed": 20,
+      "consistent": true
+    },
+    {
+      "case": "p04",
+      "width": 9,
+      "changed": 20,
+      "consistent": true
+    },
+    {
+      "case": "p05",
+      "width": 9,
+      "changed": 20,
+      "consistent": true
+    },
+    {
+      "case": "p06",
+      "width": 9,
+      "changed": 16,
+      "consistent": true
+    },
+    {
+      "case": "p07",
+      "width": 9,
+      "changed": 22,
+      "consistent": true
+    },
+    {
+      "case": "p08",
+      "width": 8,
+      "changed": 18,
+      "consistent": true
+    },
+    {
+      "case": "p09",
+      "width": 4,
+      "changed": 14,
+      "consistent": true
+    },
+    {
+      "case": "p10",
+      "width": 7,
+      "changed": 20,
+      "consistent": true
+    },
+    {
+      "case": "p11",
+      "width": 7,
+      "changed": 30,
+      "consistent": true
+    },
+    {
+      "case": "p12",
+      "width": 7,
+      "changed": 26,
+      "consistent": true
+    }
+  ],
+  "targets": [
+    {
+      "sites": 3,
+      "records": 3,
+      "variants": 1,
+      "valid": true,
+      "held_out": 1,
+      "groups": {
+        "initial": 0,
+        "training": 2,
+        "other": 0,
+        "detours": 1
+      }
+    },
+    {
+      "sites": 3,
+      "records": 3,
+      "variants": 1,
+      "valid": true,
+      "held_out": 1,
+      "groups": {
+        "initial": 1,
+        "training": 0,
+        "other": 0,
+        "detours": 2
+      }
+    },
+    {
+      "sites": 3,
+      "records": 6,
+      "variants": 1,
+      "valid": true,
+      "held_out": 1,
+      "groups": {
+        "initial": 0,
+        "training": 2,
+        "other": 3,
+        "detours": 1
+      }
+    },
+    {
+      "sites": 3,
+      "records": 14,
+      "variants": 1,
+      "valid": true,
+      "held_out": 1,
+      "groups": {
+        "initial": 3,
+        "training": 6,
+        "other": 3,
+        "detours": 2
+      }
+    },
+    {
+      "sites": 4,
+      "records": 8,
+      "variants": 1,
+      "valid": true,
+      "held_out": 3,
+      "groups": {
+        "initial": 1,
+        "training": 2,
+        "other": 5,
+        "detours": 0
+      }
+    },
+    {
+      "sites": 3,
+      "records": 10,
+      "variants": 1,
+      "valid": true,
+      "held_out": 1,
+      "groups": {
+        "initial": 2,
+        "training": 6,
+        "other": 0,
+        "detours": 2
+      }
+    },
+    {
+      "sites": 4,
+      "records": 25,
+      "variants": 1,
+      "valid": true,
+      "held_out": 3,
+      "groups": {
+        "initial": 3,
+        "training": 7,
+        "other": 15,
+        "detours": 0
+      }
+    },
+    {
+      "sites": 3,
+      "records": 11,
+      "variants": 1,
+      "valid": true,
+      "held_out": 1,
+      "groups": {
+        "initial": 2,
+        "training": 4,
+        "other": 4,
+        "detours": 1
+      }
+    },
+    {
+      "sites": 3,
+      "records": 5,
+      "variants": 1,
+      "valid": true,
+      "held_out": 1,
+      "groups": {
+        "initial": 1,
+        "training": 1,
+        "other": 2,
+        "detours": 1
+      }
+    },
+    {
+      "sites": 3,
+      "records": 6,
+      "variants": 1,
+      "valid": true,
+      "held_out": 1,
+      "groups": {
+        "initial": 0,
+        "training": 5,
+        "other": 0,
+        "detours": 1
+      }
+    },
+    {
+      "sites": 3,
+      "records": 3,
+      "variants": 1,
+      "valid": true,
+      "held_out": 1,
+      "groups": {
+        "initial": 0,
+        "training": 1,
+        "other": 0,
+        "detours": 2
+      }
+    },
+    {
+      "sites": 3,
+      "records": 8,
+      "variants": 1,
+      "valid": true,
+      "held_out": 1,
+      "groups": {
+        "initial": 1,
+        "training": 6,
+        "other": 1,
+        "detours": 0
+      }
+    },
+    {
+      "sites": 5,
+      "records": 28,
+      "variants": 1,
+      "valid": true,
+      "held_out": 11,
+      "groups": {
+        "initial": 9,
+        "training": 9,
+        "other": 10,
+        "detours": 0
+      }
+    }
+  ],
+  "faults": [
+    "changed selector",
+    "changed selector",
+    "changed selector",
+    "changed selector",
+    "changed selector",
+    "changed selector",
+    "changed selector",
+    "changed selector",
+    "changed selector",
+    "changed selector",
+    "changed selector",
+    "changed selector",
+    "changed selector"
+  ],
+  "verified": 13,
+  "restored": true
+}

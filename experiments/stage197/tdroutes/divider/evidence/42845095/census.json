@@ -1,0 +1,61 @@
+{
+  "missing": 6,
+  "cases": 7,
+  "old": {
+    "verified": 73,
+    "outside": 5,
+    "ambiguous_code": 4,
+    "unknown_source": 6
+  },
+  "available": [
+    {
+      "contacts": 3,
+      "off_site": 2,
+      "width": 12,
+      "sites": 2,
+      "files": 2
+    },
+    {
+      "contacts": 3,
+      "off_site": 1,
+      "width": 10,
+      "sites": 1,
+      "files": 1
+    },
+    {
+      "contacts": 7,
+      "off_site": 5,
+      "width": 9,
+      "sites": 2,
+      "files": 5
+    },
+    {
+      "contacts": 25,
+      "off_site": 12,
+      "width": 9,
+      "sites": 1,
+      "files": 12
+    },
+    {
+      "contacts": 16,
+      "off_site": 8,
+      "width": 4,
+      "sites": 4,
+      "files": 6
+    },
+    {
+      "contacts": 30,
+      "off_site": 8,
+      "width": 9,
+      "sites": 1,
+      "files": 8
+    },
+    {
+      "contacts": 26,
+      "off_site": 25,
+      "width": 8,
+      "sites": 4,
+      "files": 25
+    }
+  ]
+}

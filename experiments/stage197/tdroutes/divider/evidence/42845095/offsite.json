@@ -1,0 +1,88 @@
+{
+  "files": 233,
+  "candidates": 2470,
+  "heads": [
+    {
+      "width": 7,
+      "kinds": 7,
+      "total": 25
+    },
+    {
+      "width": 5,
+      "kinds": 5,
+      "total": 21
+    },
+    {
+      "width": 6,
+      "kinds": 6,
+      "total": 43
+    }
+  ],
+  "contacts": [
+    {
+      "locations": 2,
+      "records": 2,
+      "codes": 1
+    },
+    {
+      "locations": 1,
+      "records": 1,
+      "codes": 1
+    },
+    {
+      "locations": 2,
+      "records": 5,
+      "codes": 1
+    },
+    {
+      "locations": 1,
+      "records": 12,
+      "codes": 1
+    },
+    {
+      "locations": 4,
+      "records": 8,
+      "codes": 1
+    },
+    {
+      "locations": 1,
+      "records": 8,
+      "codes": 1
+    },
+    {
+      "locations": 4,
+      "records": 25,
+      "codes": 1
+    },
+    {
+      "locations": 2,
+      "records": 10,
+      "codes": 1
+    },
+    {
+      "locations": 2,
+      "records": 4,
+      "codes": 1
+    },
+    {
+      "locations": 2,
+      "records": 5,
+      "codes": 1
+    },
+    {
+      "locations": 1,
+      "records": 1,
+      "codes": 1
+    },
+    {
+      "locations": 3,
+      "records": 8,
+      "codes": 1
+    },
+    {
+      "locations": 5,
+      "records": 28,
+      "codes": 1
+    }
+  ]
+}
