@@ -83,6 +83,17 @@ def choices(profiles, name):
 def calibration():
     profiles, locate = gaps.install()
     learn.extend(profiles)
+    if Path("/e7.json").exists():
+        extra = json.loads(Path("/e7.json").read_bytes())
+        check("e7" not in profiles and len(extra) == 9, "E7 scope")
+        contacts = profiles["e7"] = {}
+        for name, offset, rows in extra:
+            check(name == "e7" and len(rows) == 2, "E7 source count")
+            for key, value in rows:
+                code = contacts.setdefault(tuple(key), {})
+                check(offset not in code and value in (0, 1), "E7 row")
+                code[offset] = value
+        check(len(choices(profiles, "e7")) == 2, "incomplete E7")
     return profiles, locate
 
 
@@ -160,7 +171,7 @@ def emit(table, endpoints, values):
 
     check(len(occupied(table)) == 2927, "prior scope")
     attach(table, endpoints, values)
-    table["revision"] += "-tie"
+    table["revision"] += "-tie36" if len(values) == 36 else "-tie"
     save("device", table)
     broken = deepcopy(table)
     check(broken["switches"].pop()["name"] == "tie_release", "release source")

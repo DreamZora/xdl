@@ -147,7 +147,8 @@ def main(result):
     ones = sum(sum(x.values()) for x in values.values())
     result.update(terminals=len(endpoints), matched=len(values), bits=total,
                   selected_ones=ones, selected_zeros=total-ones)
-    check((len(values), total, ones) == (33, 359, 66), "selector inventory")
+    expected = (36, 386, 87) if Path("/e7.json").exists() else (33, 359, 66)
+    check((len(values), total, ones) == expected, "selector inventory")
     table = tomllib.loads(Path("/expanded.toml").read_text())
     action = sys.argv[1]
     if action == "prepare":

@@ -27,6 +27,8 @@ def reader(args):
         mount(cmd, HERE/(filename+".py"), filename+".py")
     mount(cmd, HERE.parents[1]/"tdcarry/edit.py", "edit.py")
     mount(cmd, args.archive/"tdcarry/join-1/model/expanded/device.toml", "expanded.toml")
+    if args.e7:
+        mount(cmd, args.e7/"data/inferred.json", "e7.json")
     save_report(args.out/"cases.json", json.dumps(CASES)+"\n")
     mount(cmd, args.out/"cases.json", "cases.json")
     if args.action == "prepare":
@@ -106,10 +108,12 @@ def main():
     parser.add_argument("--archive", required=True, type=Path)
     parser.add_argument("--out", required=True, type=Path)
     actions = parser.add_subparsers(dest="action", required=True)
-    actions.add_parser("prepare")
-    actions.add_parser("cross")
+    for action in ("prepare", "cross", "audit"):
+        sub = actions.add_parser(action)
+        sub.add_argument("--e7", type=Path)
+        if action == "audit":
+            sub.add_argument("--production", type=Path, required=True)
     actions.add_parser("produce").add_argument("--prepared", type=Path, required=True)
-    actions.add_parser("audit").add_argument("--production", type=Path, required=True)
     args = parser.parse_args()
     os.umask(0o077)
     args.archive = args.archive.resolve(strict=True)
