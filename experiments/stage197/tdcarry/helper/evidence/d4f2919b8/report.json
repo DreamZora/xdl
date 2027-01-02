@@ -1,0 +1,33 @@
+{
+  "revision": "e4243a6cad047836db5e8bb35f995a6b83ad393e6b5faebdf34be29eecceeac3",
+  "passed": true,
+  "cases": {
+    "no_seed": {
+      "endpoint": "segment0.CI",
+      "incoming": 2,
+      "exact_endpoint": true,
+      "valid_edges": true,
+      "original_edge": true,
+      "listed": 2,
+      "same_prefix": true,
+      "recovered": true
+    },
+    "no_helper": {
+      "endpoint": "helper.I0",
+      "incoming": 1,
+      "exact_endpoint": true,
+      "valid_edges": true,
+      "original_edge": true,
+      "listed": 1,
+      "same_prefix": true,
+      "recovered": true
+    },
+    "conflict": {
+      "site": "segment0",
+      "switch": "tie_release",
+      "exact_conflict": true,
+      "same_prefix": true,
+      "recovered": true
+    }
+  }
+}
