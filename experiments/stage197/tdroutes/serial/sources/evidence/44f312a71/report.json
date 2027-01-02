@@ -1,0 +1,163 @@
+{
+  "a0-check-1": {
+    "layouts": 71,
+    "sources": 21,
+    "contacts": 198,
+    "old_width": 10
+  },
+  "a0-check-2": {
+    "layouts": 71,
+    "sources": 21,
+    "contacts": 198,
+    "old_width": 10,
+    "width": 12,
+    "aliases": 2,
+    "opposing_sources": [
+      1,
+      3,
+      1
+    ],
+    "idle_tiles": 173752
+  },
+  "a0-fit-2": {
+    "layouts": 162,
+    "sources": 32,
+    "contacts": 618,
+    "old_width": 10,
+    "candidates": 6,
+    "extra": 3,
+    "width": 13,
+    "aliases": 2,
+    "opposing_sources": [
+      3,
+      2,
+      5
+    ],
+    "idle_tiles": 396282
+  },
+  "a0-fit-3": {
+    "layouts": 162,
+    "sources": 32,
+    "contacts": 618,
+    "old_width": 10,
+    "candidates": 6,
+    "stable_idle": 3,
+    "extra": 2,
+    "width": 12,
+    "aliases": 2,
+    "opposing_sources": [
+      3,
+      2,
+      5
+    ],
+    "idle_tiles": 396282
+  },
+  "alt-1": {
+    "shared_branches": 6,
+    "restored": 3,
+    "detours": 6,
+    "changes": [
+      12,
+      26
+    ],
+    "pairs": 3,
+    "old_collisions": 3,
+    "discriminated": 3
+  },
+  "archive-1": {
+    "layouts": 233,
+    "contacts": {
+      "held": 116855,
+      "unknown": 4407
+    }
+  },
+  "finish-1": {
+    "shared_branches": 8,
+    "restored": 7,
+    "detours": 42,
+    "changes": [
+      8,
+      32
+    ],
+    "outcomes": {
+      "alias": 30,
+      "unique": 23
+    },
+    "negative": {
+      "one_bit": 53,
+      "missing_driver": 53,
+      "duplicate_code": 53
+    },
+    "links": 53,
+    "bits": 582,
+    "conflicts_with_previous": 0,
+    "migrated": 5,
+    "extra_bits": 10
+  },
+  "pairs-1": {
+    "edited": 6,
+    "restored": 3,
+    "missing": {}
+  },
+  "partial-1": {
+    "restored": 0,
+    "detours": 0,
+    "changes": [],
+    "outcomes": {
+      "alias": 14,
+      "unique": 16,
+      "too_few": 22,
+      "same_code": 1
+    },
+    "negative": {
+      "one_bit": 30,
+      "missing_driver": 30,
+      "duplicate_code": 30
+    },
+    "links": 30,
+    "bits": 323,
+    "conflicts_with_previous": 0
+  },
+  "plans-2": {
+    "edited": 42,
+    "restored": 7,
+    "missing": {}
+  },
+  "survey-1": {
+    "kinds": 51,
+    "layout_support": {
+      "3": 8,
+      "4": 11,
+      "6": 5,
+      "8": 2,
+      "5": 2,
+      "13": 1,
+      "2": 8,
+      "0": 8,
+      "1": 5,
+      "7": 1
+    }
+  },
+  "verify-2": {
+    "shared_branches": 8,
+    "restored": 7,
+    "detours": 42,
+    "changes": [
+      8,
+      32
+    ],
+    "outcomes": {
+      "alias": 29,
+      "unique": 23,
+      "same_code": 1
+    },
+    "negative": {
+      "one_bit": 52,
+      "missing_driver": 52,
+      "duplicate_code": 52
+    },
+    "links": 52,
+    "bits": 570,
+    "conflicts_with_previous": 0
+  }
+}
