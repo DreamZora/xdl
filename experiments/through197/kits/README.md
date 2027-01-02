@@ -47,6 +47,8 @@ bash experiments/through197/kits/images.sh gatemate
 
 在实际 `67` 交付报告中追加禁用 `watch`，保留镜像、布局和电路不动，`device diff` 也应拒绝。恢复报告后，比较原稿与改线稿应只有一个字节不同，站点未改，移除 `a` 并加入 `bypass`。
 
+**实测** · [PIR 53263409507](https://github.com/DreamZora/xumi/actions/runs/53263409507) 与[两套解包程序 53263413785](https://github.com/DreamZora/xumi/actions/runs/53263413785) 同为 `11df2ab2`。两套均[从 6e 换为 67 再撤回](evidence/53263413785/physical/features/disabled.json)，篡改禁用要求在 `device diff` 定位到 `watch` 实际导通。22 组检查、每套 [30 个 iCE40](evidence/53263413785/physical/ice40/paired.json) 与 [18 个 GateMate](evidence/53263413785/physical/gatemate/paired.json) 镜像的无板回放、[普通](evidence/53263413785/skill-default.log)和[静态 ORC](evidence/53263413785/skill-static-orc.log) 的技能复验通过。[原件](evidence/53263413785/physical.tar.xz)不含厂商工具或 EG4 私有资料。
+
 ## 追加预登记：从实际解包程序验证后续能力
 
 基于 `d6a99eff`，在相同的 `physical-kits` 作业内从空目录分别运行普通版和静态 ORC 版。沿用[上游故障清单](../../../docs/studies/pir-regressions.md)中声明漏用、共享字段错配、缺弧误选与旧路径误用的判据。用下列公开夹具的手算字节和故障点验收实际交付，原有 Rust 测试仍负责完整输入穷举、逐沿行为与细粒度故障检查。
