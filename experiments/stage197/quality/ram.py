@@ -24,43 +24,46 @@ NAME = "masked_bank"
 LIMIT = {1: 77, 7: 71, 41: 70}
 OLD = timing.HOLD
 HIGH = timing.HOLD_HIGH
-P2 = "peppercorn-1.15-worst_spd-tree-sampled-2"
+TREE_PACK = ("ccgm1a1-fbga324-tree", "peppercorn-1.15-worst_spd-tree-2")
 RAM_INPUTS = {"EN", "WE", *(f"A{i}" for i in range(11)),
               *(f"{role}{i}" for role in ("D", "M") for i in range(10))}
 RAM_OUTPUTS = {f"Q{i}" for i in range(10)}
 
 
-def migrate(source, candidate):
-    """Trial delta: bind the existing A0 site and arcs to explicit high polarities."""
-    device = check.read(source / "device.json")
-    require(device["revision"] == NATIVE["P"][1] and device["schema"] == 2, "wrong input package")
-    banks = [site for site in device["sites"] if site["kind"] == OLD]
+def ram_contract(device, kind):
+    """Ignore only the signature itself; every site and arc must survive migration."""
+    banks = [site for site in device["sites"] if site["kind"].startswith("ram_")]
     require(len(banks) == 32, "RAM inventory")
     for site in banks:
-        require(site["pins"].keys() == RAM_INPUTS | RAM_OUTPUTS | {"CLK"}
+        require(site["kind"] == kind and site["pins"].keys() == RAM_INPUTS | RAM_OUTPUTS | {"CLK"}
                 and len(site["params"]) == 20480, site["name"])
-        site["kind"] = HIGH
+    return [site | {"kind": OLD} for site in banks], device["timing"]["cells"][kind]
+
+
+def reject_old(xumi, current, part, src, out):
+    """Reintroduce just the bad signature, not an alleged historical package."""
+    device = check.read(current / "device.json")
+    require(device["revision"] == NATIVE["P"][1] and device["schema"] == 2, "wrong input package")
+    for site in device["sites"]:
+        if site["kind"] == HIGH:
+            site["kind"] = OLD
     library = device["timing"]["cells"]
-    library[HIGH] = library.pop(OLD)
-    device["revision"] = P2
-    candidate.mkdir()
-    with (candidate / "device.json").open("x") as f:
+    library[OLD] = library.pop(HIGH)
+    device["revision"] = "test-missing-polarities"
+    with (part / "device.json").open("x") as f:
         json.dump(device, f, separators=(",", ":"))
         f.write("\n")
-    shutil.copyfile(source / "switches.bin", candidate / "switches.bin")
-
-
-def reject_old(xumi, part, src, out):
+    shutil.copyfile(current / "switches.bin", part / "switches.bin")
     with TemporaryDirectory() as work:
         cmd = [*isolate(xumi, work), "--ro-bind", part, "/part", "/xumi", "device", "check", "/part"]
         result = subprocess.run(cmd, check=True, capture_output=True, timeout=60)
     receipt = json.loads(result.stdout)
-    require(receipt["status"] == "ok" and receipt["revision"] == NATIVE["P"][1], "old data")
+    require(receipt["status"] == "ok" and receipt["revision"] == device["revision"], "faulty data")
     error = check.implement(xumi, part, src / "pins.json", src / (NAME+".toml"), 1,
                             out / "invalid", reject=True)
     require("E_IMPLEMENT" in error and "cells (2048x10)" in error
             and "no matching memory geometry, read_old behavior and write mask" in error, error)
-    check.save(out / "legacy.json", dict(device=receipt, implementation=error))
+    check.save(out / "missing-polarity.json", dict(device=receipt, implementation=error))
 
 
 def recover(folder, pins, kind, edited):
@@ -127,7 +130,7 @@ def timing_checks(part, kind, out, records):
     timing.check_library(device["part"], library)
     require(library[kind]["setup"].keys() == RAM_INPUTS and
             library[kind]["tcq"].keys() == RAM_OUTPUTS, "memory setup/tcq")
-    if kind == HIGH:
+    if "registered_table" in library:
         check.save(out / "sampled-timing.json", sampled_timing.verify(library["registered_table"]))
     layouts = {key: check.read(out / key / "layout.json") for key in records}
     edges = timing.selected_switches(part / "switches.bin", layouts.values(), device)
@@ -142,6 +145,7 @@ def timing_checks(part, kind, out, records):
         require({p["to_pin"] for p in paths if cells[p["to"]]["kind"] == kind} == RAM_INPUTS | {"CLK"},
                 "missing RAM endpoint")
         records[tag]["timing"] = proof
+    return ram_contract(device, kind)
 
 
 def fault_checks(out, src):
@@ -175,36 +179,41 @@ def fault_checks(out, src):
 
 def run(xumi, root, out):
     out.mkdir()
-    baseline, original = (root / NATIVE[arm][0] for arm in ("B", "P"))
+    src = out / "input"
+    src.mkdir()
+    check.fixture(NAME, src)
     with TemporaryDirectory() as tmp:
-        candidate = Path(tmp) / "pack"
-        migrate(original, candidate)
-        src = out / "input"
-        src.mkdir()
-        check.fixture(NAME, src)
-        reject_old(xumi, original, src, out)
-        altered = out / "changed"
-        altered.mkdir()
-        check.fixture(NAME, altered)
-        program = altered / "table.hex"
-        words = program.read_text()
-        require(words.startswith("017\n"), "unexpected first word")
-        program.write_text("016\n" + words[4:])
-        bench = check.HERE.parent / "masked_bank_tb.v"
-        oracle = bench.read_text()
-        require(oracle.count("i * 137 + 23;") == 1, "oracle drift")
-        save_report(altered / bench.name,
-                    oracle.replace("i * 137 + 23;", "(i * 137 + 23) ^ (i == 0);"))
-        cases = {}
-        for arm, part, kind, revision in (("B", baseline, OLD, NATIVE["B"][1]), ("P2", candidate, HIGH, P2)):
-            batch = {f"{arm}-{seed}": (src, seed) for seed in SEEDS}
-            if arm == "P2":
-                batch.update(edit=(altered, 1), rollback=(src, 1))
-            records = {tag: deliver(xumi, part, source, seed, out / tag, kind, revision, edited=tag == "edit")
-                       for tag, (source, seed) in batch.items()}
-            timing_checks(part, kind, out, records)
-            cases.update(records)
-        fault_checks(out, src)
+        reject_old(xumi, root / NATIVE["P"][0], Path(tmp), src, out)
+    altered = out / "changed"
+    altered.mkdir()
+    check.fixture(NAME, altered)
+    program = altered / "table.hex"
+    words = program.read_text()
+    require(words.startswith("017\n"), "unexpected first word")
+    program.write_text("016\n" + words[4:])
+    bench = check.HERE.parent / "masked_bank_tb.v"
+    oracle = bench.read_text()
+    require(oracle.count("i * 137 + 23;") == 1, "oracle drift")
+    save_report(altered / bench.name,
+                oracle.replace("i * 137 + 23;", "(i * 137 + 23) ^ (i == 0);"))
+    cases = {}
+    base = None
+    for arm, pack in (("B", NATIVE["B"]), ("tree", TREE_PACK), ("P2", NATIVE["P"])):
+        part, revision = root / pack[0], pack[1]
+        kind = OLD if arm == "B" else HIGH
+        seeds = (1,) if arm == "tree" else SEEDS
+        batch = {f"{arm}-{seed}": (src, seed) for seed in seeds}
+        if arm == "P2":
+            batch.update(edit=(altered, 1), rollback=(src, 1))
+        records = {tag: deliver(xumi, part, source, seed, out / tag, kind, revision, edited=tag == "edit")
+                   for tag, (source, seed) in batch.items()}
+        contract = timing_checks(part, kind, out, records)
+        if arm == "B":
+            base = contract
+        else:
+            require(contract == base, ("RAM sites or timing changed", arm))
+        cases.update(records)
+    fault_checks(out, src)
     check.save(out / "summary.json", dict(revision=os.environ["GITHUB_SHA"], cases=cases,
                                           board="not_run", signoff="not_verified", suite_limits=LIMIT))
     for seed in SEEDS:

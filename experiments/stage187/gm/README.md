@@ -42,6 +42,8 @@
 
 ## 在 Actions 中复跑
 
+新建的 `…-tree-2` 和 `…-tree-sampled-2` 两份包中，32 个 RAM 站点与对应时序表都显式声明写使能及掩码高有效。此前的 `…-1` 树形包漏了这两项，能读入却不能匹配原掩码 RAM。新工程应重新生成，不能只改包修订。原包仍使用原始 schema 1 和原始配置。计数器完成后按[存储复验](../../stage197/quality/ram.md)运行同一掩码工程。
+
 从仓库根执行，使用 Linux 原生验证环境。按[目标依赖](../../../.github/targets/install.sh)
 和[原始制包入口](../../../.github/targets/data.sh)的 `FAMILY=gatemate`、`SCOPE=native`
 先做 `prepare`、`generate`、`reference`。使用固定的 Peppercorn `c9fbd13c` 和单元模型

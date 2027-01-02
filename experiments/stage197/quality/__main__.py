@@ -26,7 +26,7 @@ from .replay import decode
 
 NATIVE = {
     "B": ("ccgm1a1-fbga324", "peppercorn-1.15-worst_spd-composite-1"),
-    "P": ("ccgm1a1-fbga324-tree-sampled", "peppercorn-1.15-worst_spd-tree-sampled-1"),
+    "P": ("ccgm1a1-fbga324-tree-sampled", "peppercorn-1.15-worst_spd-tree-sampled-2"),
 }
 COUNTER_ROLES = {
     "B": {"lut": 21, "dff": 4, "bridge": 4},
