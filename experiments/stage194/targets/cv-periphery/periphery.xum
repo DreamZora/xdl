@@ -1,0 +1,18 @@
+// Observe the selected source separately from the signal after each driver.
+// No assumption about the polarity of CLKOUT is needed for either boundary.
+module periphery[SHARED: bool = false](
+    in primary: bit, in alternate: bit, out sel2: bit, out sel5: bit,
+    in west: bit, in east: bit, in left_ref: bit, in right_ref: bit,
+    out west_rx: bit, out east_rx: bit,
+    out left_tick: bit, out right_tick: bit, out peer_tick: bit
+) {
+    inst link = crossing(west = west, east = east, left_ref = left_ref, right_ref = right_ref)
+    if SHARED { let other = primary } else { let other = alternate }
+    drive sel2 = primary
+    drive sel5 = other
+    drive west_rx = link.west_rx
+    drive east_rx = link.east_rx
+    drive left_tick = link.left_tick
+    drive right_tick = link.right_tick
+    drive peer_tick = link.peer_tick
+}
