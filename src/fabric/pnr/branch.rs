@@ -67,6 +67,7 @@ impl BranchRouter {
                 fabric.graph,
                 problem.pins,
                 seed,
+                Some(&fabric.incoming),
             );
             match sites.and_then(|sites| self.solve(problem, sites, None, seed, &mut stats)) {
                 Ok(layout) => return Ok((layout, stats)),
@@ -140,6 +141,13 @@ impl BranchRouter {
             let mut connected = 0;
             if let Some(old) = previous.and_then(|p| p.routes.get(&tree.net)) {
                 restored += 1;
+                if old
+                    .iter()
+                    .any(|hop| fabric.incoming.disabled.contains_key(hop))
+                {
+                    jobs.push(i);
+                    continue;
+                }
                 (tree.route, connected) = retain(&usage, tree, old, false)?;
                 stats.reused_edges += tree.route.len();
                 stats.reused_sinks += connected;

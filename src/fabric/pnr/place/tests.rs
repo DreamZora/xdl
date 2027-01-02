@@ -180,7 +180,13 @@ fn spaced_targets_at_85_percent_only_score_one_site_per_cell() {
             .choose(&cell, &device, &candidates, goal, i as u64)
             .unwrap();
         assert_eq!(chosen, expected);
-        state.bind(&Graph::default(), &cell, &device.sites[chosen], writes);
+        state.bind(
+            &Graph::default(),
+            &cell,
+            &device.sites[chosen],
+            writes,
+            None,
+        );
     }
     let work = take_work();
     assert_eq!(
@@ -204,7 +210,13 @@ fn crowded_tiles_match_the_scan_through_exhaustion() {
         let (chosen, writes) = state
             .choose(&cell, &device, &candidates, goal, mix(i as u64))
             .unwrap();
-        state.bind(&Graph::default(), &cell, &device.sites[chosen], writes);
+        state.bind(
+            &Graph::default(),
+            &cell,
+            &device.sites[chosen],
+            writes,
+            None,
+        );
     }
     assert!(state
         .choose(&tap(96), &device, &candidates, (0.0, 0.0), 0)

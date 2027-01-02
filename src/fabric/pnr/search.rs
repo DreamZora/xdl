@@ -167,7 +167,7 @@ impl<'a> Search<'a> {
         net: Net,
         trunk: &[Wire],
         sink: Wire,
-        blocked: &[Hop],
+        blocked: impl Fn(Hop) -> bool,
     ) -> Option<Vec<Hop>> {
         self.forward.clear();
         self.backward.clear();
@@ -233,7 +233,7 @@ impl<'a> Search<'a> {
                 let branch = view.phase(next);
                 if load.terminal.is_some_and(|owner| owner != net || phase)
                     || (branch != 0 && (!reverse || phase != (branch == 2)))
-                    || blocked.contains(&(from, index))
+                    || blocked((from, index))
                 {
                     return;
                 }
@@ -286,7 +286,18 @@ impl<'a> Search<'a> {
         let mut alternatives = vec![vec![]];
         for _ in 0..32 {
             let blocked = alternatives.pop()?;
-            if let Some(path) = self.shortest(view, net, trunk, sink, &blocked) {
+            let incoming = self.incoming;
+            let disabled = &incoming.disabled;
+            // Keep the common unrestricted search free of a per-edge
+            // board lookup. Conflict branches only block their own hops.
+            let path = if disabled.is_empty() {
+                self.shortest(view, net, trunk, sink, |hop| blocked.contains(&hop))
+            } else {
+                self.shortest(view, net, trunk, sink, |hop| {
+                    disabled.contains_key(&hop) || blocked.contains(&hop)
+                })
+            };
+            if let Some(path) = path {
                 let Some((a, b)) = conflict(view.usage().graph, &path) else {
                     return Some(path);
                 };

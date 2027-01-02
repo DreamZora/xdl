@@ -314,6 +314,9 @@ impl<'a> Search<'a> {
             .get(&wire)
             .map_or_else(|| row[row.len() - choice - 1], |sorted| sorted[choice]);
         let hop: Hop = (from, ordinal as usize);
+        if let Some(name) = self.problem.index.disabled_switch(from, hop.1) {
+            return Err(format!("disabled_switches: switch {name:?} is unavailable"));
+        }
         let edge = self.problem.graph.edges[from as usize][hop.1];
         let phase = negative ^ edge.invert;
         if let Some(&owner) = self.terminals.get(&from) {

@@ -339,6 +339,64 @@ fn both_solvers_recheck_shared_claims_and_recover_from_a_capacity_error() {
 }
 
 #[test]
+fn a_solver_cannot_ignore_exclusions_or_modify_the_session_index() {
+    use xumi::fabric::{
+        description,
+        pir::{Fabric, Mapping, Negotiated, Solver},
+        synth, Layout,
+    };
+    struct Replay(Layout);
+    impl Solver for Replay {
+        fn propose(&self, _: &Mapping<'_>, _: u64) -> Result<Layout, String> {
+            Ok(self.0.clone())
+        }
+    }
+    let desc = description::compile(SOURCE).unwrap();
+    let design = xumi::compile("demo.xum", TOP, &Default::default()).unwrap();
+    let circuit = synth::synthesize(&design, &desc.device).unwrap();
+    let pins = serde_json::from_value(serde_json::from_str::<Value>(PINS).unwrap()["pins"].take())
+        .unwrap();
+    let original = Fabric::from_description(&desc).for_session();
+    let blocked = original.with_disabled_switches(&["q".into()]).unwrap();
+    let restored = blocked.with_disabled_switches(&[]).unwrap();
+    let replay = Replay(
+        Negotiated
+            .propose(
+                &Mapping {
+                    fabric: &original,
+                    circuit: &circuit,
+                    pins: &pins,
+                },
+                1,
+            )
+            .unwrap(),
+    );
+    for (fabric, disabled) in [(&blocked, true), (&original, false), (&restored, false)] {
+        assert_eq!(
+            fabric.incoming().disabled_switch(4, 0),
+            disabled.then_some("q")
+        );
+        let result = Mapping {
+            fabric,
+            circuit: &circuit,
+            pins: &pins,
+        }
+        .solve(&replay, 1)
+        .unwrap()
+        .verify_with(&desc.bindings, &Default::default());
+        if disabled {
+            let error = result.err().expect("must check the requested exclusions");
+            assert!(
+                error.contains("disabled_switches") && error.contains("\"q\""),
+                "{error}"
+            );
+        } else {
+            assert_eq!(result.unwrap().encode().unwrap(), [0x6e]);
+        }
+    }
+}
+
+#[test]
 fn named_choice_identity_survives_switch_renumbering() {
     let root = directory("renumber");
     let lanes = Path::new("experiments/stage185/hardware/lanes");

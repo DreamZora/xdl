@@ -141,6 +141,14 @@ impl<B: Values> Configuration<B> {
             false
         };
         if let Some(index) = incoming {
+            for (&(from, id), name) in &index.disabled {
+                let edge = graph.edges[from as usize][id];
+                if self.enabled(graph.settings(edge)) {
+                    return Err(format!(
+                        "disabled_switches: switch {name:?} is enabled in the final configuration"
+                    ));
+                }
+            }
             for (&to, &target) in owner {
                 for &(from, id) in index.at(to) {
                     visited += 1;

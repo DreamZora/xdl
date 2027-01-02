@@ -69,12 +69,15 @@ fn relax(points: &mut [Point], links: &[Vec<(usize, f64)>], cells: &[usize]) {
 
 // Dedicated clock networks can span only a subset of possible storage sites.
 // Preserve both polarities during discovery, retaining only true-phase sinks.
-fn reachable(graph: &Graph, source: Wire) -> Vec<bool> {
+fn reachable(graph: &Graph, source: Wire, index: Option<&super::Incoming<'_>>) -> Vec<bool> {
     let mut seen = vec![0u8; graph.edges.len()];
     let mut stack = vec![(source, false)];
     seen[source as usize] = 1;
     while let Some((wire, inverted)) = stack.pop() {
-        for edge in &graph.edges[wire as usize] {
+        for (i, edge) in graph.edges[wire as usize].iter().enumerate() {
+            if index.is_some_and(|idx| idx.disabled.contains_key(&(wire, i))) {
+                continue;
+            }
             let phase = inverted ^ edge.invert;
             let flag = 1 << u8::from(phase);
             let dest = &mut seen[edge.to as usize];
@@ -132,14 +135,21 @@ impl Occupied {
         Some(writes)
     }
 
-    fn bind(&mut self, graph: &Graph, cell: &Cell, site: &Site, writes: Vec<Write>) {
+    fn bind(
+        &mut self,
+        graph: &Graph,
+        cell: &Cell,
+        site: &Site,
+        writes: Vec<Write>,
+        index: Option<&super::Incoming<'_>>,
+    ) {
         self.resources.extend(&site.resources);
         self.settings.extend(writes);
         for (pin, &net) in cell.inputs.iter().chain(&cell.outputs) {
             let wire = site.pins[pin];
             self.conductors.insert(wire, net);
             if cell.kind == "clock" {
-                self.clocks.insert(net, reachable(graph, wire));
+                self.clocks.insert(net, reachable(graph, wire, index));
             }
         }
         // Demand on local routing grows with the number of incoming pins,
@@ -195,6 +205,7 @@ pub(super) fn place(
     graph: &Graph,
     pins: &PinMap,
     seed: u64,
+    incoming: Option<&super::Incoming<'_>>,
 ) -> Result<Vec<usize>, String> {
     #[cfg(test)]
     tests::count(|work| work.attempts += 1);
@@ -282,7 +293,7 @@ pub(super) fn place(
         let (index, writes) =
             occupied.choose(cell, device, choices[i], goal, mix(seed ^ i as u64))?;
         let site = &device.sites[index];
-        occupied.bind(graph, cell, site, writes);
+        occupied.bind(graph, cell, site, writes, incoming);
         points[i] = position(site);
         sites[i] = index;
     }

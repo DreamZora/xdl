@@ -52,6 +52,61 @@ impl<'a> Fabric<'a> {
         fabric
     }
 
+    /// Bind the complete board exclusion set to the original switch names.
+    /// Each request shares the immutable adjacency, never a prior mask.
+    pub fn with_disabled_switches(&self, names: &[String]) -> Result<Self, String> {
+        #[derive(serde::Deserialize)]
+        struct Binding {
+            from: Wire,
+            index: usize,
+        }
+        let mut disabled = BTreeMap::new();
+        if !names.is_empty() {
+            let switches = self
+                .declarations
+                .and_then(|data| data["switches"].as_array())
+                .ok_or("disabled_switches requires named device data")?;
+            let mut pending = std::collections::BTreeSet::new();
+            for name in names {
+                if !pending.insert(name.as_str()) {
+                    return Err(format!("disabled_switches: duplicate switch {name:?}"));
+                }
+            }
+            for record in switches {
+                // The description compiler checks uniqueness before indexing.
+                let name = record["name"].as_str().ok_or("missing switch name")?;
+                if pending.remove(name) {
+                    let Binding { from, index } = serde::Deserialize::deserialize(record)
+                        .map_err(|e| format!("disabled_switches: invalid binding {name:?}: {e}"))?;
+                    if self
+                        .graph
+                        .edges
+                        .get(from as usize)
+                        .is_none_or(|row| index >= row.len())
+                    {
+                        return Err(format!("disabled_switches: unknown edge for {name:?}"));
+                    }
+                    disabled.insert((from, index), name);
+                    if pending.is_empty() {
+                        break;
+                    }
+                }
+            }
+            if let Some(name) = pending.first() {
+                return Err(format!("disabled_switches: unknown switch {name:?}"));
+            }
+        }
+        Ok(Self {
+            incoming: self.incoming.with_disabled(disabled),
+            ..*self
+        })
+    }
+
+    /// Configuration replay must check the same index and exclusions as routing.
+    pub fn incoming(&self) -> &pnr::Incoming<'a> {
+        &self.incoming
+    }
+
     fn check_bindings(&self, bindings: &Value) -> Result<(), String> {
         let Some(original) = self.declarations else {
             if self.device.schema == 2 && self.device.switches_sha256.is_empty() {

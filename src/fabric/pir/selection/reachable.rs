@@ -36,7 +36,7 @@ fn assign(
 }
 
 struct Access<'a> {
-    graph: &'a crate::fabric::Graph,
+    fabric: &'a Fabric<'a>,
     // Sorted distinct wire sets are shared across instances of a driver
     // mode. Only reached polarities are retained, not a matrix per device.
     starts: Modes<'a>,
@@ -56,7 +56,7 @@ impl<'a> Access<'a> {
                 .push(site);
         }
         Self {
-            graph: fabric.graph,
+            fabric,
             starts,
             visited: HashMap::new(),
             remaining: 1 << 20,
@@ -70,9 +70,12 @@ impl<'a> Access<'a> {
         let mut stack: Vec<_> = roots.iter().map(|&w| (w, false)).collect();
         let mut seen: HashSet<_> = stack.iter().copied().collect();
         while let Some((wire, phase)) = stack.pop() {
-            let outgoing = self.graph.edges.get(wire as usize)?;
+            let outgoing = self.fabric.graph.edges.get(wire as usize)?;
             self.remaining = self.remaining.checked_sub(1 + outgoing.len())?;
-            for edge in outgoing {
+            for (i, edge) in outgoing.iter().enumerate() {
+                if self.fabric.incoming.disabled.contains_key(&(wire, i)) {
+                    continue;
+                }
                 let state = (edge.to, phase ^ edge.invert);
                 if seen.insert(state) {
                     stack.push(state);

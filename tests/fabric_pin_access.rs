@@ -93,6 +93,46 @@ fn a_three_cycle_of_registered_data_pins_leaves_the_clock_untouched() {
 }
 
 #[test]
+fn a_disabled_primary_input_requires_a_new_truth_table_assignment() {
+    let raw = include_str!("../experiments/stage188/reachable/device.toml");
+    let expanded = raw.replace(
+        "switches = [\n",
+        concat!(
+            "switches = [\n",
+            "    {name=\"direct\",from=\"p1\",to=\"u0\",writes=[{bit=38,value=true}]},\n",
+        ),
+    ) + "\ndirect = [5,10]\n";
+    let part = description::compile(&expanded).unwrap();
+    let board = pads(include_str!("../experiments/stage188/reachable/pins.json"));
+    let source = include_str!("../experiments/stage188/reachable/permit.xum");
+    let top = xumi::compile_with_timing("permit.xum", source, &Default::default(), &[]).unwrap();
+    let view = Synthesis {
+        design: &top.design,
+        timing: &top.timing,
+    };
+    let fabric = Fabric::from_description(&part);
+    let restricted = fabric.with_disabled_switches(&["direct".into()]).unwrap();
+    let run = |fabric| {
+        view.run_indexed(fabric, &part.bindings, &board, 1, None, None)
+            .unwrap()
+    };
+    let baseline = run(&fabric);
+    assert_ne!(baseline.image[4] & 0x40, 0);
+    let rerouted = run(&restricted);
+    assert!(rerouted.mapping.contains("reachable"));
+    assert_eq!(rerouted.image[4] & 0x4f, 0x0e);
+    for row in 0..32 {
+        let request = (row >> 2) & 1;
+        let inhibit = (row >> 4) & 1;
+        assert_eq!(
+            (rerouted.image[row / 8] >> (row % 8)) & 1,
+            (request & !inhibit) as u8
+        );
+    }
+    assert_eq!(run(&fabric).image, baseline.image);
+}
+
+#[test]
 fn sparse_assignment_survives_all_profiles_and_uses_actual_resource_costs() {
     let source = include_str!("../experiments/stage188/pass_lut/bridge_pair.xum");
     let board = pads(include_str!("../experiments/stage188/pass_lut/pins.json"));

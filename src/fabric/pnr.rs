@@ -370,7 +370,7 @@ fn solve(
     let mut search = None;
     let mut failure = String::new();
     for _ in 0..6 {
-        let sites = match place::place(circuit, device, graph, pins, seed) {
+        let sites = match place::place(circuit, device, graph, pins, seed, index) {
             Ok(sites) => sites,
             Err(reason) => {
                 failure = reason;

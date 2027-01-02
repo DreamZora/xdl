@@ -1,6 +1,8 @@
 //! Reverse adjacency borrows the original outgoing rows. No switch is copied,
 //! renumbered or made bidirectional.
 use crate::fabric::{Graph, Wire};
+use std::collections::BTreeMap;
+use std::sync::Arc;
 
 pub(super) type Switch = (Wire, u32);
 
@@ -8,6 +10,13 @@ pub(super) type Switch = (Wire, u32);
 /// searches and the final configuration check, never by different graphs.
 pub struct Incoming<'graph> {
     graph: &'graph Graph,
+    rows: Arc<Rows>,
+    // A request may exclude a switch but cannot remove it from the
+    // electrical graph. In particular, an unused selector can still be on.
+    pub(in crate::fabric) disabled: BTreeMap<super::Hop, &'graph str>,
+}
+
+struct Rows {
     starts: Vec<usize>,
     links: Vec<Switch>,
 }
@@ -35,8 +44,19 @@ impl<'graph> Incoming<'graph> {
         }
         Self {
             graph,
-            starts,
-            links,
+            rows: Arc::new(Rows { starts, links }),
+            disabled: BTreeMap::new(),
+        }
+    }
+
+    pub(in crate::fabric) fn with_disabled(
+        &self,
+        disabled: BTreeMap<super::Hop, &'graph str>,
+    ) -> Self {
+        Self {
+            graph: self.graph,
+            rows: Arc::clone(&self.rows),
+            disabled,
         }
     }
 
@@ -48,16 +68,22 @@ impl<'graph> Incoming<'graph> {
     }
 
     pub fn len(&self) -> usize {
-        self.links.len()
+        self.rows.links.len()
     }
 
     pub fn is_empty(&self) -> bool {
-        self.links.is_empty()
+        self.rows.links.is_empty()
+    }
+
+    /// Board exclusions are constraints, not removed edges. External
+    /// solvers can use the original ordinal in both search directions.
+    pub fn disabled_switch(&self, from: Wire, index: usize) -> Option<&'graph str> {
+        self.disabled.get(&(from, index)).copied()
     }
 
     /// (source wire, outgoing ordinal), in reverse source/ordinal order.
     pub fn at(&self, wire: Wire) -> &[(Wire, u32)] {
         let w = wire as usize;
-        &self.links[self.starts[w]..self.starts[w + 1]]
+        &self.rows.links[self.rows.starts[w]..self.rows.starts[w + 1]]
     }
 }
