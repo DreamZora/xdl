@@ -1,0 +1,25 @@
+{
+  "totals": {
+    "controls": 62,
+    "base": 6,
+    "restore": 6,
+    "dedicated": 14,
+    "bound": 23,
+    "new_codes": 12,
+    "scoped": 19,
+    "direct": 48
+  },
+  "observed_positions": {
+    "hpspx": 2,
+    "hspxr": 1,
+    "gckiob_": 1,
+    "vpmxb": 3,
+    "vpbxt": 5,
+    "vpbxb": 1,
+    "iovpbxt": 1,
+    "osclkswi": 2
+  },
+  "entries": 112,
+  "positions": 265,
+  "ones": 109
+}
