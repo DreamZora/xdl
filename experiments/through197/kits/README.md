@@ -39,6 +39,14 @@ bash experiments/through197/kits/images.sh gatemate
 
 [Actions 53275669010](https://github.com/DreamZora/xumi/actions/runs/53275669010/job/164986398118) 使用 `59d5807e`。两套程序均选用 `exact-cut-2`，[六次交付](evidence/53275669010/physical/features/scarce.json)分别为 `08 00`、`01 00`、`04 00`、`02 00`、`10 00` 和 `08 00`。错接返回 `E_IMPLEMENT`，撤回恢复。[24 组功能](evidence/53275669010/physical.tar.xz)一致，每套另通过八组技能示例及 30 份 iCE40、18 份 GateMate 无板回放。该程序的完整反馈问题保留在[同机对照](../../stage187/logic/scarce.md#别让其他支路提供的固定门打乱当前子树)。
 
+### 一次判断同时驱动 12 个接收端
+
+[Actions 53279065400](https://github.com/DreamZora/xumi/actions/runs/53279065400/job/164997357842) 的 [`0a6ad84c`](evidence/53279065400/revision.txt) 与[同机对照 `d1bfd340`](../../../docs/stage-194-eg4-carry.md#同一个编制包能否修改闪烁间隔)使用相同的编译器源码。这次在第 24 组内增加完整反馈，两套程序的 [`combined` 五次交付](evidence/53279065400/physical/features/scarce.json)均选 `adder-0-exact-direct-cut-2-control-pins`。对 `KEY=3、0、2、1、3`，镜像依次为 `08 00`、`01 00`、`04 00`、`02 00`、`08 00`。每稿从 79 个站点的实际接线核实，十路清零门、片内灯异或门和输出寄存器的使能都接同一条终值网。
+
+独立比较器在 `KEY=4` 交付 `10 00`，错接时报告 `E_IMPLEMENT`，撤回恢复原件。完整反馈则由工程约束拒绝 `KEY=4`（`E_CONSTRAINT`）。这里的两字节只记录合成夹具中唯一可编程表的 16 行。
+
+[24 组结果](evidence/53279065400/physical.tar.xz)逐组一致。每套另有 [30 份 iCE40](evidence/53279065400/physical/ice40/paired.json) 和 [18 份 GateMate](evidence/53279065400/physical/gatemate/paired.json) 通过无板回放，时序未签核。[普通版](evidence/53279065400/skill-default.log)和[静态 ORC](evidence/53279065400/skill-static-orc.log)各通过八组技能示例；[152 次](evidence/53279065400/exec-default.jsonl.xz)与 [167 次](evidence/53279065400/exec-static-orc.jsonl.xz)隔离调用的启动链均完整。
+
 ## 两段加法和出口
 
 第 23 组 `features/adders.json` 分开核对[完整进位、回绕和加一](../../stage187/adder/README.md)。从 77、27 和 7b 三份镜像还原段间接线和末端开关，逐项检查 2,080 组输入。校验通过但初始进位写错的交付必须在输入全零时被独立读回拒绝。

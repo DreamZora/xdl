@@ -1,0 +1,342 @@
+{
+  "default": {
+    "original": {
+      "image": "6e",
+      "disabled": [],
+      "hops": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          4,
+          0
+        ]
+      ]
+    },
+    "source": {
+      "image": "67",
+      "disabled": [
+        "a"
+      ],
+      "hops": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          4,
+          0
+        ]
+      ]
+    },
+    "rerouted": {
+      "image": "67",
+      "disabled": [
+        "a"
+      ],
+      "hops": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          4,
+          0
+        ]
+      ]
+    },
+    "explicit": {
+      "negotiated": {
+        "image": "67",
+        "disabled": [
+          "a"
+        ],
+        "hops": [
+          [
+            0,
+            1
+          ],
+          [
+            1,
+            0
+          ],
+          [
+            4,
+            0
+          ]
+        ]
+      },
+      "branch": {
+        "image": "67",
+        "disabled": [
+          "a"
+        ],
+        "hops": [
+          [
+            0,
+            1
+          ],
+          [
+            1,
+            0
+          ],
+          [
+            4,
+            0
+          ]
+        ]
+      }
+    },
+    "ordered": {
+      "image": "6e",
+      "disabled": [
+        "bypass",
+        "watch"
+      ],
+      "hops": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          4,
+          0
+        ]
+      ]
+    },
+    "disconnected": "E_IMPLEMENT: no verified implementation: compact: no feasible placement and routing for this mapping: disabled_switches: switch \"a\" is unavailable; disabled_switches: switch \"bypass\" is unavailable; compact-swap: no feasible placement and routing for this mapping: net 1: no path between wire 1 and cell.I0 on wire 2",
+    "default_on": "E_IMPLEMENT: no verified implementation: compact: no feasible placement and routing for this mapping: disabled_switches: switch \"a\" is unavailable; disabled_switches: switch \"watch\" is enabled in the final configuration; compact-swap: no feasible placement and routing for this mapping: net 1: no path between wire 1 and cell.I0 on wire 2",
+    "stale": "E_DEVICE_DIFF: after: disabled_switches: switch \"watch\" is enabled in the final configuration",
+    "changes": {
+      "added": [
+        "bypass"
+      ],
+      "removed": [
+        "a"
+      ]
+    },
+    "empty": {
+      "image": "6e",
+      "disabled": [],
+      "hops": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          4,
+          0
+        ]
+      ]
+    },
+    "restored": {
+      "image": "6e",
+      "disabled": [],
+      "hops": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          4,
+          0
+        ]
+      ]
+    }
+  },
+  "static-orc": {
+    "original": {
+      "image": "6e",
+      "disabled": [],
+      "hops": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          4,
+          0
+        ]
+      ]
+    },
+    "source": {
+      "image": "67",
+      "disabled": [
+        "a"
+      ],
+      "hops": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          4,
+          0
+        ]
+      ]
+    },
+    "rerouted": {
+      "image": "67",
+      "disabled": [
+        "a"
+      ],
+      "hops": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          4,
+          0
+        ]
+      ]
+    },
+    "explicit": {
+      "negotiated": {
+        "image": "67",
+        "disabled": [
+          "a"
+        ],
+        "hops": [
+          [
+            0,
+            1
+          ],
+          [
+            1,
+            0
+          ],
+          [
+            4,
+            0
+          ]
+        ]
+      },
+      "branch": {
+        "image": "67",
+        "disabled": [
+          "a"
+        ],
+        "hops": [
+          [
+            0,
+            1
+          ],
+          [
+            1,
+            0
+          ],
+          [
+            4,
+            0
+          ]
+        ]
+      }
+    },
+    "ordered": {
+      "image": "6e",
+      "disabled": [
+        "bypass",
+        "watch"
+      ],
+      "hops": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          4,
+          0
+        ]
+      ]
+    },
+    "disconnected": "E_IMPLEMENT: no verified implementation: compact: no feasible placement and routing for this mapping: disabled_switches: switch \"a\" is unavailable; disabled_switches: switch \"bypass\" is unavailable; compact-swap: no feasible placement and routing for this mapping: net 1: no path between wire 1 and cell.I0 on wire 2",
+    "default_on": "E_IMPLEMENT: no verified implementation: compact: no feasible placement and routing for this mapping: disabled_switches: switch \"a\" is unavailable; disabled_switches: switch \"watch\" is enabled in the final configuration; compact-swap: no feasible placement and routing for this mapping: net 1: no path between wire 1 and cell.I0 on wire 2",
+    "stale": "E_DEVICE_DIFF: after: disabled_switches: switch \"watch\" is enabled in the final configuration",
+    "changes": {
+      "added": [
+        "bypass"
+      ],
+      "removed": [
+        "a"
+      ]
+    },
+    "empty": {
+      "image": "6e",
+      "disabled": [],
+      "hops": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          4,
+          0
+        ]
+      ]
+    },
+    "restored": {
+      "image": "6e",
+      "disabled": [],
+      "hops": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          4,
+          0
+        ]
+      ]
+    }
+  }
+}
