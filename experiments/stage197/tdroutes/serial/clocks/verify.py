@@ -40,6 +40,12 @@ def faults(links,expected,graph,td):
     mutate(scoped,"wrong predecessor",lambda table,key:table[key].update(src=key))
     mutate(terminal,"ambiguous source",lambda table,key:table[key]["codes"].extend([[0],[1]]))
     src = expected[scoped]
+    results.append(reject("parallel or missing", physical_input, terminal, links[terminal]["src"], [terminal]))
+    copy = deepcopy(links)
+    copy[shared]["positions"] = copy[terminal]["positions"]
+    copy[shared]["writes"] = copy[terminal]["writes"]
+    copy[shared]["codes"] = copy[terminal]["codes"]
+    results.append(reject("repeated bit", selected, copy, expected))
     for altered in (["x999y18_"+src], [graph[scoped][0][:-2]+"0t"], graph[scoped]*2):
         results.append(reject("wrong scoped predecessor",physical_input,scoped,src,altered))
     physical_input(scoped,src,graph[scoped])
