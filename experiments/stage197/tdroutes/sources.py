@@ -69,6 +69,15 @@ def codes(profiles):
 def predict(groups):
     _, profiles, locate, lut = tiles.derive()
     original = codes(profiles)
+    previous = {k: sorted(next(iter(v.values()))) for k, v in profiles.items()}
+    extension = Path("/learned/extensions.json")
+    if extension.exists():
+        for name, offset, values in json.loads(extension.read_bytes()):
+            check(len(values) == len(profiles[name]), "missing code")
+            for src, value in values:
+                fields = profiles[name][tuple(src)]
+                check(value in (0, 1) and offset not in fields, "duplicate field")
+                fields[offset] = value
     report = {}
     for group, names in groups.items():
         stats = report[group] = Counter()
@@ -85,12 +94,13 @@ def predict(groups):
                 label = "old" if (name, src) in original else "added"
                 stats[label] += 1
                 base = locate(f"x{x}y{y}z0")[0]
-                positions = [base+p for p in sorted(options[src])]
+                order = previous[name] + sorted(options[src].keys()-set(previous[name]))
+                positions = [base+p for p in order]
                 check(lut.isdisjoint(positions) and used.isdisjoint(positions), "collision")
                 used.update(positions)
                 expected = [options[src][p-base] for p in positions]
                 candidates = [[values[p-base] for p in positions] for values in options.values()]
-                query.append([label, name, positions, expected, candidates])
+                query.append([label, name, positions, expected, candidates, len(previous[name])])
             stats["bits"] += len(used)
             with (Path("/predict")/(design.replace("/", "-")+".json")).open("x") as f:
                 json.dump(query, f)
@@ -118,9 +128,12 @@ def verify(groups):
             image = parse(raw, project)
             top = "yadan_blink" if project == "hand_blink" else project
             points = []
-            for label, name, positions, expected, candidates in query:
+            for label, name, positions, expected, candidates, old_width in query:
                 actual = [pins.at(image, p) for p in positions]
                 points.extend(zip(positions, expected, actual, strict=True))
+                if len(actual) > old_width:
+                    stats["new_bits"] += len(actual)-old_width
+                    stats["old_errors"] += sum(a != b for a,b in zip(actual[:old_width], expected))
                 errors = sum(a != b for a, b in zip(expected, actual, strict=True))
                 stats[label+"_bits"] += len(actual)
                 stats[label+"_wrong"] += errors
@@ -134,6 +147,15 @@ def verify(groups):
                 matches = candidates.count(actual)
                 check(matches >= 1, "unregistered prediction")
                 stats[label+("_unique" if matches == 1 else "_ambiguous")] += 1
+                if len(actual) > old_width:
+                    prior = [c for c in candidates if c[:old_width] == actual[:old_width]]
+                    if len(prior) > 1 and matches == 1:
+                        stats["resolved"] += 1
+                        if "substitution" not in report:
+                            other = next(c for c in prior if c != actual)
+                            report["substitution"] = reject("field value", same_code, other, expected)
+                            same_code(actual, expected)
+                            check(candidates.count(actual) == 1, "ambiguous restore")
                 if not report["controls"] and label == "added" and len(set(map(tuple, candidates))) > 1:
                     other = next(x for x in candidates if x != actual)
                     report["controls"] = [
@@ -150,7 +172,7 @@ def verify(groups):
                 with Path("/inspect/wrong-top.toml").open("x") as out:
                     out.write(Path("/part").read_text()+"\n"+transport.envelope(raw, template, project))
             index += 1
-    check(index == 60 and report["controls"], "control coverage")
+    check(index == (84 if "new_hand" in groups else 60) and report["controls"], "control coverage")
     return report
 
 

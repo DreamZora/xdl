@@ -90,9 +90,11 @@ def inspect(kit, out, cases, totals):
 
 
 def extend(args, reader, src, out):
-    from ..tddata.boards import SWITCHES
+    from ..tddata.boards import SELECTORS, SWITCHES
 
     reader.extend(["--ro-bind", src/"tdroutes/sources.py", "/sources.py"])
+    if args.separate:
+        reader.extend(["--ro-bind", src/"tdroutes/separate.py", "/separate.py"])
     command = ["/usr/bin/python3", "-SB", "/sources.py"]
     if args.learn:
         groups = dict(initial=PILOT+OTHERS, reserve=RESERVE, fresh=FRESH)
@@ -100,6 +102,9 @@ def extend(args, reader, src, out):
                                                            strict=True))
         fields = out/"fields"
         fields.mkdir()
+        if args.separate:
+            reader.extend(["--ro-bind", args.separate.resolve()/"fields", "/learned"])
+            command[-1] = "/separate.py"
         fit = run([*reader, *inputs, "--bind", fields, "/learn", *command], out/"learn.log")
         require(fit.returncode == 0, "selector calibration failed")
         save_report(out/"learn.json", fit.stdout)
@@ -108,6 +113,9 @@ def extend(args, reader, src, out):
     model, serial, switches = args.challenge
     groups = dict(serial=SERIAL, hand=SWITCHES[:12], blink=SWITCHES[12:24], monitor=SWITCHES[24:])
     folders = [(serial, SERIAL), (switches, SWITCHES)]
+    if args.separate:
+        groups.update(new_hand=SELECTORS[:8], new_blink=SELECTORS[8:16], new_monitor=SELECTORS[16:])
+        folders.append((args.separate, SELECTORS))
     inputs = mount(args, reader, src, out, groups, folders)
     predicted, inspected = out/"predicted", out/"inspected"
     predicted.mkdir()

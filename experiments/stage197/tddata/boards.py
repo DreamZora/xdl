@@ -21,6 +21,8 @@ FRESH = tuple(f"{design}/{mode}-{seed}" for design in ("hand_blink", "yadan_blin
 SERIAL = tuple(f"yadan_monitor/{mode}-{seed}" for mode in STRATEGIES for seed in (4,5,6,8,9,10))
 SWITCHES = tuple(f"{design}/{mode}-{seed}" for design in ("hand_blink", "yadan_blink", "yadan_monitor")
                  for mode in STRATEGIES for seed in (11, 12, 13))
+SELECTORS = tuple(f"{design}/{mode}-{seed}" for design in ("hand_blink", "yadan_blink", "yadan_monitor")
+                  for mode in STRATEGIES for seed in (14, 15))
 
 
 def collect(args, name):
@@ -77,7 +79,7 @@ def main():
     for name in ("td-root", "license-dir", "history", "out"):
         cli.add_argument("--"+name, type=Path, required=True)
     groups = dict(pilot=PILOT, others=OTHERS, reserve=RESERVE, fresh=FRESH, serial=SERIAL,
-                  switches=SWITCHES)
+                  switches=SWITCHES, selectors=SELECTORS)
     cli.add_argument("--group", required=True, choices=groups)
     args = cli.parse_args()
     if any(args.out.resolve().is_relative_to(p.resolve()) for p in (args.td_root, args.license_dir, args.history)):

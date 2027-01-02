@@ -19,7 +19,7 @@ def tile(x, y):
     return 1 <= x <= 39 and x % 8 != 0 and 1 <= y <= 70
 
 
-def derive():
+def derive(*, samples=None):
     from audit import TRAIN, sample
     import predict
     import selection
@@ -34,6 +34,12 @@ def derive():
             route = case.routes[pin]
             for (_, src), (local, dst) in zip(route, route[1:-1]):
                 check(aliases.setdefault((src, dst), local) == local, "multiple exit spellings")
+            if samples is not None:
+                for (exit_name, dst) in route[1:-1]:
+                    x, y, name = split(dst)
+                    sx, sy, label = split(exit_name)
+                    if tile(x, y):
+                        samples.append((x, y, name, (sx-x, sy-y, label), case.data))
     locate = predict.predictor(pads)
     origin = locate("x1y56z0")[0]
     selectors = defaultdict(dict)

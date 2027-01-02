@@ -25,6 +25,7 @@ def main():
     cli.add_argument("--fields", type=Path, help="local LUT offsets for checking selector ownership")
     cli.add_argument("--learn", type=Path, nargs=4, metavar=("PILOT", "OTHERS", "RESERVE", "FRESH"))
     cli.add_argument("--challenge", type=Path, nargs=3, metavar=("LEARNED", "SERIAL", "SWITCHES"))
+    cli.add_argument("--separate", type=Path, help="with --learn: fixed codebook; with --challenge: fresh designs")
     args = cli.parse_args()
     os.umask(0o077)
     out = args.out.resolve()
@@ -51,6 +52,8 @@ def main():
     elif args.reference:
         cli.error("reference requires choice")
     audit_modes = sum(map(bool, (args.boards, args.learn, args.challenge)))
+    if args.separate and not (args.learn or args.challenge):
+        cli.error("separate requires learn or challenge")
     if audit_modes and not (audit_modes == 1 and args.turns and args.kit and args.fields and not args.choice):
         cli.error("boards require the turn controls, kit and fields, without choice")
     if args.fields and not audit_modes:
