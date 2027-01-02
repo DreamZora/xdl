@@ -221,3 +221,9 @@ bash experiments/through197/kits/images.sh gatemate
 [Actions 53247056080](https://github.com/DreamZora/xumi/actions/runs/53247056080) · [受测修订 `c224169b`](evidence/53247056080/revision.txt)。两套程序用[五输入表](../../stage188/reachable/README.md)从真实镜像恢复 32 行。三个面积档选 800 ps 的慢线，其余六档选 200 ps 的快线。[两套结果](evidence/53247056080/physical/features/reachable.json)都能在换输入后重排真值，检出故意写反的第 4 行、断开、反向、错误极性、短接和配置冲突，最后恢复原镜像。
 
 每套还通过 [30 份 iCE40](evidence/53247056080/physical/ice40/paired.json)、[18 份 GateMate](evidence/53247056080/physical/gatemate/paired.json) 无板回放及技能的八组工程（[普通版](evidence/53247056080/skill-default.log)、[静态 ORC](evidence/53247056080/skill-static-orc.log)）。[交付原件](evidence/53247056080/physical.tar.xz)不含厂家数据包。实际器件的时序签核与硬件运行状态都未改变。
+
+## 原生反查：候选同时相容，不等于同时驱动
+
+[Actions 53251758410](https://github.com/DreamZora/xumi/actions/runs/53251758410) · [`cf3ac622`](evidence/53251758410/revision.txt) · [对应 PIR 回归](https://github.com/DreamZora/xumi/actions/runs/53251754807)。两份隔离程序从[原始字节](evidence/53251758410/physical/features/inspect.json)核对带反相的平行边。对同一根线，`6e`、`66`、`67`、`6f` 分别有 2、0、1、2 条相容入边。最后一份的反相边在位 7 被排除，前一项位 4 仍匹配。错号、未知名称和截断后换回编制包均恢复。
+
+[完整回放](evidence/53251758410/physical.tar.xz)含每套 30 份 [iCE40](evidence/53251758410/physical/ice40/paired.json) 和 18 份 [GateMate](evidence/53251758410/physical/gatemate/paired.json) 无板镜像，技能八组在[普通版](evidence/53251758410/skill-default.log)、[静态 ORC](evidence/53251758410/skill-static-orc.log)均通过。另以同修订普通版对应的 [TD 已有原件](../../../docs/stage-194-eg4-pins.md#从原生程序查整机镜像的相容输入)区别局部开关相容和真实物理导体。

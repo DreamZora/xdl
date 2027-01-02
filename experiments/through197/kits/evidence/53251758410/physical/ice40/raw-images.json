@@ -1,0 +1,78 @@
+{
+  "default": {
+    "hx1k": {
+      "image": {
+        "bytes": 32216,
+        "packets": 15,
+        "skipped": 0,
+        "trimmed_bytes": 0
+      },
+      "rejected_crc_at": 32211,
+      "checked_bits": 28,
+      "ones": 2,
+      "omitted": 0
+    },
+    "hx8k": {
+      "image": {
+        "bytes": 135096,
+        "packets": 15,
+        "skipped": 0,
+        "trimmed_bytes": 0
+      },
+      "rejected_crc_at": 135091,
+      "checked_bits": 28,
+      "ones": 2,
+      "omitted": 0
+    },
+    "up5k": {
+      "image": {
+        "bytes": 104086,
+        "packets": 15,
+        "skipped": 0,
+        "trimmed_bytes": 0
+      },
+      "rejected_crc_at": 104081,
+      "checked_bits": 28,
+      "ones": 2,
+      "omitted": 0
+    }
+  },
+  "static-orc": {
+    "hx1k": {
+      "image": {
+        "bytes": 32216,
+        "packets": 15,
+        "skipped": 0,
+        "trimmed_bytes": 0
+      },
+      "rejected_crc_at": 32211,
+      "checked_bits": 28,
+      "ones": 2,
+      "omitted": 0
+    },
+    "hx8k": {
+      "image": {
+        "bytes": 135096,
+        "packets": 15,
+        "skipped": 0,
+        "trimmed_bytes": 0
+      },
+      "rejected_crc_at": 135091,
+      "checked_bits": 28,
+      "ones": 2,
+      "omitted": 0
+    },
+    "up5k": {
+      "image": {
+        "bytes": 104086,
+        "packets": 15,
+        "skipped": 0,
+        "trimmed_bytes": 0
+      },
+      "rejected_crc_at": 104081,
+      "checked_bits": 28,
+      "ones": 2,
+      "omitted": 0
+    }
+  }
+}
