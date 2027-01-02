@@ -1,0 +1,12 @@
+{
+  "family": "gatemate",
+  "scope": "load-probe",
+  "revision": "3429c73c82129710d2d83d0121238004836811a310d70f136011bd9c0af04266",
+  "reference_flow": "external_only",
+  "verification": "native_measurement",
+  "board": {
+    "programming": "not_run",
+    "power_on": "not_run",
+    "electrical": "not_run"
+  }
+}
