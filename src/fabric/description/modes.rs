@@ -1,4 +1,5 @@
 //! Only this boundary knows both author pin names and logical cell roles.
+use super::adder::Adder;
 use super::logic::{self, Budget, Field, Node};
 use super::memory::Memory;
 use super::products::Product;
@@ -93,6 +94,7 @@ pub(super) enum Mode {
         arcs: Vec<Arc>,
     },
     Product(Product),
+    Adder(Adder),
     Memory(Box<Memory>),
     Fixed {
         inputs: Vec<String>,
@@ -222,6 +224,7 @@ impl Mode {
                 (kind, &memory.arcs)
             }
             Self::Product(product) => (product.bind(&mut ports)?, &product.arcs),
+            Self::Adder(adder) => (adder.bind(&mut ports)?, &adder.arcs),
             Self::Logic {
                 inputs,
                 output,
@@ -370,8 +373,10 @@ impl Arc {
             ("tcq", Mode::Product(mode), "CLK", _) if mode.clocked() && to.starts_with('Q') => {
                 table.tcq.insert(to.into(), propagation()?).is_some()
             }
-            ("comb", Mode::Product(mode), _, _)
-                if !mode.clocked() && !from.starts_with('Q') && to.starts_with('Q') =>
+            ("comb", Mode::Product(_) | Mode::Adder(_), _, _)
+                if !matches!(role, Mode::Product(m) if m.clocked())
+                    && !from.starts_with('Q')
+                    && to.starts_with('Q') =>
             {
                 table
                     .comb

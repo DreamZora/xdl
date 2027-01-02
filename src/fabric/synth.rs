@@ -1,6 +1,7 @@
 //! Technology map an expanded hardware graph directly into fabric cells.
 //! No text netlist or simulator is involved. The arithmetic decomposition
 //! is the same one used for direct generic gate emission.
+mod adders;
 mod controls;
 mod heterogeneous;
 mod lut;
@@ -159,12 +160,28 @@ fn lower(
     bindings: &HashMap<&str, usize>,
     plan: &products::Plan,
 ) -> Result<Vec<(String, Circuit)>, String> {
-    if device.schema == 2 && !design.memories.is_empty() {
-        return memory::covers(design, bindings, &modes, |banks| {
-            lower_plan(design, device, modes.clone(), bindings, plan, banks)
+    if device.schema == 2 && modes.keys().any(|k| k.starts_with("adder:")) {
+        return adders::covers(design, bindings, &modes, |chains| {
+            lower_banks(design, device, modes.clone(), bindings, plan, chains)
         });
     }
-    lower_plan(design, device, modes, bindings, plan, &[])
+    lower_banks(design, device, modes, bindings, plan, &adders::Plan::new())
+}
+
+fn lower_banks(
+    design: &Design,
+    device: &Device,
+    modes: HashMap<&str, usize>,
+    bindings: &HashMap<&str, usize>,
+    plan: &products::Plan,
+    chains: &adders::Plan<'_>,
+) -> Result<Vec<(String, Circuit)>, String> {
+    if device.schema == 2 && !design.memories.is_empty() {
+        return memory::covers(design, bindings, &modes, |banks| {
+            lower_plan(design, device, modes.clone(), bindings, plan, banks, chains)
+        });
+    }
+    lower_plan(design, device, modes, bindings, plan, &[], chains)
 }
 
 fn lower_plan<'d>(
@@ -174,6 +191,7 @@ fn lower_plan<'d>(
     bindings: &HashMap<&str, usize>,
     plan: &products::Plan,
     memories: &[memory::Plan],
+    chains: &adders::Plan<'_>,
 ) -> Result<Vec<(String, Circuit)>, String> {
     let mut logic = if device.schema == 2 {
         Network::gates()
@@ -329,7 +347,11 @@ fn lower_plan<'d>(
                 let (left, right) = (&values[*a], &values[*b]);
                 let hard =
                     (*op == Bin::UMul).then(|| format!("umul_{}x{}", left.len(), right.len()));
-                if let Some(kind) = hard.filter(|k| modes.get(k.as_str()).is_some_and(|&n| n > 0)) {
+                if let Some(chain) = chains.get(&id) {
+                    chain.emit(id, *op == Bin::AddWide, &values, &mut logic)
+                } else if let Some(kind) =
+                    hard.filter(|k| modes.get(k.as_str()).is_some_and(|&n| n > 0))
+                {
                     *modes
                         .get_mut(kind.as_str())
                         .expect("available product mode") -= 1;

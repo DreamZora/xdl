@@ -26,3 +26,12 @@ xumi implement mask.xum --device-data . --pins pins.json --opt timing-3 --out or
 ```
 
 逻辑仍是 `a & !b`。该表中脚较慢，`b` 从中脚换到末脚，镜像应为 `0a 61`。关闭选档并换新输出目录，原始接法应为 `22 51`。缺时序数据不能据此认定某脚更快。
+
+核对[加法](../../../../experiments/stage187/adder/device.toml)时，分开查段间进位与最高位。在该目录运行：
+
+```sh
+xumi implement full_sum.xum --device-data . --pins pins.json --out wide
+xumi implement wrapped.xum --device-data . --pins wrapped.json --out wrap
+```
+
+`+&` 交付 `77`，`+%` 交付 `27`。两者的 2 位段 `QCO` 都须接到 3 位段 `CI`；只有前者将末段 `QCO` 送到 q[5]。多角检查缺弧时先核对每个和位受哪些操作数位影响，再查实际穿过的进位开关。

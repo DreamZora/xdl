@@ -1,5 +1,6 @@
 //! Schema 2: a self-contained, named fabric. Only data enters this compiler;
 //! board pins, designs, solver state and search policy are not device facts.
+pub(super) mod adder;
 pub(super) mod channels;
 mod frames;
 mod groups;
@@ -91,7 +92,7 @@ impl Source {
         for capability in names("capability", &self.requires)?.keys() {
             match *capability {
                 "logic" | "routing" | "fixed" | "register" | "timing" | "scenarios" | "regions"
-                | "pools" | "channels" | "groups" | "frames" | "product" | "memory"
+                | "pools" | "channels" | "groups" | "frames" | "product" | "memory" | "adder"
                 | "interfaces" | "table_tree" | "registered_table" | "tiles" => (),
                 _ => return Err(format!("unknown required capability {capability:?}")),
             }

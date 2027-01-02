@@ -210,6 +210,16 @@ impl Connections {
             } else if matches!(cell.kind.as_str(), "input" | "output" | "clock") {
                 return Err(format!("{}: unbound port", cell.name));
             }
+            // Unlike a LUT with don't-care addresses, a carry segment must
+            // have every declared pin, including any unused final exit.
+            if device.schema == 2
+                && site.kind.starts_with("adder:")
+                && (cell.inputs.len() + cell.outputs.len() != site.pins.len()
+                    || cell.inputs.keys().any(|p| p.starts_with('Q'))
+                    || cell.outputs.keys().any(|p| !p.starts_with('Q')))
+            {
+                return Err(format!("{}: incomplete or reversed adder pins", cell.name));
+            }
             let wire = |pin: &str| {
                 site.pins
                     .get(pin)

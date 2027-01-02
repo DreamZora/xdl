@@ -247,6 +247,12 @@ impl Device {
 // Compact packs put normalized cells next to a separate large switch table.
 // Derive address arity from the actual fields, not the legacy chip-wide hint.
 fn check_compact_mode(site: &super::Site) -> Result<(), String> {
+    if site.kind.starts_with("adder:") {
+        if !super::description::adder::Shape::parse(&site.kind).is_some_and(|s| s.validate(site)) {
+            return Err(format!("{}: invalid adder signature or pins", site.name));
+        }
+        return Ok(());
+    }
     if site.kind.starts_with("table_tree:") {
         return super::synth::validate_tree(site);
     }

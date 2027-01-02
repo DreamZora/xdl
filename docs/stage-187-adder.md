@@ -1,0 +1,39 @@
+# 从加法表达式追到段间进位
+
+使用 [2 位加 3 位的器件包](../experiments/stage187/adder/device.toml)，同一台设备可以保留最高进位、只取回绕结果或对一个操作数加一。以下三个例子不依赖其他工具。
+
+```sh
+d=experiments/stage187/adder
+out=$(mktemp -d)
+xumi device compile "$d" --out "$out/part"
+for top in full_sum wrapped increment; do
+    pins=$top
+    if [ "$top" = full_sum ]; then pins=pins; fi
+    xumi implement "$d/$top.xum" --device-data "$out/part" --pins "$d/$pins.json" --out "$out/$top"
+    od -An -tx1 "$out/$top/image.bit"
+done
+```
+
+| 表达式 | 首段 → 末段 | 独立预期 |
+| --- | --- | --- |
+| `a +& b` | 两输入、初始进位 0 → 末端进位接 q[5] | `77`，31 + 1 得 32 |
+| `a +% b` | 两输入、初始进位 0 → 无末端进位脚 | `27`，31 + 1 得 0 |
+| `a +& 1` | 单输入、初始进位 1 → 末端进位接 q[5] | `7b`，31 加一得 32 |
+
+## 什么由包决定
+
+```toml
+[modes]
+pair = {role="adder",a=["p","r"],b=["v","t"],sum=["g","f"],initial=false,carry_out="k"}
+upper = {role="adder",a=["r","p","u"],b=["t","v","w"],sum=["f","g","h"],carry_in="j",carry_out="k"}
+```
+
+每段计算无符号 `A + B + Cin`。输入和结果均低位在前且等长。省略 `b` 表示第二操作数固定为零；初始进位 `initial` 和物理进位输入 `carry_in` 必须且只能写一个。可选 `carry_out` 为超出本段宽度的位。无隐式寄存器。每个物理脚只能有一个角色。固定设置放到站点的 `writes`，段间可共用一条真实导体，或经显式开关布线。
+
+在 `circuit.json` 中，`adder:2:ab:0:out` 的 `QCO` 和 `adder:3:ab:in:out` 的 `CI` 应接同一网。再到 `layout.json` 查开关，不能从网号推断布线存在。禁用 `link` 会破坏三种电路；只禁用 `exit` 仍允许回绕。该示例的回绕版优先用无出口模式；其他包也可保留未使用的出口。
+
+## 候选、时序与限制
+
+在既有逻辑分解之外，映射器优先试较大的段，允许两操作数整条链互换。单操作数链只匹配明确的加一。按实际段库存构造候选，再由布局布线核对独占资源、共享字段与物理可达性。每次加法搜索合计最多 2²⁰ 个试探和存储的段，最多试 16 种组合，另保留原逻辑映射。搜索限制不改变源位宽；当前选中结果不证明所有分段方案中最优。
+
+[时序示例](../experiments/stage187/adder_timing/README.md)逐位列出了两个角的延迟。高位操作数不会决定低位和，但不能漏掉低位到高位的进位影响；额外列出的物理弧也须检查。按[预登记](../experiments/stage187/adder.md)用 `pir` 检查超宽跨段、撤回、九档和拒绝条件，`physical-kits` 从实际字节还原并穷举两组 1,024 对操作数和 32 个加一输入。例中位址与延迟来自公开测试夹具；真器件需另验。
