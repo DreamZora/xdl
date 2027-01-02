@@ -146,11 +146,33 @@ def omissions(args):
     return cmd
 
 
+def reset(args):
+    cmd = reader(args)
+    cmd.extend(storage(args)[len(inspector()):])
+    table = {}
+    for batch in entries().values():
+        table.update(batch)
+    for n, key in (("early","timing-41"), ("late","default-18"), ("local","timing-2")):
+        case = "hand_blink/"+key
+        mount(cmd, args.archive/"tddata"/table[case]/case/"td/design.bit", n+".bit")
+    for n in ("z2","z3"):
+        mount(cmd, args.archive/"tdcarry/select-training-2"/(n+"-0")/"td/design.bit", n+".bit")
+    mount(cmd, HERE/"storage.py", "storage.py")
+    mount(cmd, HERE/"arc_fields.py", "arc_fields.py")
+    mount(cmd, HERE/"terminals.py", "terminals.py")
+    root = args.archive/"tdcarry"
+    mount(cmd, root/"modes-storage-runs-1/storage", "observed")
+    mount(cmd, root/"modes-storage-plan-1/data/storage", "plans")
+    mount(cmd, root/"modes-arc-fields-1/data/switches.json", "additional.json")
+    mount(cmd, root/"modes-ingress-analysis-2/data/extra.json", "ingress.json")
+    return cmd
+
+
 def main():
     cli = ArgumentParser(description=__doc__)
     for key in ("archive", "out"):
         cli.add_argument("--"+key, type=Path, required=True)
-    cli.add_argument("action", choices=["census", "probes", "ingress", "arcs", "arc_fields", "storage", "omissions"])
+    cli.add_argument("action", choices=["census", "probes", "ingress", "arcs", "arc_fields", "storage", "omissions", "reset"])
     args = cli.parse_args()
     args.archive = args.archive.resolve(strict=True)
     args.out = args.out.resolve()
@@ -159,7 +181,7 @@ def main():
     os.umask(0o077)
     args.out.mkdir()
     module = args.action
-    command = dict(probes=probes, census=census, ingress=ingress, arcs=arcs, arc_fields=arc_fields, storage=storage, omissions=omissions)[module](args)
+    command = dict(probes=probes, census=census, ingress=ingress, arcs=arcs, arc_fields=arc_fields, storage=storage, omissions=omissions, reset=reset)[module](args)
     mount(command, HERE/(("terminals" if module == "arcs" else module)+".py"), "main.py")
     data = args.out/"data"
     data.mkdir()
