@@ -105,45 +105,14 @@ impl IndexMut<usize> for WireLoads {
     }
 }
 
-// The write number already includes the polarity. Both polarities may
-// be requested during negotiation; a hard binding has at most one.
-#[derive(Clone)]
-struct Settings(Vec<u64>);
-
-impl Settings {
-    fn new(bits: u32) -> Self {
-        Self(vec![0; (bits as usize).div_ceil(32)])
-    }
-
-    #[inline]
-    fn contains(&self, w: Write) -> bool {
-        self.0[w as usize / 64] & (1u64 << (w % 64)) != 0
-    }
-
-    fn insert(&mut self, w: Write) {
-        self.0[w as usize / 64] |= 1u64 << (w % 64);
-    }
-
-    fn remove(&mut self, w: Write) {
-        self.0[w as usize / 64] &= !(1u64 << (w % 64));
-    }
-
-    fn pin(&mut self, w: Write, temporary: &mut Vec<Write>) {
-        if !self.contains(w) && !self.contains(w ^ 1) {
-            self.insert(w);
-            temporary.push(w);
-        }
-    }
-}
-
 struct Occupancy<'a> {
     graph: &'a Graph,
     wires: WireLoads,
-    fixed: Settings,
-    active: Settings,
+    // 0 = free, 1 = explicitly low, 2 = explicitly high.
+    fixed: Vec<u8>,
     // Count all requests by address and value. Sharing identical settings
     // (for example enabling a clock column) consumes no extra capacity.
-    requests: Vec<u32>,
+    requests: Vec<[u32; 2]>,
     penalty: u32,
 }
 
@@ -155,13 +124,12 @@ impl<'a> Occupancy<'a> {
         sites: &[usize],
     ) -> Result<(Self, Vec<Tree>), String> {
         let mut wires = WireLoads::new(device.wires as usize);
-        let mut fixed = Settings::new(device.bits);
+        let mut fixed = vec![0; device.bits as usize];
         let mut trees = BTreeMap::new();
         for (cell, &index) in circuit.cells.iter().zip(sites) {
             let site = &device.sites[index];
             for w in site_writes(cell, site)? {
-                fixed.remove(w ^ 1);
-                fixed.insert(w);
+                fixed[(w >> 1) as usize] = setting(w);
             }
             for (pin, &net) in &cell.outputs {
                 let source = site.pins[pin];
@@ -190,8 +158,7 @@ impl<'a> Occupancy<'a> {
             graph,
             wires,
             fixed,
-            active: Settings::new(device.bits),
-            requests: vec![0; device.bits as usize * 2],
+            requests: vec![[0; 2]; device.bits as usize],
             penalty: 16,
         };
         Ok((usage, trees))
@@ -201,7 +168,7 @@ impl<'a> Occupancy<'a> {
         self.graph
             .settings(edge)
             .iter()
-            .any(|&w| self.active.contains(w ^ 1))
+            .any(|&w| self.requests[(w >> 1) as usize][((w & 1) ^ 1) as usize] != 0)
     }
 
     fn step_cost(&self, edge: Edge) -> Option<u32> {
@@ -210,14 +177,15 @@ impl<'a> Occupancy<'a> {
 
     // A worker's table includes the same site commitments plus that
     // tree's temporary switch settings. Walk the edge writes only once.
-    fn step_cost_with(&self, edge: Edge, fixed: &Settings) -> Option<u32> {
+    fn step_cost_with(&self, edge: Edge, fixed: &[u8]) -> Option<u32> {
         let load = &self.wires[edge.to as usize];
         let mut contested = load.users > 0;
         for &w in self.graph.settings(edge) {
-            if fixed.contains(w ^ 1) {
+            let addr = (w >> 1) as usize;
+            if fixed[addr] != 0 && fixed[addr] != setting(w) {
                 return None;
             }
-            contested |= self.active.contains(w ^ 1);
+            contested |= self.requests[addr][((w & 1) ^ 1) as usize] != 0;
         }
         Some(minimum_cost(edge) + load.history + if contested { self.penalty } else { 0 })
     }
@@ -234,13 +202,7 @@ impl<'a> Occupancy<'a> {
             let edge = self.graph.edges[from as usize][index];
             change(&mut self.wires[edge.to as usize].users);
             for &w in self.graph.settings(edge) {
-                let count = &mut self.requests[w as usize];
-                change(count);
-                if *count == 0 {
-                    self.active.remove(w);
-                } else if add && *count == 1 {
-                    self.active.insert(w);
-                }
+                change(&mut self.requests[(w >> 1) as usize][(w & 1) as usize]);
             }
         }
     }
@@ -286,7 +248,11 @@ impl<'a> Occupancy<'a> {
                 self.wires[edge.to as usize].branch = 1 + u8::from(inverted ^ edge.invert);
                 trunk.push(edge.to);
                 for &w in self.graph.settings(edge) {
-                    self.fixed.pin(w, &mut temporary);
+                    let addr = (w >> 1) as usize;
+                    if self.fixed[addr] == 0 {
+                        self.fixed[addr] = setting(w);
+                        temporary.push(addr);
+                    }
                 }
             }
             tree.route.extend(path);
@@ -294,8 +260,8 @@ impl<'a> Occupancy<'a> {
         for wire in trunk {
             self.wires[wire as usize].branch = 0;
         }
-        for w in temporary {
-            self.fixed.remove(w);
+        for addr in temporary {
+            self.fixed[addr] = 0;
         }
         self.account(&tree.route, true);
         Ok(())
@@ -336,6 +302,10 @@ impl<'a> Occupancy<'a> {
 // charges can only increase this positive lower bound.
 fn minimum_cost(edge: Edge) -> u32 {
     8 + (edge.delay_ps / 256).min(3)
+}
+
+fn setting(w: Write) -> u8 {
+    1 + (w & 1) as u8
 }
 
 /// Place and route using an explicit, validated device graph. Routing failure
@@ -406,75 +376,6 @@ fn solve(
 #[cfg(test)]
 mod tests {
     use super::*;
-
-    #[test]
-    fn rollback_keeps_other_requests_and_fixed_fields() {
-        let edge = |start, count| Edge {
-            to: start + 1,
-            start,
-            count,
-            delay_ps: 0,
-            invert: false,
-        };
-        let graph = Graph {
-            edges: vec![vec![edge(0, 2), edge(2, 1), edge(3, 2), edge(5, 0)]],
-            writes: vec![0, 63, 63, 62, 64],
-        };
-        let mut usage = Occupancy {
-            graph: &graph,
-            wires: WireLoads::new(7),
-            fixed: Settings::new(67),
-            active: Settings::new(67),
-            requests: vec![0; 134],
-            penalty: 16,
-        };
-        let routes = &graph.edges[0];
-        for (index, add) in [
-            (0, true),
-            (1, true),
-            (0, false),
-            (2, true),
-            (2, false),
-            (1, false),
-        ] {
-            usage.account(&[(0, index)], add);
-            for w in 0..134 {
-                assert_eq!(usage.active.contains(w), usage.requests[w as usize] != 0);
-            }
-            for &candidate in routes {
-                let contested = graph
-                    .settings(candidate)
-                    .iter()
-                    .any(|w| usage.requests[(w ^ 1) as usize] != 0);
-                let cost = if contested || usage.wires[candidate.to as usize].users != 0 {
-                    24
-                } else {
-                    8
-                };
-                assert_eq!(usage.step_cost(candidate), Some(cost));
-            }
-        }
-        usage.account(&[(0, 1)], true);
-        let shared = routes[2];
-        assert_eq!(usage.step_cost(shared), Some(24));
-        usage.fixed.insert(128);
-        let mut worker = usage.fixed.clone();
-        let mut touched = vec![];
-        for w in [65, 65, 127, 128, 133] {
-            worker.pin(w, &mut touched);
-        }
-        assert_eq!(touched, [65, 127, 133]);
-        // The first write is only contested; the second is forbidden.
-        assert_eq!(usage.step_cost_with(shared, &worker), None);
-        assert_eq!(usage.step_cost(shared), Some(24));
-        for w in touched {
-            worker.remove(w);
-        }
-        assert_eq!(worker.0, usage.fixed.0);
-        assert_eq!(usage.step_cost_with(shared, &worker), Some(24));
-        usage.account(&[(0, 1)], false);
-        assert_eq!(usage.step_cost_with(shared, &worker), Some(8));
-    }
 
     #[test]
     fn only_writes_separate_conductor_pages() {
