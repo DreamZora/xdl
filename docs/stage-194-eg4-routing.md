@@ -79,3 +79,5 @@
 3. [在原图加入 x8 的五处位置](../experiments/stage197/tdroutes/evidence/9fda17ce/inventory.json)，导线从 2,300 增至 2,539，开关从 7,791 增至 9,440，仍只有 80 张逻辑表。Xumi `5d18ae94` 再次[交付 32 份](../experiments/stage197/tdroutes/evidence/9fda17ce/report.json)，八组均达到本图下界。20 份与 TD 普通布线完全同路，另 12 份对照原先保存的同路重编码，全部 2,016 次字段值和每次改稿的完整主帧变化相符。
 
 [验收与复跑](../experiments/stage197/tdroutes/columns.md)只涉及已有校准能支持的走线。298 次未见接法、长线、硬块端口和未测外部区域仍独立保留；不能用这些结果推定全器件配置完整。
+
+撤回配对存储后的 [`2eb75652`](https://github.com/DreamZora/xumi/actions/runs/53259120566) 又直接加载原编制包，[32 份实测](../experiments/stage197/tdroutes/evidence/2eb75652/report.json)均达到同一拓扑下界，重新核对的 2,016 次位值及全部改稿差分吻合。第 8 列的四跳结果不依赖那项性能试验。

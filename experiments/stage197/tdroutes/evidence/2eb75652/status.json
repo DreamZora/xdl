@@ -1,0 +1,50 @@
+{
+  "local": {
+    "base": "delivered",
+    "first": "delivered",
+    "second": "delivered",
+    "restore": "delivered"
+  },
+  "east": {
+    "base": "delivered",
+    "first": "delivered",
+    "second": "delivered",
+    "restore": "delivered"
+  },
+  "spine": {
+    "base": "delivered",
+    "first": "delivered",
+    "second": "delivered",
+    "restore": "delivered"
+  },
+  "column": {
+    "base": "delivered",
+    "first": "delivered",
+    "second": "delivered",
+    "restore": "delivered"
+  },
+  "straight": {
+    "base": "delivered",
+    "first": "delivered",
+    "second": "delivered",
+    "restore": "delivered"
+  },
+  "turn": {
+    "base": "delivered",
+    "first": "delivered",
+    "second": "delivered",
+    "restore": "delivered"
+  },
+  "across": {
+    "base": "delivered",
+    "first": "delivered",
+    "second": "delivered",
+    "restore": "delivered"
+  },
+  "return": {
+    "base": "delivered",
+    "first": "delivered",
+    "second": "delivered",
+    "restore": "delivered"
+  }
+}
