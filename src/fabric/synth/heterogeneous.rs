@@ -159,13 +159,22 @@ struct Choice<'d> {
     fixed: Option<Fixed<'d>>,
     cut: Rc<Cut>,
     estimate: Estimate,
+    table: bool,
+}
+
+#[derive(Clone, Copy, PartialEq, Eq)]
+enum Frontier {
+    General,
+    Exact,
+    Reserved,
+    Direct,
 }
 
 struct Search<'d> {
     tree_budget: usize,
     rows: usize,
     truncated: bool,
-    exact: bool,
+    frontier: Frontier,
     choices: Vec<Vec<Choice<'d>>>,
 }
 
@@ -175,7 +184,7 @@ impl<'d> Search<'d> {
             choices: Vec::with_capacity(gates.len()),
             rows: ROW_BUDGET,
             tree_budget: ROW_BUDGET,
-            exact: false,
+            frontier: Frontier::General,
             truncated: false,
         }
         .enumerate(gates, library, None)
@@ -260,11 +269,11 @@ impl<'d> Search<'d> {
                         break;
                     }
                 }
-                // In the reserved cover only, leave small gates for the
+                // In the reserved and direct covers, leave small gates for the
                 // actual consumers instead of assuming every subterm can use one.
                 let fixed = if cut.table.len() < min_rows {
                     None
-                } else if self.exact {
+                } else if self.frontier != Frontier::General {
                     library
                         .fixed
                         .get(&cut.table)
@@ -272,10 +281,18 @@ impl<'d> Search<'d> {
                 } else {
                     library.fixed_match(&cut, &mut reserve)
                 };
+                // If only primary, state and hard outputs reach a LUT, it
+                // cannot absorb a cut that still depends on another gate.
+                let table = self.frontier != Frontier::Direct
+                    || cut.pins.iter().all(|&pin| self.choices[pin].is_empty());
                 let mut estimate = Estimate {
                     blocked: trees.is_empty()
                         && fixed.is_none()
-                        && library.tables(&cut, self.exact).next().is_none(),
+                        && (!table
+                            || library
+                                .tables(&cut, self.frontier != Frontier::General)
+                                .next()
+                                .is_none()),
                     cells: 1,
                     depth: 1,
                 };
@@ -289,6 +306,7 @@ impl<'d> Search<'d> {
                 Choice {
                     cut,
                     estimate,
+                    table,
                     trees,
                     fixed,
                 }
@@ -381,7 +399,11 @@ impl<'d> Search<'d> {
                     .as_ref()
                     .map(|f| Mode::Fixed(f.name))
                     .into_iter()
-                    .chain(library.tables(&option.cut, self.exact))
+                    .chain(
+                        library
+                            .tables(&option.cut, self.frontier != Frontier::General)
+                            .filter(|_| option.table),
+                    )
                     .chain(option.trees.keys().copied())
                 {
                     // A new fixed-pin permutation must not evict an existing
@@ -540,15 +562,15 @@ pub(super) fn covers(logic: Network, device: &Device) -> Result<Vec<(String, Cir
     let Some(size) = smallest.filter(|_| !library.fixed.is_empty()) else {
         return Ok(covers);
     };
-    search.exact = true;
-    for reserve in [false, true] {
+    for frontier in [Frontier::Exact, Frontier::Reserved, Frontier::Direct] {
+        search.frontier = frontier;
         if covers.len() == MAX_COVERS || search.rows == 0 {
             break;
         }
-        if reserve && !library.fixed_sizes.iter().any(|&n| n < size) {
-            break;
+        if frontier == Frontier::Reserved && !library.fixed_sizes.iter().any(|&n| n < size) {
+            continue;
         }
-        let consumers = reserve.then(|| {
+        let consumers = (frontier != Frontier::Exact).then(|| {
             let mut requested = vec![false; gates.len()];
             for net in cells.iter().flat_map(|c| c.inputs.values()) {
                 requested[*net] = true;
@@ -574,7 +596,11 @@ pub(super) fn covers(logic: Network, device: &Device) -> Result<Vec<(String, Cir
                 remaining = left;
                 let candidate = search.materialize(roots, &picks);
                 if !covers.iter().any(|(_, prior)| *prior == candidate) {
-                    let strategy = if reserve { "exact-reserved" } else { "exact" };
+                    let strategy = match frontier {
+                        Frontier::Reserved => "exact-reserved",
+                        Frontier::Direct => "exact-direct",
+                        _ => "exact",
+                    };
                     covers.push((format!("{strategy}-{}{suffix}", pref.label()), candidate));
                 }
             }
