@@ -40,3 +40,9 @@ bash experiments/stage194/targets/cv-options/check.sh target/release/xumi \
 [核对器](../experiments/stage194/targets/cv_options.py)先生成真实片内选源、跨区链路和 ALM 两种真值，再用固定修订的 `mistral-cv comp` 独立校对两组全局选项，`cycle` 从实际文件读取并重写，`diff` 查选项与外围变化的物理位置。查看 `profile-replay/cv-options/report.json` 中的 `deliveries`、`upstream_differences`、`rejections` 和 `restored`。
 
 [外部读取器](https://github.com/Ravenslofty/mistral/blob/665cb3c249458018d34f9edac6fdccd43fe797c4/libmistral/cv-files.cc#L44-L117)不负责逐段校验输入长度和校验码。只交给它长度与内容均符合本题预期的文件。坏标记、坏校验和截断用原生程序与独立解析器检查；重算校验后的错选项必须从还原的位值辨认。即使整份文件可以往返，这也只核对传输与受测电路的已知字段，不是 Quartus 或实板对照。
+
+## 首轮读回为何只收到 39,388 字节
+
+[Actions 53269129715](https://github.com/DreamZora/xumi/actions/runs/53269129715) 的 `d5680148` 产出了 7,007,204 字节的文件，但核对器只把前 43 页 PRAM 传给了 [`pages`](../experiments/stage194/targets/cv_periphery.py#L141)。该函数返回外围数据，入口却先要求 PRAM 和 CRAM 合计 **7,005,568 字节**。首份原稿在这里被拒，未进入 `mistral-cv cycle`，不能计入往返通过。
+
+复查时，去掉 1,020 字节选项区和 616 字节尾部后的整个中段交给 `pages`。只有 [`unpack`](../experiments/stage194/targets/cv_transport.py#L69) 单独接收后面 6,966,180 字节的 CRAM。保留仅传 39,388 字节的反例，原长度判据不变。

@@ -108,6 +108,9 @@ def faults(kit, audit, data, image):
     for label, short in (("truncated", image[:-1]), ("segment", image[ORAM:TAIL])):
         audit.reject("length", len(short), read_options, short)
         failures[label] = inspect(kit, data, label, short, error="invalid or truncated frame")
+    # The peripheral reader validates the full combined segment, even
+    # though it returns only the words of its first 43 pages.
+    audit.reject("length", pins.SPAN, pins.pages, image[ORAM:ORAM+pins.SPAN])
     for name, strip, bit, wrong in (("uncompressed", 6, 35, 0), ("length option", 5, 15, 56055194),
                                     ("variant byte", 6, 19, 3), ("user code", 7, 8, STAMP-1)):
         bad = bytearray(image)
@@ -187,7 +190,7 @@ def exercise(kit, audit, report, src, codec):
         if name != "user":
             check(name+" package", json.loads(products["report.json"])["data_sha256"], receipt["data_sha256"])
         mid = image[ORAM:TAIL]
-        outside = pins.pages(mid[:pins.SPAN])
+        outside = pins.pages(mid)
         core = cram.unpack(mid[pins.SPAN:], suppressed)
         record = dict(name=name, user=f"{user:08x}", oram_check=image[294:296].hex(),
                       end_checks=[image[TAIL+190:TAIL+192].hex(), image[TAIL+202:TAIL+204].hex()])
