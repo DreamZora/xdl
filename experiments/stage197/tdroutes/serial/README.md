@@ -202,3 +202,16 @@ taskset -c 6 python3 -B -m experiments.stage197.tdroutes.serial.ports \
 ### 单列 MI 的显式来源对照
 
 原输入的选择位只能验证没有普通 MI 入线，不能借此区分隐含常一与悬空。以第七版 `serial-integrated-native-7` 为原件，在相同 460 个实际接收脚之外，另设一张能独立确认的物理表，经有证据的真实中间选择到该 MI 脚。分别生成明确写 1 和写 0 的真值表版本。异步按键不作为常一。原接线、源程序、目标布局和原有写入要求不变；不得拆掉旧网，不能靠按预期修补目标镜像通过。单独用厂家重载的变体验证全部原脚和新增路径，逐行翻转真值并修复帧校验，核对真实前驱、反向选择、禁用接法、原生撤回以及异稿全帧差分。变体不能算原稿识别成功。
+
+### 追加十处已占用出口和一个扩展字段
+
+使用配置投影的 `inputs`，将 `serial-state-2` 换成已核对的 `serial-state-8`，再加入：
+
+```bash
+inputs+=(--extra "$p/serial-boundary-exits-2/data/exits.json"
+         --extra "$p/serial-boundary-mi-verify-1/data/extra.json")
+"${serial[@]}" --out "$p/serial-integrate-8" prepare "${inputs[@]}"
+"${serial[@]}" --out "$p/serial-integrated-native-8" produce --prepared "$p/serial-integrate-8"
+"${serial[@]}" --out "$p/serial-integrated-check-10" verify --production "$p/serial-integrated-native-8" \
+    --previous "$p/serial-integrated-native-7" "${inputs[@]}"
+```
