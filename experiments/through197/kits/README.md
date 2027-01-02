@@ -165,3 +165,10 @@ bash experiments/through197/kits/images.sh gatemate
 - [四轴初值](evidence/53216334886/physical/features/frame_axes.json)在紧凑配置路径仍还原 18,432 位；错序使 4,096 位错位，首错为第 7 位（从 0 起）。[普通](evidence/53216334886/physical/models/default/report.json)和[静态](evidence/53216334886/physical/models/static-orc/report.json)程序各自交付 1,259 帧，改逻辑只变动字节 312233、312480、312481；末帧 CRC 与填充损坏分别被拒。
 - [独立片选](evidence/53216334886/physical/features/enabled.json)的两份事件回放均由解释器核对 16 个电平；[未知上电](evidence/53216334886/physical/features/power_up.json)的三个模式仍与显式全零分开。技能的[解释器](evidence/53216334886/skill-default.log)与 [ORC](evidence/53216334886/skill-static-orc.log) 各通过八组示例。
 - 每套分别从 [30 份 iCE40](evidence/53216334886/physical/ice40/paired.json)和 [18 份 GateMate](evidence/53216334886/physical/gatemate/paired.json)镜像恢复行为。对应的镜像、电路、布局和报告一致。两族均无板，未签核时序。[物理验收原件](evidence/53216334886/physical.tar.xz)含全部 17 组、模型与四包结果。
+
+## 裸镜像读回预登记 · 2027-01-02
+
+起点 `75981398`。[镜像读取判据](../../stage196/inspect/image.md)沿用[上游已知的丢帧与错址故障](../../../docs/studies/pir-regressions.md)。原有解码、图审计和逐沿回放不变。本组另用空目录，只提供解包程序、运行库、明确的器件数据与一份二进制文件。无源工程、布局、报告和外部工具时也必须能完成 `device inspect DIR --image FILE`。错误时不能在标准输出留下部分查询结果；撤回后值必须恢复。
+
+1. 手动 `pir` 及 `physical-kits` 共用[分区帧入口](../../stage191/README.md)。`6e → 4e` 时位 1 保持 1，逻辑行 2 变 0；只给接收方独立编制包也须能读。帧组各测 ECC、交换记录、填充和截断；即使重算 CRC 也须检出结构错误。再测两种文件头校验、显式存储初始化的 9,216 位和 1,259 个主帧中的首位、末位及变更行；只查首位也要拒绝末帧损坏。
+2. `physical-kits` 另取每套程序各自交付、已独立回放的三款 iCE40 工作负载与 GateMate 计数、掩码 RAM，均用种子 1。iCE40 按[独立协议读取器](../../stage175/native/layout.py)核对各分区首尾、跨字、非零位；15 个包应全部发出。GateMate 由[独立单片协议](../../stage181/native/frames.py)恢复 RAM 坐标、内容和路由位。21,231 条固定配方中须有跳过与裁零。只在未发该块时其初值位才可标记为未发送；另测显式全零 5,120 字节初值与未分配块的区别。破坏末端 CRC 后两款程序均须拒绝；完整原件恢复后核对相同位置。配置位相容不代表选中了物理模式。
