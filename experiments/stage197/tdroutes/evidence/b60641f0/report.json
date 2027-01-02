@@ -1,0 +1,44 @@
+{
+  "boards": {
+    "designs": 156,
+    "wires": 16676,
+    "hubs": 158,
+    "multiple_hubs": 2,
+    "track_3": 4406,
+    "slices": 4250,
+    "CLK": 4250,
+    "pad": 156,
+    "distributed": 10630,
+    "distributed_gap": 9163,
+    "distributed_observed": 1467,
+    "distributed_bits": 8802,
+    "relay": 34,
+    "relay_gap": 30,
+    "relay_observed": 4,
+    "relay_bits": 24
+  },
+  "buffered": {
+    "designs": 40,
+    "wires": 480,
+    "hubs": 40,
+    "multiple_hubs": 0,
+    "track_0": 40,
+    "slices": 40,
+    "CLK": 24,
+    "INV": 16
+  },
+  "controls": [
+    "missing segment",
+    "two sources",
+    "cycle",
+    "wrong track",
+    "clock polarity",
+    "missing sink"
+  ],
+  "graph": {
+    "absent": 9309,
+    "absent_distinct": 953,
+    "unique": 7847,
+    "unique_distinct": 1075
+  }
+}
