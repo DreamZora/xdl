@@ -2,7 +2,6 @@
 from collections import Counter, defaultdict
 import json
 from pathlib import Path
-import sys
 import tomllib
 
 import conductors
@@ -84,7 +83,7 @@ def survey():
     for network in wires(text):
         for dst in sorted(baseline["target"].keys() & network.keys() - baseline["paths"].keys()):
             end = dst
-            label, pin, root, wire = baseline["target"][dst]
+            root = baseline["target"][dst][2]
             while end != root:
                 src = network[end]
                 x,y,name = split(end)

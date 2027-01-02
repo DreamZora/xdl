@@ -20,7 +20,7 @@ def main():
     cli = ArgumentParser(description=__doc__)
     cli.add_argument("--archive", type=Path, required=True)
     cli.add_argument("--out", type=Path, required=True)
-    cli.add_argument("action", choices=("survey",))
+    cli.add_argument("action", choices=("survey","prepare","boundary"))
     args = cli.parse_args()
     os.umask(0o077)
     args.archive = args.archive.resolve(strict=True)
@@ -34,8 +34,12 @@ def main():
             src = args.original/folder/name/"td/design.pnl"
             dst = "fit" if i < 4 else "review"
             command.extend(["--ro-bind", src.resolve(strict=True), "/"+dst+"/"+name])
-    command += ["--ro-bind", HERE/"alias.py", "/alias.py", "--bind", args.out, "/private",
-                "/usr/bin/python3", "-SB", "/alias.py", args.action]
+    script = {"survey":"alias", "prepare":"resolve", "boundary":"boundary"}[args.action]
+    for name in ("alias", "resolve", "witness", "boundary"):
+        command += ["--ro-bind", HERE/(name+".py"), "/"+name+".py"]
+    (args.out/"data").mkdir()
+    command += ["--bind", args.out, "/private", "--bind", args.out/"data", "/out",
+                "/usr/bin/python3", "-SB", "/"+script+".py", args.action]
     result = run(command, args.out/"survey.log")
     save_report(args.out/"report.json", result.stdout)
     require(result.returncode == 0, "alias survey")
