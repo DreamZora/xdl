@@ -53,7 +53,7 @@ def main():
     if args.combined:
         run_id, _, combined = args.combined.partition("=")
         requested = set(combined.split(","))
-        optional = {"taps","enables","leaves","fx","unused","ingress","boundary","arcs"}
+        optional = {"taps","enables","leaves","fx","unused","ingress","boundary","arcs","pad_reset"}
         require(run_id.isdecimal() and requested <= (sources.keys() - {"original"}) | optional, "groups")
         if "arcs" in requested:
             mount(shared, carry/"connected-13/data/device.toml", "prior-edges.toml")
@@ -70,6 +70,7 @@ def main():
         for label, origin in (("leaves","whole-switches-1/extra.json"),
                               ("fx","edge-fx-3/private/exits.json"),
                               ("arcs","modes-arc-fields-1/data/switches.json"),
+                              ("pad_reset","modes-reset-2/data/switches.json"),
                               ("ingress","modes-ingress-analysis-2/data/extra.json"),
                               ("unused","transport-policies-2/fields.json")):
             if label in requested:
