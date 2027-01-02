@@ -14,7 +14,7 @@ from trees import edges
 from tiles import split, tile
 
 
-def survey(report):
+def trace(report):
     profiles, locate = gaps.install()
     before = tomllib.loads(Path("/before/device.toml").read_text())
     text = Path("/divider.pnl").read_text()
@@ -70,6 +70,11 @@ def survey(report):
                                   for p in found.values())
     report["matches"] = len(found)
     report["paths"] = [[s[3] for s in p] for p in found.values()]
+    return before, final, profiles, locate, found, graph
+
+
+def survey(report):
+    _, _, profiles, _, found, _ = trace(report)
     for group in ("plans","extra","challenge"):
         counts = Counter()
         files = sorted(Path("/"+group).glob("*/*"))
@@ -120,10 +125,10 @@ def learn(report):
     options = columns.eligible(profiles)
     positions = list(columns.geometry(locate))
     stats = report["calibration"] = Counter()
-    samples = []
+
     raw = defaultdict(list)
-    for file, uses, data in records("extra",stats):
-        samples.append((file,uses,data))
+    for _, uses, data in records("extra",stats):
+
         for (x,name),src in uses.items():
             if src not in options.get(name,{}):
                 stats["missing"] += 1
@@ -225,6 +230,12 @@ def codes(report):
 if __name__ == "__main__":
     report = {}
     try:
-        {"survey":survey, "learn":learn, "codes":codes, "check":codes}[sys.argv[1]](report)
+        import edge
+        if sys.argv[1] == "prepare":
+            edge.prepare(report, *trace(report))
+        elif sys.argv[1] == "compare":
+            edge.compare(report, *trace(report))
+        else:
+            {"survey":survey, "learn":learn, "codes":codes, "check":codes}[sys.argv[1]](report)
     finally:
         print(json.dumps(report,indent=2))

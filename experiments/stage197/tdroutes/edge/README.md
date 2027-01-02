@@ -29,3 +29,21 @@
 
 - 保留上轮没有通过的 `few`。在相同 108 份的原读数和 72 份的独立读数上检查两个列坐标、两组都出现、在各自出现至少两次、全部值与原来普通区该接法相符。仅对这个通过原始先验、但两列训练失败的接法，另用两份已留存的手写灯：默认比较和转弯不同，选 `runtime-41`、`timing-1` 两份旧样本；分别对两处真实前驱、出口、全部配置位置和两条不同支路检查。相对来源坐标为 y−1 的备选在原位置需有图证据，边界负坐标在整张逐点图必须不存在。再交换候选、翻转位、撤回。其他弱样本不在本轮加入。
 - 对五处逐一检查旧逻辑区接回与实际方向。检查 1,307 位初始子图、1,947 位扩展子图的保留关系；需要全套字段不相交、独立读回没有其他来源、旧表列与物理引脚仍一一对应。同时检验新增线路单独去掉一条接收入口无法生成镜像，恢复可用。不能用图中 x3y1 的两个端点都已连接来证明下边界转弯已完成。
+
+## 在许可内离线复跑
+
+原有 ARCHIVE 及依赖同[原灯的接线复查](../divider/README.md)，保留 `routing-verify-1` 与 `routing-extended-native-1`，程序从 [Actions 53278589939](https://github.com/DreamZora/xumi/actions/runs/53278589939) 的 `pir-linux-x86_64` 解包至 `eg4-53278589939`。使用 Bash、Python 3.11+、bubblewrap。每个输出目录必须为空且尚不存在。原始路径和位码清单只保留在同机私有目录。
+
+```bash
+p="$ARCHIVE/tdcarry"
+edge=(taskset -c 3 python3 -B -m experiments.stage197.tdroutes.edge --archive "$ARCHIVE")
+"${edge[@]}" --out "$p/edge-inventory" survey
+"${edge[@]}" --out "$p/edge-position" learn
+"${edge[@]}" --out "$p/edge-codes" codes
+"${edge[@]}" --out "$p/edge-check" check --codes "$p/edge-codes"
+"${edge[@]}" --out "$p/edge-prepare" prepare --codes "$p/edge-codes" --review "$p/edge-check"
+"${edge[@]}" --out "$p/edge-native" produce --prepared "$p/edge-prepare"
+"${edge[@]}" --out "$p/edge-compare" compare --production "$p/edge-native" --prepared "$p/edge-prepare"
+```
+
+`private/extra.json` 是边界新字段和端点对照，不是原生程序输入。使用 `edge.extend(plan, extra)` 在原计划上追加全部已核实接收端；对旧端点仍用原来的读回，对新增端点另用 `edge.decode(plan, image, extra)` 返回其实际开关及字段值。合并来源后再按 `routes.actual` 检查交付。普通器件数据仅为窗口试验，须先检查完整的输出与恢复。
