@@ -18,7 +18,7 @@ def main():
     for key, inputs in (("train", ("first","train","original","fields")),
                         ("verify", ("test","prediction","kit")),
                         ("inferred", ("behavior","unpacked", *shared)),
-                        ("constant", ("first","constant","both","test",*shared))):
+                        ("constant", ("first","constant","both","test","complete","third",*shared))):
         cli = actions.add_parser(key)
         for field in ("out", *inputs):
             cli.add_argument("--"+field, type=Path, required=True)
@@ -53,7 +53,7 @@ def main():
                            "--ro-bind", args.controls.resolve(), "/controls.json"])
             if args.action=="constant":
                 reader.extend(["--ro-bind", HERE/"constant.py", "/constant.py"])
-                inputs = ("first","constant","both","test")
+                inputs = ("first","constant","both","test","complete","third")
             else:
                 inputs = ("behavior","unpacked")
             for field in inputs:

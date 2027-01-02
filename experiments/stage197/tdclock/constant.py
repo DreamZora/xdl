@@ -34,48 +34,66 @@ def sample(root, key, which):
     return circuit, payload((p/"design.bit").read_bytes())
 
 
+def calibration(site, folders):
+    base, original = sample(Path(folders[0],site),"0",0)
+    images = [original]
+    deltas = []
+    for index, folder in enumerate(folders[1:],1):
+        current, image = sample(Path(folder,site),str(index),index)
+        check(current == base, "different circuit")
+        images.append(image)
+        deltas.append(differences(image,original))
+    return images, deltas
+
+
 def calibrate(locate, fields):
-    data = {}
+    data, trials = {}, {}
+    anchor = locate(START+"z0")[0]
+    offset = locate("x3y54z0")[0]-anchor
+    displacement = locate("x38y4z0")[0]-anchor
     for z, rows in fields.items():
-        site = START+"z"+z
-        reference, image = sample(Path("/first",site),"0",0)
-        delta = {}
+        a, change = calibration(START+"z"+z, ("/first","/constant","/constant","/complete"))
+        b, other = calibration("x3y54z"+z, ("/test","/complete","/complete","/both"))
+        for delta in (change,other):
+            check(not delta[0].intersection(delta[1]) and delta[2]==delta[0]|delta[1],"local combination")
+        trials[z] = dict(first=[len(d) for d in change],second=[len(d) for d in other],
+                         wrong_positions=len(change[2] ^ {i-offset for i in other[2]}))
         data[z] = {}
-        for n, selector, key in ((1, "CEMUX","1"), (2, "SRMUX","0")):
-            target, new = sample(Path("/constant",site),str(n),n)
-            check(target == reference, "different circuit")
-            diff = differences(new,image)
-            check(len(diff)==(3 if n==1 and z in "01" else 2), "changed constant")
-            delta[selector] = diff
+        for n, selector, key in ((1,"CEMUX","1"),(2,"SRMUX","0")):
+            common = change[n-1].intersection(i-offset for i in other[n-1])
             bit, base = rows[list(ROLES).index(selector)]
-            codes = {}
-            ordered = sorted(diff | {bit})
-            check(base==state(image,bit),"original selector")
+            check(base==state(a[0],bit),"original selector")
+            ordered = sorted(common | {bit})
             direct, inv = ROLES[selector]
-            codes[direct] = [state(image,i) for i in ordered]
-            codes[inv] = [state(image,i)^int(i==bit) for i in ordered]
-            codes[key] = [state(new,i) for i in ordered]
-            check(len({tuple(v) for v in codes.values()})==3, "selector ambiguity")
-            data[z][selector] = dict(positions=ordered, codes=codes)
-        shifted = "x3y54z"+z
-        shift = locate("x3y54z0")[0]-locate(START+"z0")[0]
-        old, original = sample(Path("/test",shifted),"0",0)
-        test, changed = sample(Path("/both",shifted),"3",3)
-        check(test==old, "different target circuit")
-        ce, sr = delta.values()
-        check(not ce.intersection(sr) and differences(changed,original)=={i+shift for i in ce|sr},
-              "constant composition")
-        for selector, target in (("CEMUX","1"),("SRMUX","0")):
-            field = data[z][selector]
-            check([state(changed,pos+shift) for pos in field["positions"]]==field["codes"][target],
-                  "constant value")
-    return data
+            codes = {direct:[state(a[0],i) for i in ordered],
+                     inv:[state(a[0],i)^int(i==bit) for i in ordered],
+                     key:[state(a[n],i) for i in ordered]}
+            check(len({tuple(v) for v in codes.values()})==3,"selector ambiguity")
+            data[z][selector] = dict(positions=ordered,codes=codes)
+        images, deltas = calibration("x38y4z"+z, ("/test","/third","/third","/third"))
+        trials[z]["third"] = [len(d) for d in deltas]
+        uncovered = []
+        failures = []
+        for n in range(4):
+            predicted = set()
+            for flag, selector, key in ((1,"CEMUX","1"),(2,"SRMUX","0")):
+                entry = data[z][selector]
+                want = entry["codes"][key if n & flag else ROLES[selector][0]]
+                actual = [state(images[n],pos+displacement) for pos in entry["positions"]]
+                if actual != want:
+                    failures.append([n,selector])
+                predicted.update(p+displacement for p,w,v in zip(entry["positions"],want,
+                                 entry["codes"][ROLES[selector][0]],strict=True) if w!=v)
+            if n:
+                uncovered.append(len(deltas[n-1] ^ predicted))
+        trials[z].update(extras=uncovered, failures=failures)
+    return data, trials
 
 
 def main():
     locate = predictor(reference.pads(Path("/package/td.log").read_text(errors="replace")))
     fields = json.loads(Path("/controls.json").read_text())
-    table = calibrate(locate,fields)
+    table, trials = calibrate(locate,fields)
     with Path("/prepared/constants.json").open("x") as f:
         json.dump(table,f)
     result = {}
@@ -96,8 +114,8 @@ def main():
                 counter = good if observed==entry["codes"][expected] else fail
                 counter[key+"="+expected] += 1
         result[name] = dict(matched=good, failed=fail, excluded=missing)
-    passed = not any(row["failed"] for row in result.values())
-    print(json.dumps(dict(local_training=8, unseen_pairs=4, controls=result, passed=passed),indent=2))
+    passed = not any(t['failures'] for t in trials.values()) and not any(row["failed"] for row in result.values())
+    print(json.dumps(dict(trials=trials, controls=result, passed=passed),indent=2))
     return 0 if passed else 1
 
 
