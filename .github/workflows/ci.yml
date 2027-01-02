@@ -216,6 +216,7 @@ jobs:
         if: "!cancelled() && steps.profiles.outcome == 'success'"
         run: |
           bash experiments/stage194/targets/cv-options/check.sh target/release/xumi "$RUNNER_TEMP/hardware/cv-options" "$RUNNER_TEMP/mistral"
+          python3 -B -m experiments.stage194.targets.cv_gpio target/release/xumi "$RUNNER_TEMP/hardware/cv-gpio" "$RUNNER_TEMP/mistral/.worktrees/upstream/mistral-665cb3c2" "$RUNNER_TEMP/mistral/build/mistral-cv/mistral-cv"
       - name: Compare simultaneous logic passes and shared branches
         if: "!cancelled() && steps.profiles.outcome == 'success'"
         run: python3 -B -m experiments.stage188.pass_lut target/release/xumi "$RUNNER_TEMP/hardware/pass-lut"
@@ -228,6 +229,9 @@ jobs:
         run: |
           sudo apt-get install -y --no-install-recommends iverilog
           python3 -B -m experiments.stage194.ti60 target/release/xumi "$RUNNER_TEMP/hardware/ti60"
+      - name: Replay HyperBus transactions at the 22 Ti60 package pins
+        if: "!cancelled() && steps.profiles.outcome == 'success'"
+        run: python3 -B -m experiments.stage194.ti60.hyperbus target/release/xumi "$RUNNER_TEMP/hardware/ti60-hyperbus"
       - name: Cross-check propagated endpoints against OpenSTA
         if: "!cancelled() && steps.profiles.outcome == 'success'"
         run: |
