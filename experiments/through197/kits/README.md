@@ -316,3 +316,9 @@ bash experiments/through197/kits/images.sh gatemate
 [双构建 53313695746](https://github.com/DreamZora/xumi/actions/runs/53313695746)与 [PIR 53313691404](https://github.com/DreamZora/xumi/actions/runs/53313691404)使用同一修订 [`b8f04b7f`](evidence/53313695746/revision.txt)。普通版与静态 ORC 各完成 25 组。[三位加一](evidence/53313695746/physical/features/adder_entry.json)九档镜像均为 `1d`，八个输入依次得到 1～8。慢角最低位与最高位的建立余量分别为 910、800 ps。遮断和反接两个入口均拒绝，表行倒置在输入 0 处错成 0，恢复后通过。
 
 [两套交付原件](evidence/53313695746/physical.tar.xz)各包括 30 份 iCE40 和 18 份 GateMate 无板回放；[普通版](evidence/53313695746/skill-default.log)和[静态 ORC](evidence/53313695746/skill-static-orc.log)的技能示例各八项通过。三脚真实接线的[同机对照](../../../docs/stage-194-eg4-helper.md)单列。
+
+### 单独使用使能和输出副本，不足以证明两者可组合
+
+[双构建 53316125342](https://github.com/DreamZora/xumi/actions/runs/53316125342) 的[修订 `27f29b90d`](evidence/53316125342/revision.txt)在两套程序上均通过 27 组检查。[双状态](evidence/53316125342/physical/features/mixed_controls.json)中三个面积档均为 `d6`，另六档为 `e6`，缺弧或慢线超限时改用快线。[三脚分频器](evidence/53316125342/physical/features/output_shadow.json)用显式异或，每稿 76 组输入通过，移除独占寄存器或反相器均拒绝。两份程序各完成八个技能示例和[两族 48 份无板回放](evidence/53316125342/physical.tar.xz)。
+
+同一修订的 [PIR 53316120914](https://github.com/DreamZora/xumi/actions/runs/53316120914) 在更大的分频器上改用条件翻转时失败。这个失败没有被前述两组分别检出，故另用[未改源码](../../stage190/reset/output_shadow/README.md#四种简写必须在同一份电路成立)检查所有修改同时生效。

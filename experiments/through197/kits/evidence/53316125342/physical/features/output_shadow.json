@@ -1,0 +1,78 @@
+{
+  "default": {
+    "cases": [
+      {
+        "key": 3,
+        "image": "0800",
+        "vectors": 76,
+        "mapping": "adder-0-exact-feedback-cut-2-output-shadow"
+      },
+      {
+        "key": 0,
+        "image": "0100",
+        "vectors": 76,
+        "mapping": "adder-0-exact-feedback-cut-2-output-shadow"
+      },
+      {
+        "key": 2,
+        "image": "0400",
+        "vectors": 76,
+        "mapping": "adder-0-exact-feedback-cut-2-output-shadow"
+      },
+      {
+        "key": 1,
+        "image": "0200",
+        "vectors": 76,
+        "mapping": "adder-0-exact-feedback-cut-2-output-shadow"
+      },
+      {
+        "key": 3,
+        "image": "0800",
+        "vectors": 76,
+        "mapping": "adder-0-exact-feedback-cut-2-output-shadow"
+      }
+    ],
+    "missing_inverter": "E_IMPLEMENT",
+    "missing_pad": "E_IMPLEMENT",
+    "out_of_range": "E_CONSTRAINT",
+    "restored": true
+  },
+  "static-orc": {
+    "cases": [
+      {
+        "key": 3,
+        "image": "0800",
+        "vectors": 76,
+        "mapping": "adder-0-exact-feedback-cut-2-output-shadow"
+      },
+      {
+        "key": 0,
+        "image": "0100",
+        "vectors": 76,
+        "mapping": "adder-0-exact-feedback-cut-2-output-shadow"
+      },
+      {
+        "key": 2,
+        "image": "0400",
+        "vectors": 76,
+        "mapping": "adder-0-exact-feedback-cut-2-output-shadow"
+      },
+      {
+        "key": 1,
+        "image": "0200",
+        "vectors": 76,
+        "mapping": "adder-0-exact-feedback-cut-2-output-shadow"
+      },
+      {
+        "key": 3,
+        "image": "0800",
+        "vectors": 76,
+        "mapping": "adder-0-exact-feedback-cut-2-output-shadow"
+      }
+    ],
+    "missing_inverter": "E_IMPLEMENT",
+    "missing_pad": "E_IMPLEMENT",
+    "out_of_range": "E_CONSTRAINT",
+    "restored": true
+  }
+}

@@ -1,0 +1,144 @@
+{
+  "default": {
+    "image": "1d",
+    "outputs": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8
+    ],
+    "margins_ps": {
+      "slow": {
+        "setup": [
+          910,
+          840,
+          820,
+          800
+        ],
+        "hold": [
+          20,
+          17,
+          16,
+          16
+        ]
+      },
+      "fast": {
+        "setup": [
+          940,
+          898,
+          888,
+          878
+        ],
+        "hold": [
+          12,
+          11,
+          10,
+          10
+        ]
+      }
+    },
+    "profiles": [
+      "area-1",
+      "area-2",
+      "area-3",
+      "balanced-1",
+      "balanced-2",
+      "balanced-3",
+      "timing-1",
+      "timing-2",
+      "timing-3"
+    ],
+    "rejected": {
+      "to_lut": [
+        "disabled",
+        "inverted"
+      ],
+      "to_ci": [
+        "disabled",
+        "inverted"
+      ],
+      "shared_site": "E_IMPLEMENT",
+      "missing_lut": "I0->O",
+      "missing_carry": "CI->QCO",
+      "late_lut": "q[0]",
+      "late_carry": "q[3]",
+      "wrong_row": "input 0: 0 != 1"
+    },
+    "restored": true
+  },
+  "static-orc": {
+    "image": "1d",
+    "outputs": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8
+    ],
+    "margins_ps": {
+      "slow": {
+        "setup": [
+          910,
+          840,
+          820,
+          800
+        ],
+        "hold": [
+          20,
+          17,
+          16,
+          16
+        ]
+      },
+      "fast": {
+        "setup": [
+          940,
+          898,
+          888,
+          878
+        ],
+        "hold": [
+          12,
+          11,
+          10,
+          10
+        ]
+      }
+    },
+    "profiles": [
+      "area-1",
+      "area-2",
+      "area-3",
+      "balanced-1",
+      "balanced-2",
+      "balanced-3",
+      "timing-1",
+      "timing-2",
+      "timing-3"
+    ],
+    "rejected": {
+      "to_lut": [
+        "disabled",
+        "inverted"
+      ],
+      "to_ci": [
+        "disabled",
+        "inverted"
+      ],
+      "shared_site": "E_IMPLEMENT",
+      "missing_lut": "I0->O",
+      "missing_carry": "CI->QCO",
+      "late_lut": "q[0]",
+      "late_carry": "q[3]",
+      "wrong_row": "input 0: 0 != 1"
+    },
+    "restored": true
+  }
+}

@@ -1,0 +1,150 @@
+{
+  "default": {
+    "images": {
+      "area-1": "d6",
+      "area-2": "d6",
+      "area-3": "d6",
+      "balanced-1": "e6",
+      "balanced-2": "e6",
+      "balanced-3": "e6",
+      "timing-1": "e6",
+      "timing-2": "e6",
+      "timing-3": "e6"
+    },
+    "faults": {
+      "d6": [
+        18,
+        3,
+        5,
+        12,
+        "open CE",
+        "double CE",
+        3,
+        1
+      ],
+      "e6": [
+        18,
+        3,
+        5,
+        12,
+        "double CE",
+        "open CE",
+        3,
+        1
+      ]
+    },
+    "rejected": {
+      "feedback": "E_IMPLEMENT",
+      "enable": "E_IMPLEMENT",
+      "polarity": "E_IMPLEMENT",
+      "priority": "priority",
+      "clock": "E_IMPLEMENT",
+      "hold": "negative slack -1 ps",
+      "gap": "missing comb"
+    },
+    "rerouted": {
+      "late": "e6",
+      "unknown": "e6"
+    },
+    "restored": {
+      "area-3": "d6",
+      "timing-3": "e6"
+    },
+    "checked_events": 18,
+    "outputs": [
+      "00",
+      "00",
+      "11",
+      "11",
+      "11",
+      "11",
+      "11",
+      "00",
+      "00",
+      "10",
+      "10",
+      "00",
+      "00",
+      "11",
+      "11",
+      "00",
+      "00",
+      "00"
+    ],
+    "checks_per_image": 40
+  },
+  "static-orc": {
+    "images": {
+      "area-1": "d6",
+      "area-2": "d6",
+      "area-3": "d6",
+      "balanced-1": "e6",
+      "balanced-2": "e6",
+      "balanced-3": "e6",
+      "timing-1": "e6",
+      "timing-2": "e6",
+      "timing-3": "e6"
+    },
+    "faults": {
+      "d6": [
+        18,
+        3,
+        5,
+        12,
+        "open CE",
+        "double CE",
+        3,
+        1
+      ],
+      "e6": [
+        18,
+        3,
+        5,
+        12,
+        "double CE",
+        "open CE",
+        3,
+        1
+      ]
+    },
+    "rejected": {
+      "feedback": "E_IMPLEMENT",
+      "enable": "E_IMPLEMENT",
+      "polarity": "E_IMPLEMENT",
+      "priority": "priority",
+      "clock": "E_IMPLEMENT",
+      "hold": "negative slack -1 ps",
+      "gap": "missing comb"
+    },
+    "rerouted": {
+      "late": "e6",
+      "unknown": "e6"
+    },
+    "restored": {
+      "area-3": "d6",
+      "timing-3": "e6"
+    },
+    "checked_events": 18,
+    "outputs": [
+      "00",
+      "00",
+      "11",
+      "11",
+      "11",
+      "11",
+      "11",
+      "00",
+      "00",
+      "10",
+      "10",
+      "00",
+      "00",
+      "11",
+      "11",
+      "00",
+      "00",
+      "00"
+    ],
+    "checks_per_image": 40
+  }
+}
