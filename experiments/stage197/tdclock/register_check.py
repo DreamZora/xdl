@@ -1,5 +1,5 @@
 """Independent placement census, field binding and replay for divider control observations."""
-from collections import Counter
+from copy import deepcopy
 from pathlib import Path
 import json
 import re
@@ -8,9 +8,14 @@ import tomllib
 
 import check as reference
 from divider import accessors, EDITS
-from frames import check
+from frames import check, parse
+from fanout import flip
 from predict import predictor
 from trees import endpoints, edges
+from projection import frames
+from pins import at, changes
+from readback import reject
+from same import body
 
 ORIGINAL = Path("/original.pnl").read_text()
 CASES = json.loads(Path("/cases.json").read_bytes())
@@ -130,10 +135,177 @@ def generate(report):
     report.update(states=len(positions), controls=len(active), clock=len(clock), pad=1, variants=len(CASES))
 
 
+def edit(init, positions):
+    result = ORIGINAL
+    for i in range(23):
+        if init >> i & 1:
+            tile, z, lane = positions[f"count[{i}]"]
+            end = result.index(f"\n\t\tlocation {tile}_{z};")
+            start = result.rindex("\n\tinstance ", 0, end)
+            block = result[start:end]
+            key = f"REG{lane}_REGSET:"
+            check(block.count(key+"RESET") == 1, "reset attribute")
+            result = result[:start] + block.replace(key+"RESET", key+"SET") + result[end:]
+    return result
+
+
+def inspect_reference(text, positions, nets, init):
+    check(len(positions) == 26, "state count")
+    attrs = {}
+    for block in text.split("\n\tinstance ")[1:]:
+        body_text = block.split("\n\t}")[0]
+        match = re.search(r"location (x\d+y\d+)_(\d+);", body_text)
+        if match:
+            attrs[match[1], int(match[2])] = dict(re.findall(r"^\s+(\w+)[:=](.+)$", body_text, re.M))
+    for name, (tile, z, lane) in positions.items():
+        item = attrs[tile, z]
+        sync = name.startswith(SYNC)
+        reset = "key_n_dup_1" if sync else SYNC+"[1]"
+        check(item["CLKMUX"] == "CLK" and item["DFFMODE"] == "FF" and item["SRMODE"] == "ASYNC"
+              and item["SRMUX"] == ("INV" if sync else "SR") and item["CEMUX"] == "1", "slice controls")
+        check(any(end == f"{tile}.slice[{z}].sr" for _, end in edges(nets[reset])), "SR source")
+        val = sync or (name.startswith("count") and init >> int(name[6:-1]) & 1)
+        check(item[f"REG{lane}_REGSET"] == ("SET" if val else "RESET"), "reset data")
+    for net, lane in (("_al_n0", 0), (SYNC+"[0]", 1)):
+        check(any(end == f"x15y8.slice[1].mi[{lane}]" for _, end in edges(nets[net])), "chain D")
+    pad = attrs["x1y0", 3]
+    check(dict(LOCATION="P23", DO_DFFMODE="FF", DO_REGSET="RESET", OUTCEMUX="CE",
+               OUTRSTMUX="RST", OUTSCLKMUX="CLK", SRMODE="ASYNC").items() <= pad.items(), "pad mode")
+    check(attrs["x2y2", 0]["LUT0"] == "(D*~(C)+~(D)*C)"
+          and all(attrs["x2y1", 2][key] == "(~(D))" for key in ("LUTF0", "LUTG0")), "replica functions")
+    for name, target in (("led_dup_3", "x2y2.slice[0].d[0]"), ("tick", "x2y2.slice[0].c[0]"),
+                         ("led_dup_3", "x2y1.slice[2].d[0]"), ("lit_n2", "x1y0.pad[3].do[0]"),
+                         ("tick", "x1y0.pad[3].ce"), (SYNC+"[1]", "x1y0.pad[3].rst")):
+        check(any(end == target for _, end in edges(nets[name])), "replica inputs")
+
+
+def trace(cells, init):
+    by_name = {c["name"]: c for c in cells}
+    get = lambda name: by_name[name]["outputs"]["O"]
+    one = lambda kind: next(c for c in cells if c["kind"] == kind)
+    first = by_name[SYNC+"[0]"]
+    check(SYNC+"[1]" in by_name, "missing release")
+    second = by_name[SYNC+"[1]"]
+    clock = get("clk")
+    for c, d in ((first, one("truth:0")["outputs"]["O"]), (second, first["outputs"]["Q"])):
+        check(c["kind"] == "adff_low_1" and c["inputs"] == {"D": d, "CLK": clock, "ARST": get("key_n")},
+              "release wiring")
+    local = second["outputs"]["Q"]
+    for i in range(23):
+        reg = by_name[f"count[{i}]"]
+        check(reg["inputs"]["ARST"] == local, "local assertion")
+        check(reg["kind"] == f"adff_high_{init>>i&1}" and reg["inputs"]["D"] == get(f"d[{i}]")
+              and reg["inputs"]["CLK"] == clock and reg["outputs"]["Q"] == by_name[f"q[{i}]"]["inputs"]["I"],
+              "counter lane")
+    lamp, pad = by_name["lit"], by_name["pad"]
+    xor, inv = one("truth:0110"), one("truth:10")
+    q = lamp["outputs"]["Q"]
+    check(set(xor["inputs"].values()) == {get("tick"), q} and inv["inputs"] == {"I0": q}, "feedback")
+    check(lamp["kind"] == "adff_high_0" and lamp["inputs"] == dict(CLK=clock, ARST=local, D=xor["outputs"]["O"]),
+          "lamp path")
+    check(pad["kind"] == "adff_high_0_ce_high" and
+          pad["inputs"] == dict(CLK=clock, ARST=local, D=inv["outputs"]["O"], EN=get("tick"))
+          and pad["outputs"]["Q"] == by_name["led"]["inputs"]["I"], "registered pad")
+
+
+def faults(cells):
+    reasons = []
+    for name, key, driver, kind in (("count[0]", "ARST", "key_n", "local assertion"),
+                                    ("count[1]", "ARST", SYNC+"[0]", "local assertion"),
+                                    (SYNC+"[1]", "D", SYNC+"[1]", "release wiring"),
+                                    ("pad", "D", "lit", "registered pad"),
+                                    ("pad", "EN", "key_n", "registered pad")):
+        broken = deepcopy(cells)
+        indexed = {c["name"]: c for c in broken}
+        indexed[name]["inputs"][key] = next(iter(indexed[driver]["outputs"].values()))
+        reasons.append(reject(kind, trace, broken, 0))
+    reasons.append(reject("missing release", trace, [c for c in cells if c["name"] != SYNC+"[1]"], 0))
+    trace(cells, 0)
+    return reasons
+
+
+def read(data, controls, clock):
+    for p, value in controls.items():
+        check(at(data, p) == value, "reset control")
+    check(changes(data, clock) == {p for p, v in controls.items() if v}, "unrelated change")
+
+
+def compare(report):
+    positions, nets = census()
+    position = training()
+    for key, init in CASES.items():
+        which = key if key in EDITS else "base"
+        root = Path("/native", key, "delivery")
+        receipt = json.loads((root/"report.json").read_bytes())
+        check(receipt["timing"] == "not_verified" and receipt["board"] == "not_run", "boundary")
+        layout = json.loads((root/"layout.json").read_bytes())
+        cells = json.loads((root/"circuit.json").read_bytes())["cells"]
+        trace(cells, init)
+        binding = receipt["device_bindings"]
+        sites = {c["name"]: binding["sites"][n] for c, n in zip(cells, layout["sites"], strict=True)}
+        check(sites["pad"]["name"] == "P23" and sites["pad"]["pins"]["pulse"] == "spine3", "output clock")
+        controls = {}
+        for name, (tile, z, lane) in positions.items():
+            reg = sites["lit" if name == "led_dup_3" else name]
+            check(reg["name"].startswith(f"{tile}z{z}q{lane}_") and
+                  reg["pins"]["pulse"] == tile+"ml"[z//2], "state placement")
+            sync = int(name.startswith(SYNC))
+            preset = init >> int(name[6:-1]) & 1 if name.startswith("count") else sync
+            for (p, v), wanted in zip(position(tile, z, lane), [0, 1, sync, preset], strict=True):
+                check(controls.setdefault(p, v ^ wanted) == v ^ wanted, "opposed control")
+        check(len(controls) == 68, "distinct controls")
+        raw = (root/"image.bit").read_bytes()
+        data = frames(raw)
+        clock = frames(Path("/clock", which, "delivery/image.bit").read_bytes())
+        read(data, controls, clock)
+        expected = edit(init, positions)
+        inspect_reference(expected, positions, nets, init)
+        if key == "base":
+            identity, first, baseline = receipt["data_sha256"], raw, data
+            report["faults"] = faults(cells)
+            for offset in (0, 1, 2, 3):
+                addr = position(*positions["count[0]"])[offset][0]
+                report["faults"].append(reject("reset control", read, flip(raw, addr), controls, clock))
+        check(receipt["data_sha256"] == identity, "device changed")
+        moved = changes(data, baseline)
+        summary = report[key] = dict(changed=len(moved), sites=14, states=26, reset_bits=len(controls))
+        if key not in EDITS:
+            check(len(moved) == init.bit_count(), "changed register count")
+        if key in ("restore","undo"):
+            check(raw == first, "restoration")
+        if Path("/inputs").exists():
+            if key not in EDITS:
+                for ext, contents in (("pnl", expected.encode()), ("adc", Path("/adc").read_bytes())):
+                    with Path("/inputs", key+"."+ext).open("xb") as stream:
+                        stream.write(contents)
+            continue
+        vendor = Path("/moves" if key in EDITS else "/edits", key)
+        check(json.loads((vendor/"sample.json").read_bytes())["steps"][0]["exit_code"] == 0 and
+              not re.search("error:|warning:", (vendor/"td.log").read_text(errors="replace"), re.I), "TD reload")
+        received = (vendor/"td/check.pnl").read_text()
+        if key not in EDITS:
+            check(body(received) == body(expected), "changed wiring")
+        inspect_reference(received, positions, endpoints(received, True)[2], init)
+        actual = parse((vendor/"td/design.bit").read_bytes(), "yadan_blink")
+        if key == "base":
+            reference_image = actual
+        # Read all selected and inactive clock controls from the independently
+        # audited clock-only graph. Check every absolute address, including zero.
+        prior = json.loads(Path("/clock", which, "delivery/report.json").read_bytes())
+        fields = {w["bit"] for s in prior["device_bindings"]["switches"] for w in s["writes"]}
+        check(len(fields) == 52 and fields.isdisjoint(controls), "distinct clock bits")
+        points = fields | controls.keys()
+        summary.update(absolute=len(points), wrong=sum(at(data, p) != at(actual, p) for p in points),
+                       unexplained=len(moved ^ changes(actual, reference_image)))
+        check(not summary["wrong"] and not summary["unexplained"], "combined register image")
+
+
 if __name__ == "__main__":
     result = {}
     try:
         if sys.argv[1] == "generate":
             generate(result)
+        else:
+            compare(result)
     finally:
         print(json.dumps(result, indent=2))
