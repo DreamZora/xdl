@@ -58,3 +58,9 @@ flock -x "$ARCHIVE/.td-session.lock" taskset -c 3 python3 -B -m experiments.stag
 ## 后续联合版本的非回归要求
 
 `147a42468` 后在同一接收脚和实际路径上核实新增配置。旧开关与站点不得少写任何位置，所有者和端点必须不变。扩展的完整码有唯一的当前选择，结构断线仅在单独增加常量信号的变体上评估。路由共享、末级未用脚激活、独立的固定设置与重复触发位分别算。核对第 7 份、每个后续稿件的绝对写位、额外位置和原样恢复，并逐字节核对主帧、独立传输及无法解释的零。不为未知位置补默认值。
+
+## 后续已知地址如何核实
+
+第八份增加 `serial-boundary-exits-2/data/exits.json` 和 `serial-boundary-mi-verify-1/data/extra.json`，第九份再加 `serial-residual-upgrade-1/private/upgrade.json`。先核实站点状态中复用的复位要求确实由唯一一个开关写零；不另计新位置。以 `series --last 9` 执行。
+
+`e45b94779` 已通过的第九份合包原样保留。下一份另用 `serial-source-augment-1/data/upgrade.json` 和 `serial-periphery-train-1/data/extra.json`。全局时钟增加的位置必须在 47 个真实时钟接收脚共有的分配干线上；固定配置有独立的 2 个位置；未用脚的两种控制分别有 62 个位置。允许 P34 用原位置作为一个同值触发锚，不能将其另算为新位。对全部未用脚使用与实写相反的初值以发现遗漏。其余位置的额外置一、占用不一致、释放一条仍在使用的共用段和错误触发站点均应拒绝。
