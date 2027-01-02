@@ -88,7 +88,6 @@ def produce(args):
 
 def controls(args):
     cmd = inspector()
-    mount(cmd, HERE.parent/"tddata/workloads.py", "workloads.py")
     for label in ("base", "all"):
         mount(cmd, args.moves/label/"td/check.pnl", label+".pnl")
     mount(cmd, args.edits/"both/td/check.pnl", "both.pnl")

@@ -8,7 +8,6 @@ from frames import check, parse
 from pins import at, changes
 from projection import frames
 from readback import reject
-from workloads import truth
 
 CASES = dict(base=3, zero=0, two=2, one=1, restore=3)
 # Independently written expectations and physical equations in A..D order.
@@ -44,6 +43,7 @@ def equation(text, key):
 
 
 def check_row(image, rows, key):
+    from workloads import truth
     check(truth(image, rows) == 1 << key, "wrong comparison row")
 
 
