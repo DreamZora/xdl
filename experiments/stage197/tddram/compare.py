@@ -25,7 +25,7 @@ def produce(kit, dest):
         cols = tables(name if name != "unqualified" else "first")
         values = [sum(((word >> r) & 1) << b for b, word in enumerate(cols)) for r in range(16)]
         save_report(work/"data.hex", "".join(f"{v:x}\n" for v in values))
-        design = source.replace("rd, fetch", "rd") if name == "unqualified" else source
+        design = source.replace("rd, fetch", "rd, 1") if name == "unqualified" else source
         save_report(work/"sample.xum", design)
         proc = run([*prefix, "--bind", work, "/work", "--chdir", "/work", "/xumi", "implement",
                     "sample.xum", "--image", "DATA=data.hex", "--pins", "/pins.json",
