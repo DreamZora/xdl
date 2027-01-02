@@ -19,3 +19,11 @@
 python3 -B -m experiments.stage189.coverage.ice_global "$DATA_ROOT" \
     "$RUNNER_TEMP/evidence/systems195" "$RUNNER_TEMP/evidence/ice-global.json"
 ```
+
+## 从镜像到逐脚预算
+
+[原生回放](../experiments/stage195/systems/physical.py)将位流交给 `iceunpack` 和 `icebox_vlog`，核过逻辑行为后保留 `recovered.asc`、`raw.v` 和原文件副本。[时钟核验](../experiments/stage189/coverage/ice_global.py)先按[厂商引脚](https://www.latticesemi.com/api/document/download?id=47778#page=7)核对专用入口，再循实际逻辑块的 `lutff_global/clk` 反查开关。IceStorm 的 `.gbufpin` 是焊球输入，`.gbufin` 是从内部导线接入，不能混用。八个 GBIN 依次对应 F7、C8、H16、H11、K9、R9、J3、G1，IceStorm 则按 7、2、5、0、3、6、1、4 编号。J3 的实际选择位是 `.extra_bit 0 871 270`。入口、列缓冲和块内时钟选择三个条件缺一不可。
+
+- [IceStorm #273](https://github.com/YosysHQ/icestorm/issues/273)涉及 HX4K 的 PLL 专用脚，不是本次 HX8K 的错误报告。它提醒检查实际焊球的入口条件；这里将 J3 换成普通 A1，列使能不变也必须拒绝。[nextpnr 的列缓冲初始化](https://github.com/YosysHQ/nextpnr/blob/9715a1d56580d0652b4a90d58eb4096ba537e3ce/ice40/bitstream.cc#L754-L786)会同时打开多条列线，不能只查列使能。误把厂商 GBIN6 接到同号的内部网时，五位选择码会从 `00110` 变成 `11100`。负例在原布局副本上修改，真实网不是按报告中的局部 ID 猜的。
+- [数据路径复算](../experiments/stage189/coverage/ice_setup.py)按捕获脚逆序遍历源寄存器、LUT 和真实扇出路径，枚举同域源。互连延迟依[原包](../experiments/fabric/ice/README.md)按实际选中的开关最大值计，原始路径只在重建后参与核对。列出每个端点的 `internal_paths`、最晚支路有序索引、`ideal_ps` 和 `budgeted_ps`。这里是名义波形和全局偏斜的保守检查，不是传播时钟下的最差硅延迟。
+- 与每组数据一起查 `ice-global.json` 的 `boundary`、`rejected` 和 `runs`。四个接收端可能只用三个不同的逻辑块，因此以实际寄存器脚计数，不按物理开关数量推算。跨端口资料、未定插入延迟和未签核状态各自保留。
