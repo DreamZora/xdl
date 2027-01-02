@@ -6,7 +6,7 @@ on:
       scope:
         type: choice
         description: Select target checks
-        options: [all, tools, probe, data, native, '175', '179', '181', '183', reference, quality, load, '186', '187', '192', synthesis, queue, workspace, router, '193', series, '195']
+        options: [all, tools, probe, data, native, '175', '179', '181', '183', reference, quality, load, '186', '187', '192', synthesis, queue, workspace, selectors, router, '193', series, '195']
         default: all
   workflow_call:
     inputs:
@@ -34,7 +34,7 @@ jobs:
       RUSTUP_TOOLCHAIN: '1.99.0'
       FAMILY: ${{ matrix.family }}
       SCOPE: ${{ inputs.scope }}
-      NATIVE_TOOLS: ${{ contains(fromJSON('["native","quality","load","187","synthesis","queue","workspace","router","193","series","195"]'), inputs.scope) }}
+      NATIVE_TOOLS: ${{ contains(fromJSON('["native","quality","load","187","synthesis","queue","workspace","selectors","router","193","series","195"]'), inputs.scope) }}
       XUMI: ${{ github.workspace }}/target/release/xumi
       XUMI_ICE_ROOT: /usr
     steps:
@@ -44,7 +44,7 @@ jobs:
           fetch-depth: 0
       - name: Record candidate and target scope
         run: |
-          case "$SCOPE" in all|tools|probe|data|native|175|179|181|183|reference|quality|load|186|187|192|synthesis|queue|workspace|router|193|series|195) ;; *) exit 2 ;; esac
+          case "$SCOPE" in all|tools|probe|data|native|175|179|181|183|reference|quality|load|186|187|192|synthesis|queue|workspace|selectors|router|193|series|195) ;; *) exit 2 ;; esac
           mkdir "$RUNNER_TEMP/evidence"
           git rev-parse HEAD > "$RUNNER_TEMP/evidence/revision"
           echo "DATA_ROOT=$RUNNER_TEMP/device-data" >> "$GITHUB_ENV"
@@ -153,7 +153,7 @@ jobs:
         run: |
           jq -n --arg family "$FAMILY" --arg scope "$SCOPE" --arg source "$GITHUB_SHA" \
             '{family:$family,scope:$scope,revision:$source,reference_flow:"external_only",
-              verification:(if $scope == "data" then "device_data" elif ($scope == "186" or $scope == "192") then "native_measurement" elif ($scope == "native" or $scope == "187" or $scope == "synthesis" or $scope == "queue" or $scope == "workspace" or $scope == "load" or $scope == "router" or $scope == "193" or $scope == "series" or $scope == "195") then "native_readback"
+              verification:(if $scope == "data" then "device_data" elif ($scope == "186" or $scope == "192") then "native_measurement" elif ($scope == "native" or $scope == "187" or $scope == "synthesis" or $scope == "queue" or $scope == "workspace" or $scope == "selectors" or $scope == "load" or $scope == "router" or $scope == "193" or $scope == "series" or $scope == "195") then "native_readback"
                             elif $scope == "quality" then "paired_readback" elif $scope == "183" then "independent_system" else "external_only" end),
               board:{programming:"not_run",power_on:"not_run",electrical:"not_run"}}' \
             > "$RUNNER_TEMP/evidence/scope.json"
@@ -166,11 +166,11 @@ jobs:
           python3 -B -m experiments.stage192.synthesis --build "$RUNNER_TEMP/pir192-synth" \
             --family "$FAMILY" --data-root "$DATA_ROOT" --out "$RUNNER_TEMP/evidence/synthesis"
       - name: Compare queue costs and decode both implementations
-        if: inputs.scope == 'queue' || inputs.scope == 'workspace'
+        if: inputs.scope == 'queue' || inputs.scope == 'workspace' || inputs.scope == 'selectors'
         run: |
           rustup toolchain install "$RUSTUP_TOOLCHAIN" --profile minimal
           flags=()
-          if [[ $SCOPE == workspace ]]; then flags+=(--workspace); fi
+          if [[ $SCOPE != queue ]]; then flags+=("--$SCOPE"); fi
           bash experiments/stage192/queue/build.sh "$RUNNER_TEMP/pir192-queue" "$SCOPE"
           python3 -B -m experiments.stage192.queue --build "$RUNNER_TEMP/pir192-queue" \
             --family "$FAMILY" --data-root "$DATA_ROOT" --out "$RUNNER_TEMP/evidence/$SCOPE" "${flags[@]}"
@@ -180,7 +180,7 @@ jobs:
           rustup toolchain install "$RUSTUP_TOOLCHAIN" --profile minimal
           bash experiments/stage197/load/run.sh
       - name: Build Xumi for this revision
-        if: inputs.scope != 'data' && inputs.scope != '186' && inputs.scope != '192' && inputs.scope != 'synthesis' && inputs.scope != 'queue' && inputs.scope != 'workspace' && inputs.scope != 'load'
+        if: inputs.scope != 'data' && inputs.scope != '186' && inputs.scope != '192' && inputs.scope != 'synthesis' && inputs.scope != 'queue' && inputs.scope != 'workspace' && inputs.scope != 'selectors' && inputs.scope != 'load'
         id: build
         run: |
           rustup toolchain install "$RUSTUP_TOOLCHAIN" --profile minimal

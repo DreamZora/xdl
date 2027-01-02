@@ -18,6 +18,7 @@ from experiments.stage192.placement.__main__ import DESIGNS
 
 BASE = "7719ed931b453e9d2beccb9a683c404fd8a7df31e9726f6f5baa3cd39e61e807"
 BUCKETED = "a11470cfad45f0865d86461130346f4b20b014429b4d3a60191d437d80aaae5e"
+SELECTORS = "95b36f800bd72b336af81f39c213b157457a25907439b62c66f00551fecdb44f"
 SOLVERS = ("negotiated", "branch")
 PHASES = ("indexed_route_ns", "pnr_ns")
 CLI = ("wall_ns", "cpu_ns", "peak_kib")
@@ -25,7 +26,7 @@ CLI = ("wall_ns", "cpu_ns", "peak_kib")
 
 def prepare(args, work, windows):
     revision = version("git", "rev-parse", "HEAD")
-    base = BUCKETED if args.workspace else BASE
+    base = SELECTORS if args.selectors else BUCKETED if args.workspace else BASE
     programs, versions = {}, {}
     for arm in "ARB":
         build = args.build / ("candidate" if arm == "B" else "baseline")
@@ -45,7 +46,7 @@ def prepare(args, work, windows):
               rustc=version("rustc", "-Vv"), cargo=version("cargo", "-V"), python=platform.python_version(),
               time=version("/usr/bin/time", "--version").splitlines()[0], bwrap=version("bwrap", "--version"),
               data_sources=(args.data_root / "SOURCES").read_text(), seeds=SEEDS, rounds=ROUNDS,
-              branch_cli_rounds=ROUNDS if args.workspace else len(SEEDS),
+              branch_cli_rounds=ROUNDS if args.full_matrix else len(SEEDS),
               board="not_run", resident="not_run"))
     return programs
 
@@ -145,8 +146,11 @@ def main():
     parser.add_argument("--family", choices=DESIGNS, required=True)
     parser.add_argument("--data-root", type=Path, required=True)
     parser.add_argument("--out", type=new_report, required=True)
-    parser.add_argument("--workspace", action="store_true", help="compare against bucketed search")
+    control = parser.add_mutually_exclusive_group()
+    control.add_argument("--selectors", action="store_true", help="compare against full selector counts")
+    control.add_argument("--workspace", action="store_true", help="compare against bucketed search")
     args = parser.parse_args()
+    args.full_matrix = args.workspace or args.selectors
     args.out.mkdir()
     args.out = args.out.resolve()
     args.data_root = args.data_root.resolve(strict=True)
@@ -158,10 +162,10 @@ def main():
     require(len(cpus) >= 2 and ROUNDS == 9 and SEEDS == (1, 7, 41), "need two CPUs and nine rounds")
     windows = [cpus[0], cpus[-1]]
     pairs = [cpus[:2], cpus[-2:]]
-    modes = (*SOLVERS, "parallel") if args.workspace else SOLVERS
+    modes = (*SOLVERS, "parallel") if args.full_matrix else SOLVERS
     samples = {s: [[], []] for s in modes}
     with TemporaryDirectory() as tmp, new_report(args.out / "rows.jsonl").open("x") as log:
-        programs = prepare(args, Path(tmp).resolve(), pairs if args.workspace else windows)
+        programs = prepare(args, Path(tmp).resolve(), pairs if args.full_matrix else windows)
         for window, cpu in enumerate(windows):
             for i in range(ROUNDS):
                 seed = SEEDS[i % 3]
@@ -178,7 +182,7 @@ def main():
                     for position, arm in enumerate(order):
                         row = dict(part=part, package=package, workload=name, window=window, round=i + 1,
                                    seed=seed, position=position, arm=arm, solver=solver,
-                                   threads=threads, full_delivery=args.workspace or solver == "negotiated" or i < len(SEEDS))
+                                   threads=threads, full_delivery=args.full_matrix or solver == "negotiated" or i < len(SEEDS))
                         if row["full_delivery"]:
                             row["design"] = design if solver == "negotiated" else [
                                 *design, "--solver", "branch", "--threads", str(threads)]
@@ -194,7 +198,7 @@ def main():
     os.sched_setaffinity(0, cpus)
     replay(args)
     save(args.out / "summary.json", dict(part=part, workload=name,
-                                         **{s: summarize(s, trials, args.workspace) for s, trials in samples.items()}))
+                                         **{s: summarize(s, trials, args.full_matrix) for s, trials in samples.items()}))
 
 
 if __name__ == "__main__":

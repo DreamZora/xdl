@@ -3,6 +3,7 @@
 set -euo pipefail
 case "${2:-queue}" in
     queue) base=7719ed931b453e9d2beccb9a683c404fd8a7df31e9726f6f5baa3cd39e61e807 ;;
+    selectors) base=95b36f800bd72b336af81f39c213b157457a25907439b62c66f00551fecdb44f ;;
     workspace) base=a11470cfad45f0865d86461130346f4b20b014429b4d3a60191d437d80aaae5e ;;
     *) echo "Unknown routing comparison: $2" >&2; exit 2 ;;
 esac
@@ -18,7 +19,11 @@ for role in baseline candidate; do
     search=$revision
     if [[ $role == baseline ]]; then
         search=$base
-        git show "$base:src/fabric/pnr/search.rs" > "$dir/src/fabric/pnr/search.rs"
+        if [[ ${2:-queue} == selectors ]]; then
+            git archive "$base" src/fabric/pnr.rs src/fabric/pnr/branch.rs | tar -x -C "$dir"
+        else
+            git show "$base:src/fabric/pnr/search.rs" > "$dir/src/fabric/pnr/search.rs"
+        fi
     fi
     (
         cd "$dir"
