@@ -38,3 +38,7 @@ cat "$out/check-io/report.json"
 复跑需要含 [`944fff30`](https://github.com/DreamZora/xumi/tree/944fff3064e48f841b178404edd91c60bc7a6bd6c05288b31be9c81f1c911d63) 的完整 Git 历史，供宿主[读取旧器件数据](../../../evidence.py)。当前描述的编制与交付不需要 Git。报告的 `prior.deliveries` 记录旧列表，`deliveries` 是自然脚序；两者同名的十对交付应有相同的物理选择与镜像。原始报告见[首次接线窗口](evidence/53242211922/report.json)。
 
 另读 `limited`：去掉 K17 通向 A3 的选路后，同一份 `a & !b` 应从 `I2=K17, I4=L17` 改为 `I2=L17, I4=K17`。这时若漏改真值，尽管焊球和 ECC 仍正确，物理第 4 行就会出错。继续断开 K17 唯一剩余的入口，原生交付应拒绝；恢复描述后网表、布局和镜像应与原稿相同。
+
+### 不改器件包复现断路
+
+沿用[具名禁用条件](../../../stage188/disabled.md)，保留上面的删边对照。另在同一份自然顺序的编制包和同一份 K17、L17、M19 接脚中加入 `"disabled_switches":["INT_L_X2Y25.IMUX_L0.EE2END0"]`。要求交付文件与删边版的 2,189,680 个字节完全相同，逐位确认 64 行和真实路由。再加入 `INT_L_X2Y25.IMUX_L9.EE2END0` 时失败；撤回两个禁用项，核对原件。不能删掉图上真实选择或修改焊球来满足这一组。
