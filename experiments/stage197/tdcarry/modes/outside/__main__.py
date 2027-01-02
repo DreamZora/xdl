@@ -99,11 +99,29 @@ def arcs(args):
     return cmd
 
 
+def arc_fields(args):
+    from .terminals import SOURCES
+    cmd = reader(args)
+    table = {}
+    for batch in entries().values():
+        table.update(batch)
+    for label, case in SOURCES.items():
+        for ext in ("pnl","bit"):
+            mount(cmd, args.archive/"tddata"/table[case]/case/"td"/("design."+ext), "original/"+label+"."+ext)
+    mount(cmd, HERE/"terminals.py", "terminals.py")
+    root = args.archive/"tdcarry"
+    mount(cmd, root/"modes-arcs-plan-1/data/arcs", "plans")
+    mount(cmd, root/"modes-arcs-runs-1/arcs", "observed")
+    mount(cmd, root/"modes-ingress-analysis-2/data/extra.json", "ingress.json")
+    mount(cmd, root/"join-plans-2/inputs/base.pnl", "target.pnl")
+    return cmd
+
+
 def main():
     cli = ArgumentParser(description=__doc__)
     for key in ("archive", "out"):
         cli.add_argument("--"+key, type=Path, required=True)
-    cli.add_argument("action", choices=["census", "probes", "ingress", "arcs"])
+    cli.add_argument("action", choices=["census", "probes", "ingress", "arcs", "arc_fields"])
     args = cli.parse_args()
     args.archive = args.archive.resolve(strict=True)
     args.out = args.out.resolve()
@@ -112,7 +130,7 @@ def main():
     os.umask(0o077)
     args.out.mkdir()
     module = args.action
-    command = dict(probes=probes, census=census, ingress=ingress, arcs=arcs)[module](args)
+    command = dict(probes=probes, census=census, ingress=ingress, arcs=arcs, arc_fields=arc_fields)[module](args)
     mount(command, HERE/(("terminals" if module == "arcs" else module)+".py"), "main.py")
     data = args.out/"data"
     data.mkdir()
