@@ -26,12 +26,12 @@ class Observation:
     pinned: str
 
 
-def observe(root, order, table, pads, fabric):
+def observe(root, order, table, pads, fabric, *, pip_count=32, pair_count=45):
     check(json.loads((root/"sample.json").read_bytes())["steps"][0]["exit_code"] == 0, "TD exit")
     init = truth({i for i in range(16) if (table >> i) & 1})
     folder = root / "td"
     log = (root/"td.log").read_text(errors="replace")
-    connections(log, init)
+    connections(log, init, pips=pip_count)
     actual = [*order, "10"]
     hardware = []
     for stage in ("gate", "route"):
@@ -80,7 +80,7 @@ def observe(root, order, table, pads, fabric):
         end = signatures[sig]+".do[0]" if sig == "y" else f"x1y56_slice[0].{sig}[0]"
         check((path[0][0],path[-1][1]) == (start,end), "path terminals")
         graph.trace(path, rows, device)
-    check(len(routes) == 6 and sum(map(len, routes.values())) == 45, "PNL count")
+    check(len(routes) == 6 and sum(map(len, routes.values())) == pair_count, "PNL count")
     sdf = re.sub(r"^\s*\(DATE [^\n]+$", "", (folder/"route.sdf").read_text(), flags=re.M)
     arcs = re.findall(r"\(INTERCONNECT (\w)_syn_2/di element/\1\[0\] \((\d+:\d+:\d+)\)\)", sdf)
     check(len(arcs) == 4 and set(dict(arcs)) == set("abcd"), "SDF input arcs")
