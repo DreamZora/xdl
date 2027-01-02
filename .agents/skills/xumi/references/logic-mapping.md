@@ -55,3 +55,12 @@ xumi implement increment.xum --device-data . --pins pins.json --seed 1 --opt tim
 ```
 
 预期镜像 `1d`。若 `mapping` 含 `adder-ci-`，在 `circuit.json` 中查 `a[0]`：原信号送入 CI，另一支反相产生 `q[0]`。高段从 `a[1]` 算出 `q[1]`，最后的进位是 `q[3]`。本例慢角到 `q[0]` 和 `q[3]` 的最长时间分别为 90、200 ps；断任一支路都会使原布局失效。
+
+## 不必按门手写比较和清零
+
+```xumi
+let tick = count == 5_999_999
+next count = tick ? 0 : count +% 1
+```
+
+`mapping` 中的 [`word-match-`](../../../../experiments/stage187/logic/word-match/README.md) 表示根据实际接线建议了等值分组。核对比较常量每一位恰好进入一次，以及反相后对应的表行。[`guarded-`](../../../../docs/stage-187-guarded.md) 表示物理实现能证明部分选择器冗余：命中时加一得 6,000,000，只有其中为 1 的十位需要清零。分组、直连和清零分别查实际驱动；某位能省门不保证器件有直连。仿真仍按原方程处理未知位。

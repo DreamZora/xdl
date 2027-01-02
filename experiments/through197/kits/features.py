@@ -15,6 +15,7 @@ from experiments.stage188.reachable.check import reachable
 from experiments.stage189.edges.check import edges
 from experiments.stage190.reset.controls.check import register_controls
 from experiments.stage190.reset.mixed.check import mixed_controls
+from experiments.stage190.reset.output_shadow.check import output_shadow
 from .models import DEMO, EXPERIMENTS, check_bundle, invoke
 
 DEVICE = "data/device.toml"
@@ -969,7 +970,7 @@ def main():
     errors = []
     for check in (fracture, pfb, reset, feedback, truncated, banks, enabled, power_up, asymmetric, noncolliding,
                   interfaces, routing, edits, inspect, placement, frame_axes, comparison, edges, register_controls,
-                  reachable, repair, disabled, adders, scarce, adder_entry, mixed_controls):
+                  reachable, repair, disabled, adders, scarce, adder_entry, mixed_controls, output_shadow):
         results = {}
         for name, exe in (("default", args.default), ("static-orc", args.static)):
             print(check.__name__, name, flush=True)

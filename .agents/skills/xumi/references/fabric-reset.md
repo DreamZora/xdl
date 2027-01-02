@@ -53,3 +53,14 @@ xumi implement mixed.xum --device-data . --pins pins.json --seed 1 --opt timing-
 ```
 
 预期镜像分别是 `d6`、`e6`。查 `mapping` 中的 `mixed-first` 或 `mixed-last`：`toggle` 的 D 由异或表反馈，`saved.EN` 接原使能，两者的同步复位都必须有效。专用脚不足时只试从两端优先分配，不保证穷举所有组合。
+
+## 输出寄存器与片内反馈同拍
+
+在[单状态翻转器](../../../../docs/stage-190-output-shadow.md)中，仍写 `next stored = en ^ stored` 和 `drive q = stored`。从仓库根运行：
+
+```sh
+d=experiments/stage190/reset/output_shadow
+xumi implement "$d/../toggle.xum" --device-data "$d" --pins "$d/pins.json" --seed 1 --out shadow
+```
+
+预期镜像 `06`。若 `mapping` 含 `-output-shadow`，核对 `stored$output_shadow` 与 `stored` 共用有效沿及同一条同步释放链，前者使能时采样后者旧值的反相。它多占一个寄存器和反相器，不加一拍延迟。只适用于复位先断言、单比特反馈且输出导体为专用触发器独占的接法。
