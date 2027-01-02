@@ -6,3 +6,20 @@
 - 另取已知 TD 布局 `timing-1`、`timing-6` 和 `default-15`，分别含同址同接法的 D、RST 和 CE。校准不读取目标传输。除去对应的一条 PIP 以测位置和极性，按独立来源和替换路径核验，不能把故意中断的线路计作可用电路。沿用[既有实验](../../../tdcarry/transport/README.md)的无网和无脚隔离，核实 P54。输入上拉和迟滞、输出寄存和驱动套用单项实验，更换选项必须同时保留其他属性、原始网和所有有效帧。输出共同码需另找无路由常量输出和不同位置的对照。未能辨认的声明留空，不用目标镜像求补码。
 - 逐项核对五个目的：D 末端、使能和复位各一处局部线及最终端。两处中段各有同根同目的的两条边，按 PNL 实际中段与边界反折接法分别重载，比较实际位置和选择码；若别名不对应可用候选、或原码失去唯一性，记录失败。另对错误来源、错位与撤回做负例。完整路径只计入原生图实际布通且独立读回一致的部分，不能从少数位置的命中推断完整电气行为或时序签核。
 - 生成输入为明确的器件描述与边界约束，以新增站点和选源文件交给整图使用；在独立核验进程读回全部新增位（包括零）、受测终端和 1,259 帧。错接、反向、重算校验后的错误位仍须检出。未做交换或无法独立校准的项单列。禁止用未验证项推断全器件配置或供上板。
+
+## 校准采集
+
+所有路径为绝对路径。依赖同机获准 TD、Python 3.11+、bubblewrap、Bash、flock。[上次焊盘采集](../../../tdpads/modes.md)的原件保留，`ARCHIVE` 和 `TD`、`LICENSE_DIR` 沿用其设置。私有结果均在 `tdpads` 目录中用独立名称保存。
+
+```bash
+export ARCHIVE TD LICENSE_DIR
+out="$ARCHIVE/tdpads"
+sample=(taskset -c 3 python3 -B -m experiments.stage197.tdroutes.serial.pads --archive "$ARCHIVE")
+collect=(bash experiments/stage197/tdpads/capture.sh)
+"${sample[@]}" prepare --out "$out/path-in"
+"${collect[@]}" "$out/path-in" "$out/path-out"
+"${sample[@]}" electrical --out "$out/setting-in"
+"${collect[@]}" "$out/setting-in" "$out/setting-out"
+```
+
+仅用 `timing-1` 等另四份实际布局以及默认串口接线；`timing-23` 的传输不提供给校准或生成。重复端点先比较两种别名，再用现场相同目标的不同接法验证。若重载发出错误或警告，不用于原生交付。

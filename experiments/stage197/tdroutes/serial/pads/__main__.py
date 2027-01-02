@@ -1,0 +1,45 @@
+"""Only offline TD controls see the user's physical plan."""
+from argparse import ArgumentParser
+import os
+from pathlib import Path
+
+from .....evidence_output import save_report
+from ....td.reports import require
+from ....tdclock.mesh import inspector
+from ....tdpins.compare import run
+from ....tdcarry.joint import mount
+
+HERE = Path(__file__).resolve().parent
+LAYOUTS = {"data":"others-eede0e55/yadan_monitor/timing-1",
+           "direct":"serial-78ce7a43/yadan_monitor/timing-6",
+           "enable":"selectors-7aa78a44/yadan_monitor/default-15",
+           "different":"routing-c12d9068/yadan_monitor/area-19"}
+
+
+def main():
+    cli = ArgumentParser(description=__doc__)
+    for name in ("archive","out"):
+        cli.add_argument("--"+name,type=Path,required=True)
+    cli.add_argument("action",choices=("prepare","electrical","review"))
+    args = cli.parse_args()
+    os.umask(0o077)
+    archive = args.archive.resolve(strict=True)
+    out = args.out.resolve()
+    require(out.parent == archive/"tdpads" and os.sched_getaffinity(0)=={3}, "fixed private directory")
+    out.mkdir()
+    (out/"data").mkdir()
+    cmd = inspector()
+    for k,folder in LAYOUTS.items():
+        mount(cmd,archive/"tddata"/folder/"td/design.pnl",k+".pnl")
+    mount(cmd,archive/"tdroutes/clk-full-id-2/yadan_monitor/td/check.pnl","serial.pnl")
+    mount(cmd,archive/"td/20270101-066b90fb/yadan_monitor/default-1/inputs/top.adc","serial.adc")
+    mount(cmd,HERE/"controls.py","controls.py")
+    proc = run([*cmd,"--bind",out/"data","/out","/usr/bin/python3","-SB","/controls.py",args.action],
+               out/"log.txt")
+    if proc.stdout:
+        save_report(out/"report.json",proc.stdout)
+    require(proc.returncode == 0,args.action)
+
+
+if __name__=="__main__":
+    main()
