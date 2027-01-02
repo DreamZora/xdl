@@ -1,0 +1,23 @@
+{
+  "serial": {
+    "base": 0,
+    "tip": 0,
+    "left": 2,
+    "right": 2,
+    "spare": 2,
+    "both": 4,
+    "restore": 0
+  },
+  "direct": {
+    "base": 0,
+    "tip": 0,
+    "left": 2,
+    "right": 2,
+    "spare": 2,
+    "both": 4,
+    "restore": 0
+  },
+  "occupied": 1,
+  "retained_single": 8,
+  "frames": 1259
+}
