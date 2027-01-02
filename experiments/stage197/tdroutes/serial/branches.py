@@ -132,6 +132,9 @@ def inspect(report):
                                      added=len(covered-earlier["paths"].keys()),
                                      regained=len(dropped & covered), still_missing=len(dropped-covered))
     first.update({n:"constant" for n,t in target.items() if t[2] is None})
+    if sys.argv[1]=="inventory":
+        from ledger import export
+        export(report,text,traces,target,proofs,covered)
     check(covered | first.keys() == target.keys(), "missing branch")
     counts = Counter(origins.values())
     attached = Counter(origins[n] for n in covered)
@@ -247,6 +250,8 @@ def prepare(plan):
 
 def main(stats):
     plan,evidence = inspect(stats)
+    if sys.argv[1]=="inventory":
+        return
     if sys.argv[1]=="prepare":
         prepare(plan)
     else:

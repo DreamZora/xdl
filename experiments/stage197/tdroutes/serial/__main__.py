@@ -48,6 +48,8 @@ def worker(args):
             "training membership")
     args.action = worker
     cmd = mounts(args)
+    if args.step == "inventory":
+        mount(cmd,HERE/"ledger.py","ledger.py")
     if args.review:
         mount(cmd, args.review/"data/extended.json","extended.json")
     if args.aliases:
@@ -119,6 +121,9 @@ def main():
     steps = cli.add_subparsers(required=True,dest="step")
     steps.add_parser("review").add_argument("--candidate", type=Path, required=True)
     prepare = steps.add_parser("prepare")
+    inventory = steps.add_parser("inventory")
+    inventory.add_argument("--review", type=Path, required=True)
+    inventory.set_defaults(aliases=True)
     steps.add_parser("produce").add_argument("--prepared", type=Path, required=True)
     verify = steps.add_parser("verify")
     verify.add_argument("--production", type=Path, required=True)
@@ -130,7 +135,7 @@ def main():
     args.out = args.out.resolve()
     os.umask(0o077)
     args.out.mkdir()
-    {"produce":produce, "review":extend, "prepare":worker, "verify":worker}[args.step](args)
+    {"produce":produce, "review":extend, "prepare":worker, "verify":worker, "inventory":worker}[args.step](args)
 
 
 if __name__ == "__main__":
