@@ -1,0 +1,154 @@
+{
+  "revision": "c029a582f0a8ba0d7c4ff12b25ca41d78895678c301a91621ab1ef458a782856",
+  "samples": {
+    "first": {
+      "changed_bits": 0,
+      "max_ps": {
+        "a": 8584,
+        "b": 8365,
+        "c": 8403,
+        "d": 8081
+      }
+    },
+    "ab": {
+      "changed_bits": 26,
+      "max_ps": {
+        "a": 8437,
+        "b": 8514,
+        "c": 8403,
+        "d": 8081
+      }
+    },
+    "cd": {
+      "changed_bits": 12,
+      "max_ps": {
+        "a": 8584,
+        "b": 8365,
+        "c": 8403,
+        "d": 8081
+      }
+    },
+    "both": {
+      "changed_bits": 30,
+      "max_ps": {
+        "a": 8437,
+        "b": 8514,
+        "c": 8403,
+        "d": 8081
+      }
+    },
+    "other_first": {
+      "changed_bits": 11,
+      "max_ps": {
+        "a": 8584,
+        "b": 8365,
+        "c": 8403,
+        "d": 8081
+      }
+    },
+    "other_ab": {
+      "changed_bits": 37,
+      "max_ps": {
+        "a": 8437,
+        "b": 8514,
+        "c": 8403,
+        "d": 8081
+      }
+    },
+    "other_cd": {
+      "changed_bits": 23,
+      "max_ps": {
+        "a": 8584,
+        "b": 8365,
+        "c": 8403,
+        "d": 8081
+      }
+    },
+    "other_both": {
+      "changed_bits": 41,
+      "max_ps": {
+        "a": 8437,
+        "b": 8514,
+        "c": 8403,
+        "d": 8081
+      }
+    },
+    "new_first": {
+      "changed_bits": 2,
+      "max_ps": {
+        "a": 8584,
+        "b": 8365,
+        "c": 8403,
+        "d": 8081
+      }
+    },
+    "new_ab": {
+      "changed_bits": 28,
+      "max_ps": {
+        "a": 8437,
+        "b": 8514,
+        "c": 8403,
+        "d": 8081
+      }
+    },
+    "new_cd": {
+      "changed_bits": 14,
+      "max_ps": {
+        "a": 8584,
+        "b": 8365,
+        "c": 8403,
+        "d": 8081
+      }
+    },
+    "new_both": {
+      "changed_bits": 32,
+      "max_ps": {
+        "a": 8437,
+        "b": 8514,
+        "c": 8403,
+        "d": 8081
+      }
+    },
+    "restore": {
+      "changed_bits": 0,
+      "max_ps": {
+        "a": 8584,
+        "b": 8365,
+        "c": 8403,
+        "d": 8081
+      }
+    },
+    "rollback": {
+      "changed_bits": 0,
+      "max_ps": {
+        "a": 8584,
+        "b": 8365,
+        "c": 8403,
+        "d": 8081
+      }
+    }
+  },
+  "frames": 1259,
+  "lut_fields": 16,
+  "varied_route_fields": 32,
+  "unclaimed_zero": {
+    "both": 1
+  },
+  "coupling": {
+    "single_overlap": 7,
+    "xor_prediction": 24,
+    "actual": 30,
+    "xor_errors": 10
+  },
+  "rejected": [
+    "pad function",
+    "ordered route",
+    "route code",
+    "CRC 1258",
+    "total delay",
+    "drop_first_first",
+    "drop_ab_ab",
+    "route code"
+  ],
+  "restored": true
+}
