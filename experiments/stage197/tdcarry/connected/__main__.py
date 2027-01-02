@@ -43,8 +43,12 @@ def main():
     mount(reader, carry/"modes-taps-check-1/data/extra.json", "taps.json")
     mount(reader, carry/"whole-fields-1/extra.json", "enable.json")
     mount(reader, carry/"whole-switches-1/extra.json", "controls.json")
+    mount(reader, carry/"modes-ingress-analysis-2/data/extra.json", "ingress.json")
     mount(reader, carry/"edge-fx-3/private/exits.json", "fx.json")
     mount(reader, carry/"transport-policies-2/fields.json", "unused.json")
+    mount(reader, HERE/"boundary.py", "boundary.py")
+    mount(reader, carry/"transport-inv-train-2/data/fields.json", "fixed.json")
+    mount(reader, archive/"tdpads/activation-1/data/extra.json", "output.json")
     prep = reader.copy()
     mount(prep, carry/"union-prepare-4/data/device.toml", "union.toml")
     mount(prep, carry/"helper-three-1/data/device.toml", "helper.toml")
@@ -58,12 +62,14 @@ def main():
     compiled = run(["--bind", out, "/work", *tools, "--ro-bind", data/"device.toml", "/device/device.toml",
                     "/xumi", "device", "compile", "/device", "--out", "pack"], out/"compile.log")
     require(compiled.returncode == 0, "compile")
-    faults = {"conflict": "E_IMPLEMENT", "pad_conflict": "E_DEVICE_DATA"}
-    extra = dict.fromkeys(("conflict", "pad_conflict", "recover"), CASES["base"])
+    faults = {"conflict": "E_IMPLEMENT", "pad_conflict": "E_DEVICE_DATA", "cut": "E_IMPLEMENT"}
+    extra = dict.fromkeys(("conflict", "pad_conflict", "cut", "recover"), CASES["base"])
     for name, (key, init, clock, _) in (CASES | extra).items():
         dest = out/name
         dest.mkdir()
-        part = (data/(name+".toml"), "/part/device.toml") if name in faults else (out/"pack", "/part")
+        part = (data/(name+".toml"), "/part/device.toml") if name in ("conflict", "pad_conflict") else (out/"pack", "/part")
+        if name == "cut":
+            clock = "cut"
         result = run(["--bind", dest, "/work", *tools, "--ro-bind", *part,
                       "--ro-bind", HERE.parent/"pins_only/divider.xum", "/divider.xum",
                       "--ro-bind", data/(clock+".json"), "/pins.json", "/xumi", "implement", "/divider.xum",
@@ -78,6 +84,8 @@ def main():
     for name in CASES:
         mount(reader, carry/"connected-7"/name/"delivery/image.bit", "before/"+name+".bit")
         mount(reader, carry/"connected-9"/name/"delivery", "enabled/"+name)
+        mount(reader, carry/"connected-12"/name/"delivery", "ingress/"+name)
+        mount(reader, carry/"connected-11"/name/"delivery", "selector/"+name)
         mount(reader, carry/"connected-8"/name/"delivery/image.bit", "previous/"+name+".bit")
         mount(reader, carry/"join-td-1"/name/"td/design.bit", name+".bit")
         mount(reader, carry/"helper-candidate-1"/name/"delivery", "prior/"+name)
