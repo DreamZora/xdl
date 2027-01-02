@@ -21,7 +21,7 @@ def main():
     for option in ("archive", "out"):
         cli.add_argument("--"+option, type=Path, required=True)
     commands = cli.add_subparsers(required=True,dest="action")
-    for mode in ("inventory","learn","review","detours","pin","right","all","recover","exits"):
+    for mode in ("inventory","learn","review","detours","pin","right","all","recover","exits","mi","mi-inputs","mi-verify","check-exits"):
         sub = commands.add_parser(mode)
         if mode=="recover":
             sub.add_argument("--proposal",type=Path,required=True)
@@ -29,6 +29,12 @@ def main():
             sub.add_argument("--candidate",type=Path,required=True)
         if mode in ("right","all"):
             sub.add_argument("--review",type=Path,required=True)
+        if mode=="check-exits":
+            for field in ("exits","mi","production"):
+                sub.add_argument("--"+field,type=Path,required=True)
+        if mode=="mi-verify":
+            sub.add_argument("--candidate",type=Path,required=True)
+            sub.add_argument("--vendor",type=Path,required=True)
         if mode=="all":
             for field in ("vendor","pins"):
                 sub.add_argument("--"+field,type=Path,required=True)
@@ -44,12 +50,43 @@ def main():
     step = args.action
     args.action = learn
     command = mounts(args)
-    if step=="exits":
-        mount(command,HERE/"exits.py","edge_check.py")
+    if step in ("exits","mi","check-exits"):
+        if step=="check-exits":
+            mount(command,HERE/"verify_exits.py","edge_check.py")
+            mount(command,HERE/"exits.py","exits.py")
+            mount(command,args.exits/"data/exits.json","exits.json")
+            mount(command,args.mi/"data/extra.json","extra.json")
+            mount(command,args.original/"special-28e455b1"/TARGET/"td/design.bit","target.bit")
+            mount(command,p/"serial-integrated-native-7/base/delivery/image.bit","previous.bit")
+            for tag in ("base","prune","restore"):
+                for name in ("image.bit","layout.json","report.json"):
+                    mount(command,args.production/tag/"delivery"/name,"actual/"+tag+"/"+name)
+        else:
+            mount(command,HERE/(step+".py"),"edge_check.py")
+        mount(command,p/"modes-arc-fields-1/data/measurements.json","deltas.json")
         mount(command,HERE/"check.py","observations.py")
         mount(command,HERE.parents[1]/"edge/ownership.py","ownership.py")
         mount(command,HERE.parents[2]/"tdclock/fanout_check.py","fanout.py")
         mount(command,p/"serial-integrate-7/data/device.toml","prior.toml")
+    elif step in ("mi-inputs","mi-verify"):
+        mount(command,HERE/"mi_control.py","edge_check.py")
+        mount(command,HERE/"controls.py","observe.py")
+        mount(command,HERE.parents[2]/"tdclock/system_check.py","system_check.py")
+        mount(command,HERE.parents[2]/"tdcarry/modes/outside/probes.py","probes.py")
+        mount(command,args.archive/"td/20270101-066b90fb/yadan_monitor/default-1/inputs/top.adc","source.adc")
+        for key,case in (("near","serial-78ce7a43/yadan_monitor/timing-6"),
+                         ("far","pilot-eede0e55/yadan_monitor/default-1")):
+            mount(command,args.original/case/"td/design.pnl",key+".pnl")
+            if step=="mi-verify":
+                mount(command,args.original/case/"td/design.bit",key+".bit")
+        if step=="mi-verify":
+            mount(command,p/"modes-arc-fields-1/data/measurements.json","deltas.json")
+            mount(command,p/"serial-integrate-7/data/device.toml","prior.toml")
+            mount(command,args.candidate/"data/samples.json","samples.json")
+            for key in ("near","far"):
+                for tag in ("base","input","terminal","restore"):
+                    for file in ("td.log","sample.json","td/check.pnl","td/design.bit"):
+                        mount(command,args.vendor/(key+"_"+tag)/file, "vendor/"+key+"_"+tag+"/"+file)
     elif step=="recover":
         mount(command, HERE/"recover.py", "edge_check.py")
         mount(command,HERE.parents[2]/"tdclock/fanout_check.py","fanout.py")
@@ -99,7 +136,7 @@ def main():
     mount(command, p/"source-offsite-5/cases.json", "archive.json")
     for folder,cases in ARCHIVES:
         for case in cases:
-            if step in ("detours","pin","recover"):
+            if step in ("detours","pin","recover","mi-inputs","mi-verify","check-exits"):
                 continue
             if case in ("yadan_blink/default-1", TARGET):
                 continue

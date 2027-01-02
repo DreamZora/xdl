@@ -62,3 +62,24 @@ done
 [分频灯的单边对照](../../../tdcarry/modes/outside/README.md)中，从北向单步线进入 MI3 的两处独立差集相同。串口实用入口来自西向线；其余差与同一位置族相交，只说明应检查该字段，不能把过去的来源替换成当前名称。
 
 先在同一批不含目标传输的 232 份中检查原始 MI3 来源、未用、过去两处独立单边差集的适用范围，及当前目标接法是否具有不同位置的支持。如果追加位置能排除逻辑状态、未用和同坐标其它使用者，再做同一非目标实例单边对照，检查逐点入边、没有重布线与撤回。只能按有证据的接法追加原字段，核对已有值及所有其它来源相同长度的值，保持物理方向和完整端点不变。若重码、不重现、与已用位置共享或无独立单改证据，保留未决；目标传输不得进入提案。
+
+### 串口 MI3 与 FX 单独复跑
+
+沿用同一 `edge` 数组。开始时保留第七份合包 `serial-integrate-7`、`serial-integrated-native-7`，以及[独立单边读数](../../../tdcarry/modes/outside/README.md)的 `modes-arc-fields-1/data/measurements.json`。寄存器与输入控制只检查 EG4S20NG88 本次目标，固定程序来自 Actions 53313691404。合包使用 `exits` 的 `data/exits.json` 与 `mi-verify` 的 `data/extra.json`，分开给出借表出口和原位置的扩展。
+
+```bash
+p="$ARCHIVE/tdcarry/serial-boundary"
+"${edge[@]}" --out "$p-fx-plan" exits
+"${edge[@]}" --out "$p-wire" mi
+"${edge[@]}" --out "$p-mi-cut" mi-inputs
+flock -x "$ARCHIVE/.td-session.lock" taskset -c 3 \
+  python3 -B -m experiments.stage197.tdroutes.reencode --mode encode \
+  --td-root "$TD_ROOT" --license-dir "$TD_LICENSE_DIR" \
+  --inputs "$p-mi-cut/data" --out "$p-mi-runs"
+"${edge[@]}" --out "$p-mi-plan" mi-verify --candidate "$p-wire" --vendor "$p-mi-runs"
+# 按联合入口使用以上两份提案重新编制、生成；也可核对此处的第八份原生交付。
+"${edge[@]}" --out "$p-fx-confirm" check-exits --exits "$p-fx-plan" \
+  --mi "$p-mi-plan" --production "$ARCHIVE/tdcarry/serial-integrated-native-8"
+```
+
+两处普通 MI3 的原稿、只移除选择、只移除终端导线和撤回各自按 PNL 测量。故意断路的两种输入只用来查配置位，不能当作可用逻辑。原生确认从布局实际选择读取完整 17 位或 4 位字段和借表资源。仅在 `check-exits` 中读目标传输，不把未验证的差集作为输入。
