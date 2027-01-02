@@ -91,6 +91,22 @@ def selection_fields():
     return controls, fx, levels
 
 
+def clock_ingress(graph):
+    fields = read(Path("/"), "ingress")
+    switches = index(graph["switches"])
+    destinations = {}
+    for name, ((bit, value),) in fields.items():
+        edge = switches[name]
+        target = edge["to"]
+        check(value == 1 and destinations.setdefault(target, bit) == bit, "track disagreement")
+    check(len(fields) == 12 and len(destinations) == len(set(destinations.values())) == 6,
+          "ingress ownership")
+    for target in destinations:
+        incoming = {s["name"] for s in graph["switches"] if s["to"] == target}
+        check(len(incoming) == 2 and incoming <= fields.keys(), "ingress alternatives")
+    return fields, set(destinations.values())
+
+
 def unused_group(led):
     fields = read(Path("/"), "unused")
     check(fields["pins"] == PINS and len(fields["none"]) == len(fields["keeper"]) == 63, "unused pins")
@@ -137,13 +153,14 @@ def merge():
     check(all(value == 1 for pairs in enable.values() for _, value in pairs), "enable polarity")
     groups["enable"] = separate(dict(enumerate(fields)))
     controls, fx, _ = selection_fields()
+    ingress, groups["ingress"] = clock_ingress(graph)
     groups["controls"] = {p for pairs in controls.values() for p,v in pairs}
     groups["fx"] = {p for pairs in fx.values() for p,v in pairs}
     policy = unused_group(index(graph["sites"])["led"])
     groups["unused"] = {w["bit"] for w in policy["members"] if "resource" in w}
     sizes = {k:len(v) for k,v in groups.items()}
     check(sizes == dict(original=2927, reset=238, output=42, ties=368, data=482, taps=3,
-                        modes=75, low=32, enable=38, controls=26, fx=3, unused=126), "group sizes")
+                        modes=75, low=32, enable=38, controls=26, fx=3, unused=126, ingress=6), "group sizes")
     separate(groups)
     check(all(edge["name"].startswith("hop_union_") for edge in hops), "data path")
     graph["switches"].extend(extra + hops + aux)
@@ -194,12 +211,12 @@ def merge():
     for owner, pairs in enable.items():
         sites[owner]["writes"].extend(dict(bit=p, value=bool(v)) for p,v in pairs)
     switches = index(graph["switches"])
-    for owner, pairs in (controls | fx).items():
+    for owner, pairs in (controls | fx | ingress).items():
         switches[owner]["writes"].extend(dict(bit=p, value=bool(v)) for p,v in pairs)
     graph["requires"].append("groups")
     graph["resources"].append("idle_pad_set")
     graph["groups"] = [policy]
-    graph["revision"] = "connected-8"
+    graph["revision"] = "connected-9"
     store("device.toml", declaration(graph))
     for name in ("base", "all", "restore"):
         board = json.loads(Path("/pads", name+".json").read_bytes())
@@ -292,12 +309,13 @@ def audit():
     scope.update(w["bit"] for w in graph["groups"][0]["members"])
     controls, fx, levels = selection_fields()
     switch_delta = bitmap(p for p,v in levels.items() if v)
-    check(len(scope) == 4360, "footprint")
+    ingress, m_bits = clock_ingress(graph)
+    check(len(scope) == 4366, "footprint")
     before = load("/before.toml")
     taps = {p for group in read(Path("/"), "taps").values() for p,v in group}
     enable = read(Path("/"), "enable")
     enabled = {p for group in enable.values() for p,v in group}
-    added = positions(graph["switches"]) - positions(before["switches"]) - levels.keys()
+    added = positions(graph["switches"]) - positions(before["switches"]) - levels.keys() - m_bits
     check(len(added) == 1 and positions(graph["sites"]) - positions(before["sites"]) == taps | enabled,
           "new switch and E7 positions")
     delta = bitmap(taps | added)
@@ -339,7 +357,14 @@ def audit():
         enabled_image = projection((enabled_root/"image.bit").read_bytes())
         check(levels.items() <= settings.items() and fx.keys() <= used and
               len(used & controls.keys()) == 17, "selected switch settings")
-        check(enabled_image ^ native == switch_delta and enabled_image & switch_delta == 0, "switch delta")
+        selector = Path("/selector", name)
+        selector_image = projection((selector/"image.bit").read_bytes())
+        active_m = ingress.keys() & used
+        check(len(active_m) == 6 and {ingress[k][0][0] for k in active_m} == m_bits,
+              "active M controls")
+        check(selector_image ^ native == bitmap(m_bits) and selector_image & bitmap(m_bits) == 0,
+              "ingress delta")
+        check(enabled_image ^ selector_image == switch_delta and enabled_image & switch_delta == 0, "switch delta")
         check(previous_image ^ enabled_image == enable_delta and previous_image & enable_delta == 0, "enable delta")
         check(old_image ^ previous_image == delta and old_image & delta == 0, "old missing ones")
         vendor = int.from_bytes(b"".join(parse(Path("/"+name+".bit").read_bytes(), "yadan_blink")), "big")

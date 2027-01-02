@@ -43,6 +43,7 @@ def main():
     mount(reader, carry/"modes-taps-check-1/data/extra.json", "taps.json")
     mount(reader, carry/"whole-fields-1/extra.json", "enable.json")
     mount(reader, carry/"whole-switches-1/extra.json", "controls.json")
+    mount(reader, carry/"modes-ingress-analysis-2/data/extra.json", "ingress.json")
     mount(reader, carry/"edge-fx-3/private/exits.json", "fx.json")
     mount(reader, carry/"transport-policies-2/fields.json", "unused.json")
     prep = reader.copy()
@@ -78,6 +79,7 @@ def main():
     for name in CASES:
         mount(reader, carry/"connected-7"/name/"delivery/image.bit", "before/"+name+".bit")
         mount(reader, carry/"connected-9"/name/"delivery", "enabled/"+name)
+        mount(reader, carry/"connected-11"/name/"delivery", "selector/"+name)
         mount(reader, carry/"connected-8"/name/"delivery/image.bit", "previous/"+name+".bit")
         mount(reader, carry/"join-td-1"/name/"td/design.bit", name+".bit")
         mount(reader, carry/"helper-candidate-1"/name/"delivery", "prior/"+name)
