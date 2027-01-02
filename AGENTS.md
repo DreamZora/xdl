@@ -96,6 +96,8 @@ Xumi 是一门独立的参数化硬件描述语言。**让工程师能直接读�
 
 ## 当前入口
 
+改紧凑包读取时，`device check` 和 `implement` 必须核对相同的站点、全部开关和写入，首错顺序相同。前者可只统计合法记录，不可跳过未选路径。用 `fabric_compact_check` 复验截断和相邻同型站点，用 [`targets/load`](experiments/stage197/load/owned.md) 分开衡量检查与交付。
+
 改逻辑割保留或固定门匹配时，用[仅有一张可编程表的比较器](experiments/stage187/logic/scarce/README.md)和使能奇偶校验复查实际脚序及不可达的接法。按 `pir` 检查 `fabric_scarce` 与 `fabric_heterogeneous`，不能以固定门替代后能放下为由跳过原可编程接线。
 
 改[分段加法](docs/stage-187-adder.md)时，分别核对回绕、保留进位和加一；检查物理段间接线、末位引出、超过 128 位的传播与逐输出多角时序。用 `pir` 复验 `fabric_adder` 和 `fabric_adder_timing`，`physical-kits` 从两套程序的实际镜像独立回算。对具体器件须另查每段可用入口及出口。

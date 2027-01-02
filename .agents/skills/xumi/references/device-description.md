@@ -11,7 +11,9 @@ d=experiments/stage184/description
 "$x" implement "$d/examples/demo.xum" --device-data "$d" --pins "$d/examples/pins.json" --out named-xor
 ```
 
-只检查描述用 `device check`。生产镜像可以直接读原目录。例中 `image.bit` 应只有 `6e` 一字节，异或改为与应得到 `1e`。引脚次序另用 `a & !b` 检查，应得到 `4e`；仅将表的 `address` 反序应得到 `2e`。
+只检查描述用 `device check`。紧凑包仍核对完整性、每个站点和全部开关记录，返回的开关数包含同端点的平行边。通过只说明该包可读且符合声明规则；能否放置、布线或满足时序需用实际设计核对。
+
+生产镜像可以直接读原目录。例中 `image.bit` 应只有 `6e` 一字节，异或改为与应得到 `1e`。引脚次序另用 `a & !b` 检查，应得到 `4e`；仅将表的 `address` 反序应得到 `2e`。
 
 - 定义模式时用 `role` 指定行为。站点 `pins` 以物理脚名引用导体。不要从模式名、脚名或坐标推断功能、连线或时序。
 - `inputs` 和表的 `address` 各自低位在前。`base` 加表内偏移得到物理位址；站点和开关的 `writes` 则用绝对位址。表的每一行要有独立映射。

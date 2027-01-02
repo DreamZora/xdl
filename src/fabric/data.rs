@@ -122,6 +122,7 @@ impl Device {
         // only the words touched by this site; most modes span very few.
         let mut fields = vec![0u64; (self.bits as usize).div_ceil(32)];
         let mut touched = Vec::new();
+        let mut last_mode: Option<&super::Site> = None;
         for site in &self.sites {
             if site.name.is_empty()
                 || !names.insert(&site.name)
@@ -146,8 +147,18 @@ impl Device {
                     site.name
                 ));
             }
-            if self.schema == 2 {
+            // Adjacent alternatives often share a mode. Reuse only its
+            // structural check; actual wires and fields are site-specific.
+            if self.schema == 2
+                && !last_mode.is_some_and(|prior| {
+                    site.kind == prior.kind
+                        && site.params.len() == prior.params.len()
+                        && site.pins.len() == prior.pins.len()
+                        && site.pins.keys().eq(prior.pins.keys())
+                })
+            {
                 check_compact_mode(site)?;
+                last_mode = Some(site);
             }
             if self.schema == 1
                 && site.kind == "lut"
