@@ -6,7 +6,7 @@
 
 ## 本机复跑
 
-A 是获准的私有 through197 归档根。使用 [Actions 53313691404](https://github.com/DreamZora/xumi/actions/runs/53313691404) 的 b8f04b7f。需保留 tdcarry 下的 join-1、tieoffs-model-2、union-prepare-2、modes-model-1、helper-three-1、helper-candidate-1、join-td-1 和 tdpads/plan-2。指定新目录，不覆盖上轮。原始材料、日志和整套输出都只存本机。
+A 是获准的私有 through197 归档根。使用 [Actions 53313691404](https://github.com/DreamZora/xumi/actions/runs/53313691404) 的 b8f04b7f。需保留 tdcarry 下的 join-1、tieoffs-model-2、union-prepare-3、modes-model-1、helper-three-1、helper-candidate-1、join-td-1 和 tdpads/plan-2。指定新目录，不覆盖上轮。原始材料、日志和整套输出都只存本机。
 
 ```bash
 taskset -c 3 python3 -B -m experiments.stage197.tdcarry.connected \
@@ -27,6 +27,10 @@ taskset -c 3 python3 -B -m experiments.stage197.tdcarry.connected \
 
 ## 最低位的两个分支
 
-前面三组使用 d1bfd340、pinless-produced-1，第二组用 union-prepare-1。当前运行改用新程序。分离第一段时，原反相真值的 16 位只转移所有权，不增加覆盖；保留合图后的其他输入、占用和模式。比较对象换为已独立交付的三脚分支版 helper-candidate-1，须保持所有 57 个单元和既有开关，再核对新增普通网、复位、输出垫、常量的实际连接。三个低位开关相对最初三脚包多 32 位。
+前面三组使用 d1bfd340、pinless-produced-1，第二组用 union-prepare-1。第四、五组改用新程序。分离第一段时，原反相真值的 16 位只转移所有权，不增加覆盖；保留合图后的其他输入、占用和模式。比较对象换为已独立交付的三脚分支版 helper-candidate-1，须保持所有 57 个单元和既有开关，再核对新增普通网、复位、输出垫、常量的实际连接。三个低位开关相对最初三脚包多 32 位。
 
 单改模式的校准表明，上述交叠的 18 位是模式位。因此当前运行先检查两份要求仍一致，再从常量组中扣除，并由模式组写一次。对应常量 368、模式 75，不能沿用原先的 386 再加 75。详见[联合结果](../../../../docs/stage-194-eg4-connected.md)。
+
+## 接通最后一处普通接收端
+
+第四组使用 union-prepare-2，第五组改用 union-prepare-3；从最初的 73 个普通接收端扩至 88 个，核对 54 个新增普通开关、481 位及其相对其余组的独占性。除制包时比较触发站点和位值，核对进程还从两份独立输入重新取出常量 386 位和模式 75 位，逐稿分别查全部实际写值。E7 仍核对每处九位，不能把扣除重复项后的三位当作独立识别依据。

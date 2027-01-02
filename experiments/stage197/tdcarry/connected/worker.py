@@ -107,7 +107,7 @@ def merge():
     aux = helper["switches"][count:]
     groups["low"] = positions(aux)
     sizes = {k:len(v) for k,v in groups.items()}
-    check(sizes == dict(original=2927, reset=238, output=42, ties=368, data=440, modes=75, low=32), "group sizes")
+    check(sizes == dict(original=2927, reset=238, output=42, ties=368, data=481, modes=75, low=32), "group sizes")
     separate(groups)
     check(all(edge["name"].startswith("hop_union_") for edge in hops), "data path")
     graph["switches"].extend(extra + hops + aux)
@@ -153,7 +153,7 @@ def merge():
         for bit, value in pairs:
             check(value in (0, 1), "mode value")
             sites[owner]["writes"].append(dict(bit=bit, value=bool(value)))
-    graph["revision"] = "connected-4"
+    graph["revision"] = "connected-5"
     store("device.toml", declaration(graph))
     for name in ("base", "all", "restore"):
         board = json.loads(Path("/pads", name+".json").read_bytes())
@@ -216,20 +216,38 @@ def actual(root, graph, key):
     return settings, used, report["data_sha256"]
 
 
+def independent_requirements():
+    # Count shared addresses once in the graph but retain both original obligations.
+    base = load("/original.toml")
+    ties = load("/ties.toml")
+    original = positions(base["sites"] + base["switches"])
+    added = ties["sites"] + ties["switches"][len(base["switches"]):]
+    constants = {w["bit"]:w["value"] for s in added for w in s.get("writes", [])
+                 if w["bit"] not in original}
+    modes = {p:v for group in read(Path("/"), "extra").values() for p,v in group}
+    check(len(constants) == 386 and len(modes) == 75 and len(constants.keys() & modes.keys()) == 18,
+          "independent calibration coverage")
+    return constants, modes
+
+
 def audit():
     out = Path("/out")
     graph = load(out/"data/device.toml")
     rows = graph["modes"]["ten"]["nodes"][0]["offsets"]
     scope = positions(graph["sites"] + graph["switches"]) | set(rows)
-    check(len(scope) == 4122, "footprint")
+    check(len(scope) == 4163, "footprint")
     expected = {s["name"] for s in graph["switches"][337:]
                 if not (s["name"].startswith("p23_") and "_1_" in s["name"])}
-    check(len(expected) == 99, "new routes")
+    check(len(expected) == 104, "new routes")
     report = dict(groups=read(out, "inventory"), revision=(out/"revision.txt").read_text().strip(), cases={})
+    constants, modes = independent_requirements()
+    report["requirements"] = dict(constants=len(constants), modes=len(modes), shared=18)
     for name, (key, _, _, count) in CASES.items():
         root = out/name/"delivery"
         prior = Path("/prior", name)
         settings, used, identity = actual(root, graph, key)
+        check(constants.items() <= settings.items(), "incomplete tie code")
+        check(modes.items() <= settings.items(), "incomplete mode code")
         check(len(scope - settings.keys()) == (3 if name in ("clock", "both", "one") else 8),
               "unselected clock count")
         check(read(root, "circuit") == read(prior, "circuit"), "circuit changed")
