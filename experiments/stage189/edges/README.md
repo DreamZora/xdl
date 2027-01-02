@@ -26,3 +26,21 @@
 - 快角下降采样时，输入建立 `5000+23−(6+8+6+100)=4903`，保持 `5000+3+3−7+50−26=5023`；输出建立 `10000−(26+10+4+4+100)=9856`，保持 `23+2+1+2−25=3`。
 - 单独把慢角输出垫最大时延从 9 增至 9838 ps，下降沿的输出建立应变为 −1 ps。两种负裕量须分别阻断显式选档。恢复后能用同一输入重新交付。
 - 无复位，初始 Q 未知。按序给 `(clk,d) = 00 11 10 00 01 11 01 10 11 00`；从上升沿和下降沿镜像分别恢复 `?111111000`、`???0001110`，问号表示未知。
+
+## 用同一个器件检查正反两种沿
+
+从仓库根运行。源码仅 `domain pipe` 的采样沿不同；输入、输出约束的参考沿不跟着改。以下两个镜像分别为 `0f` 和 `1f`。单看出现一个触发器不足以证明沿已切换。
+
+```sh
+d=experiments/stage189
+work=$(mktemp -d)
+xumi implement "$d/sample/one.xum" --device-data "$d/edges" --pins "$d/sample/pins.json" \
+    --opt timing-3 --out "$work/rise"
+xumi device compile "$d/edges" --out "$work/packed"
+xumi implement "$d/edges/one.xum" --device-data "$work/packed" --pins "$d/sample/pins.json" \
+    --opt timing-3 --out "$work/fall"
+xumi device inspect "$work/packed" --image "$work/fall/image.bit" --bit 4
+```
+
+- 手动 CI `validation=pir` 的 [`fabric_edges`](../../../tests/fabric_edges.rs) 用同一个编制包启动常驻会话，原路径改稿、撤回。每次和新进程对照实际电路、镜像、布局、约束、时序与优化结果。修改后器件索引仍可复用，原沿计时不得复用。
+- `validation=physical-kits` 的 [`features/edges.json`](../../through197/kits/README.md) 保存两套程序的结果。[独立判据](check.py)分别运行源码事件与仅按实际镜像的低五位恢复的十次采样，各自对照固定输出。每个程序在同一张器件图上两种输入格式 × 两个沿 × 九档 = 36 份交付，逐次检查 12 项余量。删去下降沿、错拼为双沿、共用选择位取同值或制造负余量均须拒绝，不留交付目录；恢复再验下降沿。
