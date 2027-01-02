@@ -1,0 +1,1794 @@
+{
+  "board": "not_run",
+  "seeds": {
+    "1": {
+      "cases": {
+        "baseline": {
+          "coverage": {
+            "arcs": 14,
+            "classes": {
+              "clock": 1,
+              "input": 4,
+              "output": 1
+            },
+            "covered_steps": 26,
+            "missing_arcs": 0,
+            "missing_paths": 4,
+            "missing_routes": 4,
+            "negative_slack": 0,
+            "paths": 6,
+            "routes": 9,
+            "unconstrained": 1
+          },
+          "graph": {
+            "assigned": 442,
+            "bits": 6166960,
+            "paths": {
+              "other_active_inputs": 0,
+              "records": 7003384,
+              "sinks": 9,
+              "switches": 104,
+              "switches_without_delay": 30,
+              "wires": 113
+            },
+            "resources": 16
+          },
+          "image_bytes": 4367,
+          "image_sha256": "c629340e095ef8de5f8b67ccea40e5d4af3b98714b899c61679d00eb872a6673",
+          "locations": [
+            {
+              "half": 2,
+              "role": "dff",
+              "tables": [
+                10,
+                0,
+                10
+              ],
+              "x": 108,
+              "y": 104
+            },
+            {
+              "half": 1,
+              "role": "bridge",
+              "tables": [
+                10,
+                0,
+                10
+              ],
+              "x": 107,
+              "y": 128
+            },
+            {
+              "half": 2,
+              "role": "lut",
+              "tables": [
+                6,
+                0,
+                10
+              ],
+              "x": 110,
+              "y": 78
+            },
+            {
+              "half": 1,
+              "role": "lut",
+              "tables": [
+                14,
+                0,
+                10
+              ],
+              "x": 111,
+              "y": 36
+            },
+            {
+              "half": 2,
+              "role": "lut",
+              "tables": [
+                8,
+                0,
+                10
+              ],
+              "x": 112,
+              "y": 92
+            }
+          ],
+          "positions": 5,
+          "replay": {
+            "board": "not_run",
+            "clock": "clk",
+            "counts": {
+              "clock": 1,
+              "dff": 1,
+              "input": 4,
+              "logic_lut": 3,
+              "lut": 5,
+              "output": 1,
+              "ram_hold_2048x10": 0
+            },
+            "log": "PASS samples=16\nbench.v:25: $finish called at 1600000 (1ps)\n",
+            "observed_terminals": 12,
+            "pins": {
+              "a": "IO_NB_A0",
+              "b": "IO_WB_B0",
+              "c": "IO_EA_A1",
+              "clk": "IO_SB_A8",
+              "d": "IO_NA_A2",
+              "q": "IO_EB_B1"
+            },
+            "recovered_wires": 226,
+            "routing": "independent",
+            "sites": [
+              [
+                "dff",
+                108,
+                104,
+                2
+              ],
+              [
+                "lut",
+                110,
+                78,
+                2
+              ],
+              [
+                "lut",
+                111,
+                36,
+                1
+              ],
+              [
+                "lut",
+                112,
+                92,
+                2
+              ]
+            ]
+          },
+          "revision": "peppercorn-1.15-worst_spd-composite-1",
+          "seed": 1,
+          "timing": "not_verified"
+        },
+        "missing_row": "E_DEVICE_DATA: X160Y128/CPE_TREE_U: table tree needs 12 parameter rows, got 11",
+        "recovered": {
+          "coverage": {
+            "arcs": 12,
+            "classes": {
+              "clock": 1,
+              "input": 4,
+              "output": 1
+            },
+            "covered_steps": 25,
+            "missing_arcs": 0,
+            "missing_paths": 4,
+            "missing_routes": 4,
+            "negative_slack": 0,
+            "paths": 6,
+            "routes": 7,
+            "unconstrained": 1
+          },
+          "graph": {
+            "assigned": 413,
+            "bits": 6166960,
+            "paths": {
+              "other_active_inputs": 0,
+              "records": 7003384,
+              "sinks": 7,
+              "switches": 97,
+              "switches_without_delay": 29,
+              "wires": 104
+            },
+            "resources": 12
+          },
+          "image_bytes": 3975,
+          "image_sha256": "6e8619bc3a3097c7ac5a802d6ea85ef09b8ad3dea75105c5168b1fe89d81c893",
+          "locations": [
+            {
+              "half": 2,
+              "role": "table_tree:2,2",
+              "tables": [
+                8,
+                14,
+                6
+              ],
+              "x": 97,
+              "y": 65
+            },
+            {
+              "half": 1,
+              "role": "dff",
+              "tables": [
+                10,
+                0,
+                10
+              ],
+              "x": 102,
+              "y": 99
+            },
+            {
+              "half": 1,
+              "role": "bridge",
+              "tables": [
+                10,
+                0,
+                10
+              ],
+              "x": 107,
+              "y": 128
+            }
+          ],
+          "positions": 3,
+          "replay": {
+            "board": "not_run",
+            "clock": "clk",
+            "counts": {
+              "clock": 1,
+              "dff": 1,
+              "input": 4,
+              "logic_lut": 1,
+              "lut": 3,
+              "output": 1,
+              "ram_hold_2048x10": 0
+            },
+            "log": "PASS samples=16\nbench.v:25: $finish called at 1600000 (1ps)\n",
+            "observed_terminals": 10,
+            "pins": {
+              "a": "IO_NB_A0",
+              "b": "IO_WB_B0",
+              "c": "IO_EA_A1",
+              "clk": "IO_SB_A8",
+              "d": "IO_NA_A2",
+              "q": "IO_EB_B1"
+            },
+            "recovered_wires": 205,
+            "routing": "independent",
+            "sites": [
+              [
+                "dff",
+                102,
+                99,
+                1
+              ],
+              [
+                "lut",
+                97,
+                65,
+                2
+              ]
+            ]
+          },
+          "revision": "peppercorn-1.15-worst_spd-tree-2",
+          "seed": 1,
+          "timing": "not_verified"
+        },
+        "swap": {
+          "coverage": {
+            "arcs": 12,
+            "classes": {
+              "clock": 1,
+              "input": 4,
+              "output": 1
+            },
+            "covered_steps": 25,
+            "missing_arcs": 0,
+            "missing_paths": 4,
+            "missing_routes": 4,
+            "negative_slack": 0,
+            "paths": 6,
+            "routes": 7,
+            "unconstrained": 1
+          },
+          "graph": {
+            "assigned": 413,
+            "bits": 6166960,
+            "paths": {
+              "other_active_inputs": 0,
+              "records": 7003384,
+              "sinks": 7,
+              "switches": 97,
+              "switches_without_delay": 29,
+              "wires": 104
+            },
+            "resources": 12
+          },
+          "image_bytes": 3959,
+          "image_sha256": "f40434962719dd910373dbd766cc710fb29c42946e496ea6c5c533492a22e5ae",
+          "locations": [
+            {
+              "half": 2,
+              "role": "table_tree:2,2",
+              "tables": [
+                8,
+                14,
+                6
+              ],
+              "x": 97,
+              "y": 65
+            },
+            {
+              "half": 1,
+              "role": "dff",
+              "tables": [
+                10,
+                0,
+                10
+              ],
+              "x": 102,
+              "y": 99
+            },
+            {
+              "half": 1,
+              "role": "bridge",
+              "tables": [
+                10,
+                0,
+                10
+              ],
+              "x": 107,
+              "y": 128
+            }
+          ],
+          "old_oracle": "FATAL: bench.v:20: after 1: expected 0, got 1",
+          "positions": 3,
+          "replay": {
+            "board": "not_run",
+            "clock": "clk",
+            "counts": {
+              "clock": 1,
+              "dff": 1,
+              "input": 4,
+              "logic_lut": 1,
+              "lut": 3,
+              "output": 1,
+              "ram_hold_2048x10": 0
+            },
+            "log": "PASS samples=16\nbench.v:25: $finish called at 1600000 (1ps)\n",
+            "observed_terminals": 10,
+            "pins": {
+              "a": "IO_WB_B0",
+              "b": "IO_NB_A0",
+              "c": "IO_EA_A1",
+              "clk": "IO_SB_A8",
+              "d": "IO_NA_A2",
+              "q": "IO_EB_B1"
+            },
+            "recovered_wires": 205,
+            "routing": "independent",
+            "sites": [
+              [
+                "dff",
+                102,
+                99,
+                1
+              ],
+              [
+                "lut",
+                97,
+                65,
+                2
+              ]
+            ]
+          },
+          "revision": "peppercorn-1.15-worst_spd-tree-2",
+          "seed": 1,
+          "timing": "not_verified"
+        },
+        "tree": {
+          "coverage": {
+            "arcs": 12,
+            "classes": {
+              "clock": 1,
+              "input": 4,
+              "output": 1
+            },
+            "covered_steps": 25,
+            "missing_arcs": 0,
+            "missing_paths": 4,
+            "missing_routes": 4,
+            "negative_slack": 0,
+            "paths": 6,
+            "routes": 7,
+            "unconstrained": 1
+          },
+          "graph": {
+            "assigned": 413,
+            "bits": 6166960,
+            "paths": {
+              "other_active_inputs": 0,
+              "records": 7003384,
+              "sinks": 7,
+              "switches": 97,
+              "switches_without_delay": 29,
+              "wires": 104
+            },
+            "resources": 12
+          },
+          "image_bytes": 3975,
+          "image_sha256": "6e8619bc3a3097c7ac5a802d6ea85ef09b8ad3dea75105c5168b1fe89d81c893",
+          "locations": [
+            {
+              "half": 2,
+              "role": "table_tree:2,2",
+              "tables": [
+                8,
+                14,
+                6
+              ],
+              "x": 97,
+              "y": 65
+            },
+            {
+              "half": 1,
+              "role": "dff",
+              "tables": [
+                10,
+                0,
+                10
+              ],
+              "x": 102,
+              "y": 99
+            },
+            {
+              "half": 1,
+              "role": "bridge",
+              "tables": [
+                10,
+                0,
+                10
+              ],
+              "x": 107,
+              "y": 128
+            }
+          ],
+          "positions": 3,
+          "replay": {
+            "board": "not_run",
+            "clock": "clk",
+            "counts": {
+              "clock": 1,
+              "dff": 1,
+              "input": 4,
+              "logic_lut": 1,
+              "lut": 3,
+              "output": 1,
+              "ram_hold_2048x10": 0
+            },
+            "log": "PASS samples=16\nbench.v:25: $finish called at 1600000 (1ps)\n",
+            "observed_terminals": 10,
+            "pins": {
+              "a": "IO_NB_A0",
+              "b": "IO_WB_B0",
+              "c": "IO_EA_A1",
+              "clk": "IO_SB_A8",
+              "d": "IO_NA_A2",
+              "q": "IO_EB_B1"
+            },
+            "recovered_wires": 205,
+            "routing": "independent",
+            "sites": [
+              [
+                "dff",
+                102,
+                99,
+                1
+              ],
+              [
+                "lut",
+                97,
+                65,
+                2
+              ]
+            ]
+          },
+          "revision": "peppercorn-1.15-worst_spd-tree-2",
+          "seed": 1,
+          "timing": "not_verified"
+        },
+        "truth": {
+          "coverage": {
+            "arcs": 12,
+            "classes": {
+              "clock": 1,
+              "input": 4,
+              "output": 1
+            },
+            "covered_steps": 25,
+            "missing_arcs": 0,
+            "missing_paths": 4,
+            "missing_routes": 4,
+            "negative_slack": 0,
+            "paths": 6,
+            "routes": 7,
+            "unconstrained": 1
+          },
+          "graph": {
+            "assigned": 413,
+            "bits": 6166960,
+            "paths": {
+              "other_active_inputs": 0,
+              "records": 7003384,
+              "sinks": 7,
+              "switches": 97,
+              "switches_without_delay": 29,
+              "wires": 104
+            },
+            "resources": 12
+          },
+          "image_bytes": 3975,
+          "image_sha256": "c2dad7a3ec9ebba1467d57a7e958673eaac2e63db213aeda5c8f9881d604261e",
+          "locations": [
+            {
+              "half": 2,
+              "role": "table_tree:2,2",
+              "tables": [
+                8,
+                14,
+                14
+              ],
+              "x": 97,
+              "y": 65
+            },
+            {
+              "half": 1,
+              "role": "dff",
+              "tables": [
+                10,
+                0,
+                10
+              ],
+              "x": 102,
+              "y": 99
+            },
+            {
+              "half": 1,
+              "role": "bridge",
+              "tables": [
+                10,
+                0,
+                10
+              ],
+              "x": 107,
+              "y": 128
+            }
+          ],
+          "old_oracle": "FATAL: bench.v:20: after 7: expected 0, got 1",
+          "positions": 3,
+          "replay": {
+            "board": "not_run",
+            "clock": "clk",
+            "counts": {
+              "clock": 1,
+              "dff": 1,
+              "input": 4,
+              "logic_lut": 1,
+              "lut": 3,
+              "output": 1,
+              "ram_hold_2048x10": 0
+            },
+            "log": "PASS samples=16\nbench.v:25: $finish called at 1600000 (1ps)\n",
+            "observed_terminals": 10,
+            "pins": {
+              "a": "IO_NB_A0",
+              "b": "IO_WB_B0",
+              "c": "IO_EA_A1",
+              "clk": "IO_SB_A8",
+              "d": "IO_NA_A2",
+              "q": "IO_EB_B1"
+            },
+            "recovered_wires": 205,
+            "routing": "independent",
+            "sites": [
+              [
+                "dff",
+                102,
+                99,
+                1
+              ],
+              [
+                "lut",
+                97,
+                65,
+                2
+              ]
+            ]
+          },
+          "revision": "peppercorn-1.15-worst_spd-tree-2",
+          "seed": 1,
+          "timing": "not_verified"
+        }
+      },
+      "saved_positions": 2
+    },
+    "7": {
+      "cases": {
+        "baseline": {
+          "coverage": {
+            "arcs": 14,
+            "classes": {
+              "clock": 1,
+              "input": 4,
+              "output": 1
+            },
+            "covered_steps": 25,
+            "missing_arcs": 0,
+            "missing_paths": 4,
+            "missing_routes": 4,
+            "negative_slack": 0,
+            "paths": 6,
+            "routes": 9,
+            "unconstrained": 1
+          },
+          "graph": {
+            "assigned": 454,
+            "bits": 6166960,
+            "paths": {
+              "other_active_inputs": 0,
+              "records": 7003384,
+              "sinks": 9,
+              "switches": 105,
+              "switches_without_delay": 29,
+              "wires": 114
+            },
+            "resources": 16
+          },
+          "image_bytes": 4657,
+          "image_sha256": "16f996eec61edf8105b787238c77ff57f07065a9a4098a090a0c550013020258",
+          "locations": [
+            {
+              "half": 1,
+              "role": "bridge",
+              "tables": [
+                10,
+                0,
+                10
+              ],
+              "x": 107,
+              "y": 128
+            },
+            {
+              "half": 1,
+              "role": "lut",
+              "tables": [
+                6,
+                0,
+                10
+              ],
+              "x": 110,
+              "y": 77
+            },
+            {
+              "half": 2,
+              "role": "dff",
+              "tables": [
+                10,
+                0,
+                10
+              ],
+              "x": 109,
+              "y": 105
+            },
+            {
+              "half": 2,
+              "role": "lut",
+              "tables": [
+                14,
+                0,
+                10
+              ],
+              "x": 111,
+              "y": 37
+            },
+            {
+              "half": 1,
+              "role": "lut",
+              "tables": [
+                8,
+                0,
+                10
+              ],
+              "x": 111,
+              "y": 92
+            }
+          ],
+          "positions": 5,
+          "replay": {
+            "board": "not_run",
+            "clock": "clk",
+            "counts": {
+              "clock": 1,
+              "dff": 1,
+              "input": 4,
+              "logic_lut": 3,
+              "lut": 5,
+              "output": 1,
+              "ram_hold_2048x10": 0
+            },
+            "log": "PASS samples=16\nbench.v:25: $finish called at 1600000 (1ps)\n",
+            "observed_terminals": 12,
+            "pins": {
+              "a": "IO_NB_A0",
+              "b": "IO_WB_B0",
+              "c": "IO_EA_A1",
+              "clk": "IO_SB_A8",
+              "d": "IO_NA_A2",
+              "q": "IO_EB_B1"
+            },
+            "recovered_wires": 225,
+            "routing": "independent",
+            "sites": [
+              [
+                "dff",
+                109,
+                105,
+                2
+              ],
+              [
+                "lut",
+                110,
+                77,
+                1
+              ],
+              [
+                "lut",
+                111,
+                37,
+                2
+              ],
+              [
+                "lut",
+                111,
+                92,
+                1
+              ]
+            ]
+          },
+          "revision": "peppercorn-1.15-worst_spd-composite-1",
+          "seed": 7,
+          "timing": "not_verified"
+        },
+        "recovered": {
+          "coverage": {
+            "arcs": 12,
+            "classes": {
+              "clock": 1,
+              "input": 4,
+              "output": 1
+            },
+            "covered_steps": 23,
+            "missing_arcs": 0,
+            "missing_paths": 4,
+            "missing_routes": 4,
+            "negative_slack": 0,
+            "paths": 6,
+            "routes": 7,
+            "unconstrained": 1
+          },
+          "graph": {
+            "assigned": 419,
+            "bits": 6166960,
+            "paths": {
+              "other_active_inputs": 0,
+              "records": 7003384,
+              "sinks": 7,
+              "switches": 95,
+              "switches_without_delay": 27,
+              "wires": 102
+            },
+            "resources": 12
+          },
+          "image_bytes": 4136,
+          "image_sha256": "a3fd6f2461a7322196979596d44c64b2cc3ec8bfc7a0272dece20ad00b356164",
+          "locations": [
+            {
+              "half": 1,
+              "role": "table_tree:2,2",
+              "tables": [
+                8,
+                14,
+                6
+              ],
+              "x": 96,
+              "y": 65
+            },
+            {
+              "half": 1,
+              "role": "dff",
+              "tables": [
+                10,
+                0,
+                10
+              ],
+              "x": 101,
+              "y": 98
+            },
+            {
+              "half": 1,
+              "role": "bridge",
+              "tables": [
+                10,
+                0,
+                10
+              ],
+              "x": 107,
+              "y": 128
+            }
+          ],
+          "positions": 3,
+          "replay": {
+            "board": "not_run",
+            "clock": "clk",
+            "counts": {
+              "clock": 1,
+              "dff": 1,
+              "input": 4,
+              "logic_lut": 1,
+              "lut": 3,
+              "output": 1,
+              "ram_hold_2048x10": 0
+            },
+            "log": "PASS samples=16\nbench.v:25: $finish called at 1600000 (1ps)\n",
+            "observed_terminals": 10,
+            "pins": {
+              "a": "IO_NB_A0",
+              "b": "IO_WB_B0",
+              "c": "IO_EA_A1",
+              "clk": "IO_SB_A8",
+              "d": "IO_NA_A2",
+              "q": "IO_EB_B1"
+            },
+            "recovered_wires": 203,
+            "routing": "independent",
+            "sites": [
+              [
+                "dff",
+                101,
+                98,
+                1
+              ],
+              [
+                "lut",
+                96,
+                65,
+                1
+              ]
+            ]
+          },
+          "revision": "peppercorn-1.15-worst_spd-tree-2",
+          "seed": 7,
+          "timing": "not_verified"
+        },
+        "swap": {
+          "coverage": {
+            "arcs": 12,
+            "classes": {
+              "clock": 1,
+              "input": 4,
+              "output": 1
+            },
+            "covered_steps": 23,
+            "missing_arcs": 0,
+            "missing_paths": 4,
+            "missing_routes": 4,
+            "negative_slack": 0,
+            "paths": 6,
+            "routes": 7,
+            "unconstrained": 1
+          },
+          "graph": {
+            "assigned": 419,
+            "bits": 6166960,
+            "paths": {
+              "other_active_inputs": 0,
+              "records": 7003384,
+              "sinks": 7,
+              "switches": 95,
+              "switches_without_delay": 27,
+              "wires": 102
+            },
+            "resources": 12
+          },
+          "image_bytes": 4101,
+          "image_sha256": "ee030337774b9ebf0d94eb7887d4ed3c4054209e572901e51451320d669010a7",
+          "locations": [
+            {
+              "half": 1,
+              "role": "table_tree:2,2",
+              "tables": [
+                8,
+                14,
+                6
+              ],
+              "x": 96,
+              "y": 65
+            },
+            {
+              "half": 1,
+              "role": "dff",
+              "tables": [
+                10,
+                0,
+                10
+              ],
+              "x": 101,
+              "y": 98
+            },
+            {
+              "half": 1,
+              "role": "bridge",
+              "tables": [
+                10,
+                0,
+                10
+              ],
+              "x": 107,
+              "y": 128
+            }
+          ],
+          "old_oracle": "FATAL: bench.v:20: after 1: expected 0, got 1",
+          "positions": 3,
+          "replay": {
+            "board": "not_run",
+            "clock": "clk",
+            "counts": {
+              "clock": 1,
+              "dff": 1,
+              "input": 4,
+              "logic_lut": 1,
+              "lut": 3,
+              "output": 1,
+              "ram_hold_2048x10": 0
+            },
+            "log": "PASS samples=16\nbench.v:25: $finish called at 1600000 (1ps)\n",
+            "observed_terminals": 10,
+            "pins": {
+              "a": "IO_WB_B0",
+              "b": "IO_NB_A0",
+              "c": "IO_EA_A1",
+              "clk": "IO_SB_A8",
+              "d": "IO_NA_A2",
+              "q": "IO_EB_B1"
+            },
+            "recovered_wires": 203,
+            "routing": "independent",
+            "sites": [
+              [
+                "dff",
+                101,
+                98,
+                1
+              ],
+              [
+                "lut",
+                96,
+                65,
+                1
+              ]
+            ]
+          },
+          "revision": "peppercorn-1.15-worst_spd-tree-2",
+          "seed": 7,
+          "timing": "not_verified"
+        },
+        "tree": {
+          "coverage": {
+            "arcs": 12,
+            "classes": {
+              "clock": 1,
+              "input": 4,
+              "output": 1
+            },
+            "covered_steps": 23,
+            "missing_arcs": 0,
+            "missing_paths": 4,
+            "missing_routes": 4,
+            "negative_slack": 0,
+            "paths": 6,
+            "routes": 7,
+            "unconstrained": 1
+          },
+          "graph": {
+            "assigned": 419,
+            "bits": 6166960,
+            "paths": {
+              "other_active_inputs": 0,
+              "records": 7003384,
+              "sinks": 7,
+              "switches": 95,
+              "switches_without_delay": 27,
+              "wires": 102
+            },
+            "resources": 12
+          },
+          "image_bytes": 4136,
+          "image_sha256": "a3fd6f2461a7322196979596d44c64b2cc3ec8bfc7a0272dece20ad00b356164",
+          "locations": [
+            {
+              "half": 1,
+              "role": "table_tree:2,2",
+              "tables": [
+                8,
+                14,
+                6
+              ],
+              "x": 96,
+              "y": 65
+            },
+            {
+              "half": 1,
+              "role": "dff",
+              "tables": [
+                10,
+                0,
+                10
+              ],
+              "x": 101,
+              "y": 98
+            },
+            {
+              "half": 1,
+              "role": "bridge",
+              "tables": [
+                10,
+                0,
+                10
+              ],
+              "x": 107,
+              "y": 128
+            }
+          ],
+          "positions": 3,
+          "replay": {
+            "board": "not_run",
+            "clock": "clk",
+            "counts": {
+              "clock": 1,
+              "dff": 1,
+              "input": 4,
+              "logic_lut": 1,
+              "lut": 3,
+              "output": 1,
+              "ram_hold_2048x10": 0
+            },
+            "log": "PASS samples=16\nbench.v:25: $finish called at 1600000 (1ps)\n",
+            "observed_terminals": 10,
+            "pins": {
+              "a": "IO_NB_A0",
+              "b": "IO_WB_B0",
+              "c": "IO_EA_A1",
+              "clk": "IO_SB_A8",
+              "d": "IO_NA_A2",
+              "q": "IO_EB_B1"
+            },
+            "recovered_wires": 203,
+            "routing": "independent",
+            "sites": [
+              [
+                "dff",
+                101,
+                98,
+                1
+              ],
+              [
+                "lut",
+                96,
+                65,
+                1
+              ]
+            ]
+          },
+          "revision": "peppercorn-1.15-worst_spd-tree-2",
+          "seed": 7,
+          "timing": "not_verified"
+        },
+        "truth": {
+          "coverage": {
+            "arcs": 12,
+            "classes": {
+              "clock": 1,
+              "input": 4,
+              "output": 1
+            },
+            "covered_steps": 23,
+            "missing_arcs": 0,
+            "missing_paths": 4,
+            "missing_routes": 4,
+            "negative_slack": 0,
+            "paths": 6,
+            "routes": 7,
+            "unconstrained": 1
+          },
+          "graph": {
+            "assigned": 419,
+            "bits": 6166960,
+            "paths": {
+              "other_active_inputs": 0,
+              "records": 7003384,
+              "sinks": 7,
+              "switches": 95,
+              "switches_without_delay": 27,
+              "wires": 102
+            },
+            "resources": 12
+          },
+          "image_bytes": 4136,
+          "image_sha256": "571f02e85ffdf896ead9672d32464aba0706c4979d2c1b948d6a534dce578c35",
+          "locations": [
+            {
+              "half": 1,
+              "role": "table_tree:2,2",
+              "tables": [
+                8,
+                14,
+                14
+              ],
+              "x": 96,
+              "y": 65
+            },
+            {
+              "half": 1,
+              "role": "dff",
+              "tables": [
+                10,
+                0,
+                10
+              ],
+              "x": 101,
+              "y": 98
+            },
+            {
+              "half": 1,
+              "role": "bridge",
+              "tables": [
+                10,
+                0,
+                10
+              ],
+              "x": 107,
+              "y": 128
+            }
+          ],
+          "old_oracle": "FATAL: bench.v:20: after 7: expected 0, got 1",
+          "positions": 3,
+          "replay": {
+            "board": "not_run",
+            "clock": "clk",
+            "counts": {
+              "clock": 1,
+              "dff": 1,
+              "input": 4,
+              "logic_lut": 1,
+              "lut": 3,
+              "output": 1,
+              "ram_hold_2048x10": 0
+            },
+            "log": "PASS samples=16\nbench.v:25: $finish called at 1600000 (1ps)\n",
+            "observed_terminals": 10,
+            "pins": {
+              "a": "IO_NB_A0",
+              "b": "IO_WB_B0",
+              "c": "IO_EA_A1",
+              "clk": "IO_SB_A8",
+              "d": "IO_NA_A2",
+              "q": "IO_EB_B1"
+            },
+            "recovered_wires": 203,
+            "routing": "independent",
+            "sites": [
+              [
+                "dff",
+                101,
+                98,
+                1
+              ],
+              [
+                "lut",
+                96,
+                65,
+                1
+              ]
+            ]
+          },
+          "revision": "peppercorn-1.15-worst_spd-tree-2",
+          "seed": 7,
+          "timing": "not_verified"
+        }
+      },
+      "saved_positions": 2
+    },
+    "41": {
+      "cases": {
+        "baseline": {
+          "coverage": {
+            "arcs": 14,
+            "classes": {
+              "clock": 1,
+              "input": 4,
+              "output": 1
+            },
+            "covered_steps": 25,
+            "missing_arcs": 0,
+            "missing_paths": 4,
+            "missing_routes": 4,
+            "negative_slack": 0,
+            "paths": 6,
+            "routes": 9,
+            "unconstrained": 1
+          },
+          "graph": {
+            "assigned": 440,
+            "bits": 6166960,
+            "paths": {
+              "other_active_inputs": 0,
+              "records": 7003384,
+              "sinks": 9,
+              "switches": 102,
+              "switches_without_delay": 29,
+              "wires": 111
+            },
+            "resources": 16
+          },
+          "image_bytes": 4440,
+          "image_sha256": "0002e9982df180f4302d2fadab3623212b5c21cd26eadc8016adf732c802e729",
+          "locations": [
+            {
+              "half": 2,
+              "role": "dff",
+              "tables": [
+                10,
+                0,
+                10
+              ],
+              "x": 108,
+              "y": 104
+            },
+            {
+              "half": 1,
+              "role": "bridge",
+              "tables": [
+                10,
+                0,
+                10
+              ],
+              "x": 107,
+              "y": 128
+            },
+            {
+              "half": 1,
+              "role": "lut",
+              "tables": [
+                6,
+                0,
+                10
+              ],
+              "x": 110,
+              "y": 77
+            },
+            {
+              "half": 2,
+              "role": "lut",
+              "tables": [
+                14,
+                0,
+                10
+              ],
+              "x": 111,
+              "y": 37
+            },
+            {
+              "half": 2,
+              "role": "lut",
+              "tables": [
+                8,
+                0,
+                10
+              ],
+              "x": 112,
+              "y": 92
+            }
+          ],
+          "positions": 5,
+          "replay": {
+            "board": "not_run",
+            "clock": "clk",
+            "counts": {
+              "clock": 1,
+              "dff": 1,
+              "input": 4,
+              "logic_lut": 3,
+              "lut": 5,
+              "output": 1,
+              "ram_hold_2048x10": 0
+            },
+            "log": "PASS samples=16\nbench.v:25: $finish called at 1600000 (1ps)\n",
+            "observed_terminals": 12,
+            "pins": {
+              "a": "IO_NB_A0",
+              "b": "IO_WB_B0",
+              "c": "IO_EA_A1",
+              "clk": "IO_SB_A8",
+              "d": "IO_NA_A2",
+              "q": "IO_EB_B1"
+            },
+            "recovered_wires": 223,
+            "routing": "independent",
+            "sites": [
+              [
+                "dff",
+                108,
+                104,
+                2
+              ],
+              [
+                "lut",
+                110,
+                77,
+                1
+              ],
+              [
+                "lut",
+                111,
+                37,
+                2
+              ],
+              [
+                "lut",
+                112,
+                92,
+                2
+              ]
+            ]
+          },
+          "revision": "peppercorn-1.15-worst_spd-composite-1",
+          "seed": 41,
+          "timing": "not_verified"
+        },
+        "recovered": {
+          "coverage": {
+            "arcs": 12,
+            "classes": {
+              "clock": 1,
+              "input": 4,
+              "output": 1
+            },
+            "covered_steps": 22,
+            "missing_arcs": 0,
+            "missing_paths": 4,
+            "missing_routes": 4,
+            "negative_slack": 0,
+            "paths": 6,
+            "routes": 7,
+            "unconstrained": 1
+          },
+          "graph": {
+            "assigned": 404,
+            "bits": 6166960,
+            "paths": {
+              "other_active_inputs": 0,
+              "records": 7003384,
+              "sinks": 7,
+              "switches": 90,
+              "switches_without_delay": 26,
+              "wires": 97
+            },
+            "resources": 12
+          },
+          "image_bytes": 3696,
+          "image_sha256": "c8401b9c72a23cc65486a59e3c121c3146c19362da838af8515e8469b64e39b9",
+          "locations": [
+            {
+              "half": 2,
+              "role": "table_tree:2,2",
+              "tables": [
+                8,
+                14,
+                6
+              ],
+              "x": 95,
+              "y": 65
+            },
+            {
+              "half": 1,
+              "role": "dff",
+              "tables": [
+                10,
+                0,
+                10
+              ],
+              "x": 101,
+              "y": 98
+            },
+            {
+              "half": 1,
+              "role": "bridge",
+              "tables": [
+                10,
+                0,
+                10
+              ],
+              "x": 107,
+              "y": 128
+            }
+          ],
+          "positions": 3,
+          "replay": {
+            "board": "not_run",
+            "clock": "clk",
+            "counts": {
+              "clock": 1,
+              "dff": 1,
+              "input": 4,
+              "logic_lut": 1,
+              "lut": 3,
+              "output": 1,
+              "ram_hold_2048x10": 0
+            },
+            "log": "PASS samples=16\nbench.v:25: $finish called at 1600000 (1ps)\n",
+            "observed_terminals": 10,
+            "pins": {
+              "a": "IO_NB_A0",
+              "b": "IO_WB_B0",
+              "c": "IO_EA_A1",
+              "clk": "IO_SB_A8",
+              "d": "IO_NA_A2",
+              "q": "IO_EB_B1"
+            },
+            "recovered_wires": 194,
+            "routing": "independent",
+            "sites": [
+              [
+                "dff",
+                101,
+                98,
+                1
+              ],
+              [
+                "lut",
+                95,
+                65,
+                2
+              ]
+            ]
+          },
+          "revision": "peppercorn-1.15-worst_spd-tree-2",
+          "seed": 41,
+          "timing": "not_verified"
+        },
+        "swap": {
+          "coverage": {
+            "arcs": 12,
+            "classes": {
+              "clock": 1,
+              "input": 4,
+              "output": 1
+            },
+            "covered_steps": 22,
+            "missing_arcs": 0,
+            "missing_paths": 4,
+            "missing_routes": 4,
+            "negative_slack": 0,
+            "paths": 6,
+            "routes": 7,
+            "unconstrained": 1
+          },
+          "graph": {
+            "assigned": 404,
+            "bits": 6166960,
+            "paths": {
+              "other_active_inputs": 0,
+              "records": 7003384,
+              "sinks": 7,
+              "switches": 90,
+              "switches_without_delay": 26,
+              "wires": 97
+            },
+            "resources": 12
+          },
+          "image_bytes": 3666,
+          "image_sha256": "9c96e7fd4eefac0e90c928f9e9ad2e692b5708dbfb9cae59bc5de1279761877f",
+          "locations": [
+            {
+              "half": 2,
+              "role": "table_tree:2,2",
+              "tables": [
+                8,
+                14,
+                6
+              ],
+              "x": 95,
+              "y": 65
+            },
+            {
+              "half": 1,
+              "role": "dff",
+              "tables": [
+                10,
+                0,
+                10
+              ],
+              "x": 101,
+              "y": 98
+            },
+            {
+              "half": 1,
+              "role": "bridge",
+              "tables": [
+                10,
+                0,
+                10
+              ],
+              "x": 107,
+              "y": 128
+            }
+          ],
+          "old_oracle": "FATAL: bench.v:20: after 1: expected 0, got 1",
+          "positions": 3,
+          "replay": {
+            "board": "not_run",
+            "clock": "clk",
+            "counts": {
+              "clock": 1,
+              "dff": 1,
+              "input": 4,
+              "logic_lut": 1,
+              "lut": 3,
+              "output": 1,
+              "ram_hold_2048x10": 0
+            },
+            "log": "PASS samples=16\nbench.v:25: $finish called at 1600000 (1ps)\n",
+            "observed_terminals": 10,
+            "pins": {
+              "a": "IO_WB_B0",
+              "b": "IO_NB_A0",
+              "c": "IO_EA_A1",
+              "clk": "IO_SB_A8",
+              "d": "IO_NA_A2",
+              "q": "IO_EB_B1"
+            },
+            "recovered_wires": 194,
+            "routing": "independent",
+            "sites": [
+              [
+                "dff",
+                101,
+                98,
+                1
+              ],
+              [
+                "lut",
+                95,
+                65,
+                2
+              ]
+            ]
+          },
+          "revision": "peppercorn-1.15-worst_spd-tree-2",
+          "seed": 41,
+          "timing": "not_verified"
+        },
+        "tree": {
+          "coverage": {
+            "arcs": 12,
+            "classes": {
+              "clock": 1,
+              "input": 4,
+              "output": 1
+            },
+            "covered_steps": 22,
+            "missing_arcs": 0,
+            "missing_paths": 4,
+            "missing_routes": 4,
+            "negative_slack": 0,
+            "paths": 6,
+            "routes": 7,
+            "unconstrained": 1
+          },
+          "graph": {
+            "assigned": 404,
+            "bits": 6166960,
+            "paths": {
+              "other_active_inputs": 0,
+              "records": 7003384,
+              "sinks": 7,
+              "switches": 90,
+              "switches_without_delay": 26,
+              "wires": 97
+            },
+            "resources": 12
+          },
+          "image_bytes": 3696,
+          "image_sha256": "c8401b9c72a23cc65486a59e3c121c3146c19362da838af8515e8469b64e39b9",
+          "locations": [
+            {
+              "half": 2,
+              "role": "table_tree:2,2",
+              "tables": [
+                8,
+                14,
+                6
+              ],
+              "x": 95,
+              "y": 65
+            },
+            {
+              "half": 1,
+              "role": "dff",
+              "tables": [
+                10,
+                0,
+                10
+              ],
+              "x": 101,
+              "y": 98
+            },
+            {
+              "half": 1,
+              "role": "bridge",
+              "tables": [
+                10,
+                0,
+                10
+              ],
+              "x": 107,
+              "y": 128
+            }
+          ],
+          "positions": 3,
+          "replay": {
+            "board": "not_run",
+            "clock": "clk",
+            "counts": {
+              "clock": 1,
+              "dff": 1,
+              "input": 4,
+              "logic_lut": 1,
+              "lut": 3,
+              "output": 1,
+              "ram_hold_2048x10": 0
+            },
+            "log": "PASS samples=16\nbench.v:25: $finish called at 1600000 (1ps)\n",
+            "observed_terminals": 10,
+            "pins": {
+              "a": "IO_NB_A0",
+              "b": "IO_WB_B0",
+              "c": "IO_EA_A1",
+              "clk": "IO_SB_A8",
+              "d": "IO_NA_A2",
+              "q": "IO_EB_B1"
+            },
+            "recovered_wires": 194,
+            "routing": "independent",
+            "sites": [
+              [
+                "dff",
+                101,
+                98,
+                1
+              ],
+              [
+                "lut",
+                95,
+                65,
+                2
+              ]
+            ]
+          },
+          "revision": "peppercorn-1.15-worst_spd-tree-2",
+          "seed": 41,
+          "timing": "not_verified"
+        },
+        "truth": {
+          "coverage": {
+            "arcs": 12,
+            "classes": {
+              "clock": 1,
+              "input": 4,
+              "output": 1
+            },
+            "covered_steps": 22,
+            "missing_arcs": 0,
+            "missing_paths": 4,
+            "missing_routes": 4,
+            "negative_slack": 0,
+            "paths": 6,
+            "routes": 7,
+            "unconstrained": 1
+          },
+          "graph": {
+            "assigned": 404,
+            "bits": 6166960,
+            "paths": {
+              "other_active_inputs": 0,
+              "records": 7003384,
+              "sinks": 7,
+              "switches": 90,
+              "switches_without_delay": 26,
+              "wires": 97
+            },
+            "resources": 12
+          },
+          "image_bytes": 3696,
+          "image_sha256": "29f5f7c1ed19b21d2dc5bac6218e6fa9f5cf9cfb6278b2399070091124852480",
+          "locations": [
+            {
+              "half": 2,
+              "role": "table_tree:2,2",
+              "tables": [
+                8,
+                14,
+                14
+              ],
+              "x": 95,
+              "y": 65
+            },
+            {
+              "half": 1,
+              "role": "dff",
+              "tables": [
+                10,
+                0,
+                10
+              ],
+              "x": 101,
+              "y": 98
+            },
+            {
+              "half": 1,
+              "role": "bridge",
+              "tables": [
+                10,
+                0,
+                10
+              ],
+              "x": 107,
+              "y": 128
+            }
+          ],
+          "old_oracle": "FATAL: bench.v:20: after 7: expected 0, got 1",
+          "positions": 3,
+          "replay": {
+            "board": "not_run",
+            "clock": "clk",
+            "counts": {
+              "clock": 1,
+              "dff": 1,
+              "input": 4,
+              "logic_lut": 1,
+              "lut": 3,
+              "output": 1,
+              "ram_hold_2048x10": 0
+            },
+            "log": "PASS samples=16\nbench.v:25: $finish called at 1600000 (1ps)\n",
+            "observed_terminals": 10,
+            "pins": {
+              "a": "IO_NB_A0",
+              "b": "IO_WB_B0",
+              "c": "IO_EA_A1",
+              "clk": "IO_SB_A8",
+              "d": "IO_NA_A2",
+              "q": "IO_EB_B1"
+            },
+            "recovered_wires": 194,
+            "routing": "independent",
+            "sites": [
+              [
+                "dff",
+                101,
+                98,
+                1
+              ],
+              [
+                "lut",
+                95,
+                65,
+                2
+              ]
+            ]
+          },
+          "revision": "peppercorn-1.15-worst_spd-tree-2",
+          "seed": 41,
+          "timing": "not_verified"
+        }
+      },
+      "saved_positions": 2
+    }
+  }
+}

@@ -2,6 +2,8 @@
 
 起点 `3b23d557`。第 197 阶段[原测量](README.md)中，CCGM1A1-FBGA324 的 2,048 × 10 位掩码 RAM 使用原包 B，占 77 个 CPE 槽。按种子 1、7、41，OSS CAD Suite 2027-01-01 占 77、71、70 槽（[原始三臂](../evidence/53189726260/samples.jsonl)）。这轮只判原生两包的行为与硬件，不修改 98 份测量协议。既有套件槽数为固定门槛，不拿不同运行器的等待判胜。
 
+[实测结果与首差](../../../docs/stage-197-ram.md)另列同域路径和外部时序缺项。
+
 ## 先证实模式是否丢失
 
 [树形和寄存包](../../stage187/gm/pack.py)把 schema 改成 2 却沿用 `ram_hold_2048x10`。该旧键在 [schema 1](../../../src/fabric/synth/memory.rs) 隐含高有效写入和掩码。schema 2 按[完整行为签名](../../../src/fabric/description/memory.rs)匹配，需 `ram_hold_2048x10:we-high:mask-high`。预期原表内寄存包 P 的 `device check` 能读数据，实际单端口工程却报缺少匹配的存储几何、行为与写掩码，不能留下半份交付。

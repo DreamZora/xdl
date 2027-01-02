@@ -1,0 +1,13 @@
+{
+  "B-1": {
+    "crc": "bitstream size: 395648 bits\nFailed to process input bitstream: Bitstream Parse Error: crc fail, calculated 0xc7c4 but expecting 0xd64d",
+    "mask": "FATAL: bench.v:24: RAM write mask at 2050",
+    "restored": "PASS samples=4125"
+  },
+  "P2-1": {
+    "crc": "bitstream size: 361696 bits\nFailed to process input bitstream: Bitstream Parse Error: crc fail, calculated 0xc7c4 but expecting 0xd64d",
+    "mask": "FATAL: bench.v:24: RAM write mask at 2050",
+    "restored": "PASS samples=4125"
+  },
+  "initial_value": "FATAL: bench.v:62: RAM word or missing clock at 0"
+}
