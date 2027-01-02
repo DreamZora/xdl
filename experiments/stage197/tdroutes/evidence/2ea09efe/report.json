@@ -1,0 +1,89 @@
+{
+  "calibration": 20,
+  "older_connections": 4,
+  "directed_hops": 37,
+  "distinct_paths": 20,
+  "inconsistent_delay": 0,
+  "varying_bits": 59,
+  "single_arc_candidates": {
+    "1": 29,
+    "3": 6,
+    "2": 8,
+    "4": 8,
+    "0": 8
+  },
+  "selector_candidates": {
+    "1": 32,
+    "2": 13,
+    "3": 6,
+    "4": 8
+  },
+  "overlap_with_lut": 0,
+  "frames_per_image": 1259,
+  "hardware": "not_run",
+  "fit": {
+    "exact": 20
+  },
+  "reserved": {
+    "2453": {
+      "unseen_arcs": 0,
+      "unseen_wires": 0,
+      "unseen_paths": 0,
+      "predicted": 59,
+      "wrong": 0,
+      "unknown": {},
+      "outside_changes": 0,
+      "delta": 26,
+      "exact": true,
+      "truth_0962": "1286",
+      "truth_8963": "9287"
+    },
+    "3524": {
+      "unseen_arcs": 0,
+      "unseen_wires": 0,
+      "unseen_paths": 0,
+      "predicted": 59,
+      "wrong": 0,
+      "unknown": {},
+      "outside_changes": 0,
+      "delta": 22,
+      "exact": true,
+      "truth_0962": "421c",
+      "truth_8963": "c21d"
+    },
+    "4235": {
+      "unseen_arcs": 0,
+      "unseen_wires": 0,
+      "unseen_paths": 0,
+      "predicted": 59,
+      "wrong": 0,
+      "unknown": {},
+      "outside_changes": 0,
+      "delta": 30,
+      "exact": true,
+      "truth_0962": "2158",
+      "truth_8963": "a159"
+    },
+    "5342": {
+      "unseen_arcs": 0,
+      "unseen_wires": 0,
+      "unseen_paths": 0,
+      "predicted": 59,
+      "wrong": 0,
+      "unknown": {},
+      "outside_changes": 0,
+      "delta": 20,
+      "exact": true,
+      "truth_0962": "1942",
+      "truth_8963": "9943"
+    }
+  },
+  "restored": true,
+  "rejected": [
+    "destination",
+    "destination",
+    "directed hop",
+    "unexplained bit",
+    "command CRC"
+  ]
+}
