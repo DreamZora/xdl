@@ -189,19 +189,40 @@ def faults(audit, reader, raw, owners, other, voltage):
     # Keep ECC and the command checksum valid: reader failure must arise
     # from the selected hardware, not from damaged transport.
     payload, _ = packets.parse(raw)
+    original = reader.ones(payload)
+    u14 = (0x400027, 0, 31)
+    check("U14 configuration bit", reader.bit(u14), 9306160)
+    check("U14 FDRI byte", reader.inv.offsets[u14[0]], 1169580)
+    check("U14 packet byte", len(packets.HEADER) + reader.inv.offsets[u14[0]], 1169640)
+    hclk = {(0x400026, 50, 15), *((0x400027, 50, n) for n in (14, 15, 16))}
+    check("shared HCLK words", {p for p in owners if owners[p] == "HCLK_IOI3_X1Y26"}, hclk)
 
-    def changed(*points):
-        amended = bytes(toggle(reader.inv, payload, *points))
-        trailer = struct.pack(">I", packets.checksum(amended))
-        stream = raw[:len(packets.HEADER)] + amended + raw[-24:-20] + trailer + raw[-16:]
+    def packet(data, points):
+        amended = bytes(toggle(reader.inv, data, *points))
+        crc = struct.pack(">I", packets.checksum(amended))
+        return raw[:len(packets.HEADER)] + amended + raw[-24:-20] + crc + raw[-16:]
+
+    def inject(*points):
+        stream = packet(payload, points)
         data, _ = packets.parse(stream)
         values = reader.ones(data)
+        check("exact data faults", sorted(original ^ values), sorted(points))
+        check("packet restoration", packet(data, points) == raw, True)
+        return data, values
+
+    def changed(*points):
+        data, values = inject(*points)
         verify_bank(values, owners, other, True)
         return reader.decode(data, pads.BASE, False)
 
-    for name in ("IOB_X0Y0", "IOB_X0Y49", "IOB_X0Y28", "IOB_X0Y44", "HCLK_IOI3_X1Y26"):
+    for name in ("IOB_X0Y0", "IOB_X0Y49", "IOB_X0Y28", "IOB_X0Y44"):
         loc = next(p for p, target in owners.items() if target == name)
         audit.reject(name+" STEPDOWN", False, changed, loc)
+    for loc in sorted(hclk):
+        audit.reject("HCLK_IOI3_X1Y26 STEPDOWN", False, changed, loc)
+    # Include both ends of the real frame sequence, the shared check word
+    # and a second change in its frame. Region padding is not data.
+    inject((0, 50, 31), u14, *sorted(hclk), (0x00c0017f, 100, 31))
     audit.reject("other bank changed", 1, changed, min(other))
     audit.reject("K17 receive", False, changed, *voltage["K17"])
     audit.reject("drive", False, changed, *voltage["M19"])

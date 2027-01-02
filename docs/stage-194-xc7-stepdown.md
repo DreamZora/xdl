@@ -30,3 +30,11 @@ done
 [独立检查](../experiments/stage194/targets/xc7_stepdown.py)按[预登记](../experiments/stage194/targets/xc7-stepdown-plan.md)从封装表、网格和位表定位各组成员，再用上游 `bitread -C` 恢复所有帧。查看 `profile-replay/xc7-stepdown/report.json` 的 `membership`、`deliveries` 与 `rejections`。固定的对照程序不参与生产。只有同址同路的三焊球稿才与 LVCMOS33 对照 58 个配置位的变化：两个输入各改一位，输出驱动改两位，其余为上述 54 位。ECC 与命令校验另查。
 
 这是未压缩配置报文的数字观察，不含 START。电气条件、PUDC_B 的可选上拉、时序和整片默认配置均未签核，**不能用于实物下载**。
+
+## 首次故障为什么先报 ECC
+
+[Actions 53269129715](https://github.com/DreamZora/xumi/actions/runs/53269129715) 的 `d5680148` 已读回首个三焊球稿，数据位差为 58。注入 U14 缺位时，独立读取器却先报 `ECC 00400027`（读到 6,658，按受损数据应为 947），还没有检查到目标 `IOB_X0Y0 STEPDOWN`。该轮未通过。
+
+故障在[生成错稿的工具](../experiments/stage194/targets/xc7_combined.py)，不在原生交付。U14 是帧 `0x00400027` 的字 0 位 31，前面 2,891 个实帧和 4 个补帧；在大端命令流中位于字节 `60 + 2,895 × 404 = 1,169,640`。错稿改对了位置，但写回 ECC 时覆盖整个字 50，顺带清除了同帧 HCLK 的位 14、15、16。随后按这个损坏的载荷计算命令 CRC，因此 CRC 正确也不能保证帧校验正确。
+
+改为保留字 50 高 19 位，仅清除和重算低 13 位。[故障检查](../experiments/stage194/targets/xc7_stepdown.py)对每个副本先查命令 CRC、所有帧的 ECC 和区间填充，再要求数据位的精确差集等于指定坐标，撤回后恢复完整报文。单独翻转四个 HCLK 位，另将首帧、U14、HCLK 和末个 RAM 帧放在一次改动中，防止同帧或跨区修改相互覆盖。
