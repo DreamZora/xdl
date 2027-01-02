@@ -1,0 +1,364 @@
+{
+  "candidates": 108,
+  "pairs": [
+    {
+      "group": "adjacent",
+      "position": "x2y56z0",
+      "pads": "2345",
+      "unknown": 27,
+      "contradicted": 25,
+      "first_rejections": 25,
+      "surviving": {
+        "1": 35,
+        "2": 24
+      }
+    },
+    {
+      "group": "adjacent",
+      "position": "x1y56z1",
+      "pads": "2345",
+      "unknown": 27,
+      "contradicted": 2,
+      "first_rejections": 2,
+      "surviving": {
+        "1": 37,
+        "2": 22
+      }
+    },
+    {
+      "group": "adjacent",
+      "position": "x9y56z0",
+      "pads": "2345",
+      "unknown": 27,
+      "contradicted": 25,
+      "first_rejections": 0,
+      "surviving": {
+        "1": 37,
+        "2": 22
+      }
+    },
+    {
+      "group": "adjacent",
+      "position": "x1y35z0",
+      "pads": "2345",
+      "unknown": 27,
+      "contradicted": 25,
+      "first_rejections": 0,
+      "surviving": {
+        "1": 37,
+        "2": 22
+      }
+    },
+    {
+      "group": "far",
+      "position": "x3y54z0",
+      "pads": "2345",
+      "unknown": 27,
+      "contradicted": 25,
+      "first_rejections": 0,
+      "surviving": {
+        "1": 37,
+        "2": 22
+      }
+    },
+    {
+      "group": "far",
+      "position": "x26y18z1",
+      "pads": "2345",
+      "unknown": 27,
+      "contradicted": 25,
+      "first_rejections": 0,
+      "surviving": {
+        "1": 37,
+        "2": 22
+      }
+    },
+    {
+      "group": "boundary",
+      "position": "x2y17z1",
+      "pads": "2345",
+      "unknown": 27,
+      "contradicted": 25,
+      "first_rejections": 0,
+      "surviving": {
+        "1": 37,
+        "2": 22
+      }
+    },
+    {
+      "group": "boundary",
+      "position": "x3y18z0",
+      "pads": "2345",
+      "unknown": 27,
+      "contradicted": 25,
+      "first_rejections": 0,
+      "surviving": {
+        "1": 37,
+        "2": 22
+      }
+    },
+    {
+      "group": "boundary",
+      "position": "x11y36z1",
+      "pads": "2345",
+      "unknown": 27,
+      "contradicted": 25,
+      "first_rejections": 0,
+      "surviving": {
+        "1": 37,
+        "2": 22
+      }
+    },
+    {
+      "group": "boundary",
+      "position": "x14y37z0",
+      "pads": "2345",
+      "unknown": 27,
+      "contradicted": 25,
+      "first_rejections": 0,
+      "surviving": {
+        "1": 37,
+        "2": 22
+      }
+    },
+    {
+      "group": "moves",
+      "position": "x1y56z1",
+      "pads": "2453",
+      "unknown": 27,
+      "contradicted": 2,
+      "first_rejections": 1,
+      "surviving": {
+        "1": 38,
+        "2": 21
+      }
+    },
+    {
+      "group": "moves",
+      "position": "x1y56z1",
+      "pads": "3524",
+      "unknown": 27,
+      "contradicted": 3,
+      "first_rejections": 1,
+      "surviving": {
+        "1": 39,
+        "2": 20
+      }
+    },
+    {
+      "group": "moves",
+      "position": "x1y56z1",
+      "pads": "4235",
+      "unknown": 27,
+      "contradicted": 2,
+      "first_rejections": 0,
+      "surviving": {
+        "1": 39,
+        "2": 20
+      }
+    },
+    {
+      "group": "moves",
+      "position": "x1y56z1",
+      "pads": "5342",
+      "unknown": 27,
+      "contradicted": 1,
+      "first_rejections": 0,
+      "surviving": {
+        "1": 39,
+        "2": 20
+      }
+    },
+    {
+      "group": "moves",
+      "position": "x2y56z0",
+      "pads": "2453",
+      "unknown": 27,
+      "contradicted": 25,
+      "first_rejections": 0,
+      "surviving": {
+        "1": 39,
+        "2": 20
+      }
+    },
+    {
+      "group": "moves",
+      "position": "x2y56z0",
+      "pads": "3524",
+      "unknown": 27,
+      "contradicted": 25,
+      "first_rejections": 0,
+      "surviving": {
+        "1": 39,
+        "2": 20
+      }
+    },
+    {
+      "group": "moves",
+      "position": "x2y56z0",
+      "pads": "4235",
+      "unknown": 27,
+      "contradicted": 25,
+      "first_rejections": 0,
+      "surviving": {
+        "1": 39,
+        "2": 20
+      }
+    },
+    {
+      "group": "moves",
+      "position": "x2y56z0",
+      "pads": "5342",
+      "unknown": 27,
+      "contradicted": 25,
+      "first_rejections": 0,
+      "surviving": {
+        "1": 39,
+        "2": 20
+      }
+    }
+  ],
+  "eliminated": [
+    {
+      "group": "adjacent",
+      "position": "x2y56z0",
+      "pads": "2345",
+      "count": 25
+    },
+    {
+      "group": "adjacent",
+      "position": "x1y56z1",
+      "pads": "2345",
+      "count": 2
+    },
+    {
+      "group": "moves",
+      "position": "x1y56z1",
+      "pads": "2453",
+      "count": 1
+    },
+    {
+      "group": "moves",
+      "position": "x1y56z1",
+      "pads": "3524",
+      "count": 1
+    }
+  ],
+  "excluded": [
+    {
+      "group": "adjacent",
+      "position": "x1y55z0",
+      "pads": "2345",
+      "reason": "directed hop"
+    },
+    {
+      "group": "far",
+      "position": "x7y59z1",
+      "pads": "2345",
+      "reason": "directed hop"
+    },
+    {
+      "group": "far",
+      "position": "x10y57z0",
+      "pads": "2345",
+      "reason": "directed hop"
+    },
+    {
+      "group": "far",
+      "position": "x15y53z1",
+      "pads": "2345",
+      "reason": "directed hop"
+    },
+    {
+      "group": "far",
+      "position": "x18y32z0",
+      "pads": "2345",
+      "reason": "directed hop"
+    },
+    {
+      "group": "far",
+      "position": "x38y4z0",
+      "pads": "2345",
+      "reason": "directed hop"
+    },
+    {
+      "group": "far",
+      "position": "x39y70z1",
+      "pads": "2345",
+      "reason": "directed hop"
+    },
+    {
+      "group": "boundary",
+      "position": "x1y1z1",
+      "pads": "2345",
+      "reason": "directed hop"
+    },
+    {
+      "group": "boundary",
+      "position": "x5y19z1",
+      "pads": "2345",
+      "reason": "directed hop"
+    },
+    {
+      "group": "boundary",
+      "position": "x7y35z0",
+      "pads": "2345",
+      "reason": "directed hop"
+    },
+    {
+      "group": "boundary",
+      "position": "x17y52z1",
+      "pads": "2345",
+      "reason": "directed hop"
+    },
+    {
+      "group": "boundary",
+      "position": "x23y53z0",
+      "pads": "2345",
+      "reason": "directed hop"
+    },
+    {
+      "group": "boundary",
+      "position": "x25y54z1",
+      "pads": "2345",
+      "reason": "directed hop"
+    },
+    {
+      "group": "boundary",
+      "position": "x33y55z0",
+      "pads": "2345",
+      "reason": "directed hop"
+    },
+    {
+      "group": "boundary",
+      "position": "x39y69z0",
+      "pads": "2345",
+      "reason": "directed hop"
+    },
+    {
+      "group": "moves",
+      "position": "x1y55z0",
+      "pads": "2453",
+      "reason": "directed hop"
+    },
+    {
+      "group": "moves",
+      "position": "x1y55z0",
+      "pads": "3524",
+      "reason": "directed hop"
+    },
+    {
+      "group": "moves",
+      "position": "x1y55z0",
+      "pads": "4235",
+      "reason": "directed hop"
+    },
+    {
+      "group": "moves",
+      "position": "x1y55z0",
+      "pads": "5342",
+      "reason": "directed hop"
+    }
+  ],
+  "restored": true
+}
