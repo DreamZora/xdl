@@ -10,6 +10,18 @@ from ..tdpins.compare import run
 from .fixtures import source, fixture
 
 
+LOCAL = {
+    "x15y29": ("x15y29z0", "x15y29z2"),
+    "x17y8": ("x17y8z0", "x17y8z2"),
+    "x2y2": ("x2y2z1", "x2y2z2"),
+    "x19y31": ("x19y31z1", "x19y31z2"),
+}
+REMOTE = {key: ("x2y3z1", tile+"z2") for key, tile in
+          (("column","x2y2"), ("neighbor","x3y2"), ("vertical","x15y29"),
+           ("horizontal","x17y8"), ("diagonal","x19y30"))}
+REMOTE["east"] = ("x19y30z1", "x19y31z2")
+
+
 def positions(group):
     for tile in ("x2y3","x3y2","x19y30"):
         for z in range(4):
@@ -24,7 +36,7 @@ def main():
     collect = sub.add_parser("collect")
     for field in ("out","td-root","license-dir"):
         collect.add_argument("--"+field,type=Path,required=True)
-    collect.add_argument("--group", choices=("initial","fixed","routed","unpacked","placed","pairs"),required=True)
+    collect.add_argument("--group", choices=("initial","fixed","routed","unpacked","placed","pairs","local","remote"),required=True)
     control = sub.add_parser("identity")
     for name in ("original","reload","out"):
         control.add_argument("--"+name,type=Path,required=True)
@@ -36,6 +48,7 @@ def main():
             task.add_argument("--training",type=Path,nargs=4,required=True)
             task.add_argument("--more",type=Path)
             task.add_argument("--transfers",type=Path,nargs="+")
+            task.add_argument("--fanout", choices=("local","remote"))
         if key == "check":
             task.add_argument("--transfers",type=Path,nargs="+",required=True)
     args = cli.parse_args()
@@ -46,7 +59,7 @@ def main():
     args.out.mkdir()
     if args.action == "collect":
         from .__main__ import build
-        if args.group in ("unpacked","placed","pairs"):
+        if args.group in ("unpacked","placed","pairs","local","remote"):
             from .fixtures import ordinary
             text = ordinary(0).replace("    wire global_clk;\n","").replace(
                 "    EG_LOGIC_BUFG spine (.i(clk), .o(global_clk));\n","").replace("posedge global_clk","posedge clk")
@@ -55,6 +68,14 @@ def main():
                 return build(args,args.out/"pair",text,adc,False)
             group = args.group
             args.group = "unpacked"
+            if group in ("local", "remote"):
+                samples = LOCAL if group == "local" else REMOTE
+                for key, sites in samples.items():
+                    placed = adc+"".join(f"set_inst_assignment {{value_reg[{i}]}} {{location = {site};}}\n"
+                                         for i, site in enumerate(sites))
+                    if build(args, args.out/key, text, placed, False):
+                        return 1
+                return 0
             for key,(tile,lanes) in pairs().items():
                 if (key=="pair") != (group=="placed"):
                     continue
@@ -96,10 +117,12 @@ def main():
             for design in cases:
                 reader.extend(["--ro-bind",(directory/design/"td/design.pnl").resolve(),"/lessons/"+design])
         samples = pairs()
-        if args.more is None:
+        if args.fanout:
+            samples = LOCAL if args.fanout == "local" else REMOTE
+        elif args.more is None:
             samples = {"pair":samples["pair"]}
         for name in samples:
-            root = args.initial if name=="pair" else args.more
+            root = args.initial if args.fanout or name=="pair" else args.more
             reader.extend(["--ro-bind",(root/name).resolve(),"/runs/"+name])
         save_report(args.out/"cases.json",json.dumps(samples)+"\n")
         reader.extend(["--ro-bind",args.out/"cases.json","/cases.json"])

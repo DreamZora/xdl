@@ -79,7 +79,10 @@ def variants():
         original = payload((root/"td/design.bit").read_bytes())
         rows,terms,nets = endpoints(text,True)
         paths = connect(rows,terms)
-        terminals = [f"{tile}.slice[{z}].clk" for z in lanes]
+        if "z" in tile:
+            terminals = [f"{site[:-2]}.slice[{site[-1]}].clk" for site in (tile, lanes)]
+        else:
+            terminals = [f"{tile}.slice[{z}].clk" for z in lanes]
         check(set(paths)==set(terminals) and set(terms.values())=={"CLK"}, "requested sites")
         check(all(track(path)=="0" for path in paths.values()),"original path")
         choices = {}
@@ -130,6 +133,8 @@ def variants():
                 pattern = "".join(str(int(bit in toggles[k])) for k in (1,2,3))
                 observed[pattern][bit] = pins.at(original,bit)
             result["patterns"] = {k:len(v) for k,v in sorted(observed.items())}
+            if "z" in tile and tile[:-2] != lanes[:-2]:
+                continue
             check(result["patterns"]=={"011":4,"101":4,"001":6,"111":6}, "branch patterns")
             if tile in fields:
                 check(observed==fields[tile], "different slice within half")
