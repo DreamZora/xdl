@@ -262,7 +262,7 @@ impl Context<'_> {
             let route = &self.wiring.routes[id];
             let cell = route.to;
             let clock = self.wiring.clocks.get(&route.net).copied();
-            let (mode, table) = self.view.cells[cell];
+            let (_, mode, table) = self.view.cells[cell];
             let endpoint = &self.circuit.cells[cell].name;
             let pin = mode.physical(route.to_pin);
             let minimum = table.and_then(|t| t.pulse.get(pin));
@@ -419,8 +419,15 @@ impl Context<'_> {
                     self.circuit.cells[arc.cell].name, arc.from, arc.to
                 ));
             }
-            segments.push(json!({"cell":arc.cell,"from":arc.from,"to":arc.to,
-                "kind":role,"delay_ps":delay}));
+            let mut segment = json!({"cell":arc.cell,"from":arc.from,"to":arc.to,
+                "kind":role,"delay_ps":delay});
+            if role == "comb" && delay == Some(0) {
+                let owner = self.view.pad_sources[&arc.cell];
+                let (name, mode, _) = self.view.cells[owner];
+                segment["included_in_tcq"] =
+                    json!({"mode":name,"cell":owner,"pin":mode.physical("Q")});
+            }
+            segments.push(segment);
         }
         let insertion = |index: usize, pin: &str, rising: bool, min: bool| {
             let cell = &self.circuit.cells[index];
