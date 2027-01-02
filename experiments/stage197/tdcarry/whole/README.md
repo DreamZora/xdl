@@ -94,3 +94,16 @@ taskset -c 3 python3 -B -m experiments.stage197.tdcarry.whole.control \
 ```
 
 第一条用 `tdclock/5db6a3ee` 的触发器极性定位和 `tdclock/217761e7` 的常量使能整组控制。未用脚对照取自 `tdcarry/transport-cmd-pads-1`。第二条不挂载目标设计的 TD 位流、布局与接线，也不挂载目标设计的原生交付。只使用原器件站点、另存的控制训练码及坐标校准输入，在本机新目录写出按物理站点名组织的观测字段 `extra.json`。每个寄存器的两种复位状态使用同一个使能字段。同片两个活动状态重复要求相同值，按不同位置计。只适用于本实验中已证明恒使能的站点；不能应用到任意有使能输入的触发器。
+
+```sh
+taskset -c 3 python3 -B -m experiments.stage197.tdcarry.whole.increments \
+    --archive "$ARCHIVE" --out "$ARCHIVE/tdcarry/whole-taps-new" \
+    --routes 4 --modes 1 --mode-ownership \
+    --combined 8=reset,ties,output,routes,modes,helper,taps
+taskset -c 3 python3 -B -m experiments.stage197.tdcarry.whole.increments \
+    --archive "$ARCHIVE" --out "$ARCHIVE/tdcarry/whole-enables-new" \
+    --routes 4 --modes 1 --mode-ownership \
+    --combined 9=reset,ties,output,routes,modes,helper,taps,enables
+```
+
+第 8、9 份合包额外核对 `modes-taps-check-1/data/extra.json`，第 9 份再核对 `whole-fields-1/extra.json`。控制字 38 位全部置一，没有可删去的零；遗漏零写的反例由同一审核入口对复位组执行。
