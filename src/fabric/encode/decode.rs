@@ -2,7 +2,7 @@
 //! all derived fields, but cannot tell whether a compatible site was in use.
 use super::{encode_packed, Config, Frame, Order, Packed, Recipe, Stream};
 use crate::fabric::{configure::Values, Device};
-use std::sync::Arc;
+use std::{collections::HashMap, sync::Arc};
 
 #[derive(Debug)]
 pub struct Readback {
@@ -53,6 +53,7 @@ struct Packet<'a> {
     overhead: usize,
     outer: usize,
     last: bool,
+    alternative: usize,
 }
 
 fn integer(data: &[u8]) -> Option<usize> {
@@ -138,9 +139,50 @@ fn plan(recipe: &Recipe, bits: usize) -> Result<Vec<Packet<'_>>, String> {
             overhead,
             outer,
             last,
+            alternative: index + 1,
         });
     }
+    index_alternatives(&mut packets);
     Ok(packets)
+}
+
+// Once the first packet of a run matches, skipping that run leaves the
+// same input at the cursor. Its next consumer must have compatible fixed
+// bytes. Chain equal tags backwards, stopping at mandatory packets or a
+// change of field offsets. All actual matches still go through payload().
+fn index_alternatives(packets: &mut [Packet<'_>]) {
+    let mut tags = HashMap::new();
+    let mut shape = None;
+    let mut boundary = packets.len();
+    let mut end = boundary;
+    for i in (0..packets.len()).rev() {
+        let f = packets[i].frame;
+        if f.when.is_none() {
+            shape = None;
+        } else {
+            if i > 0 && packets[i - 1].frame.when == f.when {
+                continue; // Only a run's first packet can consume the cursor.
+            }
+            // A trimmed payload may omit fixed trailing zeros. The prefix
+            // is always present, even for a completely trimmed payload.
+            let data = if f.trim { &[][..] } else { f.data.as_slice() };
+            let gap = if data.is_empty() {
+                0
+            } else {
+                usize::from(f.length) + 2 * usize::from(f.header_checksum)
+            };
+            let layout = (f.prefix.len(), gap, data.len());
+            if shape != Some(layout) {
+                shape = Some(layout);
+                boundary = end;
+                tags = HashMap::new();
+            }
+            packets[i].alternative = tags
+                .insert((f.prefix.as_slice(), data), i)
+                .unwrap_or(boundary);
+        }
+        end = i;
+    }
 }
 
 #[derive(Clone, Copy)]
@@ -254,12 +296,17 @@ pub fn decode(device: &Device, image: &[u8]) -> Result<Readback, String> {
             });
             if complete {
                 if condition.is_some() {
-                    choices.push((end, before, count));
+                    choices.push((packets[start].alternative, before, count));
                 }
             } else {
                 if condition.is_none() {
                     furthest = furthest.max((image.len() - before.len(), start));
                     break;
+                }
+                // If only a later member failed, the first tag still
+                // constrains the next run at this unchanged cursor.
+                if chosen.len() > count {
+                    end = packets[start].alternative;
                 }
                 input = before;
                 chosen.truncate(count);

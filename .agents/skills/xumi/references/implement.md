@@ -26,6 +26,14 @@
 
 若时序表把一个实测延迟分成相邻的两段，`timing_analysis.routes[].covered` 指出结构段与同一路径上实际计时的开关。没有有效归属的段仍在 `missing`，不可直接补零。比较两次时序报告前先核对数据包修订、布线和镜像。
 
+## 从镜像区分写零和省略
+
+```sh
+"$x" device inspect "$DATA_ROOT/hx1k-tq144" --image blink-build/image.bit --bit 0
+```
+
+`matches[0].sent=true` 表示首位已传输，取值另看 `value`。读[条件帧组](../../../../docs/stage-196-inspect.md#多个坐标共用同一条指令)时，未发送或被裁去的零应为 `sent=false`。先查器件修订、命令和坐标；同一坐标可多次出现，整组都要匹配。预算耗尽不能当作镜像有多个解。
+
 ## 改动后在哪里核对
 
 - 只改组合真值或换接收端：用[常驻实现和检查点](physical-edits.md)，看实际重用的站点和开关；比较[整网与支路重布](routing.md)时固定输入和种子。
