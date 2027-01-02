@@ -14,19 +14,21 @@ def main():
     cli = argparse.ArgumentParser(description=__doc__)
     for field in ("td-root", "license-dir", "out"):
         cli.add_argument("--" + field, type=Path, required=True)
-    cli.add_argument("group", choices=("train", "held", "edit", "moves", "turn", "outputs"))
+    cli.add_argument("group", choices=("train", "held", "edit", "moves", "turn", "outputs", "neighbor"))
     args = cli.parse_args()
     if any(args.out.resolve().is_relative_to(p.resolve()) for p in (args.td_root, args.license_dir)):
         cli.error("keep results outside TD")
     os.umask(0o077)
     args.out.mkdir()
-    if args.group in ("turn", "outputs"):
-        for output in ([10] if args.group == "turn" else [11,12,13]):
-            for order in ("3425", "4523"):
+    if args.group in ("turn", "outputs", "neighbor"):
+        which = args.group == "neighbor"
+        outputs = {"turn": [10], "outputs": [11,12,13], "neighbor": [10,11,12,13]}
+        for output in outputs[args.group]:
+            for order in (("3452", "4532") if which else ("3425", "4523")):
                 for table in ("0962", "F69D"):
-                    prefix = "" if output == 10 else f"{output}/"
+                    prefix = "" if args.group == "turn" else f"{output}/"
                     if collect(args, f"{prefix}{order}/{table}", table, order,
-                               location="x1y57z1", output=output):
+                               location="x1y57z0" if which else "x1y57z1", output=output):
                         return 1
         return 0
     if args.group == "moves":
