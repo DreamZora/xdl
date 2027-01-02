@@ -168,6 +168,32 @@ impl Fixture {
         d
     }
 
+    fn falling_register(&mut self, index: usize) {
+        self.device.schema = 2;
+        let modes = &mut self.bindings["modes"];
+        modes["negative"] = modes["register"].clone();
+        modes["negative"]["kind"] = json!("dff_falling");
+        let cells = &mut self.bindings["scenarios"]["corners"]["slow"]["cells"];
+        cells["negative"] = cells["register"].clone();
+        self.bindings["sites"][index]["mode"] = json!("negative");
+        self.circuit.cells[index].kind = "dff_falling".into();
+        self.device.sites[index].kind = "dff_falling".into();
+    }
+
+    fn merge_input(&mut self, net: Net, from: Wire, wire_ps: [u32; 2], arc_ps: [u32; 2]) {
+        self.bindings["modes"]["merge"] = json!({
+            "kind":"truth:0111","ports":{"I0":"x","I1":"z","O":"y"},"timing":{}
+        });
+        self.bindings["sites"][3]["mode"] = json!("merge");
+        self.device.sites[3].kind = "truth:0111".into();
+        self.device.sites[3].pins.insert("I1".into(), 8);
+        self.circuit.cells[3].kind = "truth:0111".into();
+        self.circuit.cells[3].inputs.insert("I1".into(), net);
+        self.bindings["scenarios"]["corners"]["slow"]["cells"]["merge"] =
+            json!({"comb":{"x":{"y":[7,50]},"z":{"y":arc_ps}}});
+        self.route(net, from, 8, "shortcut", wire_ps);
+    }
+
     fn run(&self, ir: &TimingIr) -> Result<Value, String> {
         self.device
             .configure(&self.graph, &self.circuit, &self.pins, &self.layout)?;
@@ -294,6 +320,95 @@ fn a_conditional_fall_does_not_suppress_the_default_rise() {
 }
 
 #[test]
+fn opposite_register_edges_use_the_high_or_low_phase_not_half_the_period() {
+    // Rise at 10 ps, fall at 90 ps. Setup uses the next capture; hold uses
+    // the previous one. The full-period margins are +84 ps and +2 ps.
+    for (falling, rise, gap, setup, hold) in
+        [(4, true, "80", "-36", "122"), (2, false, "120", "4", "82")]
+    {
+        let mut design = Fixture::sequential();
+        design.falling_register(falling);
+        let report = design.report();
+        let path = report["paths"]
+            .as_array()
+            .unwrap()
+            .iter()
+            .find(|p| p["class"] == "same_clock")
+            .unwrap();
+        assert_eq!(path["budget_ps"], gap);
+        assert_eq!(path["delay_ps"], 112);
+        let latest = row(&report, "slow", "end", "setup");
+        assert_eq!(latest["launch_rising"], rise);
+        assert_eq!(latest["capture_rising"], !rise);
+        assert_eq!(latest["reference_ps"], gap);
+        assert_eq!(latest["slack_ps"], setup);
+        assert_eq!(row(&report, "slow", "end", "hold")["slack_ps"], hold);
+    }
+}
+
+#[test]
+fn reconverging_launch_edges_keep_both_targets_and_their_own_clock_delays() {
+    let mut design = Fixture::sequential();
+    // Share a clock conductor and equal data delays. Only the sampling
+    // transition distinguishes the two arrivals at the same D terminal.
+    design.cell(
+        "register",
+        "other",
+        &[("CLK", 0, 1), ("D", 4, 9)],
+        &[("Q", 5, 10)],
+    );
+    design.falling_register(5);
+    design.merge_input(5, 10, [4, 15], [7, 50]);
+    let corner = &mut design.bindings["scenarios"]["corners"]["slow"];
+    corner["clock_edges"] = json!([{"switch":"launch","bit":0,"value":true,
+        "rising":false,"delay_ps":[12,16]}]);
+    let active = design.report();
+    let checks = &active["scenarios"]["corners"]["slow"]["checks"];
+    let metrics = objectives(&active).unwrap();
+    // The falling insertion is 10 ps later for both bounds. That turns
+    // setup +4 into -6 ps and hold +82 into +92 ps, not a data-path change.
+    for (rise, check, insertion, slack) in [
+        (true, "setup", 18, "84"),
+        (true, "hold", 10, "2"),
+        (false, "setup", 28, "-6"),
+        (false, "hold", 20, "92"),
+    ] {
+        let target = json!(["slow", "clk", "end", "D", check, rise, true]).to_string();
+        let item = checks
+            .as_array()
+            .unwrap()
+            .iter()
+            .find(|r| r["target"] == target)
+            .unwrap();
+        assert_eq!(item["path"]["launch_ps"], insertion);
+        assert_eq!(metrics.slacks[&target].to_string(), slack);
+    }
+    assert_eq!(active["coverage"]["classes"]["same_clock"], 2);
+    assert_eq!(active["scenarios"]["negative_slack"], 1);
+    let saved = design.bindings["scenarios"]["corners"]["slow"]["switches"]
+        .as_object_mut()
+        .unwrap()
+        .remove("launch")
+        .unwrap();
+    let partial = design.report();
+    let gaps = objectives(&partial).unwrap();
+    assert_eq!(gaps.required, metrics.required);
+    for item in partial["scenarios"]["corners"]["slow"]["checks"]
+        .as_array()
+        .unwrap()
+    {
+        if item["endpoint"] == "end" && item["pin"] == "D" {
+            assert_eq!(
+                item["slack_ps"].is_null(),
+                item["launch_rising"].as_bool().unwrap()
+            );
+        }
+    }
+    design.bindings["scenarios"]["corners"]["slow"]["switches"]["launch"] = saved;
+    assert_eq!(design.report(), active);
+}
+
+#[test]
 fn io_uses_real_reference_edges_and_the_previous_hold_edge() {
     let mut design = Fixture::new();
     design.cell("receive", "d", &[], &[("O", 0, 0)]);
@@ -386,17 +501,7 @@ fn parallel_switch_names_and_actual_site_modes_survive_reordering() {
 #[test]
 fn earliest_and_latest_may_follow_different_branches() {
     let mut design = Fixture::sequential();
-    design.bindings["modes"]["merge"] = json!({
-        "kind":"truth:0111","ports":{"I0":"x","I1":"z","O":"y"},"timing":{}
-    });
-    design.bindings["sites"][3]["mode"] = json!("merge");
-    design.device.sites[3].kind = "truth:0111".into();
-    design.device.sites[3].pins.insert("I1".into(), 8);
-    design.circuit.cells[3].kind = "truth:0111".into();
-    design.circuit.cells[3].inputs.insert("I1".into(), 1);
-    design.bindings["scenarios"]["corners"]["slow"]["cells"]["merge"] =
-        json!({"comb":{"x":{"y":[7,50]},"z":{"y":[3,10]}}});
-    design.route(1, 2, 8, "shortcut", [2, 4]);
+    design.merge_input(1, 2, [2, 4], [3, 10]);
     let combined = design.report();
     assert_eq!(row(&combined, "slow", "end", "setup")["slack_ps"], "84");
     assert_eq!(row(&combined, "slow", "end", "hold")["slack_ps"], "-4");
@@ -429,22 +534,65 @@ fn asynchronous_release_is_not_a_data_setup_arc() {
     design.route(5, 11, 12, "reset_arrival", [6, 17]);
     design.bindings["clock_plan"] =
         json!({"releases":{"rst":{"clock":"clk","rising":true,"min_ps":10,"max_ps":30}}});
-    for (kind, rising) in [("adff_high_0", false), ("adff_low_1", true)] {
+    // Reset polarity chooses the physical release transition, not the
+    // capture edge. The release budget always starts on the rising edge.
+    design.device.schema = 2;
+    for (kind, release_rise, capture_rise, recover, remove, setup) in [
+        ("adff_high_0_falling", false, false, "24", "115", "-36"),
+        ("adff_low_1_falling", true, false, "24", "115", "-36"),
+        ("adff_high_0", false, true, "144", "-5", "84"),
+        ("adff_low_1", true, true, "144", "-5", "84"),
+    ] {
         design.bindings["modes"]["reset"]["kind"] = json!(kind);
         design.device.sites[4].kind = kind.into();
         design.circuit.cells[4].kind = kind.into();
         let report = design.report();
         let recovery = row(&report, "slow", "end", "recovery");
-        assert_eq!(recovery["slack_ps"], "144");
-        assert_eq!(recovery["path"]["release_rising"], rising);
-        assert_eq!(row(&report, "slow", "end", "removal")["slack_ps"], "-5");
-        assert_eq!(row(&report, "slow", "end", "setup")["slack_ps"], "84");
+        assert_eq!(recovery["slack_ps"], recover);
+        assert_eq!(recovery["path"]["release_rising"], release_rise);
+        assert_eq!(recovery["capture_rising"], capture_rise);
+        assert_eq!(row(&report, "slow", "end", "removal")["slack_ps"], remove);
+        assert_eq!(row(&report, "slow", "end", "setup")["slack_ps"], setup);
     }
     let removal = &mut design.bindings["scenarios"]["corners"]["slow"]["cells"]["reset"]["removal"];
     *removal = json!({});
     assert!(row(&design.report(), "slow", "end", "removal")["slack_ps"].is_null());
     design.bindings["clock_plan"] = Value::Null;
     assert!(row(&design.report(), "slow", "end", "recovery")["slack_ps"].is_null());
+}
+
+#[test]
+fn a_sampled_table_uses_the_falling_branch_for_both_capture_and_launch() {
+    let mut d = Fixture::new();
+    d.device.schema = 2;
+    d.bindings["modes"]["sample"] = json!({"kind":"registered_table_falling",
+        "ports":{"I0":"address","CLK":"capture","Q":"result"},"timing":{}});
+    let corner = &mut d.bindings["scenarios"]["corners"]["slow"];
+    corner["cells"]["sample"] = json!({"setup":{"address":12},"hold":{"address":5},
+        "tcq":{"result":[5,25]},"pulse":{"capture":[20,30]}});
+    corner["clock_edges"] = json!([{"switch":"branch","bit":0,"value":true,
+        "rising":false,"delay_ps":[12,16]}]);
+    d.cell("osc", "clk", &[], &[("O", 0, 0)]);
+    d.cell("receive", "d", &[], &[("O", 1, 2)]);
+    d.cell(
+        "sample",
+        "held",
+        &[("CLK", 0, 1), ("I0", 1, 2)],
+        &[("Q", 2, 3)],
+    );
+    d.circuit.cells[2].params = vec![0, 1];
+    d.device.sites[2].params = vec![vec![3], vec![5]];
+    d.cell("send", "q", &[("I", 2, 3)], &[]);
+    d.route(0, 0, 1, "branch", [2, 6]);
+    let report = d.report();
+    // Input: 80 + 20 - (25 + 12 + 12), 120 + 2 + 5 - 5 - 28.
+    // Output: 200 - (28 + 25 + 9 + 20), 20 + 5 + 4 - 5.
+    for (name, pin, setup, hold) in [("held", "I0", "51", "94"), ("q", "I", "118", "24")] {
+        let late = row(&report, "slow", name, "setup");
+        assert_eq!(late["pin"], pin);
+        assert_eq!(late["slack_ps"], setup);
+        assert_eq!(row(&report, "slow", name, "hold")["slack_ps"], hold);
+    }
 }
 
 #[test]
