@@ -1,0 +1,16 @@
+module sample(
+    in clk: clock, in we: bit @tile,
+    in rd: uint[4] @tile, in wa: uint[4] @tile, in di: uint[4] @tile,
+    out q: uint[4] @tile
+) {
+    domain tile = rising(clk) reset none
+    sync tile {
+        reg previous: bit
+        ram rows: uint[4] depth 16 init DATA
+        let fetch = !(we | previous)
+        port saved = read_old(rows, rd, fetch)
+        write rows(wa, di, we)
+        next previous = we
+        drive q = saved
+    }
+}

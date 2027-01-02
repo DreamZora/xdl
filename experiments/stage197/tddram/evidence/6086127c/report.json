@@ -1,0 +1,50 @@
+{
+  "held": {
+    "zero": 28,
+    "ones": 36,
+    "low": 1,
+    "high": 1,
+    "affine": 28,
+    "restore": 0
+  },
+  "rejected": [
+    "content first",
+    "content first",
+    "missing field",
+    "WE polarity",
+    "endpoints y_dup_1",
+    "frame 1258 CRC"
+  ],
+  "collision_rejected": true,
+  "restored": true,
+  "frames_per_image": 1259,
+  "native_images": 7,
+  "physical_images": 14,
+  "placement": {
+    "td_accepted": 9,
+    "td_overflow": 7,
+    "direct_conflict_warnings": 1,
+    "unconnected_control_warnings": 4,
+    "allocated_slots": 3,
+    "adjacent_edits": {
+      "neighbor": 0,
+      "edit": 1,
+      "row0": 1,
+      "row32": 1,
+      "rollback": 0,
+      "again": 0
+    },
+    "native_images": 6,
+    "native_local_rejected": true
+  },
+  "events": {
+    "levels": 76,
+    "first_checked": 5,
+    "discrepancies": 0,
+    "unguarded_first_error": 41,
+    "held": 10,
+    "updated": 9,
+    "initial_unknown_rejected": true,
+    "restored": true
+  }
+}

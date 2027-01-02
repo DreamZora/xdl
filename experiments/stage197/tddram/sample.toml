@@ -1,0 +1,77 @@
+# Initial contents only: off-tile capture and guard are abstract, not mapped.
+schema=2
+part="dram_projection"
+package="post_capture"
+revision="dram-r1"
+requires=["memory","fixed","register","frames"]
+bits=4915136
+resources=["m0","m1","ramw","hold0","hold1","hold2","hold3","prev","guard",
+           "clock","we","r0","r1","r2","r3","w0","w1","w2","w3",
+           "d0","d1","d2","d3","q0","q1","q2","q3"]
+wires=["clock","we","previous","fetch","r0","r1","r2","r3","w0","w1","w2","w3",
+       "d0","d1","d2","d3","q0","q1","q2","q3"]
+sites=[
+    {name="pin_clock",mode="beat",x=0,y=0,pad="clock",resources=["clock"],pins={p="clock"}},
+    {name="pin_we",mode="source",x=0,y=1,pad="we",resources=["we"],pins={p="we"}},
+    {name="pin_r0",mode="source",x=0,y=2,pad="r0",resources=["r0"],pins={p="r0"}},
+    {name="pin_r1",mode="source",x=0,y=3,pad="r1",resources=["r1"],pins={p="r1"}},
+    {name="pin_r2",mode="source",x=0,y=4,pad="r2",resources=["r2"],pins={p="r2"}},
+    {name="pin_r3",mode="source",x=0,y=5,pad="r3",resources=["r3"],pins={p="r3"}},
+    {name="pin_w0",mode="source",x=0,y=6,pad="w0",resources=["w0"],pins={p="w0"}},
+    {name="pin_w1",mode="source",x=0,y=7,pad="w1",resources=["w1"],pins={p="w1"}},
+    {name="pin_w2",mode="source",x=0,y=8,pad="w2",resources=["w2"],pins={p="w2"}},
+    {name="pin_w3",mode="source",x=0,y=9,pad="w3",resources=["w3"],pins={p="w3"}},
+    {name="pin_d0",mode="source",x=0,y=10,pad="d0",resources=["d0"],pins={p="d0"}},
+    {name="pin_d1",mode="source",x=0,y=11,pad="d1",resources=["d1"],pins={p="d1"}},
+    {name="pin_d2",mode="source",x=0,y=12,pad="d2",resources=["d2"],pins={p="d2"}},
+    {name="pin_d3",mode="source",x=0,y=13,pad="d3",resources=["d3"],pins={p="d3"}},
+    {name="pin_q0",mode="sink",x=0,y=14,pad="q0",resources=["q0"],pins={p="q0"}},
+    {name="pin_q1",mode="sink",x=0,y=15,pad="q1",resources=["q1"],pins={p="q1"}},
+    {name="pin_q2",mode="sink",x=0,y=16,pad="q2",resources=["q2"],pins={p="q2"}},
+    {name="pin_q3",mode="sink",x=0,y=17,pad="q3",resources=["q3"],pins={p="q3"}},
+    {name="delay",mode="state",x=0,y=21,resources=["prev"],pins={d="we",c="clock",q="previous"}},
+    {name="guard",mode="block",x=0,y=22,resources=["guard"],pins={a="we",b="previous",q="fetch"}},
+    {name="storage",mode="observed",x=1,y=19,base=0,resources=["m0","m1","ramw","hold0","hold1","hold2","hold3"],pins={wclk="clock",rclk="clock",read="fetch",write="we",r0="r0",r1="r1",r2="r2",r3="r3",w0="w0",w1="w1",w2="w2",w3="w3",d0="d0",d1="d1",d2="d2",d3="d3",q0="q0",q1="q1",q2="q2",q3="q3"}}
+]
+
+[recipe]
+order="msb"
+crc="umts"
+block_length=2
+frames=[
+    {data=[0xec,0xf0,4,235]},
+    {source=[0,488],checksum=true,zero_pad=4},
+    {source=[3904,488],repeat={count=1258},reset=true,checksum=true,zero_pad=4}
+]
+
+[modes.beat]
+role="clock"
+output="p"
+[modes.source]
+role="input"
+output="p"
+[modes.sink]
+role="output"
+input="p"
+[modes.state]
+role="register"
+input="d"
+clock="c"
+edge="rising"
+output="q"
+[modes.block]
+role="fixed"
+inputs=["a","b"]
+output="q"
+truth="1000"
+[modes.observed]
+role="memory"
+depth=16
+width=4
+behavior="collision_undefined"
+ports={type="split",read_clock="rclk",write_clock="wclk",read_enable="read",read_address=["r0","r1","r2","r3"],write_address=["w0","w1","w2","w3"]}
+write_enable="write"
+write_active_high=true
+data=["d0","d1","d2","d3"]
+output=["q0","q1","q2","q3"]
+init={offsets="@fields"}
