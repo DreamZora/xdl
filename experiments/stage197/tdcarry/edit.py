@@ -64,7 +64,8 @@ def compare(output):
     controls = json.loads(Path("/first/report.json").read_bytes())["device_bindings"]
     addresses = {w["bit"] for s in controls["sites"]+controls["switches"] for w in s["writes"]}
     check(len(addresses) == 936, "fixed window")
-    output.update(absolute=len(addresses), cases={})
+    output.update(absolute=len(addresses), cases={}, revision=Path("/native/revision.txt").read_text().strip(),
+                  outside=json.loads(Path("/native/rejected.json").read_bytes()))
     for name, key in CASES.items():
         root = Path("/native", name, "delivery")
         pairs, raw, report = read(root)
@@ -89,7 +90,7 @@ def compare(output):
         for lamp in (0, 1):
             check(not feedback.replay(cells, "count", "xumi$sys$release", signature, lamp, terminal),
                   "physical feedback")
-        row = output["cases"][name] = dict(interval=terminal+1, row=key, changed=len(diff),
+        row = output["cases"][name] = dict(interval=terminal+1, row=key, changed=len(diff), mapping=report["mapping"],
                                             image_states=2*feedback.STATES, circuit_states=2*feedback.STATES,
                                             frames=info["frames"])
         if Path("/inputs").exists():

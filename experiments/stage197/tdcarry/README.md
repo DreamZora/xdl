@@ -34,3 +34,18 @@ train=(--original "$D" --fields "$FIELDS" --hand "$HAND" --state "$STATE")
 `10315696` 在 KEY=3 就报 `E_IMPLEMENT`，未交付任何目录。首个紧凑方案重复要求同一只五输入固定门，又在唯一可编程表上发生互斥冲突。另一个候选把仅接计数位 10…13 的表给了位 6 一侧。相同地址若只提供固定等于 3 的功能，[上轮已交付](../../../docs/stage-194-eg4-carry.md)。该例排除了实际硬件不能表达原函数的解释；不能靠增加表、删目标连接、放宽时序或换一个待测工程消除这个失败。
 
 [对照入口](change.py)在前述隔离环境中以同一份 `trained/model/divider` 为基础。复现首差取 `10315696` 的程序，后续修复对照另锁受测修订。执行 `python3 -B -m experiments.stage197.tdcarry.change --out "$NEW/edit" --original "$D" --hand "$HAND" --fields "$FIELDS" generate --kit "$KIT" --part "$NEW/trained/model/divider"`，看 `base/implement.log`；不把私有日志、位置表或厂家接线复制到仓库。
+
+### 复跑参数修改
+
+下例使用 [Actions 53275306876](https://github.com/DreamZora/xumi/actions/runs/53275306876) 的候选程序 `ff3082ec`。FIRST 为前述首稿 `produced/divider/base/delivery`，ADC 指向原灯默认种子 1 的 `inputs/top.adc`。两份原生结果均生成后才能向 TD 提供候选方程。TD 与 LICENSE_DIR 为许可内的本地目录，不向远端传输。
+
+```bash
+edit=(taskset -c 3 python3 -B -m experiments.stage197.tdcarry.change
+    --original "$D" --hand "$HAND" --fields "$FIELDS")
+"${edit[@]}" --out "$NEW/current" generate --kit "$CANDIDATE" --part "$NEW/trained/model/divider"
+check=(compare --production "$NEW/current" --stable "$STABLE" --first "$FIRST")
+"${edit[@]}" --out "$NEW/observed" "${check[@]}" --adc "$ADC"
+taskset -c 3 python3 -B -m experiments.stage197.tdroutes.reencode --mode encode \
+    --td-root "$TD" --license-dir "$LICENSE_DIR" --inputs "$NEW/observed/inputs" --out "$NEW/loaded"
+"${edit[@]}" --out "$NEW/final" "${check[@]}" --vendor "$NEW/loaded"
+```

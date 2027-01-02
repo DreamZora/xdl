@@ -8,14 +8,17 @@ from ...evidence_output import save_report
 from ...stage133bind.sandbox import libs
 from ..td.reports import require
 from ..tdpins.compare import run
-from .native import HERE, REVISION
+from .native import HERE, REVISION as BASELINE
 from .replay import calibration
+
+REVISION = "ff3082ec262ae83e0a6f2df2bba10a59290a2d1892fbdb5ea4fcdca13d972340"
 
 
 def generate(args):
     program = (args.kit/"xumi").resolve(strict=True)
-    require((args.kit/"revision.txt").read_text().strip() == REVISION, "Actions build")
-    save_report(args.out/"revision.txt", REVISION+"\n")
+    revision = (args.kit/"revision.txt").read_text().strip()
+    require(revision in (BASELINE, REVISION), "Actions build")
+    save_report(args.out/"revision.txt", revision+"\n")
     command = [*calibration(args), "--ro-bind", HERE/"model.py", "/model.py",
                "--ro-bind", HERE/"edit.py", "/edit.py", "--ro-bind", args.part.resolve(), "/before",
                "--bind", args.out/"model", "/model", "/usr/bin/python3", "-SB", "/edit.py", "prepare"]
@@ -25,7 +28,7 @@ def generate(args):
     save_report(args.out/"inventory.json", trained.stdout)
     tools = ["--ro-bind", program, "/xumi", *libs([program]), "--chdir", "/work"]
     for model in ("normal", "reversed"):
-        root = args.out/model
+        root = args.out/(model+"-pack")
         root.mkdir()
         proc = run(["--bind", root, "/work", *tools,
                     "--ro-bind", args.out/"model"/(model+".toml"), "/device/device.toml",
@@ -37,9 +40,8 @@ def generate(args):
     for case, key in (("base", 3), ("zero", 0), ("two", 2), ("one", 1),
                       ("outside", 4), ("unchecked", 4), ("reversed", 1), ("restore", 3)):
         root = args.out/case
-        if case != "reversed":
-            root.mkdir()
-        pack = args.out/("reversed" if case == "reversed" else "normal")/"pack"
+        root.mkdir()
+        pack = args.out/("reversed-pack" if case == "reversed" else "normal-pack")/"pack"
         result = run(["--bind", root, "/work", *tools, "--ro-bind", pack, "/device",
                       "--ro-bind", unchecked if case == "unchecked" else source, "/divider.xum",
                       "--ro-bind", (args.part/"base.json").resolve(), "/pins.json",
@@ -75,12 +77,15 @@ def main():
     for name in ("out", "original", "hand", "fields"):
         cli.add_argument("--"+name, type=Path, required=True)
     commands = cli.add_subparsers(required=True)
-    for action, paths in ((generate, ("kit", "part")), (compare, ("production", "stable", "first"))):
-        sub = commands.add_parser(action.__name__)
-        sub.set_defaults(action=action)
-        for name in paths:
-            sub.add_argument("--"+name, type=Path, required=True)
-    data = sub.add_mutually_exclusive_group(required=True)
+    production = commands.add_parser("generate")
+    production.set_defaults(action=generate)
+    for name in ("kit", "part"):
+        production.add_argument("--"+name, type=Path, required=True)
+    check = commands.add_parser("compare")
+    check.set_defaults(action=compare)
+    for name in ("production", "stable", "first"):
+        check.add_argument("--"+name, type=Path, required=True)
+    data = check.add_mutually_exclusive_group(required=True)
     data.add_argument("--adc", type=Path)
     data.add_argument("--vendor", type=Path)
     args = cli.parse_args()
