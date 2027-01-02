@@ -66,10 +66,7 @@ def codes(profiles):
     return original
 
 
-def predict(groups):
-    _, profiles, locate, lut = tiles.derive()
-    original = codes(profiles)
-    previous = {k: sorted(next(iter(v.values()))) for k, v in profiles.items()}
+def extend(profiles):
     extension = Path("/learned/extensions.json")
     if extension.exists():
         for name, offset, values in json.loads(extension.read_bytes()):
@@ -78,6 +75,13 @@ def predict(groups):
                 fields = profiles[name][tuple(src)]
                 check(value in (0, 1) and offset not in fields, "duplicate field")
                 fields[offset] = value
+
+
+def predict(groups):
+    _, profiles, locate, lut = tiles.derive()
+    original = codes(profiles)
+    previous = {k: sorted(next(iter(v.values()))) for k, v in profiles.items()}
+    extend(profiles)
     report = {}
     for group, names in groups.items():
         stats = report[group] = Counter()

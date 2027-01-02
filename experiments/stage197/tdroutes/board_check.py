@@ -96,6 +96,20 @@ def extend(args, reader, src, out):
     if args.separate:
         reader.extend(["--ro-bind", src/"tdroutes/separate.py", "/separate.py"])
     command = ["/usr/bin/python3", "-SB", "/sources.py"]
+    if args.conductors:
+        extended, score, serial, switches = args.conductors
+        groups = dict(training=PILOT+OTHERS+RESERVE+FRESH, held=SERIAL+SWITCHES, fresh=SELECTORS)
+        folders = list(zip(args.learn, (PILOT, OTHERS, RESERVE, FRESH), strict=True))
+        folders += [(serial, SERIAL), (switches, SWITCHES), (args.separate, SELECTORS)]
+        mount(args, reader, src, out, groups, folders)
+        reader.extend(["--ro-bind", extended.resolve()/"fields", "/learned",
+                       "--ro-bind", score.resolve()/"predicted", "/frozen",
+                       "--ro-bind", score.resolve()/"inspected", "/checked",
+                       "--ro-bind", src/"tdroutes/conductors.py", "/conductors.py"])
+        result = run([*reader, "/usr/bin/python3", "-SB", "/conductors.py"], out/"conductors.log")
+        require(result.returncode == 0, "conductor audit failed")
+        save_report(out/"report.json", result.stdout)
+        return
     if args.learn:
         groups = dict(initial=PILOT+OTHERS, reserve=RESERVE, fresh=FRESH)
         inputs = mount(args, reader, src, out, groups, zip(args.learn, (PILOT, OTHERS, RESERVE, FRESH),
