@@ -1,0 +1,27 @@
+{
+  "layouts": 108,
+  "contacts": 316,
+  "blocks": 264600,
+  "sources": 20,
+  "ground": 285,
+  "faults": [
+    "owner conflict",
+    "code mismatch",
+    "code mismatch"
+  ],
+  "selection": {
+    "discriminating": 21,
+    "reserved": 4,
+    "unstable_idle": 8,
+    "ambiguous": 0,
+    "retained": 9,
+    "sources": 3
+  },
+  "bits": 9,
+  "ground_idle": false,
+  "conflicts": 0,
+  "contacts_checked": 294,
+  "repeated_sources": 3,
+  "absolute": 2646,
+  "restored": true
+}
