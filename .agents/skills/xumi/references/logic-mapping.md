@@ -21,6 +21,8 @@ xumi implement compare.xum -P KEY=2 --device-data . --pins pins.json --out two
 
 只有 `ten` 位置可写，期望 `04 00`。改为 KEY=3 并换输出目录，期望 `08 00`。单看资源总数无法确认第 10 至 13 位都能接到唯一的表。
 
+`exact-reserved` 优先把比最小可编程表更小的固定门留给直接接到输出、寄存器或硬块的逻辑。若另一条支路新增反相器后比较器映射有变化，检查反相器服务的实际端点，不要仅按重复的门名判断冲突。
+
 两个输出共用一个位置时，逐个核对站点的 `pins`、`base`、表内 `address` 和 `resources`：
 
 - 两口接同一根输入导线时只能用同一信号。报 `need 9 distinct signals` 而只有 8 根输入线时，应换可容纳的站点组合。

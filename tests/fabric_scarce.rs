@@ -156,6 +156,51 @@ fn the_table_cannot_fix_a_disconnected_or_incompatible_consumer() {
 }
 
 #[test]
+fn a_separate_output_inverter_must_not_replace_comparator_inputs() {
+    let device = PART
+        .replace("wires = [", "wires = [\"inv\",")
+        .replace("resources = [", "resources = [\"inv\",\"aux\",")
+        .replace(
+            "sites = [",
+            r#"sites = [
+    {name="flip",mode="inv",x=1,y=5,resources=["inv"],pins={i="q0",o="inv"}},
+    {name="aux",mode="put",x=2,y=5,resources=["aux"],pad="aux",pins={p="inv"}},
+    {name="unused_mask",mode="mask",x=2,y=6,resources=["inv"],pins={i="q1",j="q0",o="inv"}},
+    {name="unused_xor",mode="xor",x=2,y=7,resources=["inv"],pins={i="q1",j="q2",o="inv"}},
+"#,
+        )
+        + r#"inv={role="fixed",inputs=["i"],output="o",truth="10"}
+xor={role="fixed",inputs=["i","j"],output="o",truth="0110"}
+mask={role="fixed",inputs=["i","j"],output="o",truth="0100"}"#;
+    let part = compile(&device).unwrap();
+    let source = SOURCE
+        .replace("out tick: bit", "out tick: bit, out aux: bit")
+        .replace(
+            "drive tick",
+            "drive aux = !bit_at(count, 0)\n    drive tick",
+        );
+    let mut board: Value = serde_json::from_str(PINS).unwrap();
+    board["pins"]["aux"] = "aux".into();
+    let pins = serde_json::from_value(board["pins"].clone()).unwrap();
+    for key in [3u32, 0, 2, 1, 4, 3] {
+        let design =
+            xumi::compile("side.xum", &source, &[("KEY".into(), key.into())].into()).unwrap();
+        let result = Synthesis {
+            design: &design,
+            timing: &Default::default(),
+        }
+        .run(&part, &pins, 1, None)
+        .unwrap();
+        let sites = placed(&part, &result);
+        assert_eq!(sites.len(), 33);
+        let inv = fixed(sites["flip"], &[sites["q0"].outputs["O"]], 0);
+        assert_eq!(sites["aux"].inputs["I"], inv);
+        assert_eq!(result.image, (1u16 << key).to_le_bytes());
+        assert!(matches(&result.image, 5_996_927 + key * 1024));
+    }
+}
+
+#[test]
 fn a_masked_parity_needs_the_lut_and_the_fixed_gate_even_if_one_lut_would_fit() {
     // The enable cannot reach the LUT. Keep the four-input cut for devices
     // that can route it, but also offer the two-stage solution here.

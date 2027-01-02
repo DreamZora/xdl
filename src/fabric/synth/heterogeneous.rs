@@ -170,29 +170,36 @@ struct Search<'d> {
 }
 
 impl<'d> Search<'d> {
-    fn grow(gates: &[Option<Rc<Cut>>], library: &Library<'d>, prior: Option<Self>) -> Self {
-        let (rows, tree_budget, exact) = match prior {
-            None => (ROW_BUDGET, ROW_BUDGET, false),
-            Some(old) => (old.rows, old.tree_budget, true),
-        };
-        let mut search = Self {
+    fn grow(gates: &[Option<Rc<Cut>>], library: &Library<'d>) -> Self {
+        Self {
             choices: Vec::with_capacity(gates.len()),
-            rows,
-            tree_budget,
-            exact,
+            rows: ROW_BUDGET,
+            tree_budget: ROW_BUDGET,
+            exact: false,
             truncated: false,
-        };
-        for gate in gates {
-            let options = match gate {
-                None => Vec::new(),
-                Some(gate) => search.expand(Rc::clone(gate), library),
-            };
-            search.choices.push(options);
         }
-        search
+        .enumerate(gates, library, None)
     }
 
-    fn expand(&mut self, gate: Rc<Cut>, library: &Library<'d>) -> Vec<Choice<'d>> {
+    fn enumerate(
+        mut self,
+        gates: &[Option<Rc<Cut>>],
+        library: &Library<'d>,
+        reserved: Option<(&[bool], usize)>,
+    ) -> Self {
+        self.choices.clear();
+        for (net, gate) in gates.iter().enumerate() {
+            let min_rows = reserved.map_or(0, |(roots, size)| if roots[net] { 0 } else { size });
+            let options = match gate {
+                None => Vec::new(),
+                Some(gate) => self.expand(Rc::clone(gate), library, min_rows),
+            };
+            self.choices.push(options);
+        }
+        self
+    }
+
+    fn expand(&mut self, gate: Rc<Cut>, library: &Library<'d>, min_rows: usize) -> Vec<Choice<'d>> {
         let mut cuts = vec![Rc::clone(&gate)];
         let mut truncated = false;
         let mut reserve = |rows: usize| {
@@ -253,7 +260,11 @@ impl<'d> Search<'d> {
                         break;
                     }
                 }
-                let fixed = if self.exact {
+                // In the reserved cover only, leave small gates for the
+                // actual consumers instead of assuming every subterm can use one.
+                let fixed = if cut.table.len() < min_rows {
+                    None
+                } else if self.exact {
                     library
                         .fixed
                         .get(&cut.table)
@@ -447,7 +458,7 @@ fn after_cover(roots: &[Cell], picks: &[Pick<'_>], remaining: usize) -> Option<u
 pub(super) fn covers(logic: Network, device: &Device) -> Result<Vec<(String, Circuit)>, String> {
     let library = Library::read(device)?;
     let (cells, gates) = logic.live();
-    let search = Search::grow(&gates, &library, None);
+    let mut search = Search::grow(&gates, &library);
     let mut preferences = vec![
         Preference::Compact,
         Preference::Shallow,
@@ -522,27 +533,49 @@ pub(super) fn covers(logic: Network, device: &Device) -> Result<Vec<(String, Cir
     // evicting the only useful boundary *before* supply is checked. Rebuild
     // the frontier without padding or transposition, only when mixed modes
     // exist and after retaining all ordinary placements and pin variants.
-    if covers.len() < MAX_COVERS
-        && !library.fixed.is_empty()
-        && library.supply.keys().any(|m| matches!(m, Mode::Table(_)))
-        && search.rows > 0
-    {
-        let exact = Search::grow(&gates, &library, Some(search));
-        for (roots, suffix) in plans {
+    let smallest = library.supply.keys().find_map(|m| match m {
+        Mode::Table(rows) => Some(*rows),
+        _ => None,
+    });
+    let Some(size) = smallest.filter(|_| !library.fixed.is_empty()) else {
+        return Ok(covers);
+    };
+    search.exact = true;
+    for reserve in [false, true] {
+        if covers.len() == MAX_COVERS || search.rows == 0 {
+            break;
+        }
+        if reserve && !library.fixed_sizes.iter().any(|&n| n < size) {
+            break;
+        }
+        let consumers = reserve.then(|| {
+            let mut requested = vec![false; gates.len()];
+            for net in cells.iter().flat_map(|c| c.inputs.values()) {
+                requested[*net] = true;
+            }
+            requested
+        });
+        search = search.enumerate(
+            &gates,
+            &library,
+            consumers.as_deref().map(|data| (data, size)),
+        );
+        for (roots, suffix) in plans.clone() {
             for pref in [Preference::Target(4), Preference::Fixed] {
                 if covers.len() == MAX_COVERS {
                     break;
                 }
-                let Ok(picks) = exact.select(roots, &library, pref) else {
+                let Ok(picks) = search.select(roots, &library, pref) else {
                     continue;
                 };
                 let Some(left) = after_cover(roots, &picks, remaining) else {
                     continue;
                 };
                 remaining = left;
-                let candidate = exact.materialize(roots, &picks);
+                let candidate = search.materialize(roots, &picks);
                 if !covers.iter().any(|(_, prior)| *prior == candidate) {
-                    covers.push((format!("exact-{}{suffix}", pref.label()), candidate));
+                    let strategy = if reserve { "exact-reserved" } else { "exact" };
+                    covers.push((format!("{strategy}-{}{suffix}", pref.label()), candidate));
                 }
             }
         }
