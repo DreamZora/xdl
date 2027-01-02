@@ -41,3 +41,54 @@ Xumi 使用普通源级时钟域和两个状态位，每个事件给定时钟、
 `217761e7` 在 x38y4 四个位置均命中三组变化，但同一规则读回历史样本时 690 个有声明的 CE、SR 选择中 54 个与预测不符。对四片而言，有些随常量切换改变的位不一定只由反相及常量选择决定，可能也与入口切换有关；三处交集不足以判定因果。
 
 另在同一 x1y56 交换 c、d 的约束 P4 与 P5，明确要求真正改变物理来源，并核对完整 PNL。各跑原稿、CE 常开、SR 常关与两者同时选择。保留先前预测，不用历史样本拟合更短码。如果只换输入脚就能破坏原假设，记录哪一类变化，不能据删去相反证据后剩下的位推断完整码。
+
+## 受控复跑
+
+[实测说明及未解决的反例](../../../docs/stage-194-eg4-clock.md)。只在获准的本机离线对照中，按 [TD 采集条件](../tddata/README.md#离线复跑)提供 TD_ROOT、TD_LICENSE_DIR。KIT 为 [Actions 53226184791](https://github.com/DreamZora/xumi/actions/runs/53226184791) 的 `pir-linux-x86_64`（`82d32371`）。PRIVATE 是新的私有目录。使用既有归档：
+
+- ORIGINAL 下保留 `package/inventory`、`labels`、`train-7e3453f5`、`pilot-eede0e55`、`others-eede0e55`，依次对应[封装、行标签](../tddata/README.md)、[五对位移](../tddata/sites.md)、[历史 PNL](../tddata/boards.md)两组。若按这些文档在新目录复跑，分别将相同命令输出到上述相对路径；不要改名或覆盖任何历史文件。
+- HISTORY 只指向原始 `20270101-066b90fb`，FIELDS 只指向[十组逻辑表校准](../tdhalves/README.md)的 `prepared/fields.json`。训练和跨址验证不需要 HISTORY；历史样本缺失时不能用新图替代。
+- 四片未约束与约束端口两组原始反例，分别在采集修订 `b4778b87`、`ebede96b` 以 `first` 命令在独立输出目录重演。主组采集为 `92ccea09`，普通 RTL 为 `1401bfeb`、`2aa28e6f`。以下为现行统一入口，分组的验收结果另存：
+
+```bash
+set -eu
+umask 077
+mkdir "$PRIVATE"
+collect() {
+    taskset -c 3 python3 -B -m experiments.stage197.tdclock --group "$1" \
+        --td-root "$TD_ROOT" --license-dir "$TD_LICENSE_DIR" --out "$PRIVATE/$1"
+}
+compare() {
+    taskset -c 3 python3 -B -m experiments.stage197.tdclock.compare "$@"
+}
+origin=(--original "$ORIGINAL" --fields "$FIELDS")
+collect first
+collect train
+compare train "${origin[@]}" --first "$PRIVATE/first" --train "$PRIVATE/train" --out "$PRIVATE/plan"
+collect test
+compare verify --kit "$KIT" --test "$PRIVATE/test" \
+    --prediction "$PRIVATE/plan/prediction.json" --out "$PRIVATE/observed"
+collect behavior
+collect unpacked
+boards=("${origin[@]}" --controls "$PRIVATE/plan/training.json" --history "$HISTORY")
+compare inferred "${boards[@]}" --behavior "$PRIVATE/behavior" --unpacked "$PRIVATE/unpacked" \
+    --out "$PRIVATE/inferred"
+for g in constant both complete third; do collect "$g"; done
+compare constant "${boards[@]}" --first "$PRIVATE/first" --constant "$PRIVATE/constant" \
+    --both "$PRIVATE/both" --complete "$PRIVATE/complete" --third "$PRIVATE/third" \
+    --test "$PRIVATE/test" --out "$PRIVATE/combined" || {
+    echo "Inspect combined/report.json: the archived full-selector comparison failed."
+    exit 1
+}
+```
+
+`constant` 在这批原件上会如实返回 1。核对[原失败](evidence/217761e7/report.json)和私有 `combined/read.log` 后，另运行以下命令，用已生成的两址交集模型检查改脚。该结果不消除历史反例：
+
+```bash
+collect cross
+compare cross --first "$PRIVATE/first" --cross "$PRIVATE/cross" \
+    --codes "$PRIVATE/combined/constants.json" --controls "$PRIVATE/plan/training.json" \
+    --out "$PRIVATE/crossed"
+```
+
+`plan/training.json` 的键为 z 序号，值按 CLKMUX、SRMODE、SRMUX、CEMUX、REG0_REGSET、REG1_REGSET 顺序保存六对「主帧负载 MSB 位号、原稿位值」。原稿分别 CLK、SYNC、SR、CE、RESET、RESET，单独翻转分别为 INV、ASYNC、INV、INV、SET、SET。`plan/prediction.json` 按 `x…y…z…` 保存其他位置。`combined/constants.json` 是额外试验，不能用单独的极性位判断是否选常量。所有这些文件只留本机。验收汇总不含实际位置到位号的映射。
