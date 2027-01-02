@@ -9,3 +9,23 @@
 ## 原候选与扩展接线
 
 `40bc903a` 通过带独立反相输出的用例，但在接线合并之前即不能交付[可编程比较表](../../stage187/logic/scarce.md#多个反馈输出同时使用同一条件)。保留该失败，在可直接从状态取数的候选上先按前述 57 端点验收，再同条件换为[带直通子表和独立来源校准的 73 端点](../../../docs/stage-194-eg4-divider-routing.md#340-种接法复查后为什么只有两个新端点)。原有 57 条路径必须全部保留。后者预期 185 个实际选择、126 个备选、1,947 个路由位，加入 980 个其余位置后应为 2,927 处。两组必须分别由原生工具交付，逐项读回和比较；不从包内声明数量推断已写或已通。变化位置和拒绝条件不变。
+
+## 在隔离环境复跑
+
+KIT 为 [Actions 53278589939](https://github.com/DreamZora/xumi/actions/runs/53278589939) 的 `d1bfd340`；固定原始输入用 [ARCHIVE](../tdroutes/divider/README.md#在授权的-td-对照主机复查)。SELECTORS 指向[取数对照](selector.md)的 `model-input/model/divider`。PADS 指向[焊盘包](../tdpads/README.md)的 `production/model/default`。EDITABLE 为[比较表](README.md#复跑参数修改)中 `current`；从其中只读训练标号和 `model/normal.toml`。PILOT 和 EXPANDED 指向[首个及最后一个路由包](../tdroutes/divider/README.md)的 `data`，VERIFIED 为同一批的来源复核输出。MOVES、EDITS、ADC、FIRST、TD 和 LICENSE_DIR 沿用[分频对照](README.md)。NEW 为空的私有目录，路径均为绝对路径。
+
+```bash
+joint=(taskset -c 3 python3 -B -m experiments.stage197.tdcarry.joint)
+"${joint[@]}" --out "$NEW/data" join --editable "$EDITABLE" --selectors "$SELECTORS" \
+    --pads "$PADS" --pilot "$PILOT" --expanded "$EXPANDED"
+"${joint[@]}" --out "$NEW/native" produce --prepared "$NEW/data" --kit "$KIT"
+"${joint[@]}" --out "$NEW/plans" controls --moves "$MOVES" --edits "$EDITS" \
+    --adc "$ADC" --production "$NEW/native"
+taskset -c 3 python3 -B -m experiments.stage197.tdroutes.reencode --mode encode \
+    --td-root "$TD" --license-dir "$LICENSE_DIR" --inputs "$NEW/plans/inputs" --out "$NEW/loaded"
+"${joint[@]}" --out "$NEW/read" audit --archive "$ARCHIVE" --production "$NEW/native" \
+    --vendor "$NEW/loaded" --extended "$VERIFIED" --reference "$NEW/plans/inputs" \
+    --selectors "$SELECTORS" --first "$FIRST"
+```
+
+先查 `native/status.json` 的拒绝和实际交付，再查 `read/report.json` 的原始与扩展接线。七稿使用同一个物理拓扑，原生工具可以选择不同位置和连线，但不能用换线后的结果证明旧线路的字段正确。

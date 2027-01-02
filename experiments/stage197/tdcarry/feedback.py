@@ -143,7 +143,7 @@ def chain(cells):
     return result
 
 
-def states(cells, bus, release):
+def states(cells, bus, release, init=0):
     local = f"{release}[1]"
     reset_low = bus == "phase"
     pads = {cell.attrs["LOCATION"]: cell for cell in cells.values() if cell.model == "iol"}
@@ -164,7 +164,10 @@ def states(cells, bus, release):
                        SRMUX="INV" if reset_low or sync else "SR").items() <= cell.attrs.items()
                   and cell.pins["clk"] == "clk_dup_1"
                   and cell.pins["sr"] == ("key_n_dup_1" if sync else local), "register controls")
-            check(cell.attrs[f"REG{i}_REGSET"] == ("SET" if sync and not reset_low else "RESET"),
+            preset = sync and not reset_low
+            if signal.startswith(bus+"["):
+                preset = init >> int(signal[len(bus)+1:-1]) & 1
+            check(cell.attrs[f"REG{i}_REGSET"] == ("SET" if preset else "RESET"),
                   "reset value")
             selector = cell.attrs[f"REG{i}_SD"]
             check(signal not in regs and selector in ("MI", "F"), "register selection")
@@ -208,8 +211,8 @@ def lut(table, args):
     return false ^ (args[-1] & (false ^ lut(high, args[:-1])))
 
 
-def replay(cells, bus, release, signature, lamp, terminal=TERMINAL):
-    pad, regs = states(cells, bus, release)
+def replay(cells, bus, release, signature, lamp, terminal=TERMINAL, init=0):
+    pad, regs = states(cells, bus, release, init)
     nets = {f"{bus}[{i}]": plane for i, plane in enumerate(INPUT)}
     nets.update({ZERO: 0, LAMP: MASK if lamp else 0})
     stages = chain(cells)
