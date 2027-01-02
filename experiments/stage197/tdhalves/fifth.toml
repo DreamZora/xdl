@@ -1,0 +1,14 @@
+[[sites]]
+name = "boundary_e"
+mode = "read"
+pad = "11"
+resources = ["e"]
+x = 0
+y = 4
+pins = {drive="e"}
+
+[[switches]]
+name = "fixed_e"
+from = "e"
+to = "xe"
+writes = []
