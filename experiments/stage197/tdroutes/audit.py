@@ -118,8 +118,14 @@ def main():
                   overlap_with_lut=0, frames_per_image=len(base.data), hardware="not_run")
     result["fit"] = Counter("exact" if compare(case, base, fields, seen, paths)["exact"]
                             else "incomplete" for case in train.values())
+    if Path("/model").exists():
+        from native import model
+        result["compiled"] = model(train, fields)
     if Path("/held").exists():
         validate(result, train, pads, fabric, fields, seen, paths, logic)
+    if Path("/native").exists():
+        from native import check_native
+        result["native"] = check_native(train, fields, logic, pads, fabric)
     print(json.dumps(result, indent=2))
 
 
