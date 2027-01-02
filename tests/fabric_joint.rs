@@ -540,3 +540,58 @@ fn fixed_islands_do_not_spend_the_search_budget_permuting_unreachable_sites() {
     assert_eq!(first.sites, restored.sites);
     assert_eq!(first.routes, restored.routes);
 }
+
+// All odd stages precede all even stages in the input. Placing the odd
+// stages independently admits 9! permutations even after fixing both ends.
+// Only one ordering connects the intervening stages in the right direction.
+#[test]
+fn unplaced_neighbors_constrain_the_order_of_a_long_chain() {
+    let chain = |reverse: bool| {
+        let mut c = Case::new(json!({"A": 20}));
+        c.device.wires = 23;
+        c.graph.edges.resize(23, vec![]);
+        c.pad("source", "input", 0, 0);
+        c.pad("sink", "output", 21, 20);
+        for i in (0..20).step_by(2).chain((1..20).step_by(2)) {
+            c.circuit.cells.push(Cell {
+                name: format!("stage{i}"),
+                kind: "truth:10".into(),
+                inputs: [("I0".into(), i)].into(),
+                outputs: [("O".into(), i + 1)].into(),
+                ..Cell::default()
+            });
+        }
+        for i in (0..20).rev() {
+            c.site(
+                Site {
+                    name: format!("place{i}"),
+                    kind: "truth:10".into(),
+                    pins: [
+                        ("I0".into(), i + u32::from(i >= 10)),
+                        ("O".into(), i + 1 + u32::from(i >= 10)),
+                    ]
+                    .into(),
+                    ..Site::default()
+                },
+                json!({"A":1}),
+            );
+        }
+        c.arc(10, 22, &[1], json!({}));
+        let (from, to) = if reverse { (11, 22) } else { (22, 11) };
+        c.arc(from, to, &[3], json!({}));
+        c
+    };
+    let c = chain(false);
+    let report = c.solve().unwrap();
+    assert!(report.exhaustive);
+    assert_eq!(report.layouts.len(), 1);
+    let layout = &report.layouts[0];
+    assert_eq!(c.used(layout).unwrap(), 20);
+    for i in 0..20 {
+        assert_eq!(layout.sites[2 + i / 2 + (i % 2) * 10], 21 - i);
+    }
+    assert_eq!(layout.routes[&10].len(), 2);
+    let broken = chain(true);
+    assert!(broken.solve().is_err());
+    assert!(broken.used(layout).is_err());
+}
