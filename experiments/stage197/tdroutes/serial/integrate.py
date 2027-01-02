@@ -16,7 +16,7 @@ from tiles import split
 
 
 def load():
-    links, pads, upgrades = {}, {}, {}
+    links, pads, upgrades, exits = {}, {}, {}, {}
     for path in sorted(Path("/extras").glob("*.json")):
         data = json.loads(path.read_bytes())
         for dst, ref in data.get("links",{}).items():
@@ -28,7 +28,10 @@ def load():
         for dst,ref in data.get("upgrades",{}).items():
             check(dst not in upgrades,"repeated upgrade")
             upgrades[dst] = ref
-    return links,pads,upgrades
+        for dst,fields in data.get("exits",{}).items():
+            check(dst not in exits and len(fields)==len(dict(fields))==1,"repeated table exit")
+            exits[dst] = dict(fields)
+    return links,pads,upgrades,exits
 
 
 def exclude_controls(links,locate):
@@ -91,7 +94,7 @@ def extension(step, ref, incoming):
 
 def expand(report, plan, evidence, rows):
     profiles, locate, incoming, proofs, _ = evidence
-    links,pads,upgrades = load()
+    links,pads,upgrades,exits = load()
     if Path("/site-controls.json").exists():
         report["excluded_mode_positions"] = exclude_controls(links,locate)
     branches = {}
@@ -104,7 +107,7 @@ def expand(report, plan, evidence, rows):
         for step in row["steps"]:
             if step["owner"]:
                 requests[step["dst"]] = step
-    check(links.keys()<=requests.keys() and upgrades.keys().isdisjoint(requests), "undeclared contribution")
+    check(links.keys()<=requests.keys(), "undeclared contribution")
     for dst,ref in links.items():
         branches[dst] = extension(requests[dst],ref,incoming)
     pending = {}
@@ -145,18 +148,28 @@ def expand(report, plan, evidence, rows):
             check(plan["active"].setdefault(dst,(src,fields))==(src,fields),"shared route disagreement")
             plan["choices"][dst] = {src:fields}
     terminals = plan["paths"].keys()
+    steps = {s["dst"]:s for row in rows for s in row["steps"]}
+    plan["widened"] = {}
     upgrade_bits = 0
     for dst,ref in upgrades.items():
-        check(dst in terminals and dst not in plan["passes"],"inactive upgrade")
-        step = origin[dst]["steps"][0]
-        check(step["dst"]==dst and step["status"]=="confirmed", "wrong upgrade")
+        check(dst in plan["active"] and dst not in plan["passes"],"inactive upgrade")
+        step = steps[dst]
         values = extension(step,ref,incoming)
         src,old = plan["active"][dst]
-        check(old.items()<=values.items() and len(old)<len(values),"invalid field expansion")
+        check(src==step["src"] and old.items()<values.items(),"invalid field expansion")
+        plan["widened"][dst] = values.keys()-old.keys()
         plan["extras"][dst] = step,ref
         plan["active"][dst] = src,values
         plan["choices"][dst] = {src:values}
         upgrade_bits += len(values)-len(old)
+    check(exits.keys() <= plan["passes"].keys() & plan["active"].keys(),"unused table exit")
+    plan["exits"] = exits
+    for dst,word in exits.items():
+        src,old = plan["active"][dst]
+        check(old.keys().isdisjoint(word) and len(old)==16 and set(word.values())=={1},
+              "exit is not a separate activation")
+        plan["active"][dst] = src,old|word
+        plan["choices"][dst] = {src:old|word}
     signals = {plan["target"][s][2] for s in terminals}
     check(pads.keys() <= ({row["root"] for row in rows} | origin.keys()),"unknown pad")
     plan["pads"] = {k:v for k,v in pads.items() if k in terminals or k in signals}
@@ -184,7 +197,7 @@ def expand(report, plan, evidence, rows):
         fields=len(used), pad_bits=sum(map(len,plan["pads"].values())),
         borrowed=len(plan["active"].keys() & plan["passes"].keys()),
         contributed=len(links), selected=len(plan["extras"]), fixed=sum(not v for _,v in plan["active"].values()),
-        upgrades=len(upgrades), added_to_prior=upgrade_bits,
+        upgrades=len(upgrades), added_to_prior=upgrade_bits, exits=len(exits),
         missing=Counter(v for d in pending.values() for v in d.values()))
 
 
@@ -198,6 +211,7 @@ def decode(plan, image, evidence):
             walked.append(dst)
             if dst in plan["passes"]:
                 bits = read_pass(image,*plan["passes"][dst])
+                bits.update({p:at(image,p) for p in plan.get("exits",{}).get(dst,{})})
             else:
                 bits = {p:at(image,p) for p in next(iter(plan["choices"][dst].values()))}
             matching = [k for k,v in plan["choices"][dst].items() if bits==v]
@@ -232,11 +246,8 @@ def faults(plan, raw, evidence):
     for dst,(step,ref) in plan["extras"].items():
         if ref.get("fixed"):
             continue
-        if step["status"]=="confirmed":
-            x,y,name,key = relative(step["alias"],dst)
-            base = evidence[1](f"x{x}y{y}z0")[0]
-            old = {base+p for p in evidence[0][name][key]}
-            pos = next(p for p in ref["positions"] if p not in old)
+        if dst in plan["widened"]:
+            pos = min(plan["widened"][dst])
         else:
             pos = ref["positions"][0]
         reject("unrecognized or duplicate selector",decode,plan,flip(raw,pos),evidence)
@@ -248,6 +259,9 @@ def faults(plan, raw, evidence):
     for fields in plan["pads"].values():
         reject("pad setting",decode,plan,flip(raw,next(iter(fields))),evidence)
         count["pads"]+=1
+    for fields in plan["exits"].values():
+        reject("unrecognized or duplicate selector",decode,plan,flip(raw,next(iter(fields))),evidence)
+        count["exits"]+=1
     for fields in plan.get("sites",{}).values():
         reject("site setting",decode,plan,flip(raw,next(iter(fields))),evidence)
         count["site_outputs"]+=1
