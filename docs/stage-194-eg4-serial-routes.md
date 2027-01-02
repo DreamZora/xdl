@@ -90,3 +90,7 @@
 读回字节与实际器件声明分开核对。[显式写入复查](../experiments/stage197/tdroutes/serial/evidence/aec319b8b/report.json)中，2,939 个新配置位置里有 1,756 个要求为零。对原稿、删叶、撤回逐一删除每个地址的声明但不改传输，另一组只翻转对应位并修复帧校验，均能区分。复核又查出一项 SR 关闭由原接线显式写零，完整声明中只有一个写入者，不能按站点再加一位。旧版的数值和字节均保留。
 
 另一入口只从[三份非目标串口布局](../experiments/stage197/tdroutes/serial/evidence/b88c089c3/ports.json)核对四个焊盘的七个触点，交接电极映射，不给匿名镜像读取器传实际网或选择路径。
+
+## 借表真值正确，不代表出口已经启用
+
+[第八次交付](../experiments/stage197/tdroutes/serial/evidence/e35d588d5/report.json)使用 `e35d588d5`，在原来 12,707 位以外追加 10 个已占用直通表出口的使能位和 MI3 选源的一位。原有 1,065 个接线目的、所有已查位置和物理出口均不变；三稿中这些位置都增加 11 个实际置一位，核对范围达到 12,718 位。另对十个出口逐一做合法帧校验下的翻转检查，均被拒绝，[恢复仍与原生初稿相同](../experiments/stage197/tdroutes/serial/evidence/e35d588d5/status.json)。
