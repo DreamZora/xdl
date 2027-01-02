@@ -1,0 +1,5 @@
+{
+  "part": "borrowed_tables",
+  "package": "six",
+  "pins": {"clk":"1", "a":"2", "b":"3", "tap_a":"4", "tap_b":"5", "q":"6"}
+}

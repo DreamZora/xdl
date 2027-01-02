@@ -25,3 +25,27 @@
 按[九档精确分数](../../../docs/studies/fabric-profiles.md#九档的可执行判据)逐一核对所有物理解、最差端点、支配关系、首选与次选。将周期收紧到 315 时必须两条路同时借表、主表迁到 C；314 时所有方案不合格，不能留半包。无 C 或任何一个借表资源被占用时亦不能按 315 交付。撤回后字节相同。主逻辑换成与门，异或的 `6666` 只能改为 `8888`，借表和其余布线不能改变。
 
 镜像直接取低位在前的三个 16 位表，随后 a、b 干线各用两位（1 直连，2 借表），两组分支占 52…55，结果开关 56，A、B、C 选择 57…59 独热，60…63 保留。前八字节按 CCITT-FALSE 再写两字节大端校验。独立读回先于报告，按四组主输入和所有无关脚取值重建功能。错一行、换轴、丢支路、双驱动和位置冲突即使修好 CRC 也不能通过。独立校验错误必须另行检出。
+
+## 直接交付与复跑
+
+在仓库根使用同一程序。新建输出目录，分别查看前八个字节。
+
+```sh
+d=experiments/stage188/pass_lut
+out=$(mktemp -d)
+for opt in area-3 balanced-2 timing-3; do
+    xumi implement "$d/bridge_pair.xum" --device-data "$d" --pins "$d/pins.json" \
+        --seed 1 --opt "$opt" --out "$out/$opt"
+    od -An -tx1 -N8 "$out/$opt/image.bit"
+done
+```
+
+应依次看到 `00 00 66 66 00 00 f5 05`、`aa aa 66 66 00 00 f6 05`、`aa aa 00 ff 66 66 fa 09`。A、B 各自都能做逻辑，时序三级时它们承担两条独立的直通。即使报告的逻辑单元数仍然是一，按容量池核对却应是三个位置。
+
+[独立入口](__main__.py)需要带用户命名空间的 Linux、bubblewrap、ldd 和 Python 3.11+。只在 GitHub Actions 的 `validation=pir` 运行，输出目录必须不存在：
+
+```sh
+python3 -B -m experiments.stage188.pass_lut target/release/xumi "$RUNNER_TEMP/hardware/pass-lut"
+```
+
+每次生产隔离于宿主的仓库和参考程序。[检查器](oracle.py)不以报告列出的候选为解集来源，先从图的三处位置和两个二选一枚举，再逐项核对实际交付。额外的 `free` 副本故意漏掉 B 直通的容量，`wrong-axis` 故意把 a 的直通改按第二输入计算；这是**器件作者的错误**，只按用户声明工作的求解器无法自行发现。必须分别由独立占用与镜像回放检出。检查输出的 `report.json` 以及各目录 `process.json` 和 `work/out`。

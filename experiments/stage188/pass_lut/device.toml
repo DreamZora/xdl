@@ -1,0 +1,131 @@
+# Public synthetic model, not silicon data.
+schema = 2
+part = "borrowed_tables"
+package = "six"
+revision = "shared-trunks-1"
+requires = ["logic", "routing", "pools", "scenarios"]
+bits = 64
+recipe = {order="lsb", crc="ccitt_false", frames=[{source=[0,8], checksum=true}]}
+wires = ["clk", "a", "b", "fa", "fb", "ia", "ib", "spare0", "spare1", "z", "tap_a", "tap_b", "q"]
+resources = ["clk", "a", "b", "tap_a", "tap_b", "q", "A", "B", "C"]
+pools = {A=1, B=1, C=1}
+sites = [
+  {name="clk", mode="reference", pad="1", x=0, y=0, resources=["clk"], pins={p="clk"}},
+  {name="a", mode="read", pad="2", x=0, y=1, resources=["a"], pins={p="a"}},
+  {name="b", mode="read", pad="3", x=0, y=2, resources=["b"], pins={p="b"}},
+  {name="tap_a", mode="send", pad="4", x=2, y=1, resources=["tap_a"], pins={p="tap_a"}},
+  {name="tap_b", mode="send", pad="5", x=2, y=2, resources=["tap_b"], pins={p="tap_b"}},
+  {name="q", mode="send", pad="6", x=2, y=3, resources=["q"], pins={p="q"}},
+  {name="A", mode="west", x=1, y=1, resources=["A"], claims={A=1}, base=0, pins={l="ia",r="ib",s="spare0",t="spare1",o="z"}, writes=[{bit=57,value=true}]},
+  {name="B", mode="east", x=1, y=2, resources=["B"], claims={B=1}, base=16, pins={l="ia",r="ib",s="spare0",t="spare1",o="z"}, writes=[{bit=58,value=true}]},
+  {name="C", mode="remote", x=1, y=3, resources=["C"], claims={C=1}, base=32, pins={l="ia",r="ib",s="spare0",t="spare1",o="z"}, writes=[{bit=59,value=true}]},
+]
+
+# An input reaches both loads through a single driver at the fork.
+[[switches]]
+name = "a_direct"
+from = "a"
+to = "fa"
+writes = [{bit=48,value=true}]
+
+[[switches]]
+name = "a_pass"
+from = "a"
+to = "fa"
+claims = {A=1}
+writes = [
+  {bit=49,value=true},
+  {bit=0,value=false}, {bit=1,value=true}, {bit=2,value=false}, {bit=3,value=true},
+  {bit=4,value=false}, {bit=5,value=true}, {bit=6,value=false}, {bit=7,value=true},
+  {bit=8,value=false}, {bit=9,value=true}, {bit=10,value=false}, {bit=11,value=true},
+  {bit=12,value=false}, {bit=13,value=true}, {bit=14,value=false}, {bit=15,value=true},
+]
+
+[[switches]]
+name = "b_direct"
+from = "b"
+to = "fb"
+writes = [{bit=50,value=true}]
+
+[[switches]]
+name = "b_pass"
+from = "b"
+to = "fb"
+claims = {B=1}
+writes = [
+  {bit=51,value=true},
+  {bit=16,value=false}, {bit=17,value=false}, {bit=18,value=false}, {bit=19,value=false},
+  {bit=20,value=false}, {bit=21,value=false}, {bit=22,value=false}, {bit=23,value=false},
+  {bit=24,value=true}, {bit=25,value=true}, {bit=26,value=true}, {bit=27,value=true},
+  {bit=28,value=true}, {bit=29,value=true}, {bit=30,value=true}, {bit=31,value=true},
+]
+
+[[switches]]
+name = "a_tap"
+from = "fa"
+to = "tap_a"
+writes = [{bit=52,value=true}]
+
+# This enticingly short branch would turn off a_tap.
+[[switches]]
+name = "a_cut"
+from = "fa"
+to = "ia"
+writes = [{bit=52,value=false}, {bit=60,value=true}]
+
+[[switches]]
+name = "a_logic"
+from = "fa"
+to = "ia"
+writes = [{bit=53,value=true}]
+
+[[switches]]
+name = "b_tap"
+from = "fb"
+to = "tap_b"
+writes = [{bit=54,value=true}]
+
+[[switches]]
+name = "b_logic"
+from = "fb"
+to = "ib"
+writes = [{bit=55,value=true}]
+
+[[switches]]
+name = "result"
+from = "z"
+to = "q"
+writes = [{bit=56,value=true}]
+
+[modes]
+reference = {role="clock",output="p"}
+read = {role="input",output="p"}
+send = {role="output",input="p"}
+west = {role="logic",inputs=["l","r","s","t"],output="o",result="v",nodes=[{name="v",op="table",address=["l","r","s","t"],start=0}]}
+east = {role="logic",inputs=["l","r","s","t"],output="o",result="v",nodes=[{name="v",op="table",address=["l","r","s","t"],start=0}]}
+remote = {role="logic",inputs=["l","r","s","t"],output="o",result="v",nodes=[{name="v",op="table",address=["l","r","s","t"],start=0}]}
+
+[scenarios]
+source = "synthetic, integer ps"
+hold_scale_ps = 5
+pulse_scale_ps = 5
+
+[scenarios.corners.bench.switches]
+a_direct = [5,830]
+a_pass = [5,100]
+b_direct = [5,475]
+b_pass = [5,110]
+a_tap = [5,10]
+a_cut = [5,6]
+a_logic = [5,10]
+b_tap = [5,10]
+b_logic = [5,10]
+result = [5,10]
+
+[scenarios.corners.bench.cells]
+reference.comb.PAD.p = [5,10]
+read.comb.PAD.p = [5,10]
+send.comb.p.PAD = [5,10]
+west.comb = {l={o=[10,80]},r={o=[10,80]},s={o=[10,80]},t={o=[10,80]}}
+east.comb = {l={o=[10,30]},r={o=[10,30]},s={o=[10,30]},t={o=[10,30]}}
+remote.comb = {l={o=[10,165]},r={o=[10,165]},s={o=[10,165]},t={o=[10,165]}}
