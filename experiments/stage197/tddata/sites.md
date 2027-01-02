@@ -26,3 +26,22 @@
 
 - 仍用原来五处训练与原址的行序，保留失败组作为回归，额外预登记以下 **12 个新位置**：x1y1z1、x2y17z1、x3y18z0、x5y19z1、x7y35z0、x11y36z1、x14y37z0、x17y52z1、x23y53z0、x25y54z1、x33y55z0、x39y69z0。两套各测原表、反相和非对称表，并在 x2y17z1 另用五个标签核对行序。新组的错误列偏移用 x11y36z1。将原中线规则作为故障，必须在第一批失败点和新组的 y17、36、37、52、53 均检出，恢复后原生与 TD 要逐份按全部差分一致。
 - 先生成新的原生交付，再调 TD 生成新组对照。训练阶段只挂原址六稿和五对原训练稿，不读取第一批八个位置中的任何原件。保留全部数据，未测的逻辑模式、路由和时序仍不声称支持。
+
+## 复跑
+
+[结果和边界](../../../docs/stage-194-eg4-sites.md)。沿用[原址的离线条件](README.md#离线复跑)。在原址验证所用的 PRIVATE 下新建以下目录。为保持预测顺序，执行第二个命令后再取得验证稿。复核首批反例请使用 `0809fffb` 的源码及对应命令，不与新读回器互换。
+
+```bash
+acquire=(--td-root "$TD_ROOT" --license-dir "$TD_LICENSE_DIR")
+predict=(--kit "$KIT" --package "$PRIVATE/resources/inventory" --planes "$PRIVATE/planes"
+         --training "$PRIVATE/train" --out "$PRIVATE/forecast")
+python3 -B -m experiments.stage197.tddata.sites "${acquire[@]}" --group train --out "$PRIVATE/train"
+python3 -B -m experiments.stage197.tddata.predict "${predict[@]}"
+for g in test boundaries; do
+    python3 -B -m experiments.stage197.tddata.sites "${acquire[@]}" --group "$g" --out "$PRIVATE/$g"
+done
+python3 -B -m experiments.stage197.tddata.predict "${predict[@]}" \
+    --validation "$PRIVATE/test" --boundaries "$PRIVATE/boundaries"
+```
+
+检查 `forecast/report.json` 中各位置的 `positions_matched`、`matched` 和旧规则的 `former_failed`。只有汇总文件可入库。第一批的原始八址和训练稿在第二轮仍按原件读取。实际批次的先后顺序见报告。
