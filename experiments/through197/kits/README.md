@@ -189,3 +189,9 @@ bash experiments/through197/kits/images.sh gatemate
 | CCGM1A1 显式全零 RAM | 49,456 | 1,101 / 20,130 | 20,562 | 39 / 32 |
 
 显式全零的 RAM 与含数据的 RAM 都发送了整块 5,120 字节；计数器没有该块。未发送位另含普通裁零。两套程序都检查了不带工程的源包与编制包、1,259 帧、9,216 个 RAM 参数和校验正确但地址、ECC 或填充错误的帧。[普通版](evidence/53226188380/physical/models/default/report.json)与[静态 ORC 版](evidence/53226188380/physical/models/static-orc/report.json)的 `frames.image_only` 保留明细。[两套交付](evidence/53226188380/physical.tar.xz)、[解释技能](evidence/53226188380/skill-default.log)、[ORC 技能](evidence/53226188380/skill-static-orc.log)均通过，无板卡或签核结论。
+
+## 专用控制脚与复位优先
+
+[Actions 53231421948](https://github.com/DreamZora/xumi/actions/runs/53231421948) 在 [`2f5ed41d`](evidence/53231421948/revision.txt) 用普通和静态 ORC 程序各执行 19 组定向检查。[控制脚](evidence/53231421948/physical/features/register_controls.json)新增同步清零与异步置一，分别得到 `1f`、`3f`；[独立预期与接线故障](../../../docs/stage-190-reset.md#同时核对停钟反相和关闭使能)覆盖停钟、反相和错误优先级。两套结果一致。
+
+每套另有 [30 份 iCE40](evidence/53231421948/physical/ice40/paired.json) 和 [18 份 GateMate](evidence/53231421948/physical/gatemate/paired.json) 镜像通过无板回放。[完整原件](evidence/53231421948/physical.tar.xz) · [普通技能](evidence/53231421948/skill-default.log) · [静态 ORC 技能](evidence/53231421948/skill-static-orc.log)。
