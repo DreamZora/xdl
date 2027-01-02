@@ -1,0 +1,23 @@
+{
+  "single": {
+    "base": 0,
+    "fall": 1,
+    "negative_enable": 1,
+    "negative_reset": 1,
+    "sync": 1,
+    "preset": 1,
+    "drive4": 4,
+    "drive12": 3,
+    "fast": 1,
+    "pull_led": 1,
+    "float_clock": 1,
+    "schmitt_clock": 2,
+    "float_key": 1,
+    "schmitt_key": 2,
+    "restore": 0
+  },
+  "shared_positions": {
+    "drive4/drive12": 2
+  },
+  "distinct": 18
+}
