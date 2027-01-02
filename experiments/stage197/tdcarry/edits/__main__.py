@@ -7,6 +7,7 @@ from pathlib import Path
 import subprocess
 from time import perf_counter_ns as now
 
+from ....evidence import read_bytes
 from ....evidence_output import save_report
 from ....stage133bind.sandbox import libs
 from ....stage193.__main__ import reply
@@ -18,6 +19,8 @@ from ..connected.__main__ import REVISION
 from ..joint import CASES, mount
 
 HERE = Path(__file__).resolve().parent
+CANDIDATE = "fdd897e9640851e0a6b6b2e61c6330ffe0112ad9b990415b50c64179049f8c68"
+BASE = "f0760fcf3007ba78dfcaf47dcdbf644de95f293a4e67703d1a7c11c47026a795"
 
 
 def design(case, dest):
@@ -26,7 +29,7 @@ def design(case, dest):
             "--seed", "1", "--out", dest]
 
 
-def produce(out, carry, kit):
+def produce(out, carry, kit, revision):
     exe = kit/"xumi"
     device = carry/"connected-16/data"
     setup = ["--ro-bind", exe, "/xumi", *libs([exe]), "--chdir", "/work"]
@@ -129,11 +132,11 @@ def produce(out, carry, kit):
     require(damage.returncode == 0, "damage control")
     single("damaged", "zero", bad, True)
     single("recover", "zero")
-    save_report(out/"samples.json", json.dumps(dict(revision=REVISION, compile_ns=compile_ns,
+    save_report(out/"samples.json", json.dumps(dict(revision=revision, compile_ns=compile_ns,
                 close_ns=close_ns, checkpoint_bytes=saved.stat().st_size, samples=rows), indent=2))
 
 
-def inspect(out, carry, results):
+def inspect(out, carry, results, candidate):
     cmd = inspector()
     mount(cmd, HERE/"audit.py", "audit.py")
     mount(cmd, HERE.parent/"whole/check.py", "whole.py")
@@ -147,6 +150,10 @@ def inspect(out, carry, results):
     mount(cmd, carry/"connected-16", "verified")
     mount(cmd, carry/"join-td-1", "td")
     mount(cmd, carry/"join-plans-2/inputs", "reference")
+    if candidate:
+        baseline = read_bytes(BASE, "experiments/stage197/tdcarry/edits/evidence/79653ced/report.json")
+        save_report(results/"baseline.json", baseline.decode())
+        mount(cmd, results/"baseline.json", "baseline.json")
     mount(cmd, out, "run")
     start = now()
     result = run([*cmd, "/usr/bin/python3", "-SB", "/audit.py"], results/"audit.log")
@@ -161,18 +168,24 @@ def main():
     cli = argparse.ArgumentParser(description=__doc__)
     cli.add_argument("--archive", required=True, type=Path)
     cli.add_argument("--out", required=True, type=Path)
+    cli.add_argument("--candidate-kit", type=Path, help="Actions kit for the fixed-cut rebind revision")
     args = cli.parse_args()
     archive, out = args.archive.resolve(strict=True), args.out.resolve()
     carry, kit = archive/"tdcarry", archive/"eg4-53313691404"
+    revision = REVISION
+    if args.candidate_kit:
+        kit = args.candidate_kit.resolve(strict=True)
+        require(kit.parent == archive, "private kit")
+        revision = CANDIDATE
     require(out.parent == carry and out.name.startswith("connected-edits-"), "private destination")
-    require((kit/"revision.txt").read_text().strip() == REVISION, "Actions revision")
+    require((kit/"revision.txt").read_text().strip() == revision, "Actions revision")
     require(os.sched_getaffinity(0) == {3}, "taskset -c 3")
     os.umask(0o077)
     with (archive/".td-session.lock").open("a") as lock:
         fcntl.flock(lock, fcntl.LOCK_EX)
         out.mkdir()
-        produce(out, carry, kit)
-        inspect(out, carry, out)
+        produce(out, carry, kit, revision)
+        inspect(out, carry, out, revision == CANDIDATE)
 
 
 if __name__ == "__main__":
