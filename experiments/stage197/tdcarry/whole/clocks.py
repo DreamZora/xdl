@@ -117,7 +117,7 @@ def clock_training(profiles, locate):
     return codes
 
 
-def clock_history(names, locate, codes, sr_table):
+def clock_history(names, locate, codes, sr_table, taps):
     counts = Counter()
     samples = set()
     original = locate("x1y56z0")[0]
@@ -128,6 +128,16 @@ def clock_history(names, locate, codes, sr_table):
         used = {p[-3] for p in connect(rows, terms).values() if "slice[" in p[-1]}
         occurrences = classify.drivers(text)
         counts["samples"] += 1
+        for x,y,node in taps:
+            if (x,y,node) in occurrences:
+                role = "selected" if f"x{x}y{y}.clk1" in used else "other"
+            else:
+                role = "not_listed"
+            counts["same_site_"+role] += 1
+            anchor = locate(f"x{x}y{y}z0")[0]
+            values = {p:at(td,anchor+p) for p in next(iter(codes.values()))}
+            if role != "selected":
+                counts["same_site_clock_match"] += int(any(values == codes[0,0,"gclk"+r] for r in "03"))
         for x,y,node in occurrences:
             if node != "clk1" or not tile(x,y):
                 continue
@@ -170,6 +180,10 @@ def audit():
     report = dict(revision=Path("/revision.txt").read_text().strip(), bits=len(previous), cases={})
     codes = clock_training(profiles, locate)
     report["trained"] = dict(sources=len(codes), width=len(next(iter(codes.values()))))
+    if Path("/updated.toml").exists():
+        updated = load("/updated.toml")
+        check(Path("/updated-revision.txt").read_text().strip() == report["revision"], "different build")
+        report["updated"] = dict(bits=len(footprint(updated)), active={})
     for case,(key,init,_,_) in CASES.items():
         root = Path("/"+case)
         text = (root/"check.pnl").read_text()
@@ -185,11 +199,17 @@ def audit():
         if case == "base":
             first = (missing, clock, points, sr)
         check(first[0] == missing and first[1].keys() == clock.keys() and first[3] == sr, "different residue")
+        check(not state["reset"]["different"] and state["intersection"] == 0, "conflicting selector")
+        if "updated" in report:
+            control = delivered(updated, case, key, clock, points, sr, previous, td, report)
+            report["updated"]["active"][case] = control
         report["cases"][case] = state
     files = json.loads(Path("/files.json").read_bytes())
     check(len(files) == len(set(files)) == 180, "history")
     table = json.loads(Path("/constants.json").read_bytes())
-    report["history"] = [clock_history(group, locate, codes, table) for group in (files[:108],files[108:])]
+    report["history"] = [clock_history(group, locate, codes, table, first[1]) for group in (files[:108],files[108:])]
+    for history in report["history"]:
+        check(history["clock_wrong"] == history["relay_wrong"] == history["wrong_reset"] == 0, "history mismatch")
     print(json.dumps(report, indent=2))
 
 
@@ -241,6 +261,51 @@ def prepare():
         json.dump(fields, stream)
     print(json.dumps(dict(previous=len(previous), reset=len(reset), reset_high=sum(reset.values()),
                           clock=12, clock_high=3, branches=len(fields))))
+
+
+def exact(actual, expected):
+    check(actual.keys() == expected.keys(), "missing selector")
+    check(actual == expected, "wrong selector")
+
+
+def delivered(graph, case, key, clock, leaves, reset, prior, td, report):
+    root = Path("/updated", case)
+    image, written = active(graph, root, key)
+    info = json.loads((root/"report.json").read_bytes())["device_bindings"]
+    layout = json.loads((root/"layout.json").read_bytes())
+    by_id = {(s["from"],s["index"]):s for s in info["switches"]}
+    selected = [by_id[tuple(h)] for path in layout["routes"].values() for h in path]
+    expected = {f"x{x}y{y}l{src[2][-1]}" for (x,y,_),src in clock.items()}
+    active_clocks = [s for s in selected if re.fullmatch(r"x\d+y\d+l[03]",s["name"])]
+    active_reset = [s for s in selected if s["name"].startswith("reset") and
+                    re.fullmatch(r"x\d+y\d+_sr[0-3]",info["wires"][s["to"]])]
+    check(len(expected) == len(active_clocks) == 3 and len(active_reset) == 14, "active tap count")
+    matched = {s["name"] for s in active_clocks}
+    check(expected == matched, "wrong active tap")
+    for settings,switches in ((leaves,active_clocks), (reset,active_reset)):
+        extra = {p:v for p,v in settings.items() if p not in prior}
+        actual = {w["bit"]:w["value"] for s in switches for w in s["writes"] if w["bit"] not in prior}
+        exact(actual, extra)
+        values = {p:at(image,p) for p in settings}
+        exact(values, settings)
+        check(settings.items() <= written.items(), "omitted selector write")
+        if case == "base":
+            low = next(p for p,v in extra.items() if v == 0)
+            high = next(p for p,v in extra.items() if v == 1)
+            faults = report["updated"].setdefault("rejected", [])
+            faults.extend([reject("missing selector", exact, {p:v for p,v in actual.items() if p != low}, extra),
+                           reject("wrong selector", exact, actual | {high:0}, extra)])
+            exact(actual, extra)
+    if case == "base":
+        other, = {k for k in ("gclk0","gclk3") if all(src[2] != k for src in clock.values())}
+        wrong = {k[:-1]+other[-1] for k in matched}
+        def users(choices):
+            check(choices == matched, "wrong active tap")
+        faults.extend([reject("wrong active tap", users, wrong),
+                       reject("wrong active tap", users, set(sorted(matched)[1:]))])
+        users(expected)
+    return dict(rail_0=sum(s["name"].endswith("0") for s in active_clocks),
+                       reset=len(active_reset), missing=len(changes(td,image)))
 
 
 if __name__ == "__main__":

@@ -18,6 +18,7 @@ def main():
     cli.add_argument("--combined", type=int, required=True)
     cli.add_argument("--out", type=Path, required=True)
     cli.add_argument("--prepare", action="store_true")
+    cli.add_argument("--delivered", type=int, help="cross-check after adding selectors")
     args = cli.parse_args()
     args.archive = args.archive.resolve(strict=True)
     carry = args.archive/"tdcarry"
@@ -58,6 +59,13 @@ def main():
             mount(cmd, carry/"join-td-1"/case/"td"/file, case+"/"+file)
         for file in ("report.json", "layout.json", "image.bit", "circuit.json"):
             mount(cmd, merged/case/"delivery"/file, case+"/"+file)
+    if args.delivered is not None:
+        updated = carry/f"connected-{args.delivered}"
+        mount(cmd, updated/"data/device.toml", "updated.toml")
+        mount(cmd, updated/"revision.txt", "updated-revision.txt")
+        for case in CASES:
+            for file in ("report.json", "layout.json", "image.bit", "circuit.json"):
+                mount(cmd, updated/case/"delivery"/file, f"updated/{case}/{file}")
     selected = []
     for folder, cases in (("serial-78ce7a43", SERIAL), ("switches-b1f8e2f2", SWITCHES),
                           ("selectors-7aa78a44", SELECTORS), ("boundary-730dd1cb", BOUNDARY),
