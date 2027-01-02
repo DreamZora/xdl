@@ -14,9 +14,12 @@ const SOURCE: &str = include_str!("../experiments/stage197/tdcarry/divider.xum")
 
 fn deliver(part: &Description, source: &str, key: u32) -> Result<Delivery, String> {
     let board: Value = serde_json::from_str(PINS).unwrap();
-    let pins: PinMap = serde_json::from_value(board["pins"].clone()).unwrap();
+    let mut pins: PinMap = serde_json::from_value(board["pins"].clone()).unwrap();
     let design =
         xumi::compile("divider.xum", source, &[("KEY".into(), key.into())].into()).unwrap();
+    if !design.signals.iter().any(|s| s.name == "q") {
+        pins.retain(|key, _| !key.starts_with("q["));
+    }
     Synthesis {
         design: &design,
         timing: &Default::default(),
@@ -30,9 +33,10 @@ fn wiring<'a>(
     part: &'a Description,
     result: &'a Delivery,
     key: u32,
+    probes: bool,
 ) -> BTreeMap<&'a str, &'a Cell> {
     let cells = &result.circuit.cells;
-    assert_eq!(cells.len(), 26 + 27 + 6 + 19 + 1);
+    assert_eq!(cells.len(), if probes { 79 } else { 56 });
     assert_eq!(cells.len(), result.layout.sites.len());
     assert!(result.layout.routes.values().all(Vec::is_empty));
     let sites: BTreeMap<_, _> = result
@@ -67,7 +71,9 @@ fn wiring<'a>(
         assert_eq!(register.name, format!("count[{i}]"));
         assert_eq!(register.kind, "adff_high_0");
         let output = register.outputs["Q"];
-        assert_eq!(sites[format!("q{i}").as_str()].inputs["I"], output);
+        if probes {
+            assert_eq!(sites[format!("q{i}").as_str()].inputs["I"], output);
+        }
         output
     });
     let table = sites["ten"];
@@ -121,6 +127,8 @@ fn wiring<'a>(
 
     let lit = sites["lit"];
     let pad = sites["pad"];
+    assert_eq!(lit.name, "lit");
+    assert_eq!(pad.name, "pad");
     assert_eq!(lit.kind, "adff_high_0");
     assert_eq!(pad.kind, "adff_high_0_ce_high");
     for ff in [lit, pad] {
@@ -203,7 +211,7 @@ fn ten_clear_gates_and_both_lamps_share_one_terminal_on_the_same_edge() {
     let part = compile(PART).unwrap();
     for key in [3, 0, 2, 1] {
         let result = deliver(&part, SOURCE, key).unwrap();
-        let sites = wiring(&part, &result, key);
+        let sites = wiring(&part, &result, key, true);
         let terminal = 5_996_927 + key * 1024;
         let mask = (1 << 23) - 1;
         for count in [0, terminal - 1, terminal, terminal + 1, mask]
@@ -234,7 +242,7 @@ fn ten_clear_gates_and_both_lamps_share_one_terminal_on_the_same_edge() {
     assert_eq!(error.code, "E_CONSTRAINT");
     let unchecked = SOURCE.replace(" where KEY <= 3", "");
     let result = deliver(&part, &unchecked, 4).unwrap();
-    let sites = wiring(&part, &result, 4);
+    let sites = wiring(&part, &result, 4, true);
     assert_eq!(
         next(&sites, &result.image, 6_001_023, false),
         (1 << 12, true, true)
@@ -247,7 +255,7 @@ fn ten_clear_gates_and_both_lamps_share_one_terminal_on_the_same_edge() {
         .join("\n");
     assert!(deliver(&compile(&missing).unwrap(), SOURCE, 3).is_err());
     let restored = deliver(&part, SOURCE, 3).unwrap();
-    let sites = wiring(&part, &restored, 3);
+    let sites = wiring(&part, &restored, 3, true);
     assert_eq!(
         next(&sites, &restored.image, 5_999_999, true),
         (0, false, false)
@@ -304,4 +312,66 @@ and={role="fixed",inputs=["a","b"],output="p",truth="0001"}
             u8::from(x >= 8 && (x & 7).count_ones() & 1 == 1)
         );
     }
+}
+
+#[test]
+fn a_conditional_toggle_leaves_the_only_enable_for_the_output_register() {
+    let part = compile(PART).unwrap();
+    let conditional = SOURCE.replace("tick ^ lit", "tick ? !lit : lit");
+    assert_ne!(conditional, SOURCE);
+    let three = conditional
+        .replace("out q: uint[23] @sys, ", "")
+        .replace("drive q = count", "");
+    assert!(!three.contains("out q:"));
+    let reversed = three.replace(
+        "reg lit: bit = 0\n        reg pad: bit = 0",
+        "reg pad: bit = 0\n        reg lit: bit = 0",
+    );
+    assert_ne!(reversed, three);
+    for (source, probes) in [(&conditional, true), (&three, false), (&reversed, false)] {
+        for key in [3, 0, 2, 1, 3] {
+            let result = deliver(&part, source, key).unwrap();
+            let sites = wiring(&part, &result, key, probes);
+            let terminal = 5_996_927 + key * 1024;
+            for lamp in [false, true] {
+                assert_eq!(
+                    next(&sites, &result.image, terminal, lamp),
+                    (0, !lamp, !lamp)
+                );
+                for bit in 0..23 {
+                    let count = terminal ^ (1 << bit);
+                    assert_eq!(
+                        next(&sites, &result.image, count, lamp),
+                        (count + 1, lamp, lamp)
+                    );
+                }
+            }
+        }
+    }
+    for update in [
+        "tick ? !lit : lit",
+        "!tick ? !lit : pad",
+        "tick ? lit : pad",
+    ] {
+        let fault = three.replace("tick ? !lit : pad", update);
+        assert_ne!(fault, three);
+        assert!(deliver(&part, &fault, 3).is_err(), "{update}");
+    }
+    for (old, new) in [
+        ("en=\"terminal\"", "en=\"lit\""),
+        (
+            "pin=\"en\",active_high=true",
+            "pin=\"en\",active_high=false",
+        ),
+        ("a=\"lit\",p=\"pad_next\"", "a=\"terminal\",p=\"pad_next\""),
+    ] {
+        let device = PART.replace(old, new);
+        assert_ne!(device, PART);
+        assert!(
+            deliver(&compile(&device).unwrap(), &three, 3).is_err(),
+            "{new}"
+        );
+    }
+    let restored = deliver(&part, &three, 3).unwrap();
+    wiring(&part, &restored, 3, false);
 }

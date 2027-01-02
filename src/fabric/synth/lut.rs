@@ -116,6 +116,12 @@ pub(super) struct Network {
     pub cells: Vec<Cell>,
 }
 
+struct Live {
+    keep: Vec<bool>,
+    seen: Vec<bool>,
+    driver: Vec<Option<usize>>,
+}
+
 impl Network {
     pub fn new(limit: usize) -> Self {
         Self {
@@ -323,7 +329,7 @@ impl Network {
         });
     }
 
-    pub fn live(mut self) -> (Vec<Cell>, Vec<Option<Rc<Cut>>>) {
+    fn trace(&self) -> Live {
         // Trace actual output cones, including feedback through state. Do
         // not spend resources on dead local bindings or absorbed LUTs.
         let mut driver = vec![None; self.cuts.len()];
@@ -351,6 +357,15 @@ impl Network {
                 queue.extend(cut.pins.iter().copied());
             }
         }
+        Live { keep, seen, driver }
+    }
+
+    pub fn live_cells(&self) -> Vec<bool> {
+        self.trace().keep
+    }
+
+    pub fn live(mut self) -> (Vec<Cell>, Vec<Option<Rc<Cut>>>) {
+        let Live { keep, seen, driver } = self.trace();
         let cells: Vec<_> = self
             .cells
             .into_iter()
