@@ -1,6 +1,7 @@
 """Measure two loader revisions on the same two GateMate packs, one arm at a time."""
 from collections import Counter
 import json
+from math import sqrt
 import os
 from pathlib import Path
 import platform
@@ -20,7 +21,11 @@ from experiments.stage187.gm.counter import positions
 from experiments.stage197.quality.__main__ import COUNTER_ROLES, NATIVE, native_report, negative
 from experiments.stage197.quality.replay import decode
 
-BASE = "9db860b7c9559f03eecd5a0a1e846dcead946b1da08564731f61d3f5d81e121d"
+BASE = "310d2fcd09410567744f498b88a94664b4b589ae3097e64ff8c8633655b825d1"
+# Device identities recorded in run 53227151553, not the previous P1 package.
+METADATA = {"B": "372c1169117a01b5c37754a7eb33778a630dd40550ab102ba43433cd6f1c1738",
+            "P": "9f07fe60af44f43663fcf66a9796486a3459b61b177eeffac8eec95f51ed27ee"}
+SWITCHES = "3161efd108acb528ac59939a8dc2675e087fddad97e279f3387159aa56b7ae7d"
 NAME = "pulse_count"
 METRICS = ("check_wall_ns", "check_cpu_ns", "check_peak_kib", "wall_ns", "cpu_ns", "peak_kib")
 
@@ -66,6 +71,14 @@ def device_check(prefix, data, row):
     return run.stdout
 
 
+def compare(label, expected, actual):
+    if expected != actual:
+        offset = next((i for i, (a, b) in enumerate(zip(expected, actual)) if a != b),
+                      min(len(expected), len(actual)))
+        raise ValueError(f"{label} differs at byte {offset}: "
+                         f"{expected[offset:offset+8]!r} vs {actual[offset:offset+8]!r}")
+
+
 def measure(prefix, data, out, work, row):
     pack, seed = row["pack"], row["seed"]
     source = out / "inputs"
@@ -79,12 +92,16 @@ def measure(prefix, data, out, work, row):
 
     device = json.loads(receipt)
     require(device["status"] == "ok" and device["revision"] == revision
+            and device["part"] == "ccgm1a1" and device["package"] == "fbga324"
+            and device["schema"] == (1 if pack == "B" else 2) and device["bits"] == 6_166_960
             and device["switches"] == 7_003_384 and device["wires"] == 1_825_443
             and device["sites"] == (41_320 if pack == "B" else 82_280), device)
+    require(device["fabric_sha256"] == METADATA[pack] and device["data_sha256"] == {
+        "device.json": METADATA[pack], "switches.bin": SWITCHES}, ("wrong device input", pack, device))
     require(device["data_sha256"] == json.loads(delivery)["data_sha256"], "different packages")
     path = out / "checks" / f"{pack}.json"
     if path.exists():
-        require(path.read_bytes() == receipt, "device receipt differs")
+        compare(f"{pack} device receipt", path.read_bytes(), receipt)
     else:
         with new_report(path).open("xb") as f:
             f.write(receipt)
@@ -100,10 +117,30 @@ def measure(prefix, data, out, work, row):
     result = out / "products" / pack / str(seed)
     if result.exists():
         for name in (*FILES, "report.json"):
-            require((result / "design" / name).read_bytes() == (chip / name).read_bytes(),
-                    (pack, seed, name, "byte mismatch"))
+            compare(f"{pack}/{seed}/{name}", (result / "design" / name).read_bytes(),
+                    (chip / name).read_bytes())
     else:
         shutil.copytree(work, result)
+
+
+def package_deltas(samples):
+    # Pair by actual round and seed, not by the medians of different runs.
+    rows = []
+    for window, (original, sampled) in enumerate(zip(samples["B"], samples["P"], strict=True), 1):
+        require(len(original) == len(sampled) == ROUNDS, "incomplete package comparison")
+        for i, (before, after) in enumerate(zip(original, sampled, strict=True), 1):
+            seed = SEEDS[(i - 1) % len(SEEDS)]
+            for label, trial in (("B", before), ("P", after)):
+                require(set(trial) == set("ARB") and all(
+                    (r["pack"], r["window"], r["round"], r["seed"], r["arm"]) ==
+                    (label, window, i, seed, arm) for arm, r in trial.items()), "unpaired package trial")
+            baseline, candidate = {}, {}
+            for metric in METRICS:
+                baseline[metric] = (sqrt(after["A"][metric] * after["R"][metric])
+                                    - sqrt(before["A"][metric] * before["R"][metric]))
+                candidate[metric] = after["B"][metric] - before["B"][metric]
+            rows.append(dict(window=window, round=i, seed=seed, baseline=baseline, candidate=candidate))
+    return rows
 
 
 def summarize(samples):
@@ -169,6 +206,12 @@ def main():
     with TemporaryDirectory() as tmp:
         faults = negative(Path(tmp), images, out / "inputs/pins.json")
         save(out / "faults.json", faults)
+    for pack in NATIVE:
+        fault = faults[pack]
+        require("after 1: expected 1, got 2" in fault["swapped"]
+                and fault["recovery"] == "PASS samples=24" and fault["crc"] == "rejected",
+                ("incorrect failure or restoration", pack, fault))
+    save(out / "package-deltas.json", package_deltas(samples))
     save(out / "summary.json", summarize(samples))
 
 
