@@ -15,7 +15,10 @@ def main():
     for name in ("pilot", "others", "history", "out"):
         parser.add_argument("--"+name, type=Path, required=True)
     parser.add_argument("--reload", type=Path)
+    parser.add_argument("--stable", type=Path)
     args = parser.parse_args()
+    if args.stable and not args.reload:
+        parser.error("--stable requires the first --reload")
     os.umask(0o077)
     args.out = args.out.resolve()
     args.out.mkdir()
@@ -35,6 +38,11 @@ def main():
     if not args.reload:
         (args.out/"inputs").mkdir()
         command.extend(["--bind", args.out/"inputs", "/inputs"])
+    elif args.stable:
+        command.extend(["--ro-bind", args.stable.resolve(strict=True), "/stable"])
+    else:
+        (args.out/"second").mkdir()
+        command.extend(["--bind", args.out/"second", "/second"])
     proc = run([*command, "/usr/bin/python3", "-SB", "/systems.py"], args.out/"check.log")
     if proc.stdout:
         save_report(args.out/"report.json", json.dumps(json.loads(proc.stdout), indent=2)+"\n")
