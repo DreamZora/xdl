@@ -33,3 +33,7 @@ SUBSETS="$A/tdcarry/novel-subsets"
 ```
 
 produce 先依次尝试四份原生交付，允许记录 inverse 的联合搜索耗尽以继续做独立对照。probe 固定 KEY=2、原钟，分别测试全零、inverse 各置位单独为 1 及原缩减序列。subsets 再查 29,184 的所有二位、三位和四位置位。audit 只在交付成功时按原生传输回放；未交付的稿单列 TD 回放，不能计作原生通过。原版 audit 保存 audit.json 后以非零状态报告 inverse 未交付。
+
+## 已知两题换图复验（不计新盲题）
+
+5a452ad7 后预登记：保留原 connected-14 的全部判据与失败，再只把 pack、器件声明和同名约束换到 connected-16。其旧七稿已经补齐 1 个复位和 4 个使能位，预期本次 4,405 个绝对位置正确、所有主帧漏写和多写均为零，变位集合与上表相同。仍须四稿全部交付，极小反例和各真子集单列。原始 TD 重载沿用 novel-2，重新生成的用户计划必须逐字节一样。新程序先验 [e4243a6c](https://github.com/DreamZora/xumi/actions/runs/53318443495)，再按相同顺序复查定向可达性候选。
