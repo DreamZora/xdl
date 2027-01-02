@@ -240,6 +240,11 @@ jobs:
       - name: Replay full systems on original device data
         if: inputs.scope == '195'
         run: python3 -B -m experiments.stage195.systems "$XUMI" "$FAMILY" "$RUNNER_TEMP/evidence/systems195" --compare
+      - name: Trace the dedicated HX8K clock and check same-edge setup budgets
+        if: inputs.scope == '195' && matrix.family == 'ice40'
+        run: |
+          python3 -B -m experiments.stage189.coverage.ice_global "$DATA_ROOT" \
+            "$RUNNER_TEMP/evidence/systems195" "$RUNNER_TEMP/evidence/ice-global.json"
       - name: Produce native images in isolation and verify by independent decoding
         if: inputs.scope == 'native'
         id: native
