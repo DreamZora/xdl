@@ -36,3 +36,10 @@ flock -x "$A/.td-session.lock" taskset -c 6 python3 -B -m experiments.stage197.t
 起点 `d0e94fed2`。保留匿名原稿 2,500 次未决。仅对[同接脚另设常一的对照](../controls/README.md)走新增物理来源，不能更改复位类型，不能引入异步按键作数据。若该变体可交付，要求从一份匿名主帧中恢复 461 个接收脚及新导体，反查到实际未占用的表。逐行确认新表全部 16 行，读回器不能获得预期输出值作为采样输入。只在 73 份寄存状态都能解码且原来那条 MI 路径明确到达该表、所有 132,508 次输出和八字节均正确时，才验收这份改稿。
 
 保留同码和断线等原反例。另对辅助表单改一行，修复后须检出未接地址相关性；逐段破坏 MI 新接线须拒绝。另读或派生整表清零的有效帧，须在 tick 109,757 看到错误低电平。完整恢复后重新跑全激励。不能把此设计的通过写入原稿。
+
+用 `serial-explicit-1` 的器件说明和 `serial-explicit-native-1` 的交付，沿用第 8 份寄存字典。与原稿共用相同的进程内解码入口；外层只选择不同的文件，并在返回后要求额外的 MI 导体得到唯一解释。
+
+```bash
+flock -x "$A/.td-session.lock" taskset -c 6 python3 -B -m experiments.stage197.tdroutes.serial.readback \
+    --archive "$A" --explicit 1 8 --out "$A/tdcarry/serial-readback-explicit"
+```
