@@ -1,0 +1,142 @@
+{
+  "default": {
+    "sample": "E_IMPLEMENT: no verified implementation: compact: net 0: no compatible path from wire 1 to wire 7 with positive polarity; compact-swap: net 0: no compatible path from wire 1 to wire 8 with positive polarity",
+    "direct": {
+      "prefix": "6380",
+      "size": 131074,
+      "switches": 3,
+      "paths": {
+        "p1": [
+          "short"
+        ],
+        "p2": [
+          "other"
+        ],
+        "far": [
+          "return"
+        ]
+      }
+    },
+    "capacity": {
+      "prefix": "6d80",
+      "size": 131074,
+      "switches": 4,
+      "paths": {
+        "p1": [
+          "entry",
+          "exit"
+        ],
+        "p2": [
+          "other"
+        ],
+        "far": [
+          "return"
+        ]
+      }
+    },
+    "inverted": {
+      "prefix": "6d80",
+      "size": 131074,
+      "switches": 4,
+      "paths": {
+        "p1": [
+          "entry",
+          "exit"
+        ],
+        "p2": [
+          "other"
+        ],
+        "far": [
+          "return"
+        ]
+      }
+    },
+    "cut": "E_IMPLEMENT: no verified implementation: compact: joint search budget exhausted: net 0: no compatible path from wire 1 to wire 7 with positive polarity; net 0: no path between wire 1 and near.I0 on wire 7; net 0: no path between wire 1 and far.I0 on wire 3; compact-swap: joint search budget exhausted: net 0: no compatible path from wire 1 to wire 8 with positive polarity; net 1: no path between wire 2 and near.I0 on wire 7; net 1: no path between wire 2 and far.I0 on wire 3",
+    "restored": {
+      "prefix": "6380",
+      "size": 131074,
+      "switches": 3,
+      "paths": {
+        "p1": [
+          "short"
+        ],
+        "p2": [
+          "other"
+        ],
+        "far": [
+          "return"
+        ]
+      }
+    }
+  },
+  "static-orc": {
+    "sample": "E_IMPLEMENT: no verified implementation: compact: net 0: no compatible path from wire 1 to wire 7 with positive polarity; compact-swap: net 0: no compatible path from wire 1 to wire 8 with positive polarity",
+    "direct": {
+      "prefix": "6380",
+      "size": 131074,
+      "switches": 3,
+      "paths": {
+        "p1": [
+          "short"
+        ],
+        "p2": [
+          "other"
+        ],
+        "far": [
+          "return"
+        ]
+      }
+    },
+    "capacity": {
+      "prefix": "6d80",
+      "size": 131074,
+      "switches": 4,
+      "paths": {
+        "p1": [
+          "entry",
+          "exit"
+        ],
+        "p2": [
+          "other"
+        ],
+        "far": [
+          "return"
+        ]
+      }
+    },
+    "inverted": {
+      "prefix": "6d80",
+      "size": 131074,
+      "switches": 4,
+      "paths": {
+        "p1": [
+          "entry",
+          "exit"
+        ],
+        "p2": [
+          "other"
+        ],
+        "far": [
+          "return"
+        ]
+      }
+    },
+    "cut": "E_IMPLEMENT: no verified implementation: compact: joint search budget exhausted: net 0: no compatible path from wire 1 to wire 7 with positive polarity; net 0: no path between wire 1 and near.I0 on wire 7; net 0: no path between wire 1 and far.I0 on wire 3; compact-swap: joint search budget exhausted: net 0: no compatible path from wire 1 to wire 8 with positive polarity; net 1: no path between wire 2 and near.I0 on wire 7; net 1: no path between wire 2 and far.I0 on wire 3",
+    "restored": {
+      "prefix": "6380",
+      "size": 131074,
+      "switches": 3,
+      "paths": {
+        "p1": [
+          "short"
+        ],
+        "p2": [
+          "other"
+        ],
+        "far": [
+          "return"
+        ]
+      }
+    }
+  }
+}

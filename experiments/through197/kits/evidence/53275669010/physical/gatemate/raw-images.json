@@ -1,0 +1,84 @@
+{
+  "default": {
+    "counter": {
+      "image": {
+        "bytes": 8030,
+        "packets": 204,
+        "skipped": 21027,
+        "trimmed_bytes": 3078
+      },
+      "rejected_crc_at": 8020,
+      "checked_bits": 35,
+      "ones": 2,
+      "omitted": 33,
+      "transmitted_initializers": 0
+    },
+    "ram": {
+      "image": {
+        "bytes": 49456,
+        "packets": 1101,
+        "skipped": 20130,
+        "trimmed_bytes": 20562
+      },
+      "rejected_crc_at": 49446,
+      "checked_bits": 39,
+      "ones": 4,
+      "omitted": 32,
+      "transmitted_initializers": 1
+    },
+    "zero": {
+      "image": {
+        "bytes": 49456,
+        "packets": 1101,
+        "skipped": 20130,
+        "trimmed_bytes": 20562
+      },
+      "rejected_crc_at": 49446,
+      "checked_bits": 39,
+      "ones": 2,
+      "omitted": 32,
+      "transmitted_initializers": 1
+    }
+  },
+  "static-orc": {
+    "counter": {
+      "image": {
+        "bytes": 8030,
+        "packets": 204,
+        "skipped": 21027,
+        "trimmed_bytes": 3078
+      },
+      "rejected_crc_at": 8020,
+      "checked_bits": 35,
+      "ones": 2,
+      "omitted": 33,
+      "transmitted_initializers": 0
+    },
+    "ram": {
+      "image": {
+        "bytes": 49456,
+        "packets": 1101,
+        "skipped": 20130,
+        "trimmed_bytes": 20562
+      },
+      "rejected_crc_at": 49446,
+      "checked_bits": 39,
+      "ones": 4,
+      "omitted": 32,
+      "transmitted_initializers": 1
+    },
+    "zero": {
+      "image": {
+        "bytes": 49456,
+        "packets": 1101,
+        "skipped": 20130,
+        "trimmed_bytes": 20562
+      },
+      "rejected_crc_at": 49446,
+      "checked_bits": 39,
+      "ones": 2,
+      "omitted": 32,
+      "transmitted_initializers": 1
+    }
+  }
+}
