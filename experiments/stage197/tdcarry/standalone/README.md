@@ -20,3 +20,16 @@ taskset -c 3 python3 -B -m experiments.stage197.tdcarry.standalone \
 ```
 
 只读隔离进程仅挂载两个数据文件和运行代码。查看 `report.json` 的 `key`（唯一起作用的表行）、`initial`（释放前复位值）、`terminal`（使能有效时的当前计数）、`clock.same_as_pad`（与输出垫共用第一处分岔的片内寄存器数）和 `pad_reset`（输出垫复位路径开关数）。`rising` 前三拍依次列出两级释放、计数、片内灯和输出垫。对比应用期望须在进程返回后另做；裸镜像本身不告诉读回器作者希望灯以什么速度闪烁。
+
+## 公开七稿逐份复核
+
+保持 `aa1da1ab3` 的单份解码入口不变。先对第十四份合包（4,400 位）检查原七稿；再对第十六份（4,405 位）以相同判据检查七稿，额外核对改复位接线的 `rst`，P23 复位从六跳改为七跳。读回进程不接收稿号。各自保存逐份结果与 `series.json`，另在隔离进程仅对原稿注错，见 `faults/report.json`。新参数组在内存改为行 2、计数复位 132，预期终值 5,998,975。它是变异检查，不是编译器交付。
+
+```bash
+taskset -c 3 python3 -B -m experiments.stage197.tdcarry.standalone.series \
+    --source "$A/tdcarry/connected-14" --out "$OUT14"
+taskset -c 3 python3 -B -m experiments.stage197.tdcarry.standalone.series \
+    --source "$A/tdcarry/connected-16" --rerouted --out "$OUT16"
+```
+
+归档根 `A` 及复跑条件见[联合检查](../connected/README.md)，输出目录同样不得已存在。
