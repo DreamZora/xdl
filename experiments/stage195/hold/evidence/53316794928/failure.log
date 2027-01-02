@@ -1,0 +1,13 @@
+Traceback (most recent call last):
+  File "/home/runner/work/xumi/xumi/experiments/stage195/hold/__main__.py", line 135, in main
+    gm_systems.measure(*delivery, edges, ioes, tables, feedback=gap)
+    ~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/xumi/xumi/experiments/stage189/coverage/gm_systems.py", line 183, in measure
+    extra = io_paths(record["case"], design, library, timed, clocks,
+                     controls["input_taps"], table, edges, feedback)
+  File "/home/runner/work/xumi/xumi/experiments/stage189/coverage/gm_systems.py", line 149, in io_paths
+    require(sorted(missing) == sorted(expected), ("unexpected register gaps", missing, expected))
+    ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/xumi/xumi/experiments/stage189/coverage/links.py", line 12, in require
+    raise ValueError(detail)
+ValueError: ('unexpected register gaps', [(10, 5, (14, 0)), (10, 10, (14, 16, 19, 40, 6)), (10, 11, (14, 16, 22, 25, 42, 8)), (10, 11, (14, 16, 24, 26, 42, 8)), (10, 12, (28, 36, 38, 44, 10)), (10, 13, (28, 31, 34, 46, 12))], [(10, 5, (14, 0)), (10, 10, (14, 16, 19, 40, 6)), (10, 11, (14, 16, 22, 25, 42, 8)), (10, 12, (28, 36, 38, 44, 10)), (10, 13, (28, 31, 34, 46, 12))])
