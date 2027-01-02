@@ -242,6 +242,21 @@ fn legacy_checks_bind_the_switch_file_without_translating_the_device() {
         reply["data_sha256"],
         json!({"device.json":sha256(&metadata),"switches.bin":sha256(&bytes)})
     );
+    let query = &["device", "inspect", "part", "--wire-id", "1"];
+    let wire = &cli(&root, query, None)["matches"][0];
+    assert_eq!(wire["wire_id"], 1);
+    assert_eq!(wire["wire"], Value::Null);
+    assert_eq!(
+        wire["incoming"],
+        json!([{
+            "from":null,"from_id":0,"index":0,"switch":null,"line":null,"invert":false
+        }])
+    );
+    cli(
+        &root,
+        &["device", "inspect", "part", "--wire", "1"],
+        Some("use --wire-id"),
+    );
     cli(&root, COMPILE, Some("compile requires a schema 2"));
     assert!(!root.join("packed").exists());
     fs::remove_dir_all(root).unwrap();

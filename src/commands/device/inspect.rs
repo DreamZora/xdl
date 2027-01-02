@@ -6,7 +6,7 @@ use serde_json::{json, Value};
 use std::{collections::BTreeMap, fs, path::Path};
 use xumi::fabric::{
     encode::{decode, Readback},
-    Write,
+    Wire, Write,
 };
 
 pub(super) fn entries(value: &Value) -> &[Value] {
@@ -149,15 +149,48 @@ fn owners(desc: &Description, bits: &mut BTreeMap<u32, Vec<Value>>) {
             }
         }
     }
+}
+
+// Key by the actual destination and keep parallel edges distinct. For a
+// one-shot query retain just the requested rows, not a graph-sized index.
+fn switches(
+    desc: &Description,
+    image: Option<&Readback>,
+    bits: &mut BTreeMap<u32, Vec<Value>>,
+    wires: &mut BTreeMap<Wire, Vec<Value>>,
+) {
+    let bindings = &desc.bindings;
     let mut visit = |from: usize, index: usize, record: &Value| {
         let edge = desc.graph.edges[from][index];
-        for &write in desc.graph.settings(edge) {
-            if let Some(found) = bits.get_mut(&(write >> 1)) {
-                found.push(json!({
-                    "switch":record["name"],"line":record["line"],"from_id":from,"index":index,
-                    "to_id":edge.to,"value":write&1!=0
+        if !bits.is_empty() {
+            for &write in desc.graph.settings(edge) {
+                if let Some(found) = bits.get_mut(&(write >> 1)) {
+                    found.push(json!({
+                        "switch":record["name"],"line":record["line"],"from_id":from,"index":index,
+                        "to_id":edge.to,"value":write&1!=0
+                    }));
+                }
+            }
+        }
+        if let Some(incoming) = wires.get_mut(&edge.to) {
+            let mut row = json!({
+                "switch":record["name"],"line":record["line"],"from_id":from,
+                "from":bindings["wires"][from],"index":index,"invert":edge.invert
+            });
+            if let Some(image) = image {
+                let conflict = desc
+                    .graph
+                    .settings(edge)
+                    .iter()
+                    .find(|&&w| !satisfied(image, w));
+                row["compatible"] = json!(conflict.is_none());
+                row["conflict"] = json!(conflict.map(|&write| {
+                    let bit = write >> 1;
+                    json!({"bit":bit,"expected":write & 1 != 0,
+                           "actual":image.bit(bit),"sent":image.sent(bit)})
                 }));
             }
+            incoming.push(row);
         }
     };
     if bindings.is_null() {
@@ -174,6 +207,9 @@ fn owners(desc: &Description, bits: &mut BTreeMap<u32, Vec<Value>>) {
                 edge,
             );
         }
+    }
+    for incoming in wires.values_mut() {
+        incoming.sort_unstable_by_key(|row| (row["from_id"].as_u64(), row["index"].as_u64()));
     }
 }
 
@@ -193,11 +229,41 @@ fn inspect(dir: &Path, selectors: &[[String; 2]]) -> Result<Value, String> {
         _ => (None, selectors),
     };
     let mut bits = BTreeMap::new();
+    let mut wires = BTreeMap::new();
+    let mut names: BTreeMap<_, _> = selectors
+        .iter()
+        .filter(|[kind, _]| kind == "--wire")
+        .map(|[_, name]| (name.as_str(), None))
+        .collect();
+    if !names.is_empty() {
+        for (id, name) in entries(&desc.bindings["wires"]).iter().enumerate() {
+            if let Some(slot) = names.get_mut(name.as_str().expect("compiled wire")) {
+                *slot = Some(id as Wire);
+            }
+        }
+    }
     let mut matches = Vec::new();
     for [kind, value] in selectors {
         matches.push(match kind.as_str() {
             "--site" => site(&desc, value, image.as_ref())?,
             "--switch" => switch(&desc, value, image.as_ref())?,
+            "--wire" | "--wire-id" => {
+                let id = if kind == "--wire" {
+                    if desc.bindings.is_null() {
+                        return Err("compact wires have no names; use --wire-id instead".into());
+                    }
+                    names[value.as_str()].ok_or_else(|| format!("unknown wire {value:?}"))?
+                } else {
+                    value
+                        .parse::<Wire>()
+                        .map_err(|_| format!("invalid wire id {value:?}"))?
+                };
+                if id >= desc.device.wires {
+                    return Err(format!("wire {id} outside 0..{}", desc.device.wires));
+                }
+                wires.entry(id).or_default();
+                json!({"wire":desc.bindings["wires"][id as usize],"wire_id":id})
+            }
             "--bit" => {
                 let bit = value
                     .parse::<u32>()
@@ -213,6 +279,9 @@ fn inspect(dir: &Path, selectors: &[[String; 2]]) -> Result<Value, String> {
     }
     if !bits.is_empty() {
         owners(&desc, &mut bits);
+    }
+    if !bits.is_empty() || !wires.is_empty() {
+        switches(&desc, image.as_ref(), &mut bits, &mut wires);
         for item in &mut matches {
             if let Some(bit) = item["bit"].as_u64() {
                 let bit = bit as u32;
@@ -221,6 +290,13 @@ fn inspect(dir: &Path, selectors: &[[String; 2]]) -> Result<Value, String> {
                     item["value"] = json!(image.bit(bit));
                     item["sent"] = json!(image.sent(bit));
                 }
+            } else if let Some(id) = item["wire_id"].as_u64() {
+                let incoming = &wires[&(id as Wire)];
+                if image.is_some() {
+                    item["compatible_count"] =
+                        json!(incoming.iter().filter(|e| e["compatible"] == true).count());
+                }
+                item["incoming"] = json!(incoming);
             }
         }
     }

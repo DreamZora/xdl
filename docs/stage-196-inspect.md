@@ -51,6 +51,24 @@ done
 
 读回器现在只在首包已经匹配、准备退回同一字节位置时跳过确定不可能的组。按首包前缀和固定数据的位置及内容筛选；有裁零时只用前缀。碰到必选包、字段位置不同或标签重复，仍按原顺序验证。真正存在多个合法读法时仍会拒绝；如果器件格式允许，可给首包添加唯一坐标。不能为了通过检查而从描述中删去有歧义的帧。
 
+## 哪些开关能接到同一根导线？
+
+只有接收端时，先用 `--wire` 查所有指向它的开关。比如接到 `cell.I0` 的线是 `south`：
+
+```sh
+d=experiments/stage184/description
+work=$(mktemp -d)
+printf '\156' > "$work/on.bit"
+printf '\146' > "$work/off.bit"
+xumi device inspect "$d" --image "$work/on.bit" --wire south --bit 4
+xumi device inspect "$d" --image "$work/off.bit" --wire-id 2
+```
+
+第一个结果的 `matches[0].incoming` 里有开关 a，从 east 到 south。第一份的 `compatible_count` 是 1。第二份是 0：开关 a 的 `conflict` 指出位 4 应为 1，实际写入 0。若零来自省略，`actual` 仍为 false，`sent` 为 false。冲突取该开关配置要求中首个不同值。未指定镜像时只列连接，不返回相容性或冲突。
+
+- `--wire NAME` 严格按名称查，`--wire-id N` 只认本图编号。紧凑包用后一种，名称和声明行是 `null`。重复查询按请求顺序返回，开关按 `from_id, index` 排列。
+- 每条平行边单独计算，反相看 `invert`。无配置要求的边总是相容。这里数的是相容开关，不是不同的驱动数；只有一个相容开关也不证明这根线被使用。无入边的导线仍可能直接连到站点。核实已选通路需结合实际布局和独立回放。
+
 ## 工程作者：为什么没选占用最少的方案？
 
 用[九条路](../experiments/stage185/hardware/README.md)生成一份原生报告，输出目录须不存在。之后可把 `report.json` 单独交给审阅者。命令只读指定文件，不按记录中的路径加载工程、查找同目录的其他产物或重新运行优化。

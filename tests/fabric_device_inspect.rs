@@ -204,6 +204,80 @@ fn raw_image_queries_need_no_design_and_preserve_the_request_order() {
 }
 
 #[test]
+fn incoming_switches_are_not_drivers_until_the_layout_is_known() {
+    let root = directory("wire");
+    let source = DEVICE.replace("north", "2");
+    fs::write(
+        root.join("part/device.toml"),
+        format!(
+            r#"{source}
+[[switches]]
+name="negative"
+from="east"
+to="south"
+invert=true
+writes=[{{bit=4,value=true}},{{bit=7,value=false}}]
+[[switches]]
+name="second"
+from="west"
+to="south"
+writes=[{{bit=7,value=true}}]
+"#
+        ),
+    )
+    .unwrap();
+    let args = [
+        "device",
+        "inspect",
+        "part",
+        "--image",
+        "raw.bit",
+        "--wire",
+        "2",
+        "--bit",
+        "4",
+        "--wire",
+        "south",
+        "--wire-id",
+        "2",
+    ];
+    for (byte, count) in [(0x6e, 2), (0x66, 0), (0x67, 1), (0x6f, 2)] {
+        fs::write(root.join("raw.bit"), [byte]).unwrap();
+        let result = cli(&root, &args);
+        let rows = &result["matches"];
+        assert_eq!(rows[0]["wire_id"], 3);
+        assert_eq!(rows[0]["incoming"][0]["switch"], "b");
+        assert_eq!(rows[1]["owners"].as_array().unwrap().len(), 2);
+        assert_eq!(rows[2], rows[3]);
+        assert_eq!(rows[2]["compatible_count"], count);
+        let edges = rows[2]["incoming"].as_array().unwrap();
+        assert_eq!(edges.len(), 3);
+        assert_eq!(edges[1]["switch"], "negative");
+        assert_eq!(edges[1]["invert"], true);
+        assert_eq!(edges[2]["from"], "west");
+        if byte == 0x6f {
+            assert_eq!(
+                edges[1]["conflict"],
+                json!({"bit":7,"expected":false,"actual":true,"sent":true})
+            );
+        }
+    }
+    reject(
+        &root,
+        &["device", "inspect", "part", "--wire-id", "x"],
+        "invalid wire id",
+    );
+    reject(
+        &root,
+        &[
+            "device", "inspect", "part", "--bit", "9", "--wire", "missing",
+        ],
+        "bit 9 outside",
+    );
+    fs::remove_dir_all(root).unwrap();
+}
+
+#[test]
 fn trimmed_zero_is_distinct_from_a_transmitted_zero() {
     let root = directory("trimmed");
     let device = DEVICE
@@ -211,7 +285,10 @@ fn trimmed_zero_is_distinct_from_a_transmitted_zero() {
         .replace("source = [0, 1]", "source = [0, 2], length=1, trim=true");
     fs::write(
         root.join("part/device.toml"),
-        format!("zero_reset = \"cleared by the fixture\"\n{device}"),
+        format!(
+            "zero_reset = \"cleared by the fixture\"\n{}",
+            device.replace("bit = 4", "bit = 8")
+        ),
     )
     .unwrap();
     // One-byte length, one transmitted byte, one trailing zero trimmed.
@@ -220,6 +297,7 @@ fn trimmed_zero_is_distinct_from_a_transmitted_zero() {
         &root,
         &[
             "device", "inspect", "part", "--image", "raw.bit", "--bit", "7", "--bit", "8",
+            "--wire", "south",
         ],
     );
     assert_eq!(report["image"]["trimmed_bytes"], 1);
@@ -228,6 +306,10 @@ fn trimmed_zero_is_distinct_from_a_transmitted_zero() {
     assert_eq!(bits[0]["sent"], true);
     assert_eq!(bits[1]["value"], false);
     assert_eq!(bits[1]["sent"], false);
+    assert_eq!(
+        bits[2]["incoming"][0]["conflict"],
+        json!({"bit":8,"expected":true,"actual":false,"sent":false})
+    );
     fs::remove_dir_all(root).unwrap();
 }
 

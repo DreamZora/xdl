@@ -28,6 +28,10 @@ xumi device inspect experiments/stage184/description --image "$work/xor.bit" --s
 
 `matches[0].values` 应为 `[false,true,true,false]`，已按逻辑行序处理反相。若某参数的多个字段解出不同值，该项为 `null`。位 0 的 `default=true`，但 `value=false`、`sent=true`，即显式写零。开关 a 的 `compatible=true` 只表示符合固定写入要求，不证明实际选路。若镜像无法唯一读回，核对[帧格式与原器件修订](../../../../docs/stage-196-inspect.md#只有镜像和器件目录如何读出真值)，不要按默认值猜。
 
+## 查接收端可能接到哪些开关
+
+在上例追加 `--wire south`，或按同一图的编号查 `--wire-id 2`。看 `incoming` 的来源、开关名、是否反相和 `conflict` 里的首个错位。上例的 `compatible_count` 为 1；换成字节 `66` 则为 0，位 4 应为 1，实际为 0。平行边分别计数，相容不代表实际选中。紧凑包没有线名，只用编号；不带镜像则只列连接。
+
 ## 换档后哪一处动了？
 
 有同一设备、同一顶层的两份完整原生交付时，直接比较目录，无需原工程：
