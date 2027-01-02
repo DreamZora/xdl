@@ -108,6 +108,15 @@ def clock_ingress(graph):
     return fields, set(destinations.values())
 
 
+def terminal_fields():
+    fields = read(Path("/"), "terminal")
+    check(len(fields) == 14 and all(len(pairs) == 1 and pairs[0][1] == 1 for pairs in fields.values()),
+          "terminal selections")
+    points = {p for pairs in fields.values() for p,v in pairs}
+    check(len(points) == 14, "terminal overlap")
+    return fields, points
+
+
 def unused_group(led):
     fields = read(Path("/"), "unused")
     check(fields["pins"] == PINS and len(fields["none"]) == len(fields["keeper"]) == 63, "unused pins")
@@ -164,10 +173,11 @@ def merge():
     groups["global_clock"] = {p for pairs in fixed["switches"].values() for p,v in pairs}
     groups["persistence"] = {p for p,v in fixed["config"]}
     groups["output_control"] = {p for pairs in pad.values() for p,v in pairs}
+    terminals, groups["terminals"] = terminal_fields()
     sizes = {k:len(v) for k,v in groups.items()}
     check(sizes == dict(original=2927, reset=238, output=42, ties=368, data=482, taps=3,
                         modes=75, low=32, enable=38, controls=26, fx=3, unused=126, ingress=6,
-                        inputs=4, global_clock=4, persistence=2, output_control=10), "group sizes")
+                        inputs=4, global_clock=4, persistence=2, output_control=10, terminals=14), "group sizes")
     separate(groups)
     check(all(edge["name"].startswith("hop_union_") for edge in hops), "data path")
     graph["switches"].extend(extra + hops + aux)
@@ -224,7 +234,9 @@ def merge():
     graph["resources"].append("idle_pad_set")
     graph["groups"] = [policy]
     boundary.connect(graph)
-    graph["revision"] = "connected-10"
+    for owner, ((bit, value),) in terminals.items():
+        switches[owner]["writes"].append(dict(bit=bit, value=bool(value)))
+    graph["revision"] = "connected-11"
     store("device.toml", declaration(graph))
     for name in ("base", "all", "restore"):
         board = json.loads(Path("/pads", name+".json").read_bytes())
@@ -326,12 +338,13 @@ def audit():
     switch_delta = bitmap(p for p,v in levels.items() if v)
     ingress, m_bits = clock_ingress(graph)
     fixed, pad, boundary_bits = boundary.calibrated()
-    check(len(scope) == 4386, "footprint")
+    terminals, terminal_bits = terminal_fields()
+    check(len(scope) == 4400, "footprint")
     before = load("/before.toml")
     taps = {p for group in read(Path("/"), "taps").values() for p,v in group}
     enable = read(Path("/"), "enable")
     enabled = {p for group in enable.values() for p,v in group}
-    added = positions(graph["switches"]) - positions(before["switches"]) - levels.keys() - m_bits - boundary_bits.keys()
+    added = positions(graph["switches"]) - positions(before["switches"]) - levels.keys() - m_bits - boundary_bits.keys() - terminal_bits
     check(len(added) == 1 and positions(graph["sites"]) - positions(before["sites"]) - boundary_bits.keys() == taps | enabled,
           "new switch and E7 positions")
     delta = bitmap(taps | added)
@@ -380,7 +393,16 @@ def audit():
               "active M controls")
         ingress_image = projection(Path("/ingress", name, "image.bit").read_bytes())
         change = bitmap(p for p,v in boundary_bits.items() if v)
-        check(ingress_image ^ native == change and not (ingress_image & change), "boundary delta")
+        previous_root = Path("/boundary", name)
+        previous_boundary = projection((previous_root/"image.bit").read_bytes())
+        check(read(root, "layout") == read(previous_root, "layout"), "terminal routing")
+        check(terminals.keys() <= used, "inactive terminal")
+        declared = index(graph["switches"])
+        for owner, ((bit, value),) in terminals.items():
+            check(dict(bit=bit, value=bool(value)) in declared[owner]["writes"], "wrong terminal owner")
+        check(previous_boundary ^ native == bitmap(terminal_bits) and not previous_boundary & bitmap(terminal_bits),
+              "terminal delta")
+        check(ingress_image ^ previous_boundary == change and not (ingress_image & change), "boundary delta")
         check(selector_image ^ ingress_image == bitmap(m_bits) and selector_image & bitmap(m_bits) == 0,
               "ingress delta")
         check(enabled_image ^ selector_image == switch_delta and enabled_image & switch_delta == 0, "switch delta")
