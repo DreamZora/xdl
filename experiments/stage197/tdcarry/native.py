@@ -26,11 +26,11 @@ def models(args):
     save_report(args.out/"inventory.json", proc.stdout)
 
 
-def produce(args):
+def produce(args, designs=("increment", "divider")):
     exe = (args.kit/"xumi").resolve(strict=True)
     shared = ["--ro-bind", exe, "/xumi", *libs([exe]), "--chdir", "/work"]
     save_report(args.out/"revision.txt", REVISION+"\n")
-    for name in ("increment", "divider"):
+    for name in designs:
         part = (args.models/"model"/name).resolve(strict=True)
         root = args.out/name
         root.mkdir()
