@@ -16,3 +16,19 @@
 
 - 对原件到首轮输出，只允许上述两种单向格式转换。检查所有 MACRO 值转大写后一一对应，区分宏标签与实例名，不改实际引用、方程、位置、接线或实例名的大小写。另测数值变更、宏合并、连接名变化。
 - 用首轮的用户 PNL 再次按原 ADC 读入写出，作为独立对照。只有本次按最初 `body` 规则直接比较无差异，且与初稿全部主帧相同，才用这组可往返的原件做物理变更。所有换轨稿均须满足初始 `body` 规则，不将第一次视作已通过。
+
+[第二轮三份往返](evidence/a190ac49/report.json)均按原正文规则通过，三份主帧相同；两种拼写、错误合并、错值和错接名分别核对。用[前述目录](lanes.md)复查：
+
+```bash
+systems=(python3 -B -m experiments.stage197.tdclock.systems
+         --pilot "$PILOT" --others "$OTHERS" --history "$HISTORY")
+"${systems[@]}" --out "$PRIVATE/initial-plans"
+"${encode[@]}" --inputs "$PRIVATE/initial-plans/inputs" --out "$PRIVATE/first-export"
+"${systems[@]}" --reload "$PRIVATE/first-export" --out "$PRIVATE/formats"
+"${encode[@]}" --inputs "$PRIVATE/formats/second" --out "$PRIVATE/stable"
+"${systems[@]}" --reload "$PRIVATE/first-export" --stable "$PRIVATE/stable" --out "$PRIVATE/checked"
+```
+
+### 还需三份单处校准
+
+x3y1、x3y3 都可直接放在 z1、z2。x15y8 仅 z1 有已观察到的第 3 路终端，改将配对端放在 x15y9z2，要求这两处同列在两轨上均有完整的六个共享位，与上次[同列结果](fanout.md)一致；否则停止。只使用 x15y8 的 M 入口，不为其 L 入口生成任何字段。输出垫用户固定在第 3 轨的左向公共分支，只计三列共同的五位，不写垫专用设置。其余各列与半块由实际活跃用户决定。

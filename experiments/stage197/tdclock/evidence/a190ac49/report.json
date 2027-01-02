@@ -1,0 +1,92 @@
+{
+  "yadan_blink": {
+    "endpoints": 15,
+    "taps": 9,
+    "connections": 58,
+    "pad_clocks": 1,
+    "first": {
+      "clean": true,
+      "pnl": false,
+      "clocks": true,
+      "counts": true,
+      "frames": true
+    },
+    "format_only": true,
+    "rejected": [
+      "macro collision",
+      "non-format change",
+      "non-format change"
+    ],
+    "checks": {
+      "clean": true,
+      "adc": true,
+      "success": true,
+      "pnl": true,
+      "clocks": true,
+      "counts": true,
+      "frames": true
+    },
+    "passed": true,
+    "changed": 0
+  },
+  "hand_blink": {
+    "endpoints": 16,
+    "taps": 11,
+    "connections": 67,
+    "pad_clocks": 1,
+    "first": {
+      "clean": true,
+      "pnl": false,
+      "clocks": true,
+      "counts": true,
+      "frames": true
+    },
+    "format_only": true,
+    "rejected": [
+      "macro collision",
+      "non-format change",
+      "non-format change"
+    ],
+    "checks": {
+      "clean": true,
+      "adc": true,
+      "success": true,
+      "pnl": true,
+      "clocks": true,
+      "counts": true,
+      "frames": true
+    },
+    "passed": true,
+    "changed": 0
+  },
+  "yadan_monitor": {
+    "endpoints": 43,
+    "taps": 38,
+    "connections": 166,
+    "pad_clocks": 1,
+    "first": {
+      "clean": true,
+      "pnl": false,
+      "clocks": true,
+      "counts": true,
+      "frames": true
+    },
+    "format_only": true,
+    "rejected": [
+      "macro collision",
+      "non-format change",
+      "non-format change"
+    ],
+    "checks": {
+      "clean": true,
+      "adc": true,
+      "success": true,
+      "pnl": true,
+      "clocks": true,
+      "counts": true,
+      "frames": true
+    },
+    "passed": true,
+    "changed": 0
+  }
+}
