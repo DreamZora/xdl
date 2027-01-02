@@ -15,8 +15,8 @@ def design(mask):
     mode = "async" if mask & 2 else "sync"
     level = "low" if mask & 4 else "high"
     enabled = "!en" if mask & 8 else "en"
-    return f"""module clock_pair(in clk: clock, in rst: reset, in en: bit,
-                  in data: uint[2], out q: uint[2]) {{
+    return f"""module clock_pair(in clk: clock, in rst: reset, in en: bit @ctr,
+                  in data: uint[2] @ctr, out q: uint[2] @ctr) {{
     domain ctr = {edge}(clk) reset {mode} {level}(rst)
     sync ctr {{
         reg held: uint[2] = {mask >> 4}
