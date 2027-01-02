@@ -21,7 +21,7 @@ def main():
     for name in ("archive","out"):
         cli.add_argument("--"+name,type=Path,required=True)
     cli.add_argument("action",choices=("codes","remove","prepare","electrical","review","switches",
-                                       "settings","calibrate","package","produce","verify"))
+                                       "settings","release","common","calibrate","package","produce","verify"))
     cli.add_argument("--samples",type=Path)
     for field in ("review","absent","solid","codes","paths"):
         cli.add_argument("--"+field,type=Path)
@@ -42,6 +42,9 @@ def main():
     mount(cmd,archive/"td/20270101-066b90fb/yadan_monitor/default-1/inputs/top.adc","serial.adc")
     mount(cmd,HERE/"controls.py","port_edits.py")
     worker = "port_edits"
+    if args.action=="release":
+        worker="release"
+        mount(cmd,HERE/"release.py","release.py")
     if args.action in ("switches","settings","calibrate"):
         worker="inspect_pads"
         mount(cmd,HERE/"inspect.py","inspect_pads.py")
@@ -49,6 +52,17 @@ def main():
         for key,folder in LAYOUTS.items():
             mount(cmd,archive/"tddata"/folder/"td/design.bit",key+".bit")
         mount(cmd,archive/"tdroutes/clk-full-id-2/yadan_monitor/td/design.bit","serial.bit")
+    if args.action=="common":
+        worker="release"
+        mount(cmd,HERE/"release.py","release.py")
+        mount(cmd,HERE/"inspect.py","inspect_pads.py")
+        mount(cmd,args.samples,"samples")
+        mount(cmd,args.codes/"data/selected.json","sites.json")
+        mount(cmd,archive/"tdcarry/serial-clocks-cuts-1","cuts")
+        mount(cmd,archive/"tdcarry/serial-clocks-plans-1/data","plans")
+        mount(cmd,archive/"tdcarry/serial-clocks-analyze-2/data/links.json","clock.json")
+        mount(cmd,archive/"tdroutes/clk-full-id-2/yadan_monitor/td/design.bit","serial.bit")
+        mount(cmd,archive/"tddata"/LAYOUTS["direct"]/"td/design.bit","direct.bit")
     if args.action=="calibrate":
         worker="calibrate"
         mount(cmd,HERE/"calibrate.py","calibrate.py")

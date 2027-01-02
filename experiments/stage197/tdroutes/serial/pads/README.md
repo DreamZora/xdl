@@ -76,3 +76,11 @@ flock -x "$ARCHIVE/.td-session.lock" taskset -c 3 python3 -B -m experiments.stag
 
 - 重用两个非目标实体布局的输入移除、属性变化和激活输出，区分输入、组合输出和寄存输出。另在 `default-1` 与 `timing-6` 中，独立移除时钟进入输出垫的最后一段，对照同时撤回输入支路与多边成组撤回。若单删没有变化，按共享路段和实际驱动继续二分，保留原失败。只允许等价的 PNL 读回和校验正确的主帧；故意断开的稿件不作为合法用户设计。
 - 以单项与组合的完整变化集交叉预测，要求两份非目标布局可复现，与既有站点、数据和时钟开关不重叠，恢复原设计全部 1,259 帧无差异。发现额外位置后再与假设核对；不能反取目标传输补全。归属不足或已被调用方覆盖时，不追加写入。
+
+```bash
+"${sample[@]}" release --out "$out/release-in"
+"${collect[@]}" "$out/release-in" "$out/release"
+"${sample[@]}" common --samples "$out/release" --codes "$out/sites" --out "$out/common"
+```
+
+复用[时钟对照](../clocks/README.md)的 `serial-clocks-plans-1`、`serial-clocks-cuts-1` 和 `serial-clocks-analyze-2` 非目标原件。先确认时钟支线上两处单改对应的已知位置以及两处无变化；用 `default-1` 同时删除进入和离开该分支的两个接线，扣除已有响应，检查新位是否能预测另一种布局、接收脚撤回及同组合增删边。只在共同段被使用时计一次，共用数据位不拆作新开关。
