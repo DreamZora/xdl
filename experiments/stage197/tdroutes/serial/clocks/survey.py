@@ -5,15 +5,14 @@ from pathlib import Path
 import re
 
 from frames import check
-from trees import endpoints, connect, track, edges
+from trees import endpoints, connect, track
 
 
 def parsed(text):
-    rows, terminals, nets = endpoints(text, True)
+    rows, terminals, _ = endpoints(text, True)
     paths = connect(rows, terminals)
     check(len(rows) == len(set(rows)), "duplicate clock edges")
     check(all(track(path) == "3" for path in paths.values()), "unexpected clock track")
-    root = "x14y0.inck_2"
     return paths, {(a.replace(".", "_",1), b.replace(".", "_",1)) for a,b in rows
                    if b not in terminals}
 
