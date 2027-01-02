@@ -25,3 +25,36 @@
 按每种接法取两份不同非目标文件，尽量不同地点。固定原接线、仅移除该条记录，按完整主帧变化抽取选用码，恢复原件。独立复核相同类型全部其他接法及未用状态，检查未列来源、同码与非目标样本不足。若两份文件都没有同类接法、响应不一致、两处都是同一位置，单独记录，不能套用同信号的另一处。独立计算原已核地址位置，允许增量只落在同一个真实开关上，不允许覆盖当前图其他角色。最后检查目标码而不把本次接线错误地算作独立留题。
 
 `babe10b8c` 的两组独立断线和 233 份历史全部复现，但 A1 和 A3 各有一种接法能以两个拼写获得同一码。此前第七份包已通过[同导体证据](../sources/README.md)核实原接法。新增前先确认完整码投影到原位置后的所有选择与原版相同且该源在原表唯一，复查两组拼写均由同一条线的中点或末尾给出，物理入边实际唯一。不得因扩大码表将原有非目标选择折叠成一个所谓来源。错前驱、重复候选和错位置均须拒绝。两处 W2 入口各有两项新要求，均要保留实测的零值。
+
+## 在授权主机复查
+
+只用全新输出前缀。需要[前七份联合包](../README.md)、[撤去目标的 233 份历史](../sources/README.md)、[时钟定位](../clocks/README.md)、[控制组](../../../tdcarry/whole/README.md)和 TD 的普通用户重载环境。核查时不运行 TD。位置校准的程序只读取另外 233 份的 PNL、归档的已校验主帧和非目标受控重编码原件，不读取诊断输出。`ARCHIVE` 为主机 `.archives/through197`，`TD` 与 `LICENSE_DIR` 指向已授权安装与许可目录。
+
+```bash
+set -eu
+umask 077
+p="$ARCHIVE/tdcarry/serial-residual-new"
+run=(taskset -c 3 python3 -B -m experiments.stage197.tdroutes.serial.residual --archive "$ARCHIVE")
+"${run[@]}" audit --out "$p-audit"
+"${run[@]}" classify --out "$p-classify"
+"${run[@]}" survey --classification "$p-classify" --out "$p-survey"
+```
+
+诊断用 `serial-residual-classify-1` 的旧组重现时使用提交 `46cceb139` 的 `CASES` 次序。实际身份按 `serial-source-archive-1/cases.json`；未承诺可以改用其他版本。调查阶段只提出候选接线名。不能在后续生成阶段使用调查结果文件。
+
+```bash
+probe=(taskset -c 3 python3 -B -m experiments.stage197.tdroutes.serial.residual.route --archive "$ARCHIVE")
+"${probe[@]}" probes --out "$p-plans"
+flock -x "$ARCHIVE/.td-session.lock" taskset -c 3 python3 -B -m experiments.stage197.tdroutes.reencode \
+    --mode encode --td-root "$TD" --license-dir "$LICENSE_DIR" \
+    --inputs "$p-plans/private" --out "$p-cuts"
+"${probe[@]}" train --prepared "$p-plans" --observed "$p-cuts" --out "$p-train"
+"${probe[@]}" upgrade --prepared "$p-train" --out "$p-upgrade"
+"${probe[@]}" read --prepared "$p-upgrade" --out "$p-read"
+```
+
+`train` 拒绝没有第二个位置与另一份布局的样本，并要求实际旧码、完整变化集合与所有未用位置相符。`upgrade` 挂载控制结果和既有接线，不挂目标传输。其 `private/upgrade.json` 可按 `--extra` 交给串口投影。A1、A3 的短线出口拼写继续要求原表的[唯一前驱证据](../sources/README.md)及可选接法完整保留。最后 `read` 才读目标传输，逐一复查 175 个位置。
+
+## 后续联合版本的非回归要求
+
+`147a42468` 后在同一接收脚和实际路径上核实新增配置。旧开关与站点不得少写任何位置，所有者和端点必须不变。扩展的完整码有唯一的当前选择，结构断线仅在单独增加常量信号的变体上评估。路由共享、末级未用脚激活、独立的固定设置与重复触发位分别算。核对第 7 份、每个后续稿件的绝对写位、额外位置和原样恢复，并逐字节核对主帧、独立传输及无法解释的零。不为未知位置补默认值。

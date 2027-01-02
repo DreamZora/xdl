@@ -1,0 +1,83 @@
+{
+  "ownership": {
+    "initial": 9786,
+    "withdrawn": 18,
+    "routing_and_pads": 9768,
+    "logic": 2497,
+    "register_requests": 598,
+    "shared_registers": 156,
+    "register_bits": 442,
+    "previous_without_writes": 43,
+    "reclaimed_by_logic": 6
+  },
+  "revision": "b8f04b7f200c143107c438f57d84cf327f44d7a753a3f26c6f08b3200cfb8757",
+  "cases": {
+    "base": {
+      "active": 12707,
+      "ones": 3373,
+      "zeros": 9334,
+      "missing_high": 39,
+      "extra_high": 0,
+      "unexplained_zero": 4902390,
+      "unknown": 4902429,
+      "matching_records": 1236,
+      "payload_equal": false,
+      "ec_equal": false,
+      "complete_file_equal": false,
+      "visits": 1979,
+      "shared_branches": 234,
+      "destinations": 1065,
+      "consumers": 460
+    },
+    "prune": {
+      "active": 12695,
+      "ones": 3371,
+      "zeros": 9324,
+      "missing_high": 41,
+      "extra_high": 0,
+      "unexplained_zero": 4902400,
+      "unknown": 4902441,
+      "matching_records": 1234,
+      "payload_equal": false,
+      "ec_equal": false,
+      "complete_file_equal": false,
+      "visits": 1977,
+      "shared_branches": 233,
+      "destinations": 1064,
+      "consumers": 459
+    },
+    "restore": {
+      "active": 12707,
+      "ones": 3373,
+      "zeros": 9334,
+      "missing_high": 39,
+      "extra_high": 0,
+      "unexplained_zero": 4902390,
+      "unknown": 4902429,
+      "matching_records": 1236,
+      "payload_equal": false,
+      "ec_equal": false,
+      "complete_file_equal": false,
+      "visits": 1979,
+      "shared_branches": 234,
+      "destinations": 1065,
+      "consumers": 460
+    }
+  },
+  "board": "not_run",
+  "timing": "not_verified",
+  "full_bytes": 629641,
+  "projected_bytes": 624470,
+  "frames": 1259,
+  "payload": 4915136,
+  "faults": [
+    "projection",
+    "projection",
+    "wrong station request",
+    "wrong station request",
+    "wrong station request",
+    "wrong station request",
+    "wrong station request"
+  ],
+  "restored": true
+}

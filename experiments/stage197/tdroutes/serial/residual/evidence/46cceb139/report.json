@@ -1,0 +1,80 @@
+{
+  "revision": "b8f04b7f200c143107c438f57d84cf327f44d7a753a3f26c6f08b3200cfb8757",
+  "positions": 12707,
+  "omitted": 39,
+  "history": {
+    "samples": 233,
+    "variable": 106189,
+    "high": 35
+  },
+  "existing": {
+    "persistence": {
+      "size": 2,
+      "present": 0,
+      "missing": 2,
+      "wrong": 0
+    },
+    "sites": {
+      "size": 4,
+      "present": 4,
+      "missing": 0,
+      "wrong": 0
+    },
+    "switches": {
+      "size": 4,
+      "present": 4,
+      "missing": 0,
+      "wrong": 0
+    },
+    "clock": {
+      "size": 265,
+      "present": 265,
+      "missing": 0,
+      "wrong": 0
+    }
+  },
+  "prior_idle_overlap": {
+    "none": 0,
+    "keeper": 0
+  },
+  "control_candidates": {
+    "CEMUX": 0,
+    "SRMUX": 0,
+    "L_enable": 0
+  },
+  "ordinary_candidates": {
+    "fx4:pass": 3,
+    "fx5:pass": 2,
+    "fx6:pass": 1,
+    "fx7:pass": 4
+  },
+  "same_arc": {
+    "middle_local": 1
+  },
+  "candidates": {
+    "confounded": 8,
+    "unresolved": 9,
+    "FX": 10,
+    "constant_in_history": 2,
+    "previous_arc": 1,
+    "not_high_in_history": 7,
+    "persistent": 2
+  },
+  "occurrences": {
+    "1": 6,
+    "7": 2,
+    "11": 1,
+    "4": 2,
+    "9": 1,
+    "233": 4,
+    "3": 7,
+    "5": 2,
+    "0": 7,
+    "8": 1,
+    "12": 1,
+    "13": 1,
+    "2": 2,
+    "93": 1,
+    "6": 1
+  }
+}
