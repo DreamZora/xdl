@@ -251,6 +251,11 @@ jobs:
           sudo apt-get install -y --no-install-recommends opensta
           bash experiments/stage189/coverage/gm_systems.sh \
             "$RUNNER_TEMP/evidence/systems195" "$RUNNER_TEMP/evidence/gm-systems"
+      - name: Screen alternative placements for input hold pressure
+        if: inputs.scope == '195' && matrix.family == 'gatemate'
+        run: |
+          d="$RUNNER_TEMP/evidence"
+          python3 -B -m experiments.stage195.hold "$XUMI" "$d/systems195" "$d/gm-systems/coverage.json" "$d/gm-hold"
       - name: Produce native images in isolation and verify by independent decoding
         if: inputs.scope == 'native'
         id: native

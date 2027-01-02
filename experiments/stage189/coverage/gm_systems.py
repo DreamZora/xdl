@@ -147,6 +147,28 @@ def io_paths(case, design, library, routes, clocks, taps, table, edges):
                                               for i, (early, late) in clocks.items()})
 
 
+def measure(record, report, layout, design, sites, path, edges, ioes, tables):
+    routes = links.trace(layout, sites, design, edges)
+    controls = gm_raw.image_controls(path / "image.bit", record["case"], report["pins"],
+                                     design, sites, routes, ioes)
+    controls["external_window_ps"] = dict(input=INPUT, output=OUTPUT, period=PERIOD)
+    record.update(controls=controls, corners={})
+    for corner, table in tables.items():
+        library = [cells.build(table, site) for site in sites]
+        timed = []
+        for route in routes:
+            window, gaps = links.resolve(route["hops"], edges, table)
+            timed.append(dict(route, ps=window, missing=gaps))
+        evidence = corners.evaluate(design, library, timed, PERIOD)
+        clocks = evidence["clock_insertions_ps"]
+        require(len(clocks) == len(evidence["internal"]) == 4 and all(clocks.values())
+                and all(r["known"] == 4 and not r["missing"] for r in evidence["summary"].values()),
+                (path, corner, "missing register paths"))
+        extra = io_paths(record["case"], design, library, timed, clocks,
+                         controls["input_taps"], table, edges)
+        record["corners"][corner] = dict(evidence, cells=library, routes=timed, **extra)
+
+
 def audit(data, root):
     sys.path.insert(0, str(Path(os.environ["XUMI_GM_ROOT"]) / "gatemate"))
     import chip
@@ -163,25 +185,7 @@ def audit(data, root):
     edges, ioes = links.switches(folder, device, [row[2] for row in deliveries], tables["worst_spd"])
     runs = []
     for record, report, layout, design, sites, path in deliveries:
-        routes = links.trace(layout, sites, design, edges)
-        controls = gm_raw.image_controls(path / "image.bit", record["case"], report["pins"],
-                                         design, sites, routes, ioes)
-        controls["external_window_ps"] = dict(input=INPUT, output=OUTPUT, period=PERIOD)
-        record.update(controls=controls, corners={})
-        for corner, table in tables.items():
-            library = [cells.build(table, site) for site in sites]
-            timed = []
-            for route in routes:
-                window, gaps = links.resolve(route["hops"], edges, table)
-                timed.append(dict(route, ps=window, missing=gaps))
-            evidence = corners.evaluate(design, library, timed, PERIOD)
-            clocks = evidence["clock_insertions_ps"]
-            require(len(clocks) == len(evidence["internal"]) == 4 and all(clocks.values())
-                    and all(r["known"] == 4 and not r["missing"] for r in evidence["summary"].values()),
-                    (path, corner, "missing register paths"))
-            extra = io_paths(record["case"], design, library, timed, clocks,
-                             controls["input_taps"], table, edges)
-            record["corners"][corner] = dict(evidence, cells=library, routes=timed, **extra)
+        measure(record, report, layout, design, sites, path, edges, ioes, tables)
         runs.append(record)
     return dict(scope="systems195", family="gatemate", source="Peppercorn 1.15", clock_pickups=pickups,
                 revision=os.environ["GITHUB_SHA"], runs=runs, signoff="not_verified")
