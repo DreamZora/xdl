@@ -1,0 +1,24 @@
+{
+  "pilot": {
+    "base": "delivered",
+    "zero": "delivered",
+    "clock": "delivered",
+    "both": "delivered",
+    "one": "delivered",
+    "single": "delivered",
+    "restore": "delivered",
+    "open": "E_IMPLEMENT",
+    "conflict": "E_IMPLEMENT"
+  },
+  "expanded": {
+    "base": "delivered",
+    "zero": "delivered",
+    "clock": "delivered",
+    "both": "delivered",
+    "one": "delivered",
+    "single": "delivered",
+    "restore": "delivered",
+    "open": "E_IMPLEMENT",
+    "conflict": "E_IMPLEMENT"
+  }
+}

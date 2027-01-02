@@ -1,0 +1,66 @@
+{
+  "absolute": 936,
+  "cases": {
+    "base": {
+      "interval": 6000000,
+      "row": 3,
+      "changed": 0,
+      "mapping": "adder-0-exact-direct-cut-2-control-pins",
+      "image_states": 16777216,
+      "circuit_states": 16777216,
+      "frames": 1259,
+      "mismatches": 0
+    },
+    "zero": {
+      "interval": 5996928,
+      "row": 0,
+      "changed": 2,
+      "mapping": "adder-0-exact-direct-cut-2-control-pins",
+      "image_states": 16777216,
+      "circuit_states": 16777216,
+      "frames": 1259,
+      "mismatches": 0
+    },
+    "two": {
+      "interval": 5998976,
+      "row": 2,
+      "changed": 2,
+      "mapping": "adder-0-exact-direct-cut-2-control-pins",
+      "image_states": 16777216,
+      "circuit_states": 16777216,
+      "frames": 1259,
+      "mismatches": 0
+    },
+    "one": {
+      "interval": 5997952,
+      "row": 1,
+      "changed": 2,
+      "mapping": "adder-0-exact-direct-cut-2-control-pins",
+      "image_states": 16777216,
+      "circuit_states": 16777216,
+      "frames": 1259,
+      "mismatches": 0
+    },
+    "restore": {
+      "interval": 6000000,
+      "row": 3,
+      "changed": 0,
+      "mapping": "adder-0-exact-direct-cut-2-control-pins",
+      "image_states": 16777216,
+      "circuit_states": 16777216,
+      "frames": 1259,
+      "mismatches": 0
+    }
+  },
+  "revision": "d1bfd340b15ad125eb5839a5dc7c19a94eb9c9af30af8b0e79e520d569beb5aa",
+  "outside": {
+    "key": 4,
+    "diagnostic": "E_CONSTRAINT"
+  },
+  "wrong_address": "wrong comparison row",
+  "missing_clear": {
+    "count[12]": 6001023
+  },
+  "rejected": "feedback next",
+  "restored": true
+}

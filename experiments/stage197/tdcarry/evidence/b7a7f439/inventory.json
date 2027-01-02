@@ -1,0 +1,16 @@
+{
+  "pilot": {
+    "total": 2287,
+    "rows": 16,
+    "route": 1307,
+    "sources": 26,
+    "pads": 18
+  },
+  "expanded": {
+    "total": 2927,
+    "rows": 16,
+    "route": 1947,
+    "sources": 26,
+    "pads": 18
+  }
+}
