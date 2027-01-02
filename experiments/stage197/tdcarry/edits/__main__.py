@@ -19,7 +19,7 @@ from ..connected.__main__ import REVISION
 from ..joint import CASES, mount
 
 HERE = Path(__file__).resolve().parent
-CANDIDATE = "58d1965ca3e84ccc9333212cae288d3c2c5a8c8ee2369132d6097dc074ef8817"
+CANDIDATE = "fdd897e9640851e0a6b6b2e61c6330ffe0112ad9b990415b50c64179049f8c68"
 BASE = "f0760fcf3007ba78dfcaf47dcdbf644de95f293a4e67703d1a7c11c47026a795"
 
 
