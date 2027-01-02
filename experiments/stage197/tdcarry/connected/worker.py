@@ -79,6 +79,27 @@ def split_low(graph, original, helper):
         graph["modes"][name] = helper["modes"][name]
 
 
+def selection_fields():
+    controls = read(Path("/"), "controls")
+    fx = read(Path("/"), "fx")
+    check(len(controls) == 20 and len(fx) == 3 and controls.keys().isdisjoint(fx), "switch owners")
+    levels = {}
+    for pairs in (controls | fx).values():
+        for p,v in pairs:
+            check(v in (0,1) and levels.setdefault(p,v) == v, "switch disagreement")
+    check(len(levels) == 29 and sum(levels.values()) == 8, "selection codes")
+    return controls, fx, levels
+
+
+def unused_group(led):
+    fields = read(Path("/"), "unused")
+    check(fields["pins"] == PINS and len(fields["none"]) == len(fields["keeper"]) == 63, "unused pins")
+    members = [dict(site="led", **led["writes"][0])]
+    for bit in fields["none"] + fields["keeper"]:
+        members.append(dict(resource="idle_pad_set", bit=bit, value=False))
+    return dict(name="unused_pullup", triggers=["led"], members=members)
+
+
 def merge():
     original = load("/original.toml")
     pads = load("/pads/device.toml")
@@ -115,9 +136,14 @@ def merge():
     check(len(enable) == 49 and len(fields) == 14, "enable groups")
     check(all(value == 1 for pairs in enable.values() for _, value in pairs), "enable polarity")
     groups["enable"] = separate(dict(enumerate(fields)))
+    controls, fx, _ = selection_fields()
+    groups["controls"] = {p for pairs in controls.values() for p,v in pairs}
+    groups["fx"] = {p for pairs in fx.values() for p,v in pairs}
+    policy = unused_group(index(graph["sites"])["led"])
+    groups["unused"] = {w["bit"] for w in policy["members"] if "resource" in w}
     sizes = {k:len(v) for k,v in groups.items()}
     check(sizes == dict(original=2927, reset=238, output=42, ties=368, data=482, taps=3,
-                        modes=75, low=32, enable=38), "group sizes")
+                        modes=75, low=32, enable=38, controls=26, fx=3, unused=126), "group sizes")
     separate(groups)
     check(all(edge["name"].startswith("hop_union_") for edge in hops), "data path")
     graph["switches"].extend(extra + hops + aux)
@@ -167,13 +193,22 @@ def merge():
         sites[owner]["writes"].append(dict(bit=bit, value=bool(value)))
     for owner, pairs in enable.items():
         sites[owner]["writes"].extend(dict(bit=p, value=bool(v)) for p,v in pairs)
-    graph["revision"] = "connected-7"
+    switches = index(graph["switches"])
+    for owner, pairs in (controls | fx).items():
+        switches[owner]["writes"].extend(dict(bit=p, value=bool(v)) for p,v in pairs)
+    graph["requires"].append("groups")
+    graph["resources"].append("idle_pad_set")
+    graph["groups"] = [policy]
+    graph["revision"] = "connected-8"
     store("device.toml", declaration(graph))
     for name in ("base", "all", "restore"):
         board = json.loads(Path("/pads", name+".json").read_bytes())
         check(board["pins"] == PINS | Q, "pins")
         board["pins"] = PINS
         store(name+".json", json.dumps(board))
+    sites["led"]["writes"].append(dict(bit=policy["members"][1]["bit"], value=True))
+    store("pad_conflict.toml", declaration(graph))
+    sites["led"]["writes"].pop()
     bit = extra[0]["writes"][0]
     index(graph["sites"])["segment0"]["writes"].append(dict(bit=bit["bit"], value=not bit["value"]))
     store("conflict.toml", declaration(graph))
@@ -198,6 +233,11 @@ def actual(root, graph, key):
     def set_bits(record):
         for w in record.get("writes", []):
             check(settings.setdefault(w["bit"], w["value"]) == w["value"], "settings collision")
+
+    check({s["name"]:s["pad"] for s in selected if "pad" in s} == PINS, "active pads")
+    policy = unused_group(index(selected)["led"])
+    check(bindings["groups"] == graph["groups"] == [policy], "unused policy")
+    set_bits(dict(writes=policy["members"]))
 
     for site, cell in zip(selected, cells, strict=True):
         set_bits(site)
@@ -249,12 +289,15 @@ def audit():
     graph = load(out/"data/device.toml")
     rows = graph["modes"]["ten"]["nodes"][0]["offsets"]
     scope = positions(graph["sites"] + graph["switches"]) | set(rows)
-    check(len(scope) == 4205, "footprint")
+    scope.update(w["bit"] for w in graph["groups"][0]["members"])
+    controls, fx, levels = selection_fields()
+    switch_delta = bitmap(p for p,v in levels.items() if v)
+    check(len(scope) == 4360, "footprint")
     before = load("/before.toml")
     taps = {p for group in read(Path("/"), "taps").values() for p,v in group}
     enable = read(Path("/"), "enable")
     enabled = {p for group in enable.values() for p,v in group}
-    added = positions(graph["switches"]) - positions(before["switches"])
+    added = positions(graph["switches"]) - positions(before["switches"]) - levels.keys()
     check(len(added) == 1 and positions(graph["sites"]) - positions(before["sites"]) == taps | enabled,
           "new switch and E7 positions")
     delta = bitmap(taps | added)
@@ -290,7 +333,14 @@ def audit():
         check(native == bitmap(p for p,v in settings.items() if v), "active settings")
         old_image = projection(Path("/before", name+".bit").read_bytes())
         previous_image = projection(Path("/previous", name+".bit").read_bytes())
-        check(previous_image ^ native == enable_delta and previous_image & enable_delta == 0, "enable delta")
+        enabled_root = Path("/enabled", name)
+        check(read(root, "layout") == read(enabled_root, "layout"), "changed layout")
+        check(read(root, "circuit") == read(enabled_root, "circuit"), "changed circuit")
+        enabled_image = projection((enabled_root/"image.bit").read_bytes())
+        check(levels.items() <= settings.items() and fx.keys() <= used and
+              len(used & controls.keys()) == 17, "selected switch settings")
+        check(enabled_image ^ native == switch_delta and enabled_image & switch_delta == 0, "switch delta")
+        check(previous_image ^ enabled_image == enable_delta and previous_image & enable_delta == 0, "enable delta")
         check(old_image ^ previous_image == delta and old_image & delta == 0, "old missing ones")
         vendor = int.from_bytes(b"".join(parse(Path("/"+name+".bit").read_bytes(), "yadan_blink")), "big")
         check(not ((vendor ^ native) & bitmap(scope)), "window mismatch")

@@ -42,6 +42,9 @@ def main():
     mount(reader, carry/"modes-model-1/data/extra.json", "extra.json")
     mount(reader, carry/"modes-taps-check-1/data/extra.json", "taps.json")
     mount(reader, carry/"whole-fields-1/extra.json", "enable.json")
+    mount(reader, carry/"whole-switches-1/extra.json", "controls.json")
+    mount(reader, carry/"edge-fx-3/private/exits.json", "fx.json")
+    mount(reader, carry/"transport-policies-2/fields.json", "unused.json")
     prep = reader.copy()
     mount(prep, carry/"union-prepare-4/data/device.toml", "union.toml")
     mount(prep, carry/"helper-three-1/data/device.toml", "helper.toml")
@@ -55,22 +58,26 @@ def main():
     compiled = run(["--bind", out, "/work", *tools, "--ro-bind", data/"device.toml", "/device/device.toml",
                     "/xumi", "device", "compile", "/device", "--out", "pack"], out/"compile.log")
     require(compiled.returncode == 0, "compile")
-    for name, (key, init, clock, _) in (CASES | {"conflict": CASES["base"], "recover": CASES["base"]}).items():
+    faults = {"conflict": "E_IMPLEMENT", "pad_conflict": "E_DEVICE_DATA"}
+    extra = dict.fromkeys(("conflict", "pad_conflict", "recover"), CASES["base"])
+    for name, (key, init, clock, _) in (CASES | extra).items():
         dest = out/name
         dest.mkdir()
-        part = (data/"conflict.toml", "/part/device.toml") if name == "conflict" else (out/"pack", "/part")
+        part = (data/(name+".toml"), "/part/device.toml") if name in faults else (out/"pack", "/part")
         result = run(["--bind", dest, "/work", *tools, "--ro-bind", *part,
                       "--ro-bind", HERE.parent/"pins_only/divider.xum", "/divider.xum",
                       "--ro-bind", data/(clock+".json"), "/pins.json", "/xumi", "implement", "/divider.xum",
                       "--pins", "/pins.json", "--device-data", "/part", "-P", f"KEY={key}", "-P", f"INIT={init}",
                       "--seed", "1", "--out", "delivery"], dest/"implement.log")
-        if name == "conflict":
-            require(result.returncode == 1 and "E_IMPLEMENT" in result.stderr
+        if name in faults:
+            require(result.returncode == 1 and result.stderr.startswith(faults[name])
+                    and (name != "pad_conflict" or "conflicting writes" in result.stderr)
                     and not (dest/"delivery").exists(), "conflict")
         else:
             require(result.returncode == 0 and json.loads(result.stdout)["implementation"] == "native", name)
     for name in CASES:
         mount(reader, carry/"connected-7"/name/"delivery/image.bit", "before/"+name+".bit")
+        mount(reader, carry/"connected-9"/name/"delivery", "enabled/"+name)
         mount(reader, carry/"connected-8"/name/"delivery/image.bit", "previous/"+name+".bit")
         mount(reader, carry/"join-td-1"/name/"td/design.bit", name+".bit")
         mount(reader, carry/"helper-candidate-1"/name/"delivery", "prior/"+name)
