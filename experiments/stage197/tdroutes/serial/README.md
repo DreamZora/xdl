@@ -110,3 +110,15 @@ inputs=(--review "$p/serial-review-1" --aliases
 ```
 
 `coverage` 仍是原 280 个接收脚的结果，`integrated` 为对应增量后的**完整支路**；`pending.json` 只在受控目录保存。与最初的接线数据窗口相同，主钟与复位也按真实导体建图，但程序仅以观测电极的输入/输出检查传输；唯一接地由真值固定为 0 的站点驱动。配置位附在实际接线或已接入的垫上。遇未接通前的孤立片段不得提前挂载相邻选择。
+
+### 首轮联合记录
+
+同机原生 `b8f04b7f`，核验程序 `65b652449`。[第一次清点](evidence/ed471555b/inventory.json)中两处重复前驱挡住上游；[第二次清点](evidence/65b652449/inventory.json)保留重复次数，另外查出两处上游选择。E5 [训练](evidence/65b652449/train.json)和[复核](evidence/65b652449/review.json)按 162 + 71 布局分组，原五位全零的选择补至 17 位后有两位置一。十个非目标样本来自不同物理位置，未见闲置及其它来源同码。RX 的折返[三稿保持原帧](evidence/65b652449/reflected.json)，并按各自所在位置确认唯一前驱。
+
+| 联合结果 | 已通非时钟脚 | 时钟 | 覆盖网 | 核对位 |
+| --- | ---: | ---: | ---: | ---: |
+| [首批](evidence/65b652449/partial.json) | 317 | 47 | 99 | 8,140 |
+| [增加来源、垫和折返](evidence/65b652449/with-pads.json) | 339 | 47 | 104 | 8,735 |
+| [增补控制与边界](evidence/65b652449/report.json) | 412 | 47 | 108 | 9,764 |
+
+最初两份在完整命令中改用 `serial-boundary-right-1`，不挂接 `serial-control-model-1`。第一份再改用 `serial-source-partial-1`、`tdpads/serial-codebook-1` 且不挂 `serial-reflect-2`。实际原生数据读取与相应 TD 位全部一致。另核对 170 个增量字段的错码和重复码、4 组垫设置、38 个借表、33 个同码证明以及[切断与恢复](evidence/65b652449/status.json)。其中 43 个限定接法不额外计入配置位。该批还有一个 A0 接脚未达完整判据。
