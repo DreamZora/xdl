@@ -44,7 +44,7 @@ def main():
     for field in ("td-root", "license-dir", "out"):
         cli.add_argument("--"+field, required=True, type=Path)
     runs = {"first": ("first",), "labels": LABELS, "checks": CHECKS,
-            "placement": PLACEMENTS}
+            "placement": PLACEMENTS, "controls": ("tie", "far"), "second": ("second", "near")}
     cli.add_argument("--group", choices=runs, required=True)
     args = cli.parse_args()
     if any(args.out.resolve().is_relative_to(p.resolve()) for p in (args.td_root, args.license_dir)):
@@ -53,7 +53,7 @@ def main():
     args.out.mkdir()
     adc = "".join(f"set_pin_assignment {{{pin}}} {{LOCATION=P{pad}; IOSTANDARD=LVCMOS33;}}\n"
                   for pin, pad in PADS.items())
-    if args.group == "placement":
+    if args.group in ("placement", "controls", "second"):
         for case in runs[args.group]:
             rtl, extra = combined(case)
             collect(args, case, rtl, adc+extra)
