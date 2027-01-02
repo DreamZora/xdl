@@ -1,0 +1,55 @@
+{
+  "base": {
+    "changed": 0,
+    "receivers": 15,
+    "selected_zero": 0,
+    "absolute": 52,
+    "wrong": 0,
+    "other_changes": 0
+  },
+  "half": {
+    "changed": 10,
+    "receivers": 15,
+    "selected_zero": 2,
+    "absolute": 52,
+    "wrong": 0,
+    "other_changes": 0
+  },
+  "column": {
+    "changed": 23,
+    "receivers": 15,
+    "selected_zero": 6,
+    "absolute": 52,
+    "wrong": 0,
+    "other_changes": 0
+  },
+  "two": {
+    "changed": 41,
+    "receivers": 15,
+    "selected_zero": 13,
+    "absolute": 52,
+    "wrong": 0,
+    "other_changes": 0
+  },
+  "all": {
+    "changed": 47,
+    "receivers": 15,
+    "selected_zero": 14,
+    "faults": [
+      "output user",
+      "tap code",
+      "missing sink"
+    ],
+    "absolute": 52,
+    "wrong": 0,
+    "other_changes": 0
+  },
+  "restore": {
+    "changed": 0,
+    "receivers": 15,
+    "selected_zero": 0,
+    "absolute": 52,
+    "wrong": 0,
+    "other_changes": 0
+  }
+}

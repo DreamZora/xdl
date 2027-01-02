@@ -43,3 +43,20 @@ x3y1、x3y3 都可直接放在 z1、z2。x15y8 仅 z1 有已观察到的第 3 �
 | x2 和 x3 全列 | 32 | 7 | 2 | 41 |
 | 全部片内时钟（另含 x15） | 36 | 8 | 3 | 47 |
 | 恢复 | 0 | 0 | 0 | 0 |
+
+### 物理端点及独立校验
+
+程序 `11df2ab2` 来自 [Actions 53263409507](https://github.com/DreamZora/xumi/actions/runs/53263409507)。在 `2ee153ba` 先生成[六份](evidence/ab1ef618/inventory.json)原生镜像；用 `ab1ef618` 从字节恢复各个终端，再生成 TD 对照请求。命令从仓库根执行：
+
+```bash
+divider=(python3 -B -m experiments.stage197.tdclock.divider --kit "$KIT"
+    --primary "$PRIVATE/split-load" --rest "$PRIVATE/next-load"
+    --local "$PRIVATE/local-load" --divider "$PRIVATE/divider-load")
+"${divider[@]}" generate --out "$PRIVATE/production"
+sample=(--stable "$PRIVATE/stable" --history "$HISTORY" --production "$PRIVATE/production")
+"${divider[@]}" routes "${sample[@]}" --out "$PRIVATE/route-samples"
+"${encode[@]}" --inputs "$PRIVATE/route-samples/inputs" --out "$PRIVATE/route-load"
+"${divider[@]}" audit "${sample[@]}" --reference "$PRIVATE/route-load" --out "$PRIVATE/route-check"
+```
+
+[`selected_zero`](evidence/ab1ef618/report.json) 是切至第 0 轨的实际端点数，不是写零的个数；`other_changes` 是两个完整变化集合的对称差。每个样本的 52 个绝对位值均对应受测时钟分配；不包括 P23 垫专有字段。P23 的目标和接入路线都必须与原始整机相同。
