@@ -66,6 +66,7 @@ def reader(args):
         mount(command, args.captured/"taps", "td/taps")
         mount(command, args.inputs/"data/taps", "plan/taps")
         mount(command, args.confirmed/"data/inferred.json", "observed.json")
+        mount(command, args.ties/"data/device.toml", "ties.toml")
     if args.action in ("e7", "residual"):
         from .history.__main__ import entries
         groups = entries()
@@ -138,7 +139,7 @@ def main():
         parser.add_argument("--"+name, type=Path, required=True)
     actions = parser.add_subparsers(required=True, dest="action")
     for name, fields in dict(prepare=(), taps=(), train=("inputs", "captured"), verify=("inputs", "captured", "calibrated"),
-                             residual=("calibrated", "captured", "inputs", "confirmed"),
+                             residual=("calibrated", "captured", "inputs", "confirmed", "ties"),
                              e7=("calibrated", "captured", "training", "confirmed", "ties", "model"),
                              model=("calibrated", "verified", "part"), produce=("model",),
                              audit=("calibrated", "previous", "vendor", "production", "requests")).items():
@@ -157,9 +158,7 @@ def main():
     if args.action in ("train", "verify", "residual"):
         modules.append("controls_check")
     if args.action == "residual":
-        mount(command, args.captured/"taps", "td/taps")
-        mount(command, args.inputs/"data/taps", "plan/taps")
-        mount(command, args.confirmed/"data/inferred.json", "observed.json")
+        modules.append("taps_check")
     if args.action in ("e7", "residual"):
         modules.append("e7_check")
     if args.action in ("model", "audit"):
