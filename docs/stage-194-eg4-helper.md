@@ -2,7 +2,7 @@
 
 2027-01-02 UTC · EG4S20NG88 / NA · TD 2026.2_SP1 · Xumi 0.1.0-alpha.1 · [判据和复跑](../experiments/stage197/tdcarry/helper/README.md) · [分频灯原始边界](stage-194-eg4-carry.md)
 
-最低和位为 `!count[0]`，而传给高位的进位为 `count[0]`。TD 在首个 L 段采样进位输入，另用 M 表反相后送回最低位触发器。虽然触发器和反相表在同一片，**反相表的输入也需要经过三次选择**：先出本块，到相邻块折返，再进入 D1。进位一侧只需两步。两条路径从同一只寄存器 Q 分叉，不能用一侧可达来证明另一侧也连通。
+最低和位为 `!count[0]`，而传给高位的进位为 `count[0]`。TD 让首个 L 段接收进位输入，另用 M 表反相后送回最低位触发器。虽然触发器和反相表在同一片，**反相表的输入也需要经过三次选择**：先出本块，到相邻块折返，再进入 D1。进位一侧只需两步。两条路径从同一只寄存器 Q 分叉，不能用一侧可达来证明另一侧也连通。
 
 ## 分离后，谁负责哪些配置
 
@@ -26,3 +26,16 @@
 - 错换采样方式、改一行反相表、交换 C/D 地址、分别破坏两支选择码，独立读回全部拒绝。四种改字节的故障已重算帧校验，交换地址使用原件不改字节。
 
 这是一组已知布线和配置字段的同机观察。物理接线仍使用用户 PNL 确认，进位只适用已校准的增量模式，缺少完整时序与外围，不能下载。
+
+## 三脚原稿：直接写加一，低位独立布线
+
+[Actions 53313691404](https://github.com/DreamZora/xumi/actions/runs/53313691404) 的 `b8f04b7f` 包含[通用进位入口](stage-187-adder.md)。在 `a856a52b` 的离线试验中，[三脚源码](../experiments/stage197/tdcarry/pins_only/divider.xum)只写 `let increment = count +% 1` 和 `next count = increment & keep`。取自 `0c3d74c2` 的这份源码只保留时钟、按键、灯，不再把内部计数引出。去掉 23 个观察站点后，[器件数据](../experiments/stage197/tdcarry/helper/evidence/a856a52b/inventory.json)有 80 个站点、282 根导线和 340 个可选开关。
+
+| 同一份三脚输入 | 结果 |
+| --- | --- |
+| [原程序](../experiments/stage197/tdcarry/helper/evidence/a856a52b/original.json) `d1bfd340` | 拒绝首稿。首个紧凑候选耗尽搜索预算，未找到五输入固定门。移除观察口本身并未修好原稿 |
+| [新程序](../experiments/stage197/tdcarry/helper/evidence/a856a52b/status.json) `b8f04b7f` | 七稿均交付。57 个单元，首段仅接收第 1、2 位和第 0 位送来的进位，不再产生未用和位 |
+
+[七稿复核](../experiments/stage197/tdcarry/helper/evidence/a856a52b/report.json)：实际引脚为 P34、P50、P23。两条支路共用第 0 位 Q；每稿 2,959 处和 TD 一致，七份原生镜像分别与旧程序手工拆开的结果逐字节相同。每稿按单元、物理表分别核验 16,777,216 组状态；四个交付反例和五个读回反例均拒绝，撤回恢复。
+
+两种断线都能阻止错误交付，但程序的两份失败诊断完全相同。用 `28d76d41` 的[独立遍历](../experiments/stage197/tdcarry/helper/evidence/a856a52b/faults.json)从最低 Q 出发检查允许的开关，分别只有 CI 不可达或只有 D1 不可达。占用和写位冲突在诊断中可直接区分。以上结论限于可观察的片内数据、给定的接线和增量运算，未作时序或板上判定。
