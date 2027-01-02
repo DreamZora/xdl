@@ -65,3 +65,9 @@ def func5(z, lane, value):
             .replace(other, f".INIT_LUTG{lane}(16'h{value[:4]})")
             .replace(f'.LSFMUX{lane}("LUTF")', f'.LSFMUX{lane}("FUNC5")')
             .replace(".e(2'b00)", ".e({" + pair + "})"))
+
+
+def edits(n):
+    initial = 0x62D983B2A6C50962 if n == 6 else 0xC2713F65F0A7DC1062D983B2A6C50962
+    bits = (0,31,32,63) if n == 6 else (0,31,32,63,64,127)
+    return dict(first=initial, **{f"b{i}":initial ^ (1<<i) for i in bits}, restore=initial)
