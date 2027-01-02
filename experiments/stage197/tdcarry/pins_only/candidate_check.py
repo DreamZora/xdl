@@ -20,7 +20,7 @@ import whole
 # (selected edges, known locations, explicit writes, TD ones still missing)
 PACKAGES = {"three": (198, 2927, 2919, 398), "connected": (290, 3997, 3989, 139)}
 REPAIRS = ["conditional", "one_copy", "comparison", "word_clear", "original"]
-CASES = [*REPAIRS, "wrong_port", "restored"]
+SPLIT = {"split": (304, 4400, 4392, 5)}
 
 
 def failure(text):
@@ -79,8 +79,35 @@ def identify(pairs, implicit):
           sorted(toggle["inputs"].values()) == sorted((lamp["outputs"]["Q"], enable)), "pad enable")
 
 
-def signature(folder, pairs, report, implicit):
-    comparison.ports(pairs, report)
+def split_entry(pairs):
+    cells = {c["name"]:c for c,_ in pairs.values()}
+    bit = cells["count[0]"]
+    gate = pairs["helper"][0]
+    check(gate["kind"] == "truth:10" and gate["inputs"] == {"I0":bit["outputs"]["Q"]}
+          and bit["inputs"]["D"] == gate["outputs"]["O"], "low inverter")
+    carry = bit["outputs"]["Q"]
+    offset = 1
+    for n, width in enumerate((2, 4, 4, 4, 4, 4)):
+        stage = pairs[f"segment{n}"][0]
+        exit_role = "out" if n < 5 else "sum"
+        check(stage["kind"] == f"adder:{width}:a:in:{exit_role}", "branch segment")
+        check(stage["inputs"]["CI"] == carry, "carry source")
+        for i in range(width):
+            check(stage["inputs"][f"A{i}"] == cells[f"count[{offset+i}]"]["outputs"]["Q"], "segment input")
+        carry = stage["outputs"].get("QCO")
+        offset += width
+    check(offset == 23 and carry is None, "branch width")
+
+
+def signature(folder, pairs, report, implicit, split):
+    if split:
+        pads = {cell["name"]:site["pad"] for cell, site in pairs.values()
+                if cell["kind"] in {"input", "clock", "output"}}
+        check(pads == PINS == report["pins"] and len(pairs) == 57, "split pins or cell count")
+        check(sum(c["kind"].startswith("adff_") for c,_ in pairs.values()) == 27, "split register count")
+        split_entry(pairs)
+    else:
+        comparison.ports(pairs, report)
     identify(pairs, implicit)
     check(("-output-shadow" in report["mapping"]) == implicit, "shadow mapping")
     if implicit:
@@ -89,8 +116,12 @@ def signature(folder, pairs, report, implicit):
     return comparison.signature(folder, pairs, report)
 
 
-def faults(pairs, raw, settings, mask):
+def faults(pairs, raw, settings, mask, split):
     rejected = {}
+    if split:
+        wrong = deepcopy(pairs)
+        wrong["segment0"][0]["inputs"]["CI"] = wrong["helper"][0]["outputs"]["O"]
+        rejected["inverted_ci"] = whole.reject("carry source", split_entry, wrong)
     for name, reason in (("origin", "pad origin"), ("lost_ce", "pad enable"), ("clock", "different CLK")):
         wrong = deepcopy(pairs)
         pad = wrong["P23"][0]
@@ -130,18 +161,22 @@ def prior(package, graph, vendor):
     settings, edges, identity = connected.actual(root, graph, 3)
     sites = whole.positions(graph["sites"] + graph["switches"])
     scope = sites | set(graph["modes"]["ten"]["nodes"][0]["offsets"])
+    split = package == "split"
+    if split:
+        scope.update(w["bit"] for group in graph["groups"] for w in group["members"])
     mask = whole.bitmap(scope)
     native = whole.projection(raw)
     whole.check_image(native, whole.bitmap(p for p,v in settings.items() if v), mask)
     check(not (vendor ^ native) & mask and not native & ~vendor, "reference window")
     missing = (vendor & ~native).bit_count()
-    check((len(edges), len(scope), len(settings), missing) == PACKAGES[package], "reference counts")
+    counts = (SPLIT if split else PACKAGES)[package]
+    check((len(edges), len(scope), len(settings), missing) == counts, "reference counts")
     board = connected.read(Path("/"+package), "pins")
     check(board["pins"] == PINS and sorted(board["disabled_switches"]) == sorted(report["disabled_switches"]),
           "original board")
     summary = dict(switches=len(edges), absolute=len(scope), written=len(settings), inactive=len(scope)-len(settings),
-                   missing=missing, extra=0, faults=faults(pairs, raw, settings, mask))
-    baseline = signature(root, pairs, report, False)
+                   missing=missing, extra=0, faults=faults(pairs, raw, settings, mask, split))
+    baseline = signature(root, pairs, report, False, split)
     return summary, baseline, report, raw, (settings, edges, identity)
 
 
@@ -173,7 +208,7 @@ def attempt(dest, label, code, name, source, graph, baseline, old, raw, selectio
     for key in ("clocks","unconstrained_clocks","unconstrained_io","clock_bindings","sta"):
         check(constraints[key] == old["constraints"][key], "timing scope")
     implicit = label in ("one_copy", "original")
-    comparison.same(baseline, signature(root, pairs, report, implicit))
+    comparison.same(baseline, signature(root, pairs, report, implicit, dest.parent.name == "split"))
     check(connected.actual(root, graph, 3) == selection, "selected paths or writes")
     check(current == raw, "actual frame differences")
     replay(current)
@@ -184,20 +219,30 @@ def attempt(dest, label, code, name, source, graph, baseline, old, raw, selectio
 def main():
     data = json.loads(Path("/candidate/production.json").read_bytes())
     snippets = json.loads(Path("/snippets.json").read_bytes())
-    check([row[0] for row in snippets] == CASES, "cases")
+    identity = data["identity"]
+    split = "split" in data["attempts"]
+    repairs = ["original"] if split else REPAIRS
+    cases = [*repairs, "wrong_port", "restored"]
+    check([row[0] for row in snippets] == cases, "cases")
     for label, name, text in snippets:
         if label != "wrong_port":
             check(Path("/old", label, name).read_text() == text, "different historical source")
-    check(Path("/old/revision.txt").read_text().strip() == Path("/three/revision.txt").read_text().strip()
-          == connected.read(Path("/connected"), "report")["revision"] == data["identity"]["baseline"]
-          == whole.REVISION, "original revision")
+    check(Path("/old/revision.txt").read_text().strip() == whole.REVISION, "historical sources")
+    if split:
+        old = connected.read(Path("/split"), "report")
+        check(old == connected.read(Path("/"), "baseline"), "split evidence")
+        check(Path("/split/revision.txt").read_text().strip() == identity["baseline"] == old["revision"],
+              "split revision")
+    else:
+        check(Path("/three/revision.txt").read_text().strip() == whole.REVISION == identity["baseline"]
+              == connected.read(Path("/connected"), "report")["revision"], "original revision")
     result = dict(**data["identity"], python=sys.version.split()[0], frames=FRAMES, pins=PINS,
                   timing="not_verified", board="not_run", packages={}, passed=True)
     replay = calibration()
     vendor = int.from_bytes(b"".join(parse(Path("/reference.bit").read_bytes(), "yadan_blink")), "big")
-    check(data["attempts"].keys() == PACKAGES.keys(), "packages")
+    check(data["attempts"].keys() == (SPLIT if split else PACKAGES).keys(), "packages")
     for package, codes in data["attempts"].items():
-        check(list(codes) == CASES, "trial order")
+        check(list(codes) == cases, "trial order")
         graph = connected.load("/"+package+"/device.toml")
         summary, baseline, report, raw, selection = prior(package, graph, vendor)
         result["packages"][package] = summary
@@ -211,9 +256,9 @@ def main():
                 traceback.print_exc()
                 outcomes[label] = dict(status="mismatch", first=str(error) if isinstance(error, Difference)
                                        else type(error).__name__)
-        summary["verified"] = sum(outcomes[k]["status"] == "verified" for k in REPAIRS)
+        summary["verified"] = sum(outcomes[k]["status"] == "verified" for k in repairs)
         summary["restored"] = outcomes["restored"]["status"] == "verified"
-        result["passed"] &= (summary["verified"] == len(REPAIRS) and summary["restored"]
+        result["passed"] &= (summary["verified"] == len(repairs) and summary["restored"]
                              and outcomes["wrong_port"]["status"] == "rejected")
     print(json.dumps(result, indent=2))
 
