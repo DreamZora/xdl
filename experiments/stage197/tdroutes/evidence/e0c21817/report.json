@@ -1,0 +1,1387 @@
+{
+  "revision": "cf3ac622f2bb5832714a2fb575dc99ac51b6c00dd098953391d9ef4ce8317d9f",
+  "cases": {
+    "yadan_monitor/default-4": {
+      "previous": {
+        "incoming": 2765,
+        "unique": 31,
+        "destinations": 120,
+        "compatible": 701,
+        "ambiguous": 89
+      },
+      "extended": {
+        "incoming": 2765,
+        "unique": 95,
+        "destinations": 120,
+        "compatible": 145,
+        "ambiguous": 25
+      },
+      "controls": [
+        "wrong compatibility",
+        "changed first setting",
+        "truncated",
+        "restored"
+      ]
+    },
+    "yadan_monitor/default-5": {
+      "previous": {
+        "incoming": 2930,
+        "ambiguous": 97,
+        "destinations": 127,
+        "compatible": 836,
+        "unique": 30
+      },
+      "extended": {
+        "incoming": 2930,
+        "ambiguous": 32,
+        "destinations": 127,
+        "compatible": 159,
+        "unique": 95
+      }
+    },
+    "yadan_monitor/default-6": {
+      "previous": {
+        "incoming": 2380,
+        "ambiguous": 77,
+        "destinations": 105,
+        "compatible": 611,
+        "unique": 28
+      },
+      "extended": {
+        "incoming": 2380,
+        "ambiguous": 23,
+        "destinations": 105,
+        "compatible": 128,
+        "unique": 82
+      }
+    },
+    "yadan_monitor/default-8": {
+      "previous": {
+        "incoming": 1866,
+        "ambiguous": 59,
+        "destinations": 82,
+        "compatible": 505,
+        "unique": 23
+      },
+      "extended": {
+        "incoming": 1866,
+        "unique": 76,
+        "destinations": 82,
+        "compatible": 88,
+        "ambiguous": 6
+      }
+    },
+    "yadan_monitor/default-9": {
+      "previous": {
+        "incoming": 2675,
+        "ambiguous": 84,
+        "destinations": 116,
+        "compatible": 701,
+        "unique": 32
+      },
+      "extended": {
+        "incoming": 2675,
+        "ambiguous": 25,
+        "destinations": 116,
+        "compatible": 141,
+        "unique": 91
+      }
+    },
+    "yadan_monitor/default-10": {
+      "previous": {
+        "incoming": 2384,
+        "ambiguous": 76,
+        "destinations": 103,
+        "compatible": 683,
+        "unique": 27
+      },
+      "extended": {
+        "incoming": 2384,
+        "ambiguous": 23,
+        "destinations": 103,
+        "compatible": 126,
+        "unique": 80
+      }
+    },
+    "yadan_monitor/area-4": {
+      "previous": {
+        "incoming": 2765,
+        "ambiguous": 87,
+        "destinations": 119,
+        "compatible": 794,
+        "unique": 32
+      },
+      "extended": {
+        "incoming": 2765,
+        "unique": 91,
+        "destinations": 119,
+        "compatible": 147,
+        "ambiguous": 28
+      }
+    },
+    "yadan_monitor/area-5": {
+      "previous": {
+        "incoming": 2836,
+        "ambiguous": 83,
+        "destinations": 123,
+        "compatible": 741,
+        "unique": 40
+      },
+      "extended": {
+        "incoming": 2836,
+        "unique": 97,
+        "destinations": 123,
+        "compatible": 149,
+        "ambiguous": 26
+      }
+    },
+    "yadan_monitor/area-6": {
+      "previous": {
+        "incoming": 2491,
+        "unique": 26,
+        "destinations": 107,
+        "compatible": 698,
+        "ambiguous": 81
+      },
+      "extended": {
+        "incoming": 2491,
+        "unique": 80,
+        "destinations": 107,
+        "compatible": 134,
+        "ambiguous": 27
+      }
+    },
+    "yadan_monitor/area-8": {
+      "previous": {
+        "incoming": 2339,
+        "unique": 27,
+        "destinations": 101,
+        "compatible": 593,
+        "ambiguous": 74
+      },
+      "extended": {
+        "incoming": 2339,
+        "unique": 85,
+        "destinations": 101,
+        "compatible": 117,
+        "ambiguous": 16
+      }
+    },
+    "yadan_monitor/area-9": {
+      "previous": {
+        "incoming": 2372,
+        "ambiguous": 85,
+        "destinations": 103,
+        "compatible": 656,
+        "unique": 18
+      },
+      "extended": {
+        "incoming": 2372,
+        "unique": 89,
+        "destinations": 103,
+        "compatible": 117,
+        "ambiguous": 14
+      }
+    },
+    "yadan_monitor/area-10": {
+      "previous": {
+        "incoming": 2689,
+        "unique": 30,
+        "destinations": 115,
+        "compatible": 740,
+        "ambiguous": 85
+      },
+      "extended": {
+        "incoming": 2689,
+        "unique": 93,
+        "destinations": 115,
+        "compatible": 137,
+        "ambiguous": 22
+      }
+    },
+    "yadan_monitor/timing-4": {
+      "previous": {
+        "incoming": 2796,
+        "unique": 36,
+        "destinations": 121,
+        "compatible": 862,
+        "ambiguous": 85
+      },
+      "extended": {
+        "incoming": 2796,
+        "unique": 100,
+        "destinations": 121,
+        "compatible": 142,
+        "ambiguous": 21
+      }
+    },
+    "yadan_monitor/timing-5": {
+      "previous": {
+        "incoming": 2351,
+        "unique": 29,
+        "destinations": 102,
+        "compatible": 692,
+        "ambiguous": 73
+      },
+      "extended": {
+        "incoming": 2351,
+        "unique": 89,
+        "destinations": 102,
+        "compatible": 115,
+        "ambiguous": 13
+      }
+    },
+    "yadan_monitor/timing-6": {
+      "previous": {
+        "incoming": 2573,
+        "unique": 26,
+        "destinations": 110,
+        "compatible": 739,
+        "ambiguous": 84
+      },
+      "extended": {
+        "incoming": 2573,
+        "unique": 93,
+        "destinations": 110,
+        "compatible": 127,
+        "ambiguous": 17
+      }
+    },
+    "yadan_monitor/timing-8": {
+      "previous": {
+        "incoming": 3122,
+        "unique": 29,
+        "destinations": 135,
+        "compatible": 922,
+        "ambiguous": 106
+      },
+      "extended": {
+        "incoming": 3122,
+        "unique": 112,
+        "destinations": 135,
+        "compatible": 158,
+        "ambiguous": 23
+      }
+    },
+    "yadan_monitor/timing-9": {
+      "previous": {
+        "incoming": 2751,
+        "ambiguous": 91,
+        "destinations": 118,
+        "compatible": 770,
+        "unique": 27
+      },
+      "extended": {
+        "incoming": 2751,
+        "unique": 106,
+        "destinations": 118,
+        "compatible": 130,
+        "ambiguous": 12
+      }
+    },
+    "yadan_monitor/timing-10": {
+      "previous": {
+        "incoming": 2410,
+        "ambiguous": 77,
+        "destinations": 104,
+        "compatible": 723,
+        "unique": 27
+      },
+      "extended": {
+        "incoming": 2410,
+        "unique": 87,
+        "destinations": 104,
+        "compatible": 121,
+        "ambiguous": 17
+      }
+    },
+    "yadan_monitor/runtime-4": {
+      "previous": {
+        "incoming": 2498,
+        "unique": 21,
+        "destinations": 107,
+        "compatible": 723,
+        "ambiguous": 86
+      },
+      "extended": {
+        "incoming": 2498,
+        "unique": 84,
+        "destinations": 107,
+        "compatible": 130,
+        "ambiguous": 23
+      }
+    },
+    "yadan_monitor/runtime-5": {
+      "previous": {
+        "incoming": 2399,
+        "ambiguous": 80,
+        "destinations": 104,
+        "compatible": 657,
+        "unique": 24
+      },
+      "extended": {
+        "incoming": 2399,
+        "unique": 84,
+        "destinations": 104,
+        "compatible": 124,
+        "ambiguous": 20
+      }
+    },
+    "yadan_monitor/runtime-6": {
+      "previous": {
+        "incoming": 3085,
+        "ambiguous": 101,
+        "destinations": 134,
+        "compatible": 792,
+        "unique": 33
+      },
+      "extended": {
+        "incoming": 3085,
+        "unique": 100,
+        "destinations": 134,
+        "compatible": 168,
+        "ambiguous": 34
+      }
+    },
+    "yadan_monitor/runtime-8": {
+      "previous": {
+        "incoming": 2424,
+        "ambiguous": 79,
+        "destinations": 106,
+        "compatible": 725,
+        "unique": 27
+      },
+      "extended": {
+        "incoming": 2424,
+        "ambiguous": 12,
+        "destinations": 106,
+        "compatible": 118,
+        "unique": 94
+      }
+    },
+    "yadan_monitor/runtime-9": {
+      "previous": {
+        "incoming": 2456,
+        "unique": 27,
+        "destinations": 105,
+        "compatible": 684,
+        "ambiguous": 78
+      },
+      "extended": {
+        "incoming": 2456,
+        "unique": 86,
+        "destinations": 105,
+        "compatible": 124,
+        "ambiguous": 19
+      }
+    },
+    "yadan_monitor/runtime-10": {
+      "previous": {
+        "incoming": 2629,
+        "ambiguous": 87,
+        "destinations": 114,
+        "compatible": 755,
+        "unique": 27
+      },
+      "extended": {
+        "incoming": 2629,
+        "ambiguous": 25,
+        "destinations": 114,
+        "compatible": 139,
+        "unique": 89
+      }
+    },
+    "hand_blink/default-11": {
+      "previous": {
+        "incoming": 801,
+        "ambiguous": 29,
+        "destinations": 35,
+        "compatible": 188,
+        "unique": 6
+      },
+      "extended": {
+        "incoming": 801,
+        "unique": 34,
+        "destinations": 35,
+        "compatible": 36,
+        "ambiguous": 1
+      }
+    },
+    "hand_blink/default-12": {
+      "previous": {
+        "incoming": 784,
+        "unique": 8,
+        "destinations": 33,
+        "compatible": 221,
+        "ambiguous": 25
+      },
+      "extended": {
+        "incoming": 784,
+        "unique": 31,
+        "destinations": 33,
+        "compatible": 35,
+        "ambiguous": 2
+      }
+    },
+    "hand_blink/default-13": {
+      "previous": {
+        "incoming": 918,
+        "ambiguous": 33,
+        "destinations": 39,
+        "compatible": 236,
+        "unique": 6
+      },
+      "extended": {
+        "incoming": 918,
+        "ambiguous": 7,
+        "destinations": 39,
+        "compatible": 46,
+        "unique": 32
+      }
+    },
+    "hand_blink/area-11": {
+      "previous": {
+        "incoming": 801,
+        "ambiguous": 29,
+        "destinations": 35,
+        "compatible": 188,
+        "unique": 6
+      },
+      "extended": {
+        "incoming": 801,
+        "unique": 34,
+        "destinations": 35,
+        "compatible": 36,
+        "ambiguous": 1
+      }
+    },
+    "hand_blink/area-12": {
+      "previous": {
+        "incoming": 784,
+        "unique": 8,
+        "destinations": 33,
+        "compatible": 221,
+        "ambiguous": 25
+      },
+      "extended": {
+        "incoming": 784,
+        "unique": 31,
+        "destinations": 33,
+        "compatible": 35,
+        "ambiguous": 2
+      }
+    },
+    "hand_blink/area-13": {
+      "previous": {
+        "incoming": 918,
+        "ambiguous": 33,
+        "destinations": 39,
+        "compatible": 236,
+        "unique": 6
+      },
+      "extended": {
+        "incoming": 918,
+        "ambiguous": 7,
+        "destinations": 39,
+        "compatible": 46,
+        "unique": 32
+      }
+    },
+    "hand_blink/timing-11": {
+      "previous": {
+        "incoming": 746,
+        "unique": 11,
+        "destinations": 32,
+        "compatible": 151,
+        "ambiguous": 21
+      },
+      "extended": {
+        "incoming": 746,
+        "unique": 29,
+        "destinations": 32,
+        "compatible": 35,
+        "ambiguous": 3
+      }
+    },
+    "hand_blink/timing-12": {
+      "previous": {
+        "incoming": 732,
+        "unique": 7,
+        "destinations": 31,
+        "compatible": 202,
+        "ambiguous": 24
+      },
+      "extended": {
+        "incoming": 732,
+        "unique": 25,
+        "destinations": 31,
+        "compatible": 37,
+        "ambiguous": 6
+      }
+    },
+    "hand_blink/timing-13": {
+      "previous": {
+        "incoming": 762,
+        "unique": 8,
+        "destinations": 33,
+        "compatible": 224,
+        "ambiguous": 25
+      },
+      "extended": {
+        "incoming": 762,
+        "unique": 31,
+        "destinations": 33,
+        "compatible": 35,
+        "ambiguous": 2
+      }
+    },
+    "hand_blink/runtime-11": {
+      "previous": {
+        "incoming": 654,
+        "ambiguous": 25,
+        "destinations": 28,
+        "compatible": 183,
+        "unique": 3
+      },
+      "extended": {
+        "incoming": 654,
+        "unique": 27,
+        "destinations": 28,
+        "compatible": 29,
+        "ambiguous": 1
+      }
+    },
+    "hand_blink/runtime-12": {
+      "previous": {
+        "incoming": 753,
+        "unique": 6,
+        "destinations": 32,
+        "compatible": 211,
+        "ambiguous": 26
+      },
+      "extended": {
+        "incoming": 753,
+        "unique": 28,
+        "destinations": 32,
+        "compatible": 36,
+        "ambiguous": 4
+      }
+    },
+    "hand_blink/runtime-13": {
+      "previous": {
+        "incoming": 735,
+        "ambiguous": 25,
+        "destinations": 31,
+        "compatible": 183,
+        "unique": 6
+      },
+      "extended": {
+        "incoming": 735,
+        "unique": 28,
+        "destinations": 31,
+        "compatible": 34,
+        "ambiguous": 3
+      }
+    },
+    "yadan_blink/default-11": {
+      "previous": {
+        "incoming": 829,
+        "ambiguous": 29,
+        "destinations": 35,
+        "compatible": 191,
+        "unique": 6
+      },
+      "extended": {
+        "incoming": 829,
+        "unique": 32,
+        "destinations": 35,
+        "compatible": 38,
+        "ambiguous": 3
+      }
+    },
+    "yadan_blink/default-12": {
+      "previous": {
+        "incoming": 729,
+        "ambiguous": 26,
+        "destinations": 31,
+        "compatible": 163,
+        "unique": 5
+      },
+      "extended": {
+        "incoming": 729,
+        "unique": 30,
+        "destinations": 31,
+        "compatible": 32,
+        "ambiguous": 1
+      }
+    },
+    "yadan_blink/default-13": {
+      "previous": {
+        "incoming": 896,
+        "unique": 7,
+        "destinations": 38,
+        "compatible": 276,
+        "ambiguous": 31
+      },
+      "extended": {
+        "incoming": 896,
+        "unique": 36,
+        "destinations": 38,
+        "compatible": 40,
+        "ambiguous": 2
+      }
+    },
+    "yadan_blink/area-11": {
+      "previous": {
+        "incoming": 829,
+        "ambiguous": 29,
+        "destinations": 35,
+        "compatible": 191,
+        "unique": 6
+      },
+      "extended": {
+        "incoming": 829,
+        "unique": 32,
+        "destinations": 35,
+        "compatible": 38,
+        "ambiguous": 3
+      }
+    },
+    "yadan_blink/area-12": {
+      "previous": {
+        "incoming": 729,
+        "ambiguous": 26,
+        "destinations": 31,
+        "compatible": 163,
+        "unique": 5
+      },
+      "extended": {
+        "incoming": 729,
+        "unique": 30,
+        "destinations": 31,
+        "compatible": 32,
+        "ambiguous": 1
+      }
+    },
+    "yadan_blink/area-13": {
+      "previous": {
+        "incoming": 896,
+        "unique": 7,
+        "destinations": 38,
+        "compatible": 276,
+        "ambiguous": 31
+      },
+      "extended": {
+        "incoming": 896,
+        "unique": 36,
+        "destinations": 38,
+        "compatible": 40,
+        "ambiguous": 2
+      }
+    },
+    "yadan_blink/timing-11": {
+      "previous": {
+        "incoming": 656,
+        "ambiguous": 23,
+        "destinations": 28,
+        "compatible": 139,
+        "unique": 5
+      },
+      "extended": {
+        "incoming": 656,
+        "unique": 25,
+        "destinations": 28,
+        "compatible": 31,
+        "ambiguous": 3
+      }
+    },
+    "yadan_blink/timing-12": {
+      "previous": {
+        "incoming": 778,
+        "unique": 4,
+        "destinations": 33,
+        "compatible": 231,
+        "ambiguous": 29
+      },
+      "extended": {
+        "incoming": 778,
+        "unique": 30,
+        "destinations": 33,
+        "compatible": 36,
+        "ambiguous": 3
+      }
+    },
+    "yadan_blink/timing-13": {
+      "previous": {
+        "incoming": 740,
+        "unique": 6,
+        "destinations": 32,
+        "compatible": 214,
+        "ambiguous": 26
+      },
+      "extended": {
+        "incoming": 740,
+        "unique": 30,
+        "destinations": 32,
+        "compatible": 34,
+        "ambiguous": 2
+      }
+    },
+    "yadan_blink/runtime-11": {
+      "previous": {
+        "incoming": 805,
+        "ambiguous": 27,
+        "destinations": 34,
+        "compatible": 187,
+        "unique": 7
+      },
+      "extended": {
+        "incoming": 805,
+        "unique": 32,
+        "destinations": 34,
+        "compatible": 36,
+        "ambiguous": 2
+      }
+    },
+    "yadan_blink/runtime-12": {
+      "previous": {
+        "incoming": 626,
+        "unique": 5,
+        "destinations": 26,
+        "compatible": 171,
+        "ambiguous": 21
+      },
+      "extended": {
+        "incoming": 626,
+        "unique": 24,
+        "destinations": 26,
+        "compatible": 28,
+        "ambiguous": 2
+      }
+    },
+    "yadan_blink/runtime-13": {
+      "previous": {
+        "incoming": 612,
+        "unique": 6,
+        "destinations": 26,
+        "compatible": 193,
+        "ambiguous": 20
+      },
+      "extended": {
+        "incoming": 612,
+        "unique": 25,
+        "destinations": 26,
+        "compatible": 27,
+        "ambiguous": 1
+      }
+    },
+    "yadan_monitor/default-11": {
+      "previous": {
+        "incoming": 3120,
+        "ambiguous": 96,
+        "destinations": 134,
+        "compatible": 780,
+        "unique": 38
+      },
+      "extended": {
+        "incoming": 3120,
+        "unique": 100,
+        "destinations": 134,
+        "compatible": 168,
+        "ambiguous": 34
+      }
+    },
+    "yadan_monitor/default-12": {
+      "previous": {
+        "incoming": 2576,
+        "unique": 30,
+        "destinations": 113,
+        "compatible": 650,
+        "ambiguous": 83
+      },
+      "extended": {
+        "incoming": 2576,
+        "unique": 89,
+        "destinations": 113,
+        "compatible": 137,
+        "ambiguous": 24
+      }
+    },
+    "yadan_monitor/default-13": {
+      "previous": {
+        "incoming": 2065,
+        "unique": 26,
+        "destinations": 90,
+        "compatible": 587,
+        "ambiguous": 64
+      },
+      "extended": {
+        "incoming": 2065,
+        "unique": 80,
+        "destinations": 90,
+        "compatible": 100,
+        "ambiguous": 10
+      }
+    },
+    "yadan_monitor/area-11": {
+      "previous": {
+        "incoming": 2684,
+        "ambiguous": 81,
+        "destinations": 116,
+        "compatible": 674,
+        "unique": 35
+      },
+      "extended": {
+        "incoming": 2684,
+        "unique": 98,
+        "destinations": 116,
+        "compatible": 134,
+        "ambiguous": 18
+      }
+    },
+    "yadan_monitor/area-12": {
+      "previous": {
+        "incoming": 2269,
+        "ambiguous": 78,
+        "destinations": 99,
+        "compatible": 585,
+        "unique": 21
+      },
+      "extended": {
+        "incoming": 2269,
+        "ambiguous": 18,
+        "destinations": 99,
+        "compatible": 117,
+        "unique": 81
+      }
+    },
+    "yadan_monitor/area-13": {
+      "previous": {
+        "incoming": 2980,
+        "ambiguous": 96,
+        "destinations": 129,
+        "compatible": 788,
+        "unique": 33
+      },
+      "extended": {
+        "incoming": 2980,
+        "unique": 97,
+        "destinations": 129,
+        "compatible": 161,
+        "ambiguous": 32
+      }
+    },
+    "yadan_monitor/timing-11": {
+      "previous": {
+        "incoming": 2573,
+        "unique": 30,
+        "destinations": 110,
+        "compatible": 747,
+        "ambiguous": 80
+      },
+      "extended": {
+        "incoming": 2573,
+        "unique": 102,
+        "destinations": 110,
+        "compatible": 118,
+        "ambiguous": 8
+      }
+    },
+    "yadan_monitor/timing-12": {
+      "previous": {
+        "incoming": 2375,
+        "ambiguous": 75,
+        "destinations": 103,
+        "compatible": 634,
+        "unique": 28
+      },
+      "extended": {
+        "incoming": 2375,
+        "ambiguous": 19,
+        "destinations": 103,
+        "compatible": 122,
+        "unique": 84
+      }
+    },
+    "yadan_monitor/timing-13": {
+      "previous": {
+        "incoming": 2851,
+        "ambiguous": 94,
+        "destinations": 123,
+        "compatible": 754,
+        "unique": 29
+      },
+      "extended": {
+        "incoming": 2851,
+        "unique": 102,
+        "destinations": 123,
+        "compatible": 144,
+        "ambiguous": 21
+      }
+    },
+    "yadan_monitor/runtime-11": {
+      "previous": {
+        "incoming": 2453,
+        "ambiguous": 81,
+        "destinations": 106,
+        "compatible": 704,
+        "unique": 25
+      },
+      "extended": {
+        "incoming": 2453,
+        "ambiguous": 23,
+        "destinations": 106,
+        "compatible": 129,
+        "unique": 83
+      }
+    },
+    "yadan_monitor/runtime-12": {
+      "previous": {
+        "incoming": 2692,
+        "unique": 22,
+        "destinations": 116,
+        "compatible": 724,
+        "ambiguous": 94
+      },
+      "extended": {
+        "incoming": 2692,
+        "unique": 92,
+        "destinations": 116,
+        "compatible": 140,
+        "ambiguous": 24
+      }
+    },
+    "yadan_monitor/runtime-13": {
+      "previous": {
+        "incoming": 2524,
+        "ambiguous": 83,
+        "destinations": 108,
+        "compatible": 665,
+        "unique": 25
+      },
+      "extended": {
+        "incoming": 2524,
+        "unique": 87,
+        "destinations": 108,
+        "compatible": 129,
+        "ambiguous": 21
+      }
+    },
+    "hand_blink/default-14": {
+      "previous": {
+        "incoming": 799,
+        "ambiguous": 27,
+        "destinations": 33,
+        "compatible": 246,
+        "unique": 6
+      },
+      "extended": {
+        "incoming": 799,
+        "unique": 27,
+        "destinations": 33,
+        "compatible": 39,
+        "ambiguous": 6
+      }
+    },
+    "hand_blink/default-15": {
+      "previous": {
+        "incoming": 864,
+        "ambiguous": 33,
+        "destinations": 37,
+        "compatible": 264,
+        "unique": 4
+      },
+      "extended": {
+        "incoming": 864,
+        "unique": 34,
+        "destinations": 37,
+        "compatible": 40,
+        "ambiguous": 3
+      }
+    },
+    "hand_blink/area-14": {
+      "previous": {
+        "incoming": 799,
+        "ambiguous": 27,
+        "destinations": 33,
+        "compatible": 246,
+        "unique": 6
+      },
+      "extended": {
+        "incoming": 799,
+        "unique": 27,
+        "destinations": 33,
+        "compatible": 39,
+        "ambiguous": 6
+      }
+    },
+    "hand_blink/area-15": {
+      "previous": {
+        "incoming": 864,
+        "ambiguous": 33,
+        "destinations": 37,
+        "compatible": 264,
+        "unique": 4
+      },
+      "extended": {
+        "incoming": 864,
+        "unique": 34,
+        "destinations": 37,
+        "compatible": 40,
+        "ambiguous": 3
+      }
+    },
+    "hand_blink/timing-14": {
+      "previous": {
+        "incoming": 662,
+        "ambiguous": 26,
+        "destinations": 29,
+        "compatible": 192,
+        "unique": 3
+      },
+      "extended": {
+        "incoming": 662,
+        "unique": 27,
+        "destinations": 29,
+        "compatible": 31,
+        "ambiguous": 2
+      }
+    },
+    "hand_blink/timing-15": {
+      "previous": {
+        "incoming": 1076,
+        "unique": 5,
+        "destinations": 46,
+        "compatible": 298,
+        "ambiguous": 41
+      },
+      "extended": {
+        "incoming": 1076,
+        "unique": 43,
+        "destinations": 46,
+        "compatible": 49,
+        "ambiguous": 3
+      }
+    },
+    "hand_blink/runtime-14": {
+      "previous": {
+        "incoming": 781,
+        "ambiguous": 28,
+        "destinations": 33,
+        "compatible": 204,
+        "unique": 5
+      },
+      "extended": {
+        "incoming": 781,
+        "unique": 27,
+        "destinations": 33,
+        "compatible": 39,
+        "ambiguous": 6
+      }
+    },
+    "hand_blink/runtime-15": {
+      "previous": {
+        "incoming": 861,
+        "ambiguous": 31,
+        "destinations": 37,
+        "compatible": 238,
+        "unique": 6
+      },
+      "extended": {
+        "incoming": 861,
+        "unique": 35,
+        "destinations": 37,
+        "compatible": 39,
+        "ambiguous": 2
+      }
+    },
+    "yadan_blink/default-14": {
+      "previous": {
+        "incoming": 723,
+        "ambiguous": 26,
+        "destinations": 31,
+        "compatible": 215,
+        "unique": 5
+      },
+      "extended": {
+        "incoming": 723,
+        "unique": 29,
+        "destinations": 31,
+        "compatible": 33,
+        "ambiguous": 2
+      }
+    },
+    "yadan_blink/default-15": {
+      "previous": {
+        "incoming": 799,
+        "ambiguous": 28,
+        "destinations": 34,
+        "compatible": 235,
+        "unique": 6
+      },
+      "extended": {
+        "incoming": 799,
+        "unique": 32,
+        "destinations": 34,
+        "compatible": 36,
+        "ambiguous": 2
+      }
+    },
+    "yadan_blink/area-14": {
+      "previous": {
+        "incoming": 723,
+        "ambiguous": 26,
+        "destinations": 31,
+        "compatible": 215,
+        "unique": 5
+      },
+      "extended": {
+        "incoming": 723,
+        "unique": 29,
+        "destinations": 31,
+        "compatible": 33,
+        "ambiguous": 2
+      }
+    },
+    "yadan_blink/area-15": {
+      "previous": {
+        "incoming": 799,
+        "ambiguous": 28,
+        "destinations": 34,
+        "compatible": 235,
+        "unique": 6
+      },
+      "extended": {
+        "incoming": 799,
+        "unique": 32,
+        "destinations": 34,
+        "compatible": 36,
+        "ambiguous": 2
+      }
+    },
+    "yadan_blink/timing-14": {
+      "previous": {
+        "incoming": 772,
+        "ambiguous": 26,
+        "destinations": 33,
+        "compatible": 228,
+        "unique": 7
+      },
+      "extended": {
+        "incoming": 772,
+        "unique": 31,
+        "destinations": 33,
+        "compatible": 35,
+        "ambiguous": 2
+      }
+    },
+    "yadan_blink/timing-15": {
+      "previous": {
+        "incoming": 776,
+        "ambiguous": 27,
+        "destinations": 33,
+        "compatible": 237,
+        "unique": 6
+      },
+      "extended": {
+        "incoming": 776,
+        "unique": 31,
+        "destinations": 33,
+        "compatible": 35,
+        "ambiguous": 2
+      }
+    },
+    "yadan_blink/runtime-14": {
+      "previous": {
+        "incoming": 713,
+        "unique": 6,
+        "destinations": 30,
+        "compatible": 209,
+        "ambiguous": 24
+      },
+      "extended": {
+        "incoming": 713,
+        "unique": 27,
+        "destinations": 30,
+        "compatible": 33,
+        "ambiguous": 3
+      }
+    },
+    "yadan_blink/runtime-15": {
+      "previous": {
+        "incoming": 594,
+        "ambiguous": 21,
+        "destinations": 25,
+        "compatible": 162,
+        "unique": 4
+      },
+      "extended": {
+        "incoming": 594,
+        "unique": 21,
+        "destinations": 25,
+        "compatible": 29,
+        "ambiguous": 4
+      }
+    },
+    "yadan_monitor/default-14": {
+      "previous": {
+        "incoming": 2278,
+        "ambiguous": 68,
+        "destinations": 98,
+        "compatible": 614,
+        "unique": 30
+      },
+      "extended": {
+        "incoming": 2278,
+        "unique": 83,
+        "destinations": 98,
+        "compatible": 113,
+        "ambiguous": 15
+      }
+    },
+    "yadan_monitor/default-15": {
+      "previous": {
+        "incoming": 2338,
+        "ambiguous": 74,
+        "destinations": 101,
+        "compatible": 654,
+        "unique": 27
+      },
+      "extended": {
+        "incoming": 2338,
+        "unique": 88,
+        "destinations": 101,
+        "compatible": 114,
+        "ambiguous": 13
+      }
+    },
+    "yadan_monitor/area-14": {
+      "previous": {
+        "incoming": 2416,
+        "unique": 26,
+        "destinations": 106,
+        "compatible": 630,
+        "ambiguous": 80
+      },
+      "extended": {
+        "incoming": 2416,
+        "unique": 93,
+        "destinations": 106,
+        "compatible": 119,
+        "ambiguous": 13
+      }
+    },
+    "yadan_monitor/area-15": {
+      "previous": {
+        "incoming": 2427,
+        "ambiguous": 81,
+        "destinations": 105,
+        "compatible": 685,
+        "unique": 24
+      },
+      "extended": {
+        "incoming": 2427,
+        "unique": 83,
+        "destinations": 105,
+        "compatible": 127,
+        "ambiguous": 22
+      }
+    },
+    "yadan_monitor/timing-14": {
+      "previous": {
+        "incoming": 3375,
+        "ambiguous": 106,
+        "destinations": 145,
+        "compatible": 969,
+        "unique": 39
+      },
+      "extended": {
+        "incoming": 3375,
+        "unique": 111,
+        "destinations": 145,
+        "compatible": 179,
+        "ambiguous": 34
+      }
+    },
+    "yadan_monitor/timing-15": {
+      "previous": {
+        "incoming": 2787,
+        "ambiguous": 88,
+        "destinations": 120,
+        "compatible": 733,
+        "unique": 32
+      },
+      "extended": {
+        "incoming": 2787,
+        "ambiguous": 23,
+        "destinations": 120,
+        "compatible": 143,
+        "unique": 97
+      }
+    },
+    "yadan_monitor/runtime-14": {
+      "previous": {
+        "incoming": 2221,
+        "ambiguous": 73,
+        "destinations": 96,
+        "compatible": 698,
+        "unique": 23
+      },
+      "extended": {
+        "incoming": 2221,
+        "ambiguous": 18,
+        "destinations": 96,
+        "compatible": 114,
+        "unique": 78
+      }
+    },
+    "yadan_monitor/runtime-15": {
+      "previous": {
+        "incoming": 2427,
+        "ambiguous": 84,
+        "destinations": 105,
+        "compatible": 744,
+        "unique": 21
+      },
+      "extended": {
+        "incoming": 2427,
+        "unique": 78,
+        "destinations": 105,
+        "compatible": 132,
+        "ambiguous": 27
+      }
+    }
+  },
+  "original": {
+    "previous": {
+      "incoming": 111661,
+      "unique": 1169,
+      "destinations": 4816,
+      "compatible": 30434,
+      "ambiguous": 3647
+    },
+    "extended": {
+      "incoming": 111661,
+      "unique": 3997,
+      "destinations": 4816,
+      "compatible": 5635,
+      "ambiguous": 819
+    }
+  },
+  "fresh": {
+    "previous": {
+      "incoming": 32874,
+      "ambiguous": 1106,
+      "destinations": 1412,
+      "compatible": 9415,
+      "unique": 306
+    },
+    "extended": {
+      "incoming": 32874,
+      "unique": 1197,
+      "destinations": 1412,
+      "compatible": 1627,
+      "ambiguous": 215
+    }
+  }
+}
