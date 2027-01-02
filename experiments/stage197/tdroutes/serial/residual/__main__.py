@@ -18,7 +18,8 @@ def main():
     cli = ArgumentParser(description=__doc__)
     cli.add_argument("--archive",type=Path,required=True)
     cli.add_argument("--out",type=Path,required=True)
-    cli.add_argument("action",choices=("classify","audit"))
+    cli.add_argument("action",choices=("classify","audit","survey"))
+    cli.add_argument("--classification",type=Path)
     args = cli.parse_args()
     archive = args.archive.resolve(strict=True)
     carry = archive/"tdcarry"
@@ -36,7 +37,9 @@ def main():
     mount(cmd,carry/"serial-integrate-7/data/ledger.json","ledger.json")
     programs = carry/"serial-integrated-native-7"
     mount(cmd,programs/"revision.txt","revision.txt")
-    if args.action == "classify":
+    if args.action in ("classify","survey"):
+        if args.action=="survey":
+            mount(cmd,args.classification/"private/hypotheses.json","hypotheses.json")
         mount(cmd,programs/"base/delivery/image.bit","base.bit")
         for name,source in dict(coordinates="serial-clocks-halves-1/data/halves",
               globals="transport-inv-train-2/data/fields",arcs="modes-arc-fields-1/data/measurements",
