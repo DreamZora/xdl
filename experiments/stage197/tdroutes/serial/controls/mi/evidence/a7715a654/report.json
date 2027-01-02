@@ -1,0 +1,12 @@
+{
+  "frames": 1259,
+  "changed": {
+    "one": 20,
+    "zero": 4
+  },
+  "restored": true,
+  "explicit_netlist": 2,
+  "table_only": 16,
+  "route_bits": 19,
+  "missing_route_rejections": 2
+}
