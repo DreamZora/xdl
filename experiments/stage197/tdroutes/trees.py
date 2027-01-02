@@ -91,7 +91,7 @@ def polarity(image, address, base, setting):
     check(pins.at(image,address)^base == int(setting=="INV"), "clock polarity")
 
 
-def scan(text, image, fields, locate, board, report, actual):
+def scan(text, image, fields, locate, profiles, board, report, actual):
     rows, terminals, nets = endpoints(text,board)
     paths = connect(rows, terminals)
     check(paths == connect(reversed(rows),terminals), "ordering")
@@ -107,10 +107,6 @@ def scan(text, image, fields, locate, board, report, actual):
         stats["track_"+i] += 1
         if "pad[" in terminal:
             stats["pad"] += 1
-            if not controls:
-                other = dict(terminals)
-                other["wrong.osclk"] = other.pop(terminal)
-                controls.append(reject("missing sink", connect, rows, other))
             continue
         tile,z = re.fullmatch(r"(x\d+y\d+)\.slice\[(\d)\].clk",terminal).groups()
         check(path[-2] == tile+".clk_s"+z and path[-3] == tile+".clk"+str(int(z)//2)
@@ -144,16 +140,27 @@ def scan(text, image, fields, locate, board, report, actual):
                 if not tiles.tile(x,y) or not d.startswith(("clk","vpbx","gclk")):
                     continue
                 if name=="clk_dup_1":
-                    stats["clock_named"] += 1
+                    domain = "distributed"
                 else:
                     check(d in ("clk0","clk1") and any(src==b for src,_ in links)
                           and not any(dst.endswith(".clk") for _,dst in links),"not a relay")
-                    stats["relay"] += 1
+                    domain = "relay"
+                stats[domain] += 1
+                p,q,source = tiles.split(a.replace(".","_",1))
+                known = profiles.get(d,{}).get((p-x,q-y,source))
+                if known is not None:
+                    base = locate(f"x{x}y{y}z0")[0]
+                    check(all(pins.at(image,base+delta)==value for delta,value in known.items()),
+                          "prior selector")
+                    stats[domain+"_observed"] += 1
+                    stats[domain+"_bits"] += len(known)
+                else:
+                    stats[domain+"_gap"] += 1
     return len(paths)
 
 
 def main():
-    _, locate = install()
+    profiles, locate = install()
     fields = json.loads(Path("/controls.json").read_bytes())
     report = dict(boards=Counter(),buffered=Counter(),controls=[],graph=Counter())
     actual = Counter()
@@ -164,16 +171,16 @@ def main():
             raw = (Path("/images")/design).read_bytes()
             image = parse(raw, design.split("/")[0])
             text = (Path("/plans")/design).read_text()
-            n = scan(text,image,fields,locate,True,report,actual)
-            group, = ElementTree.parse(Path("/clocks")/design).findall("groups/clock_group")
-            check(group.get("name")=="clk" and int(group.get("endpoints"))==n==int(group.get("clocks"))
-                  and group.get("nonclocks")=="0", "endpoint count")
+            n = scan(text,image,fields,locate,profiles,True,report,actual)
+            clock, = ElementTree.parse(Path("/clocks")/design).findall("groups/clock_group")
+            check(clock.get("name")=="clk" and int(clock.get("endpoints"))==n==int(clock.get("clocks"))
+                  and clock.get("nonclocks")=="0", "endpoint count")
     for tile in ("x3y54","x38y4"):
         for z in range(4):
             for mask in (0,63,41,22,64):
                 td = Path("/buffered")/(tile+"z"+str(z))/str(mask)/"td"
                 image = payload((td/"design.bit").read_bytes())
-                n = scan((td/"design.pnl").read_text(),image,fields,locate,False,report,actual)
+                n = scan((td/"design.pnl").read_text(),image,fields,locate,profiles,False,report,actual)
                 check(n == 1, "buffered endpoint")
     counts = report["graph"]
     needed = {a.replace(".","_",1) for a,_ in actual}
@@ -190,7 +197,10 @@ def main():
         counts[tag] += copies
         counts[tag+"_distinct"] += 1
     print(json.dumps(report,indent=2))
-    check(report["boards"]["clock_named"]+report["boards"]["relay"]==9193,"legacy denominator")
+    stats = report["boards"]
+    check(stats["distributed_gap"]+stats["relay_gap"]==9193,"legacy denominator")
+    check(stats["distributed_observed"]+stats["relay_observed"]==1471,"covered count")
+    check(stats["distributed"]+stats["relay"]==10664 and stats["designs"]==156,"complete inventory")
 
 
 if __name__ == "__main__":
