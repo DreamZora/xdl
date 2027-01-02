@@ -72,3 +72,89 @@ def train():
 
 if __name__ == "__main__" and sys.argv[1]=="train":
     train()
+
+
+def verify():
+    from copy import deepcopy
+    from review import sample, endpoints, delays, trace
+    summary = dict(logic={}, matching={}, held={}, faults=[])
+    controls = calibrate()
+    ref, baseline = control("raw_00")
+    forecast = json.loads(Path("/prepared/forecast.json").read_bytes())
+    for name in ("raw_00","raw_10","raw_01","raw_11","full_00",*forecast):
+        view, vendor = control(name)
+        check(view==ref, "same ordered nets")
+        info, raw, _, _, _ = sample("/held" if name in forecast else "/direct",name)
+        check(vendor==raw, "TD data")
+        actual = [bit(raw,i) for i,_ in controls]
+        signs = name[-2:] if name!="raw_restore" else "00"
+        check(info["signs"]==[signs,signs], "selector identity")
+        requested = [int(name.startswith("full")), *map(int,signs)]
+        def assert_fields(values, goal, mapping):
+            check(len(mapping)==3, "field count")
+            check([v ^ (one^1) for v,(_,one) in zip(values,mapping,strict=True)]==goal, "selector")
+        assert_fields(actual,requested,controls)
+        n = sum(v.bit_count() for v in delta(raw,baseline).values())
+        check(sum(requested)==n,"unexpected changes")
+        if name in forecast:
+            check(forecast[name]==actual, "forecast")
+            summary["held"][name]=n
+        if name=="full_10":
+            summary["faults"].append(reject("selector",assert_fields,actual[:1]+actual[1:][::-1],requested,controls))
+            summary["faults"].append(reject("field count",assert_fields,actual,requested,controls[1:]))
+            assert_fields(actual,requested,controls)
+
+    pairings = dict(uu="raw_00",ss="raw_11",wide_signed="full_11",wide="full_00",restore="raw_restore")
+    for name in ("uu","ss","wide_signed","wide","us","su","restore","pair","first","opposite",
+                 "global_pair","global_first","global_opposite"):
+        info, raw, pn, sdf, cells = sample("/clocked" if name.startswith("global_") else "/logic",name)
+        info["observations"] = trace(name,info)
+        summary["logic"][name]=info
+        if name=="uu":
+            original = raw
+            pnl = pn
+            for mutation,why in (("missing","output path"), ("MSB","output path")):
+                bad = deepcopy(cells)
+                p = bad["left_syn_2"][2]["p"]
+                if mutation=="missing":
+                    p[-1]="open_n0"
+                else:
+                    p[-1],p[-2]=p[-2],p[-1]
+                summary["faults"].append(reject(why,endpoints,bad,name))
+            summary["faults"].append(reject("DSP arcs",delays,sdf.replace("a[0] p[0]", "a[0] p[1]",1),
+                                            cells,False,False,False))
+            bad = dict(info, signs=["11","11"])
+            summary["faults"].append(reject("combination",trace,name,bad))
+            check(trace(name,info)==512,"restore trace")
+            endpoints(cells,name)
+            delays(sdf,cells,False,False,False)
+        if name in pairings:
+            source = Path("/prepared/native")/name/"delivery/image.bit"
+            image = projection.frames(source.read_bytes())
+            if name=="uu":
+                first = image
+                damaged = bytearray(source.read_bytes())
+                damaged[-6] ^= 1
+                summary["faults"].append(reject("CRC 1258",projection.frames,damaged))
+            check(all(bit(image,i)==bit(raw,i) for i,_ in controls),"actual location")
+            check(sum(int.from_bytes(v,"big").bit_count() for v in image)==sum(bit(image,i) for i,_ in controls),
+                  "extra fields")
+            check(delta(image,first)==delta(raw,original)==delta(control(pairings[name])[1],baseline),
+                  "all changed bits")
+            summary["matching"][name] = sum(v.bit_count() for v in delta(image,first).values())
+        if name=="restore":
+            check(raw==original and image==first and pn.split("Pnl Version:")[1]==pnl.split("Pnl Version:")[1],
+                  "restore")
+        if name=="opposite":
+            bad = deepcopy(cells)
+            item = next(b for b in bad.values() if b[1].get("CEMUX")=="INV")
+            item[1]["CEMUX"]="CE"
+            summary["faults"].append(reject("FF enable",endpoints,bad,name))
+            endpoints(cells,name)
+    summary["rejected_mixed"]=["su","us"]
+    summary["restore"]=True
+    return summary
+
+
+if __name__=="__main__" and sys.argv[1]=="verify":
+    print(json.dumps(verify(),indent=2))

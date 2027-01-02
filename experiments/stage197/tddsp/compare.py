@@ -98,7 +98,7 @@ def main():
     reader = ["--ro-bind","/usr","/usr","--symlink","usr/bin","/bin",
               "--symlink","usr/lib","/lib","--symlink","usr/lib64","/lib64",
               "--ro-bind",args.direct.resolve(),"/direct","--chdir","/tmp"]
-    for name, file in {"reader":HERE/"reader.py","fixtures":HERE/"fixtures.py",
+    for name, file in {"review":HERE/"review.py","reader":HERE/"reader.py","fixtures":HERE/"fixtures.py",
                        "frames":HERE.parent/"td/frames.py","control":HERE.parent/"tdtruth/readback.py",
                        "projection":HERE.parent/"tddata/compare.py","readback":HERE.parent/"tdtruth/readback.py",
                        "check":HERE.parent/"tddata/check.py"}.items():
