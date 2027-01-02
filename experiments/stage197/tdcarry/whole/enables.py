@@ -2,6 +2,7 @@
 import json
 from pathlib import Path
 import re
+import sys
 
 import check as reference
 import feedback
@@ -106,5 +107,18 @@ def audit():
     print(json.dumps(report, indent=2))
 
 
+def prepare():
+    """Re-evaluate independently from the calibration and station graph only."""
+    locate = predictor(reference.pads(Path("/package/td.log").read_text(errors="replace")))
+    graph = load("/combined.toml")
+    groups, _, owner = controls(locate, graph)
+    fields = {site:sorted(groups[group].items()) for site, group in owner.items()}
+    points = {p for row in fields.values() for p,_ in row}
+    check(len(points) == 38 and points.isdisjoint(footprint(graph)), "enable overlap")
+    with Path("/new/extra.json").open("x") as out:
+        json.dump(fields, out)
+    print(json.dumps(dict(physical_bits=len(points), groups=len(groups), site_choices=len(fields))))
+
+
 if __name__ == "__main__":
-    audit()
+    {"audit":audit, "prepare":prepare}[sys.argv[1]]()

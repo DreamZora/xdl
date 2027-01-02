@@ -85,3 +85,12 @@ taskset -c 3 python3 -B -m experiments.stage197.tdcarry.whole.extend \
 
 - 从站点绑定、接脚和 PNL 逐个核实使用的控制身份，按 `tdclock/217761e7` 的常量选择码平移到目标位置，既要检查已有的极性候选，也要检查全部其余码位。与原始声明、各个工作点、不同片区和 TD 主帧逐一核对。若同一位也归其他接线所有，按完整请求查重，存在冲突则停止，不做择优。
 - 多站点重复与共享触发器先去重，分别拒绝漏零、改值、换站、与其他组冲突；撤回后重读。只有原生实际写过的位才计覆盖。未使用的脚位能否解释网格模型外的差异，按同位置的四种脚策略整帧变化集求交；余下的位不能推作默认。
+
+```sh
+taskset -c 3 python3 -B -m experiments.stage197.tdcarry.whole.control \
+    --archive "$ARCHIVE" --out "$ARCHIVE/tdcarry/whole-controls-new" --combined 7
+taskset -c 3 python3 -B -m experiments.stage197.tdcarry.whole.control \
+    --archive "$ARCHIVE" --out "$ARCHIVE/tdcarry/whole-fields-new" --combined 8 --prepare
+```
+
+第一条用 `tdclock/5db6a3ee` 的触发器极性定位和 `tdclock/217761e7` 的常量使能整组控制。未用脚对照取自 `tdcarry/transport-cmd-pads-1`。第二条不挂载目标设计的 TD 位流、布局与接线，也不挂载目标设计的原生交付。只使用原器件站点、另存的控制训练码及坐标校准输入，在本机新目录写出按物理站点名组织的观测字段 `extra.json`。每个寄存器的两种复位状态使用同一个使能字段。同片两个活动状态重复要求相同值，按不同位置计。只适用于本实验中已证明恒使能的站点；不能应用到任意有使能输入的触发器。

@@ -15,6 +15,7 @@ def main():
     for name in ("archive", "out"):
         cli.add_argument("--"+name, type=Path, required=True)
     cli.add_argument("--combined", type=int, required=True)
+    cli.add_argument("--prepare", action="store_true", help="prepare only the local site fields")
     args = cli.parse_args()
     args.archive = args.archive.resolve(strict=True)
     carry = args.archive/"tdcarry"
@@ -36,6 +37,12 @@ def main():
     mount(cmd, args.archive/"tdclock/217761e7/constants.json", "constants.json")
     mount(cmd, merged/"revision.txt", "revision.txt")
     mount(cmd, merged/"data/device.toml", "combined.toml")
+    if args.prepare:
+        proc = run([*cmd, "--bind", args.out, "/new", "/usr/bin/python3", "-SB", "/enables.py",
+                    "prepare"], args.out/"private.log")
+        save_report(args.out/"report.json", proc.stdout)
+        require(proc.returncode == 0, "enable preparation")
+        return
     for case in CASES:
         for file in ("check.pnl", "design.bit"):
             mount(cmd, carry/"join-td-1"/case/"td"/file, case+"/"+file)
@@ -43,7 +50,7 @@ def main():
             mount(cmd, merged/case/"delivery"/file, case+"/"+file)
     for name in ("pullup", "none", "pulldown", "keeper", "restore"):
         mount(cmd, carry/"transport-cmd-pads-1"/name/"td/design.bit", "unused/"+name+".bit")
-    proc = run([*cmd, "/usr/bin/python3", "-SB", "/enables.py"], args.out/"private.log")
+    proc = run([*cmd, "/usr/bin/python3", "-SB", "/enables.py", "audit"], args.out/"private.log")
     save_report(args.out/"report.json", proc.stdout)
     require(proc.returncode == 0, "control audit")
 
