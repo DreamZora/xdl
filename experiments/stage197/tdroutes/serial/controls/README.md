@@ -48,3 +48,32 @@ taskset -c 4 python3 -B -m experiments.stage197.tdroutes.serial.controls.readbac
 ### 显式常一接入的替代图
 
 保留首级原稿、缺脚与常一同帧结论。另在同一布局空余物理资源上显式使用一张实测常一表，接到同一 MI 引脚。仅用已有物理表选择、已知导体和过往的选择码，先预测新增接线字段，再独立读回一、零、撤回与原件。只有实际接线和表内容都能从镜像辨认且不改变其他网，才向独立读取器提供新变体。不得把有显式来源的变体追记为匿名原稿通过。
+
+## 定向 MI 和 SR 复跑
+
+先按 `7ab584a04` 的串口状态流程得到第一版 `serial-state-1/data/book.json`。这里必须保留旧版的 SR 同码反例，不能读已修正的状态表作为原依据。用 `b72063037` 的 `history` 得到 `serial-source-archive-1`。定址对照采用[原时钟物理试件](../../../tdclock/fixtures.py)，自建的单片 Verilog 只用于获准的离线 TD 对照。
+
+```bash
+p="$ARCHIVE/tdcarry"
+mi=experiments.stage197.tdroutes.serial.controls.mi
+control=(taskset -c 4 python3 -B -m "$mi" --archive "$ARCHIVE")
+vendor=(flock -x "$ARCHIVE/.td-session.lock" taskset -c 4 python3 -B -m)
+env_td=(--td-root "$TD" --license-dir "$LICENSE_DIR")
+adc="$ARCHIVE/td/20270101-066b90fb/yadan_monitor/default-1/inputs/top.adc"
+source_pnl="$ARCHIVE/tddata/special-28e455b1/yadan_monitor/timing-23/td/design.pnl"
+
+"${vendor[@]}" "$mi.fixture" "${env_td[@]}" --out "$p/mi-sites"
+"${vendor[@]}" "$mi.implementation" "${env_td[@]}" --archive "$ARCHIVE" --out "$p/mi-target"
+"${vendor[@]}" "$mi.acquire" "${env_td[@]}" --inputs "$source_pnl" --adc "$adc" --out "$p/mi-replay"
+for group in prepare reset local; do
+    "${control[@]}" --out "$p/mi-$group" "$group"
+    "${vendor[@]}" "$mi.acquire" "${env_td[@]}" --inputs "$p/mi-$group/data" \
+        --adc "$adc" --out "$p/mi-reload-$group"
+done
+"${control[@]}" --out "$p/mi-verify" verify --sites "$p/mi-sites" \
+    --reloaded "$p/mi-reload-prepare" --target "$p/mi-target" --replay "$p/mi-replay" \
+    --sr "$p/mi-reload-reset" --cross "$p/mi-reload-local" \
+    --state "$p/serial-state-1" --history "$p/serial-source-archive-1"
+```
+
+实际第一次跑定址时按 `--sites x1y56z1`、`--sites x3y54z1 x38y4z1` 分开，核验时 `--sites` 同时给两个目录。另一次 timing-6 的用户 PNL 重载只用于识别导出格式，最终读回以目标原始实现和重载配对，不能把第一次格式观察算作独立验收。三个串口 MI 布局分别为 timing-14、runtime-17 和 area-1；同线复位为 timing-6、timing-41、timing-20、area-12；局部线四层分别为 timing-13 和 timing-6。只提交 [9c62b9182 摘要](mi/evidence/9c62b9182/report.json)，私有 `mi.json` 记录原始语义的证据来源和匿名读回边界，`sr.json` 记录双位判断及已由路由占用的位置。
