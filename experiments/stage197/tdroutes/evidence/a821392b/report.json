@@ -1,0 +1,478 @@
+{
+  "pairs": [
+    {
+      "group": "adjacent",
+      "site": "x2y56z0",
+      "pads": "2345",
+      "multiplicities": {
+        "1": 21
+      },
+      "tables": []
+    },
+    {
+      "group": "adjacent",
+      "site": "x1y55z0",
+      "pads": "2345",
+      "multiplicities": {
+        "1": 20,
+        "2": 1
+      },
+      "tables": []
+    },
+    {
+      "group": "adjacent",
+      "site": "x1y56z1",
+      "pads": "2345",
+      "multiplicities": {
+        "1": 18
+      },
+      "tables": []
+    },
+    {
+      "group": "adjacent",
+      "site": "x9y56z0",
+      "pads": "2345",
+      "multiplicities": {
+        "1": 28
+      },
+      "tables": []
+    },
+    {
+      "group": "adjacent",
+      "site": "x1y35z0",
+      "pads": "2345",
+      "multiplicities": {
+        "1": 32
+      },
+      "tables": []
+    },
+    {
+      "group": "far",
+      "site": "x3y54z0",
+      "pads": "2345",
+      "multiplicities": {
+        "1": 24
+      },
+      "tables": []
+    },
+    {
+      "group": "far",
+      "site": "x7y59z1",
+      "pads": "2345",
+      "multiplicities": {
+        "1": 26,
+        "0": 2,
+        "2": 1
+      },
+      "tables": [
+        {
+          "kind": "L",
+          "pin": "a",
+          "field": "F1",
+          "observed": "aaaa",
+          "expected": "aaaa",
+          "matched": true
+        },
+        {
+          "kind": "M",
+          "pin": "a",
+          "field": "F1",
+          "observed": "aaaa",
+          "expected": "aaaa",
+          "matched": true
+        }
+      ]
+    },
+    {
+      "group": "far",
+      "site": "x10y57z0",
+      "pads": "2345",
+      "multiplicities": {
+        "1": 28,
+        "2": 2
+      },
+      "tables": []
+    },
+    {
+      "group": "far",
+      "site": "x15y53z1",
+      "pads": "2345",
+      "multiplicities": {
+        "1": 36,
+        "0": 1,
+        "2": 1
+      },
+      "tables": [
+        {
+          "kind": "L",
+          "pin": "b",
+          "field": "G0",
+          "observed": "cccc",
+          "expected": "cccc",
+          "matched": true
+        }
+      ]
+    },
+    {
+      "group": "far",
+      "site": "x18y32z0",
+      "pads": "2345",
+      "multiplicities": {
+        "1": 49,
+        "0": 1
+      },
+      "tables": [
+        {
+          "kind": "L",
+          "pin": "a",
+          "field": "F1",
+          "observed": "aaaa",
+          "expected": "aaaa",
+          "matched": true
+        }
+      ]
+    },
+    {
+      "group": "far",
+      "site": "x26y18z1",
+      "pads": "2345",
+      "multiplicities": {
+        "1": 68
+      },
+      "tables": []
+    },
+    {
+      "group": "far",
+      "site": "x38y4z0",
+      "pads": "2345",
+      "multiplicities": {
+        "1": 89,
+        "0": 1
+      },
+      "tables": [
+        {
+          "kind": "L",
+          "pin": "b",
+          "field": "G0",
+          "observed": "cccc",
+          "expected": "cccc",
+          "matched": true
+        }
+      ]
+    },
+    {
+      "group": "far",
+      "site": "x39y70z1",
+      "pads": "2345",
+      "multiplicities": {
+        "1": 58,
+        "2": 3,
+        "0": 1
+      },
+      "tables": [
+        {
+          "kind": "L",
+          "pin": "b",
+          "field": "G1",
+          "observed": "cccc",
+          "expected": "cccc",
+          "matched": true
+        }
+      ]
+    },
+    {
+      "group": "boundary",
+      "site": "x1y1z1",
+      "pads": "2345",
+      "multiplicities": {
+        "1": 60,
+        "2": 2,
+        "0": 1
+      },
+      "tables": [
+        {
+          "kind": "L",
+          "pin": "d",
+          "field": "F1",
+          "observed": "ff00",
+          "expected": "ff00",
+          "matched": true
+        }
+      ]
+    },
+    {
+      "group": "boundary",
+      "site": "x2y17z1",
+      "pads": "2345",
+      "multiplicities": {
+        "1": 49
+      },
+      "tables": []
+    },
+    {
+      "group": "boundary",
+      "site": "x3y18z0",
+      "pads": "2345",
+      "multiplicities": {
+        "1": 50
+      },
+      "tables": []
+    },
+    {
+      "group": "boundary",
+      "site": "x5y19z1",
+      "pads": "2345",
+      "multiplicities": {
+        "1": 50,
+        "0": 1
+      },
+      "tables": [
+        {
+          "kind": "M",
+          "pin": "b",
+          "field": "F0",
+          "observed": "cccc",
+          "expected": "cccc",
+          "matched": true
+        }
+      ]
+    },
+    {
+      "group": "boundary",
+      "site": "x7y35z0",
+      "pads": "2345",
+      "multiplicities": {
+        "1": 39,
+        "0": 1,
+        "2": 1
+      },
+      "tables": [
+        {
+          "kind": "L",
+          "pin": "d",
+          "field": "F0",
+          "observed": "ff00",
+          "expected": "ff00",
+          "matched": true
+        }
+      ]
+    },
+    {
+      "group": "boundary",
+      "site": "x11y36z1",
+      "pads": "2345",
+      "multiplicities": {
+        "1": 44
+      },
+      "tables": []
+    },
+    {
+      "group": "boundary",
+      "site": "x14y37z0",
+      "pads": "2345",
+      "multiplicities": {
+        "1": 44
+      },
+      "tables": []
+    },
+    {
+      "group": "boundary",
+      "site": "x17y52z1",
+      "pads": "2345",
+      "multiplicities": {
+        "1": 40,
+        "0": 1
+      },
+      "tables": [
+        {
+          "kind": "L",
+          "pin": "a",
+          "field": "F0",
+          "observed": "aaaa",
+          "expected": "aaaa",
+          "matched": true
+        }
+      ]
+    },
+    {
+      "group": "boundary",
+      "site": "x23y53z0",
+      "pads": "2345",
+      "multiplicities": {
+        "1": 44,
+        "0": 1
+      },
+      "tables": [
+        {
+          "kind": "L",
+          "pin": "d",
+          "field": "F0",
+          "observed": "ff00",
+          "expected": "ff00",
+          "matched": true
+        }
+      ]
+    },
+    {
+      "group": "boundary",
+      "site": "x25y54z1",
+      "pads": "2345",
+      "multiplicities": {
+        "1": 44,
+        "0": 1
+      },
+      "tables": [
+        {
+          "kind": "L",
+          "pin": "a",
+          "field": "F0",
+          "observed": "aaaa",
+          "expected": "aaaa",
+          "matched": true
+        }
+      ]
+    },
+    {
+      "group": "boundary",
+      "site": "x33y55z0",
+      "pads": "2345",
+      "multiplicities": {
+        "1": 51,
+        "2": 1
+      },
+      "tables": []
+    },
+    {
+      "group": "boundary",
+      "site": "x39y69z0",
+      "pads": "2345",
+      "multiplicities": {
+        "1": 60,
+        "2": 4
+      },
+      "tables": []
+    },
+    {
+      "group": "moves",
+      "site": "x1y56z1",
+      "pads": "2453",
+      "multiplicities": {
+        "1": 18
+      },
+      "tables": []
+    },
+    {
+      "group": "moves",
+      "site": "x1y56z1",
+      "pads": "3524",
+      "multiplicities": {
+        "1": 19
+      },
+      "tables": []
+    },
+    {
+      "group": "moves",
+      "site": "x1y56z1",
+      "pads": "4235",
+      "multiplicities": {
+        "1": 18
+      },
+      "tables": []
+    },
+    {
+      "group": "moves",
+      "site": "x1y56z1",
+      "pads": "5342",
+      "multiplicities": {
+        "1": 17
+      },
+      "tables": []
+    },
+    {
+      "group": "moves",
+      "site": "x2y56z0",
+      "pads": "2453",
+      "multiplicities": {
+        "1": 20
+      },
+      "tables": []
+    },
+    {
+      "group": "moves",
+      "site": "x2y56z0",
+      "pads": "3524",
+      "multiplicities": {
+        "1": 20
+      },
+      "tables": []
+    },
+    {
+      "group": "moves",
+      "site": "x2y56z0",
+      "pads": "4235",
+      "multiplicities": {
+        "1": 20
+      },
+      "tables": []
+    },
+    {
+      "group": "moves",
+      "site": "x2y56z0",
+      "pads": "5342",
+      "multiplicities": {
+        "1": 21
+      },
+      "tables": []
+    },
+    {
+      "group": "moves",
+      "site": "x1y55z0",
+      "pads": "2453",
+      "multiplicities": {
+        "1": 20,
+        "2": 1
+      },
+      "tables": []
+    },
+    {
+      "group": "moves",
+      "site": "x1y55z0",
+      "pads": "3524",
+      "multiplicities": {
+        "1": 20,
+        "2": 1
+      },
+      "tables": []
+    },
+    {
+      "group": "moves",
+      "site": "x1y55z0",
+      "pads": "4235",
+      "multiplicities": {
+        "1": 19,
+        "2": 1
+      },
+      "tables": []
+    },
+    {
+      "group": "moves",
+      "site": "x1y55z0",
+      "pads": "5342",
+      "multiplicities": {
+        "1": 19,
+        "2": 1
+      },
+      "tables": []
+    }
+  ],
+  "multiplicities": {
+    "1": 1303,
+    "2": 20,
+    "0": 12
+  },
+  "faults": [
+    "removed_hop",
+    "wrong_input",
+    "altered_row"
+  ]
+}
