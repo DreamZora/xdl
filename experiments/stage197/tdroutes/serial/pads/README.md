@@ -23,3 +23,20 @@ collect=(bash experiments/stage197/tdpads/capture.sh)
 ```
 
 仅用 `timing-1` 等另四份实际布局以及默认串口接线；`timing-23` 的传输不提供给校准或生成。重复端点先比较两种别名，再用现场相同目标的不同接法验证。若重载发出错误或警告，不用于原生交付。
+
+## 对照和冻结
+
+首次读取准备时，脚本与已挂载的 `controls.py` 重名，未能导入图核查器；改为 `port_edits.py`。19 份单线控制均可保留指定的 PNL（只容许重新分配物理序号）。每次单独移除一项都清掉两个位置。两处中继分别保持原逻辑驱动并把 `e2mid` 改为 `w2end` 后，一处位清零、一处位置一，与直接移除的两个清零不同。反折与正常接入必须按完整码区分；不能用同一驱动身份将两者去重。另有真实布局为这两个目的各提供至少一种别的来源。保留每个目的的全部观测地址、已确认来源和未接入的零状态，编码不唯一时拒绝。
+
+22 份单项焊盘校准确认 P52 的 DRIVE=2 与 12 在本次控制条件下恰好都清除原 DRIVE=8 的三处位置，不能据此区分 2 与 12。只给默认 8 的实际布线交付位置。后续保持全部状态控制与实际引脚和极性，在另一个布局复核寄存、组合、电气与混合变化。组合的全主帧差集须为预先登记单改的并集，各次撤回恢复原值。输入脚占用与选源分开，在两份不同布局移去 RX 网后再移去输入端，要求额外差集相同。另用 LVCMOS33 的 P52 与 P51 各放低电平、常高、直通和三态输出，要求 DRC 没有警告；常高输出没有路由时，单脚特有位须由低电平、直通和三态对照复现。不把输入位置和输出选源拼为同一字段。
+
+```bash
+"${sample[@]}" switches --samples "$out/path-out" --out "$out/path-read"
+"${sample[@]}" settings --samples "$out/setting-out" --out "$out/setting-read"
+for action in review remove; do
+    "${sample[@]}" "$action" --out "$out/$action-in"
+    "${collect[@]}" "$out/$action-in" "$out/$action-out"
+done
+flock -x "$ARCHIVE/.td-session.lock" taskset -c 3 python3 -B -m experiments.stage197.tdroutes.serial.pads.solid \
+    --td-root "$TD" --license-dir "$LICENSE_DIR" --out "$out/solid"
+```

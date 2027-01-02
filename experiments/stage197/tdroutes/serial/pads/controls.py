@@ -83,12 +83,36 @@ def electrical(review=False):
     yield "restore",label,original
 
 
+def omit():
+    def remove(text, prefix):
+        start = text.index("\n\t"+prefix+"\n")
+        end = text.index("\n\t}\n",start)+3
+        return text[:start]+text[end:]
+
+    for label in ("serial","direct"):
+        text = plan(label)
+        bare = remove(text,"net rx_dup_1")
+        absent = remove(bare,"instance rx_syn_2")
+        absent = replace(absent,"\t\tinput rx x40y35_1 pr35b;\n","")
+        yield label+"_base",label,text
+        yield label+"_off",label,bare
+        yield label+"_unused",label,absent
+        yield label+"_restore",label,text
+
+
 if __name__ == "__main__":
-    jobs = list(paths() if sys.argv[1]=="prepare" else electrical(sys.argv[1]=="review"))
+    action = sys.argv[1]
+    jobs = paths() if action=="prepare" else omit() if action=="remove" else electrical(action=="review")
+    names = []
     for name,_,text in jobs:
+        names.append(name)
         folder = Path("/out",name)
         folder.mkdir()
-        for ext,material in (("pnl",text.encode()),("adc",Path("/serial.adc").read_bytes())):
+        adc = Path("/serial.adc").read_text()
+        if name.endswith("_unused"):
+            row, = [x for x in adc.splitlines(keepends=True) if "{rx}" in x]
+            adc = replace(adc,row,"")
+        for ext,material in (("pnl",text.encode()),("adc",adc.encode())):
             with (folder/(name+"."+ext)).open("xb") as dst:
                 dst.write(material)
-    print(json.dumps(dict(cases=len(jobs))))
+    print(json.dumps(dict(cases=len(names))))

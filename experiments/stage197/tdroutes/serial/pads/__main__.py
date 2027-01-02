@@ -20,7 +20,8 @@ def main():
     cli = ArgumentParser(description=__doc__)
     for name in ("archive","out"):
         cli.add_argument("--"+name,type=Path,required=True)
-    cli.add_argument("action",choices=("prepare","electrical","review"))
+    cli.add_argument("action",choices=("remove","prepare","electrical","review","switches","settings"))
+    cli.add_argument("--samples",type=Path)
     args = cli.parse_args()
     os.umask(0o077)
     archive = args.archive.resolve(strict=True)
@@ -33,8 +34,16 @@ def main():
         mount(cmd,archive/"tddata"/folder/"td/design.pnl",k+".pnl")
     mount(cmd,archive/"tdroutes/clk-full-id-2/yadan_monitor/td/check.pnl","serial.pnl")
     mount(cmd,archive/"td/20270101-066b90fb/yadan_monitor/default-1/inputs/top.adc","serial.adc")
-    mount(cmd,HERE/"controls.py","controls.py")
-    proc = run([*cmd,"--bind",out/"data","/out","/usr/bin/python3","-SB","/controls.py",args.action],
+    mount(cmd,HERE/"controls.py","port_edits.py")
+    worker = "port_edits"
+    if args.action in ("switches","settings"):
+        worker="inspect_pads"
+        mount(cmd,HERE/"inspect.py","inspect_pads.py")
+        mount(cmd,args.samples,"samples")
+        for key,folder in LAYOUTS.items():
+            mount(cmd,archive/"tddata"/folder/"td/design.bit",key+".bit")
+        mount(cmd,archive/"tdroutes/clk-full-id-2/yadan_monitor/td/design.bit","serial.bit")
+    proc = run([*cmd,"--bind",out/"data","/out","/usr/bin/python3","-SB","/"+worker+".py",args.action],
                out/"log.txt")
     if proc.stdout:
         save_report(out/"report.json",proc.stdout)
