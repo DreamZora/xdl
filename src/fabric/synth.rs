@@ -194,13 +194,17 @@ fn lower_banks(
     };
     if device.schema == 2 && !design.memories.is_empty() {
         return memory::covers(design, bindings, &modes, |banks| {
-            guarded::covers(&guarded, |proof| lower(modes.clone(), banks, proof))
+            guarded::covers(design, device, &guarded, |proof| {
+                lower(modes.clone(), banks, proof)
+            })
         });
     }
     if guarded.is_empty() {
         return lower(modes, &[], &guarded);
     }
-    guarded::covers(&guarded, |proof| lower(modes.clone(), &[], proof))
+    guarded::covers(design, device, &guarded, |proof| {
+        lower(modes.clone(), &[], proof)
+    })
 }
 
 fn lower_plan<'d>(

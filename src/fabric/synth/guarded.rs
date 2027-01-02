@@ -1,12 +1,14 @@
 //! A conditional constant can leave some lanes connected directly to the
 //! opposite arm. This is a two-state *physical cover*, not an IR rewrite.
-use super::{binary, Circuit, Logic};
+use super::{binary, label, Circuit, Device, Logic};
+use crate::fabric::discrete_register;
 use crate::ir::{Bin, Design, Id, Op, Role};
 use num_bigint::BigUint;
-use std::collections::HashMap;
+use std::collections::{HashMap, HashSet};
 
 pub(super) type Plan = HashMap<Id, Bypass>;
 
+#[derive(Clone)]
 pub(super) struct Bypass {
     pub data: Id,
     pub lanes: Vec<bool>,
@@ -263,7 +265,93 @@ pub(super) fn analyze(design: &Design, bindings: &HashMap<&str, Id>) -> Plan {
     plan
 }
 
+// A hard output may reach a register only through its original gate.
+// Infer a direct-wire hint from unique multi-output sites, in producer
+// order. No switch or placement is assumed by the equivalence proof.
+fn with_access(design: &Design, device: &Device, plan: &Plan, circuit: &Circuit) -> Option<Plan> {
+    if !design
+        .signals
+        .iter()
+        .any(|s| matches!(s.role, Role::Reg { next, .. } if plan.contains_key(&next)))
+    {
+        return None;
+    }
+    let mut sites: HashMap<_, Vec<_>> = circuit
+        .cells
+        .iter()
+        .filter(|c| c.outputs.len() > 1)
+        .map(|c| (c.kind.as_str(), Vec::new()))
+        .collect();
+    if sites.is_empty() {
+        return None;
+    }
+    let mut budget = (1usize << 20).checked_sub(device.sites.len())?;
+    let mut direct = HashSet::new();
+    for site in &device.sites {
+        if let Some(options) = sites.get_mut(site.kind.as_str()) {
+            options.push(site);
+        } else if discrete_register(&site.kind) {
+            direct.insert((site.kind.as_str(), *site.pins.get("D")?));
+        }
+    }
+    let mut wires = HashMap::new();
+    let mut blocked = HashSet::new();
+    for cell in &circuit.cells {
+        if cell.outputs.len() <= 1 {
+            continue;
+        }
+        let options = &sites[cell.kind.as_str()];
+        budget = budget.checked_sub(options.len().checked_mul(cell.inputs.len().max(1))?)?;
+        let mut fits = options.iter().filter(|site| {
+            cell.inputs.iter().all(|(pin, net)| {
+                wires
+                    .get(net)
+                    .is_none_or(|wire| site.pins.get(pin) == Some(wire))
+            })
+        });
+        let Some(site) = fits.next() else { continue };
+        if fits.next().is_some() {
+            continue;
+        }
+        for (pin, net) in &cell.outputs {
+            wires.insert(*net, *site.pins.get(pin)?);
+        }
+    }
+    for cell in &circuit.cells {
+        if discrete_register(&cell.kind) {
+            if let Some(&wire) = wires.get(cell.inputs.get("D")?) {
+                if !direct.contains(&(cell.kind.as_str(), wire)) {
+                    blocked.insert(cell.name.as_str());
+                }
+            }
+        }
+    }
+    if blocked.is_empty() {
+        return None;
+    }
+    let mut adjusted = plan.clone();
+    let mut changed = false;
+    for signal in &design.signals {
+        let Role::Reg { next, .. } = signal.role else {
+            continue;
+        };
+        let Some(proof) = adjusted.get_mut(&next) else {
+            continue;
+        };
+        for (i, bypass) in proof.lanes.iter_mut().enumerate() {
+            if *bypass && blocked.contains(label(signal, i).as_str()) {
+                *bypass = false;
+                changed = true;
+            }
+        }
+    }
+    adjusted.retain(|_, proof| proof.lanes.iter().any(|&v| v));
+    (changed && !adjusted.is_empty()).then_some(adjusted)
+}
+
 pub(super) fn covers(
+    design: &Design,
+    device: &Device,
     plan: &Plan,
     mut lower: impl FnMut(&Plan) -> Result<Vec<(String, Circuit)>, String>,
 ) -> Result<Vec<(String, Circuit)>, String> {
@@ -274,10 +362,21 @@ pub(super) fn covers(
     let Ok(additional) = lower(plan) else {
         return ordinary;
     };
+    let access = additional
+        .first()
+        .and_then(|(_, c)| with_access(design, device, plan, c));
     let mut results = ordinary.unwrap_or_default();
-    for (label, circuit) in additional {
-        if !results.iter().any(|(_, prior)| *prior == circuit) {
-            results.push((format!("guarded-{label}"), circuit));
+    let mut append = |prefix: &str, covers: Vec<(String, Circuit)>| {
+        for (label, circuit) in covers {
+            if !results.iter().any(|(_, prior)| *prior == circuit) {
+                results.push((format!("{prefix}-{label}"), circuit));
+            }
+        }
+    };
+    append("guarded", additional);
+    if let Some(revised) = access {
+        if let Ok(covers) = lower(&revised) {
+            append("guarded-access", covers);
         }
     }
     Ok(results)
