@@ -128,3 +128,42 @@ fn three_ports_one_user_lamp_same_physical_feedback_and_enable() {
     assert_eq!(restored.image, [8, 0]);
     circuit(&part, &restored);
 }
+
+#[test]
+fn unmodified_blink_matches_every_physical_pin_after_a_frequency_edit() {
+    const BLINK: &str = include_str!("../experiments/stage194/eg4/yadan_blink.xum");
+    let part = compile(PART).unwrap();
+    let pins: PinMap = ["clk", "key_n", "led"]
+        .map(|name| (name.into(), name.into()))
+        .into();
+    for (hz, key) in [(24_000_000u32, 3), (23_987_712, 0), (24_000_000, 3)] {
+        let design = xumi::compile(
+            "yadan_blink.xum",
+            BLINK,
+            &[("CLK_HZ".into(), hz.into())].into(),
+        )
+        .unwrap();
+        let view = Synthesis {
+            design: &design,
+            timing: &Default::default(),
+        };
+        let got = view.run(&part, &pins, 1, None).unwrap();
+        let reference = deliver(&part, DIVIDER, key).unwrap();
+        assert_eq!(got.image, (1u16 << key).to_le_bytes());
+        let expected = circuit(&part, &reference);
+        let actual = circuit(&part, &got);
+        assert_eq!(edges(&actual), edges(&expected));
+        for (site, cell) in actual {
+            assert_eq!(cell.kind, expected[site].kind, "{site}");
+            assert_eq!(cell.params, expected[site].params, "{site}");
+        }
+        if key == 0 {
+            let cut = PART
+                .lines()
+                .filter(|line| !line.contains("name=\"invert\""))
+                .collect::<Vec<_>>()
+                .join("\n");
+            assert!(view.run(&compile(&cut).unwrap(), &pins, 1, None).is_err());
+        }
+    }
+}
