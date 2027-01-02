@@ -44,10 +44,37 @@ def contrast(cmd, root, out):
         mount(cmd, probe/file, "probe/"+file)
 
 
+def isolated():
+    cmd = ["--ro-bind", "/usr", "/usr", "--symlink", "usr/bin", "/bin",
+           "--symlink", "usr/lib", "/lib", "--symlink", "usr/lib64", "/lib64", "--chdir", "/tmp"]
+    mount(cmd, SRC/"td/frames.py", "frames.py")
+    return cmd
+
+
+def independent(root, out, version, state):
+    carry = root/"tdcarry"
+    build = isolated()
+    mount(build, HERE/"prepare.py", "prepare.py")
+    mount(build, carry/"serial-port-map-1/data/ports.json", "ports.json")
+    mount(build, carry/"serial-logic-plan-1/data/functions.json", "functions.json")
+    mount(build, carry/f"serial-state-{state}/data/book.json", "book.json")
+    mount(build, carry/f"serial-integrate-{version}/data/device.toml", "device.toml")
+    arch = out/"data"
+    arch.mkdir()
+    proc = run([*build, "--bind", arch, "/out", "/usr/bin/python3", "-SB", "/prepare.py"], out/"prepare.log")
+    require(proc.returncode == 0, "architecture")
+    cmd = isolated()
+    mount(cmd, arch/"architecture.json", "architecture.json")
+    mount(cmd, carry/f"serial-integrated-native-{version}/base/delivery/image.bit", "image.bit")
+    mount(cmd, SRC/"tdcarry/standalone/decode.py", "decode.py")
+    return cmd
+
+
 def main():
     parser = ArgumentParser(description=__doc__)
     parser.add_argument("--archive", type=Path, required=True)
     parser.add_argument("--out", type=Path, required=True)
+    parser.add_argument("--anonymous", nargs=2, type=int, metavar=("PROJECTION", "STATE"))
     args = parser.parse_args()
     root = args.archive.resolve(strict=True)
     out = args.out.resolve()
@@ -55,12 +82,17 @@ def main():
     require(os.sched_getaffinity(0) in ({6}, {7}), "taskset -c 6 or 7")
     os.umask(0o077)
     out.mkdir()
-    cmd = []
-    contrast(cmd, root, out)
+    if args.anonymous:
+        cmd = independent(root, out, *args.anonymous)
+        worker = "anonymous.py"
+    else:
+        cmd = []
+        contrast(cmd, root, out)
+        worker = "contrast.py"
     mount(cmd, HERE/"machine.py", "machine.py")
-    mount(cmd, HERE/"contrast.py", "contrast.py")
+    mount(cmd, HERE/worker, worker)
     mount(cmd, SRC.parent/"stage194/eg4/yadan_monitor.xumb", "test.xumb")
-    result = run([*cmd, "/usr/bin/python3", "-SB", "/contrast.py"], out/"diagnostics.log")
+    result = run([*cmd, "/usr/bin/python3", "-SB", "/"+worker], out/"diagnostics.log")
     save_report(out/"report.json", result.stdout)
     return result.returncode
 

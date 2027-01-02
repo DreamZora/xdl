@@ -19,3 +19,14 @@ flock -x "$A/.td-session.lock" taskset -c 6 python3 -B -m experiments.stage197.t
 ```
 
 看 `report.json` 中的 `open`（完全保留未知）、`mi_confirmed_by_route`（同一用户实现的实际输入）、`reversed_fx` 和 `faults`。未知电平在首差记录用 2 表示，`phase` 从 1 开始，`tick` 从 0 开始。
+
+## 只给接线投影的主帧和器件说明
+
+用第 7 份[联合观察包](../README.md)、第 8 份[寄存码本](../state/README.md)、[逻辑表地址](../logic/README.md)和三份其他工程布局确定的封装端口。制备过程只读取显式校准及描述，不挂载目标传输。它保留按物理位置排列的表行地址、可选输入、开关字与连接端口，删除真值、寄存选择、路径激活记录与既有站点写入。读回另起只读进程，仅提供裁剪后的声明、一份主帧和原刺激。该包只描述一份布点及受测连线，连通不代表排除了同一芯片上未覆盖的模式或其他来源。
+
+```bash
+flock -x "$A/.td-session.lock" taskset -c 6 python3 -B -m experiments.stage197.tdroutes.serial.readback \
+    --archive "$A" --anonymous 7 8 --out "$A/tdcarry/serial-readback-window"
+```
+
+查看 `readback` 与 `complete`，存在未获证实的连接时不能用 `conditional_on_high` 的反事实代替实际结果。第 3 版字典只能说明两处 SR 可能开启或关闭，单看布线不能证明真正生效；第 8 版加入异址独立校准的关闭位，和原布线一处共同写零，故不改变主帧。
