@@ -90,3 +90,18 @@ flock -x "$ARCHIVE/.td-session.lock" taskset -c 3 python3 -B -m experiments.stag
 按 `46cceb139` 的初步分类，以实际物理邻接和非目标历史筛查，从九处候选中分出 MI3 与边缘 I/O 两项供各自入口复核。本处锁定七个目标选择：同格 FX7、Q6 或来自上一格的 S2 中点驱动 D0；同格 Q5 驱动 A5；东向末端 E2 通道 6 驱动 A1；西邻 E2 中点通道 2 驱动 N2 通道 2；同格北向长线 N6 末端通道 2 驱动 E6 通道 2。
 
 只从 233 稿及先前独立 42 次改道的实际请求取样，优先同一份布局上的不同单边改动。每类取三处，各次均另留与原件相同的控制稿。单边断开须从相应非目标原件解析出新增高位且三处相对位置严格相同。按原已知选择加上新确认的相对位置，枚举所有出现过的选源与闲置电平；保留之前的同码见证。与原选择码冲突、同码异源、复原不符、未用时漂移和已占用位均拒绝。与本轮其它组按物理目的去重，不能在两个入口各自填同一处。
+
+同机复跑，沿用上面的 233 稿检查 `serial-source-archive-1`、单网 `serial-source-plans-2` 原件及其 TD 输出 `serial-source-vendor-1`。另需第七份联合包、坐标表、原模式和单边差分原件，见[挂载清单](residual.py)。用于控制的单改仅断开指定线，其余物理接线不变。控制程序刻意不挂载待测图或传输。
+
+```bash
+study=(taskset -c 3 python3 -B -m experiments.stage197.tdroutes.serial.sources.residual --archive "$ARCHIVE")
+"${study[@]}" opens --out "$p/serial-source-opens"
+flock -x "$ARCHIVE/.td-session.lock" taskset -c 3 python3 -B -m experiments.stage197.tdroutes.reencode \
+    --mode encode --td-root "$TD" --license-dir "$LICENSE_DIR" --inputs "$p/serial-source-opens/data" \
+    --out "$p/serial-source-cuts"
+"${study[@]}" calibrate --probes "$p/serial-source-opens" --vendor "$p/serial-source-cuts" \
+    --out "$p/serial-source-calibration"
+"${study[@]}" augment --calibration "$p/serial-source-calibration" --out "$p/serial-source-augment"
+```
+
+最后一步只核实目标物理选择与旧图，相同码要还原到同一物理来源。输出 `data/increment.json` 逐项列已有与新加位址，`data/upgrade.json` 按原位置和值扩展测得的字段。只将后者以 `--extra` 交给联合入口；这些增量不能替代原来的选择。
