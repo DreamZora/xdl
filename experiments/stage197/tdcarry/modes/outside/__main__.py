@@ -85,11 +85,25 @@ def ingress(args):
     return cmd
 
 
+def arcs(args):
+    from .terminals import SOURCES
+    cmd = inspector()
+    table = {}
+    for batch in entries().values():
+        table.update(batch)
+    for label, case in SOURCES.items():
+        mount(cmd, args.archive/"tddata"/table[case]/case/"td/design.pnl", "original/"+label+".pnl")
+        signal = case.partition("/")[0]
+        mount(cmd, args.archive/"tdroutes/clk-full-again-1/second"/(signal+".adc"), "original/"+label+".adc")
+    mount(cmd, HERE/"probes.py", "probes.py")
+    return cmd
+
+
 def main():
     cli = ArgumentParser(description=__doc__)
     for key in ("archive", "out"):
         cli.add_argument("--"+key, type=Path, required=True)
-    cli.add_argument("action", choices=["census", "probes", "ingress"])
+    cli.add_argument("action", choices=["census", "probes", "ingress", "arcs"])
     args = cli.parse_args()
     args.archive = args.archive.resolve(strict=True)
     args.out = args.out.resolve()
@@ -98,8 +112,8 @@ def main():
     os.umask(0o077)
     args.out.mkdir()
     module = args.action
-    command = dict(probes=probes, census=census, ingress=ingress)[module](args)
-    mount(command, HERE/(module+".py"), "main.py")
+    command = dict(probes=probes, census=census, ingress=ingress, arcs=arcs)[module](args)
+    mount(command, HERE/(("terminals" if module == "arcs" else module)+".py"), "main.py")
     data = args.out/"data"
     data.mkdir()
     worker = run([*command, "--bind", data, "/out", "/usr/bin/python3", "-SB", "/main.py"],
