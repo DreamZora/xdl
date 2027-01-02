@@ -1,0 +1,127 @@
+{
+  "ownership": {
+    "initial": 9786,
+    "withdrawn": 18,
+    "routing_and_pads": 9768,
+    "logic": 2497,
+    "register_requests": 598,
+    "shared_registers": 156,
+    "register_bits": 442,
+    "previous_without_writes": 43,
+    "reclaimed_by_logic": 6
+  },
+  "revision": "b8f04b7f200c143107c438f57d84cf327f44d7a753a3f26c6f08b3200cfb8757",
+  "versions": {
+    "8": {
+      "switches": 11,
+      "added": 11,
+      "high": 11,
+      "shared_zero": 1,
+      "cases": {
+        "base": {
+          "active": 12718,
+          "ones": 3384,
+          "zeros": 9334,
+          "missing_high": 28,
+          "extra_high": 0,
+          "unexplained_zero": 4902390,
+          "unknown": 4902418,
+          "matching_records": 1241,
+          "payload_equal": false,
+          "ec_equal": false,
+          "complete_file_equal": false,
+          "requests": 1979,
+          "shared": 234
+        },
+        "prune": {
+          "active": 12706,
+          "ones": 3382,
+          "zeros": 9324,
+          "missing_high": 30,
+          "extra_high": 0,
+          "unexplained_zero": 4902400,
+          "unknown": 4902430,
+          "matching_records": 1239,
+          "payload_equal": false,
+          "ec_equal": false,
+          "complete_file_equal": false,
+          "requests": 1977,
+          "shared": 233
+        },
+        "restore": {
+          "active": 12718,
+          "ones": 3384,
+          "zeros": 9334,
+          "missing_high": 28,
+          "extra_high": 0,
+          "unexplained_zero": 4902390,
+          "unknown": 4902418,
+          "matching_records": 1241,
+          "payload_equal": false,
+          "ec_equal": false,
+          "complete_file_equal": false,
+          "requests": 1979,
+          "shared": 234
+        }
+      },
+      "omissions_rejected": 11
+    },
+    "9": {
+      "switches": 16,
+      "added": 18,
+      "high": 16,
+      "shared_zero": 1,
+      "cases": {
+        "base": {
+          "active": 12736,
+          "ones": 3400,
+          "zeros": 9336,
+          "missing_high": 12,
+          "extra_high": 0,
+          "unexplained_zero": 4902388,
+          "unknown": 4902400,
+          "matching_records": 1249,
+          "payload_equal": false,
+          "ec_equal": false,
+          "complete_file_equal": false,
+          "requests": 1979,
+          "shared": 234
+        },
+        "prune": {
+          "active": 12724,
+          "ones": 3398,
+          "zeros": 9326,
+          "missing_high": 14,
+          "extra_high": 0,
+          "unexplained_zero": 4902398,
+          "unknown": 4902412,
+          "matching_records": 1247,
+          "payload_equal": false,
+          "ec_equal": false,
+          "complete_file_equal": false,
+          "requests": 1977,
+          "shared": 233
+        },
+        "restore": {
+          "active": 12736,
+          "ones": 3400,
+          "zeros": 9336,
+          "missing_high": 12,
+          "extra_high": 0,
+          "unexplained_zero": 4902388,
+          "unknown": 4902400,
+          "matching_records": 1249,
+          "payload_equal": false,
+          "ec_equal": false,
+          "complete_file_equal": false,
+          "requests": 1979,
+          "shared": 234
+        }
+      },
+      "omissions_rejected": 18
+    }
+  },
+  "timing": "not_verified",
+  "board": "not_run",
+  "restored": true
+}

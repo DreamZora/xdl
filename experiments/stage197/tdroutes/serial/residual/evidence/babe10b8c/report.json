@@ -1,0 +1,90 @@
+{
+  "controls": {
+    "base": 21,
+    "cut": 30,
+    "restore": 21
+  },
+  "contacts": {
+    "a1": {
+      "previous": 9,
+      "positions": 10,
+      "observations": 695,
+      "inactive": 570155,
+      "same_sources": 3,
+      "sources": 31,
+      "ambiguous": 1
+    },
+    "a3": {
+      "previous": 10,
+      "positions": 11,
+      "observations": 844,
+      "inactive": 570006,
+      "same_sources": 3,
+      "sources": 30,
+      "ambiguous": 1
+    },
+    "b0": {
+      "previous": 11,
+      "positions": 12,
+      "observations": 1158,
+      "inactive": 569692,
+      "same_sources": 131,
+      "sources": 34,
+      "ambiguous": 0
+    },
+    "b5": {
+      "previous": 11,
+      "positions": 12,
+      "observations": 1438,
+      "inactive": 569412,
+      "same_sources": 11,
+      "sources": 33,
+      "ambiguous": 0
+    },
+    "d0": {
+      "previous": 11,
+      "positions": 12,
+      "observations": 1781,
+      "inactive": 569069,
+      "same_sources": 383,
+      "sources": 35,
+      "ambiguous": 0
+    },
+    "mi2": {
+      "previous": 9,
+      "positions": 10,
+      "observations": 730,
+      "inactive": 570120,
+      "same_sources": 6,
+      "sources": 26,
+      "ambiguous": 0
+    },
+    "n2beg2": {
+      "previous": 8,
+      "positions": 9,
+      "observations": 468,
+      "inactive": 570382,
+      "same_sources": 25,
+      "sources": 27,
+      "ambiguous": 0
+    },
+    "n2beg4": {
+      "previous": 8,
+      "positions": 9,
+      "inactive": 570479,
+      "observations": 371,
+      "same_sources": 4,
+      "sources": 17,
+      "ambiguous": 0
+    },
+    "w2beg6": {
+      "previous": 7,
+      "positions": 9,
+      "observations": 435,
+      "inactive": 570415,
+      "same_sources": 24,
+      "sources": 18,
+      "ambiguous": 0
+    }
+  }
+}
