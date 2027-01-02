@@ -62,3 +62,12 @@ CPU 亲和性只含核 3，且设置 `flow thread 1`；这不保证 TD 的 bitge
 1. Xumi 的硬件、主帧和其他块应不动；C1 整块含局部校验的异或差必须逐字节等于 TD 对应的版号变化。
 2. 两项整文件校验分别从各自的后缀长度独立预测。Xumi 省去的 CA、C4 在 C1 之后，两类后缀相比 TD 应分别缩短 20、24 字节；不能直接套用 TD 的校验差。以错误的后缀长度和错误版号作负例。
 3. 单查未用脚改动是否触及原 2,927 位窗口，不把窗口外的变化当作可写的物理字段。原实验片段和板级隔离规则保持不变。
+
+```bash
+"${tool[@]}" --out "$NEW/versions-native" produce --version-series --kit "$KIT" --model "$MODEL"
+taskset -c 3 python3 -B -m experiments.stage197.tdcarry.transport.properties \
+    --out "$NEW/matched" --original "$VENDOR/base" --native "$NEW/versions-native" \
+    --version "$NEW/version" --pads "$NEW/pads"
+```
+
+第一步不装载厂家任何输出。第二步才在断网环境合读各方的实际交付，检查选项与工具回执、完整 PNL 正文、两项文件校验和每帧。输出摘要见 `matched/report.json`；任何缺件、选项没有生效或回执不符都报错。
