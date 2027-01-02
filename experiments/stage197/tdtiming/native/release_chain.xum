@@ -1,0 +1,12 @@
+// Observe only the active-low, asynchronously preset synchronizer.
+module release_chain(in clk: clock, in key_n: reset, out q: bit @sys) {
+    timing { clock clk = period(41666ps) }
+    domain sys = rising(clk) reset async low(key_n)
+    sync sys {
+        reg front: bit = 1
+        reg back: bit = 1
+        next front = 0
+        next back = front
+        drive q = back
+    }
+}

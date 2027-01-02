@@ -1,0 +1,5 @@
+{
+  "part": "observed_release",
+  "package": "internal_tap",
+  "pins": {"clk":"34", "key_n":"50", "q":"tap"}
+}
