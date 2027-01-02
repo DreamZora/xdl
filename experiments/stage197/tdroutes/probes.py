@@ -23,6 +23,8 @@ def main():
     cli.add_argument("--reference", type=Path, help="prior specified-route 2345 native delivery")
     cli.add_argument("--boards", type=Path, nargs=5, metavar=("PILOT", "OTHERS", "RESERVE", "FRESH", "SERIAL"))
     cli.add_argument("--fields", type=Path, help="local LUT offsets for checking selector ownership")
+    cli.add_argument("--learn", type=Path, nargs=4, metavar=("PILOT", "OTHERS", "RESERVE", "FRESH"))
+    cli.add_argument("--challenge", type=Path, nargs=3, metavar=("LEARNED", "SERIAL", "SWITCHES"))
     args = cli.parse_args()
     os.umask(0o077)
     out = args.out.resolve()
@@ -48,9 +50,10 @@ def main():
         reader.extend(["--ro-bind", src/"tdroutes/choice.py", "/choice.py"])
     elif args.reference:
         cli.error("reference requires choice")
-    if args.boards and not (args.turns and args.kit and args.fields and not args.choice):
+    audit_modes = sum(map(bool, (args.boards, args.learn, args.challenge)))
+    if audit_modes and not (audit_modes == 1 and args.turns and args.kit and args.fields and not args.choice):
         cli.error("boards require the turn controls, kit and fields, without choice")
-    if args.fields and not args.boards:
+    if args.fields and not audit_modes:
         cli.error("fields require boards")
     if args.calibration:
         if not args.samples or not args.relocate or bool(args.kit) == bool(args.results):
@@ -65,6 +68,9 @@ def main():
     if args.boards:
         from .board_check import compare
         return compare(args, reader, src, out)
+    if args.learn or args.challenge:
+        from .board_check import extend
+        return extend(args, reader, src, out)
     if args.results:
         if not args.calibration:
             cli.error("need original calibration")

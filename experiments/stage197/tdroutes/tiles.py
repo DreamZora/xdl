@@ -72,7 +72,7 @@ def unique(sources):
     return sources[0]
 
 
-def predict_case(text, selectors, locate, lut, stats):
+def endpoints(text, selectors, stats):
     incoming = defaultdict(list)
     for raw_src, raw_dst in re.findall(r"^\s+(x\d+y\d+\.[^,\s]+),(x\d+y\d+\.[^;\s]+);$", text, re.M):
         x, y, name = split(raw_dst.replace(".", "_", 1))
@@ -83,13 +83,18 @@ def predict_case(text, selectors, locate, lut, stats):
             continue
         sx, sy, label = split(raw_src.replace(".", "_", 1))
         incoming[x, y, name].append((sx-x, sy-y, label))
-    result = {}
     for (x, y, name), sources in sorted(incoming.items()):
         if len(set(sources)) != 1:
             stats["multiple_drivers"] += 1
             continue
         stats["duplicates"] += len(sources)-1
         src = unique(sources)
+        yield x, y, name, src
+
+
+def predict_case(text, selectors, locate, lut, stats):
+    result = {}
+    for x, y, name, src in endpoints(text, selectors, stats):
         values = selectors[name].get(src)
         if values is None:
             stats["unknown_source"] += 1

@@ -9,8 +9,7 @@ from ..tddata.__main__ import LABELS
 from ..tdpins.compare import run
 
 
-def compare(args, reader, src, out):
-    groups = dict(initial=PILOT + OTHERS, reserve=RESERVE, fresh=FRESH, serial=SERIAL)
+def mount(args, reader, src, out, groups, folders):
     for name, obj in [("tables", LABELS), ("cases", groups)]:
         path = out / (name+".json")
         save_report(path, json.dumps(obj)+"\n")
@@ -22,11 +21,18 @@ def compare(args, reader, src, out):
                    "--ro-bind", args.fields.resolve(), "/fields.json",
                    "--ro-bind", src/"tdclock/fields.toml", "/part"])
     board_data = []
-    for folder, names in zip(args.boards, (PILOT, OTHERS, RESERVE, FRESH, SERIAL), strict=True):
+    for folder, names in folders:
         for name in names:
             files = (folder/name/"td").resolve(strict=True)
             reader.extend(["--ro-bind", files/"design.pnl", "/plans/"+name])
             board_data.extend(["--ro-bind", files/"design.bit", "/images/"+name])
+    return board_data
+
+
+def compare(args, reader, src, out):
+    groups = dict(initial=PILOT + OTHERS, reserve=RESERVE, fresh=FRESH, serial=SERIAL)
+    board_data = mount(args, reader, src, out, groups, zip(
+        args.boards, (PILOT, OTHERS, RESERVE, FRESH, SERIAL), strict=True))
     predicted, inspected = out/"predicted", out/"inspected"
     predicted.mkdir()
     inspected.mkdir()
@@ -38,16 +44,22 @@ def compare(args, reader, src, out):
                   "--bind", inspected, "/inspect", *command], out/"check.log")
     require(verify.returncode == 0, "tile replay failed")
     save_report(out/"report.json", verify.stdout)
-    exe = (args.kit/"xumi").resolve(strict=True)
+    serial = json.loads(verify.stdout)["groups"]["serial"]
+    inspect(args.kit, out, [(args.boards[-1], name) for name in SERIAL], serial)
+
+
+def inspect(kit, out, cases, totals):
+    inspected = out/"inspected"
+    exe = (kit/"xumi").resolve(strict=True)
     tool = ["--ro-bind", exe, "/xumi", *libs([exe]), "--chdir", "/tmp"]
-    summary = dict(revision=(args.kit/"revision.txt").read_text().strip(), cases={}, checked=0)
-    for i, case in enumerate(SERIAL):
+    summary = dict(revision=(kit/"revision.txt").read_text().strip(), cases={}, checked=0)
+    for i, (folder, case) in enumerate(cases):
         expected = json.loads((inspected/f"{i}.json").read_text())
         if not expected:
             summary["cases"][case] = dict(status="unobserved")
             continue
         options = [item for bit, _, _ in expected for item in ("--bit", str(bit))]
-        image = (args.boards[-1]/case/"td/design.bit").resolve(strict=True)
+        image = (folder/case/"td/design.bit").resolve(strict=True)
         result = run([*tool, "--ro-bind", inspected/f"{i}.toml", "/data/device.toml",
                       "--ro-bind", image, "/image.bit", "/xumi", "device", "inspect",
                       "/data", "--image", "/image.bit", *options], out/f"native-{i}.log")
@@ -63,6 +75,39 @@ def compare(args, reader, src, out):
         summary["cases"][case] = dict(checked=len(expected), wrong=errors)
         summary["checked"] += len(expected)
     summary["wrong"] = sum(r.get("wrong", 0) for r in summary["cases"].values())
-    serial = json.loads(verify.stdout)["groups"]["serial"]
-    require((summary["checked"], summary["wrong"]) == (serial["bits"], serial["wrong"]), "totals")
+    require((summary["checked"], summary["wrong"]) == (totals["bits"], totals["wrong"]), "totals")
     save_report(out/"native.json", json.dumps(summary, indent=2)+"\n")
+
+
+def extend(args, reader, src, out):
+    from ..tddata.boards import SWITCHES
+
+    reader.extend(["--ro-bind", src/"tdroutes/sources.py", "/sources.py"])
+    command = ["/usr/bin/python3", "-SB", "/sources.py"]
+    if args.learn:
+        groups = dict(initial=PILOT+OTHERS, reserve=RESERVE, fresh=FRESH)
+        inputs = mount(args, reader, src, out, groups, zip(args.learn, (PILOT, OTHERS, RESERVE, FRESH),
+                                                           strict=True))
+        fields = out/"fields"
+        fields.mkdir()
+        fit = run([*reader, *inputs, "--bind", fields, "/learn", *command], out/"learn.log")
+        require(fit.returncode == 0, "selector calibration failed")
+        save_report(out/"learn.json", fit.stdout)
+        return
+
+    model, serial, switches = args.challenge
+    groups = dict(serial=SERIAL, hand=SWITCHES[:12], blink=SWITCHES[12:24], monitor=SWITCHES[24:])
+    folders = [(serial, SERIAL), (switches, SWITCHES)]
+    inputs = mount(args, reader, src, out, groups, folders)
+    predicted, inspected = out/"predicted", out/"inspected"
+    predicted.mkdir()
+    inspected.mkdir()
+    reader.extend(["--ro-bind", model.resolve()/"fields", "/learned"])
+    prep = run([*reader, "--bind", predicted, "/predict", *command], out/"predict.log")
+    require(prep.returncode == 0, "selector prediction failed")
+    save_report(out/"plan.json", prep.stdout)
+    check = run([*reader, *inputs, "--ro-bind", predicted, "/predict", "--bind", inspected,
+                 "/inspect", *command], out/"check.log")
+    require(check.returncode == 0, "selector comparison failed")
+    save_report(out/"report.json", check.stdout)
+    inspect(args.kit, out, [(d, n) for d, group in folders for n in group], json.loads(check.stdout)["total"])
