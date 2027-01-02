@@ -16,6 +16,7 @@ def main():
     actions = parser.add_subparsers(dest="action", required=True)
     shared = ("original","fields","controls","history")
     for key, inputs in (("cross", ("first","cross","codes","controls")),
+                        ("access", ("codes", *shared)),
                         ("train", ("first","train","original","fields")),
                         ("verify", ("test","prediction","kit")),
                         ("inferred", ("behavior","unpacked", *shared)),
@@ -38,7 +39,7 @@ def main():
         reader.extend(["--ro-bind", (data/(source+".py")).resolve(), "/"+name+".py"])
     save_report(out/"tables.json", json.dumps(LABELS)+"\n")
     reader.extend(["--ro-bind", out/"tables.json", "/tables.json"])
-    if args.action in ("train","inferred","constant"):
+    if args.action in ("train","inferred","constant","access"):
         original = args.original.resolve()
         reader.extend(["--ro-bind", original/"package/inventory/td.log", "/package/td.log",
                        "--ro-bind", original/"train-7e3453f5", "/training",
@@ -52,7 +53,11 @@ def main():
             reader.extend(["--ro-bind", HERE/"inferred.py", "/inferred.py",
                            "--ro-bind", out/"cases.json", "/cases.json",
                            "--ro-bind", args.controls.resolve(), "/controls.json"])
-            if args.action=="constant":
+            if args.action=="access":
+                reader.extend(["--ro-bind", HERE/"access.py", "/access.py",
+                               "--ro-bind", args.codes.resolve(), "/codes.json"])
+                inputs = ()
+            elif args.action=="constant":
                 reader.extend(["--ro-bind", HERE/"constant.py", "/constant.py"])
                 inputs = ("first","constant","both","test","complete","third")
             else:
@@ -77,6 +82,8 @@ def main():
                        "--ro-bind", args.codes.resolve(), "/codes.json",
                        "--ro-bind", args.controls.resolve(), "/controls.json"])
     script = "/constant.py" if args.action in ("constant","cross") else "/reader.py"
+    if args.action == "access":
+        script = "/access.py"
     p = run([*reader, "/usr/bin/python3", "-SB", script, args.action], out/"read.log")
     save_report(out/"report.json", p.stdout)
     if not p.returncode and args.action=="verify":
