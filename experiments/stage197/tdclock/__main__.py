@@ -3,8 +3,41 @@ from argparse import ArgumentParser
 from pathlib import Path
 import os
 
-from ..tdhalves.__main__ import build
+import json
+from time import monotonic_ns
+from ...evidence_output import save_report
+from ..td.__main__ import execute
+from ..tdtruth.__main__ import HERE as TRUTH
 from .fixtures import TRAIN, TEST, source, fixture
+
+
+def build(args, root, verilog, extra_adc, lslice):
+    work = root / "td"
+    work.mkdir(parents=True)
+    save_report(root/"probe.v", verilog)
+    adc = (TRUTH/"truth.adc").read_text()
+    save_report(root/"truth.adc", adc + extra_adc)
+    flow = (TRUTH/"flow.tcl").read_text() + (TRUTH.parent/"tddata/routes.tcl").read_text()
+    flow = flow.replace("read_adc ./truth.adc", "read_adc ./truth.adc\nread_sdc ./probe.sdc")
+    save_report(root/"probe.sdc", """create_clock -name clk -period 41.666666 [get_ports {clk}]
+set_clock_route_enforce {clk}
+""")
+    if lslice:
+        flow = flow.replace("EG_PHY_MSLICE", "EG_PHY_LSLICE")
+    save_report(root/"flow.tcl", flow)
+    mounts = ["--bind", work, "/work", "--chdir", "/work",
+              "--ro-bind", "/usr/bin", "/usr/bin", "--ro-bind", "/usr/lib", "/usr/lib",
+              "--ro-bind", "/usr/lib64", "/usr/lib64", "--symlink", "usr/bin", "/bin",
+              "--symlink", "usr/lib", "/lib", "--symlink", "usr/lib64", "/lib64",
+              "--ro-bind", args.td_root, "/opt/td", "--ro-bind", args.license_dir, "/opt/td/license"]
+    for f in ("flow.tcl", "probe.v", "truth.adc", "probe.sdc"):
+        mounts.extend(["--ro-bind", root/f, "/work/"+f])
+    sample = dict(case=root.name, steps=[])
+    code = execute(root, sample, "td", mounts, ["/opt/td/bin/td.sh", "-b", "flow.tcl"],
+                   monotonic_ns() + 120_000_000_000)
+    save_report(root/"sample.json", json.dumps(sample, indent=2) + "\n")
+    print(root.relative_to(args.out), "TD exit", code, flush=True)
+    return code
 
 
 def main():
