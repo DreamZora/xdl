@@ -1,0 +1,58 @@
+{
+  "hand": {
+    "users": 16,
+    "changes": {
+      "base": 0,
+      "feed": 2,
+      "right": 1,
+      "pair": 3,
+      "left": 1,
+      "pair_l": 3,
+      "both": 2,
+      "all": 6,
+      "restore": 0
+    }
+  },
+  "serial": {
+    "users": 43,
+    "changes": {
+      "base": 0,
+      "feed": 2,
+      "right": 1,
+      "pair": 5,
+      "restore": 0
+    }
+  },
+  "other": {
+    "users": 46,
+    "changes": {
+      "base": 0,
+      "feed": 2,
+      "right": 1,
+      "pair": 5,
+      "done": 1,
+      "init": 1,
+      "joint": 2,
+      "pullup": 0,
+      "none": 62,
+      "keeper": 62,
+      "pulldown": 124,
+      "restore": 0
+    }
+  },
+  "clock": {
+    "left_right_shared": 4,
+    "feed": 2,
+    "active": 2
+  },
+  "idle": {
+    "none": 62,
+    "keeper": 62,
+    "pulldown": 124
+  },
+  "rejected": [
+    "trunk lifetime",
+    "trunk lifetime"
+  ],
+  "status": "ok"
+}
