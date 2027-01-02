@@ -74,3 +74,39 @@ sources=(--review "$p/serial-review-1" --aliases)
 
 - 原来四个未决入口中，一个来自下游折返，先在排除目标的 54 + 108 + 71 个布局查相同位置全部使用记录和逐段实际前驱，查相同码的其它拼写在这个位置是否可能接入。若不能唯一指向相同导体，不据频次放行。
 - 一个 E5 入口的原字段是全零。按[既有接地核查](../tieoffs/e7/README.md)重新查所缺位，只分析非目标组原件。以前两组确定位置，第三组重查同来源、闲置以及其它来源，保留所有旧址。只采用空闲已见稳定且实际选中能与闲置和其它来源明确区分的配置；不同非目标位置需有重复，不从待验稿补位。确需单网对照时先检查真实电极、方向及其它网络未改动，只重载非目标工程。采用这些规则之后仍有不确定项，单列缺口。
+
+### 复核 460 脚底账与新增位置
+
+首版底账 `ed471555b` 在两条垫前驱重复的路径上停止。按相同命令另存 `serial-inventory-2`，只在所有平行边都出自同一导体时继续清点上游，要求保留实际平行边数量。二次底账的 `src` 改用逐点图中接地的实际名称，`alias` 保留原拼写。平行边须有 `parallel` 显式映射每一种实测拼写到其完整的选码，区分两种不同的编码；只取与报告的实际入口匹配的选项。时钟 112 处中 79 处直接核对有向边，19 处要求原坐标与重复限定坐标同时匹配，另 14 处为专用连接。固定接法仅限该物理子图和已有实测，不声称系统可在任意频率工作。
+
+```bash
+"${serial[@]}" --out "$p/serial-inventory-2" inventory --review "$p/serial-review-1"
+"${serial[@]}" --out "$p/serial-probe-1" probe --review "$p/serial-review-1"
+"${serial[@]}" --out "$p/serial-probe-2" probe --review "$p/serial-review-1" --candidate "$p/serial-probe-1"
+
+rx=(taskset -c 6 python3 -B -m experiments.stage197.tdroutes.serial.reflected \
+    --archive "$ARCHIVE" --review "$p/serial-review-1")
+"${rx[@]}" --out "$p/serial-reflect-1"
+flock -x "$ARCHIVE/.td-session.lock" taskset -c 3 python3 -B -m experiments.stage197.tdroutes.reencode \
+  --mode encode --td-root "$TD" --license-dir "$LICENSE_DIR" \
+  --inputs "$p/serial-reflect-1/data" --out "$p/serial-reflect-td-1"
+"${rx[@]}" --out "$p/serial-reflect-2" --vendor "$p/serial-reflect-td-1"
+```
+
+E5 采用原 54 和 108 份布局发现新位置，另 71 份复核。折返使用另一组目标以外的三个监视器样本（timing-1、6、18），同网同前驱只改一项出口拼写；另由已知码的相同组、实际方向与接收端及全部主帧确认，没有扩大到其它出口。复跑涉及 TD 仅限另行授权的上述三个重载。
+
+```bash
+inputs=(--review "$p/serial-review-1" --aliases
+        --extra "$p/serial-probe-2/data/extra.json"
+        --extra "$p/serial-boundary-all-2/data/links.json"
+        --extra "$p/serial-source-verify-2/data/links.json"
+        --extra "$p/serial-clocks-analyze-2/data/links.json"
+        --extra "$ARCHIVE/tdpads/serial-extra-1/data/selected.json"
+        --extra "$p/serial-reflect-2/data/extra.json"
+        --extra "$p/serial-control-model-1/data/links.json")
+"${serial[@]}" --out "$p/serial-integrate-4" prepare "${inputs[@]}"
+"${serial[@]}" --out "$p/serial-integrated-native-4" produce --prepared "$p/serial-integrate-4"
+"${serial[@]}" --out "$p/serial-integrated-check-4" verify --production "$p/serial-integrated-native-4" "${inputs[@]}"
+```
+
+`coverage` 仍是原 280 个接收脚的结果，`integrated` 为对应增量后的**完整支路**；`pending.json` 只在受控目录保存。与最初的接线数据窗口相同，主钟与复位也按真实导体建图，但程序仅以观测电极的输入/输出检查传输；唯一接地由真值固定为 0 的站点驱动。配置位附在实际接线或已接入的垫上。遇未接通前的孤立片段不得提前挂载相邻选择。

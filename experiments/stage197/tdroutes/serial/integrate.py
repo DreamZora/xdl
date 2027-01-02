@@ -1,0 +1,198 @@
+"""Join independently measured contributions without promoting fragments to complete paths."""
+from collections import Counter, defaultdict
+from copy import deepcopy
+import json
+from pathlib import Path
+
+from combine import relative
+from decode import explain
+from fanout import flip
+from frames import check
+from pins import at
+from projection import frames
+from readback import reject
+from routes import read_pass
+from tiles import split
+
+
+def load():
+    links, pads = {}, {}
+    for path in sorted(Path("/extras").glob("*.json")):
+        data = json.loads(path.read_bytes())
+        for dst, ref in data.get("links",{}).items():
+            check(dst not in links, "repeated contribution")
+            links[dst] = ref
+        for wire, entries in data.get("pads",{}).items():
+            check(wire not in pads and len(entries)==len(dict(entries)), "repeated pad")
+            pads[wire] = dict(entries)
+    return links,pads
+
+
+def extension(step, ref, incoming):
+    dst,src = step["dst"],step["src"]
+    check(ref["src"]==src and src is not None and ref.get("alias",step["alias"])==step["alias"],
+          "wrong physical predecessor")
+    arcs = incoming[dst].count(src)
+    if step["status"]=="parallel":
+        options = ref["parallel"]
+        check(arcs==len(options)>1 and step["alias"] in options and
+              len(set(map(tuple,options.values())))==arcs, "uncertain parallel edge")
+    elif step["owner"]=="clock":
+        row = incoming[dst]
+        if not row:
+            check(split(dst)[2].startswith(("vpbx","gckiob_","hpspx","gclkiob_","hspx","gckio","vpmx","vtk")),
+                  "missing clock edge")
+        elif split(dst)[2].startswith(("gclk","iovpbx")):
+            check(row == [src.split("_")[0]+"_"+src],"scoped clock source")
+        else:
+            check(arcs==1,"ambiguous clock edge")
+    else:
+        check(arcs==1,"missing arc")
+    if ref.get("fixed"):
+        check(not any(k in ref for k in ("codes","positions","writes","parallel")), "coded fixed route")
+        return {}
+    positions = ref["positions"]
+    values = dict(ref["writes"])
+    check(len(positions)==len(values)==len(ref["writes"])>0 and values.keys()==set(positions) and
+          all(0<=p<1259*3904 for p in positions), "bad field positions")
+    check(all(len(c)==len(values) and set(c)<={0,1} for c in ref["codes"]), "bad candidate")
+    actual = [values[p] for p in positions]
+    check(ref["codes"].count(actual)==1,"ambiguous code")
+    if step["status"]=="parallel":
+        check(options[step["alias"]]==actual and all(ref["codes"].count(c)==1 for c in options.values()),
+              "wrong parallel code")
+    return values
+
+
+def expand(report, plan, evidence, rows):
+    profiles, locate, incoming, proofs, _ = evidence
+    links,pads = load()
+    branches = {}
+    requests = {}
+    nets = defaultdict(list)
+    origin = {}
+    for row in rows:
+        nets[row["net"]].append(row["sink"])
+        origin[row["sink"]] = row
+        for step in row["steps"]:
+            if step["owner"]:
+                requests[step["dst"]] = step
+    check(links.keys()<=requests.keys(), "undeclared contribution")
+    for dst,ref in links.items():
+        branches[dst] = extension(requests[dst],ref,incoming)
+    pending = {}
+    before = set(plan["paths"])
+    plan["extras"] = {}
+    by_kind = defaultdict(Counter)
+    for row in rows:
+        sink = row["sink"]
+        kind = by_kind[row["kind"]]
+        kind["total"]+=1
+        unresolved = {s["dst"]:s["status"] for s in row["steps"] if s["owner"] and s["dst"] not in links}
+        if unresolved:
+            pending[sink]=unresolved
+            continue
+        kind["connected"]+=1
+        if sink in before:
+            continue
+        root = row["root"]
+        plan["signals"][root] = root
+        plan["target"][sink] = (row["group"],row["kind"],root,root)
+        trail = plan["paths"][sink] = []
+        for step in row["steps"]:
+            dst,src = step["dst"],step["src"]
+            trail.append(dst)
+            if step["owner"]:
+                fields = branches[dst]
+                plan["extras"][dst] = (step,links[dst])
+                if "polarity" in links[dst]:
+                    check(links[dst]["polarity"]==row["polarity"]=="CLK", "clock polarity")
+            elif step["status"]=="pass":
+                check(plan["passes"][dst][0]==src,"borrowed input")
+                fields = plan["passes"][dst][1]
+            else:
+                x,y,name,key = relative(step["alias"],dst)
+                base = locate(f"x{x}y{y}z0")[0]
+                fields = {base+p:v for p,v in profiles[name][key].items()}
+                check(explain(dst,src,fields,*evidence)=="confirmed","changed source")
+            check(plan["active"].setdefault(dst,(src,fields))==(src,fields),"shared route disagreement")
+            plan["choices"][dst] = {src:fields}
+    terminals = plan["paths"].keys()
+    signals = {plan["target"][s][2] for s in terminals}
+    check(pads.keys() <= ({row["root"] for row in rows} | origin.keys()),"unknown pad")
+    plan["pads"] = {k:v for k,v in pads.items() if k in terminals or k in signals}
+    used = set()
+    for values in [v for _,v in plan["active"].values()]+list(plan["pads"].values()):
+        check(used.isdisjoint(values) and set(values.values())<={0,1},"overlapping selector or pad")
+        used.update(values)
+    check(len(terminals)+len(pending)==460 and len(before)==280,"coverage ledger")
+    classes = Counter()
+    for net,pins in nets.items():
+        covered = len(set(pins)&terminals)
+        label = "clock" if origin[pins[0]]["kind"]=="clock" else "nonclock"
+        if covered:
+            classes[label+"_represented"]+=1
+        if covered==len(pins):
+            classes[label+"_complete"]+=1
+    with Path("/out/pending.json").open("x") as f:
+        json.dump(pending,f,indent=2)
+    report["integrated"] = dict(terminals=len(terminals), pending=len(pending), added=len(terminals)-280,
+        steps=len(plan["active"]), nets=len(signals), classes=classes, by_kind=by_kind,
+        fields=len(used), pad_bits=sum(map(len,plan["pads"].values())),
+        borrowed=len(plan["active"].keys() & plan["passes"].keys()),
+        contributed=len(links), selected=len(plan["extras"]), fixed=sum(not v for _,v in plan["active"].values()),
+        missing=Counter(v for d in pending.values() for v in d.values()))
+
+
+def decode(plan, image, evidence):
+    sources, values = {}, {}
+    for sink, path in plan["paths"].items():
+        dst = sink
+        walked = []
+        while dst not in plan["signals"]:
+            check(dst not in walked and dst in plan["choices"],"open or cyclic")
+            walked.append(dst)
+            if dst in plan["passes"]:
+                bits = read_pass(image,*plan["passes"][dst])
+            else:
+                bits = {p:at(image,p) for p in next(iter(plan["choices"][dst].values()))}
+            matching = [k for k,v in plan["choices"][dst].items() if bits==v]
+            check(len(matching)==1,"unrecognized or duplicate selector")
+            src, = matching
+            if dst in plan["extras"]:
+                step,ref = plan["extras"][dst]
+                check(src==step["src"] and bits==extension(step,ref,evidence[2]),"extra code")
+            elif dst not in plan["passes"]:
+                check(explain(dst,src,bits,*evidence)=="confirmed","insufficient evidence")
+            if dst not in sources:
+                check(values.keys().isdisjoint(bits),"reused fields")
+                values.update(bits)
+                sources[dst]=src
+            check(sources[dst]==src,"branch conflict")
+            dst=src
+        check(dst==plan["target"][sink][2],"wrong electrode")
+        check(path==walked,"route changed")
+    check(sources.keys()==plan["active"].keys(),"unused commitment")
+    for fields in plan["pads"].values():
+        check({p:at(image,p) for p in fields}==fields, "pad setting")
+        values.update(fields)
+    return sources,values
+
+
+def faults(plan, raw, evidence):
+    image = frames(raw)
+    count = Counter()
+    for dst,(step,ref) in plan["extras"].items():
+        if ref.get("fixed"):
+            continue
+        reject("unrecognized or duplicate selector",decode,plan,flip(raw,ref["positions"][0]),evidence)
+        count["corrupt"]+=1
+        wrong = deepcopy(ref)
+        wrong["codes"].append([dict(wrong["writes"])[p] for p in wrong["positions"]])
+        reject("ambiguous code",extension,step,wrong,evidence[2])
+        count["duplicated"]+=1
+    for fields in plan["pads"].values():
+        reject("pad setting",decode,plan,flip(raw,next(iter(fields))),evidence)
+        count["pads"]+=1
+    check(decode(plan,frames(raw),evidence)==decode(plan,image,evidence),"restoration")
+    return count

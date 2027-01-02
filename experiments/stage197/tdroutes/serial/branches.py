@@ -134,7 +134,7 @@ def inspect(report):
     first.update({n:"constant" for n,t in target.items() if t[2] is None})
     if sys.argv[1]=="inventory":
         from ledger import export
-        export(report,text,traces,target,proofs,covered)
+        export(report,text,traces,target,proofs,covered,evidence)
     check(covered | first.keys() == target.keys(), "missing branch")
     counts = Counter(origins.values())
     attached = Counter(origins[n] for n in covered)
@@ -153,6 +153,12 @@ def inspect(report):
                 reasons=Counter(first[n] for n in subset&first.keys()))
     with Path("/out/gaps.json").open("x") as f:
         json.dump(first,f)
+    if Path("/extras").is_dir():
+        from integrate import expand
+        from ledger import export
+        rows = export(report,text,traces,target,proofs,covered,evidence)
+        plan["drop"] = omitted(plan)
+        expand(report,plan,evidence,rows)
     return plan,evidence
 
 
@@ -192,6 +198,8 @@ def select(traces, empty, evidence):
 
 
 def omitted(plan):
+    if "drop" in plan:
+        return plan["drop"]
     usage = Counter(name for branch in plan["paths"].values() for name in branch)
     return min(dst for dst,trail in plan["paths"].items()
                if usage[dst]==1 and any(usage[n]>1 for n in trail))
@@ -215,7 +223,14 @@ def prepare(plan):
     for key,pad in ports.items():
         x,y,_ = split(key)
         mode = "entry" if key in drivers else "exit"
-        record["sites"].append(dict(name=pad, mode=mode, x=x, y=y, pins=dict(p=key), pad=pad, resources=[pad]))
+        site = dict(name=pad, mode=mode, x=x, y=y, pins=dict(p=key), pad=pad, resources=[pad])
+        if key.endswith("_hard_gnd"):
+            record["modes"]["ground"] = dict(role="fixed", inputs=[], output="p", truth="0")
+            site["mode"] = "ground"
+            del site["pad"]
+        if key in plan.get("pads",{}):
+            site["writes"] = [dict(bit=p,value=bool(v)) for p,v in plan["pads"][key].items()]
+        record["sites"].append(site)
     excluded = omitted(plan)
     for i,dst in enumerate(sorted(plan["active"])):
         src,values = plan["active"][dst]
@@ -231,18 +246,21 @@ def prepare(plan):
     with Path("/out/device.toml").open("x") as f:
         for k,v in record.items():
             print(k+"="+toml(v),file=f)
+    inputs = [w for w in drivers if not w.endswith("_hard_gnd")]
     for name in ("base","prune","cut"):
         outputs = sorted(plan["paths"].keys()-({excluded} if name=="prune" else set()))
         board = dict(part=record["part"],package=record["package"],
-                     pins={ports[w]:ports[w] for w in drivers+outputs})
+                     pins={ports[w]:ports[w] for w in inputs+outputs})
         if name == "cut":
             board["disabled_switches"] = [cut]
         else:
-            args = ["in "+ports[w]+": bit" for w in drivers] + ["out "+ports[w]+": bit" for w in outputs]
+            args = ["in "+ports[w]+": bit" for w in inputs] + ["out "+ports[w]+": bit" for w in outputs]
             with Path("/out",name+".xum").open("x") as f:
                 print("module branches(\n    "+",\n    ".join(args)+"\n) {",file=f)
                 for dst in outputs:
-                    print("    drive "+ports[dst]+" = "+ports[plan["target"][dst][2]], file=f)
+                    root = plan["target"][dst][2]
+                    rhs = "0" if root.endswith("_hard_gnd") else ports[root]
+                    print("    drive "+ports[dst]+" = "+rhs, file=f)
                 print("}",file=f)
         with Path("/out",name+".json").open("x") as f:
             json.dump(board,f)

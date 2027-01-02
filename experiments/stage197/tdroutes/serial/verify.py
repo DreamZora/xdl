@@ -4,6 +4,8 @@ import json
 from pathlib import Path
 
 from decode import decode
+if Path("/extras").is_dir():
+    from integrate import decode
 from fanout import flip
 from frames import check, parse
 from pins import at, changes
@@ -24,7 +26,12 @@ def actual(folder, plan, ports, drivers, decoded):
         place = table["sites"][site]
         wire = place["pins"]["p"]
         x,y,_ = split(wire)
-        check(place["pad"]==ports[wire]==cell["name"] and (x,y)==(place["x"],place["y"]), "electrode")
+        check((x,y)==(place["x"],place["y"]), "electrode")
+        if wire.endswith("_hard_gnd"):
+            check(cell["kind"]=="truth:0" and wire not in inputs,"ground source")
+            inputs[wire] = cell["outputs"]["O"]
+            continue
+        check(place["pad"]==ports[wire]==cell["name"], "electrode")
         if wire in drivers:
             check(wire not in inputs and cell["kind"]=="input","source")
             inputs[wire] = cell["outputs"]["O"]
@@ -126,6 +133,9 @@ def verify(stats, plan, evidence, binding, dropped):
             inverted[dropped] = "other"
             reject("wrong branch",actual,folder,model,ports,drivers,inverted)
             stats["faults"]["rejected"].append("wrong branch")
+            if "extras" in plan:
+                from integrate import faults
+                stats["extension_faults"] = faults(plan,raw,evidence)
         if name=="prune":
             check(not any(at(image,p) for p in removed), "discarded branch")
             check(changes(image,baseline)=={p for p,v in removed.items() if v}, "incorrect branch diff")
