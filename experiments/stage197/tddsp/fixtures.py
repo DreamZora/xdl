@@ -64,6 +64,10 @@ def physical(case):
     EG_PHY_MULT18 #(
         .INPUTREGA("DISABLE"), .INPUTREGB("DISABLE"), .OUTPUTREG("DISABLE"),
         .MODE("MULT{width}X{width}C"), .SIGNEDAMUX("{sa}"), .SIGNEDBMUX("{sb}")
-    ) left_syn_2 (.a({{y,x}}), .b({{b,b}}), .p(q));
+    ) left_syn_2 (.a({{y,x}}), .b({{b,b}}), .p(q),
+        .sourcea(1'b1), .sourceb(1'b1), .acin(18'b0), .bcin(18'b0),
+        .signeda(1'b0), .signedb(1'b0), .clk(1'b0),
+        .cea(1'b1), .ceb(1'b1), .cepd(1'b1),
+        .rstan(1'b1), .rstbn(1'b1), .rstpdn(1'b1), .acout(), .bcout());
 endmodule
 """
