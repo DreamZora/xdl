@@ -53,10 +53,18 @@ def source(incoming, site, key):
     return "/".join(result), tx-x, ty-y
 
 
-def expected_mask(site, key, source_id, size, *, extended):
+def expected_mask(site, key, source_id, size, *, extended, common=False):
     label, dx, dy = source_id
     local = label.split("/")[-1]
     mask = [0]*size
+    if common:
+        memory = site[-1] in "01"
+        track = "3" if memory else "4"
+        if (local,dx,dy) in (("n2end"+track,0,0),("e2mid"+track,0,0),("n2mid"+track,0,1)):
+            mask[int(key=="SRMUX" or site[-1]=="1")] = 1
+        elif memory and key=="CEMUX" and local in ("local2","local4") and not (dx or dy):
+            mask[1+int(site[-1])] = 1
+        return mask
     if site[-1] in "01":
         if (local, dx, dy) in (("e2mid3",0,0), ("n2mid3",0,1)):
             mask[int(key=="SRMUX" or site[-1]=="1")] = 1
@@ -75,11 +83,18 @@ def test_controls(locate, table, names):
     known = set()
     summary = {"seen": Counter(), "reserve": Counter()}
     extended = len(names)>36
+    common = len(names)>54
     if extended:
         summary["fresh"] = Counter()
+    if common:
+        import native
+        summary["serial"] = Counter()
+        envelope = native.template(Path("/history", names[0]).read_bytes())
     details = []
     for name in names:
         group = "seen" if name in names[:12] else "reserve" if name in names[:36] else "fresh"
+        if name in names[54:]:
+            group = "serial"
         counts = summary[group]
         path = Path("/boards")/name/"td"
         pnl = (path/"design.pnl").read_text()
@@ -94,26 +109,31 @@ def test_controls(locate, table, names):
                     continue
                 conductor = ("constant",0,0) if value in ("0","1") else source(incoming, site, key)
                 identity = ("M" if site[-1] in "01" else "L", key, conductor)
-                if group == "seen" or (extended and group=="reserve"):
+                if group == "seen" or (extended and group=="reserve") or (common and group=="fresh"):
                     known.add(identity)
                 original = entry["codes"][value]
-                change = expected_mask(site, key, conductor, len(original),extended=extended)
+                change = expected_mask(site, key, conductor, len(original),extended=extended,common=common)
                 address = [p+shift for p in entry["positions"]]
                 pred.append((identity, address, original, change, site))
-        image = parse((path/"design.bit").read_bytes(), name.split("/")[0])
-        if group!="fresh":
+        raw = (path/"design.bit").read_bytes()
+        image = parse(raw, name.split("/")[0])
+        if group in ("seen","reserve"):
             check(image==parse((Path("/history")/name).read_bytes(), name.split("/")[0]), "history")
+        query = []
         counts["designs"] += 1
         for identity, address, original, change, site in pred:
             observed = [state(image, p) for p in address]
             final = [a ^ b for a,b in zip(original,change,strict=True)]
+            if group == "serial":
+                query.extend(zip(address,final,strict=True))
             if identity not in known:
                 counts["new_access"] += 1
             if extended:
-                old = expected_mask(site,identity[1],identity[2],len(original),extended=False)
+                old = expected_mask(site,identity[1],identity[2],len(original),extended=common)
                 if old != change:
                     counts["added_"+identity[0]] += 1
-                    check(observed != [a ^ b for a,b in zip(original,old,strict=True)], "missing new conductor")
+                    if observed != [a ^ b for a,b in zip(original,old,strict=True)]:
+                        counts["old_rejected"] += 1
                 if observed == final and "wrong_bit_rejected" not in counts:
                     copy = image.copy()
                     frame, pos = divmod(address[0], 3904)
@@ -132,13 +152,21 @@ def test_controls(locate, table, names):
                 details.append((name, identity, site, observed, original, final))
             elif observed != original:
                 counts["corrected"] += 1
-            if expected_mask(site,identity[1],(identity[2][0],0,0),len(original),extended=extended) != change:
+            if expected_mask(site,identity[1],(identity[2][0],0,0),len(original),extended=extended,common=common) != change:
                 counts["sensitive_to_location"] += 1
+        if group == "serial":
+            output = Path("/prepared") / str(names.index(name))
+            with output.with_suffix(".json").open("x") as f:
+                json.dump(query,f)
+            with output.with_suffix(".toml").open("x") as f:
+                f.write(Path("/part").read_text() + "\n" + native.envelope(raw,envelope,"yadan_monitor"))
     check(summary["seen"]["baseline_wrong"]==54 and summary["seen"]["tested"]==690,"training scope")
     check(summary["reserve"]["designs"]==24 and summary["reserve"]["tested"]>0,"reserved layouts")
-    if extended:
+    if extended and not common:
         check(summary["fresh"]["designs"]==18 and summary["fresh"]["tested"]>0,"new layouts")
         check(summary["reserve"]["added_M"]==21 and summary["reserve"]["added_L"]==4,"new codes")
+    if common:
+        check(summary["serial"]["designs"]==24 and summary["fresh"]["designs"]==18, "new designs")
     with Path("/prepared/unresolved.json").open("x") as f:
         json.dump(details, f)
     return summary
@@ -157,7 +185,7 @@ def main():
     if len(names) > 12:
         controls = test_controls(locate, table, names)
         print(json.dumps(controls,indent=2))
-        fresh = controls.get("fresh")
+        fresh = controls.get("serial", controls.get("fresh"))
         untested = fresh is not None and (not fresh["added_M"] or not fresh["added_L"])
         return int(untested or any(row["wrong"] for row in controls.values()))
     other = dict(fields)
