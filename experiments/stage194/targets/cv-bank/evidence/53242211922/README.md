@@ -1,0 +1,1 @@
+[Actions 53242211922](https://github.com/DreamZora/xumi/actions/runs/53242211922/job/164879932139)（`944fff30`）与首轮并行，未带入错列修复。[原件](original.tar.xz)和[报告](report.json)再次在 7,402,520 处拒绝裸列图，带校验的生产步骤尚未执行。独立的 XC7、借表和通用校验检查分别判定。

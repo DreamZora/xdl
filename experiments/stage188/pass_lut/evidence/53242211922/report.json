@@ -1,0 +1,548 @@
+{
+  "revision": "944fff3064e48f841b178404edd91c60bc7a6bd6c05288b31be9c81f1c911d63",
+  "status": "pass",
+  "model": "synthetic",
+  "hardware": "not_run",
+  "delivered": {
+    "area-3": {
+      "code": "BDD",
+      "frontier": [
+        "BDD",
+        "BPD",
+        "CPP"
+      ],
+      "occupied": {
+        "A": 0,
+        "B": 1,
+        "C": 0
+      },
+      "area": "2/3",
+      "timing": "9/10",
+      "image": "000066660000f5058b0f",
+      "vectors": 1024
+    },
+    "area-3-packed": {
+      "code": "BDD",
+      "frontier": [
+        "BDD",
+        "BPD",
+        "CPP"
+      ],
+      "occupied": {
+        "A": 0,
+        "B": 1,
+        "C": 0
+      },
+      "area": "2/3",
+      "timing": "9/10",
+      "image": "000066660000f5058b0f",
+      "vectors": 1024
+    },
+    "area-3-tight": {
+      "code": "CPP",
+      "frontier": [
+        "CPP"
+      ],
+      "occupied": {
+        "A": 1,
+        "B": 1,
+        "C": 1
+      },
+      "area": "1",
+      "timing": "1",
+      "image": "aaaa00ff6666fa0970e6",
+      "vectors": 1024
+    },
+    "area-2": {
+      "code": "BDD",
+      "frontier": [
+        "BDD",
+        "BPD",
+        "CPP"
+      ],
+      "occupied": {
+        "A": 0,
+        "B": 1,
+        "C": 0
+      },
+      "area": "2/3",
+      "timing": "9/10",
+      "image": "000066660000f5058b0f",
+      "vectors": 1024
+    },
+    "area-2-packed": {
+      "code": "BDD",
+      "frontier": [
+        "BDD",
+        "BPD",
+        "CPP"
+      ],
+      "occupied": {
+        "A": 0,
+        "B": 1,
+        "C": 0
+      },
+      "area": "2/3",
+      "timing": "9/10",
+      "image": "000066660000f5058b0f",
+      "vectors": 1024
+    },
+    "area-2-tight": {
+      "code": "CPP",
+      "frontier": [
+        "CPP"
+      ],
+      "occupied": {
+        "A": 1,
+        "B": 1,
+        "C": 1
+      },
+      "area": "1",
+      "timing": "1",
+      "image": "aaaa00ff6666fa0970e6",
+      "vectors": 1024
+    },
+    "area-1": {
+      "code": "BPD",
+      "frontier": [
+        "BPD",
+        "BDD",
+        "CPP"
+      ],
+      "occupied": {
+        "A": 1,
+        "B": 1,
+        "C": 0
+      },
+      "area": "5/6",
+      "timing": "109/200",
+      "image": "aaaa66660000f605ff88",
+      "vectors": 1024
+    },
+    "area-1-packed": {
+      "code": "BPD",
+      "frontier": [
+        "BPD",
+        "BDD",
+        "CPP"
+      ],
+      "occupied": {
+        "A": 1,
+        "B": 1,
+        "C": 0
+      },
+      "area": "5/6",
+      "timing": "109/200",
+      "image": "aaaa66660000f605ff88",
+      "vectors": 1024
+    },
+    "area-1-tight": {
+      "code": "CPP",
+      "frontier": [
+        "CPP"
+      ],
+      "occupied": {
+        "A": 1,
+        "B": 1,
+        "C": 1
+      },
+      "area": "1",
+      "timing": "1",
+      "image": "aaaa00ff6666fa0970e6",
+      "vectors": 1024
+    },
+    "balanced-1": {
+      "code": "CPP",
+      "frontier": [
+        "CPP",
+        "BPD",
+        "BDD"
+      ],
+      "occupied": {
+        "A": 1,
+        "B": 1,
+        "C": 1
+      },
+      "area": "1",
+      "timing": "63/200",
+      "image": "aaaa00ff6666fa0970e6",
+      "vectors": 1024
+    },
+    "balanced-1-packed": {
+      "code": "CPP",
+      "frontier": [
+        "CPP",
+        "BPD",
+        "BDD"
+      ],
+      "occupied": {
+        "A": 1,
+        "B": 1,
+        "C": 1
+      },
+      "area": "1",
+      "timing": "63/200",
+      "image": "aaaa00ff6666fa0970e6",
+      "vectors": 1024
+    },
+    "balanced-1-tight": {
+      "code": "CPP",
+      "frontier": [
+        "CPP"
+      ],
+      "occupied": {
+        "A": 1,
+        "B": 1,
+        "C": 1
+      },
+      "area": "1",
+      "timing": "1",
+      "image": "aaaa00ff6666fa0970e6",
+      "vectors": 1024
+    },
+    "balanced-2": {
+      "code": "BPD",
+      "frontier": [
+        "BPD",
+        "CPP",
+        "BDD"
+      ],
+      "occupied": {
+        "A": 1,
+        "B": 1,
+        "C": 0
+      },
+      "area": "5/6",
+      "timing": "109/200",
+      "image": "aaaa66660000f605ff88",
+      "vectors": 1024
+    },
+    "balanced-2-packed": {
+      "code": "BPD",
+      "frontier": [
+        "BPD",
+        "CPP",
+        "BDD"
+      ],
+      "occupied": {
+        "A": 1,
+        "B": 1,
+        "C": 0
+      },
+      "area": "5/6",
+      "timing": "109/200",
+      "image": "aaaa66660000f605ff88",
+      "vectors": 1024
+    },
+    "balanced-2-tight": {
+      "code": "CPP",
+      "frontier": [
+        "CPP"
+      ],
+      "occupied": {
+        "A": 1,
+        "B": 1,
+        "C": 1
+      },
+      "area": "1",
+      "timing": "1",
+      "image": "aaaa00ff6666fa0970e6",
+      "vectors": 1024
+    },
+    "balanced-3": {
+      "code": "BPD",
+      "frontier": [
+        "BPD",
+        "BDD",
+        "CPP"
+      ],
+      "occupied": {
+        "A": 1,
+        "B": 1,
+        "C": 0
+      },
+      "area": "5/6",
+      "timing": "109/200",
+      "image": "aaaa66660000f605ff88",
+      "vectors": 1024
+    },
+    "balanced-3-packed": {
+      "code": "BPD",
+      "frontier": [
+        "BPD",
+        "BDD",
+        "CPP"
+      ],
+      "occupied": {
+        "A": 1,
+        "B": 1,
+        "C": 0
+      },
+      "area": "5/6",
+      "timing": "109/200",
+      "image": "aaaa66660000f605ff88",
+      "vectors": 1024
+    },
+    "balanced-3-tight": {
+      "code": "CPP",
+      "frontier": [
+        "CPP"
+      ],
+      "occupied": {
+        "A": 1,
+        "B": 1,
+        "C": 1
+      },
+      "area": "1",
+      "timing": "1",
+      "image": "aaaa00ff6666fa0970e6",
+      "vectors": 1024
+    },
+    "timing-1": {
+      "code": "CPP",
+      "frontier": [
+        "CPP",
+        "BPD",
+        "BDD"
+      ],
+      "occupied": {
+        "A": 1,
+        "B": 1,
+        "C": 1
+      },
+      "area": "1",
+      "timing": "63/200",
+      "image": "aaaa00ff6666fa0970e6",
+      "vectors": 1024
+    },
+    "timing-1-packed": {
+      "code": "CPP",
+      "frontier": [
+        "CPP",
+        "BPD",
+        "BDD"
+      ],
+      "occupied": {
+        "A": 1,
+        "B": 1,
+        "C": 1
+      },
+      "area": "1",
+      "timing": "63/200",
+      "image": "aaaa00ff6666fa0970e6",
+      "vectors": 1024
+    },
+    "timing-1-tight": {
+      "code": "CPP",
+      "frontier": [
+        "CPP"
+      ],
+      "occupied": {
+        "A": 1,
+        "B": 1,
+        "C": 1
+      },
+      "area": "1",
+      "timing": "1",
+      "image": "aaaa00ff6666fa0970e6",
+      "vectors": 1024
+    },
+    "timing-2": {
+      "code": "CPP",
+      "frontier": [
+        "CPP",
+        "BPD",
+        "BDD"
+      ],
+      "occupied": {
+        "A": 1,
+        "B": 1,
+        "C": 1
+      },
+      "area": "1",
+      "timing": "63/200",
+      "image": "aaaa00ff6666fa0970e6",
+      "vectors": 1024
+    },
+    "timing-2-packed": {
+      "code": "CPP",
+      "frontier": [
+        "CPP",
+        "BPD",
+        "BDD"
+      ],
+      "occupied": {
+        "A": 1,
+        "B": 1,
+        "C": 1
+      },
+      "area": "1",
+      "timing": "63/200",
+      "image": "aaaa00ff6666fa0970e6",
+      "vectors": 1024
+    },
+    "timing-2-tight": {
+      "code": "CPP",
+      "frontier": [
+        "CPP"
+      ],
+      "occupied": {
+        "A": 1,
+        "B": 1,
+        "C": 1
+      },
+      "area": "1",
+      "timing": "1",
+      "image": "aaaa00ff6666fa0970e6",
+      "vectors": 1024
+    },
+    "timing-3": {
+      "code": "CPP",
+      "frontier": [
+        "CPP",
+        "BPD",
+        "BDD"
+      ],
+      "occupied": {
+        "A": 1,
+        "B": 1,
+        "C": 1
+      },
+      "area": "1",
+      "timing": "63/200",
+      "image": "aaaa00ff6666fa0970e6",
+      "vectors": 1024
+    },
+    "timing-3-packed": {
+      "code": "CPP",
+      "frontier": [
+        "CPP",
+        "BPD",
+        "BDD"
+      ],
+      "occupied": {
+        "A": 1,
+        "B": 1,
+        "C": 1
+      },
+      "area": "1",
+      "timing": "63/200",
+      "image": "aaaa00ff6666fa0970e6",
+      "vectors": 1024
+    },
+    "timing-3-tight": {
+      "code": "CPP",
+      "frontier": [
+        "CPP"
+      ],
+      "occupied": {
+        "A": 1,
+        "B": 1,
+        "C": 1
+      },
+      "area": "1",
+      "timing": "1",
+      "image": "aaaa00ff6666fa0970e6",
+      "vectors": 1024
+    },
+    "and": {
+      "code": "CPP",
+      "frontier": [
+        "CPP",
+        "BPD",
+        "BDD"
+      ],
+      "occupied": {
+        "A": 1,
+        "B": 1,
+        "C": 1
+      },
+      "area": "1",
+      "timing": "63/200",
+      "image": "aaaa00ff8888fa09ed66",
+      "vectors": 1024
+    },
+    "restore": {
+      "code": "CPP",
+      "frontier": [
+        "CPP",
+        "BPD",
+        "BDD"
+      ],
+      "occupied": {
+        "A": 1,
+        "B": 1,
+        "C": 1
+      },
+      "area": "1",
+      "timing": "63/200",
+      "image": "aaaa00ff6666fa0970e6",
+      "vectors": 1024
+    }
+  },
+  "violations": {
+    "area-3": {
+      "site": "C",
+      "passes": 2,
+      "slack_ps": -1
+    },
+    "area-2": {
+      "site": "C",
+      "passes": 2,
+      "slack_ps": -1
+    },
+    "area-1": {
+      "site": "C",
+      "passes": 2,
+      "slack_ps": -1
+    },
+    "balanced-1": {
+      "site": "C",
+      "passes": 2,
+      "slack_ps": -1
+    },
+    "balanced-2": {
+      "site": "C",
+      "passes": 2,
+      "slack_ps": -1
+    },
+    "balanced-3": {
+      "site": "C",
+      "passes": 2,
+      "slack_ps": -1
+    },
+    "timing-1": {
+      "site": "C",
+      "passes": 2,
+      "slack_ps": -1
+    },
+    "timing-2": {
+      "site": "C",
+      "passes": 2,
+      "slack_ps": -1
+    },
+    "timing-3": {
+      "site": "C",
+      "passes": 2,
+      "slack_ps": -1
+    }
+  },
+  "image_faults": [
+    "a truth",
+    "b truth",
+    "logic truth",
+    "branches",
+    "trunk drivers",
+    "logic selector",
+    "double occupation",
+    "CRC"
+  ],
+  "device_faults": {
+    "reserved-A": "no eligible candidate",
+    "reserved-B": "no eligible candidate",
+    "reserved-C": "no eligible candidate",
+    "cut": "configuration bit 52",
+    "axis": "a truth",
+    "uncharged": "occupancy"
+  }
+}
