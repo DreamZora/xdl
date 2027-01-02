@@ -1,0 +1,67 @@
+{
+  "controls": [
+    "deleted",
+    "reversed",
+    "parallel",
+    "restored"
+  ],
+  "same_code_pairs": {
+    "same": 24,
+    "unknown": 8
+  },
+  "training": {
+    "one_edge": 3102,
+    "multiple": 119,
+    "missing": 39,
+    "known": 213,
+    "conflicting": 11,
+    "unseen": 2
+  },
+  "by_site": {
+    "held": {
+      "correct": 4565,
+      "same_conductor": 741,
+      "unknown_reference": 251,
+      "unknown_alias": 78
+    },
+    "fresh": {
+      "correct": 1356,
+      "abstained": 3,
+      "unknown_alias": 19,
+      "same_conductor": 196,
+      "unknown_reference": 53
+    },
+    "boundary": {
+      "correct": 1377,
+      "unknown_reference": 52,
+      "abstained": 1
+    }
+  },
+  "old_failures": {
+    "correct": 11,
+    "abstained": 3
+  },
+  "held": {
+    "one_edge": 4565,
+    "compared": 4816,
+    "unresolved": 413,
+    "ambiguous": 819,
+    "same_conductor": 574,
+    "multiple": 170,
+    "insufficient": 245,
+    "missing": 81,
+    "contradiction": 8
+  },
+  "fresh": {
+    "one_edge": 1359,
+    "compared": 1412,
+    "contradiction": 6,
+    "ambiguous": 215,
+    "still_distinct": 2,
+    "same_conductor": 159,
+    "insufficient": 54,
+    "unresolved": 90,
+    "multiple": 35,
+    "missing": 18
+  }
+}
