@@ -1,0 +1,36 @@
+{
+  "access_review": {
+    "correct": 1716,
+    "unknown": 10
+  },
+  "slices": 46,
+  "states": 72,
+  "positions": 442,
+  "requests": 598,
+  "floating": 1,
+  "modes": {
+    "CLKMUX": {
+      "CLK": 72
+    },
+    "SRMUX": {
+      "SR": 70,
+      "INV": 2
+    },
+    "CEMUX": {
+      "CE": 33,
+      "1": 39
+    },
+    "SRMODE": {
+      "ASYNC": 72
+    },
+    "SD": {
+      "F": 60,
+      "MI": 6,
+      "FX": 6
+    },
+    "REGSET": {
+      "RESET": 62,
+      "SET": 10
+    }
+  }
+}
