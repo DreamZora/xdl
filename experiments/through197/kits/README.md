@@ -205,3 +205,7 @@ bash experiments/through197/kits/images.sh gatemate
 [Actions 53236035677](https://github.com/DreamZora/xumi/actions/runs/53236035677) 的 [`0869eb99`](evidence/53236035677/revision.txt) 通过[对应的失败重放](../../stage191/conditional.md)。[普通版](evidence/53236035677/physical/models/default/report.json)和[静态 ORC](evidence/53236035677/physical/models/static-orc/report.json) 分别对照 34,816 字节的独立输入：各 4,096 包实发与省略，2,048 个末尾零字节由裁剪恢复。42 个观测点逐一核对实际值和是否发出，CRC 错误、重复组和残组均被拒绝，恢复成功。
 
 同一修订的[全部原件](evidence/53236035677/physical.tar.xz)还包括每套 [30 份 iCE40](evidence/53236035677/physical/ice40/paired.json) 及 [18 份 GateMate](evidence/53236035677/physical/gatemate/paired.json) 无板回放和[普通技能](evidence/53236035677/skill-default.log)、[静态 ORC 技能](evidence/53236035677/skill-static-orc.log)的八项检查。
+
+## 带地址的数据字与两层逐列校验
+
+[Actions 53242013126](https://github.com/DreamZora/xumi/actions/runs/53242013126) 在 [`4066a6d3`](evidence/53242013126/revision.txt) 用[普通版](evidence/53242013126/physical/models/default/report.json)与[静态 ORC](evidence/53242013126/physical/models/static-orc/report.json) 各自交付独立算例。`frames.words` 的 60 字节逐列校验与 52 字节带标签校验分别检出 7、8 份坏镜像，另核对 5 种错误声明及同位置恢复。各自还包含 [30 份 iCE40](evidence/53242013126/physical/ice40/paired.json) 和 [18 份 GateMate](evidence/53242013126/physical/gatemate/paired.json) 无板回放。[隔离原件](evidence/53242013126/physical.tar.xz) · [普通技能](evidence/53242013126/skill-default.log) · [静态 ORC 技能](evidence/53242013126/skill-static-orc.log)。实物列、命令和时序覆盖按各自专项判定。
