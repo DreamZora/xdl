@@ -34,13 +34,13 @@ flock -x "$A/.td-session.lock" taskset -c 3 python3 -B -m experiments.stage197.t
 
 ## 单改与第一批低成本换脚
 
-手写灯原 P23 的复位输入为反相，导出灯原稿则为正向。将复位来源改为常量时，只有手写灯应额外改变已有的反相位。输出时钟选择改成常量的手写稿没有改变主帧，不能按时钟是否接入增加定义。第一次最小工程的两组时序电路没有约束，TD 报 TMST-7700，且寄存器未被吸收入焊盘，四份均排除。转用没有该警告的八份普通组合输出，保留各自的真实输入、位置、路由和帧校验。
+手写灯原 P23 的复位输入为反相，导出灯原稿则为正向。将复位来源改为常量时，只有手写灯应额外改变已有的反相位。输出时钟选择改成常量的手写稿没有改变主帧，不能按时钟是否接入增加定义。第一次最小工程的两组时序电路没有约束，TD 报 TMST-7700，且寄存器被吸收入输入垫而不是输出垫，四份均排除。转用没有该警告的八份普通组合输出，保留各自的真实输入、位置、路由和帧校验。
 
 ```bash
 "${probe[@]}" candidate --static "$P/static" --sample "$P/mode-read" --out "$P/candidate"
 ```
 
-在高电平输出 P23 与 P27 的独立工程中，只有一个输出焊盘且没有路由，均有九个置一位，七位不同。P23 的七个特有位全部在低电平与直通输入工程重现，四位已由原声明覆盖，一位由这次三态选择解释，余下两位在双向模式也为一。再将 P23 与 P27 分别作为输入，由 P28 驱动同一接线的终点，与只有 P28 输出的对照区分输入、输出和未使用。以相同工程再变组合方程核对。区分不了的位只计为受测的整组设置，不推断独立物理含义。
+在高电平输出 P23 与 P27 的独立工程中，只有一个输出焊盘且没有路由，均有九个置一位，其中 P23 这份独有七位。P23 的七个特有位全部在低电平与直通输入工程重现，四位已由原声明覆盖，一位由这次三态选择解释，余下两位在双向模式也为一。再将 P23 与 P27 分别作为输入，由 P28 驱动同一接线的终点，与只有 P28 输出的对照区分输入、输出和未使用。以相同工程再变组合方程核对。区分不了的位只计为受测的整组设置，不推断独立物理含义。
 
 ## 候选冻结
 
@@ -60,3 +60,13 @@ flock -x "$A/.td-session.lock" taskset -c 3 python3 -B -m experiments.stage197.t
 ### 用组合前级使寄存器不再移到输入垫
 
 初稿的四个带时钟工程实际都在 P2 输入端采样，P23、P27 的输出端没有寄存器。保留原诊断。另用两个独立输入的异或作为 D，约束时钟 41.666666 ns，再验有无使能与复位。只有实际 `DO_DFFMODE=FF` 且不含时序约束告警时才可检验 P23 端寄存器的预测。单独预测五种输入和空脚负控时，两位输出共同响应均为零；P23 普通输出和三态控制两位为一。若只使用带时钟工程却未见输出寄存器，不能用它证明控制位。
+
+```bash
+flock -x "$A/.td-session.lock" taskset -c 3 python3 -B -m experiments.stage197.tdpads.static \
+    --clocked --td-root "$TD" --license-dir "$LICENSE_DIR" --out "$P/mode-clock"
+taskset -c 3 python3 -B -m experiments.stage197.tdpads.activate --archive "$A" \
+    --activation "$P/activation" --candidate "$P/candidate" --clocked "$P/mode-clock" \
+    --out "$P/window"
+```
+
+最后一步使用 [Actions 53313691404](https://github.com/DreamZora/xumi/actions/runs/53313691404) 的 `eg4-53313691404` 程序与对应修订的三脚源码，另需 `tdcarry/connected-9`、`tdcarry/join-td-1`、`tdcarry/modes-outside-1/data/cross.json` 以及[原双位控制](README.md)的 `tdpads/training/model/fields.json`。手写灯和导出灯来源分别是 `tdroutes/clk-full-id-2/hand_blink/td` 与 `tdcarry/join-td-1/base/td` 的稳定 PNL 及对应默认种子 1 的 ADC。生产后才在核对进程挂载余位清单和 TD 交付。检查 `window/report.json`，新增组按 `activation/data/extra.json` 的 `站点名 → [[地址, 值], …]` 交接，私有位置和原码不公开。`P23` 为垫内寄存器，`led` 为普通输出；不能把未选择的站点视为实际写入。

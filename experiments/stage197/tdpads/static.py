@@ -19,7 +19,7 @@ BODIES = {
         always @(posedge clk or posedge c)
             if (c) y<=1'b0; else if (b) y<=a;""",
 }
-INPUTS = dict(clk=34, a=2, b=3, c=4)
+INPUTS = dict(clk=34, a=2, b=3, c=4, d=5)
 FLOW = """import_device eagle_s20.db -package EG4S20NG88 -speed NA
 set_param flow thread 1
 set_param place seed 1
@@ -41,7 +41,9 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     for field in ("out","td-root","license-dir"):
         parser.add_argument("--"+field,required=True,type=Path)
-    parser.add_argument("--inputs",action="store_true")
+    kind = parser.add_mutually_exclusive_group()
+    kind.add_argument("--inputs",action="store_true")
+    kind.add_argument("--clocked",action="store_true")
     args = parser.parse_args()
     require(os.sched_getaffinity(0) == {3} and not any(args.out.resolve().is_relative_to(d.resolve())
             for d in (args.td_root,args.license_dir)), "isolated execution")
@@ -51,6 +53,11 @@ def main():
     cases = dict(tie="output y); assign y=1'b1;",
                  wire="input a, output y); assign y=a;",
                  invert="input a, output y); assign y=~a;") if args.inputs else BODIES
+    if args.clocked:
+        cases = dict(simple="input clk, a, b, output reg y); always @(posedge clk) y<=a^b;",
+                     reset="""input clk, a, b, c, d, output reg y);
+                     always @(posedge clk or posedge c)
+                         if (c) y<=1'b0; else if (d) y<=a^b;""")
     for mode, body in cases.items():
         inputs = {k:v for k,v in INPUTS.items() if k in body.split("output")[0].replace(","," ").split()}
         for pin in ((28,) if mode=="tie" else (23,27)):
@@ -66,7 +73,11 @@ def main():
                       "--ro-bind", "/usr/lib64", "/usr/lib64", "--symlink", "usr/bin", "/bin",
                       "--symlink", "usr/lib", "/lib", "--symlink", "usr/lib64", "/lib64",
                       "--ro-bind", args.td_root, "/opt/td", "--ro-bind", args.license_dir, "/opt/td/license"]
-            for file, value in (("probe.adc",adc),("probe.v",text),("flow.tcl",FLOW)):
+            files = {"probe.adc":adc,"probe.v":text,"flow.tcl":FLOW}
+            if args.clocked:
+                files["probe.sdc"] = "create_clock -name clk -period 41.666666 [get_ports {clk}]\n"
+                files["flow.tcl"] = FLOW.replace("optimize_rtl","read_sdc ./probe.sdc\noptimize_rtl")
+            for file, value in files.items():
                 save_report(root/file,value)
                 mounts.extend(["--ro-bind", root/file, "/work/"+file])
             sample = dict(pins=assignments, steps=[])
