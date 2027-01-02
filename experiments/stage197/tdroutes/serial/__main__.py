@@ -43,13 +43,48 @@ def extend(args):
     require(proc.returncode==0,"source review")
 
 
+def probe(args):
+    args.action = learn
+    cmd = mounts(args)
+    names = []
+    primary = [("pilot-eede0e55",PILOT),("others-eede0e55",OTHERS),("reserve-7c96323e",RESERVE),
+               ("fresh-8c07a164",FRESH)]
+    if args.candidate:
+        mount(cmd,args.candidate/"data/candidate.json","candidate.json")
+    for folder, files in (GROUPS[4:] if args.candidate else primary+GROUPS[:4]):
+        for name in files:
+            if name == TARGET:
+                continue
+            names.append(name)
+            td = args.original/folder/name/"td"
+            mount(cmd,td/"design.pnl","plans/"+name)
+            mount(cmd,td/"design.bit","images/"+name)
+    save_report(args.out/"files.json",json.dumps(names)+"\n")
+    mount(cmd,args.out/"files.json","files.json")
+    mount(cmd,args.review/"data/extended.json","extended.json")
+    mount(cmd,HERE/"probe.py","probe.py")
+    mount(cmd,HERE.parent/"tieoffs/e7/audit.py","e7.py")
+    mount(cmd,args.archive/"tdclock/5db6a3ee/training.json","controls.json")
+    mount(cmd,args.archive/"tdclock/217761e7/constants.json","constants.json")
+    (args.out/"data").mkdir()
+    proc = run([*cmd,"--bind",args.out/"data","/out","/usr/bin/python3","-SB","/probe.py"],
+               args.out/"worker.log")
+    save_report(args.out/"report.json",proc.stdout)
+    require(proc.returncode==0,"E5 review")
+
+
 def worker(args):
     require(TARGET in SPECIAL and TARGET not in PILOT+OTHERS+RESERVE+FRESH+SERIAL+SWITCHES+SELECTORS+BOUNDARY,
             "training membership")
     args.action = worker
     cmd = mounts(args)
-    if args.step == "inventory":
+    if args.step == "inventory" or args.extras:
         mount(cmd,HERE/"ledger.py","ledger.py")
+    if args.step != "inventory" and args.extras:
+        require(args.aliases, "baseline required")
+        mount(cmd,HERE/"integrate.py","integrate.py")
+        for i,path in enumerate(args.extras):
+            mount(cmd,path,"extras/"+str(i)+".json")
     if args.review:
         mount(cmd, args.review/"data/extended.json","extended.json")
     if args.aliases:
@@ -124,18 +159,23 @@ def main():
     inventory = steps.add_parser("inventory")
     inventory.add_argument("--review", type=Path, required=True)
     inventory.set_defaults(aliases=True)
+    inspect = steps.add_parser("probe")
+    inspect.add_argument("--review", type=Path, required=True)
+    inspect.add_argument("--candidate", type=Path)
     steps.add_parser("produce").add_argument("--prepared", type=Path, required=True)
     verify = steps.add_parser("verify")
     verify.add_argument("--production", type=Path, required=True)
     for step in (prepare,verify):
         step.add_argument("--review", type=Path)
         step.add_argument("--aliases", action="store_true")
+        step.add_argument("--extra",type=Path,action="append",dest="extras")
     args = cli.parse_args()
     args.archive = args.archive.resolve(strict=True)
     args.out = args.out.resolve()
     os.umask(0o077)
     args.out.mkdir()
-    {"produce":produce, "review":extend, "prepare":worker, "verify":worker, "inventory":worker}[args.step](args)
+    {"produce":produce, "review":extend, "probe":probe, "prepare":worker,
+     "verify":worker, "inventory":worker}[args.step](args)
 
 
 if __name__ == "__main__":

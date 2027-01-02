@@ -67,3 +67,58 @@ sources=(--review "$p/serial-review-1" --aliases)
 - 复查时按物理前驱和码值实际确定，不能根据 `owner` 的标记改变有效性。特别是 `owner=null` 只是已经可以判断的片段；若所在支路尚缺另一段，不得将此片段单独计作端到端成功。
 
 各追加文件使用 `{"links": {目的: {"src": 实际前驱, "positions": [绝对位址, …], "writes": [[绝对位址, 0或1], …], "codes": [[0或1, …], …]}}}`；所有码按 `positions` 的同一顺序列出，选中码必须在候选中恰好出现一次。受限固定接法另用 `{"src": 实际前驱, "fixed": true}`，须有独立复查。与垫绑定的额外设置按 `pads` 中的输入出口或终端列出 `[[绝对位址, 0或1], …]`，不代替接线。共享设置只声明在共用接点上，不能按分支重复算。
+
+### 平行边、折返和全零选码的独立核验
+
+固定 `ed471555b` 的目标与缺口。只用有向图和接线先补跟踪到两处垫前平行边之后，保留实际重复次数。主图中只有在两种物理拼写通过各自独立控制、不同来源负例和实测选择码核对后，才能把指定拼写的平行弧记为可用，不能按拓扑把它们合并。当两个接脚在物理边之前仍有未核实的段，逐段列出。
+
+- 原来四个未决入口中，一个来自下游折返，先在排除目标的 54 + 108 + 71 个布局查相同位置全部使用记录和逐段实际前驱，查相同码的其它拼写在这个位置是否可能接入。若不能唯一指向相同导体，不据频次放行。
+- 一个 E5 入口的原字段是全零。按[既有接地核查](../tieoffs/e7/README.md)重新查所缺位，只分析非目标组原件。以前两组确定位置，第三组重查同来源、闲置以及其它来源，保留所有旧址。只采用空闲已见稳定且实际选中能与闲置和其它来源明确区分的配置；不同非目标位置需有重复，不从待验稿补位。确需单网对照时先检查真实电极、方向及其它网络未改动，只重载非目标工程。采用这些规则之后仍有不确定项，单列缺口。
+
+### 复核 460 脚底账与新增位置
+
+首版底账 `ed471555b` 在两条垫前驱重复的路径上停止。按相同命令另存 `serial-inventory-2`，只在所有平行边都出自同一导体时继续清点上游，要求保留实际平行边数量。二次底账的 `src` 改用逐点图中接地的实际名称，`alias` 保留原拼写。平行边须有 `parallel` 显式映射每一种实测拼写到其完整的选码，区分两种不同的编码；只取与报告的实际入口匹配的选项。时钟 112 处中 79 处直接核对有向边，19 处要求原坐标与重复限定坐标同时匹配，另 14 处为专用连接。固定接法仅限该物理子图和已有实测，不声称系统可在任意频率工作。
+
+```bash
+"${serial[@]}" --out "$p/serial-inventory-2" inventory --review "$p/serial-review-1"
+"${serial[@]}" --out "$p/serial-probe-1" probe --review "$p/serial-review-1"
+"${serial[@]}" --out "$p/serial-probe-2" probe --review "$p/serial-review-1" --candidate "$p/serial-probe-1"
+
+rx=(taskset -c 6 python3 -B -m experiments.stage197.tdroutes.serial.reflected \
+    --archive "$ARCHIVE" --review "$p/serial-review-1")
+"${rx[@]}" --out "$p/serial-reflect-1"
+flock -x "$ARCHIVE/.td-session.lock" taskset -c 3 python3 -B -m experiments.stage197.tdroutes.reencode \
+  --mode encode --td-root "$TD" --license-dir "$LICENSE_DIR" \
+  --inputs "$p/serial-reflect-1/data" --out "$p/serial-reflect-td-1"
+"${rx[@]}" --out "$p/serial-reflect-2" --vendor "$p/serial-reflect-td-1"
+```
+
+E5 采用原 54 和 108 份布局发现新位置，另 71 份复核。折返使用另一组目标以外的三个监视器样本（timing-1、6、18），同网同前驱只改一项出口拼写；另由已知码的相同组、实际方向与接收端及全部主帧确认，没有扩大到其它出口。复跑涉及 TD 仅限另行授权的上述三个重载。
+
+```bash
+inputs=(--review "$p/serial-review-1" --aliases
+        --extra "$p/serial-probe-2/data/extra.json"
+        --extra "$p/serial-boundary-all-2/data/links.json"
+        --extra "$p/serial-source-verify-2/data/links.json"
+        --extra "$p/serial-clocks-analyze-2/data/links.json"
+        --extra "$ARCHIVE/tdpads/serial-extra-1/data/selected.json"
+        --extra "$p/serial-reflect-2/data/extra.json"
+        --extra "$p/serial-control-model-1/data/links.json")
+"${serial[@]}" --out "$p/serial-integrate-4" prepare "${inputs[@]}"
+"${serial[@]}" --out "$p/serial-integrated-native-4" produce --prepared "$p/serial-integrate-4"
+"${serial[@]}" --out "$p/serial-integrated-check-4" verify --production "$p/serial-integrated-native-4" "${inputs[@]}"
+```
+
+`coverage` 仍是原 280 个接收脚的结果，`integrated` 为对应增量后的**完整支路**；`pending.json` 只在受控目录保存。与最初的接线数据窗口相同，主钟与复位也按真实导体建图，但程序仅以观测电极的输入/输出检查传输；唯一接地由真值固定为 0 的站点驱动。配置位附在实际接线或已接入的垫上。遇未接通前的孤立片段不得提前挂载相邻选择。
+
+### 首轮联合记录
+
+同机原生 `b8f04b7f`，核验程序 `65b652449`。[第一次清点](evidence/ed471555b/inventory.json)中两处重复前驱挡住上游；[第二次清点](evidence/65b652449/inventory.json)保留重复次数，另外查出两处上游选择。E5 [训练](evidence/65b652449/train.json)和[复核](evidence/65b652449/review.json)按 162 + 71 布局分组，原五位全零的选择补至 17 位后有两位置一。十个非目标样本来自不同物理位置，未见闲置及其它来源同码。RX 的折返[三稿保持原帧](evidence/65b652449/reflected.json)，并按各自所在位置确认唯一前驱。
+
+| 联合结果 | 已通非时钟脚 | 时钟 | 覆盖网 | 核对位 |
+| --- | ---: | ---: | ---: | ---: |
+| [首批](evidence/65b652449/partial.json) | 317 | 47 | 99 | 8,140 |
+| [增加来源、垫和折返](evidence/65b652449/with-pads.json) | 339 | 47 | 104 | 8,735 |
+| [增补控制与边界](evidence/65b652449/report.json) | 412 | 47 | 108 | 9,764 |
+
+最初两份在完整命令中改用 `serial-boundary-right-1`，不挂接 `serial-control-model-1`。第一份再改用 `serial-source-partial-1`、`tdpads/serial-codebook-1` 且不挂 `serial-reflect-2`。实际原生数据读取与相应 TD 位全部一致。另核对 170 个增量字段的错码和重复码、4 组垫设置、38 个借表、33 个同码证明以及[切断与恢复](evidence/65b652449/status.json)。其中 43 个限定接法不额外计入配置位。该批还有一个 A0 接脚未达完整判据。
