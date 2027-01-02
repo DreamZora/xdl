@@ -11,7 +11,8 @@ from readback import reject
 
 def names(train):
     boundaries = {}
-    for order, case in train.items():
+    for label, case in train.items():
+        order = label.split(":")[-1]
         for pin, number in zip("abcd", order, strict=True):
             route = case.routes[pin]
             for vertex, name in [(route[0][1], "abcd"[int(number) - 2]), (route[-2][1], "x"+pin)]:

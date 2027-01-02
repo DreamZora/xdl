@@ -89,10 +89,76 @@ def generate(train, fabric, root):
     return targets
 
 
+def calibrate(train, pads, fabric, logic):
+    from dataclasses import replace
+    from audit import fit
+    from frames import Difference
+    import native
+    import transfer
+
+    cases = dict(groups(train, fabric[1]))
+    base = train[BASE]
+    previous = set().union(*(pins.changes(base.data, case.data) for case in train.values()))
+    fields, _, _ = fit(train, previous)
+    transfer.extend(fabric)
+    checked = 0
+    for _, site, order, first, second in transfer.samples():
+        try:
+            case, changed = transfer.pair(site, order, first, second, pads, fabric)
+            check(changed.isdisjoint(previous), "logic overlap")
+            wrong, _ = transfer.reject(fields, case)
+        except Difference as err:
+            check(str(err) == "directed hop", "new relocation failure")
+            continue
+        checked += 1
+        for bit, dst in wrong:
+            del fields[bit][dst]
+    check(checked == 18 and Counter(map(len, fields.values())) == {1:39, 2:20}, "previous controls")
+    expanded = dict(train)
+    for label, (order, combo, routes) in cases.items():
+        if not label.startswith("cal"):
+            continue
+        text = (Path("/inputs/calibrate") / (label+".pnl")).read_text()
+        image = verify(label, text, Path("/calibration"))
+        paths = {}
+        for pin, path, lines in zip("abcd", combo, routes, strict=True):
+            check(text[slice(*same.route_span(text,pin))] == lines, "wrong requested path")
+            paths[pin] = tuple((s.replace(".","_",1), d.replace(".","_",1))
+                               for s,d in (line.strip().rstrip(";").split(",") for line in lines.splitlines()))
+            check(tuple(d for _,d in paths[pin][:-1]) == path, "target chain")
+        expanded[label+":"+order] = replace(base, data=image, routes=paths)
+
+    changed = set().union(*(pins.changes(base.data, case.data) for case in expanded.values()))
+    check(changed.isdisjoint(logic), "LUT overlap")
+    inferred, _, _ = fit(expanded, changed)
+    for bit, prior in fields.items():
+        inferred[bit] = {dst: options for dst, options in inferred[bit].items() if dst in prior}
+    report = dict(original=len(previous), extra=len(changed-previous), verified_pairs=checked,
+                  original_masks=dict(Counter(len(inferred[k]) for k in previous)),
+                  extra_masks=dict(Counter(len(inferred[k]) for k in changed-previous)))
+    if not all(inferred.values()):
+        return dict(report, blocked="unexplained bits")
+    wires, hops = native.names(expanded)
+    check(len(hops) == 44, "hop inventory")
+    prepare = Path("/model").exists()
+    if prepare:
+        report["structure"] = native.model(expanded, inferred)
+        template = Path("/model/full/device.toml").read_text()
+    runs = report["trials"] = {}
+    for label, (order, combo, routes) in cases.items():
+        choices = {dst:src for path in combo for src,dst in zip(path,path[1:])}
+        check(len(choices) == sum(len(p)-1 for p in combo), "shared driver")
+        if prepare:
+            branches.subset(Path("/model"), label, choices, hops, template)
+        runs[label] = dict(pads=order)
+    return report
+
+
 def main():
-    _, _, _, pads, fabric = pins.controls()
+    _, logic, _, pads, fabric = pins.controls()
     train = {key: sample("/train", key, pads, fabric) for key in TRAIN}
-    print(json.dumps(generate(train, fabric, Path("/out")), indent=2))
+    result = calibrate(train,pads,fabric,logic) if Path("/inputs").exists() else generate(train, fabric, Path("/out"))
+    print(json.dumps(result, indent=2))
 
 
 if __name__ == "__main__":

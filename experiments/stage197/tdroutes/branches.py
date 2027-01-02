@@ -77,6 +77,10 @@ def export(root, label, order, routes):
 def prepare(label, order, routes, selected, hops, template):
     root = Path("/out")
     export(root, label, order, routes)
+    subset(root, label, selected, hops, template)
+
+
+def subset(root, label, selected, hops, template):
     head, *edges = template.split("[[switches]]")
     check(len(edges) == len(hops)+1, "complete data")
     active = [edges[i] for i, (dst, src) in enumerate(hops) if selected.get(dst) == src]
