@@ -1,0 +1,105 @@
+# A feedback table on one state bit, a dedicated enable on the other.
+schema = 2
+part = "mixed"
+package = "six"
+revision = "mixed-control-r1"
+requires = ["logic", "register", "routing", "pools", "scenarios"]
+bits = 8
+recipe = {order="lsb", crc="ccitt_false", frames=[{source=[0,1]}]}
+wires = ["clk", "rst", "en", "d", "p", "q", "ce", "enable", "clear", "result"]
+resources = ["c", "r", "e", "d", "p", "q", "logic", "left", "right"]
+pools = {tracks=10}
+sites = [
+    {name="clock",mode="reference",pad="C",x=0,y=0,resources=["c"],pins={drive="clk"}},
+    {name="reset",mode="source",pad="R",x=0,y=1,resources=["r"],pins={drive="rst"}},
+    {name="run",mode="source",pad="E",x=0,y=2,resources=["e"],pins={drive="en"}},
+    {name="data",mode="source",pad="D",x=0,y=3,resources=["d"],pins={drive="d"}},
+    {name="first",mode="sink",pad="P",x=3,y=1,resources=["p"],pins={sense="p"}},
+    {name="second",mode="sink",pad="Q",x=3,y=2,resources=["q"],pins={sense="q"}},
+    {name="table",mode="lookup",x=1,y=1,resources=["logic"],base=0,pins={gate="enable",prior="p",z="result"}},
+    {name="left",mode="plain",x=2,y=1,resources=["left"],pins={tick="clk",word="result",force="clear",out="p"}},
+    {name="right",mode="gated",x=2,y=2,resources=["right"],pins={tick="clk",word="d",gate="ce",force="clear",out="q"}}
+]
+switches = [
+    {name="thin",from="en",to="ce",claims={tracks=2},writes=[{bit=4,value=true}]},
+    {name="wide",from="en",to="ce",claims={tracks=6},writes=[{bit=5,value=true}]},
+    {name="branch",from="en",to="enable",writes=[{bit=6,value=true}]},
+    {name="shared",from="rst",to="clear",writes=[{bit=7,value=true}]}
+]
+
+[modes]
+reference = {role="clock",output="drive"}
+source = {role="input",output="drive"}
+sink = {role="output",input="sense"}
+
+[modes.lookup]
+role = "logic"
+inputs = ["gate", "prior"]
+output = "z"
+nodes = [{name="f",op="table",address=["gate","prior"],start=0}]
+result = "f"
+
+[modes.plain]
+role = "register"
+input = "word"
+clock = "tick"
+output = "out"
+edge = "rising"
+sync_reset = {pin="force",active_high=true,value=false}
+
+[modes.gated]
+role = "register"
+input = "word"
+clock = "tick"
+output = "out"
+edge = "rising"
+sync_reset = {pin="force",active_high=true,value=false}
+enable = {pin="gate",active_high=true}
+priority = "reset"
+
+[scenarios]
+source = "synthetic mixed-control paths in ps"
+hold_scale_ps = 5
+pulse_scale_ps = 5
+
+[scenarios.corners.slow.switches]
+thin = [3,744]
+wide = [3,144]
+branch = [5,11]
+shared = [5,9]
+
+[scenarios.corners.slow.cells]
+reference.comb.PAD.drive = [4,6]
+source.comb.PAD.drive = [3,5]
+sink.comb.sense.PAD = [3,5]
+lookup.comb.gate.z = [6,24]
+lookup.comb.prior.z = [7,23]
+plain.tcq.out = [8,12]
+plain.pulse.tick = [20,30]
+plain.setup = {word=10, force=12}
+plain.hold = {word=3, force=3}
+gated.tcq.out = [8,12]
+gated.pulse.tick = [20,30]
+gated.setup = {word=10, gate=15, force=12}
+gated.hold = {word=3, gate=3, force=3}
+
+[scenarios.corners.fast.switches]
+thin = [3,700]
+wide = [3,100]
+branch = [4,10]
+shared = [4,8]
+
+[scenarios.corners.fast.cells]
+reference.comb.PAD.drive = [3,5]
+source.comb.PAD.drive = [2,4]
+sink.comb.sense.PAD = [2,4]
+lookup.comb.gate.z = [5,21]
+lookup.comb.prior.z = [6,21]
+plain.tcq.out = [7,10]
+plain.pulse.tick = [20,30]
+plain.setup = {word=9, force=11}
+plain.hold = {word=4, force=4}
+gated.tcq.out = [7,10]
+gated.pulse.tick = [20,30]
+gated.setup = {word=9, gate=13, force=11}
+gated.hold = {word=4, gate=5, force=4}

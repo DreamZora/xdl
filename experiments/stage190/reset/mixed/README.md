@@ -32,3 +32,17 @@
 
 - 只将慢角慢线最大时延增至 945 ps，或仅删掉其最小值，九档都只能交付快线。再把快线最大值也增至 945 ps，建立余量 −1 ps；快角 CE 保持要求增至 21 ps 或反馈 D 保持要求增至 12 ps，两种接法也均有 −1 ps。任一情况下均不得交付。
 - 单独删去快角使能保持、反馈 LUT 输入最小延迟或慢角普通寄存器同步复位建立要求；缺一处就不能选档。改错反馈来源或直接 CE 数据来源、调换使能极性或复位优先级必须被检出。撤回后要求恢复原字节、逐项余量和输出序列。
+
+## 复跑
+
+在 Actions 的 `pir` 中运行 `cargo test --locked --test fabric_mixed_control_timing`。用 `physical-kits` 调用 `experiments.stage190.reset.mixed.check.mixed_controls(exe)`，对普通和静态 ORC 两套程序分别隔离执行。源级事件仿真用解释器；镜像按上述物理接线独立回放。只复查一次交付可用：
+
+```sh
+d=experiments/stage190/reset/mixed
+out=$(mktemp -d)
+xumi implement "$d/mixed.xum" --device-data "$d" --pins "$d/pins.json" \
+    --seed 1 --opt area-3 --out "$out/chip"
+od -An -tx1 "$out/chip/image.bit"
+```
+
+故障回放中未接通的使能支路按 0，复位支路断开时上电值未知。翻转位 0～3 的首次错误事件分别是 18、3、5、12；位 4、5 导致 CE 断开或双开，位 6、7 的首次错误分别是 3、1。以上为合成器件判据，不外推实际器件的开路电平或上电状态。

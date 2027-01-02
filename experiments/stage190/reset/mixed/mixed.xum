@@ -1,0 +1,20 @@
+module mixed(in clk: clock, in rst: reset, in en: bit @pipe, in d: bit @pipe,
+             out p: bit @pipe, out q: bit @pipe) {
+    timing {
+        clock clk = period(1000ps, rise=100ps, fall=500ps)
+        input en relative rising(clk) min 20ps max 40ps
+        input d relative rising(clk) min 20ps max 40ps
+        reset rst relative rising(clk) min 20ps max 40ps
+        output p relative rising(clk) min 20ps max 40ps
+        output q relative rising(clk) min 20ps max 40ps
+    }
+    domain pipe = rising(clk) reset sync high(rst)
+    sync pipe {
+        reg toggle: bit = 0
+        reg saved: bit = 0
+        next toggle = en ? !toggle : toggle
+        next saved = en ? d : saved
+        drive p = toggle
+        drive q = saved
+    }
+}
