@@ -132,6 +132,18 @@ def produce(args):
     require(all((v == "delivered") == (k in CASES) for k,v in statuses.items()), "outcome")
 
 
+def faults(args):
+    cmd = inspector()
+    mount(cmd, HERE/"faults.py", "faults.py")
+    for name in ("device.toml", "base.json", "no_seed.json", "no_helper.json"):
+        mount(cmd, args.prepared/"data"/name, "data/"+name)
+    for name in ("no_seed", "no_helper", "busy", "opposed"):
+        mount(cmd, args.production/name/"implement.log", name+".log")
+    proc = run([*cmd, "/usr/bin/python3", "-SB", "/faults.py"], args.out/"worker.log")
+    require(proc.returncode == 0, "fault separation")
+    save_report(args.out/"report.json", proc.stdout)
+
+
 def main():
     cli = ArgumentParser(description=__doc__)
     cli.add_argument("--archive", required=True, type=Path)
@@ -145,6 +157,9 @@ def main():
         if name == "split":
             step.add_argument("--kit", type=Path, required=True)
             step.add_argument("--revision", required=True)
+    faults_step = steps.add_parser("faults")
+    faults_step.add_argument("--prepared", type=Path, required=True)
+    faults_step.add_argument("--production", type=Path, required=True)
     compare = steps.add_parser("compare")
     compare.add_argument("--production", required=True, type=Path)
     compare.add_argument("--revision", default=REVISION)
@@ -157,6 +172,8 @@ def main():
     args.out.mkdir()
     if args.action == "three":
         three(args)
+    elif args.action == "faults":
+        faults(args)
     elif args.action in ("produce", "split"):
         produce(args)
     else:
