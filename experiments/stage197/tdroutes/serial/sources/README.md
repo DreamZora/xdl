@@ -26,3 +26,19 @@ flock -x "$ARCHIVE/.td-session.lock" taskset -c 3 python3 -B -m experiments.stag
     --mode encode --td-root "$TD" --license-dir "$LICENSE_DIR" --inputs "$p/serial-source-plans/data" \
     --out "$p/serial-source-vendor"
 ```
+
+```bash
+e5=(--e5 "$p/serial-probe-1")
+"${probe[@]}" --out "$p/serial-source-baseline" review "${history[@]}" "${e5[@]}"
+"${probe[@]}" --out "$p/serial-source-checked" review "${history[@]}" "${e5[@]}" \
+    --plans "$p/serial-source-plans" --vendor "$p/serial-source-vendor"
+```
+
+`--e5` 用联合复核的 17 位表替换原有 5 位，前 5 位投影仍须逐项相符。每处先在原数据中核对已有字段，再从所有样本补齐候选码，含没有达到计数门槛的干扰项；新增接法必须唯一。审计文件逐项保留记录，`data/links.json` 只交已确认接法。单网改道时物理图中存在同网另一个分支可以驱动该目的，不能取最先出现者；仍须三组独立出口见证各自收窄到同一物理来源。
+
+## 不同来源误用同码
+
+原 233 份非目标档中，A0 的已知 10 位把相距两个位置的北向段与另一条独立的东向段混在一起。故沿用 [E7 扩域的空闲位与位置排斥检查](../../tieoffs/e7/audit.py)，对普通目的中的真同码另做独立复核，不能只检查所选值刚好相符。
+
+1. 按 54+108 份筛查候选附加位。检查 2,450 处锚点，排除已有表、常量、时钟、选择字段及彼此间的重叠。只保留固定选源下不变化、不同选源有区别、未用时电平一致的字段。
+2. 补位后须重新验证 71 份未参与扩域的布局及定向对照原件。在新位上如来源漂移、存在跨位置干扰或仍然同码，保留失败。证据只支撑复核过的相对字段和接法。交接时另列已覆盖但仍在旧域上的目标，避免混用。

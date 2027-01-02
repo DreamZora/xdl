@@ -65,6 +65,34 @@ def survey(args):
     require(proc.returncode == 0, "known sources")
 
 
+def review(args):
+    cmd = base(args)
+    for path, name in (
+            (args.archive/"tdcarry/serial-inventory-1/data/ledger.json", "ledger.json"),
+            (args.history/"data", "archive"),
+            (args.history/"data/index.json", "index.json"),
+            (args.e5/"data/candidate.json", "e5.json"),
+            (HERE/"options.py", "options.py"),
+            (HERE/"review.py", "review.py"),
+            (HERE.parent/"aliases.py", "witness.py"),
+            (ROUTES/"alias/alias.py", "alias.py"),
+            (ROUTES/"alias/witness.py", "divider_witness.py"),
+            (ROUTES/"divider/measure.py", "measure.py"),
+            (ROUTES.parent/"tdclock/system_check.py", "system_check.py"),
+            (args.original/"special-28e455b1"/TARGET/"td/design.pnl", "serial.pnl")):
+        mount(cmd, path, name)
+    for name, group in CASES.items():
+        mount(cmd, args.original/group/name/"td/design.pnl", "history/"+name)
+    if args.vendor:
+        require(args.plans is not None, "requested detours")
+        mount(cmd, args.plans/"data", "requested")
+        mount(cmd, args.vendor, "vendor")
+    proc = run([*cmd, "--bind", args.out/"data", "/out", "/usr/bin/python3", "-SB", "/review.py"],
+               args.out/"review.log")
+    save_report(args.out/"report.json", proc.stdout)
+    require(proc.returncode == 0, "independent selector checks")
+
+
 def main():
     cli = ArgumentParser(description=__doc__)
     cli.add_argument("--archive", type=Path, required=True)
@@ -75,6 +103,10 @@ def main():
         s = sub.add_parser(mode)
         s.set_defaults(action=survey)
         s.add_argument("--history", type=Path, required=True)
+    r = sub.add_parser("review")
+    r.set_defaults(action=review)
+    for key in ("history","e5","plans","vendor"):
+        r.add_argument("--"+key, type=Path, required=key in ("history","e5"))
     args = cli.parse_args()
     os.umask(0o077)
     args.archive = args.archive.resolve(strict=True)
