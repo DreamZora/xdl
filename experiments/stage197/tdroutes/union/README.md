@@ -26,3 +26,20 @@ audit=(taskset -c 3 python3 -B -m experiments.stage197.tdroutes.union --archive 
 ```
 
 `report.json` 的 `initial` 每个端点只记第一处；`occurrences` 统计从各端点沿同网反向走到根时的每次缺口；`different` 另按导体目的去重。`sequences` 按端点归纳从接收者到驱动者的缺口顺序。逐线细目只在同机私有的 `data/gaps.json` 中保存。
+
+## 同一图、同一组原生交付
+
+`--edge` 取自[五条下边界路径](../edge/README.md)的 `private/extra.json`，`--aliases` 是[同码核对](../alias/README.md)得出的 `witness.json`，`--targeted` 是[异地接法对照](../divider/README.md#定向补齐六个缺来源的接收端)的 `data/targeted.json`。每个来源都有各自的交叉验证；本步骤只按原先的全部接脚和同网有向邻接重新求交，不把厂家交付的目标位作为原生输入。按 86 个端点的首批交付重放如下：
+
+```bash
+records=(--edge "$p/edge-prepare-1/private/extra.json"
+         --aliases "$p/alias-prepare-1/witness.json"
+         --targeted "$p/source-read-1/data/targeted.json")
+"${audit[@]}" --out "$p/union-prepare" prepare "${records[@]}"
+"${audit[@]}" --out "$p/union-native" produce --prepared "$p/union-prepare"
+"${audit[@]}" --out "$p/union-check" verify "${records[@]}" --production "$p/union-native"
+```
+
+先对比 `prepare` 输出的 `report.json` 与 `verify` 的同名字段，再看 `produce` 的 `status.json` 与 `verify` 的七行 `cases`。生产只需既有 `eg4-53278589939` 的程序及动态链接库、`divider.xum`、显式器件和脚位文件，不读取校准和对照结果。读回进程重建所有候选的实际物理来源和码本，从每个接收脚反查原生和 TD 两组镜像，另从布局核对逐网逐脚绑定。每份都保留原 2,927 位；新增位只能属于完整通路。未能确认的路径必须在 `after.unresolved` 中另记；`data/pending.json` 保留每个悬而未决的接脚与原因。
+
+采集期同一主机还有 TD 工作，故功能检查可用核 6，原生生产固定核 3；没有采集性能。为保留清点未完成的原因与分母，若缺少定向训练可不传 `--targeted`，但不能将此时的端点数当作完整交付。
