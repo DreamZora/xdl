@@ -114,8 +114,9 @@ def verify(groups):
         for design in names:
             query = json.loads((Path("/predict")/(design.replace("/", "-")+".json")).read_text())
             raw = (Path("/images")/design).read_bytes()
-            top = design.split("/")[0]
-            image = parse(raw, top)
+            project = design.split("/")[0]
+            image = parse(raw, project)
+            top = "yadan_blink" if project == "hand_blink" else project
             points = []
             for label, name, positions, expected, candidates in query:
                 actual = [pins.at(image, p) for p in positions]
@@ -145,6 +146,9 @@ def verify(groups):
                 json.dump(points, out)
             with (Path("/inspect")/f"{index}.toml").open("x") as out:
                 out.write(Path("/part").read_text()+"\n"+transport.envelope(raw, template, top))
+            if design == groups["hand"][0]:
+                with Path("/inspect/wrong-top.toml").open("x") as out:
+                    out.write(Path("/part").read_text()+"\n"+transport.envelope(raw, template, project))
             index += 1
     check(index == 60 and report["controls"], "control coverage")
     return report

@@ -60,9 +60,19 @@ def inspect(kit, out, cases, totals):
             continue
         options = [item for bit, _, _ in expected for item in ("--bit", str(bit))]
         image = (folder/case/"td/design.bit").resolve(strict=True)
-        result = run([*tool, "--ro-bind", inspected/f"{i}.toml", "/data/device.toml",
-                      "--ro-bind", image, "/image.bit", "/xumi", "device", "inspect",
-                      "/data", "--image", "/image.bit", *options], out/f"native-{i}.log")
+
+        def query(model, label):
+            return run([*tool, "--ro-bind", inspected/model, "/data/device.toml",
+                        "--ro-bind", image, "/image.bit", "/xumi", "device", "inspect",
+                        "/data", "--image", "/image.bit", *options], out/(label+".log"))
+
+        if case.startswith("hand_blink/") and "wrong_top" not in summary:
+            bad = query("wrong-top.toml", "wrong-top")
+            require(bad.returncode == 1 and not bad.stdout and
+                    "E_DEVICE_INSPECT: /image.bit: invalid or truncated frame 0 at byte 301"
+                    in bad.stderr, "lost top mismatch")
+            summary["wrong_top"] = case
+        result = query(f"{i}.toml", f"native-{i}")
         require(result.returncode == 0, "inspection failed")
         receipt = json.loads(result.stdout)
         require(receipt["image"] == dict(bytes=image.stat().st_size, packets=1280, skipped=0,
