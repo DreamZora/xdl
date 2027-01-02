@@ -1,0 +1,12 @@
+{
+  "family": "ice40",
+  "scope": "locality",
+  "revision": "188e1bb744984c819c7879732e16e94e89c901cc7f81b982434972e3094e9c07",
+  "reference_flow": "external_only",
+  "verification": "native_readback",
+  "board": {
+    "programming": "not_run",
+    "power_on": "not_run",
+    "electrical": "not_run"
+  }
+}
