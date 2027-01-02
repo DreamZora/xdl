@@ -110,6 +110,9 @@ def worker(args):
         mount(cmd,HERE/"verify.py","serial_check.py")
         mount(cmd,args.production,"native")
         mount(cmd,target/"td/design.bit","serial.bit")
+        if args.previous:
+            require((args.previous/"revision.txt").read_text().strip()==REVISION,"prior revision")
+            mount(cmd,args.previous,"previous")
     dest = args.out/"data"
     dest.mkdir()
     proc = run([*cmd,"--bind",dest,"/out","/usr/bin/python3","-SB","/serial.py",args.step],
@@ -165,6 +168,7 @@ def main():
     steps.add_parser("produce").add_argument("--prepared", type=Path, required=True)
     verify = steps.add_parser("verify")
     verify.add_argument("--production", type=Path, required=True)
+    verify.add_argument("--previous", type=Path)
     for step in (prepare,verify):
         step.add_argument("--review", type=Path)
         step.add_argument("--aliases", action="store_true")

@@ -122,3 +122,23 @@ inputs=(--review "$p/serial-review-1" --aliases
 | [增补控制与边界](evidence/65b652449/report.json) | 412 | 47 | 108 | 9,764 |
 
 最初两份在完整命令中改用 `serial-boundary-right-1`，不挂接 `serial-control-model-1`。第一份再改用 `serial-source-partial-1`、`tdpads/serial-codebook-1` 且不挂 `serial-reflect-2`。实际原生数据读取与相应 TD 位全部一致。另核对 170 个增量字段的错码和重复码、4 组垫设置、38 个借表、33 个同码证明以及[切断与恢复](evidence/65b652449/status.json)。其中 43 个限定接法不额外计入配置位。该批还有一个 A0 接脚未达完整判据。
+
+## 全部接脚与后续配置投影
+
+以 `fe768eada` 的 459 脚为基准。A0 的新候选若扩大同名已用位置的字段，须用 `upgrades` 另传完整的选项，包含原全部写位和实际驱动。对每一个输入逐对校验原字段的包含关系；不得以数量或地址相等代替取值相等。额外位和最后接法均须有不依赖目标的校准。若仍有未验证的同名入口，报告其范围。
+
+只有 460 个真实输入同时接入后，才将已经独立核实的站点逻辑和状态配置加入另一个观察包。按 `sites` 的实际导线或 `functions` 的输入、输出和唯一站点键挂载，逐项审查已知位置与跨组写位，不能用覆盖范围重复承诺已知值。不改变原来任何站点坐标或接线。保留 460 脚版和扩展版，分别核对原生传输、厂家实测范围、改动和撤回。额外设置是固定端点带出的配置观察，不能代替 Xumi 对完整串口逻辑的综合、模式匹配、布局布线或匿名传输行为回放。
+
+### 460 脚首版与逐输入迁移
+
+将前述 `inputs` 中的 `serial-boundary-all-2` 换成 `serial-boundary-all-3`、`serial-source-verify-2` 换成 `serial-source-finish-1`、`serial-control-model-1` 换成 `serial-control-model-2`。另加入修订原接法的文件，核对各稿刚才生成的 459 脚参考。
+
+```bash
+inputs+=(--extra "$p/serial-source-finish-1/data/upgrade.json")
+"${serial[@]}" --out "$p/serial-integrate-5" prepare "${inputs[@]}"
+"${serial[@]}" --out "$p/serial-integrated-native-5" produce --prepared "$p/serial-integrate-5"
+"${serial[@]}" --out "$p/serial-integrated-check-5" verify --production "$p/serial-integrated-native-5" \
+  --previous "$p/serial-integrated-native-4" "${inputs[@]}"
+```
+
+按每个物理前驱与目的、实际经过的开关和相关写位对照 `prior`。这批首次把 460 条路径全部接入同一图。与另一组站点证据交叉时发现 E5 候选与逻辑模式重叠，故这份配置窗口只作为原始读回保留，不能把重叠部分算作独立路由位。
