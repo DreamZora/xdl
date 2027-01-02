@@ -10,3 +10,26 @@
 | restore | 3 | 0 | restore | 0 | 6,000,000 |
 
 变位应恰为第 3 与第 2 行、14 或 9 个对应 REGSET，另在 all 加 47 个时钟变化。两新稿相差 70 位。按 23 位全部状态及两种灯值，旧值等于 5,998,975（原稿 5,999,999）才归零并翻灯，否则加一回绕。先独立原生交付，再由原用户接线按计数网名改复位、手写表方程并用 TD 重载。检查每个绝对位、全部 1,259 主帧差分和遗漏集合，要求漏位与原稿完全相同且无多写。错改一处复位和一处表行应分别检出，撤回原生全字节恢复。只记实测，不用差异补包。
+
+## 同机复跑
+
+仅限获准主机，使用 [connected-14](../connected/README.md) 已编制图、join-plans-2/inputs 的用户接线、[表训练原件](../replay.py) 和 Actions 53313691404。A 为私有 through197 根，TD 与 LICENSE_DIR 分别指向 TD 2026.2_SP1_NL 和许可目录。NEW、SCAN 与 SUBSETS 均为尚不存在的私有路径。保留输出，不能用新结果覆盖旧失败。
+
+```bash
+NEW="$A/tdcarry/novel-new"
+SCAN="$A/tdcarry/novel-scan"
+SUBSETS="$A/tdcarry/novel-subsets"
+(
+  set -e
+  flock -x 9
+  novel=(taskset -c 3 python3 -B -m experiments.stage197.tdcarry.novel --archive "$A")
+  "${novel[@]}" --out "$NEW" produce
+  taskset -c 3 python3 -B -m experiments.stage197.tdroutes.reencode --mode encode \
+      --td-root "$TD" --license-dir "$LICENSE_DIR" --inputs "$NEW/inputs" --out "$NEW/loaded"
+  "${novel[@]}" --out "$SCAN" probe
+  "${novel[@]}" --out "$SUBSETS" subsets
+  "${novel[@]}" --out "$NEW" audit
+) 9>>"$A/.td-session.lock"
+```
+
+produce 先依次尝试四份原生交付，允许记录 inverse 的联合搜索耗尽以继续做独立对照。probe 固定 KEY=2、原钟，分别测试全零、inverse 各置位单独为 1 及原缩减序列。subsets 再查 29,184 的所有二位、三位和四位置位。audit 只在交付成功时按原生传输回放；未交付的稿单列 TD 回放，不能计作原生通过。原版 audit 保存 audit.json 后以非零状态报告 inverse 未交付。
