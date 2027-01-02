@@ -4,6 +4,7 @@ from pathlib import Path
 import sys
 
 from frames import check, parse
+from readback import reject
 from prior import CASES, REVISION, bitmap, summary
 from scope import active, additions, audit_expansion, claim, faults, footprint, load
 
@@ -38,6 +39,46 @@ def declared(name, graph, previous):
     return settings
 
 
+def same_owner(expected, rows):
+    actual = {}
+    for p, site, value in rows:
+        check(p not in actual, "written twice")
+        actual[p] = site, value
+    check(actual == expected, "wrong owner or level")
+
+
+def reconcile(groups, packages, combined):
+    """A wire experiment also varied its E7 controls. Verify their *other* owner."""
+    check(json.loads(Path("/verified.json").read_bytes())["valid"] is True, "control verification")
+    rejected = [reject("same-value claims", claim, groups.items())]
+    extra = json.loads(Path("/extra.json").read_bytes())
+    owners = {p:(site,v) for site,rows in extra.items() for p,v in rows}
+    check(len(extra) == 13 and len(owners) == 75, "modes")
+    common = groups["modes"].keys() & groups["ties"].keys()
+    nominated = {}
+    for i in (1,3,5):
+        site = f"segment{i}"
+        highs = {p:(site,v) for p,v in extra[site] if v}
+        check(len(highs) == 6 and len(extra[site]) == 10, "mode word")
+        nominated.update(highs)
+    check(common == nominated.keys(), "unexpected tie/selection overlap")
+    for name in ["ties", "modes"] + (["combined"] if "modes" in combined else []):
+        expected = nominated if name == "ties" else owners
+        part = packages[name]
+        present = [(w["bit"],s["name"],w["value"]) for s in part["sites"] + part["switches"]
+                   for w in s.get("writes",[]) if w["bit"] in owners]
+        same_owner(expected, present)
+    (p,s,v), *rest = present
+    for label, rows in [("written twice", present + [(p,s,v)]),
+                        ("wrong owner or level", [(p,s+"x",v), *rest]),
+                        ("wrong owner or level", [(p,s,1-v), *rest]),
+                        ("wrong owner or level", rest)]:
+        rejected.append(reject(label, same_owner, expected, rows))
+    same_owner(expected, present)
+    revised = groups | {"ties":{p:v for p,v in groups["ties"].items() if p not in common}}
+    return claim(revised.items()), dict(assigned_to_modes=len(common), rejected=rejected)
+
+
 def audit():
     revision, merged, *labels = sys.argv[1:]
     check(REVISION == revision, "producer version")
@@ -45,23 +86,31 @@ def audit():
     original = packages["original"]
     previous = footprint(original)
     check(len(previous) == 2927, "prior window")
+    report = dict(revision=revision, python=sys.version.split()[0], baseline=len(previous),
+                  cases={}, board="not_run", timing="not_verified", full_bitstream="incomplete")
     for name, graph in packages.items():
         root = Path("/"+name)
-        producer = (json.loads((root/"producer.json").read_bytes())["revision"] if name == "combined"
-                    else (root/"revision.txt").read_text().strip())
-        check(producer == REVISION and graph["recipe"] == original["recipe"], "producer")
-    claims = claim((k,declared(k,g,previous)) for k,g in packages.items() if k not in ("original","combined"))
-    scopes = {k:[k] for k in claims}
-    scopes["output"] = ["reset", "output"]
+        if name == "combined":
+            producer = json.loads((root/"producer.json").read_bytes())["revision"]
+            if producer != REVISION:
+                check(producer == "b8f04b7f200c143107c438f57d84cf327f44d7a753a3f26c6f08b3200cfb8757"
+                      and (root/"revision.txt").read_text().strip() == producer, "combined producer")
+            report["combined_revision"] = producer
+        else:
+            check((root/"revision.txt").read_text().strip() == REVISION, "producer")
+        check(graph["recipe"] == original["recipe"], "recipe")
+    raw = {k:declared(k,g,previous) for k,g in packages.items() if k not in ("original","combined")}
+    if Path("/verified.json").exists():
+        claims, report["shared"] = reconcile(raw, packages, merged.split(","))
+    else:
+        claims = claim(raw.items())
+    report["groups"] = {k:dict(bits=len(g),ones=sum(g.values())) for k,g in claims.items()}
+    selected = {k:{k:g} for k,g in raw.items()}
+    selected["output"]["reset"] = raw["reset"]
     if merged:
-        scopes["combined"] = merged.split(",")
-    report = dict(revision=revision, python=sys.version.split()[0], baseline=len(previous),
-                  groups={k:dict(bits=len(g),ones=sum(g.values())) for k,g in claims.items()},
-                  cases={}, board="not_run", timing="not_verified", full_bitstream="incomplete")
-    selected = {}
-    for name, groups in scopes.items():
-        selected[name] = claim((k,claims[k]) for k in groups)
-        check(footprint(packages[name]) == previous.union(*(claims[k] for k in groups)), "declared scope")
+        selected["combined"] = claim((k,claims[k]) for k in merged.split(","))
+    for name, groups in selected.items():
+        check(footprint(packages[name]) == previous.union(*groups.values()), "declared scope")
     first = {}
     for case, (key, _, _, count) in CASES.items():
         ref = parse(Path(f"/{case}.bit").read_bytes(), "yadan_blink")

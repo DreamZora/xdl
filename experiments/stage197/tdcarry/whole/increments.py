@@ -18,6 +18,7 @@ def main():
     cli.add_argument("--out", type=Path, required=True)
     cli.add_argument("--routes", type=int, help="matching union-prepare and union-native run number")
     cli.add_argument("--modes", type=int, help="matching modes-model and modes-prod run number")
+    cli.add_argument("--mode-ownership", action="store_true", help="audit the E7 shared controls")
     cli.add_argument("--combined", metavar="RUN=GROUP,...", help="verify connected-RUN as well")
     args = cli.parse_args()
     archive = args.archive.resolve(strict=True)
@@ -44,6 +45,9 @@ def main():
         model = carry/f"modes-model-{args.modes}/data"
         sources["modes"] = model, carry/f"modes-prod-{args.modes}"
         mount(shared, model/"extra.json", "extra.json")
+    if args.mode_ownership:
+        require(args.modes == 1, "requires the first verified mode package")
+        mount(shared, carry/"modes-verify-1/report.json", "verified.json")
     combined = ""
     if args.combined:
         run_id, _, combined = args.combined.partition("=")
@@ -58,6 +62,8 @@ def main():
         mount(shared, model/"device.toml", name+"/device.toml")
         if name == "combined":
             mount(shared, native/"report.json", name+"/producer.json")
+            if (native/"revision.txt").is_file():
+                mount(shared, native/"revision.txt", name+"/revision.txt")
         else:
             root = native.parent if name == "original" else native
             mount(shared, root/"revision.txt", name+"/revision.txt")
