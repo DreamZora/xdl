@@ -25,3 +25,11 @@ verify=(taskset -c 3 python3 -B -m experiments.stage197.tdtiming.verify
     --archive "$ARCHIVE" --pilot "$PILOT")
 "${verify[@]}" --sample "$WORK/inventory" --out "$WORK/identity"
 ```
+
+## 两角与同一路径的修正开关
+
+首次扩展 `report_timing_path` 没有指定对象，TD 虽返回零却报 `TMR-6527`，没有产生该文件。`report_timing_summary -ep_num 128 -path_num 1` 列出的端点是 27 组建立保持和 14 组恢复移除。后续在同一进程的 bitgen 和 SDF 导出之后增加每端最多 128 条路径的汇总，再分别要求 SLOW、FAST、SLOW_FAST 和关开公共路径悲观修正。在能获得对应文件时，要求核对每角是否真的仅筛选了所需角；仅切换修正开关时，路径相同的项应按带符号的实际修正量改变余量，恢复后原表逐端点一致。不同路径或角切换另列。若工具不接受设置或不生效则保留失败，不以空白列表示修正为零。
+
+```bash
+"${td[@]}" --step detailed --out "$WORK/detailed"
+```
