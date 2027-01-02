@@ -14,3 +14,5 @@
 - [SX120F 的普通列](https://github.com/Ravenslofty/mistral/blob/665cb3c249458018d34f9edac6fdccd43fe797c4/libmistral/cv-files.cc#L155-L204)共有 7,605 列，逐列从 880 字节变成 916 字节，九个各 256 列的区间不写第一种校验而必须发零。检查首末标志、各边界、原始数据及两种校验，恢复原件。上游 [e48ce11b](https://github.com/Ravenslofty/mistral/commit/e48ce11bcd1007083f41db9cf1e5d0040cc15a65) 涉及压缩和尾段，本试验不使用压缩，不提供 ORAM、PRAM 或完整 RBF，未用位置的零不表示已知默认值。
 
 两种语法旧包不声明时均保持原行为与序列化。复跑用 GitHub Actions 手动 `pir` 和 `physical-kits`。生产、校验与独立对照分开进行，脚本不参与 Xumi 交付。
+
+[Actions 53242211922](https://github.com/DreamZora/xumi/actions/runs/53242211922/job/164879932139) 的 `944fff30` 通过通用 Rust 检查与[两组隔离字节对照](evidence/53242211922/frames.json)的 `words`。60 字节的逐记录检查和 52 字节的整段带标签检查分别拒绝 7、8 个损坏输入，恢复后读回正确；另有错键、错误区间和字数溢出拒绝。同期 Cyclone V 的物理坐标错误不属于这两组校验，按[原失败](../stage194/targets/cv-bank/evidence/53242211922/README.md)单列。

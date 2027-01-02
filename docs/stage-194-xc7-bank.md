@@ -55,3 +55,26 @@
 | 地址低五位改从下邻进入 | 变化只在 28 个控制帧内 | 低五位来自 Y0，高五位仍来自 Y10；完整初值区未变 |
 
 把跨区的字 99 写入过滤器、在告警工程内多写 RAM 或换成另一个合法选源，重新计算 ECC 后也都能检出。原片内引脚表若仍声明旧器件名则被原生入口拒绝。三个工程分别生成，未验证三者同时占用和互连；仍缺外围、封装 I/O、完整时序和装载步骤。
+
+## X-Ray 能否从 Xumi 的原始命令字流恢复每一帧
+
+[Actions 53242211922](https://github.com/DreamZora/xumi/actions/runs/53242211922/job/164879932139)（Xumi `944fff30`，Project X-Ray `c9f02d85`，DB `0a0added`）按[报文与反例](../experiments/stage191/word-checks.md)交付十份命令字流，再让独立编译的 [bitread](../experiments/stage194/targets/xray/README.md) 读取原件。该作业中 Cyclone V 的地址检查另有失败，未计入本项。
+
+每份文件 2,189,764 字节。[Xumi 的结果](../experiments/stage194/targets/xc7-transport/evidence/53242211922/report.json)含 547,420 个数据字，校验覆盖实际寄存器地址和数据。上游 [bitread 的结果](../experiments/stage194/targets/xc7-transport/evidence/53242211922/xray.json)各自恢复了 **5,408 个配置帧、546,208 个字**，按实际地址次序连同纠错位逐字一致。相差的 1,212 字正是六段末尾的 12 个补帧。此前逐项核对的三种电路、布局和裸载荷均未改变。
+
+| 输入 | 原稿 CRC | 改稿 CRC | 撤回 |
+| --- | --- | --- | --- |
+| 过滤器 | `e0151c78` | `8d1f20cd` | 全部字节恢复 |
+| 两向告警 | `64ae2503` | `fdac60a3` | 全部字节恢复 |
+| 行存储 | `e590c378` | `a54e3323`，另改地址来源为 `0ab33751` | 全部字节恢复 |
+
+- 将 ID 改成 `0362c093`，上游读取器非零退出且未交付帧。若不用 `-C`，会丢掉 ECC，首个错位在 `0x00400114`。若以合法改稿冒充原稿，校验本身通过，两个实际真值行仍被查出。
+- [原生读回](../experiments/stage194/targets/xc7-transport/evidence/53242211922/original.tar.xz)另拒绝坏 ID、计数、帧内纠错、传输校验、结束命令和截断；交换数据并重新计算校验后能读出两行的相反值。这里是可独立读取的未压缩写入报文，**不含 START，不是可下载的器件镜像**。
+
+## 两个真实输入焊球和两种输出去向
+
+[独立封装观察窗](../experiments/stage194/targets/xc7-io/README.md)取 CPG236 的 K17 和 L17，通过 ILOGIC 和跨瓦片连接进入同一张表的 A3、A5，O6 经返回通路和 OLOGIC 到 M19 或 M18。读回时还要确认输出三态控制接地；只看正确的 LUT 真值不能证明焊球已被驱动。
+
+同一修订的 [10 份交付](../experiments/stage194/targets/xc7-io/evidence/53242211922/report.json)包含两种输入顺序 × 两种输出去向 × 两种函数，以及直接读源和恢复。每份核对全部 64 行。将 `a & !b` 改成 `a ^ b` 只改动 16 个数据位；换输出时两项控制从 `0,1` 变为 `1,0`。52 对跨瓦片导线和 41 条有向连接按公开表核对。错误封装、断开输出、重算 ECC 后的错输入或错使能均被检出。撤回得到相同电路、布局及[原始载荷](../experiments/stage194/targets/xc7-io/evidence/53242211922/original.tar.xz)。
+
+封装例与前面三设计的命令试验分开。封装例只输出 FDRI，不使用真实 I/O 电气模型；[上游 11 条缺延迟的边](../experiments/stage194/targets/xc7-io/evidence/53242211922/report.json)不计作零延迟。未覆盖的 I/O 组、上电及装载行为不能签核。

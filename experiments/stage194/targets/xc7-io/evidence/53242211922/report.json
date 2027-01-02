@@ -1,0 +1,742 @@
+{
+  "revision": "944fff3064e48f841b178404edd91c60bc7a6bd6c05288b31be9c81f1c911d63",
+  "inputs": [
+    "https://raw.githubusercontent.com/f4pga/prjxray-db/0a0addedd73e7e4139d52a6d8db4258763e0f1f3/artix7/mapping/parts.yaml",
+    "https://raw.githubusercontent.com/f4pga/prjxray-db/0a0addedd73e7e4139d52a6d8db4258763e0f1f3/artix7/mapping/devices.yaml",
+    "https://raw.githubusercontent.com/f4pga/prjxray-db/0a0addedd73e7e4139d52a6d8db4258763e0f1f3/artix7/xc7a35tcpg236-1/part.json",
+    "https://raw.githubusercontent.com/f4pga/prjxray-db/0a0addedd73e7e4139d52a6d8db4258763e0f1f3/artix7/xc7a50t/tilegrid.json",
+    "https://raw.githubusercontent.com/f4pga/prjxray-db/0a0addedd73e7e4139d52a6d8db4258763e0f1f3/artix7/xc7a35tcpg236-1/package_pins.csv",
+    "https://raw.githubusercontent.com/f4pga/prjxray-db/0a0addedd73e7e4139d52a6d8db4258763e0f1f3/artix7/xc7a50t/tileconn.json",
+    "https://raw.githubusercontent.com/f4pga/prjxray-db/0a0addedd73e7e4139d52a6d8db4258763e0f1f3/artix7/tile_type_LIOB33.json",
+    "https://raw.githubusercontent.com/f4pga/prjxray-db/0a0addedd73e7e4139d52a6d8db4258763e0f1f3/artix7/tile_type_LIOI3.json",
+    "https://raw.githubusercontent.com/f4pga/prjxray-db/0a0addedd73e7e4139d52a6d8db4258763e0f1f3/artix7/ppips_lioi3.db",
+    "https://raw.githubusercontent.com/f4pga/prjxray-db/0a0addedd73e7e4139d52a6d8db4258763e0f1f3/artix7/tile_type_IO_INT_INTERFACE_L.json",
+    "https://raw.githubusercontent.com/f4pga/prjxray-db/0a0addedd73e7e4139d52a6d8db4258763e0f1f3/artix7/ppips_io_int_interface_l.db",
+    "https://raw.githubusercontent.com/f4pga/prjxray-db/0a0addedd73e7e4139d52a6d8db4258763e0f1f3/artix7/tile_type_INT_L.json",
+    "https://raw.githubusercontent.com/f4pga/prjxray-db/0a0addedd73e7e4139d52a6d8db4258763e0f1f3/artix7/ppips_int_l.db",
+    "https://raw.githubusercontent.com/f4pga/prjxray-db/0a0addedd73e7e4139d52a6d8db4258763e0f1f3/artix7/tile_type_CLBLL_L.json",
+    "https://raw.githubusercontent.com/f4pga/prjxray-db/0a0addedd73e7e4139d52a6d8db4258763e0f1f3/artix7/ppips_clbll_l.db",
+    "https://raw.githubusercontent.com/f4pga/prjxray-db/0a0addedd73e7e4139d52a6d8db4258763e0f1f3/artix7/xc7a35tcpg236-1/part.json",
+    "https://raw.githubusercontent.com/f4pga/prjxray-db/0a0addedd73e7e4139d52a6d8db4258763e0f1f3/artix7/segbits_liob33.db",
+    "https://raw.githubusercontent.com/f4pga/prjxray-db/0a0addedd73e7e4139d52a6d8db4258763e0f1f3/artix7/segbits_lioi3.db",
+    "https://raw.githubusercontent.com/f4pga/prjxray-db/0a0addedd73e7e4139d52a6d8db4258763e0f1f3/artix7/segbits_int_l.db",
+    "https://raw.githubusercontent.com/f4pga/prjxray-db/0a0addedd73e7e4139d52a6d8db4258763e0f1f3/artix7/segbits_clbll_l.db"
+  ],
+  "rejections": [
+    {
+      "field": "K17 site",
+      "actual": "IOB_X0Y26",
+      "expected": "IOB_X0Y25"
+    },
+    {
+      "field": "LIOB33_X0Y25.IOB_IBUF1 = LIOI3_X0Y25.LIOI_IBUF0",
+      "actual": 0,
+      "expected": 1
+    },
+    {
+      "field": "K17 direct",
+      "actual": false,
+      "expected": true
+    },
+    {
+      "field": "drive",
+      "actual": false,
+      "expected": true
+    },
+    {
+      "field": "enable leg",
+      "actual": [],
+      "expected": [
+        "GFAN1"
+      ]
+    },
+    {
+      "field": "output source",
+      "actual": [
+        "WW2END0"
+      ],
+      "expected": [
+        "NN2END1"
+      ]
+    },
+    {
+      "field": "physical row 0",
+      "actual": 1,
+      "expected": 0
+    },
+    {
+      "field": "unexpected ones",
+      "actual": 1,
+      "expected": 0
+    }
+  ],
+  "status": "pass",
+  "topology": {
+    "package": {
+      "K17": {
+        "site": "IOB_X0Y25",
+        "tile": "LIOB33_X0Y25",
+        "bank": 14,
+        "local_y": 0,
+        "feature_y": 1
+      },
+      "L17": {
+        "site": "IOB_X0Y26",
+        "tile": "LIOB33_X0Y25",
+        "bank": 14,
+        "local_y": 1,
+        "feature_y": 0
+      },
+      "M19": {
+        "site": "IOB_X0Y27",
+        "tile": "LIOB33_X0Y27",
+        "bank": 14,
+        "local_y": 0,
+        "feature_y": 1
+      },
+      "M18": {
+        "site": "IOB_X0Y28",
+        "tile": "LIOB33_X0Y27",
+        "bank": 14,
+        "local_y": 1,
+        "feature_y": 0
+      }
+    },
+    "wire_pairs": 52,
+    "directional_pips": {
+      "fixed": 19,
+      "pseudo": 6,
+      "selector": 16
+    },
+    "missing_delays": [
+      "LIOI3_X0Y25.LIOI_IBUF1 -> LIOI_I1",
+      "LIOI3_X0Y25.LIOI_I1 -> LIOI_ILOGIC1_D",
+      "LIOI3_X0Y25.LIOI_IBUF0 -> LIOI_I0",
+      "LIOI3_X0Y25.LIOI_I0 -> LIOI_ILOGIC0_D",
+      "LIOI3_X0Y27.IOI_IMUX34_0 -> IOI_OLOGIC1_D1",
+      "LIOI3_X0Y27.IOI_IMUX15_0 -> IOI_OLOGIC1_T1",
+      "LIOI3_X0Y27.IOI_IMUX34_1 -> IOI_OLOGIC0_D1",
+      "LIOI3_X0Y27.IOI_IMUX15_1 -> IOI_OLOGIC0_T1",
+      "CLBLL_L_X2Y25.CLBLL_IMUX0 -> CLBLL_L_A3",
+      "CLBLL_L_X2Y25.CLBLL_IMUX9 -> CLBLL_L_A5",
+      "CLBLL_L_X2Y25.CLBLL_L_A -> CLBLL_LOGIC_OUTS8"
+    ],
+    "timing": "not_verified",
+    "electrical": "not_run",
+    "hardware": "not_run"
+  },
+  "compile": {
+    "bits": 17408352,
+    "data_sha256": {
+      "device.pir.json": "3ce71312072175a1c359471d77e50e01411845719c5ab81ebd51f960b7227272",
+      "device.toml": "e3227bc6ae93211c6d81ba94ec007e3a19bdbde4895ecc8e3e2e0abec37ed971"
+    },
+    "fabric_sha256": "e3227bc6ae93211c6d81ba94ec007e3a19bdbde4895ecc8e3e2e0abec37ed971",
+    "package": "cpg236",
+    "part": "xc7a35t-1-io-observation",
+    "revision": "xray-0a0added-gpio-r1",
+    "schema": 2,
+    "sites": 5,
+    "status": "ok",
+    "switches": 16,
+    "wires": 21
+  },
+  "simulation": [
+    {
+      "checked": 4,
+      "engine": "interpreter",
+      "samples": 4,
+      "status": "ok"
+    },
+    {
+      "checked": 4,
+      "engine": "interpreter",
+      "samples": 4,
+      "status": "ok"
+    }
+  ],
+  "deliveries": [
+    {
+      "label": "direct",
+      "bytes": 2189680,
+      "a3": "K17",
+      "a5": "L17",
+      "output": "M19",
+      "init": "0000f0f00000f0f0",
+      "rows": 64,
+      "enabled": [
+        [
+          "ILOGIC_X0Y25.D",
+          "INT_L_X0Y25.LOGIC_OUTS_L18"
+        ],
+        [
+          "ILOGIC_X0Y26.D",
+          "INT_L_X0Y26.LOGIC_OUTS_L18"
+        ],
+        [
+          "INT_L_X0Y25.LOGIC_OUTS_L18",
+          "INT_L_X2Y25.EE2END0"
+        ],
+        [
+          "INT_L_X0Y25.WW2END0",
+          "INT_L_X0Y27.NN2END1"
+        ],
+        [
+          "INT_L_X0Y26.LOGIC_OUTS_L18",
+          "INT_L_X2Y26.EE2END0"
+        ],
+        [
+          "INT_L_X0Y27.NN2END1",
+          "OLOGIC_X0Y27.D1"
+        ],
+        [
+          "INT_L_X2Y25.EE2END0",
+          "CLBLL_L_A3"
+        ],
+        [
+          "INT_L_X2Y25.LOGIC_OUTS_L8",
+          "INT_L_X0Y25.WW2END0"
+        ],
+        [
+          "INT_L_X2Y25.SL1END0",
+          "CLBLL_L_A5"
+        ],
+        [
+          "INT_L_X2Y26.EE2END0",
+          "INT_L_X2Y25.SL1END0"
+        ],
+        [
+          "OLOGIC_X0Y27.D1",
+          "IOB_X0Y27.O"
+        ]
+      ],
+      "ones": 70
+    },
+    {
+      "label": "K17-M19",
+      "bytes": 2189680,
+      "a3": "K17",
+      "a5": "L17",
+      "output": "M19",
+      "init": "0000f0f00000f0f0",
+      "rows": 64,
+      "enabled": [
+        [
+          "ILOGIC_X0Y25.D",
+          "INT_L_X0Y25.LOGIC_OUTS_L18"
+        ],
+        [
+          "ILOGIC_X0Y26.D",
+          "INT_L_X0Y26.LOGIC_OUTS_L18"
+        ],
+        [
+          "INT_L_X0Y25.LOGIC_OUTS_L18",
+          "INT_L_X2Y25.EE2END0"
+        ],
+        [
+          "INT_L_X0Y25.WW2END0",
+          "INT_L_X0Y27.NN2END1"
+        ],
+        [
+          "INT_L_X0Y26.LOGIC_OUTS_L18",
+          "INT_L_X2Y26.EE2END0"
+        ],
+        [
+          "INT_L_X0Y27.NN2END1",
+          "OLOGIC_X0Y27.D1"
+        ],
+        [
+          "INT_L_X2Y25.EE2END0",
+          "CLBLL_L_A3"
+        ],
+        [
+          "INT_L_X2Y25.LOGIC_OUTS_L8",
+          "INT_L_X0Y25.WW2END0"
+        ],
+        [
+          "INT_L_X2Y25.SL1END0",
+          "CLBLL_L_A5"
+        ],
+        [
+          "INT_L_X2Y26.EE2END0",
+          "INT_L_X2Y25.SL1END0"
+        ],
+        [
+          "OLOGIC_X0Y27.D1",
+          "IOB_X0Y27.O"
+        ]
+      ],
+      "ones": 70
+    },
+    {
+      "label": "K17-M19-changed",
+      "bytes": 2189680,
+      "a3": "K17",
+      "a5": "L17",
+      "output": "M19",
+      "init": "0f0ff0f00f0ff0f0",
+      "rows": 64,
+      "enabled": [
+        [
+          "ILOGIC_X0Y25.D",
+          "INT_L_X0Y25.LOGIC_OUTS_L18"
+        ],
+        [
+          "ILOGIC_X0Y26.D",
+          "INT_L_X0Y26.LOGIC_OUTS_L18"
+        ],
+        [
+          "INT_L_X0Y25.LOGIC_OUTS_L18",
+          "INT_L_X2Y25.EE2END0"
+        ],
+        [
+          "INT_L_X0Y25.WW2END0",
+          "INT_L_X0Y27.NN2END1"
+        ],
+        [
+          "INT_L_X0Y26.LOGIC_OUTS_L18",
+          "INT_L_X2Y26.EE2END0"
+        ],
+        [
+          "INT_L_X0Y27.NN2END1",
+          "OLOGIC_X0Y27.D1"
+        ],
+        [
+          "INT_L_X2Y25.EE2END0",
+          "CLBLL_L_A3"
+        ],
+        [
+          "INT_L_X2Y25.LOGIC_OUTS_L8",
+          "INT_L_X0Y25.WW2END0"
+        ],
+        [
+          "INT_L_X2Y25.SL1END0",
+          "CLBLL_L_A5"
+        ],
+        [
+          "INT_L_X2Y26.EE2END0",
+          "INT_L_X2Y25.SL1END0"
+        ],
+        [
+          "OLOGIC_X0Y27.D1",
+          "IOB_X0Y27.O"
+        ]
+      ],
+      "ones": 86
+    },
+    {
+      "label": "K17-M18",
+      "bytes": 2189680,
+      "a3": "K17",
+      "a5": "L17",
+      "output": "M18",
+      "init": "0000f0f00000f0f0",
+      "rows": 64,
+      "enabled": [
+        [
+          "ILOGIC_X0Y25.D",
+          "INT_L_X0Y25.LOGIC_OUTS_L18"
+        ],
+        [
+          "ILOGIC_X0Y26.D",
+          "INT_L_X0Y26.LOGIC_OUTS_L18"
+        ],
+        [
+          "INT_L_X0Y25.LOGIC_OUTS_L18",
+          "INT_L_X2Y25.EE2END0"
+        ],
+        [
+          "INT_L_X0Y25.WW2END0",
+          "INT_L_X0Y27.NN2END1"
+        ],
+        [
+          "INT_L_X0Y26.LOGIC_OUTS_L18",
+          "INT_L_X2Y26.EE2END0"
+        ],
+        [
+          "INT_L_X0Y27.NN2END1",
+          "INT_L_X0Y28.NR1END1"
+        ],
+        [
+          "INT_L_X0Y28.NR1END1",
+          "OLOGIC_X0Y28.D1"
+        ],
+        [
+          "INT_L_X2Y25.EE2END0",
+          "CLBLL_L_A3"
+        ],
+        [
+          "INT_L_X2Y25.LOGIC_OUTS_L8",
+          "INT_L_X0Y25.WW2END0"
+        ],
+        [
+          "INT_L_X2Y25.SL1END0",
+          "CLBLL_L_A5"
+        ],
+        [
+          "INT_L_X2Y26.EE2END0",
+          "INT_L_X2Y25.SL1END0"
+        ],
+        [
+          "OLOGIC_X0Y28.D1",
+          "IOB_X0Y28.O"
+        ]
+      ],
+      "ones": 74
+    },
+    {
+      "label": "K17-M18-changed",
+      "bytes": 2189680,
+      "a3": "K17",
+      "a5": "L17",
+      "output": "M18",
+      "init": "0f0ff0f00f0ff0f0",
+      "rows": 64,
+      "enabled": [
+        [
+          "ILOGIC_X0Y25.D",
+          "INT_L_X0Y25.LOGIC_OUTS_L18"
+        ],
+        [
+          "ILOGIC_X0Y26.D",
+          "INT_L_X0Y26.LOGIC_OUTS_L18"
+        ],
+        [
+          "INT_L_X0Y25.LOGIC_OUTS_L18",
+          "INT_L_X2Y25.EE2END0"
+        ],
+        [
+          "INT_L_X0Y25.WW2END0",
+          "INT_L_X0Y27.NN2END1"
+        ],
+        [
+          "INT_L_X0Y26.LOGIC_OUTS_L18",
+          "INT_L_X2Y26.EE2END0"
+        ],
+        [
+          "INT_L_X0Y27.NN2END1",
+          "INT_L_X0Y28.NR1END1"
+        ],
+        [
+          "INT_L_X0Y28.NR1END1",
+          "OLOGIC_X0Y28.D1"
+        ],
+        [
+          "INT_L_X2Y25.EE2END0",
+          "CLBLL_L_A3"
+        ],
+        [
+          "INT_L_X2Y25.LOGIC_OUTS_L8",
+          "INT_L_X0Y25.WW2END0"
+        ],
+        [
+          "INT_L_X2Y25.SL1END0",
+          "CLBLL_L_A5"
+        ],
+        [
+          "INT_L_X2Y26.EE2END0",
+          "INT_L_X2Y25.SL1END0"
+        ],
+        [
+          "OLOGIC_X0Y28.D1",
+          "IOB_X0Y28.O"
+        ]
+      ],
+      "ones": 90
+    },
+    {
+      "label": "L17-M19",
+      "bytes": 2189680,
+      "a3": "L17",
+      "a5": "K17",
+      "output": "M19",
+      "init": "0000f0f00000f0f0",
+      "rows": 64,
+      "enabled": [
+        [
+          "ILOGIC_X0Y25.D",
+          "INT_L_X0Y25.LOGIC_OUTS_L18"
+        ],
+        [
+          "ILOGIC_X0Y26.D",
+          "INT_L_X0Y26.LOGIC_OUTS_L18"
+        ],
+        [
+          "INT_L_X0Y25.LOGIC_OUTS_L18",
+          "INT_L_X2Y25.EE2END0"
+        ],
+        [
+          "INT_L_X0Y25.WW2END0",
+          "INT_L_X0Y27.NN2END1"
+        ],
+        [
+          "INT_L_X0Y26.LOGIC_OUTS_L18",
+          "INT_L_X2Y26.EE2END0"
+        ],
+        [
+          "INT_L_X0Y27.NN2END1",
+          "OLOGIC_X0Y27.D1"
+        ],
+        [
+          "INT_L_X2Y25.EE2END0",
+          "CLBLL_L_A5"
+        ],
+        [
+          "INT_L_X2Y25.LOGIC_OUTS_L8",
+          "INT_L_X0Y25.WW2END0"
+        ],
+        [
+          "INT_L_X2Y25.SL1END0",
+          "CLBLL_L_A3"
+        ],
+        [
+          "INT_L_X2Y26.EE2END0",
+          "INT_L_X2Y25.SL1END0"
+        ],
+        [
+          "OLOGIC_X0Y27.D1",
+          "IOB_X0Y27.O"
+        ]
+      ],
+      "ones": 70
+    },
+    {
+      "label": "L17-M19-changed",
+      "bytes": 2189680,
+      "a3": "L17",
+      "a5": "K17",
+      "output": "M19",
+      "init": "0f0ff0f00f0ff0f0",
+      "rows": 64,
+      "enabled": [
+        [
+          "ILOGIC_X0Y25.D",
+          "INT_L_X0Y25.LOGIC_OUTS_L18"
+        ],
+        [
+          "ILOGIC_X0Y26.D",
+          "INT_L_X0Y26.LOGIC_OUTS_L18"
+        ],
+        [
+          "INT_L_X0Y25.LOGIC_OUTS_L18",
+          "INT_L_X2Y25.EE2END0"
+        ],
+        [
+          "INT_L_X0Y25.WW2END0",
+          "INT_L_X0Y27.NN2END1"
+        ],
+        [
+          "INT_L_X0Y26.LOGIC_OUTS_L18",
+          "INT_L_X2Y26.EE2END0"
+        ],
+        [
+          "INT_L_X0Y27.NN2END1",
+          "OLOGIC_X0Y27.D1"
+        ],
+        [
+          "INT_L_X2Y25.EE2END0",
+          "CLBLL_L_A5"
+        ],
+        [
+          "INT_L_X2Y25.LOGIC_OUTS_L8",
+          "INT_L_X0Y25.WW2END0"
+        ],
+        [
+          "INT_L_X2Y25.SL1END0",
+          "CLBLL_L_A3"
+        ],
+        [
+          "INT_L_X2Y26.EE2END0",
+          "INT_L_X2Y25.SL1END0"
+        ],
+        [
+          "OLOGIC_X0Y27.D1",
+          "IOB_X0Y27.O"
+        ]
+      ],
+      "ones": 86
+    },
+    {
+      "label": "L17-M18",
+      "bytes": 2189680,
+      "a3": "L17",
+      "a5": "K17",
+      "output": "M18",
+      "init": "0000f0f00000f0f0",
+      "rows": 64,
+      "enabled": [
+        [
+          "ILOGIC_X0Y25.D",
+          "INT_L_X0Y25.LOGIC_OUTS_L18"
+        ],
+        [
+          "ILOGIC_X0Y26.D",
+          "INT_L_X0Y26.LOGIC_OUTS_L18"
+        ],
+        [
+          "INT_L_X0Y25.LOGIC_OUTS_L18",
+          "INT_L_X2Y25.EE2END0"
+        ],
+        [
+          "INT_L_X0Y25.WW2END0",
+          "INT_L_X0Y27.NN2END1"
+        ],
+        [
+          "INT_L_X0Y26.LOGIC_OUTS_L18",
+          "INT_L_X2Y26.EE2END0"
+        ],
+        [
+          "INT_L_X0Y27.NN2END1",
+          "INT_L_X0Y28.NR1END1"
+        ],
+        [
+          "INT_L_X0Y28.NR1END1",
+          "OLOGIC_X0Y28.D1"
+        ],
+        [
+          "INT_L_X2Y25.EE2END0",
+          "CLBLL_L_A5"
+        ],
+        [
+          "INT_L_X2Y25.LOGIC_OUTS_L8",
+          "INT_L_X0Y25.WW2END0"
+        ],
+        [
+          "INT_L_X2Y25.SL1END0",
+          "CLBLL_L_A3"
+        ],
+        [
+          "INT_L_X2Y26.EE2END0",
+          "INT_L_X2Y25.SL1END0"
+        ],
+        [
+          "OLOGIC_X0Y28.D1",
+          "IOB_X0Y28.O"
+        ]
+      ],
+      "ones": 74
+    },
+    {
+      "label": "L17-M18-changed",
+      "bytes": 2189680,
+      "a3": "L17",
+      "a5": "K17",
+      "output": "M18",
+      "init": "0f0ff0f00f0ff0f0",
+      "rows": 64,
+      "enabled": [
+        [
+          "ILOGIC_X0Y25.D",
+          "INT_L_X0Y25.LOGIC_OUTS_L18"
+        ],
+        [
+          "ILOGIC_X0Y26.D",
+          "INT_L_X0Y26.LOGIC_OUTS_L18"
+        ],
+        [
+          "INT_L_X0Y25.LOGIC_OUTS_L18",
+          "INT_L_X2Y25.EE2END0"
+        ],
+        [
+          "INT_L_X0Y25.WW2END0",
+          "INT_L_X0Y27.NN2END1"
+        ],
+        [
+          "INT_L_X0Y26.LOGIC_OUTS_L18",
+          "INT_L_X2Y26.EE2END0"
+        ],
+        [
+          "INT_L_X0Y27.NN2END1",
+          "INT_L_X0Y28.NR1END1"
+        ],
+        [
+          "INT_L_X0Y28.NR1END1",
+          "OLOGIC_X0Y28.D1"
+        ],
+        [
+          "INT_L_X2Y25.EE2END0",
+          "CLBLL_L_A5"
+        ],
+        [
+          "INT_L_X2Y25.LOGIC_OUTS_L8",
+          "INT_L_X0Y25.WW2END0"
+        ],
+        [
+          "INT_L_X2Y25.SL1END0",
+          "CLBLL_L_A3"
+        ],
+        [
+          "INT_L_X2Y26.EE2END0",
+          "INT_L_X2Y25.SL1END0"
+        ],
+        [
+          "OLOGIC_X0Y28.D1",
+          "IOB_X0Y28.O"
+        ]
+      ],
+      "ones": 90
+    },
+    {
+      "label": "restore",
+      "bytes": 2189680,
+      "a3": "K17",
+      "a5": "L17",
+      "output": "M19",
+      "init": "0000f0f00000f0f0",
+      "rows": 64,
+      "enabled": [
+        [
+          "ILOGIC_X0Y25.D",
+          "INT_L_X0Y25.LOGIC_OUTS_L18"
+        ],
+        [
+          "ILOGIC_X0Y26.D",
+          "INT_L_X0Y26.LOGIC_OUTS_L18"
+        ],
+        [
+          "INT_L_X0Y25.LOGIC_OUTS_L18",
+          "INT_L_X2Y25.EE2END0"
+        ],
+        [
+          "INT_L_X0Y25.WW2END0",
+          "INT_L_X0Y27.NN2END1"
+        ],
+        [
+          "INT_L_X0Y26.LOGIC_OUTS_L18",
+          "INT_L_X2Y26.EE2END0"
+        ],
+        [
+          "INT_L_X0Y27.NN2END1",
+          "OLOGIC_X0Y27.D1"
+        ],
+        [
+          "INT_L_X2Y25.EE2END0",
+          "CLBLL_L_A3"
+        ],
+        [
+          "INT_L_X2Y25.LOGIC_OUTS_L8",
+          "INT_L_X0Y25.WW2END0"
+        ],
+        [
+          "INT_L_X2Y25.SL1END0",
+          "CLBLL_L_A5"
+        ],
+        [
+          "INT_L_X2Y26.EE2END0",
+          "INT_L_X2Y25.SL1END0"
+        ],
+        [
+          "OLOGIC_X0Y27.D1",
+          "IOB_X0Y27.O"
+        ]
+      ],
+      "ones": 70
+    }
+  ],
+  "wrong_package": "E_DEVICE_DATA: target part/package mismatch: pins require xc7a35t-1-io-observation-csg324, data describes xc7a35t-1-io-observation-cpg236",
+  "cut": "E_IMPLEMENT: no verified implementation: compact: joint search budget exhausted: net 2: no compatible path from wire 13 to wire 19 with positive polarity; net 2: no path between wire 19 and SLICE_X1Y25.A6LUT.O on wire 13; compact-swap: joint search budget exhausted: net 0: no compatible path from wire 0 to wire 12 with positive polarity; net 0: no path between wire 0 and SLICE_X1Y25.A6LUT.I5 on wire 12",
+  "restored": true,
+  "full_bitstream": "not_run",
+  "timing": "not_verified",
+  "board": "not_run"
+}

@@ -1,0 +1,251 @@
+{
+  "revision": "944fff3064e48f841b178404edd91c60bc7a6bd6c05288b31be9c81f1c911d63",
+  "bitread": "c9f02d8576042325425824647ab5555b1bc77833",
+  "database": "f4pga/prjxray-db/0a0addedd73e7e4139d52a6d8db4258763e0f1f3",
+  "part": "xc7a35tcpg236-1",
+  "flags": [
+    "--architecture=Series7",
+    "-C",
+    "-o"
+  ],
+  "inputs": [
+    "https://raw.githubusercontent.com/f4pga/prjxray-db/0a0addedd73e7e4139d52a6d8db4258763e0f1f3/artix7/xc7a35tcpg236-1/part.yaml",
+    "https://raw.githubusercontent.com/f4pga/prjxray-db/0a0addedd73e7e4139d52a6d8db4258763e0f1f3/artix7/xc7a35tcpg236-1/part.json"
+  ],
+  "rejections": [
+    {
+      "field": "ECC 00400114",
+      "actual": 0,
+      "expected": 2497
+    }
+  ],
+  "decoded": {
+    "base-key_filter": {
+      "frames": 5408,
+      "words": 546208,
+      "nonzero_ecc": 5,
+      "active_addresses": [
+        "00400114",
+        "00400116",
+        "00400118",
+        "00400119",
+        "0040011a",
+        "0040011b",
+        "0040011c",
+        "0040011d",
+        "00400120",
+        "00400121",
+        "00400122",
+        "00400123"
+      ]
+    },
+    "base-peer_alarm": {
+      "frames": 5408,
+      "words": 546208,
+      "nonzero_ecc": 14,
+      "active_addresses": [
+        "0000010a",
+        "0000010d",
+        "00000110",
+        "00000117",
+        "00000118",
+        "00000119",
+        "0000011b",
+        "0000011c",
+        "00000120",
+        "00000121",
+        "00000122",
+        "00000123",
+        "0040010a",
+        "0040010d",
+        "00400110",
+        "00400116",
+        "00400118",
+        "00400119",
+        "0040011b",
+        "0040011c",
+        "00400120",
+        "00400121",
+        "00400122",
+        "00400123"
+      ]
+    },
+    "base-line_store": {
+      "frames": 5408,
+      "words": 546208,
+      "nonzero_ecc": 5,
+      "active_addresses": [
+        "0040031a",
+        "0040031b",
+        "00c00000",
+        "00c00001",
+        "00c0007f"
+      ]
+    },
+    "edit-key_filter": {
+      "frames": 5408,
+      "words": 546208,
+      "nonzero_ecc": 5,
+      "active_addresses": [
+        "00400114",
+        "00400116",
+        "00400118",
+        "00400119",
+        "0040011a",
+        "0040011b",
+        "0040011c",
+        "0040011d",
+        "00400120",
+        "00400121",
+        "00400122",
+        "00400123"
+      ],
+      "changed_data": [
+        {
+          "far": "00400122",
+          "word": 51,
+          "xor": 32768
+        },
+        {
+          "far": "00400123",
+          "word": 51,
+          "xor": 32768
+        }
+      ]
+    },
+    "edit-peer_alarm": {
+      "frames": 5408,
+      "words": 546208,
+      "nonzero_ecc": 14,
+      "active_addresses": [
+        "0000010a",
+        "0000010d",
+        "00000110",
+        "00000117",
+        "00000118",
+        "00000119",
+        "0000011b",
+        "0000011c",
+        "00000120",
+        "00000121",
+        "00000122",
+        "00000123",
+        "0040010a",
+        "0040010d",
+        "00400110",
+        "00400116",
+        "00400118",
+        "00400119",
+        "0040011b",
+        "0040011c",
+        "00400120",
+        "00400121",
+        "00400122",
+        "00400123"
+      ]
+    },
+    "edit-line_store": {
+      "frames": 5408,
+      "words": 546208,
+      "nonzero_ecc": 5,
+      "active_addresses": [
+        "0040031a",
+        "0040031b",
+        "00c00000",
+        "00c00001",
+        "00c0007f"
+      ]
+    },
+    "mixed-line_store": {
+      "frames": 5408,
+      "words": 546208,
+      "nonzero_ecc": 5,
+      "active_addresses": [
+        "0040031a",
+        "0040031b",
+        "00c00000",
+        "00c00001",
+        "00c0007f"
+      ]
+    },
+    "restore-key_filter": {
+      "frames": 5408,
+      "words": 546208,
+      "nonzero_ecc": 5,
+      "active_addresses": [
+        "00400114",
+        "00400116",
+        "00400118",
+        "00400119",
+        "0040011a",
+        "0040011b",
+        "0040011c",
+        "0040011d",
+        "00400120",
+        "00400121",
+        "00400122",
+        "00400123"
+      ]
+    },
+    "restore-peer_alarm": {
+      "frames": 5408,
+      "words": 546208,
+      "nonzero_ecc": 14,
+      "active_addresses": [
+        "0000010a",
+        "0000010d",
+        "00000110",
+        "00000117",
+        "00000118",
+        "00000119",
+        "0000011b",
+        "0000011c",
+        "00000120",
+        "00000121",
+        "00000122",
+        "00000123",
+        "0040010a",
+        "0040010d",
+        "00400110",
+        "00400116",
+        "00400118",
+        "00400119",
+        "0040011b",
+        "0040011c",
+        "00400120",
+        "00400121",
+        "00400122",
+        "00400123"
+      ]
+    },
+    "restore-line_store": {
+      "frames": 5408,
+      "words": 546208,
+      "nonzero_ecc": 5,
+      "active_addresses": [
+        "0040031a",
+        "0040031b",
+        "00c00000",
+        "00c00001",
+        "00c0007f"
+      ]
+    }
+  },
+  "status": "pass",
+  "packages": {
+    "cmake": "4.2.3-2ubuntu2",
+    "g++": "4:15.2.0-5ubuntu1",
+    "libabsl-dev:amd64": "20260107.0-4",
+    "libgflags-dev": "2.2.2-3",
+    "libyaml-cpp-dev:amd64": "0.8.0+dfsg-9",
+    "ninja-build": "1.13.2-1"
+  },
+  "wrong_id": {
+    "expected": "0362d093",
+    "actual": "0362c093",
+    "diagnostic": "Bitstream does not appear to be for this part"
+  },
+  "full_bitstream": "not_run",
+  "timing": "not_verified",
+  "board": "not_run"
+}
