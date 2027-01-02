@@ -84,3 +84,20 @@ taskset -c 3 python3 -B -m experiments.stage197.tdcarry.transport.properties \
 若是每个未用脚各两位，手写灯的 126 位应与分频器同位。换串口后预测减少四处、另增两处；增加的两处中，至少一处必须同时命中[之前单改 P23 上拉](../../tdpads/README.md)独立确定的位置，并查明该位是否属于遗漏。不能以 P52、P54 同时改变来区分它们各自的地址。真实输出还须检查版号、其他寄存器、尾部、局部与全文件校验，换脚组与同脚组分别判定。
 
 **原生声明。** 用 [Actions 53313691404](https://github.com/DreamZora/xumi/actions/runs/53313691404) 的 `b8f04b7f`，按该提交三脚分频器的源文件和 `connected-7` 制包输入执行。沿用完全相同的 23 位电路、已占三脚和布局布线，核对默认七稿及保持原设计时另三种未用脚策略。只发出测量区，不涉及任何启动命令。已占引脚作为固定的试验条件逐项核对；[配置组](../../../../docs/stage-191.md#只有配置位没有可放置站点)是任一触发，不能假设它能检查三脚同时占用。单一资源仅表示 126 个共同受控的位置，不能把它们逐个归入未用脚。另以相反写值排除省略显式 0 的实现。
+
+### 在获准的同机环境复跑未用脚试验
+
+沿用上面的 `TD`、`LICENSE_DIR`、`LOCK` 和 `NEW/pads`。A 是私有 through197 归档，固定使用 `eg4-53313691404` 的程序、`tdcarry/connected-{6,7}`、`tdcarry/join-td-1`、`tdroutes/clk-full-id-2`、`tdpads/single` 和初始脚本 `tdcarry/transport-cmd-version-1/original/flow.tcl`。这些原件缺一不可。OUT 为 `$A/tdcarry` 下新的 `transport-*` 目录。
+
+```sh
+for name in hand_blink yadan_monitor; do
+    flock -x "$LOCK" taskset -c 3 python3 -B -m experiments.stage197.tdcarry.transport.options \
+        pads --design "$name" --td-root "$TD" --license-dir "$LICENSE_DIR" \
+        --inputs "$A/tdroutes/clk-full-again-1/second" --out "$NEW/$name"
+done
+flock -x "$LOCK" taskset -c 3 python3 -B -m experiments.stage197.tdcarry.transport.unused \
+    --archive "$A" --hand "$NEW/hand_blink" --serial "$NEW/yadan_monitor" \
+    --divider "$NEW/pads" --out "$OUT"
+```
+
+[训练进程](unused_check.py)不挂载分频器、串口的 TD 镜像或手写灯下拉、恢复两稿。原生编制只挂一份描述，生成只读一个编制包、锁定的源码和对应引脚。另在读回进程核对所有原件。核查 `train.json` 和 `audit.json`；`fields.json`、实例描述和镜像限私有归档使用。
