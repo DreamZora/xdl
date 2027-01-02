@@ -6,7 +6,7 @@
 
 ## 本机复跑
 
-A 是获准的私有 through197 归档根。使用 [Actions 53313691404](https://github.com/DreamZora/xumi/actions/runs/53313691404) 的 b8f04b7f。需保留 tdcarry 下的 join-1、tieoffs-model-2、union-prepare-4、modes-model-1、modes-taps-check-1、whole-fields-1、whole-switches-1、modes-ingress-analysis-2、edge-fx-3、transport-policies-2、connected-7、connected-8、connected-9、helper-three-1、helper-candidate-1、join-td-1 和 tdpads/plan-2。指定新目录，不覆盖上轮。原始材料、日志和整套输出都只存本机。
+A 是获准的私有 through197 归档根。使用 [Actions 53313691404](https://github.com/DreamZora/xumi/actions/runs/53313691404) 的 b8f04b7f。需保留 tdcarry 下的 join-1、tieoffs-model-2、union-prepare-4、modes-model-1、modes-taps-check-1、whole-fields-1、whole-switches-1、modes-ingress-analysis-2、edge-fx-3、transport-policies-2、transport-inv-train-2、connected-7、connected-8、connected-9、helper-three-1、helper-candidate-1、join-td-1 和 tdpads/plan-2。指定新目录，不覆盖上轮。原始材料、日志和整套输出都只存本机。
 
 ```bash
 taskset -c 3 python3 -B -m experiments.stage197.tdcarry.connected \
@@ -52,3 +52,5 @@ taskset -c 3 python3 -B -m experiments.stage197.tdcarry.connected \
 ## 余下的地址先看归属，再看能否生成完整主帧
 
 在 cfea72dd 后只接受独立核实的控制、接线及焊盘声明。M 入口两轨共用物理位，须由到同一终点的两个开关分别声明、每稿实际选中一个，不能改原有选择值。P23 寄存和输出垫由各自站点触发，固定三脚配置须有独立依据。全局时钟在轨道分支前按实际路径接入，不把公共设置预写到每份镜像。在不改原始驱动和接收者的情况下核对各网旧路径，另测断路拒绝。各批分别记录独占位置和实发差值，任何已写的零也要对照。七稿逐一查主帧内全部字节，原始和恢复必须一致，核对原有冲突反例；若差异归零，结论仍仅适用于上述三脚七稿的主帧。
+
+第九组按 modes-ingress-analysis-2 增补两个轨道的六个 M 入口。第十组按 transport-inv-train-2 增补四个输入位置、两段时钟入口及 DONE、INIT 的局部设置，按 activation-1 分别补足输出寄存和垫的 4、6 个位置。两段时钟开关位于两轨共用的上游，在原路径前串接；按网核对原有开关仍属于原来的驱动。控制组以时钟站点为触发，保留三脚占用检查，不能从控制位推断外围命令或器件启动。禁用第二段 global_mux 时要求拒绝且不留下交付目录。

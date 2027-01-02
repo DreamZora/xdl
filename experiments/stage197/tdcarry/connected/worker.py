@@ -5,6 +5,7 @@ from pathlib import Path
 import sys
 import tomllib
 
+import boundary
 from frames import Difference, check, parse
 from literal import declaration
 from prepare import PINS, Q
@@ -158,9 +159,15 @@ def merge():
     groups["fx"] = {p for pairs in fx.values() for p,v in pairs}
     policy = unused_group(index(graph["sites"])["led"])
     groups["unused"] = {w["bit"] for w in policy["members"] if "resource" in w}
+    fixed, pad, _ = boundary.calibrated()
+    groups["inputs"] = {p for pairs in fixed["sites"].values() for p,v in pairs}
+    groups["global_clock"] = {p for pairs in fixed["switches"].values() for p,v in pairs}
+    groups["persistence"] = {p for p,v in fixed["config"]}
+    groups["output_control"] = {p for pairs in pad.values() for p,v in pairs}
     sizes = {k:len(v) for k,v in groups.items()}
     check(sizes == dict(original=2927, reset=238, output=42, ties=368, data=482, taps=3,
-                        modes=75, low=32, enable=38, controls=26, fx=3, unused=126, ingress=6), "group sizes")
+                        modes=75, low=32, enable=38, controls=26, fx=3, unused=126, ingress=6,
+                        inputs=4, global_clock=4, persistence=2, output_control=10), "group sizes")
     separate(groups)
     check(all(edge["name"].startswith("hop_union_") for edge in hops), "data path")
     graph["switches"].extend(extra + hops + aux)
@@ -216,13 +223,17 @@ def merge():
     graph["requires"].append("groups")
     graph["resources"].append("idle_pad_set")
     graph["groups"] = [policy]
-    graph["revision"] = "connected-9"
+    boundary.connect(graph)
+    graph["revision"] = "connected-10"
     store("device.toml", declaration(graph))
     for name in ("base", "all", "restore"):
         board = json.loads(Path("/pads", name+".json").read_bytes())
         check(board["pins"] == PINS | Q, "pins")
         board["pins"] = PINS
         store(name+".json", json.dumps(board))
+        if name == "base":
+            board["disabled_switches"].append("global_mux")
+            store("cut.json", json.dumps(board))
     sites["led"]["writes"].append(dict(bit=policy["members"][1]["bit"], value=True))
     store("pad_conflict.toml", declaration(graph))
     sites["led"]["writes"].pop()
@@ -253,7 +264,10 @@ def actual(root, graph, key):
 
     check({s["name"]:s["pad"] for s in selected if "pad" in s} == PINS, "active pads")
     policy = unused_group(index(selected)["led"])
-    check(bindings["groups"] == graph["groups"] == [policy], "unused policy")
+    fixed, _, _ = boundary.calibrated()
+    keep = boundary.persistence(index(selected)["clk"], fixed["config"])
+    check(bindings["groups"] == graph["groups"] == [policy, keep], "pad policies")
+    set_bits(dict(writes=keep["members"]))
     set_bits(dict(writes=policy["members"]))
 
     for site, cell in zip(selected, cells, strict=True):
@@ -284,6 +298,7 @@ def actual(root, graph, key):
                 pending.remove(edge)
         check(sinks.get(int(net), set()) <= reached, "missing receiver")
     check(len(used) == report["switches"], "switch inventory")
+    check(boundary.scoped(graph, selected, used).items() <= settings.items(), "boundary writes")
     return settings, used, report["data_sha256"]
 
 
@@ -306,23 +321,24 @@ def audit():
     graph = load(out/"data/device.toml")
     rows = graph["modes"]["ten"]["nodes"][0]["offsets"]
     scope = positions(graph["sites"] + graph["switches"]) | set(rows)
-    scope.update(w["bit"] for w in graph["groups"][0]["members"])
+    scope.update(w["bit"] for group in graph["groups"] for w in group["members"])
     controls, fx, levels = selection_fields()
     switch_delta = bitmap(p for p,v in levels.items() if v)
     ingress, m_bits = clock_ingress(graph)
-    check(len(scope) == 4366, "footprint")
+    fixed, pad, boundary_bits = boundary.calibrated()
+    check(len(scope) == 4386, "footprint")
     before = load("/before.toml")
     taps = {p for group in read(Path("/"), "taps").values() for p,v in group}
     enable = read(Path("/"), "enable")
     enabled = {p for group in enable.values() for p,v in group}
-    added = positions(graph["switches"]) - positions(before["switches"]) - levels.keys() - m_bits
-    check(len(added) == 1 and positions(graph["sites"]) - positions(before["sites"]) == taps | enabled,
+    added = positions(graph["switches"]) - positions(before["switches"]) - levels.keys() - m_bits - boundary_bits.keys()
+    check(len(added) == 1 and positions(graph["sites"]) - positions(before["sites"]) - boundary_bits.keys() == taps | enabled,
           "new switch and E7 positions")
     delta = bitmap(taps | added)
     enable_delta = bitmap(enabled)
     expected = {s["name"] for s in graph["switches"][337:]
                 if not (s["name"].startswith("p23_") and "_1_" in s["name"])}
-    check(len(expected) == 104, "new routes")
+    check(len(expected) == 106, "new routes")
     report = dict(groups=read(out, "inventory"), revision=(out/"revision.txt").read_text().strip(), cases={})
     constants, modes = independent_requirements()
     report["requirements"] = dict(constants=len(constants), modes=len(modes), shared=18, new_taps=len(taps),
@@ -352,7 +368,7 @@ def audit():
         old_image = projection(Path("/before", name+".bit").read_bytes())
         previous_image = projection(Path("/previous", name+".bit").read_bytes())
         enabled_root = Path("/enabled", name)
-        check(read(root, "layout") == read(enabled_root, "layout"), "changed layout")
+        boundary.compare(enabled_root, root)
         check(read(root, "circuit") == read(enabled_root, "circuit"), "changed circuit")
         enabled_image = projection((enabled_root/"image.bit").read_bytes())
         check(levels.items() <= settings.items() and fx.keys() <= used and
@@ -362,7 +378,10 @@ def audit():
         active_m = ingress.keys() & used
         check(len(active_m) == 6 and {ingress[k][0][0] for k in active_m} == m_bits,
               "active M controls")
-        check(selector_image ^ native == bitmap(m_bits) and selector_image & bitmap(m_bits) == 0,
+        ingress_image = projection(Path("/ingress", name, "image.bit").read_bytes())
+        change = bitmap(p for p,v in boundary_bits.items() if v)
+        check(ingress_image ^ native == change and not (ingress_image & change), "boundary delta")
+        check(selector_image ^ ingress_image == bitmap(m_bits) and selector_image & bitmap(m_bits) == 0,
               "ingress delta")
         check(enabled_image ^ selector_image == switch_delta and enabled_image & switch_delta == 0, "switch delta")
         check(previous_image ^ enabled_image == enable_delta and previous_image & enable_delta == 0, "enable delta")
