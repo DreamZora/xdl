@@ -209,3 +209,9 @@ bash experiments/through197/kits/images.sh gatemate
 ## 带地址的数据字与两层逐列校验
 
 [Actions 53242013126](https://github.com/DreamZora/xumi/actions/runs/53242013126) 在 [`4066a6d3`](evidence/53242013126/revision.txt) 用[普通版](evidence/53242013126/physical/models/default/report.json)与[静态 ORC](evidence/53242013126/physical/models/static-orc/report.json) 各自交付独立算例。`frames.words` 的 60 字节逐列校验与 52 字节带标签校验分别检出 7、8 份坏镜像，另核对 5 种错误声明及同位置恢复。各自还包含 [30 份 iCE40](evidence/53242013126/physical/ice40/paired.json) 和 [18 份 GateMate](evidence/53242013126/physical/gatemate/paired.json) 无板回放。[隔离原件](evidence/53242013126/physical.tar.xz) · [普通技能](evidence/53242013126/skill-default.log) · [静态 ORC 技能](evidence/53242013126/skill-static-orc.log)。实物列、命令和时序覆盖按各自专项判定。
+
+## 表脚按物理顺序声明
+
+[Actions 53247056080](https://github.com/DreamZora/xumi/actions/runs/53247056080) · [受测修订 `c224169b`](evidence/53247056080/revision.txt)。两套程序用[五输入表](../../stage188/reachable/README.md)从真实镜像恢复 32 行。三个面积档选 800 ps 的慢线，其余六档选 200 ps 的快线。[两套结果](evidence/53247056080/physical/features/reachable.json)都能在换输入后重排真值，检出故意写反的第 4 行、断开、反向、错误极性、短接和配置冲突，最后恢复原镜像。
+
+每套还通过 [30 份 iCE40](evidence/53247056080/physical/ice40/paired.json)、[18 份 GateMate](evidence/53247056080/physical/gatemate/paired.json) 无板回放及技能的八组工程（[普通版](evidence/53247056080/skill-default.log)、[静态 ORC](evidence/53247056080/skill-static-orc.log)）。[交付原件](evidence/53247056080/physical.tar.xz)不含厂家数据包。实际器件的时序签核与硬件运行状态都未改变。

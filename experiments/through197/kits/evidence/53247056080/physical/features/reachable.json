@@ -1,0 +1,168 @@
+{
+  "default": {
+    "winners": {
+      "area-1": {
+        "image": "f0f000001e",
+        "route": "slow",
+        "latest_ps": 800,
+        "tracks": 2,
+        "rows": 32
+      },
+      "area-2": {
+        "image": "f0f000001e",
+        "route": "slow",
+        "latest_ps": 800,
+        "tracks": 2,
+        "rows": 32
+      },
+      "area-3": {
+        "image": "f0f000001e",
+        "route": "slow",
+        "latest_ps": 800,
+        "tracks": 2,
+        "rows": 32
+      },
+      "balanced-1": {
+        "image": "f0f000002e",
+        "route": "fast",
+        "latest_ps": 200,
+        "tracks": 6,
+        "rows": 32
+      },
+      "balanced-2": {
+        "image": "f0f000002e",
+        "route": "fast",
+        "latest_ps": 200,
+        "tracks": 6,
+        "rows": 32
+      },
+      "balanced-3": {
+        "image": "f0f000002e",
+        "route": "fast",
+        "latest_ps": 200,
+        "tracks": 6,
+        "rows": 32
+      },
+      "timing-1": {
+        "image": "f0f000002e",
+        "route": "fast",
+        "latest_ps": 200,
+        "tracks": 6,
+        "rows": 32
+      },
+      "timing-2": {
+        "image": "f0f000002e",
+        "route": "fast",
+        "latest_ps": 200,
+        "tracks": 6,
+        "rows": 32
+      },
+      "timing-3": {
+        "image": "f0f000002e",
+        "route": "fast",
+        "latest_ps": 200,
+        "tracks": 6,
+        "rows": 32
+      }
+    },
+    "swapped": {
+      "image": "00000f0f2e",
+      "route": "fast",
+      "latest_ps": 200,
+      "tracks": 6,
+      "rows": 32
+    },
+    "rejected": {
+      "cut": "E_IMPLEMENT: no verified implementation: compact: no feasible placement and routing for this mapping: net 0: no path between wire 0 and gate.I0 on wire 5; compact-swap: no feasible placement and routing for this mapping: net 0: no path between wire 0 and gate.I4 on wire 9",
+      "reversed": "E_IMPLEMENT: no verified implementation: compact: no feasible placement and routing for this mapping: net 0: no path between wire 0 and gate.I0 on wire 5; compact-swap: no feasible placement and routing for this mapping: net 0: no path between wire 0 and gate.I4 on wire 9",
+      "polarity": "E_IMPLEMENT: no verified implementation: compact: no feasible placement and routing for this mapping: net 0: no path between wire 0 and gate.I0 on wire 5; compact-swap: no feasible placement and routing for this mapping: net 0: no path between wire 0 and gate.I4 on wire 9",
+      "short": "E_IMPLEMENT: no verified implementation: compact: no feasible placement and routing for this mapping: net 0: no path between wire 0 and gate.I0 on wire 5; compact-swap: no feasible placement and routing for this mapping: net 0: no path between wire 0 and gate.I4 on wire 9; compact-reachable: no feasible placement and routing for this mapping: net 1: incompatible driver or polarity at terminal 0; net 1: unintended switch 0 -> 6",
+      "conflict": "E_IMPLEMENT: no verified implementation: compact: no feasible placement and routing for this mapping: net 0: no path between wire 0 and gate.I0 on wire 5; compact-swap: no feasible placement and routing for this mapping: net 0: no path between wire 0 and gate.I4 on wire 9; compact-reachable: no feasible placement and routing for this mapping: net 1: incompatible driver or polarity at terminal 0; only conflicts with restore at configuration bit 33",
+      "wrong_axis": "row 4"
+    },
+    "restored": "f0f000002e"
+  },
+  "static-orc": {
+    "winners": {
+      "area-1": {
+        "image": "f0f000001e",
+        "route": "slow",
+        "latest_ps": 800,
+        "tracks": 2,
+        "rows": 32
+      },
+      "area-2": {
+        "image": "f0f000001e",
+        "route": "slow",
+        "latest_ps": 800,
+        "tracks": 2,
+        "rows": 32
+      },
+      "area-3": {
+        "image": "f0f000001e",
+        "route": "slow",
+        "latest_ps": 800,
+        "tracks": 2,
+        "rows": 32
+      },
+      "balanced-1": {
+        "image": "f0f000002e",
+        "route": "fast",
+        "latest_ps": 200,
+        "tracks": 6,
+        "rows": 32
+      },
+      "balanced-2": {
+        "image": "f0f000002e",
+        "route": "fast",
+        "latest_ps": 200,
+        "tracks": 6,
+        "rows": 32
+      },
+      "balanced-3": {
+        "image": "f0f000002e",
+        "route": "fast",
+        "latest_ps": 200,
+        "tracks": 6,
+        "rows": 32
+      },
+      "timing-1": {
+        "image": "f0f000002e",
+        "route": "fast",
+        "latest_ps": 200,
+        "tracks": 6,
+        "rows": 32
+      },
+      "timing-2": {
+        "image": "f0f000002e",
+        "route": "fast",
+        "latest_ps": 200,
+        "tracks": 6,
+        "rows": 32
+      },
+      "timing-3": {
+        "image": "f0f000002e",
+        "route": "fast",
+        "latest_ps": 200,
+        "tracks": 6,
+        "rows": 32
+      }
+    },
+    "swapped": {
+      "image": "00000f0f2e",
+      "route": "fast",
+      "latest_ps": 200,
+      "tracks": 6,
+      "rows": 32
+    },
+    "rejected": {
+      "cut": "E_IMPLEMENT: no verified implementation: compact: no feasible placement and routing for this mapping: net 0: no path between wire 0 and gate.I0 on wire 5; compact-swap: no feasible placement and routing for this mapping: net 0: no path between wire 0 and gate.I4 on wire 9",
+      "reversed": "E_IMPLEMENT: no verified implementation: compact: no feasible placement and routing for this mapping: net 0: no path between wire 0 and gate.I0 on wire 5; compact-swap: no feasible placement and routing for this mapping: net 0: no path between wire 0 and gate.I4 on wire 9",
+      "polarity": "E_IMPLEMENT: no verified implementation: compact: no feasible placement and routing for this mapping: net 0: no path between wire 0 and gate.I0 on wire 5; compact-swap: no feasible placement and routing for this mapping: net 0: no path between wire 0 and gate.I4 on wire 9",
+      "short": "E_IMPLEMENT: no verified implementation: compact: no feasible placement and routing for this mapping: net 0: no path between wire 0 and gate.I0 on wire 5; compact-swap: no feasible placement and routing for this mapping: net 0: no path between wire 0 and gate.I4 on wire 9; compact-reachable: no feasible placement and routing for this mapping: net 1: incompatible driver or polarity at terminal 0; net 1: unintended switch 0 -> 6",
+      "conflict": "E_IMPLEMENT: no verified implementation: compact: no feasible placement and routing for this mapping: net 0: no path between wire 0 and gate.I0 on wire 5; compact-swap: no feasible placement and routing for this mapping: net 0: no path between wire 0 and gate.I4 on wire 9; compact-reachable: no feasible placement and routing for this mapping: net 1: incompatible driver or polarity at terminal 0; only conflicts with restore at configuration bit 33",
+      "wrong_axis": "row 4"
+    },
+    "restored": "f0f000002e"
+  }
+}
