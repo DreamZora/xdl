@@ -158,6 +158,17 @@ def audit(report):
         check(identity_key == package, "edited device")
         move = changes(image,base)
         status.update(changes=len(move), switches=switches, pad_hops=active, frames=len(actual))
+        if name == "all":
+            last = image
+        if name == "zero":
+            spine, = [s for s in before["switches"] if s["name"] == "spine3"]
+            released = {w["bit"] for w in spine["writes"]}
+            check(len(released)==5 and all(at(last,p)==1 and at(image,p)==0 for p in released),
+                  "last-user release")
+            check(changes(last,image) == released | codes["clk"].keys(), "clock release footprint")
+            zero = image
+        if name == "together":
+            check(changes(zero,image) == set().union(*(codes[k] for k in GROUPS[:3])), "three data branches")
         check(move == changes(actual,source) and len(move)==amount,"frame delta")
         if name == "restore":
             check(raw == first,"restore")

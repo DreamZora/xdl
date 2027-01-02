@@ -50,7 +50,8 @@ def main():
         mount(args.samples, "samples")
         mount(archive/"tdgraph/b919edc3/td/x0y0_x40y71_dr_object.dmp", "graph")
     if action in ("training","prepare","audit"):
-        mount(archive/"tdcarry/reset-plan-2/data", "before")
+        source = "reset-plan-1" if action == "training" else "reset-plan-2"
+        mount(archive/"tdcarry"/source/"data", "before")
     if action=="training":
         mount(archive/"tdroutes/grid-own-99b982b4/model/inferred.json", "profiles.json")
     if action in ("prepare","audit"):

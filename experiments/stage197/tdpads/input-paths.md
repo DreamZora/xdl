@@ -17,7 +17,7 @@ umask 077
 paths=(taskset -c 3 python3 -B -m experiments.stage197.tdpads.routes --archive "$ARCHIVE")
 encode=(flock -x "$ARCHIVE/.td-session.lock" taskset -c 3 python3 -B -m experiments.stage197.tdroutes.reencode
         --mode encode --td-root "$TD_ROOT" --license-dir "$TD_LICENSE_DIR")
-"${paths[@]}" controls --out "$PRIVATE/control-in"
+"${paths[@]}" --out "$PRIVATE/control-in" controls
 "${encode[@]}" --inputs "$PRIVATE/control-in/samples" --out "$PRIVATE/control-out"
 ```
 
@@ -28,7 +28,7 @@ encode=(flock -x "$ARCHIVE/.td-session.lock" taskset -c 3 python3 -B -m experime
 手写灯的三个原稿与各自历史主帧相同。D 及 CE 分别改走西侧相邻块，RST 沿同一专用分叉多经一条局部线，输出时钟单独改用 0 轨。图导体中八条通路的 25 个不同邻接均有且仅有一个有向后继，不能把一个通路的变化位数冒充独立开关数量。材料来自[整域有向图](../../../docs/stage-194-eg4-graph.md)、[整机接线的既有校准](../tdroutes/coverage.md)和[原输出时钟占用](../tdclock/systems.md)。复位分支使用已交接的同一份 `reset-plan-1/data`，共享干线的最后一个物理导体不另分配。换线后其余消费者也要保留该段。
 
 ```bash
-"${paths[@]}" training --samples "$PRIVATE/control-out" --out "$PRIVATE/read"
+"${paths[@]}" --out "$PRIVATE/read" training --samples "$PRIVATE/control-out"
 ```
 
 - 手写控制得到 D、CE、RST、时钟分别为 10、12、4、7 个不同响应地址；其中 D 与 CE 的原始通路分别有 2、3 段，另有 4 段的两条改路。RST 的共同入口再用原位置训练的 9 位实际选源码，两条分支分别有 1、2 段。时钟在已声明共用段之后两侧各 4 段。换轨若使 0 轨首次被使用，另需其 5 位公共选择，不能把它们重复计入支路。所有受测通路以目标导体为观察边界，不把未入图的输出寄存器端点当成已知独立开关。
@@ -37,13 +37,13 @@ encode=(flock -x "$ARCHIVE/.td-session.lock" taskset -c 3 python3 -B -m experime
 
 ## 在实际分频灯上换线
 
-使用带共享复位线路的原 3,139 位包（ARCHIVE 中的 `tdcarry/reset-plan-1/data`），生产前只暴露这份描述、约束和手写对照的校准结果。输出寄存器四个脚的作用分别为 D = 沿前灯态取反、CE = 终值、RST = 两级释放的第二级、CLK = 参考时钟。主逻辑 14 处 CLK 的换轨要求不变，另选垫内时钟。每条实测支路都在图内逐导体占用和选线。沿途只声明对**整条通路**观测的联合码，不能拆解成多个已验证的独立开关。两条 RST 路线复用同一个额外的 9 位入口和上游复位干线。相反设置与未选择的通路在最终值上仍须检查。
+校准使用 3,139 位包 `tdcarry/reset-plan-1/data`，当前生产使用扩展后的 3,165 位包 `tdcarry/reset-plan-2/data`，生产前只暴露这份描述、约束和手写对照的校准结果。输出寄存器四个脚的作用分别为 D = 沿前灯态取反、CE = 终值、RST = 两级释放的第二级、CLK = 参考时钟。主逻辑 14 处 CLK 的换轨要求不变，另选垫内时钟。每条实测支路都在图内逐导体占用和选线。沿途只声明对**整条通路**观测的联合码，不能拆解成多个已验证的独立开关。两条 RST 路线复用同一个额外的 9 位入口和上游复位干线。相反设置与未选择的通路在最终值上仍须检查。
 
 ```bash
-"${paths[@]}" prepare --training "$PRIVATE/read" --out "$PRIVATE/plan"
+"${paths[@]}" --out "$PRIVATE/plan" prepare --training "$PRIVATE/read"
 taskset -c 3 python3 -B -m experiments.stage197.tdpads.deliver --kit "$KIT" \
     --prepared "$PRIVATE/plan" --out "$PRIVATE/native"
-"${paths[@]}" references --production "$PRIVATE/native" --out "$PRIVATE/reference"
+"${paths[@]}" --out "$PRIVATE/reference" references --production "$PRIVATE/native"
 "${encode[@]}" --inputs "$PRIVATE/reference/samples" --out "$PRIVATE/direct"
 ```
 
@@ -60,3 +60,14 @@ taskset -c 3 python3 -B -m experiments.stage197.tdpads.deliver --kit "$KIT" \
 ### 最后一只用户离开，原来的 49 位预测不成立
 
 旧 `clock` 电路按参数分离后，`zero` 的全部 3,207 个绝对值均相符，但原生变化为 59 位而非 49 位。先前错误地从 47 中减去了轨 3 的 5 个开位。实际第一稿和 `all` 都有 3 轨用户，这五位在 `all` 的原稿差集中根本不存在。最后一只用户离开时它们从一变零，应当新增 5 处，不是减少。保留最初两项 49、75 的失败判据。修正后要求 `all → zero` 的实际差集严格等于原轨 3 公共五位和垫末段七位，`zero → together` 严格等于 D、CE、RST 三组的 26 位；相对原稿预期为 59、85，另核对 TD 完整差集。
+
+### 核对完整交付
+
+历史 `OLD` 是 `7073a460` 使用 `reset-plan-1` 的原生输出。若重新采集，在该修订中以同一份 `read` 分别执行 `prepare`、`deliver`，输出两个独立目录，例如 `$PRIVATE/old-plan` 和 `$PRIVATE/old-native`，将后者作为 OLD。PRIOR 为上游 `tdcarry/reset-native-2` 的 3,165 位包交付。所有重放使用相同 Actions 程序和本机私有输入，不能用另一份目标或其他修订的输出补失。
+
+```bash
+"${paths[@]}" --out "$PRIVATE/final" audit --samples "$PRIVATE/direct" \
+    --training "$PRIVATE/read" --production "$PRIVATE/native" --prior "$PRIOR" --old "$OLD"
+```
+
+`native/status.json` 记录 11 份主稿和 5 份故障的生产结果；`final/report.json` 记录每次实发位、路径与恢复。重载只检查提交的用户 PNL、原有属性、接线和校验。它不是布线 DRC 或芯片时序测量。

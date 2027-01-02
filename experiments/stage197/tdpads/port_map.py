@@ -21,8 +21,8 @@ SAMPLES = {
     "data": (3, GROUPS[:3], 26),
     "mixed": (3, GROUPS, 38),
     "all": (0, (), 47),
-    "zero": (0, ("clk",), 49),
-    "together": (0, GROUPS, 75),
+    "zero": (0, ("clk",), 59),
+    "together": (0, GROUPS, 85),
     "restore": (3, (), 0),
 }
 
