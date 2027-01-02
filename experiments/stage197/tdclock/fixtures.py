@@ -15,6 +15,8 @@ def source(z, mask):
     ram = [f".dpram_{key}({value if z < 2 else ''})" for key, value in (
         ("mode","1'b0"), ("di","2'b00"), ("waddr","4'b0000"), ("wclk","1'b0"), ("we","1'b0"))]
     return f"""module truth_probe(input a,b,c,d,clk,output y,yn);
+    wire global_clk;
+    EG_LOGIC_BUFG spine (.i(clk), .o(global_clk));
     {cell} #(
         .MODE("LOGIC"), .DFFMODE("FF"), .REG0_SD("MI"), .REG1_SD("MI"),
         .CLKMUX("{'INV' if mask & 1 else 'CLK'}"),
@@ -25,7 +27,7 @@ def source(z, mask):
         .REG1_REGSET("{'SET' if mask & 32 else 'RESET'}")
     ) element (
         .a(2'b00), .b(2'b00), .c(2'b00), .d(2'b00), {extra}
-        .mi({{b,a}}), .q({{yn,y}}), .ce(c), .sr(d), .clk(clk),
+        .mi({{b,a}}), .q({{yn,y}}), .ce(c), .sr(d), .clk(global_clk),
         .fci(1'b0), .f(), .fx(), .fco(), {", ".join(ram)}
     );
 endmodule

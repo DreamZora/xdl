@@ -20,7 +20,6 @@ def build(args, root, verilog, extra_adc, lslice):
     flow = (TRUTH/"flow.tcl").read_text() + (TRUTH.parent/"tddata/routes.tcl").read_text()
     flow = flow.replace("read_adc ./truth.adc", "read_adc ./truth.adc\nread_sdc ./probe.sdc")
     save_report(root/"probe.sdc", """create_clock -name clk -period 41.666666 [get_ports {clk}]
-set_clock_route_enforce {clk}
 """)
     if lslice:
         flow = flow.replace("EG_PHY_MSLICE", "EG_PHY_LSLICE")
