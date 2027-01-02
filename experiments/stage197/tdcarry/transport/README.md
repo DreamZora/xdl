@@ -26,3 +26,18 @@ TD 七份控制的文件头 USER CODE 除首尾外均不同。保留“固定命
 - 版号：先用未指定值、显式 0x00、八处单一位和 0xA5、0x3C、0xFF、恢复。要求工具接受、前后属性和布线不变，重载后明确可查实际值。检验版号是否只替换 C1 高字节，低 24 位、其他命令与主帧均不变。头部 USER CODE 以高位在前对照，另留反序偏差。
 - 未用脚：按工具公开选项检查保持上拉、取消上拉以及支持的其他状态，恢复上拉。明确拒绝、不认识、警告或静默保留原值不得记为“更改成功且无差异”。记录命令区哪些寄存器变化、主帧受影响的帧数和位数，与原稿同样核验局部与全文件校验。不得从总位差反推未用引脚配置。若实际入口不支持某选项，保留原结果并从已支持项继续。
 - 负例：用正确的传输检查错误的用户码预期；用改变的主帧作未变预期，或若主帧未变则用实际差异区检查。验证完整恢复。重新读回不能替代新 DRC、电气、时序与硬件验证。
+
+## 离线复跑原生片段
+
+从仓库根运行，Python 3.11+、bubblewrap、taskset，绝对路径。KIT 是上述 Actions 的 `pir-linux-x86_64`。MODEL、PREVIOUS、VENDOR 分别是[联合对照](../joint.md#在隔离环境复跑)的 `data/model/expanded`、`native` 和 `loaded`。HISTORY 为[原始对照](../../td/README.md)的 `20270101-066b90fb`，PADS 为[焊盘组](../../tdpads/README.md)的 `joint`。NEW 是私有空目录。挂载范围逐次收窄到该步所需文件，不接硬件。
+
+```bash
+tool=(taskset -c 3 python3 -B -m experiments.stage197.tdcarry.transport)
+"${tool[@]}" --out "$NEW/produced" produce --kit "$KIT" --model "$MODEL"
+"${tool[@]}" --out "$NEW/checked" audit --production "$NEW/produced" \
+    --previous "$PREVIOUS" --vendor "$VENDOR" --history "$HISTORY" --pads "$PADS"
+"${tool[@]}" --out "$NEW/inspected" inspect --kit "$KIT" --production "$NEW/produced" \
+    --audit "$NEW/checked"
+```
+
+[准备步骤](prepare.py)只在原始器件描述上替换一段[手写协议](recipe.toml)。Xumi 编制时只挂载该声明，交付时只给一个编制包、源码、引脚和本次参数。生成不依赖 TD、Python、任何旧镜像或其他工程。[独立读回](audit.py)先验证原生片段，再比较原联合对照和厂商传输；最后的原生 `inspect` 仅凭编制包、待检文件复查。看 `checked/report.json` 及 `inspected/inspect.json`。故障副本仅对应无法装载的原生片段，保存在独立私有目录中。
