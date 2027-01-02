@@ -1,0 +1,12 @@
+{
+  "terminals": 36,
+  "matched": 36,
+  "bits": 386,
+  "selected_ones": 87,
+  "selected_zeros": 299,
+  "graph": {
+    "destinations": 36,
+    "ground_origins": 4,
+    "direct_graph_edges": 0
+  }
+}
