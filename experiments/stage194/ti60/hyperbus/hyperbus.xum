@@ -1,0 +1,77 @@
+// W958D6NW memory-space port, one 32-bit word per accepted request.
+// One sample every quarter CK. Upstream waits for the external reset recovery.
+module hyperbus(
+    in clk: clock @period(10ns), in rst: bit,
+    in valid: bit, in wr: bit, in addr: uint[23], in wdata: uint[32], in enable: uint[4],
+    in dq_i: uint[16], in rwds_i: uint[2],
+    out ready: bit, out done: bit, out error: bit, out rdata: uint[32],
+    out ck: bit, out ck_n: bit, out cs_n: bit, out reset_n: bit,
+    out dq_oe: bit, out dq_o: uint[16], out rwds_oe: bit, out rwds_o: uint[2]
+) {
+    const LATENCY = 7
+    const CA_END = 12
+    const DATA_START = CA_END + 4 * (2 * LATENCY - 1) + 1
+    const COMPLETE = DATA_START + 5
+
+    sync rising(clk) reset high(rst) {
+        reg active: bit = 0
+        reg phase: uint[7] = 0
+        reg writing: bit = 0
+        reg address: uint[23] = 0
+        reg payload: uint[32] = 0
+        reg mask: uint[4] = 0
+        reg ca_failed: bit = 0
+        reg bad: bit = 0
+        reg first: uint[16] = 0
+        reg received: uint[32] = 0
+
+        let idle = phase == 0
+        let launch = active & idle & valid
+        let sending = !idle & (phase <= CA_END)
+        let finish = phase == COMPLETE
+        let sample_a = !writing & (phase == DATA_START + 1)
+        let sample_b = !writing & (phase == DATA_START + 3)
+        // Reject a mismatch of either byte lane. A failed CA must not issue a write.
+        let invalid_ca = (phase == 8) & (rwds_i != 3)
+        let invalid = invalid_ca | (sample_a & (rwds_i != 3)) | (sample_b & (rwds_i != 0))
+        next active = 1
+        next phase = launch ? 1 : (idle | (phase == COMPLETE + 3)) ? 0 : phase +% 1
+        next writing = launch ? wr : writing
+        next address = launch ? addr : address
+        next payload = launch ? wdata : payload
+        next mask = launch ? (enable ^ 15) : mask
+        next ca_failed = launch ? 0 : ca_failed | invalid_ca
+        next bad = launch ? 0 : bad | invalid
+        next first = sample_a ? dq_i : first
+        next received = sample_b ? cat(first, dq_i) : received
+
+        // CA[47:45] = read, memory, linear. Preserve both parts of the word address.
+        let flags: uint[8] = writing ? 32 : 160
+        let pad4: uint[4] = 0
+        let pad5: uint[5] = 0
+        let pad8: uint[8] = 0
+        let command = phase <= 2 ? flags : phase <= 4 ? cat(pad4, slice(address, 22, 19)) :
+                      phase <= 6 ? slice(address, 18, 11) : phase <= 8 ? slice(address, 10, 3) :
+                      phase <= 10 ? pad8 : cat(pad5, slice(address, 2, 0))
+        let selected = !idle & (phase < COMPLETE) & (!ca_failed | (phase <= CA_END + 1))
+        let level = selected & bit_at(phase, 1)
+        let data_phase = writing & !bad & (phase >= DATA_START) & (phase < DATA_START + 4)
+        let preamble = writing & !bad & (phase >= DATA_START - 4) & (phase < DATA_START)
+        let front = phase < DATA_START + 2
+        let word = front ? slice(payload, 31, 16) : slice(payload, 15, 0)
+        let strobes = front ? slice(mask, 3, 2) : slice(mask, 1, 0)
+
+        drive ready = active & idle
+        drive done = finish
+        drive error = finish & bad
+        drive rdata = (finish & !writing & !bad) ? received : 0
+        drive ck = level
+        drive ck_n = !level
+        drive cs_n = !selected
+        drive reset_n = active
+        drive dq_oe = sending | data_phase
+        drive dq_o = sending ? cat(pad8, command) : data_phase ? word : 0
+        drive rwds_oe = data_phase | preamble
+        drive rwds_o = data_phase ? strobes : 0
+    }
+}
