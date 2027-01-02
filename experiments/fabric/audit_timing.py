@@ -14,7 +14,8 @@ CLOCKS = {"CLK", "RCLK", "WCLK"}
 OLD = "ram_old_256x16"
 FALL = "ram_fall_256x16"
 HOLD = "ram_hold_2048x10"
-STATE = {"dff", "registered_table", OLD, FALL, HOLD}
+HOLD_HIGH = HOLD + ":we-high:mask-high"
+STATE = {"dff", "registered_table", OLD, FALL, HOLD, HOLD_HIGH}
 PRODUCT = "umul_8x8"
 
 
@@ -333,7 +334,8 @@ def check_library(part, lib):
     check((lib["dff"]["setup"]["D"], lib["dff"]["tcq"]["Q"],
            lib["lut"]["comb"]["I0"]["O"]) == (setup, tcq, lut), ("cell timing", part))
     if part == "ccgm1a1":
-        check(len(lib[HOLD]["setup"]) == 33 and len(lib[HOLD]["tcq"]) == 10,
+        memory, = lib.keys() & {HOLD, HOLD_HIGH}
+        check(len(lib[memory]["setup"]) == 33 and len(lib[memory]["tcq"]) == 10,
               "incomplete RAM setup or clock-to-Q table")
     else:
         ram = lib[FALL] if FALL in lib else lib[OLD]
@@ -386,7 +388,7 @@ def audit(root, name, seed, device, layout, edges):
           ("no registered, port or clock witness", name, classes))
     kinds = Counter(cell["kind"] for cell in cells)
     if name in ("hx1k/workload", "up5k/workload", "masked_bank"):
-        check(kinds[HOLD] + kinds[OLD] + kinds[FALL] == 1, ("expected RAM", name))
+        check(kinds[HOLD] + kinds[HOLD_HIGH] + kinds[OLD] + kinds[FALL] == 1, ("expected RAM", name))
     if name == "up5k/workload":
         check(kinds[PRODUCT] == 1 and classes["cross_clock"], "missing DSP or clock crossing")
     missing = Counter(cells[i]["kind"] + "." + arc for (i, arc, _, _), ps in arcs.items() if ps is None)
