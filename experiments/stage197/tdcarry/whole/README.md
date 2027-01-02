@@ -132,3 +132,7 @@ taskset -c 3 python3 -B -m experiments.stage197.tdcarry.whole.increments \
 ```
 
 读回用三份同块双寄存器、[两个批次 180 份布局](../../tdroutes/divider/README.md)、起点为第 9 份的合包。只有 `--delivered` 另挂待验证的新合包；校准时不用它。制备额外字段时只给出原接线、器件声明和独立训练输入。原始位置按 `tdroutes/clk-mux-td-1`、`clk-mux-td-2` 和[程序中的挂载表](clock.py)指定。复核第 11 份合包使用 `whole-switches-1/extra.json`、`edge-fx-3/private/exits.json` 及 `transport-policies-2/fields.json`，分别对应时钟和复位、过表出口、未用脚配置组。通用增量复查用 `increments`；另查活动用户与备用轨不能混用时用 `clock`。
+
+### M 半块入口是否同样需要两轨共用的设置？
+
+2027-01-02 UTC · `27ab63ab7`。第 11 份合包通过 L 入口、复位及配置组复查。按随后已有的独立 M 入口实验，继续检查六对分支、预期新增 6 个 1。无论 0 轨还是 3 轨，同一对的共同要求都须完整。七稿不仅核对实际置一的地址，还须从交付报告与有向接线选出该稿正确的轨号。将请求挪到未用开关、删掉共同位或改成反值均须拒绝。对两组入口不得从静态位值猜用户。如果其他增量也合入，分别按独立声明核对，不相互冲销。
