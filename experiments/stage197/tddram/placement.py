@@ -11,7 +11,11 @@ def combined(case):
     high = "E2D9" if case == "edit" else "62D9"
     rtl = macros + f"`define HIGH 16'h{high}\n" + (HERE/"sample.v").read_text().split("endmodule")[0]
     extra = (HERE/"coexist.v").read_text()
-    pins = {"e":14, "f":16, "function_q":32}
+    pins = {"e": 14, "f": 16, "function_q": 32}
+    if case == "row0":
+        extra = extra.replace("h0962", "h0963")
+    if case == "row32":
+        extra = extra.replace("h83B2", "h83B3")
     if case in ("tie", "far", "second", "near"):
         extra = extra.replace('.MODE("LOGIC")', '.MODE("LOGIC"), .CLKMUX("0"), .SRMUX("0"), .CEMUX("1")')
         extra = extra.replace(".ce(1'b0), .clk(1'b0), .sr(1'b0)", ".ce(), .clk(), .sr()")
@@ -29,7 +33,7 @@ def combined(case):
     tile = "x3y54" if case in ("second", "near") else "x1y19"
     loc = "set_inst_assignment {rows_syn_1} {location="+tile+"z0;}\n"
     if case != "auto":
-        site = "x2y19z3" if case in ("neighbor", "edit", "rollback") else (
+        site = "x2y19z3" if case in ("neighbor", "edit", "rollback", "row0", "row32", "again") else (
             "x1y19z2" if case == "blocked" else "x1y19z3")
         if case in ("far", "second", "near"):
             site = {"far":"x2y19z3", "second":"x3y54z3", "near":"x4y54z3"}[case]

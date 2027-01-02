@@ -44,7 +44,8 @@ def main():
     for field in ("td-root", "license-dir", "out"):
         cli.add_argument("--"+field, required=True, type=Path)
     runs = {"first": ("first",), "labels": LABELS, "checks": CHECKS,
-            "placement": PLACEMENTS, "controls": ("tie", "far"), "second": ("second", "near")}
+            "placement": PLACEMENTS, "controls": ("tie", "far"), "second": ("second", "near"),
+            "unseen": ("row0", "row32", "again")}
     cli.add_argument("--group", choices=runs, required=True)
     args = cli.parse_args()
     if any(args.out.resolve().is_relative_to(p.resolve()) for p in (args.td_root, args.license_dir)):
@@ -53,10 +54,13 @@ def main():
     args.out.mkdir()
     adc = "".join(f"set_pin_assignment {{{pin}}} {{LOCATION=P{pad}; IOSTANDARD=LVCMOS33;}}\n"
                   for pin, pad in PADS.items())
-    if args.group in ("placement", "controls", "second"):
+    if args.group in ("placement", "controls", "second", "unseen"):
         for case in runs[args.group]:
             rtl, extra = combined(case)
-            collect(args, case, rtl, adc+extra)
+            status = collect(args, case, rtl, adc+extra)
+            reject = case in ("blocked", "shared", "five", "four", "tie", "second")
+            if status != int(reject):
+                return 1
         return 0
     for case in runs[args.group]:
         macros = "".join(f"`define D{i} 16'h{word:04X}\n" for i, word in enumerate(tables(case)))
