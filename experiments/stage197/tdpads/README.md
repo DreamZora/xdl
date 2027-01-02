@@ -7,3 +7,20 @@
 - 校准：P23 单改输出时钟沿、CE 极性、SR 极性、SR 同异步、复位值；另试输出驱动 4、12、快沿、上拉，及 P34、P50 各自去上拉、开启迟滞。与原稿和撤回共十五份。各次单独核对 PNL 属性、端点与整张接线、全部 1,259 个主帧、两种文件校验。任何异常、无位差或额外属性变化单列。若 ADC 覆盖电气属性，另验显式 ADC。先判定同组是否可组合，重叠不得简单异或，不同驱动强度互斥。
 - 生产：不提供原图或 TD 镜像给 Xumi。`10315696` 使用 schema 2，仅保留实测可区分的控制选项。目标是同一份包中的输出触发器从 Xumi 域、使能方程、复位值选模式，逐份与 TD 单改和实际组合比较。若单改字段不相交且可区分，组合预期为所选单改的并集，绝对值须同时包括零与一；电气选项作为明确数据限制，不在逻辑中造假。外部 D、CE 和内部复位仅作为观测边界，不引入厂家的外围。
 - 组合：至少检查反相时钟与使能、同步置位、反向复位与使能、全部已校准控制合用、跨引脚联合改变和恢复。每项比较主帧变化的确切位置，并对原生镜像独立还原配置及行为；用相反有效沿、保持、复位优先、停钟断言、错脚、损坏校验和合法校验下的错误配置做反例。恢复后重读。依赖未公开的电气行为、真实延迟、未测选项及上电状态不计通过，模糊或缺失时不得推断。
+
+## 采集单改
+
+STABLE 是[原灯无改动重载](../tdclock/systems.md)的 `yadan_blink/td`，ADC 是[同一原稿](../td/README.md)默认种子 1 的 `inputs/top.adc`。为三只焊盘保留各自的方向、引脚、网及 LVCMOS33。只修改用户 PNL。需要 Linux、Python 3.11+、bubblewrap、已获准的本机 TD 及独立私有输出根 PRIVATE；从仓库根运行，所有目录参数给绝对路径：
+
+```bash
+set -eu
+umask 077
+pads=(taskset -c 3 python3 -B -m experiments.stage197.tdpads --stable "$STABLE")
+encode=(taskset -c 3 python3 -B -m experiments.stage197.tdroutes.reencode --mode encode
+        --td-root "$TD_ROOT" --license-dir "$TD_LICENSE_DIR")
+"${pads[@]}" request --adc "$ADC" --out "$PRIVATE/inputs"
+"${encode[@]}" --inputs "$PRIVATE/inputs/samples" --out "$PRIVATE/single"
+"${pads[@]}" train --single "$PRIVATE/single" --out "$PRIVATE/training"
+```
+
+只看 `training/report.json` 的各改单项变位数和重叠；`training/model/fields.json` 是本机观察数据，禁止公开。任何 `changed attribute or connection` 都要先看 `td/check.pnl`，不能把请求的设置当作读取结果。
