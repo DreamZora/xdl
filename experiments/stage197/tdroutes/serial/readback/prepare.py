@@ -35,13 +35,21 @@ def main():
     physical = {p for site in ports.values() for p in site.values()}
     for item in layout["sites"]:
         wire = item["pins"]["p"]
-        role = layout["modes"][item["mode"]]["role"]
+        mode = layout["modes"][item["mode"]]
+        role = mode["role"]
+        table = []
         if role == "fixed":
-            check(layout["modes"][item["mode"]]["truth"] == "0", "unrecognized fixed source")
+            check(not mode["inputs"], "unrecognized fixed source")
+            if item.get("writes"):
+                table = [w["bit"] for w in item["writes"]]
+                check(len(set(table)) == len(table) == 16 and used.isdisjoint(table), "auxiliary table")
+                used.update(table)
+            else:
+                check(mode["truth"] == "0", "unverified tie")
         checks = []
         if wire in physical:
             checks = [(w["bit"], w["value"]) for w in item.get("writes", [])]
-        resources.append(dict(wire=wire, role=role, controls=checks))
+        resources.append(dict(wire=wire, role=role, controls=checks, table=table))
     controls = [item for site in resources for item in site["controls"]]
     check(len(controls) == 38, "pad coverage")
     check(all(p not in used for p, _ in controls), "leaked truth")
