@@ -1,0 +1,17 @@
+{
+  "plans": {
+    "end": 104,
+    "end_unresolved": 5,
+    "turn": 3
+  },
+  "fit": {
+    "end": 138,
+    "turn": 3,
+    "end_unresolved": 3
+  },
+  "review": {
+    "end": 130,
+    "turn": 2,
+    "end_unresolved": 13
+  }
+}

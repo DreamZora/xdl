@@ -1,0 +1,12 @@
+{
+  "outcomes": {
+    "unresolved": 1,
+    "unknown source": 2,
+    "outside": 1
+  },
+  "witnessed": 3,
+  "paths": 73,
+  "selectors": 185,
+  "prior": 73,
+  "fields": 1947
+}
