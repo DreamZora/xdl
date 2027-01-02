@@ -1,0 +1,57 @@
+{
+  "assigned": 4205,
+  "attributed": 10,
+  "board": "not_run",
+  "timing": "not_verified",
+  "controls": {
+    "simple": 2,
+    "local": 4,
+    "hand": 10,
+    "serial": 10
+  },
+  "cases": {
+    "base": {
+      "previous": 49,
+      "explained": 10,
+      "outside": 39
+    },
+    "zero": {
+      "previous": 49,
+      "explained": 10,
+      "outside": 39
+    },
+    "clock": {
+      "previous": 49,
+      "explained": 10,
+      "outside": 39
+    },
+    "both": {
+      "previous": 49,
+      "explained": 10,
+      "outside": 39
+    },
+    "one": {
+      "previous": 49,
+      "explained": 10,
+      "outside": 39
+    },
+    "single": {
+      "previous": 49,
+      "explained": 10,
+      "outside": 39
+    },
+    "restore": {
+      "previous": 49,
+      "explained": 10,
+      "outside": 39
+    }
+  },
+  "rejected": [
+    "global path on local: unmatched field",
+    "config: unmatched field",
+    "clk: unmatched field",
+    "key_n: unmatched field",
+    "global_in: unmatched field",
+    "global_mux: unmatched field"
+  ]
+}
