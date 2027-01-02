@@ -1,4 +1,4 @@
-//! Schema 2: enumerate cuts once, then cover the live cones with actual
+//! Schema 2: enumerate cuts, then cover the live cones with actual
 //! tables, trees and fixed gates. Counts guide selection; shared resources,
 //! reachability and configuration conflicts are checked on the physical graph.
 use super::lut::{repack, Cut, Network};
@@ -97,10 +97,14 @@ impl<'d> Library<'d> {
         Ok(library)
     }
 
-    fn tables(&self, cut: &Cut) -> impl Iterator<Item = Mode<'d>> + '_ {
-        self.supply
-            .range(Mode::Table(cut.table.len())..)
-            .map(|(&mode, _)| mode)
+    fn tables(&self, cut: &Cut, exact: bool) -> impl Iterator<Item = Mode<'d>> + '_ {
+        let first = Mode::Table(cut.table.len());
+        let last = if exact {
+            first
+        } else {
+            Mode::Table(usize::MAX)
+        };
+        self.supply.range(first..=last).map(|(&mode, _)| mode)
     }
 
     fn fixed_match(&self, cut: &Cut, mut reserve: impl FnMut(usize) -> bool) -> Option<Fixed<'d>> {
@@ -161,21 +165,27 @@ struct Search<'d> {
     tree_budget: usize,
     rows: usize,
     truncated: bool,
+    exact: bool,
     choices: Vec<Vec<Choice<'d>>>,
 }
 
 impl<'d> Search<'d> {
-    fn grow(gates: Vec<Option<Rc<Cut>>>, library: &Library<'d>) -> Self {
+    fn grow(gates: &[Option<Rc<Cut>>], library: &Library<'d>, prior: Option<Self>) -> Self {
+        let (rows, tree_budget, exact) = match prior {
+            None => (ROW_BUDGET, ROW_BUDGET, false),
+            Some(old) => (old.rows, old.tree_budget, true),
+        };
         let mut search = Self {
             choices: Vec::with_capacity(gates.len()),
-            rows: ROW_BUDGET,
-            tree_budget: ROW_BUDGET,
+            rows,
+            tree_budget,
+            exact,
             truncated: false,
         };
         for gate in gates {
             let options = match gate {
                 None => Vec::new(),
-                Some(gate) => search.expand(gate, library),
+                Some(gate) => search.expand(Rc::clone(gate), library),
             };
             search.choices.push(options);
         }
@@ -243,11 +253,18 @@ impl<'d> Search<'d> {
                         break;
                     }
                 }
-                let fixed = library.fixed_match(&cut, &mut reserve);
+                let fixed = if self.exact {
+                    library
+                        .fixed
+                        .get(&cut.table)
+                        .map(|&name| Fixed { name, swap: None })
+                } else {
+                    library.fixed_match(&cut, &mut reserve)
+                };
                 let mut estimate = Estimate {
                     blocked: trees.is_empty()
                         && fixed.is_none()
-                        && library.tables(&cut).next().is_none(),
+                        && library.tables(&cut, self.exact).next().is_none(),
                     cells: 1,
                     depth: 1,
                 };
@@ -353,7 +370,7 @@ impl<'d> Search<'d> {
                     .as_ref()
                     .map(|f| Mode::Fixed(f.name))
                     .into_iter()
-                    .chain(library.tables(&option.cut))
+                    .chain(library.tables(&option.cut, self.exact))
                     .chain(option.trees.keys().copied())
                 {
                     // A new fixed-pin permutation must not evict an existing
@@ -416,10 +433,21 @@ impl<'d> Search<'d> {
     }
 }
 
+// Charge each sampled table as well as the padded physical rows in the
+// combinational part. Alternatives share a single materialization budget.
+fn after_cover(roots: &[Cell], picks: &[Pick<'_>], remaining: usize) -> Option<usize> {
+    roots
+        .iter()
+        .filter(|c| SAMPLED.contains(&c.kind.as_str()))
+        .map(|c| c.params.len())
+        .chain(picks.iter().map(|p| p.mode.rows()))
+        .try_fold(remaining, |rows, count| rows.checked_sub(count))
+}
+
 pub(super) fn covers(logic: Network, device: &Device) -> Result<Vec<(String, Circuit)>, String> {
     let library = Library::read(device)?;
     let (cells, gates) = logic.live();
-    let search = Search::grow(gates, &library);
+    let search = Search::grow(&gates, &library, None);
     let mut preferences = vec![
         Preference::Compact,
         Preference::Shallow,
@@ -463,7 +491,7 @@ pub(super) fn covers(logic: Network, device: &Device) -> Result<Vec<(String, Cir
         .map(|roots| (roots, "-registered"))
         .into_iter()
         .chain(separate.then_some((cells.as_slice(), "")));
-    for (roots, suffix) in plans {
+    for (roots, suffix) in plans.clone() {
         let mut previous = Vec::new();
         for &pref in &preferences {
             if covers.len() == MAX_COVERS {
@@ -473,15 +501,7 @@ pub(super) fn covers(logic: Network, device: &Device) -> Result<Vec<(String, Cir
             if previous.contains(&picks) {
                 continue;
             }
-            // Charge each copy of a sampled table as well as the padded
-            // physical rows for the combinational part of this cover.
-            let Some(left) = roots
-                .iter()
-                .filter(|c| SAMPLED.contains(&c.kind.as_str()))
-                .map(|c| c.params.len())
-                .chain(picks.iter().map(|p| p.mode.rows()))
-                .try_fold(remaining, |rows, count| rows.checked_sub(count))
-            else {
+            let Some(left) = after_cover(roots, &picks, remaining) else {
                 continue;
             };
             remaining = left;
@@ -497,13 +517,42 @@ pub(super) fn covers(logic: Network, device: &Device) -> Result<Vec<(String, Cir
             "logic covers exceed {ROW_BUDGET} physical table rows"
         ));
     }
-    pin_variants(&mut covers, remaining);
+    remaining = pin_variants(&mut covers, remaining);
+    // A programmable table can make most small subexpressions look cheap,
+    // evicting the only useful boundary *before* supply is checked. Rebuild
+    // the frontier without padding or transposition, only when mixed modes
+    // exist and after retaining all ordinary placements and pin variants.
+    if covers.len() < MAX_COVERS
+        && !library.fixed.is_empty()
+        && library.supply.keys().any(|m| matches!(m, Mode::Table(_)))
+        && search.rows > 0
+    {
+        let exact = Search::grow(&gates, &library, Some(search));
+        for (roots, suffix) in plans {
+            for pref in [Preference::Target(4), Preference::Fixed] {
+                if covers.len() == MAX_COVERS {
+                    break;
+                }
+                let Ok(picks) = exact.select(roots, &library, pref) else {
+                    continue;
+                };
+                let Some(left) = after_cover(roots, &picks, remaining) else {
+                    continue;
+                };
+                remaining = left;
+                let candidate = exact.materialize(roots, &picks);
+                if !covers.iter().any(|(_, prior)| *prior == candidate) {
+                    covers.push((format!("exact-{}{suffix}", pref.label()), candidate));
+                }
+            }
+        }
+    }
     Ok(covers)
 }
 
 // Keep direct covers first. A physical input permutation is a simultaneous
 // permutation of wires and truth addresses, including unused high pins.
-fn pin_variants(covers: &mut Vec<(String, Circuit)>, mut remaining: usize) {
+fn pin_variants(covers: &mut Vec<(String, Circuit)>, mut remaining: usize) -> usize {
     let direct = covers.len();
     for i in 0..direct {
         let (label, circuit) = &covers[i];
@@ -543,4 +592,5 @@ fn pin_variants(covers: &mut Vec<(String, Circuit)>, mut remaining: usize) {
         }
         covers.push((format!("{label}-swap"), permuted));
     }
+    remaining
 }

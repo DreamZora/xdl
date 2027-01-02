@@ -13,6 +13,14 @@ schema 2 的表大小逐单元判断，不用整片的最大输入数推断。
 - 用 `layout.json` 对应实际站点与走线。单元数相同不代表占用相同，不可把少一层逻辑直接换算成时钟频率。
   命中 `cut search budget` 时只表示本次搜索受限，不能断定器件放不下。
 
+固定门旁仅有少数通用表时，`mapping` 中的 `exact-` 表示该候选按实际输入数匹配表、按原脚序匹配固定门。其他候选仍可填充闲脚或换脚。用[七位置比较器](../../../../experiments/stage187/logic/scarce/README.md)检查：
+
+```sh
+xumi implement compare.xum -P KEY=2 --device-data . --pins pins.json --out two
+```
+
+只有 `ten` 位置可写，期望 `04 00`。改为 KEY=3 并换输出目录，期望 `08 00`。单看资源总数无法确认第 10 至 13 位都能接到唯一的表。
+
 两个输出共用一个位置时，逐个核对站点的 `pins`、`base`、表内 `address` 和 `resources`：
 
 - 两口接同一根输入导线时只能用同一信号。报 `need 9 distinct signals` 而只有 8 根输入线时，应换可容纳的站点组合。

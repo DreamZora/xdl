@@ -96,6 +96,8 @@ Xumi 是一门独立的参数化硬件描述语言。**让工程师能直接读�
 
 ## 当前入口
 
+改逻辑割保留或固定门匹配时，用[仅有一张可编程表的比较器](experiments/stage187/logic/scarce/README.md)和使能奇偶校验复查实际脚序及不可达的接法。按 `pir` 检查 `fabric_scarce` 与 `fabric_heterogeneous`，不能以固定门替代后能放下为由跳过原可编程接线。
+
 改[分段加法](docs/stage-187-adder.md)时，分别核对回绕、保留进位和加一；检查物理段间接线、末位引出、超过 128 位的传播与逐输出多角时序。用 `pir` 复验 `fabric_adder` 和 `fabric_adder_timing`，`physical-kits` 从两套程序的实际镜像独立回算。对具体器件须另查每段可用入口及出口。
 
 [第 184～197 阶段](docs/roadmap.md#第-184-至-197-阶段)的[交付边界](docs/stage-184-197.md)：原 [schema 1](experiments/fabric/contract.md) 继续支持。新包用 [schema 2](docs/stage-184-description.md)，先 `xumi device check DIR`，再用 [`device inspect`](docs/stage-196-inspect.md) 定位站点、开关或位址。只有二进制镜像时用 [`device inspect DIR --image FILE`](docs/stage-196-inspect.md#只有镜像和器件目录如何读出真值) 区分实际传输与省零。用 [`--wire` 或 `--wire-id`](docs/stage-196-inspect.md#哪些开关能接到同一根导线) 查入边，保留平行边和冲突位置。与固定写入相容不等于模式已选；同一规则下重编码不能代替独立行为回放。对比完整交付用 [`device diff DIR BEFORE AFTER`](docs/stage-196-inspect.md#比较两次物理交付)，按实例核对具名状态，不按局部网号推断等价。改物理选择须同时核对[九档镜像判据](docs/stage-185-hardware.md)、[双输出共享](docs/stage-187-fracture.md)、[时序缺项](docs/stage-189.md)、[硬接口](docs/stage-190-interfaces.md)、[求解器互换](docs/stage-192-routing.md)和[检查点恢复](docs/stage-193.md)。具名包改[工程禁用开关](docs/stage-188.md#在同一张图上禁用开关)时，按原图重查默认导通、平行边与撤回后的失效。用 [`Fabric::from_description` 和 `Physical::verify_with`](src/fabric/pir.rs) 携带原始声明和实际约束。默认与显式求解器、常驻复用与全量交付都要过同一物理检查。
