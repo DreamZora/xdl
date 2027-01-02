@@ -33,3 +33,47 @@ taskset -c 4 python3 -B -m experiments.stage197.tdroutes.serial.controls.readbac
 ```
 
 `readback` 只拿已选描述、底账、目标传输、隔离原生交付和恢复件。按实际电极查回 67 个接收脚与两个相关垫，每个端点注入错接；各选一位改坏 17 处编码并重算所改帧校验，要求全部被控制选择检查拒绝。核对[结果与边界](../../../../../docs/stage-194-eg4-serial-controls.md)。
+
+## 失去显式 MI 入口的首级状态
+
+从 `69e7aa81a` 另作定向试验。目标为 timing-23 的 `x35y23z1q0`，用户物理接线报告选择 MI、未列出 `mi[0]` 的来源。保留该缺项，不向原来 460 个显式接收脚追加虚构入口。禁止从源码的 `next` 值推断上拉、从上电初值推断数据输入，或将未走线解释为零。
+
+- 先查目标外实际布局，以正常 TD 用户接口同时检查接线导出、实现后 Verilog、MI 与其他数据入口的选择、有效取值来源和取数相关位。区分真常量、未连、默认脚、选择了另一条路径及被逻辑化简的不同情况。参考[恒连与复位风险](../../../../../docs/studies/pir-regressions.md)保留默认、显式选择与撤销的区别。
+- 用非目标原件单改接入或控制，保留其他网络、端点与物理位置。只允许把独立证实的接法和可区分的字段移到目标，另由实际目标结果逐项复核；冲突、未复现或无法消歧继续报未知。反例至少交换来源或改变数据选择，对照撤回后完整主帧。独立核对行为只使用经确认的输入，不以设计预期补空。
+
+### 保留复位线路，只改入口选择
+
+另核对 `x35y24z1` 类别的 SR1。选三份其他布局复现 `n2end3`，一份双 F 取数的等效中点拼写作对照，只将复位属性在 SR、INV、关闭和恢复之间切换。要求线路、时钟、站点不动，检查整组主帧变化与原登记的控制字是否足以区分实际复位和关闭。若单独的取值不足，将完整上游接线作为另一个条件，不以网名猜测复位行为。
+
+### 显式常一接入的替代图
+
+保留首级原稿、缺脚与常一同帧结论。另在同一布局空余物理资源上显式使用一张实测常一表，接到同一 MI 引脚。仅用已有物理表选择、已知导体和过往的选择码，先预测新增接线字段，再独立读回一、零、撤回与原件。只有实际接线和表内容都能从镜像辨认且不改变其他网，才向独立读取器提供新变体。不得把有显式来源的变体追记为匿名原稿通过。
+
+## 定向 MI 和 SR 复跑
+
+先按 `7ab584a04` 的串口状态流程得到第一版 `serial-state-1/data/book.json`。这里必须保留旧版的 SR 同码反例，不能读已修正的状态表作为原依据。用 `b72063037` 的 `history` 得到 `serial-source-archive-1`。定址对照采用[原时钟物理试件](../../../tdclock/fixtures.py)，自建的单片 Verilog 只用于获准的离线 TD 对照。
+
+```bash
+p="$ARCHIVE/tdcarry"
+mi=experiments.stage197.tdroutes.serial.controls.mi
+control=(taskset -c 4 python3 -B -m "$mi" --archive "$ARCHIVE")
+vendor=(flock -x "$ARCHIVE/.td-session.lock" taskset -c 4 python3 -B -m)
+env_td=(--td-root "$TD" --license-dir "$LICENSE_DIR")
+adc="$ARCHIVE/td/20270101-066b90fb/yadan_monitor/default-1/inputs/top.adc"
+source_pnl="$ARCHIVE/tddata/special-28e455b1/yadan_monitor/timing-23/td/design.pnl"
+
+"${vendor[@]}" "$mi.fixture" "${env_td[@]}" --out "$p/mi-sites"
+"${vendor[@]}" "$mi.implementation" "${env_td[@]}" --archive "$ARCHIVE" --out "$p/mi-target"
+"${vendor[@]}" "$mi.acquire" "${env_td[@]}" --inputs "$source_pnl" --adc "$adc" --out "$p/mi-replay"
+for group in prepare reset local; do
+    "${control[@]}" --out "$p/mi-$group" "$group"
+    "${vendor[@]}" "$mi.acquire" "${env_td[@]}" --inputs "$p/mi-$group/data" \
+        --adc "$adc" --out "$p/mi-reload-$group"
+done
+"${control[@]}" --out "$p/mi-verify" verify --sites "$p/mi-sites" \
+    --reloaded "$p/mi-reload-prepare" --target "$p/mi-target" --replay "$p/mi-replay" \
+    --sr "$p/mi-reload-reset" --cross "$p/mi-reload-local" \
+    --state "$p/serial-state-1" --history "$p/serial-source-archive-1"
+```
+
+实际第一次跑定址时按 `--sites x1y56z1`、`--sites x3y54z1 x38y4z1` 分开，核验时 `--sites` 同时给两个目录。另一次 timing-6 的用户 PNL 重载只用于识别导出格式，最终读回以目标原始实现和重载配对，不能把第一次格式观察算作独立验收。三个串口 MI 布局分别为 timing-14、runtime-17 和 area-1；同线复位为 timing-6、timing-41、timing-20、area-12；局部线四层分别为 timing-13 和 timing-6。只提交 [9c62b9182 摘要](mi/evidence/9c62b9182/report.json)，私有 `mi.json` 记录原始语义的证据来源和匿名读回边界，`sr.json` 记录双位判断及已由路由占用的位置。

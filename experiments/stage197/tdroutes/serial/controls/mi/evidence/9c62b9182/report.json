@@ -1,0 +1,40 @@
+{
+  "original": {
+    "pnl": "unlisted",
+    "verilog": "constant_one",
+    "reported_source": "constant_one",
+    "same_warnings": 13,
+    "replay": "unconnected",
+    "same_frames": 1259
+  },
+  "reset": {
+    "endpoints": 4,
+    "local_sources": 2,
+    "local_layers": 4,
+    "former_read": "0",
+    "recovered": "SR",
+    "shared_route_bits": 1
+  },
+  "fixture": {
+    "unused_a_warnings": 9,
+    "sites": 3
+  },
+  "selector": {
+    "field": 10,
+    "data": 2,
+    "additional": 1,
+    "candidates": 23,
+    "aliases": 3,
+    "target_code": "all_zero",
+    "inactive_collision": true,
+    "image_only_source": "unknown"
+  },
+  "serial_edits": {
+    "locations": 3,
+    "ground_bits": 2,
+    "f_bits": 1,
+    "recovery": 3,
+    "original_choice": "open",
+    "ground_verilog": "X"
+  }
+}
